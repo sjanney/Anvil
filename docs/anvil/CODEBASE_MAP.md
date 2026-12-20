@@ -1,0 +1,92 @@
+# Anvil codebase map
+
+What Anvil inherits from Paradev, and where each part lives. Written in Phase 0
+against upstream commit `c3b4bcedc`.
+
+## Shape of the system
+
+Paradev is not only a desktop app. It has three runtime tiers:
+
+| Tier | What it is | Where | Database |
+|---|---|---|---|
+| Cloud API | Next.js app: auth, orgs, host registry, automations, tasks, pages, billing, MCP endpoint | `apps/api`, routers in `packages/trpc` | Postgres (Neon in prod, Docker locally), schema in `packages/db` |
+| Host service | One per machine (and per org). Owns worktrees, terminals, agent launch, git, ports | `packages/host-service` | SQLite per host, schema in `packages/host-service/src/db/schema.ts` |
+| Desktop | Electron shell + React renderer. Spawns the host service for this machine | `apps/desktop` | SQLite `@superset/local-db` (app-level UI state) |
+
+Supporting services: `apps/relay` (tunnels clients to host services that are
+not on this machine), `apps/realtime` (page storage, live updates),
+`apps/web` (web app, sign-in pages), `apps/mobile` (Expo, iOS).
+
+The desktop needs a signed-in session against the cloud API. Local development
+runs that API against Docker Postgres (`.paradev/setup.local.sh`).
+
+## Monorepo layout
+
+- Tooling: Bun 1.4, Turborepo, Biome, TypeScript 7, Drizzle ORM, tRPC 11, Lingui.
+- `apps/`: `desktop`, `api`, `web`, `relay`, `realtime`, `mobile`, `docs`,
+  `marketing`, `storybook`, `gate`, `agent-worker`, `log-intake`,
+  `review-host`, `usercontent`.
+- `packages/`: about 30 packages. The ones Anvil touches most are listed below.
+
+## Where things live
+
+| Concern | Location | Notes |
+|---|---|---|
+| Desktop main process | `apps/desktop/src/main` | `index.ts` boot; `lib/host-service-coordinator` spawns the host service; `pty-daemon` keeps terminals alive |
+| Desktop renderer | `apps/desktop/src/renderer` | TanStack Router, routes under `routes/_authenticated/...`; workspace view under `_dashboard/workspace/$workspaceId` |
+| UI components | `packages/ui` (shadcn), `packages/panes` (pane layout), `packages/chat-ui` | Storybook in `apps/storybook` |
+| Desktop IPC | `apps/desktop/src/lib/trpc` | tRPC over Electron IPC (`electronTrpc`); routers in `lib/trpc/routers` |
+| Renderer → host service | HTTP tRPC to the host service port; router in `packages/host-service/src/trpc/router` | `agents`, `agentJobs`, `filesystem`, `git`, `panes`, `ports`, `project`, ... |
+| Workspaces / worktrees | `packages/host-service/src/workspaces`, `runtime/git`, `runtime/setup`, `runtime/teardown` | Workspace rows in the host SQLite; cloud mirror in `v2_workspaces` |
+| Terminals | `packages/host-service/src/terminal`, `packages/pty-daemon` | PTYs survive app restarts through the daemon |
+| Agent launching | `packages/shared/src/agent-launch*.ts`, `builtin-terminal-agents.ts`, `agent-catalog.ts`; `packages/host-service/src/terminal-agents` | Agents are CLIs run in terminals; a binding row ties an agent to a terminal |
+| Agent setup (hooks, MCP config, skills, wrappers) | `packages/agent-setup` | Writes per-agent hooks and wrappers for Claude Code, Codex, OpenCode, Gemini, Cursor, Copilot, Amp, ... |
+| Project config | `.paradev/config.toml` in each repo; `packages/shared/src/project-config` | setup/teardown scripts, ports |
+| Remote hosts | `packages/cli/src/commands/hosts` (`hosts add user@box`), `apps/relay`, `packages/host-service/src/tunnel`, `packages/trpc/src/router/host` | `hosts add` installs the CLI on an SSH box, signs it in and runs the host service as a systemd user service or LaunchAgent. Clients reach it through the relay |
+| Automations | Schema `automations`, `automation_triggers`, `automation_events`, `automation_runs` in `packages/db/src/schema/schema.ts`; router `packages/trpc/src/router/automation`; dispatch `apps/api/src/app/api/automations`; trigger kinds `packages/shared/src/automation-triggers.ts` | Schedule and webhook triggers (Linear, Slack, Sentry, GitHub, ...). Dispatch reaches the target host through the relay and launches an agent session |
+| Tool layer (one definition, two transports) | `packages/tools/src/operations` | Each `defineOperation` has an MCP name (`agents_create`) and a CLI path (`["agents","create"]`). `check:tool-parity` keeps both in step |
+| MCP server | `packages/mcp` (server, `registerTools` over `OPERATIONS`); served at `apps/api/src/app/mcp/route.ts` | The MCP endpoint is on the cloud API |
+| CLI | `packages/cli` (built on `packages/cli-framework`) | Commands in `src/commands/<group>/<verb>/command.ts`; binary bundled into the desktop app and installed as shims in `<app home>/bin` |
+| SDK | `packages/sdk` | Typed client for the public API |
+| Settings | Desktop: `local-db` `settings` table and `apps/desktop/src/lib/trpc/routers/settings`; host: `host_settings`; user: `packages/db/src/schema/user-settings.ts` | CLI: `paradev settings` |
+| Secrets | Desktop `safeStorage` (`auth-token.enc`); `agent_credentials` table; environment secrets for cloud | Use these for user API keys, not new storage |
+| i18n | `packages/i18n`, catalogs in `locales/<locale>/messages.po` | English text is the message id |
+
+## Data model (short)
+
+- Cloud Postgres (`packages/db`): users, organizations, members; `v2_hosts`,
+  `v2_clients`, `v2_users_hosts`; `v2_projects`, `v2_workspaces`; tasks;
+  automations and runs; chat sessions; pages; plugins; billing (Autumn); cloud
+  workspaces and environments. Migrations: `packages/db/drizzle` (227 so far).
+- Host SQLite (`packages/host-service/src/db/schema.ts`): `projects`,
+  `workspaces`, `terminal_sessions`, `terminal_agent_bindings`,
+  `host_agent_configs`, `host_settings`, `pull_requests`, tags. Migrations:
+  `packages/host-service/drizzle`.
+- Desktop SQLite (`packages/local-db`): app UI state, browser history,
+  downloads, legacy v1 rows.
+
+## Open-repo check: Pro features
+
+Both features named "Pro" are fully in the open MIT repo:
+
+- **Remote hosts**: all code is present (`hosts add`, relay, tunnel,
+  registration). `packages/trpc/src/router/host/host.ts` reads the org plan.
+- **Automations**: all code is present. The create and resume procedures call
+  `planAllowsAutomations(plan)` (`packages/shared/src/billing.ts`) and refuse
+  with "Automations require the Pro plan." on a free org.
+
+The gate is a billing check, not missing code. The local dev seed marks the
+dev account "pro", so both work in development. For Anvil users this check
+must go (Anvil has no paid plans); see FORK_STRATEGY.md.
+
+## Things that bit us in Phase 0
+
+- `docker-compose.yml` pinned Postgres 17, but migration 0122 needs Postgres
+  18's named NOT NULL constraints. Fixed in `7555b103c`.
+- `drizzle-kit migrate` picks the Neon websocket driver unless the `pg`
+  package is installed. `setup.local.sh` worked here only after `pg` was in
+  `node_modules`. Not yet fixed in the repo.
+- Agent terminals set `ELECTRON_RUN_AS_NODE=1`; launch the dev app with
+  `env -u ELECTRON_RUN_AS_NODE bun run dev`.
+- Tests run inside a Paradev terminal inherit `SUPERSET_*`/`PARADEV_*`
+  variables and a few fail for that reason only. Unset them for a clean run.

@@ -1,3 +1,8 @@
+<!-- ANVIL: fork notice -->
+> **Anvil** is an open-source agentic IDE for training, fine-tuning and pretraining open models.
+> It is a fork of [Paradev](https://github.com/paradevai/paradev) (MIT) and keeps everything Paradev does.
+> Anvil docs: [`docs/anvil/`](docs/anvil/). The Paradev README follows.
+
 <div align="center">
 
 <a href="https://paradev.com"><img width="100%" alt="Paradev: run many coding agents in parallel. The Paradev desktop app with a sidebar of agent sessions grouped by project, and Claude Code finishing one task while other agents work." src="apps/marketing/public/images/readme/banner.gif" /></a>
