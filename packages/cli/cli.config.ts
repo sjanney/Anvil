@@ -6,7 +6,7 @@ import pkg from "./package.json" with { type: "json" };
 const VERSION = pkg.version;
 
 export default defineConfig({
-	name: "paradev",
+	name: "anvil", // ANVIL
 	version: VERSION,
 	commandsDir: "./src/commands",
 	outfile: "./dist/superset",
@@ -36,9 +36,9 @@ export default defineConfig({
 			: ["public"],
 	sandbox: () => Boolean(readPublicEnv("SANDBOX_WORKSPACE_ID")),
 	help: {
-		tagline: "Command your fleet of coding agents from any shell.",
+		tagline: "Train, evaluate and ship open models with your coding agents.", // ANVIL
 		docsUrl: `${CANONICAL_URLS.DOCS}/cli/getting-started`,
-		tip: "`superset` still works as an alias for `paradev`. Agents in Paradev terminals already have both on PATH — tell them to use it.",
+		tip: "`paradev` and `superset` still work as aliases for `anvil`. Agents in Anvil terminals already have it on PATH — tell them to use it.", // ANVIL
 		sections: [
 			{
 				title: "Workspaces & agents",
@@ -84,15 +84,15 @@ export default defineConfig({
 		],
 		examples: [
 			{
-				cmd: 'paradev ws create --local --project <id> --name fix-tests --branch fix-tests --agent claude --prompt "fix the flaky tests"',
+				cmd: 'anvil ws create --local --project <id> --name fix-tests --branch fix-tests --agent claude --prompt "fix the flaky tests"',
 				desc: "Spin up an isolated workspace and put an agent to work",
 			},
 			{
-				cmd: "paradev terminals read --local --workspace <id> --terminal <id>",
+				cmd: "anvil terminals read --local --workspace <id> --terminal <id>",
 				desc: "Peek at what an agent is doing right now",
 			},
 			{
-				cmd: 'paradev automations create --name nightly-audit --local --project <id> --rrule "FREQ=DAILY" --prompt "audit deps"',
+				cmd: 'anvil automations create --name nightly-audit --local --project <id> --rrule "FREQ=DAILY" --prompt "audit deps"',
 				desc: "Schedule a recurring agent run",
 			},
 		],

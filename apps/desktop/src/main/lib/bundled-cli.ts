@@ -15,7 +15,7 @@ import { app } from "electron";
 export const BUNDLED_CLI_SHIM_MARKER = "# Superset bundled CLI shim v1";
 const SHIM_HEADER_BYTES = 2048;
 /** `paradev` is the name we show and `superset` its alias; both shims exec the same binary. */
-const BUNDLED_CLI_COMMANDS = ["superset", "paradev"] as const;
+const BUNDLED_CLI_COMMANDS = ["superset", "paradev", "anvil"] as const; // ANVIL
 
 type BundledCliInstallStatus = "installed" | "missing" | "skipped";
 
