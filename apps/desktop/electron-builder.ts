@@ -24,7 +24,8 @@ const productName = pkg.productName;
 // Squirrel.Mac renames the installed bundle when the executable name equals
 // the bundle file name, which breaks the terminal handoff of released builds.
 // The executable keeps this name so existing Superset.app installs stay put.
-export const legacyAppName = "Superset";
+// ANVIL: no legacy installs to keep in place.
+export const legacyAppName = "Anvil";
 export const displayName = process.env.DESKTOP_DISPLAY_NAME || productName;
 export const toInstallerFileName = (name: string) =>
 	name.trim().replace(/\s+/g, "-");
@@ -53,7 +54,7 @@ const macElectronLanguages = SUPPORTED_LOCALES.flatMap((locale) => {
 });
 
 const config: Configuration = {
-	appId: "com.superset.desktop",
+	appId: "dev.anvil.desktop", // ANVIL
 	productName: builderProductName({
 		productName,
 		legacyProductName: legacyAppName,
@@ -62,7 +63,7 @@ const config: Configuration = {
 		await localizeMacDisplayName(displayName, legacyAppName)(context);
 		await normalizeLinuxFileModes(context);
 	},
-	copyright: `Copyright © ${currentYear} Superset Inc.`,
+	copyright: `Copyright © ${currentYear} Superset Inc. and Anvil contributors`, // ANVIL
 	electronVersion: pkg.devDependencies.electron.replace(/^\^/, ""),
 
 	// Generate update manifests for all channels (latest.yml, canary.yml, etc.)
@@ -187,15 +188,8 @@ const config: Configuration = {
 	// Setting depends replaces electron-builder's default list, so it is repeated here.
 	deb: {
 		compression: "gz",
-		packageName: "paradev",
-		fpm: [
-			"--provides",
-			"superset",
-			"--conflicts",
-			"superset",
-			"--replaces",
-			"superset",
-		],
+		packageName: "anvil", // ANVIL
+		fpm: ["--provides", "anvil", "--conflicts", "anvil", "--replaces", "anvil"],
 		afterInstall: "linux/after-install.tpl",
 		afterRemove: "linux/after-remove.tpl",
 		maintainer: "Paradev <support@paradev.com>",
@@ -224,14 +218,14 @@ const config: Configuration = {
 		...(existsSync(linuxIconPath) ? { icon: linuxIconPath } : {}),
 		// Otherwise the binary, and with it the window class the desktop entry
 		// must match, is the package name mangled to "@supersetdesktop".
-		executableName: "superset",
+		executableName: "anvil-desktop", // ANVIL: `anvil` is the CLI
 		category: "Utility",
 		synopsis: pkg.description,
 		// The AppImage runtime needs libfuse2, which Debian 12 / Ubuntu 22.04+
 		// no longer install by default; the deb needs nothing extra and installs
 		// the desktop entry and icon that the dock and deep links resolve.
 		target: ["AppImage", "deb"],
-		artifactName: `paradev-\${version}-\${arch}.\${ext}`,
+		artifactName: `anvil-\${version}-\${arch}.\${ext}`, // ANVIL
 		// GNOME's app menus only show their heuristic "New Window" item
 		// intermittently for running apps; an explicit desktop action (the
 		// Chrome/VS Code approach) is always shown. The action relaunches with
@@ -249,7 +243,7 @@ const config: Configuration = {
 				// Electron sets the window class from package.json's desktopName,
 				// so the default (the product name) never matches and the dock
 				// shows a second, iconless entry for the running app.
-				StartupWMClass: "superset",
+				StartupWMClass: "anvil", // ANVIL
 			},
 			desktopActions: {
 				"new-window": {
@@ -259,7 +253,7 @@ const config: Configuration = {
 					// intentionally omitted. --new-window is what the
 					// second-instance handler keys on to open a window instead
 					// of focusing the running app.
-					Exec: "superset --new-window",
+					Exec: "anvil-desktop --new-window", // ANVIL
 				},
 			},
 		},

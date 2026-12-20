@@ -24,13 +24,14 @@ export const AGENT_CLIENT_HEADER = "x-superset-agent";
 export const AGENT_ROUTER_URL = "https://router.superset.sh";
 
 // Deep link protocol schemes (used for desktop OAuth callbacks)
+// ANVIL: own schemes, so Anvil never takes links meant for an installed Paradev.
 export const PROTOCOL_SCHEMES = {
-	DEV: "superset-dev",
-	PROD: "superset",
+	DEV: "anvil-dev",
+	PROD: "anvil",
 } as const;
 
 /** Desktop builds before 2.0.12 ignore links on this scheme. */
-export const LINK_PROTOCOL_SCHEME = "paradev";
+export const LINK_PROTOCOL_SCHEME = "anvil";
 
 export const ACCEPTED_PROTOCOL_SCHEMES = [
 	PROTOCOL_SCHEMES.PROD,

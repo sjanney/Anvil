@@ -2,7 +2,7 @@ import { app } from "electron";
 import { env } from "main/env.main";
 import { LEGACY_APP_NAME } from "./legacy-app-name";
 
-const PRODUCT_NAMES = ["Paradev", LEGACY_APP_NAME];
+const PRODUCT_NAMES = ["Anvil", "Paradev", LEGACY_APP_NAME]; // ANVIL
 
 /** Swaps the product name for the display name and keeps any suffix ("Canary", a dev workspace). */
 export function toAppDisplayName(appName: string, displayName: string): string {

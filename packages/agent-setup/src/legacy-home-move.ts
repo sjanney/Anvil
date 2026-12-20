@@ -9,6 +9,7 @@ import { defaultAppHomeDir, resolveUserHomeDir } from "./paths";
 const LEGACY_APP_HOME_DIR_NAME = ".superset";
 const MOVE_RECORD_FILE = "legacy-home-move.json";
 const STOP_TIMEOUT_MS = 5_000;
+const ANVIL_SKIPS_LEGACY_MOVE = true; // ANVIL
 
 export type LegacyHomeMove = "moved" | "nothing-to-move" | "failed";
 
@@ -39,6 +40,15 @@ export function moveLegacyAppHome(env: NodeJS.ProcessEnv = process.env): {
 		};
 	}
 	const homeDir = defaultAppHomeDir();
+	// ANVIL: ~/.superset belongs to an installed Paradev; Anvil never moves it.
+	if (ANVIL_SKIPS_LEGACY_MOVE) {
+		const explicitHome = readPublicEnv("HOME_DIR", env)?.trim();
+		if (explicitHome && path.resolve(explicitHome) !== homeDir) {
+			return { homeDir: explicitHome, move: "custom-home" };
+		}
+		Object.assign(env, publicEnvPair("HOME_DIR", homeDir));
+		return { homeDir, move: "nothing-to-move" };
+	}
 	const legacyHomeDir = path.join(
 		resolveUserHomeDir(),
 		LEGACY_APP_HOME_DIR_NAME,

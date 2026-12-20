@@ -3,7 +3,7 @@ import os from "node:os";
 import path from "node:path";
 import { readPublicEnv } from "@superset/shared/public-env";
 
-export const APP_HOME_DIR_NAME = ".paradev";
+export const APP_HOME_DIR_NAME = ".anvil"; // ANVIL
 
 /**
  * The one home directory resolver for every process that provisions or

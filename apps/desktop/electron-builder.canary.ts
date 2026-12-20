@@ -29,7 +29,7 @@ const canaryWinIconPath = join(pkg.resources, "build/icons/icon-canary.ico");
 
 const config: Configuration = {
 	...baseConfig,
-	appId: "com.superset.desktop.canary",
+	appId: "dev.anvil.desktop.canary", // ANVIL
 	productName: builderProductName({ productName, legacyProductName }),
 	afterPack: async (context) => {
 		await localizeMacDisplayName(displayName, legacyProductName)(context);
@@ -63,14 +63,14 @@ const config: Configuration = {
 
 	deb: {
 		...baseConfig.deb,
-		packageName: "paradev-canary",
+		packageName: "anvil-canary", // ANVIL
 		fpm: [
 			"--provides",
-			"superset-canary",
+			"anvil-canary",
 			"--conflicts",
-			"superset-canary",
+			"anvil-canary",
 			"--replaces",
-			"superset-canary",
+			"anvil-canary",
 		],
 	},
 

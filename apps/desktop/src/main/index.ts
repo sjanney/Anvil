@@ -1,5 +1,5 @@
 // Must stay the first import: later imports read userData at load time.
-import "./lib/legacy-app-name/pin";
+// ANVIL: no legacy-app-name pin, so Anvil never adopts an installed Paradev's "Superset" profile.
 import { mkdirSync } from "node:fs";
 import path from "node:path";
 import { pathToFileURL } from "node:url";

@@ -7,7 +7,6 @@ import {
 	mkdirSync,
 	mkdtempSync,
 	readFileSync,
-	readlinkSync,
 	realpathSync,
 	renameSync,
 	rmSync,
@@ -16,10 +15,8 @@ import {
 } from "node:fs";
 import { tmpdir } from "node:os";
 import path from "node:path";
-import { claudeProjectDirName } from "./claude-project-links";
 import {
 	moveLegacyAppHome,
-	readLegacyHomeMove,
 	repairGitWorktrees,
 	rewriteLegacyHomePaths,
 } from "./legacy-home-move";
@@ -46,134 +43,41 @@ function write(file: string, content: string) {
 	writeFileSync(file, content);
 }
 
+// ANVIL: Anvil keeps its own ~/.anvil and never moves an installed Paradev's home.
 describe("moveLegacyAppHome", () => {
-	it("uses ~/.paradev on a fresh machine", () => {
+	const anvil = () => path.join(home, ".anvil");
+
+	it("uses ~/.anvil on a fresh machine", () => {
 		const env: NodeJS.ProcessEnv = {};
 
 		expect(moveLegacyAppHome(env)).toEqual({
-			homeDir: paradev(),
+			homeDir: anvil(),
 			move: "nothing-to-move",
 		});
-		expect(env.SUPERSET_HOME_DIR).toBe(paradev());
+		expect(env.SUPERSET_HOME_DIR).toBe(anvil());
 	});
 
-	it("moves ~/.superset, leaves a symlink and records the move", () => {
-		write(path.join(superset(), "local.db"), "data");
-		const env: NodeJS.ProcessEnv = { SUPERSET_HOME_DIR: superset() };
+	it("leaves ~/.superset and ~/.paradev where they are", () => {
+		write(path.join(superset(), "local.db"), "superset");
+		write(path.join(paradev(), "local.db"), "paradev");
 
-		expect(moveLegacyAppHome(env).move).toBe("moved");
-		expect(env.SUPERSET_HOME_DIR).toBe(paradev());
-		expect(readFileSync(path.join(paradev(), "local.db"), "utf8")).toBe("data");
-		expect(readlinkSync(superset())).toBe(".paradev");
-		expect(readLegacyHomeMove(paradev())).toEqual({
-			from: superset(),
-			to: paradev(),
-		});
 		expect(moveLegacyAppHome({}).move).toBe("nothing-to-move");
-	});
-
-	it("carries pdev's files already in ~/.paradev", () => {
-		write(path.join(superset(), "local.db"), "data");
-		write(path.join(paradev(), "agent", "auth.json"), "{}");
-
-		expect(moveLegacyAppHome({}).move).toBe("moved");
-		expect(
-			readFileSync(path.join(paradev(), "agent", "auth.json"), "utf8"),
-		).toBe("{}");
-		expect(existsSync(path.join(paradev(), "local.db"))).toBe(true);
-	});
-
-	it("keeps ~/.superset for this run when a name exists in both", () => {
-		write(path.join(superset(), "agent", "x"), "app");
-		write(path.join(paradev(), "agent", "x"), "pdev");
-		const env: NodeJS.ProcessEnv = {};
-
-		expect(moveLegacyAppHome(env)).toEqual({
-			homeDir: superset(),
-			move: "failed",
-		});
-		expect(env.SUPERSET_HOME_DIR).toBe(superset());
-		expect(readFileSync(path.join(paradev(), "agent", "x"), "utf8")).toBe(
-			"pdev",
-		);
 		expect(lstatSync(superset()).isDirectory()).toBe(true);
+		expect(readFileSync(path.join(superset(), "local.db"), "utf8")).toBe(
+			"superset",
+		);
+		expect(readFileSync(path.join(paradev(), "local.db"), "utf8")).toBe(
+			"paradev",
+		);
+		expect(existsSync(anvil())).toBe(false);
 	});
 
-	it("stops a host-service running from ~/.superset first", async () => {
-		const child = Bun.spawn(["bash", "-c", "exec -a host-service sleep 30"]);
-		await Bun.sleep(100);
-		write(
-			path.join(superset(), "host", "org-1", "manifest.json"),
-			JSON.stringify({ pid: child.pid }),
-		);
-
-		expect(moveLegacyAppHome({}).move).toBe("moved");
-		expect(await child.exited).not.toBe(0);
-	});
-
-	it("leaves the host-service running when a name clash blocks the move", async () => {
-		const host = Bun.spawn(["bash", "-c", "exec -a host-service sleep 30"]);
-		await Bun.sleep(100);
-		write(
-			path.join(superset(), "host", "org-1", "manifest.json"),
-			JSON.stringify({ pid: host.pid }),
-		);
-		write(path.join(superset(), "agent", "x"), "app");
-		write(path.join(paradev(), "agent", "x"), "pdev");
-
-		expect(moveLegacyAppHome({}).move).toBe("failed");
-		await Bun.sleep(200);
-		expect(() => process.kill(host.pid, 0)).not.toThrow();
-		host.kill();
-	});
-
-	it("leaves a process alone when a stale manifest's pid was reused", async () => {
-		const unrelated = Bun.spawn(["sleep", "30"]);
-		write(
-			path.join(superset(), "host", "org-1", "manifest.json"),
-			JSON.stringify({ pid: unrelated.pid }),
-		);
-
-		expect(moveLegacyAppHome({}).move).toBe("moved");
-		await Bun.sleep(200);
-		expect(() => process.kill(unrelated.pid, 0)).not.toThrow();
-		unrelated.kill();
-	});
-
-	it("links Claude account folders kept in hidden dirs under home", () => {
-		write(path.join(superset(), "local.db"), "data");
-		const oldName = claudeProjectDirName(
-			path.join(superset(), "worktrees", "app", "main"),
-		);
-		mkdirSync(path.join(home, ".claude-work", "projects", oldName), {
-			recursive: true,
-		});
-
-		expect(moveLegacyAppHome({}).move).toBe("moved");
-		const newName = claudeProjectDirName(
-			path.join(paradev(), "worktrees", "app", "main"),
-		);
-		expect(
-			readlinkSync(path.join(home, ".claude-work", "projects", newName)),
-		).toBe(oldName);
-	});
-
-	it("leaves a custom home alone", () => {
-		write(path.join(superset(), "local.db"), "data");
-		const custom = path.join(home, "dev-data");
-
+	it("keeps a custom home", () => {
+		const custom = path.join(home, "elsewhere");
 		expect(moveLegacyAppHome({ SUPERSET_HOME_DIR: custom })).toEqual({
 			homeDir: custom,
 			move: "custom-home",
 		});
-		expect(lstatSync(superset()).isDirectory()).toBe(true);
-	});
-
-	it("never runs under a test runner", () => {
-		write(path.join(superset(), "local.db"), "data");
-
-		expect(moveLegacyAppHome({ NODE_ENV: "test" }).move).toBe("test-runner");
-		expect(lstatSync(superset()).isDirectory()).toBe(true);
 	});
 });
 
