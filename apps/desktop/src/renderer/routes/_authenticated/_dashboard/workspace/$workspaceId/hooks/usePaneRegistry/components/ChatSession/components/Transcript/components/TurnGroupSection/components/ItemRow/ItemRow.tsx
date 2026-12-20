@@ -1,7 +1,10 @@
 import type { AvailableCommand, Decision, Item } from "@superset/chat/protocol";
 import { isKnownItem } from "@superset/chat/protocol";
 import { memo } from "react";
+// ANVIL: training run cards in the transcript
+import { AnvilRunCard } from "renderer/routes/_authenticated/_dashboard/components/AnvilRunCard";
 import type { ChatForkTarget } from "../../../../../../types";
+import { anvilRunCall } from "../../../../utils/anvilRunCall";
 import { pluginConnectCall } from "../../../../utils/pluginConnectCall";
 import { rowKindForItem } from "../../../../utils/rowKind";
 import { isNestedTool, subagentLines } from "../../../../utils/subagentLines";
@@ -85,6 +88,18 @@ export const ItemRow = memo(function ItemRow({
 							call={connectCall}
 							fallback={<ToolCallRow item={item} />}
 						/>
+					</RailStep>
+				);
+			}
+			// ANVIL: a training run command shows its run under the call
+			const anvilRun = anvilRunCall(item);
+			if (anvilRun) {
+				return (
+					<RailStep>
+						<div className="flex min-w-0 flex-col gap-1.5">
+							<ToolCallRow item={item} />
+							<AnvilRunCard runId={anvilRun.runId} />
+						</div>
 					</RailStep>
 				);
 			}

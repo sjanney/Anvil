@@ -12,6 +12,8 @@ import { RunDetails } from "./components/RunDetails";
 
 export const Route = createFileRoute("/_authenticated/_dashboard/training/")({
 	component: TrainingPage,
+	validateSearch: (search: Record<string, unknown>): { run?: string } =>
+		typeof search.run === "string" ? { run: search.run } : {},
 });
 
 const exampleSpec = JSON.stringify(
@@ -35,7 +37,8 @@ function TrainingPage() {
 	const key = ["anvil-training", activeHostUrl];
 	const [projectId, setProjectId] = useState("");
 	const [spec, setSpec] = useState("");
-	const [selected, setSelected] = useState<string>();
+	const { run: linkedRun } = Route.useSearch();
+	const [selected, setSelected] = useState<string | undefined>(linkedRun);
 	const [invalid, setInvalid] = useState(false);
 	const projects = useQuery({
 		queryKey: [...key, "projects"],

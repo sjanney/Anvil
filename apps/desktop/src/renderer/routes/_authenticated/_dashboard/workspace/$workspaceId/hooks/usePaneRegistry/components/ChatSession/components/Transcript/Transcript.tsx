@@ -53,6 +53,7 @@ import { ChatImageGalleryProvider } from "./providers/ChatImageGalleryProvider";
 import { useNestedItems } from "./providers/NestedItemsProvider";
 import { TranscriptHarnessProvider } from "./providers/TranscriptHarnessProvider";
 import { useTranscriptPlugins } from "./providers/TranscriptPluginsProvider";
+import { anvilRunCall } from "./utils/anvilRunCall";
 import { copySourceText } from "./utils/copySourceText";
 import { galleryImages } from "./utils/galleryImages";
 import { pluginConnectCall } from "./utils/pluginConnectCall";
@@ -242,7 +243,9 @@ export function Transcript({
 					commandsInApprovals,
 					(tool) =>
 						subagentLines(tool, childrenByParent.get(tool.id)) !== null ||
-						pluginConnectCall(tool) !== null,
+						pluginConnectCall(tool) !== null ||
+						// ANVIL: keep training run cards out of collapsed tool groups
+						anvilRunCall(tool) !== null,
 				),
 			),
 		[
