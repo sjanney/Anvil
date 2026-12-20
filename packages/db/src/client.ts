@@ -2,6 +2,8 @@ import { neon, Pool, type PoolClient } from "@neondatabase/serverless";
 import { config } from "dotenv";
 import { drizzle } from "drizzle-orm/neon-http";
 import { drizzle as drizzleWs } from "drizzle-orm/neon-serverless";
+import { drizzle as drizzlePglite } from "drizzle-orm/pglite";
+import { anvilPgliteDir, getAnvilPglite } from "./anvil-pglite";
 
 import { env } from "./env";
 import { configureLocalProxy, isLocalProxy } from "./local-proxy";
@@ -15,11 +17,23 @@ if (isLocalProxy(env.DATABASE_URL)) {
 
 const sql = neon(env.DATABASE_URL);
 
-export const db = drizzle({
-	client: sql,
-	schema,
-	casing: "snake_case",
-});
+// ANVIL: local mode keeps the database in an embedded PGlite instead of Neon.
+const pgliteDir = anvilPgliteDir();
+const pgliteDb = pgliteDir
+	? drizzlePglite({
+			client: getAnvilPglite(pgliteDir),
+			schema,
+			casing: "snake_case",
+		})
+	: null;
+
+export const db =
+	(pgliteDb as unknown as ReturnType<typeof drizzleNeonHttp>) ??
+	drizzleNeonHttp();
+
+function drizzleNeonHttp() {
+	return drizzle({ client: sql, schema, casing: "snake_case" });
+}
 
 const pool = new Pool({ connectionString: env.DATABASE_URL });
 
@@ -36,8 +50,9 @@ pool.on("connect", (client: PoolClient) =>
 	client.on("error", logConnectionError),
 );
 
-export const dbWs = drizzleWs({
-	client: pool,
-	schema,
-	casing: "snake_case",
-});
+export const dbWs =
+	(pgliteDb as unknown as ReturnType<typeof drizzleNeonWs>) ?? drizzleNeonWs();
+
+function drizzleNeonWs() {
+	return drizzleWs({ client: pool, schema, casing: "snake_case" });
+}

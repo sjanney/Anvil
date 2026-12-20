@@ -8,6 +8,10 @@
 			"types": "./src/index.ts",
 			"default": "./src/index.ts"
 		},
+		"./anvil-pglite": {
+			"types": "./src/anvil-pglite/index.ts",
+			"default": "./src/anvil-pglite/index.ts"
+		},
 		"./client": {
 			"types": "./src/client.ts",
 			"default": "./src/client.ts"
@@ -62,6 +66,7 @@
 		"typecheck": "tsc --noEmit --emitDeclarationOnly false"
 	},
 	"dependencies": {
+		"@electric-sql/pglite": "0.5.16",
 		"@neondatabase/serverless": "1.0.2",
 		"@superset/shared": "workspace:*",
 		"@t3-oss/env-core": "0.13.11",
@@ -70,7 +75,6 @@
 		"zod": "4.6.6"
 	},
 	"devDependencies": {
-		"@electric-sql/pglite": "0.5.16",
 		"@superset/typescript": "workspace:*",
 		"@types/node": "24.12.0",
 		"bun-types": "1.4.3",
