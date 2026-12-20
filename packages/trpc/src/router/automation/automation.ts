@@ -1,5 +1,3 @@
-import { billingUsesAutumn } from "@superset/auth/autumn";
-import { organizationPlanFromAutumn } from "@superset/auth/billing";
 import { db, dbWs } from "@superset/db/client";
 import {
 	automationEvents,
@@ -14,9 +12,9 @@ import {
 import { escapeLikePattern } from "@superset/db/utils";
 import type { DraftTrigger } from "@superset/shared/automation-triggers";
 import {
+	ANVIL_ORGANIZATION_PLAN,
 	AUTOMATIONS_REQUIRED_PLAN,
 	planAllowsAutomations,
-	planTierFromSubscription,
 } from "@superset/shared/billing";
 import {
 	CLOUD_AGENT_PROMPT_MAX_LENGTH,
@@ -118,11 +116,9 @@ import { generateWebhookToken, hashWebhookToken } from "./webhookSecret";
 async function requireAutomationsPlan(
 	ctx: Parameters<typeof requireActiveOrgMembershipWithSubscription>[0],
 ): Promise<string> {
-	const { organizationId, subscription } =
+	const { organizationId } =
 		await requireActiveOrgMembershipWithSubscription(ctx);
-	const plan = billingUsesAutumn
-		? await organizationPlanFromAutumn(organizationId)
-		: planTierFromSubscription(subscription);
+	const plan = ANVIL_ORGANIZATION_PLAN; // ANVIL: every organization is on the Pro plan.
 	if (!planAllowsAutomations(plan)) {
 		throw planRequiredError({
 			message: "Automations require the Pro plan.",

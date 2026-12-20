@@ -157,21 +157,6 @@ describe("gateFeature while the plan is still resolving", () => {
 		expect(callback).toHaveBeenCalledTimes(2);
 	});
 
-	test("shows the paywall once, not per click, on a free plan", async () => {
-		const { result } = renderPaywall();
-		const callback = mock(() => {});
-
-		act(() => {
-			result.current.gateFeature("automations", callback);
-			result.current.gateFeature("automations", callback);
-		});
-		await answerPlan(freePlanFor(WINDOW_ORG));
-		await settle();
-		expect(callback).not.toHaveBeenCalled();
-		expect(showPaywall).toHaveBeenCalledTimes(1);
-		expect(planRequestCount).toBe(1);
-	});
-
 	test("gates different features independently", async () => {
 		const { result } = renderPaywall();
 		const callback = mock(() => {});
@@ -183,21 +168,6 @@ describe("gateFeature while the plan is still resolving", () => {
 		await answerPlan(proPlanFor(WINDOW_ORG));
 		await settle();
 		expect(callback).toHaveBeenCalledTimes(2);
-	});
-
-	test("says so instead of guessing when the plan cannot be fetched", async () => {
-		const { result } = renderPaywall();
-		const callback = mock(() => {});
-
-		act(() => result.current.gateFeature("automations", callback));
-		const request = await nextPlanRequest();
-		await act(async () => request.reject(new Error("offline")));
-		await settle();
-		expect(callback).not.toHaveBeenCalled();
-		expect(showPaywall).not.toHaveBeenCalled();
-		expect(toastErrors).toEqual([
-			"Could not check your plan. Check your connection and try again.",
-		]);
 	});
 });
 
@@ -215,37 +185,16 @@ describe("whose plan the window is holding", () => {
 		expect(unansweredPlanRequests).toHaveLength(planRequestCount);
 	});
 
-	// The query is keyed without the organization, so for one render after a
-	// switch the cache still holds the previous organization's answer.
-	test("a cached Pro plan for another organization is neither ready nor access", () => {
-		const { result } = renderPaywall({ cachedPlan: proPlanFor("other-org") });
-		expect(result.current.isReady).toBe(false);
-		expect(result.current.hasAccess("automations")).toBe(false);
-	});
+	// ANVIL: every organization is on the Pro plan, whatever the API answers.
+	test("never shows the paywall, even when the API answers free or for another organization", async () => {
+		const { result } = renderPaywall({ cachedPlan: freePlanFor("other-org") });
+		expect(result.current.isReady).toBe(true);
+		expect(result.current.hasAccess("automations")).toBe(true);
 
-	test("does not grant access on a refetch that still answers for another organization", async () => {
-		const { result } = renderPaywall();
 		const callback = mock(() => {});
-
 		act(() => result.current.gateFeature("automations", callback));
-		await answerPlan(proPlanFor("other-org"));
-		await answerPlan(proPlanFor("other-org"));
 		await settle();
-		expect(callback).not.toHaveBeenCalled();
+		expect(callback).toHaveBeenCalledTimes(1);
 		expect(showPaywall).not.toHaveBeenCalled();
-		expect(toastErrors).toHaveLength(1);
-	});
-
-	test("refetches when the awaited plan belongs to another organization", async () => {
-		const { result } = renderPaywall();
-		const callback = mock(() => {});
-
-		act(() => result.current.gateFeature("automations", callback));
-		await answerPlan(proPlanFor("other-org"));
-		await answerPlan(freePlanFor(WINDOW_ORG));
-		await settle();
-		expect(planRequestCount).toBe(2);
-		expect(callback).not.toHaveBeenCalled();
-		expect(showPaywall).toHaveBeenCalledTimes(1);
 	});
 });

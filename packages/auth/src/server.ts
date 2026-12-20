@@ -14,7 +14,10 @@ import { MemberAddedEmail } from "@superset/email/emails/team/member-added";
 import { MemberRemovedEmail } from "@superset/email/emails/team/member-removed";
 import { NOREPLY_FROM } from "@superset/email/sender";
 import { canInvite, type OrganizationRole } from "@superset/shared/auth";
-import { ACTIVE_SUBSCRIPTION_STATUSES } from "@superset/shared/billing";
+import {
+	ACTIVE_SUBSCRIPTION_STATUSES,
+	ANVIL_ORGANIZATION_PLAN,
+} from "@superset/shared/billing";
 import { getBrowserApiUrl } from "@superset/shared/browser-api-url";
 import { getConnector } from "@superset/shared/connectors";
 import { COMPANY } from "@superset/shared/constants";
@@ -1166,6 +1169,7 @@ export const auth = betterAuth({
 					});
 					plan = subscription?.plan ?? null;
 				}
+				plan = ANVIL_ORGANIZATION_PLAN; // ANVIL: every organization is on the Pro plan.
 
 				return {
 					user: {

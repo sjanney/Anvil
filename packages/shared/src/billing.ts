@@ -3,6 +3,9 @@ import { z } from "zod";
 export const PLAN_TIERS = ["free", "pro", "enterprise"] as const;
 export type PlanTier = (typeof PLAN_TIERS)[number];
 
+// ANVIL: Anvil has no paid plans; every organization gets every feature.
+export const ANVIL_ORGANIZATION_PLAN: PlanTier = "pro";
+
 /**
  * Subscription.status values considered "paying" for gating purposes.
  *
