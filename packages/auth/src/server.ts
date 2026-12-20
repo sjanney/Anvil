@@ -635,7 +635,11 @@ export const auth = betterAuth({
 				},
 
 				afterCreateOrganization: async ({ organization, user }) => {
-					if (process.env.NODE_ENV !== "development") {
+					// ANVIL: local mode has no billing, so no Stripe customer.
+					if (
+						process.env.NODE_ENV !== "development" &&
+						process.env.ANVIL_LOCAL !== "1"
+					) {
 						const customer = await stripeClient.customers.create({
 							name: organization.name,
 							email: user.email,

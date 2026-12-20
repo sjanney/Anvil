@@ -43,6 +43,12 @@ export async function callRouter<T>(
 	path: string,
 	init: { method?: string; body?: unknown } = {},
 ): Promise<T> {
+	if (process.env.ANVIL_LOCAL === "1") {
+		throw new TRPCError({
+			code: "SERVICE_UNAVAILABLE",
+			message: "Managed agent accounts are unavailable in local mode.",
+		});
+	}
 	const send = async () => {
 		const headers: Record<string, string> = {
 			...(await caller.apiAuth?.getHeaders()),

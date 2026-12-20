@@ -44,7 +44,9 @@ import {
 } from "shared/constants";
 import { sweepDevAppProfiles } from "./dev-app-profile-sweep";
 import { registerTelemetryIpc } from "./lib/analytics";
+import { installAnvilLocalSession } from "./lib/anvil-local-session";
 import { getAppDisplayName } from "./lib/app-display-name";
+import { SUPERSET_HOME_DIR } from "./lib/app-environment";
 import { initAppState } from "./lib/app-state";
 import {
 	isInstallingUpdate,
@@ -122,13 +124,15 @@ void serializePluginChange(() =>
 
 // Keep the readable dock label separate from the stable storage identity.
 if (IS_DEV) {
-	const profilePath = path.join(
-		app.getPath("appData"),
-		workspaceDevAppProfileDirName({
-			workspaceId: process.env.SUPERSET_WORKSPACE_ID,
-			appPath: app.getAppPath(),
-		}),
-	);
+	const profilePath = process.env.ANVIL_LOCAL_DESKTOP_SESSION
+		? path.join(SUPERSET_HOME_DIR, "profile")
+		: path.join(
+				app.getPath("appData"),
+				workspaceDevAppProfileDirName({
+					workspaceId: process.env.SUPERSET_WORKSPACE_ID,
+					appPath: app.getAppPath(),
+				}),
+			);
 	mkdirSync(profilePath, { recursive: true });
 	app.setPath("userData", profilePath);
 	app.setPath("sessionData", profilePath);
@@ -622,6 +626,21 @@ if (!gotTheLock) {
 		}
 		downloadManager.start();
 		allowRendererToReachDeviceHub(APP_PARTITION);
+
+		const localSessionFile = process.env.ANVIL_LOCAL_DESKTOP_SESSION;
+		if (IS_DEV && localSessionFile) {
+			delete process.env.ANVIL_LOCAL_DESKTOP_SESSION;
+			try {
+				await installAnvilLocalSession(localSessionFile);
+			} catch (error) {
+				console.error(
+					"[anvil-local] Could not load the desktop session:",
+					error instanceof Error ? error.name : "UnknownError",
+				);
+				app.exit(1);
+				return;
+			}
+		}
 
 		const hostServiceCoordinator = getHostServiceCoordinator();
 		hostServiceCoordinator.setConfigProvider(async () => {

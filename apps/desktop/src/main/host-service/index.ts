@@ -129,10 +129,12 @@ async function main(): Promise<void> {
 			},
 		});
 	disposeRef.current = dispose;
-	startRouterAccountSync({
-		apiAuth: authProvider,
-		organizationId: env.ORGANIZATION_ID,
-	});
+	if (process.env.ANVIL_LOCAL !== "1") {
+		startRouterAccountSync({
+			apiAuth: authProvider,
+			organizationId: env.ORGANIZATION_ID,
+		});
+	}
 	recordUnfinishedChatsRef.current = recordUnfinishedChats;
 
 	const startedAt = Date.now();

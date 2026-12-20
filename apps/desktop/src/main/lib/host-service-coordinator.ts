@@ -1149,8 +1149,9 @@ export class HostServiceCoordinator extends EventEmitter {
 		// so the child definitely doesn't see a relay URL when disabled. This is
 		// only the child's fallback; it asks the API for the relay once
 		// authenticated.
+		if (process.env.ANVIL_LOCAL === "1") childEnv.ANVIL_LOCAL = "1";
 		const effectiveRelayUrl = mainEnv.RELAY_URL;
-		if (exposeViaRelay && effectiveRelayUrl) {
+		if (exposeViaRelay && effectiveRelayUrl && childEnv.ANVIL_LOCAL !== "1") {
 			childEnv.RELAY_URL = effectiveRelayUrl;
 		} else {
 			delete childEnv.RELAY_URL;

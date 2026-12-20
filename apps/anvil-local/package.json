@@ -1,0 +1,25 @@
+{
+	"name": "@anvil/local",
+	"version": "0.1.0",
+	"private": true,
+	"type": "module",
+	"description": "Anvil's local backend: the Paradev API on an embedded PGlite, with no accounts",
+	"scripts": {
+		"start": "bun src/main.ts",
+		"test": "bun test src",
+		"typecheck": "tsc --noEmit --emitDeclarationOnly false"
+	},
+	"dependencies": {
+		"@superset/auth": "workspace:*",
+		"@superset/db": "workspace:*",
+		"@superset/shared": "workspace:*",
+		"drizzle-orm": "0.45.2",
+		"proper-lockfile": "4.1.2"
+	},
+	"devDependencies": {
+		"@superset/typescript": "workspace:*",
+		"@types/bun": "1.4.3",
+		"@types/proper-lockfile": "4.1.4",
+		"typescript": "7.0.2"
+	}
+}

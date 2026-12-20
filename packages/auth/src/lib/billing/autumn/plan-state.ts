@@ -1,4 +1,8 @@
-import type { MachineSize, PlanTier } from "@superset/shared/billing";
+import {
+	ANVIL_ORGANIZATION_PLAN,
+	type MachineSize,
+	type PlanTier,
+} from "@superset/shared/billing";
 import { AutumnError } from "autumn-js";
 import { billingFromCustomer, type OrganizationBilling } from "./billing-state";
 import { seatLicenseFor } from "./catalog";
@@ -39,6 +43,12 @@ const FREE: OrganizationBilling = {
 	environmentLimit: 0,
 	seatLimit: null,
 	scheduledSeatLimit: null,
+};
+
+const LOCAL_BILLING: OrganizationBilling = {
+	...FREE,
+	tier: ANVIL_ORGANIZATION_PLAN,
+	planTier: ANVIL_ORGANIZATION_PLAN,
 };
 
 const memory = new Map<
@@ -118,6 +128,7 @@ async function fetchBilling(
 export async function organizationBilling(
 	organizationId: string,
 ): Promise<OrganizationBilling> {
+	if (process.env.ANVIL_LOCAL === "1") return LOCAL_BILLING;
 	const cached = memory.get(organizationId);
 	if (cached && cached.expiresAt > Date.now()) return cached.value;
 	const shared = await readShared(sharedKey(organizationId));

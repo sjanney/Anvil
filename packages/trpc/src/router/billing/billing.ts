@@ -12,6 +12,7 @@ import { db } from "@superset/db/client";
 import { members, organizations, subscriptions } from "@superset/db/schema";
 import {
 	ACTIVE_SUBSCRIPTION_STATUSES,
+	ANVIL_ORGANIZATION_PLAN,
 	type AutumnCatalogPlan,
 	BOX_GB_MINUTES_FEATURE_ID,
 	isActiveSubscriptionStatus,
@@ -259,6 +260,16 @@ export const billingRouter = {
 			: ("stripe" as const);
 		if (!activeOrgId) {
 			return { ...EMPTY_ACTIVE_PLAN, organizationId: null, billingProvider };
+		}
+
+		if (process.env.ANVIL_LOCAL === "1") {
+			return {
+				...EMPTY_ACTIVE_PLAN,
+				organizationId: activeOrgId,
+				plan: ANVIL_ORGANIZATION_PLAN,
+				planTier: ANVIL_ORGANIZATION_PLAN,
+				billingProvider,
+			};
 		}
 
 		if (billingUsesAutumn) {

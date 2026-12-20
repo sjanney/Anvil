@@ -3,6 +3,14 @@
 > It is a fork of [Paradev](https://github.com/paradevai/paradev) (MIT) and keeps everything Paradev does.
 > Anvil docs: [`docs/anvil/`](docs/anvil/). The Paradev README follows.
 
+To run Anvil locally from a checkout, install the workspace dependencies with
+`bun install --frozen-lockfile`, then run `bun run dev:anvil`. The desktop opens
+a local Pro organization automatically. The API listens on `127.0.0.1:4791`
+and stores its embedded database and desktop data in `~/.anvil/local`.
+Set `ANVIL_LOCAL_PORT` or `ANVIL_LOCAL_DATA_DIR` to use a different port or data
+directory. The launcher supports source builds. Hosted features such as cloud
+workspaces, managed agent accounts, and mobile access require a hosted backend.
+
 <div align="center">
 
 <a href="https://paradev.com"><img width="100%" alt="Paradev: run many coding agents in parallel. The Paradev desktop app with a sidebar of agent sessions grouped by project, and Claude Code finishing one task while other agents work." src="apps/marketing/public/images/readme/banner.gif" /></a>

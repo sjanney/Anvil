@@ -17,8 +17,14 @@ import {
 	linguiMacroPlugin,
 } from "./vite/helpers";
 
-// override: true ensures .env values take precedence over inherited env vars
-config({ path: resolve(__dirname, "../../.env"), override: true, quiet: true });
+const anvilLocal = Boolean(process.env.ANVIL_LOCAL_DESKTOP_SESSION);
+if (!anvilLocal) {
+	config({
+		path: resolve(__dirname, "../../.env"),
+		override: true,
+		quiet: true,
+	});
+}
 
 const DEV_SERVER_PORT = Number(process.env.DESKTOP_VITE_PORT);
 
@@ -240,7 +246,7 @@ export default defineConfig({
 
 		server: {
 			port: DEV_SERVER_PORT,
-			strictPort: false,
+			strictPort: anvilLocal,
 		},
 
 		plugins: [

@@ -21,7 +21,7 @@ export async function firstRouterAccountAt(
 	fetchImpl: typeof fetch = fetch,
 ): Promise<Date | null> {
 	const authorization = headers.get("authorization");
-	if (!authorization) return null;
+	if (!authorization || process.env.ANVIL_LOCAL === "1") return null;
 	try {
 		const response = await fetchImpl(`${AGENT_ROUTER_URL}/v1/accounts`, {
 			headers: {
