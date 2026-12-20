@@ -8,10 +8,12 @@ import {
 } from "@superset/ui/dropdown-menu";
 import { Tooltip, TooltipContent, TooltipTrigger } from "@superset/ui/tooltip";
 import { cn } from "@superset/ui/utils";
+import { Link } from "@tanstack/react-router";
 import { useFeatureFlagEnabled } from "posthog-js/react";
 import { GoGitPullRequest } from "react-icons/go";
 import { HiOutlineClipboardDocumentList } from "react-icons/hi2";
 import {
+	LuActivity,
 	LuClock,
 	LuFileText,
 	LuPlus,
@@ -155,6 +157,22 @@ export function DashboardSidebarHeader({
 						</TooltipTrigger>
 						<TooltipContent side="right">
 							<Trans>Workspaces</Trans>
+						</TooltipContent>
+					</Tooltip>
+
+					<Tooltip delayDuration={300}>
+						<TooltipTrigger asChild>
+							<Link
+								to="/training"
+								aria-label={t`Training runs`}
+								className="flex size-7 items-center justify-center rounded-md text-muted-foreground hover:bg-fill-hover"
+								activeProps={{ className: "bg-fill-selected" }}
+							>
+								<LuActivity className="size-3.5" />
+							</Link>
+						</TooltipTrigger>
+						<TooltipContent side="right">
+							<Trans>Training runs</Trans>
 						</TooltipContent>
 					</Tooltip>
 

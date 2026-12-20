@@ -1,4 +1,4 @@
-import { join } from "node:path";
+import { dirname, join } from "node:path";
 import { createNodeWebSocket } from "@hono/node-ws";
 import { trpcServer } from "@hono/trpc-server";
 import { Octokit } from "@octokit/rest";
@@ -39,6 +39,7 @@ import {
 import type { ApiAuthProvider } from "./providers/auth";
 import type { HostAuthProvider } from "./providers/host-auth";
 import { AgentJobRunner } from "./runtime/agent-jobs";
+import { AnvilRuns } from "./runtime/anvil-runs";
 import {
 	ARCHIVED_WORKSPACE_CLEANUP_TICK_MS,
 	getArchivedWorkspaceRetentionHours,
@@ -346,8 +347,14 @@ export function createApp(options: CreateAppOptions): CreateAppResult {
 		runtime: () => chatV3.existingRuntime(),
 		api,
 	});
+	const anvilRuns =
+		process.env.SUPERSET_HOST_RUN_MODE === "sandbox" ||
+		process.platform === "win32"
+			? undefined
+			: new AnvilRuns(db, join(dirname(config.dbPath), "anvil-runs"));
 	const runtime = {
 		agentJobs,
+		anvilRuns,
 		filesystem,
 		pullRequests: pullRequestRuntime,
 		pageWatch,
@@ -669,6 +676,7 @@ export function createApp(options: CreateAppOptions): CreateAppResult {
 
 	const ownsDb = options.db === undefined;
 	const dispose = async (): Promise<void> => {
+		await anvilRuns?.stop();
 		stopChatSync?.();
 		agentJobs.stopAll();
 		if (projectPurgeTimer) clearInterval(projectPurgeTimer);

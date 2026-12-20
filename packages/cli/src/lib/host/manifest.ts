@@ -22,12 +22,15 @@ export interface HostServiceManifest {
 	organizationId: string;
 }
 
-function manifestDir(organizationId: string): string {
-	return join(resolveAppHomeDir(), "host", organizationId);
+function manifestDir(
+	organizationId: string,
+	appHome = resolveAppHomeDir(),
+): string {
+	return join(appHome, "host", organizationId);
 }
 
-function manifestPath(organizationId: string): string {
-	return join(manifestDir(organizationId), "manifest.json");
+function manifestPath(organizationId: string, appHome?: string): string {
+	return join(manifestDir(organizationId, appHome), "manifest.json");
 }
 
 export function ensureManifestDir(organizationId: string): string {
@@ -51,8 +54,9 @@ export function writeManifest(manifest: HostServiceManifest): void {
 
 export function readManifest(
 	organizationId: string,
+	appHome?: string,
 ): HostServiceManifest | null {
-	const path = manifestPath(organizationId);
+	const path = manifestPath(organizationId, appHome);
 	if (!existsSync(path)) return null;
 	try {
 		return JSON.parse(readFileSync(path, "utf-8")) as HostServiceManifest;

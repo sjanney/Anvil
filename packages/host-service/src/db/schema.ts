@@ -1,3 +1,4 @@
+import { type RunSpec, runStatuses } from "@anvil/core";
 import type {
 	AgentDefinitionId,
 	AgentIdentityId,
@@ -443,3 +444,24 @@ export const mobileLastDevices = sqliteTable("mobile_last_devices", {
 	deviceKey: text("device_key").notNull(),
 	pickedAt: integer("picked_at").notNull(),
 });
+
+export const anvilTrainingRuns = sqliteTable(
+	"anvil_training_runs",
+	{
+		id: text().primaryKey(),
+		projectId: text("project_id").notNull(),
+		spec: text({ mode: "json" }).$type<RunSpec>().notNull(),
+		status: text({ enum: runStatuses }).notNull(),
+		createdAt: integer("created_at").notNull(),
+		startedAt: integer("started_at"),
+		finishedAt: integer("finished_at"),
+		exitCode: integer("exit_code"),
+		logTail: text("log_tail").notNull().default(""),
+		logTruncated: integer("log_truncated", { mode: "boolean" })
+			.notNull()
+			.default(false),
+	},
+	(table) => [
+		index("anvil_training_runs_created_idx").on(table.createdAt, table.id),
+	],
+);

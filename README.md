@@ -10,6 +10,7 @@ and stores its embedded database and desktop data in `~/.anvil/local`.
 Set `ANVIL_LOCAL_PORT` or `ANVIL_LOCAL_DATA_DIR` to use a different port or data
 directory. The launcher supports source builds. Hosted features such as cloud
 workspaces, managed agent accounts, and mobile access require a hosted backend.
+See the [training quickstart](docs/anvil/training.md) to run the example model.
 
 <div align="center">
 

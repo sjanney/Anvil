@@ -9,6 +9,7 @@ import type { EventBus } from "./events";
 import type { PageWatchManager } from "./page-watch/index.ts";
 import type { ApiAuthProvider } from "./providers/auth/types";
 import type { AgentJobRunner } from "./runtime/agent-jobs";
+import type { AnvilRuns } from "./runtime/anvil-runs";
 import type { WorkspaceFilesystemManager } from "./runtime/filesystem";
 import type { GitCredentialProvider, GitFactory } from "./runtime/git";
 import type { PullRequestRuntimeManager } from "./runtime/pull-requests";
@@ -30,6 +31,7 @@ export interface HostServiceRuntime {
 		keepPaused(): void;
 	};
 	agentJobs?: AgentJobRunner;
+	anvilRuns?: AnvilRuns;
 }
 
 export interface HostServiceContext {

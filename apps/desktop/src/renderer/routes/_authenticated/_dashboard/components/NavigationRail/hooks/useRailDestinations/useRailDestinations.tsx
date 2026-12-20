@@ -2,6 +2,7 @@ import { useLingui } from "@lingui/react/macro";
 import { FEATURE_FLAGS } from "@superset/shared/constants";
 import { useFeatureFlagEnabled } from "posthog-js/react";
 import type { ComponentType } from "react";
+import { LuActivity } from "react-icons/lu";
 import { PiChatsCircle, PiClockClockwise } from "react-icons/pi";
 import { TbGitPullRequest, TbNote, TbStack2 } from "react-icons/tb";
 import { VscExtensions } from "react-icons/vsc";
@@ -55,6 +56,13 @@ export function useRailDestinations(
 			icon: TbStack2,
 			isActive: navigation.isWorkspacesOpen,
 			onClick: navigation.openWorkspaces,
+		},
+		{
+			id: "training",
+			label: t`Training runs`,
+			icon: LuActivity,
+			isActive: navigation.isTrainingOpen,
+			onClick: navigation.openTraining,
 		},
 		{
 			id: "chat",

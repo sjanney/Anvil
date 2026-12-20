@@ -3,6 +3,7 @@ import { agentJobsRouter } from "./agent-jobs";
 import { agentRouterRouter } from "./agent-router";
 import { agentToolingRouter } from "./agent-tooling";
 import { agentsRouter } from "./agents";
+import { anvilRunsRouter } from "./anvil-runs";
 import { attachmentsRouter } from "./attachments";
 import { browserRouter } from "./browser/browser";
 import { configRouter } from "./config";
@@ -37,6 +38,7 @@ import { workspacesRouter } from "./workspaces";
 export const appRouter = router({
 	agents: agentsRouter,
 	agentJobs: agentJobsRouter,
+	anvilRuns: anvilRunsRouter,
 	agentRouter: agentRouterRouter,
 	sessions: sessionsRouter,
 	agentTooling: agentToolingRouter,

@@ -54,6 +54,52 @@ export interface ResolveHostTargetOptions {
 	fetchImpl?: typeof fetch;
 }
 
+export function resolveLocalHostTarget(
+	organizationId: string,
+	userId?: string | null,
+	appHome?: string,
+): ResolvedHostTarget {
+	const localHostId = getHostId();
+	const manifest = readManifest(organizationId, appHome);
+	if (!manifest) {
+		throw new CLIError(
+			"Host service for this machine isn't running",
+			"Run: paradev start",
+		);
+	}
+	if (!isProcessAlive(manifest.pid)) {
+		throw new CLIError(
+			"Host service manifest is stale (recorded PID is dead)",
+			"Run: paradev start",
+		);
+	}
+	return {
+		kind: "local",
+		hostId: localHostId,
+		client: createTRPCClient<HostServiceRouter>({
+			links: [
+				httpBatchLink({
+					url: `${manifest.endpoint}/trpc`,
+					maxURLLength: HOST_MAX_URL_LENGTH,
+					transformer: SuperJSON,
+					headers: {
+						Authorization: `Bearer ${manifest.authToken}`,
+						"x-superset-client-machine-id": localHostId,
+						[SUPERSET_LAUNCH_SOURCE_HEADER]: "cli",
+						// Names the user to the local host so it can stamp
+						// createdByUserId; the relay does this for remote hosts.
+						...(userId ? { [SUPERSET_USER_ID_HEADER]: userId } : {}),
+					},
+				}),
+			],
+		}),
+		ws: {
+			baseWsUrl: manifest.endpoint.replace(/^http/, "ws"),
+			token: manifest.authToken,
+		},
+	};
+}
+
 export async function resolveHostTarget(
 	options: ResolveHostTargetOptions,
 ): Promise<ResolvedHostTarget> {
@@ -62,44 +108,7 @@ export async function resolveHostTarget(
 	const userId = readJwtSubject(options.userJwt);
 
 	if (targetHostId === localHostId) {
-		const manifest = readManifest(options.organizationId);
-		if (!manifest) {
-			throw new CLIError(
-				"Host service for this machine isn't running",
-				"Run: paradev start",
-			);
-		}
-		if (!isProcessAlive(manifest.pid)) {
-			throw new CLIError(
-				"Host service manifest is stale (recorded PID is dead)",
-				"Run: paradev start",
-			);
-		}
-		return {
-			kind: "local",
-			hostId: localHostId,
-			client: createTRPCClient<HostServiceRouter>({
-				links: [
-					httpBatchLink({
-						url: `${manifest.endpoint}/trpc`,
-						maxURLLength: HOST_MAX_URL_LENGTH,
-						transformer: SuperJSON,
-						headers: {
-							Authorization: `Bearer ${manifest.authToken}`,
-							"x-superset-client-machine-id": localHostId,
-							[SUPERSET_LAUNCH_SOURCE_HEADER]: "cli",
-							// Names the user to the local host so it can stamp
-							// createdByUserId; the relay does this for remote hosts.
-							...(userId ? { [SUPERSET_USER_ID_HEADER]: userId } : {}),
-						},
-					}),
-				],
-			}),
-			ws: {
-				baseWsUrl: manifest.endpoint.replace(/^http/, "ws"),
-				token: manifest.authToken,
-			},
-		};
+		return resolveLocalHostTarget(options.organizationId, userId);
 	}
 
 	if (targetHostId.toLowerCase() === CLOUD_HOST_ID) {
