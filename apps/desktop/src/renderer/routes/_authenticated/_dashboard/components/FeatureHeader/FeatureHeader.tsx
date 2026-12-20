@@ -18,7 +18,8 @@ import {
 
 interface FeatureHeaderProps {
 	title: ReactNode;
-	docsUrl: string;
+	// ANVIL: optional, for pages with no hosted docs
+	docsUrl?: string;
 	onCreate: () => void;
 	isCreating: boolean;
 	showCreate?: boolean;
@@ -44,28 +45,30 @@ export function FeatureHeader({
 		<div className="flex flex-wrap items-center justify-between gap-3">
 			<div className="flex items-center gap-1.5">
 				<h1 className="font-semibold text-xl tracking-tight">{title}</h1>
-				<Tooltip>
-					<TooltipTrigger asChild>
-						<Button
-							asChild
-							variant="ghost"
-							size="icon-xs"
-							className="text-muted-foreground/60 hover:text-foreground"
-						>
-							<a
-								href={docsUrl}
-								target="_blank"
-								rel="noopener noreferrer"
-								aria-label={t({ message: "Documentation" })}
+				{docsUrl && (
+					<Tooltip>
+						<TooltipTrigger asChild>
+							<Button
+								asChild
+								variant="ghost"
+								size="icon-xs"
+								className="text-muted-foreground/60 hover:text-foreground"
 							>
-								<LuCircleHelp className="size-3.5" />
-							</a>
-						</Button>
-					</TooltipTrigger>
-					<TooltipContent>
-						<Trans>Documentation</Trans>
-					</TooltipContent>
-				</Tooltip>
+								<a
+									href={docsUrl}
+									target="_blank"
+									rel="noopener noreferrer"
+									aria-label={t({ message: "Documentation" })}
+								>
+									<LuCircleHelp className="size-3.5" />
+								</a>
+							</Button>
+						</TooltipTrigger>
+						<TooltipContent>
+							<Trans>Documentation</Trans>
+						</TooltipContent>
+					</Tooltip>
+				)}
 			</div>
 			{showCreate &&
 				(primaryAction ? (

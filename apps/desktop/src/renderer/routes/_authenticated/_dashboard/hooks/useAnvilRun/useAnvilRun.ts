@@ -30,5 +30,5 @@ export function useAnvilRun(runId: string) {
 			client?.anvilRuns.cancel.mutate({ id: runId }) ?? Promise.resolve(null),
 		onSuccess: () => cache.invalidateQueries({ queryKey: runsKey }),
 	});
-	return { run: run.data ?? null, cancel };
+	return { run: run.data ?? null, isLoading: run.isPending, cancel };
 }

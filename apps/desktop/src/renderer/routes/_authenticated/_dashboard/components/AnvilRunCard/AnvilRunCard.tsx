@@ -1,7 +1,7 @@
 import { useNavigate } from "@tanstack/react-router";
 import { useNow } from "renderer/hooks/useNow";
+import { useAnvilRun } from "renderer/routes/_authenticated/_dashboard/hooks/useAnvilRun";
 import { AnvilRunCardView } from "./components/AnvilRunCardView";
-import { useAnvilRun } from "./hooks/useAnvilRun";
 
 const CLOCK_TICK_MS = 1000;
 
@@ -24,7 +24,7 @@ export function AnvilRunCard({ runId }: { runId: string }) {
 			onCancel={() => {
 				if (!cancel.isPending) cancel.mutate();
 			}}
-			onOpen={() => navigate({ to: "/training", search: { run: runId } })}
+			onOpen={() => navigate({ to: "/training/$runId", params: { runId } })}
 		/>
 	);
 }

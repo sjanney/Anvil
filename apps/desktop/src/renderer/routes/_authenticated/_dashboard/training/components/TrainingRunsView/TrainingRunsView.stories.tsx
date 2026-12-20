@@ -1,0 +1,91 @@
+import type { Meta, StoryObj } from "@storybook/react-vite";
+import { expect, fn, userEvent, within } from "storybook/test";
+import { NOW, PROJECT_NAMES, RUNS } from "../../fixtures";
+import { TrainingRunsView } from "./TrainingRunsView";
+
+const meta = {
+	component: TrainingRunsView,
+	parameters: { layout: "fullscreen" },
+	decorators: [
+		(Story) => (
+			<div className="fixed inset-0 overflow-auto bg-background">
+				<Story />
+			</div>
+		),
+	],
+	args: {
+		runs: RUNS,
+		projectNames: PROJECT_NAMES,
+		now: NOW,
+		isLoading: false,
+		errorMessage: null,
+		isAskingAgent: false,
+		onRetry: fn(),
+		onOpenRun: fn(),
+		onNewRun: fn(),
+		onAskAgent: fn(),
+	},
+} satisfies Meta<typeof TrainingRunsView>;
+export default meta;
+
+type Story = StoryObj<typeof meta>;
+
+export const WithRuns: Story = {
+	play: async ({ canvasElement, args }) => {
+		const canvas = within(canvasElement);
+		await userEvent.click(
+			canvas.getByRole("button", { name: /TinyStories 15M from scratch/ }),
+		);
+		await expect(args.onOpenRun).toHaveBeenCalledWith(RUNS[2]?.id);
+	},
+};
+
+export const FilteredToFailed: Story = {
+	play: async ({ canvasElement }) => {
+		const canvas = within(canvasElement);
+		await userEvent.click(
+			canvas.getByRole("tab", { name: /Failed or stopped/ }),
+		);
+		await expect(
+			canvas.getByText("Llama 3.2 3B · LoRA on support tickets"),
+		).toBeVisible();
+		await expect(
+			canvas.queryByText("TinyStories 15M from scratch"),
+		).not.toBeInTheDocument();
+	},
+};
+
+export const SearchWithNoMatch: Story = {
+	play: async ({ canvasElement }) => {
+		const canvas = within(canvasElement);
+		await userEvent.type(
+			canvas.getByRole("textbox", { name: "Search training runs" }),
+			"mistral",
+		);
+		await expect(canvas.getByText("No matching runs")).toBeVisible();
+	},
+};
+
+export const Empty: Story = {
+	args: { runs: [] },
+	play: async ({ canvasElement, args }) => {
+		await userEvent.click(
+			within(canvasElement).getByRole("button", {
+				name: /Fine-tune with LoRA/,
+			}),
+		);
+		await expect(args.onAskAgent).toHaveBeenCalledWith(
+			expect.stringContaining("LoRA"),
+		);
+	},
+};
+
+export const Loading: Story = {
+	args: { isLoading: true },
+};
+
+export const LoadError: Story = {
+	args: {
+		errorMessage: "Training runs require a local macOS or Linux host.",
+	},
+};

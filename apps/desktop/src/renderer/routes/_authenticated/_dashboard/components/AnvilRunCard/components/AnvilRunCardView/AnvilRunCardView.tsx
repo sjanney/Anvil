@@ -2,12 +2,11 @@ import type { RunSpec, RunStatus } from "@anvil/core";
 import { Trans, useLingui } from "@lingui/react/macro";
 import { formatElapsed } from "@superset/i18n/format";
 import { useFormat } from "@superset/i18n/use-format";
-import { SpinningIcon } from "@superset/ui/atoms/SpinningIcon";
-import { Badge } from "@superset/ui/badge";
 import { Button } from "@superset/ui/button";
 import { cn } from "@superset/ui/utils";
-import { ArrowRight, Loader2 } from "lucide-react";
+import { ArrowRight } from "lucide-react";
 import { LuActivity } from "react-icons/lu";
+import { AnvilRunStatusBadge } from "renderer/routes/_authenticated/_dashboard/components/AnvilRunStatusBadge";
 
 const LOG_LINES = 4;
 const MAX_METRICS = 4;
@@ -64,15 +63,6 @@ export function AnvilRunCardView({
 	const metricEntries = Object.entries(metrics ?? {});
 	const shownMetrics = metricEntries.slice(0, MAX_METRICS);
 	const hiddenMetrics = metricEntries.length - shownMetrics.length;
-	const statusLabels: Record<RunStatus, string> = {
-		queued: t({ message: "Queued", context: "training run status" }),
-		running: t({ message: "Running", context: "training run status" }),
-		canceling: t({ message: "Canceling", context: "training run status" }),
-		succeeded: t({ message: "Completed", context: "training run status" }),
-		failed: t({ message: "Failed", context: "training run status" }),
-		canceled: t({ message: "Canceled", context: "training run status" }),
-		interrupted: t({ message: "Stopped", context: "training run status" }),
-	};
 	const elapsed = run.startedAt
 		? formatElapsed(run.startedAt, run.finishedAt ?? now)
 		: null;
@@ -105,25 +95,10 @@ export function AnvilRunCardView({
 						<h3 className="min-w-0 truncate font-medium text-sm">
 							{run.spec.name}
 						</h3>
-						<Badge
-							className={cn(
-								"ml-auto shrink-0",
-								tone === "failed" &&
-									"border-destructive/40 bg-destructive/10 text-destructive",
-							)}
-							variant={
-								run.status === "succeeded"
-									? "success"
-									: tone === "active" || tone === "failed"
-										? "outline"
-										: "secondary"
-							}
-						>
-							{tone === "active" && run.status !== "queued" && (
-								<SpinningIcon className="size-3" icon={Loader2} />
-							)}
-							{statusLabels[run.status]}
-						</Badge>
+						<AnvilRunStatusBadge
+							className="ml-auto shrink-0"
+							status={run.status}
+						/>
 					</div>
 					<p className="flex min-w-0 items-center gap-1.5 text-muted-foreground text-xs">
 						<span className="min-w-0 truncate font-mono" title={command}>
