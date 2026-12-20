@@ -1,5 +1,6 @@
-const NAME: string = "Paradev";
-const FORMER_NAME: string = "Superset";
+// ANVIL: fork brand. Anvil has no former name, so INTRO_NAME is the plain name.
+const NAME: string = "Anvil";
+const FORMER_NAME: string = "Anvil";
 
 function introName(name: string, formerName: string): string {
 	return name === formerName ? name : `${name} (formerly ${formerName})`;

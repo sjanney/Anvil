@@ -33,7 +33,7 @@ describe("root-domain constants", () => {
 			MCP: "https://api.paradev.com/mcp",
 		});
 		expect(COMPANY).toMatchObject({
-			NAME: "Paradev",
+			NAME: "Anvil", // ANVIL
 			DOMAIN: "superset.sh",
 			EMAIL_DOMAIN: "@superset.sh",
 			MARKETING_URL: "https://superset.sh",

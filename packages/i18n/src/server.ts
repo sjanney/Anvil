@@ -2,8 +2,8 @@ import "server-only";
 
 import { type I18n, setupI18n } from "@lingui/core";
 import { setI18n } from "@lingui/react/server";
-import { messages as enMessages } from "../locales/en/messages";
-import { getLocaleMessages } from "./index";
+// ANVIL: the rebranded English catalog.
+import { enMessages, getLocaleMessages } from "./index";
 import { DEFAULT_LOCALE, type SupportedLocale } from "./locales";
 
 // One instance per locale, as in Lingui's Next.js App Router example:

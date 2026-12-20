@@ -1,5 +1,6 @@
 import { i18n } from "@lingui/core";
-import { messages as enMessages } from "../locales/en/messages";
+import { messages as upstreamEnMessages } from "../locales/en/messages";
+import { rebrandMessages } from "./anvil-brand";
 import {
 	DEFAULT_LOCALE,
 	isSupportedLocale,
@@ -9,6 +10,8 @@ import {
 } from "./locales";
 
 export { i18n };
+// ANVIL: every catalog goes through rebrandMessages.
+export const enMessages = rebrandMessages(upstreamEnMessages);
 export * from "./locales";
 
 // English is bundled: it is the fallback for any message a translation is
@@ -90,7 +93,7 @@ export function inferLocaleWithSource(): {
 /** Returns a request's catalog without changing the active global locale. */
 export async function getLocaleMessages(locale: SupportedLocale) {
 	const load = CATALOGS[locale];
-	return load ? (await load()).messages : enMessages;
+	return load ? rebrandMessages((await load()).messages) : enMessages;
 }
 
 /** Loads a catalog without activating it. Resolves immediately if cached. */
