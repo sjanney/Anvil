@@ -8,6 +8,8 @@ import { createFileRoute } from "@tanstack/react-router";
 import { type FormEvent, useState } from "react";
 import { getHostServiceClientByUrl } from "renderer/lib/host-service-client";
 import { useLocalHostService } from "renderer/routes/_authenticated/providers/LocalHostServiceProvider";
+import { RunActivity } from "./components/RunActivity";
+import { RunComparison } from "./components/RunComparison";
 import { RunDetails } from "./components/RunDetails";
 
 export const Route = createFileRoute("/_authenticated/_dashboard/training/")({
@@ -36,6 +38,7 @@ function TrainingPage() {
 	const [projectId, setProjectId] = useState("");
 	const [spec, setSpec] = useState("");
 	const [selected, setSelected] = useState<string>();
+	const [baseline, setBaseline] = useState("");
 	const [invalid, setInvalid] = useState(false);
 	const projects = useQuery({
 		queryKey: [...key, "projects"],
@@ -68,6 +71,51 @@ function TrainingPage() {
 				: false;
 		},
 	});
+	const events = useQuery({
+		queryKey: [...key, "events"],
+		queryFn: async () => client?.anvilRuns.events.query(),
+		enabled: !!client,
+		retry: false,
+		refetchInterval: (query) => (query.state.status === "error" ? false : 3000),
+	});
+	const baselines =
+		runs.data?.filter(
+			(run) =>
+				run.id !== runId &&
+				run.status === "succeeded" &&
+				run.projectId === details.data?.projectId,
+		) ?? [];
+	const comparisonId = baselines.some((run) => run.id === baseline)
+		? baseline
+		: "";
+	const comparison = useQuery({
+		queryKey: [...key, "compare", comparisonId, runId],
+		queryFn: async () =>
+			client && runId
+				? client.anvilRuns.compare.query({
+						baselineId: comparisonId,
+						candidateId: runId,
+					})
+				: null,
+		enabled: !!client && !!comparisonId && details.data?.status === "succeeded",
+		retry: false,
+	});
+	const resume = useMutation({
+		mutationFn: ({ id, checkpoint }: { id: string; checkpoint: string }) => {
+			if (!client) throw new Error(t`Unavailable`);
+			return client.anvilRuns.resume.mutate({
+				id,
+				checkpoint,
+				requestId: crypto.randomUUID(),
+			});
+		},
+		onSuccess: (run) => {
+			setBaseline(run.resumedFromId ?? "");
+			setSelected(run.id);
+			void cache.invalidateQueries({ queryKey: key });
+		},
+	});
+
 	const launch = useMutation({
 		mutationFn: (
 			input: Parameters<
@@ -106,6 +154,9 @@ function TrainingPage() {
 		runs.error ??
 		projects.error ??
 		details.error ??
+		events.error ??
+		comparison.error ??
+		resume.error ??
 		launch.error ??
 		cancel.error;
 	return (
@@ -197,18 +248,60 @@ function TrainingPage() {
 							))}
 						</ul>
 					</div>
-					{details.data && (
-						<RunDetails
-							name={details.data.spec.name}
-							status={details.data.status}
-							logTail={details.data.logTail}
-							logTruncated={details.data.logTruncated}
-							artifacts={details.data.artifacts}
-							onCancel={() => {
-								if (runId && !cancel.isPending) cancel.mutate(runId);
-							}}
-						/>
-					)}
+					<div className="min-w-0 space-y-4">
+						{details.data && (
+							<RunDetails
+								name={details.data.spec.name}
+								status={details.data.status}
+								logTail={details.data.logTail}
+								logTruncated={details.data.logTruncated}
+								artifacts={details.data.artifacts}
+								assignedGpuIds={details.data.assignedGpuIds}
+								resumedFromId={details.data.resumedFromId}
+								onSelectRun={setSelected}
+								onResume={(checkpoint) => {
+									if (runId) resume.mutate({ id: runId, checkpoint });
+								}}
+								resuming={resume.isPending}
+								onCancel={() => {
+									if (runId && !cancel.isPending) cancel.mutate(runId);
+								}}
+							/>
+						)}
+						{details.data?.status === "succeeded" && baselines.length > 0 && (
+							<section className="space-y-2 rounded-lg border p-4">
+								<label className="block space-y-1 text-sm">
+									<span>
+										<Trans>Baseline</Trans>
+									</span>
+									<select
+										className="block w-full rounded border bg-background px-2 py-1.5"
+										value={comparisonId}
+										onChange={(event) => setBaseline(event.target.value)}
+									>
+										<option value="">
+											<Trans>Compare</Trans>
+										</option>
+										{baselines.map((run) => (
+											<option key={run.id} value={run.id}>
+												{run.spec.name}
+											</option>
+										))}
+									</select>
+								</label>
+								{comparison.data && <RunComparison {...comparison.data} />}
+							</section>
+						)}
+						{events.data && (
+							<RunActivity
+								events={events.data}
+								onSelect={(id, baselineId) => {
+									setBaseline(baselineId ?? "");
+									setSelected(id);
+								}}
+							/>
+						)}
+					</div>
 				</div>
 			</div>
 		</main>

@@ -30,7 +30,13 @@ child.on("close", (code) => {
 });
 `;
 
-export function startRunProcess(spec: RunSpec, cwd: string, outputDir: string) {
+export function startRunProcess(
+	spec: RunSpec,
+	cwd: string,
+	outputDir: string,
+	gpuUuids: string[],
+	checkpoint: string | null,
+) {
 	const shellEnv = stripTerminalRuntimeEnv(
 		Object.fromEntries(
 			Object.entries(process.env).filter(
@@ -38,6 +44,7 @@ export function startRunProcess(spec: RunSpec, cwd: string, outputDir: string) {
 			),
 		),
 	);
+	delete shellEnv.ANVIL_RESUME_CHECKPOINT;
 	return spawn(
 		process.execPath,
 		["-e", supervise, JSON.stringify([spec.command, ...spec.args])],
@@ -47,7 +54,8 @@ export function startRunProcess(spec: RunSpec, cwd: string, outputDir: string) {
 				...shellEnv,
 				ELECTRON_RUN_AS_NODE: "1",
 				ANVIL_RUN_DIR: outputDir,
-				CUDA_VISIBLE_DEVICES: spec.gpuIds.join(","),
+				CUDA_VISIBLE_DEVICES: gpuUuids.join(","),
+				...(checkpoint ? { ANVIL_RESUME_CHECKPOINT: checkpoint } : {}),
 			},
 			stdio: ["pipe", "pipe", "pipe"],
 		},

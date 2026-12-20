@@ -22,6 +22,7 @@ const meta = {
 			checkpoints: [],
 		},
 		onCancel: fn(),
+		onResume: fn(),
 	},
 } satisfies Meta<typeof RunDetails>;
 export default meta;
@@ -45,6 +46,12 @@ export const Completed: Story = {
 			metrics: { validation_loss: 0.0029 },
 			checkpoints: ["model.json"],
 		},
+	},
+	play: async ({ canvasElement, args }) => {
+		await userEvent.click(
+			within(canvasElement).getByRole("button", { name: "Resume" }),
+		);
+		await expect(args.onResume).toHaveBeenCalledWith("model.json");
 	},
 };
 

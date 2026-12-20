@@ -1,9 +1,39 @@
 import { constants } from "node:fs";
-import { open, readdir } from "node:fs/promises";
-import { join } from "node:path";
+import { lstat, open, readdir } from "node:fs/promises";
+import { basename, join } from "node:path";
 import { runMetricsSchema } from "@anvil/core";
 
 const MAX_METRICS_BYTES = 64 * 1024;
+
+export async function checkpointPath(directory: string, name: string) {
+	if (
+		!name ||
+		name === "." ||
+		name === ".." ||
+		basename(name) !== name ||
+		name.includes("\0")
+	)
+		return null;
+	const checkpoints = join(directory, "checkpoints");
+	try {
+		if (
+			!(await lstat(directory)).isDirectory() ||
+			!(await lstat(checkpoints)).isDirectory()
+		)
+			return null;
+		const path = join(checkpoints, name);
+		const stat = await lstat(path);
+		return stat.isFile() || stat.isDirectory() ? path : null;
+	} catch (error) {
+		if (
+			["ENOENT", "ENOTDIR"].includes(
+				(error as NodeJS.ErrnoException).code ?? "",
+			)
+		)
+			return null;
+		throw error;
+	}
+}
 
 export async function readRunArtifacts(directory: string) {
 	const [metrics, checkpoints] = await Promise.all([
@@ -20,6 +50,10 @@ export async function readRunArtifacts(directory: string) {
 			.sort()
 			.slice(0, 100),
 	};
+}
+
+export async function readRunMetrics(directory: string) {
+	return readMetrics(join(directory, "metrics.json"));
 }
 
 async function readMetrics(file: string) {

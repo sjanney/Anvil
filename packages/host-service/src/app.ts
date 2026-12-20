@@ -1,8 +1,10 @@
 import { dirname, join } from "node:path";
 import { createNodeWebSocket } from "@hono/node-ws";
 import { trpcServer } from "@hono/trpc-server";
+import { msg } from "@lingui/core/macro";
 import { Octokit } from "@octokit/rest";
 import { resolveAppHomeDir } from "@superset/agent-setup/paths";
+import { i18n, initI18n } from "@superset/i18n";
 import { TELEMETRY_HEADER } from "@superset/shared/constants";
 import {
 	SUPERSET_LAUNCH_SOURCE_HEADER,
@@ -51,6 +53,7 @@ import {
 	resolveArchiveTeardown,
 	startArchivedWorkspaceStop,
 } from "./runtime/archived-workspace-stop";
+import { bridgeFetch } from "./runtime/browser-bridge/bridge-fetch";
 import { registerBrowserCdpRoute } from "./runtime/browser-bridge/browser-cdp-route";
 import { WorkspaceFilesystemManager } from "./runtime/filesystem";
 import type { GitCredentialProvider } from "./runtime/git";
@@ -351,7 +354,30 @@ export function createApp(options: CreateAppOptions): CreateAppResult {
 		process.env.SUPERSET_HOST_RUN_MODE === "sandbox" ||
 		process.platform === "win32"
 			? undefined
-			: new AnvilRuns(db, join(dirname(config.dbPath), "anvil-runs"));
+			: new AnvilRuns(db, join(dirname(config.dbPath), "anvil-runs"), {
+					notify: async (event, title) => {
+						if (!config.browserBridge) return;
+						if (!i18n.locale) initI18n();
+						const labels = {
+							"run.completed": msg`Completed`,
+							"run.failed": msg`Failed`,
+							"eval.regressed": msg`Evaluation regressed`,
+						};
+						const res = await bridgeFetch(
+							config.browserBridge,
+							"POST",
+							"/notify",
+							{
+								title,
+								body: i18n._(labels[event.kind]),
+								sound: false,
+							},
+							"Desktop app",
+						);
+						if (!res.ok)
+							throw new Error(`Notification returned HTTP ${res.status}`);
+					},
+				});
 	const runtime = {
 		agentJobs,
 		anvilRuns,

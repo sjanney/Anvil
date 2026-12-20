@@ -1,4 +1,10 @@
-import { type RunSpec, runStatuses } from "@anvil/core";
+import {
+	type MetricChange,
+	type RunMetrics,
+	type RunSpec,
+	runEventKinds,
+	runStatuses,
+} from "@anvil/core";
 import type {
 	AgentDefinitionId,
 	AgentIdentityId,
@@ -8,6 +14,7 @@ import {
 	index,
 	integer,
 	primaryKey,
+	real,
 	sqliteTable,
 	text,
 	uniqueIndex,
@@ -456,6 +463,13 @@ export const anvilTrainingRuns = sqliteTable(
 		startedAt: integer("started_at"),
 		finishedAt: integer("finished_at"),
 		exitCode: integer("exit_code"),
+		resumedFromId: text("resumed_from_id"),
+		resumeCheckpoint: text("resume_checkpoint"),
+		assignedGpuIds: text("assigned_gpu_ids", { mode: "json" }).$type<
+			number[]
+		>(),
+		baselineMetric: real("baseline_metric"),
+		metrics: text({ mode: "json" }).$type<RunMetrics>(),
 		logTail: text("log_tail").notNull().default(""),
 		logTruncated: integer("log_truncated", { mode: "boolean" })
 			.notNull()
@@ -463,5 +477,23 @@ export const anvilTrainingRuns = sqliteTable(
 	},
 	(table) => [
 		index("anvil_training_runs_created_idx").on(table.createdAt, table.id),
+	],
+);
+
+export const anvilRunEvents = sqliteTable(
+	"anvil_run_events",
+	{
+		id: integer().primaryKey({ autoIncrement: true }),
+		runId: text("run_id")
+			.notNull()
+			.references(() => anvilTrainingRuns.id, { onDelete: "cascade" }),
+		kind: text({ enum: runEventKinds }).notNull(),
+		createdAt: integer("created_at").notNull(),
+		regression: text({ mode: "json" }).$type<
+			MetricChange & { baselineRunId: string }
+		>(),
+	},
+	(table) => [
+		uniqueIndex("anvil_run_events_run_kind_idx").on(table.runId, table.kind),
 	],
 );

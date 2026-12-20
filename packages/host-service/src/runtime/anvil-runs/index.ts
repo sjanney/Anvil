@@ -1,1 +1,1 @@
-export { AnvilRuns } from "./anvil-runs";
+export { AnvilRuns, RunInputError } from "./anvil-runs";

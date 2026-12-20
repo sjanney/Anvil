@@ -68,11 +68,14 @@ export async function runOverSsh(
 ): Promise<{ data: unknown }> {
 	const session = await SshSession.open(target);
 	try {
+		const endOfFlags = args.indexOf("--");
+		const offset = endOfFlags < 0 ? args.length : endOfFlags;
 		const command = [
 			"run",
-			...args,
+			...args.slice(0, offset),
 			"--json",
 			...(dataDir ? [`--data-dir=${dataDir}`] : []),
+			...args.slice(offset),
 		]
 			.map(shellQuote)
 			.join(" ");

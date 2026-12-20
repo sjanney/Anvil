@@ -13,6 +13,11 @@ export interface RunDetailsProps {
 		metrics: Record<string, number> | null;
 		checkpoints: string[];
 	};
+	assignedGpuIds?: number[] | null;
+	resumedFromId?: string | null;
+	onSelectRun?: (id: string) => void;
+	onResume?: (checkpoint: string) => void;
+	resuming?: boolean;
 	onCancel: () => void;
 }
 
@@ -22,10 +27,17 @@ export function RunDetails({
 	logTail,
 	logTruncated,
 	artifacts,
+	assignedGpuIds,
+	resumedFromId,
+	onSelectRun,
+	onResume,
+	resuming,
 	onCancel,
 }: RunDetailsProps) {
 	const { t } = useLingui();
 	const { formatNumber } = useFormat();
+	const finished =
+		status !== "queued" && status !== "running" && status !== "canceling";
 	const statusLabels: Record<RunStatus, string> = {
 		queued: t`Queued`,
 		running: t`Running`,
@@ -50,6 +62,24 @@ export function RunDetails({
 					</Button>
 				)}
 			</div>
+			{assignedGpuIds && assignedGpuIds.length > 0 && (
+				<p className="mb-3 text-sm text-muted-foreground">
+					<Trans>Devices</Trans>{" "}
+					{assignedGpuIds
+						.map((index) => `GPU ${formatNumber(index)}`)
+						.join(", ")}
+				</p>
+			)}
+			{resumedFromId && (
+				<Button
+					className="mb-3"
+					variant="outline"
+					size="sm"
+					onClick={() => onSelectRun?.(resumedFromId)}
+				>
+					<Trans>Source run</Trans>
+				</Button>
+			)}
 			<h3 className="mb-2 text-sm font-medium">
 				<Trans>Logs</Trans>
 			</h3>
@@ -83,8 +113,21 @@ export function RunDetails({
 					</h3>
 					<ul className="text-sm">
 						{artifacts.checkpoints.map((name) => (
-							<li key={name} className="break-all">
-								{name}
+							<li
+								key={name}
+								className="flex items-center justify-between gap-2 py-1"
+							>
+								<span className="min-w-0 break-all">{name}</span>
+								{finished && onResume && (
+									<Button
+										variant="outline"
+										size="sm"
+										disabled={resuming}
+										onClick={() => onResume(name)}
+									>
+										<Trans>Resume</Trans>
+									</Button>
+								)}
 							</li>
 						))}
 					</ul>
