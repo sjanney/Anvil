@@ -3,7 +3,7 @@ import { formatElapsed } from "@superset/i18n/format";
 import { useFormat } from "@superset/i18n/use-format";
 import { AnvilRunStatusBadge } from "renderer/routes/_authenticated/_dashboard/components/AnvilRunStatusBadge";
 import { PropertyRow } from "renderer/routes/_authenticated/_dashboard/components/PropertyRow";
-import type { RunRecord } from "../../types";
+import type { RunRecord } from "../../../../../types";
 
 interface RunRecordSideProps {
 	run: RunRecord;

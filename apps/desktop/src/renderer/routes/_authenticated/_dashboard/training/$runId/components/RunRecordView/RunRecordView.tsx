@@ -4,9 +4,9 @@ import { Button } from "@superset/ui/button";
 import { LuBot, LuChevronRight, LuPackage } from "react-icons/lu";
 import { RecordLayout } from "renderer/routes/_authenticated/_dashboard/components/RecordLayout";
 import { RecordSection } from "renderer/routes/_authenticated/_dashboard/components/RecordSection";
+import type { RunRecord } from "../../../types";
 import { RunOutput } from "./components/RunOutput";
 import { RunRecordSide } from "./components/RunRecordSide";
-import type { RunRecord } from "./types";
 
 export interface RunRecordViewProps {
 	run: RunRecord;

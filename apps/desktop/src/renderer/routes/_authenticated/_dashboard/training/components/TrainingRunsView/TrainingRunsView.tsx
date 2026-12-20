@@ -12,6 +12,7 @@ import { Skeleton } from "@superset/ui/skeleton";
 import { Tabs, TabsList, TabsTrigger } from "@superset/ui/tabs";
 import { useState } from "react";
 import {
+	LuColumns2,
 	LuRotateCw,
 	LuSearch,
 	LuSearchX,
@@ -51,7 +52,10 @@ export interface TrainingRunsViewProps {
 	onOpenRun: (runId: string) => void;
 	onNewRun: () => void;
 	onAskAgent: (prompt?: string) => void;
+	onCompare: (runIds: string[]) => void;
 }
+
+const MAX_COMPARED = 6;
 
 export function TrainingRunsView({
 	runs,
@@ -64,10 +68,18 @@ export function TrainingRunsView({
 	onOpenRun,
 	onNewRun,
 	onAskAgent,
+	onCompare,
 }: TrainingRunsViewProps) {
 	const { t } = useLingui();
 	const [filter, setFilter] = useState<TrainingRunsFilter>("all");
 	const [search, setSearch] = useState("");
+	const [selected, setSelected] = useState<string[]>([]);
+	const toggleSelected = (runId: string) =>
+		setSelected((current) =>
+			current.includes(runId)
+				? current.filter((id) => id !== runId)
+				: [...current, runId].slice(-MAX_COMPARED),
+		);
 	const query = search.trim().toLowerCase();
 	const visible = runs.filter(
 		(run) =>
@@ -196,6 +208,35 @@ export function TrainingRunsView({
 							/>
 						</div>
 					</div>
+					{selected.length > 0 && (
+						<div className="mt-3 flex items-center justify-between gap-2 rounded-lg border border-border bg-muted/30 py-1.5 pr-1.5 pl-3.5">
+							<span className="text-muted-foreground text-sm">
+								{selected.length < 2 ? (
+									<Trans>Select another run to compare</Trans>
+								) : (
+									<Trans>{selected.length} runs selected</Trans>
+								)}
+							</span>
+							<div className="flex items-center gap-1">
+								<Button
+									size="sm"
+									variant="ghost"
+									className="text-muted-foreground"
+									onClick={() => setSelected([])}
+								>
+									<Trans>Clear</Trans>
+								</Button>
+								<Button
+									size="sm"
+									disabled={selected.length < 2}
+									onClick={() => onCompare(selected)}
+								>
+									<LuColumns2 className="size-3.5" />
+									<Trans>Compare</Trans>
+								</Button>
+							</div>
+						</div>
+					)}
 					<div className="mt-3">
 						{visible.length > 0 ? (
 							<TrainingRunsTable
@@ -203,6 +244,8 @@ export function TrainingRunsView({
 								projectNames={projectNames}
 								now={now}
 								onOpenRun={onOpenRun}
+								selectedIds={new Set(selected)}
+								onToggleSelected={toggleSelected}
 							/>
 						) : (
 							<Empty className="rounded-xl border border-border py-16">

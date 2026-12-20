@@ -121,3 +121,41 @@ export const FAILED_RECORD = {
 		checkpoints: [],
 	},
 };
+
+export const LORA_RANK_32_RECORD = {
+	...QUEUED_RUN,
+	status: "succeeded" as const,
+	startedAt: NOW - 50 * MINUTE,
+	finishedAt: NOW - 20 * MINUTE,
+	exitCode: 0,
+	spec: {
+		...QUEUED_RUN.spec,
+		args: [
+			"-u",
+			"train_lora.py",
+			"--config",
+			"configs/support.yaml",
+			"--rank",
+			"32",
+		],
+	},
+	logTail: "",
+	logTruncated: false,
+	artifacts: {
+		path: "/Users/alex/.anvil/local/runs/8a2c9d41-77b0-4d8e-8f3c-5b6e1a9c4f22",
+		metrics: { eval_loss: 1.1206, eval_accuracy: 0.8812, train_loss: 0.9934 },
+		checkpoints: ["step-300", "final"],
+	},
+};
+
+export const LORA_RANK_16_RECORD = {
+	...RUNNING_RECORD,
+	status: "succeeded" as const,
+	finishedAt: NOW - 2 * MINUTE,
+	exitCode: 0,
+	artifacts: {
+		...RUNNING_RECORD.artifacts,
+		metrics: { eval_loss: 1.1842, eval_accuracy: 0.8731, train_loss: 1.0517 },
+		checkpoints: ["step-200", "step-400", "final"],
+	},
+};

@@ -24,6 +24,7 @@ const meta = {
 		onOpenRun: fn(),
 		onNewRun: fn(),
 		onAskAgent: fn(),
+		onCompare: fn(),
 	},
 } satisfies Meta<typeof TrainingRunsView>;
 export default meta;
@@ -63,6 +64,30 @@ export const SearchWithNoMatch: Story = {
 			"mistral",
 		);
 		await expect(canvas.getByText("No matching runs")).toBeVisible();
+	},
+};
+
+export const SelectedToCompare: Story = {
+	play: async ({ canvasElement, args }) => {
+		const canvas = within(canvasElement);
+		await userEvent.click(
+			canvas.getByRole("checkbox", {
+				name: "Select Llama 3.2 3B · LoRA on support tickets",
+			}),
+		);
+		await expect(
+			canvas.getByRole("button", { name: "Compare" }),
+		).toBeDisabled();
+		await userEvent.click(
+			canvas.getByRole("checkbox", {
+				name: "Select TinyStories 15M from scratch",
+			}),
+		);
+		await userEvent.click(canvas.getByRole("button", { name: "Compare" }));
+		await expect(args.onCompare).toHaveBeenCalledWith([
+			RUNS[3]?.id,
+			RUNS[2]?.id,
+		]);
 	},
 };
 

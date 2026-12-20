@@ -49,6 +49,12 @@ function TrainingPage() {
 						setNewRunOpen(true);
 					}}
 					onAskAgent={askAgent}
+					onCompare={(runIds) =>
+						navigate({
+							to: "/training/compare",
+							search: { runs: runIds.join(",") },
+						})
+					}
 				/>
 			</div>
 			<NewRunDialog

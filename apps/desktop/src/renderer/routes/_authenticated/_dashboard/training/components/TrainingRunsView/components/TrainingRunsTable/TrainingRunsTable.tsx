@@ -1,6 +1,7 @@
-import { Trans } from "@lingui/react/macro";
+import { Trans, useLingui } from "@lingui/react/macro";
 import { formatElapsed } from "@superset/i18n/format";
 import { useFormat } from "@superset/i18n/use-format";
+import { Checkbox } from "@superset/ui/checkbox";
 import {
 	Table,
 	TableBody,
@@ -18,6 +19,8 @@ interface TrainingRunsTableProps {
 	projectNames: ReadonlyMap<string, string>;
 	now: number;
 	onOpenRun: (runId: string) => void;
+	selectedIds: ReadonlySet<string>;
+	onToggleSelected: (runId: string) => void;
 }
 
 export function TrainingRunsTable({
@@ -25,14 +28,22 @@ export function TrainingRunsTable({
 	projectNames,
 	now,
 	onOpenRun,
+	selectedIds,
+	onToggleSelected,
 }: TrainingRunsTableProps) {
+	const { t } = useLingui();
 	const { formatCompactRelativeTime } = useFormat();
 	return (
 		<div className="rounded-xl border border-border">
 			<Table className="table-fixed">
 				<TableHeader className="[&_tr]:border-border">
 					<TableRow className="hover:bg-transparent">
-						<TableHead className={`${DATA_TABLE_HEAD_CELL} w-[44%] pl-4`}>
+						<TableHead className="w-10 pl-4">
+							<span className="sr-only">
+								<Trans>Select</Trans>
+							</span>
+						</TableHead>
+						<TableHead className={`${DATA_TABLE_HEAD_CELL} w-[40%]`}>
 							<Trans>Run</Trans>
 						</TableHead>
 						<TableHead className={`${DATA_TABLE_HEAD_CELL} w-[16%]`}>
@@ -58,7 +69,19 @@ export function TrainingRunsTable({
 								onClick={() => onOpenRun(run.id)}
 								className="cursor-pointer border-border/50 hover:bg-accent/40"
 							>
-								<TableCell className="py-2.5 pl-4">
+								<TableCell
+									className="py-2.5 pl-4"
+									onClick={(event) => event.stopPropagation()}
+								>
+									<Checkbox
+										checked={selectedIds.has(run.id)}
+										onCheckedChange={() => onToggleSelected(run.id)}
+										aria-label={t({
+											message: `Select ${run.spec.name}`,
+										})}
+									/>
+								</TableCell>
+								<TableCell className="py-2.5">
 									<button
 										type="button"
 										onClick={(event) => {
