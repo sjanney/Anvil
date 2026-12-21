@@ -24,6 +24,8 @@ import {
 	type FeatureWorktreeScenario,
 } from "../helpers/scenarios";
 
+const isolatedHome = process.env.SUPERSET_HOME_DIR ?? "";
+
 /**
  * Regression coverage for #6174: the external delete surface (CLI/SDK/MCP →
  * `workspace.delete`) hardcodes `force: true` for its non-interactive git
@@ -41,7 +43,7 @@ describe("workspace delete teardown integration", () => {
 		resetTerminalBaseEnvForTests();
 		__setAccountShellForTesting(undefined);
 		delete process.env.SUPERSET_PTY_DAEMON_SOCKET;
-		delete process.env.SUPERSET_HOME_DIR;
+		process.env.SUPERSET_HOME_DIR = isolatedHome;
 		if (server) {
 			await server.close().catch(() => {});
 			server = null;

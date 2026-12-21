@@ -15,6 +15,8 @@ import { __setAccountShellForTesting } from "../../src/terminal/user-shell";
 import { cloudFlows } from "../helpers/cloud-fakes";
 import { createProjectScenario } from "../helpers/scenarios";
 
+const isolatedHome = process.env.SUPERSET_HOME_DIR ?? "";
+
 describe("Local workspace launch retries", () => {
 	let dispose: (() => Promise<void>) | undefined;
 
@@ -28,7 +30,7 @@ describe("Local workspace launch retries", () => {
 			dispose = undefined;
 		}
 		delete process.env.SUPERSET_PTY_DAEMON_SOCKET;
-		delete process.env.SUPERSET_HOME_DIR;
+		process.env.SUPERSET_HOME_DIR = isolatedHome;
 	});
 
 	test("replaying Local creation does not launch another command or agent", async () => {

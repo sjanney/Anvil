@@ -17,6 +17,8 @@ import { __setAccountShellForTesting } from "../../src/terminal/user-shell";
 import { cloudFlows } from "../helpers/cloud-fakes";
 import { createProjectScenario } from "../helpers/scenarios";
 
+const isolatedHome = process.env.SUPERSET_HOME_DIR ?? "";
+
 describe("setup scripts integration", () => {
 	let dispose: (() => Promise<void>) | undefined;
 
@@ -26,7 +28,7 @@ describe("setup scripts integration", () => {
 		resetTerminalBaseEnvForTests();
 		__setAccountShellForTesting(undefined);
 		delete process.env.SUPERSET_PTY_DAEMON_SOCKET;
-		delete process.env.SUPERSET_HOME_DIR;
+		process.env.SUPERSET_HOME_DIR = isolatedHome;
 
 		if (dispose) {
 			await dispose();
