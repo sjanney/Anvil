@@ -1,5 +1,7 @@
 import { useNavigate } from "@tanstack/react-router";
 import { useCallback } from "react";
+import { DEMO_WORKSPACE_ID } from "renderer/lib/anvil-demo/fixtures";
+import { useAnvilDemoStore } from "renderer/lib/anvil-demo/store";
 import { useLocalHostService } from "renderer/routes/_authenticated/providers/LocalHostServiceProvider";
 import { useNewWorkspaceDraftStore } from "renderer/stores/new-workspace-draft";
 
@@ -14,6 +16,7 @@ export function openNewWorkspace(
 	requestedHostId?: string,
 	repository?: string | null,
 ) {
+	if (openDemoSession(navigate)) return;
 	if (projectId) {
 		useNewWorkspaceDraftStore.getState().selectProject(projectId, repository);
 	}
@@ -26,7 +29,17 @@ export function openNewWorkspace(
 	});
 }
 
+function openDemoSession(navigate: NewWorkspaceHandoff["navigate"]): boolean {
+	if (!useAnvilDemoStore.getState().demo) return false;
+	void navigate({
+		to: "/workspace/$workspaceId",
+		params: { workspaceId: DEMO_WORKSPACE_ID },
+	});
+	return true;
+}
+
 export function openNewSession({ navigate }: NewWorkspaceHandoff) {
+	if (openDemoSession(navigate)) return;
 	useNewWorkspaceDraftStore.getState().selectSession();
 	void navigate({ to: "/new-workspace", search: { session: true } });
 }

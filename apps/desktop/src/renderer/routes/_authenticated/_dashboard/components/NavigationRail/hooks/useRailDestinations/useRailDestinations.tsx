@@ -52,7 +52,7 @@ export function useRailDestinations(
 	})[] = [
 		{
 			id: "workspaces",
-			label: t({ message: "Workspaces" }),
+			label: t({ message: "All workspaces" }),
 			icon: TbStack2,
 			isActive: navigation.isWorkspacesOpen,
 			onClick: navigation.openWorkspaces,

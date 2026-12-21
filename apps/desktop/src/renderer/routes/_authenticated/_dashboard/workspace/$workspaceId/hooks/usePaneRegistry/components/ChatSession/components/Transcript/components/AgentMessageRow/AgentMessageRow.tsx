@@ -37,7 +37,7 @@ export function AgentMessageRow({
 		// Actions stay out of the way until the message is pointed at, and stay
 		// reachable by keyboard regardless.
 		<div className="group/message flex flex-col gap-1">
-			<div className="min-w-0" data-reply-id={item.id}>
+			<div className="w-full min-w-0 max-w-[82ch]" data-reply-id={item.id}>
 				<MarkdownView
 					className="text-foreground"
 					fading={fading}

@@ -1,9 +1,11 @@
 import { Trans } from "@lingui/react/macro";
 import { useFormat } from "@superset/i18n/use-format";
 import { Button } from "@superset/ui/button";
+import { Link } from "@tanstack/react-router";
 import { LuBot, LuChevronRight, LuPackage } from "react-icons/lu";
 import { RecordLayout } from "renderer/routes/_authenticated/_dashboard/components/RecordLayout";
 import { RecordSection } from "renderer/routes/_authenticated/_dashboard/components/RecordSection";
+import { RunProgressChart } from "../../../components/RunProgressChart";
 import type { RunRecord } from "../../../types";
 import { RunOutput } from "./components/RunOutput";
 import { RunRecordSide } from "./components/RunRecordSide";
@@ -32,6 +34,9 @@ export function RunRecordView({
 	const { formatNumber } = useFormat();
 	const command = [run.spec.command, ...run.spec.args].join(" ");
 	const metrics = Object.entries(run.artifacts.metrics ?? {});
+	const checkpoints = new Map(
+		run.progress?.checkpoints.map((entry) => [entry.name, entry]),
+	);
 	const canCancel = run.status === "queued" || run.status === "running";
 
 	return (
@@ -76,25 +81,27 @@ export function RunRecordView({
 					)}
 				</>
 			}
+			sideTitle={<Trans>Properties</Trans>}
 			side={<RunRecordSide run={run} projectName={projectName} now={now} />}
 		>
-			<h1 className="m-0 font-semibold text-[22px] leading-snug">
+			<h1 className="m-0 break-words font-medium text-[1.875rem] leading-tight tracking-tight">
 				{run.spec.name}
 			</h1>
-			<p
-				className="mt-1 cursor-text select-text break-all font-mono text-muted-foreground text-xs"
-				title={command}
-			>
-				{command}
-			</p>
 
-			<RecordSection title={<Trans>Results</Trans>}>
+			{run.progress?.samples.length ? (
+				<div className="mt-4">
+					<RunProgressChart
+						series={[{ name: run.spec.name, samples: run.progress.samples }]}
+					/>
+				</div>
+			) : null}
+			<RecordSection title={<Trans>Results</Trans>} className="mt-6 max-w-none">
 				{metrics.length > 0 ? (
-					<dl className="grid grid-cols-2 gap-2 sm:grid-cols-3 lg:grid-cols-4">
+					<dl className="grid grid-cols-[repeat(auto-fit,minmax(min(100%,9rem),1fr))] gap-3">
 						{metrics.map(([key, value]) => (
 							<div
 								key={key}
-								className="flex min-w-0 flex-col rounded-lg border border-border px-3.5 py-2.5"
+								className="flex min-w-0 flex-col rounded-lg border border-border bg-card px-4 py-3.5"
 							>
 								<dt
 									className="truncate text-muted-foreground text-xs"
@@ -102,7 +109,7 @@ export function RunRecordView({
 								>
 									{key}
 								</dt>
-								<dd className="mt-0.5 font-medium text-lg tabular-nums leading-tight">
+								<dd className="mt-1 font-medium text-2xl tabular-nums leading-tight">
 									{formatNumber(value, { maximumSignificantDigits: 4 })}
 								</dd>
 							</div>
@@ -110,29 +117,61 @@ export function RunRecordView({
 					</dl>
 				) : (
 					<p className="text-muted-foreground text-sm">
-						<Trans>
-							Results show here when the run writes metrics.json to its output
-							folder.
-						</Trans>
+						<Trans>No results</Trans>
 					</p>
 				)}
 			</RecordSection>
 
-			<RecordSection title={<Trans>Output</Trans>}>
-				<RunOutput logTail={run.logTail} logTruncated={run.logTruncated} />
-			</RecordSection>
-
-			<RecordSection title={<Trans>Checkpoints</Trans>}>
+			<RecordSection
+				title={<Trans>Checkpoints</Trans>}
+				className="mt-6 max-w-none"
+			>
 				{run.artifacts.checkpoints.length > 0 ? (
 					<ul className="divide-y divide-border rounded-lg border border-border">
 						{run.artifacts.checkpoints.map((name) => (
 							<li
 								key={name}
-								className="flex min-w-0 items-center gap-2.5 px-3.5 py-2 text-sm"
+								className="flex min-w-0 flex-wrap items-center gap-2.5 px-3.5 py-2 text-sm"
 							>
 								<LuPackage className="size-3.5 shrink-0 text-muted-foreground" />
-								<span className="min-w-0 cursor-text select-text truncate font-mono text-xs">
+								<span className="min-w-0 flex-1 cursor-text select-text truncate text-sm">
 									{name}
+								</span>
+								{name === "bigram.json" && run.status === "succeeded" && (
+									<div className="flex flex-wrap gap-1">
+										<Button type="button" asChild variant="ghost" size="sm">
+											<Link
+												to="/training/playground"
+												search={{
+													model: "anvil/tiny-text",
+													checkpointRunId: run.id,
+												}}
+											>
+												<Trans>Playground</Trans>
+											</Link>
+										</Button>
+										<Button type="button" asChild variant="ghost" size="sm">
+											<Link
+												to="/training/evals"
+												search={{
+													model: "anvil/tiny-text",
+													checkpointRunId: run.id,
+													projectId: run.projectId,
+												}}
+											>
+												<Trans>Run eval</Trans>
+											</Link>
+										</Button>
+									</div>
+								)}
+								<span className="ml-auto shrink-0 text-muted-foreground text-xs">
+									{checkpoints.get(name)?.sizeBytes != null
+										? formatNumber(checkpoints.get(name)?.sizeBytes ?? 0, {
+												style: "unit",
+												unit: "byte",
+												unitDisplay: "short",
+											})
+										: null}
 								</span>
 							</li>
 						))}
@@ -146,6 +185,25 @@ export function RunRecordView({
 					</p>
 				)}
 			</RecordSection>
+			<details
+				className="mt-5 rounded-xl border border-border bg-card px-4 py-3"
+				open={run.status === "failed" || canCancel}
+			>
+				<summary className="cursor-pointer font-medium text-sm">
+					<Trans>Output</Trans>
+				</summary>
+				<div className="pt-3">
+					<details className="mb-3 text-muted-foreground text-xs">
+						<summary className="w-fit cursor-pointer rounded-sm hover:text-foreground">
+							<Trans>Command</Trans>
+						</summary>
+						<p className="mt-2 select-text whitespace-pre-wrap break-words font-mono">
+							{command}
+						</p>
+					</details>
+					<RunOutput logTail={run.logTail} logTruncated={run.logTruncated} />
+				</div>
+			</details>
 		</RecordLayout>
 	);
 }

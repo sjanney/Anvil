@@ -9,6 +9,7 @@ import {
 	useState,
 } from "react";
 import { useDevWorkspaceCreator } from "renderer/hooks/useDevWorkspaceCreator";
+import { DEMO_WORKSPACE_ID } from "renderer/lib/anvil-demo/fixtures";
 import { SaveCheckpointDialog } from "renderer/routes/_authenticated/_dashboard/components/SaveCheckpointDialog";
 import { useWorkspaceMoveDirections } from "renderer/routes/_authenticated/_dashboard/hooks/useWorkspaceMoveDirections";
 import { useOptimisticActions } from "renderer/routes/_authenticated/hooks/useOptimisticActions";
@@ -30,6 +31,7 @@ import {
 	useWorkspaceRowContextMenu,
 } from "./components/DashboardSidebarWorkspaceBulkContextMenu";
 import { DashboardSidebarWorkspaceContextMenu } from "./components/DashboardSidebarWorkspaceContextMenu/DashboardSidebarWorkspaceContextMenu";
+import { DemoSidebarWorkspaceItem } from "./components/DemoSidebarWorkspaceItem";
 import { EnvironmentMenuItems } from "./components/EnvironmentMenuItems";
 import { useDashboardSidebarWorkspaceItemActions } from "./hooks/useDashboardSidebarWorkspaceItemActions";
 
@@ -50,7 +52,21 @@ interface DashboardSidebarWorkspaceItemProps {
 	pinnedContext?: { projectName: string | null; projectIconUrl: string | null };
 }
 
-export function DashboardSidebarWorkspaceItem({
+export function DashboardSidebarWorkspaceItem(
+	props: DashboardSidebarWorkspaceItemProps,
+) {
+	if (props.workspace.id === DEMO_WORKSPACE_ID) {
+		return (
+			<DemoSidebarWorkspaceItem
+				workspace={props.workspace}
+				isCollapsed={props.isCollapsed}
+			/>
+		);
+	}
+	return <LiveDashboardSidebarWorkspaceItem {...props} />;
+}
+
+function LiveDashboardSidebarWorkspaceItem({
 	workspace,
 	onHoverCardOpen,
 	shortcutLabel,

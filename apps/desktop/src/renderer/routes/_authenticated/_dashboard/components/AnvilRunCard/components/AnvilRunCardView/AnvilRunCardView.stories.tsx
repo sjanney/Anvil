@@ -50,11 +50,14 @@ export const Completed: Story = {
 		run: SUCCEEDED_RUN,
 		metrics: SUCCEEDED_METRICS,
 		checkpointCount: 3,
+		onTry: fn(),
 	},
-	play: async ({ canvasElement }) => {
+	play: async ({ canvasElement, args }) => {
 		const canvas = within(canvasElement);
 		await expect(canvas.getByText("0.8731")).toBeVisible();
 		await expect(canvas.getByText("2 more metrics")).toBeVisible();
+		await userEvent.click(canvas.getByRole("button", { name: "Playground" }));
+		await expect(args.onTry).toHaveBeenCalledOnce();
 		await expect(
 			canvas.queryByRole("button", { name: "Cancel run" }),
 		).not.toBeInTheDocument();

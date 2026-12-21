@@ -11,8 +11,10 @@ const meta = {
 		projects: PROJECTS.slice(0, 1),
 		isLaunching: false,
 		launchError: null,
+		guidedAvailable: false,
 		onLaunch: fn(),
 		onAskAgent: fn(),
+		onAddProject: fn(),
 	},
 } satisfies Meta<typeof NewRunDialog>;
 export default meta;
@@ -20,6 +22,20 @@ export default meta;
 type Story = StoryObj<typeof meta>;
 
 export const Empty: Story = {};
+
+export const NoProjects: Story = {
+	args: { projects: [] },
+	play: async ({ args }) => {
+		const body = within(document.body);
+		await userEvent.click(
+			await body.findByRole("button", { name: "Add project folder" }),
+		);
+		await expect(args.onAddProject).toHaveBeenCalled();
+		await expect(
+			body.getByRole("button", { name: "Start run" }),
+		).toBeDisabled();
+	},
+};
 
 export const StartsExample: Story = {
 	play: async ({ args }) => {
@@ -60,5 +76,62 @@ export const LaunchFailed: Story = {
 	args: {
 		projects: PROJECTS,
 		launchError: "The project is unavailable on this host.",
+	},
+};
+
+export const GuidedStarter: Story = {
+	args: { guidedAvailable: true },
+	play: async ({ args }) => {
+		const dialog = within(document.body);
+		await userEvent.type(
+			await dialog.findByRole("textbox", { name: "Name" }),
+			"Training smoke test",
+		);
+		await userEvent.click(dialog.getByRole("button", { name: "Review" }));
+		await expect(args.onLaunch).not.toHaveBeenCalled();
+		await userEvent.click(dialog.getByRole("button", { name: "Start run" }));
+		await expect(args.onLaunch).toHaveBeenCalledWith({
+			projectId: "proj-support",
+			run: { recipe: "linear-regression", name: "Training smoke test" },
+		});
+	},
+};
+
+export const TinyTextModel: Story = {
+	args: {
+		guidedAvailable: true,
+		compute: {
+			python: "Python 3.12",
+			gpus: [],
+			freeDiskBytes: null,
+			interpreter: "/usr/local/bin/python3",
+		},
+	},
+	play: async ({ args }) => {
+		const dialog = within(document.body);
+		await userEvent.click(
+			await dialog.findByRole("combobox", { name: "Recipe" }),
+		);
+		await userEvent.click(
+			await dialog.findByRole("option", { name: "Tiny text model" }),
+		);
+		await userEvent.type(
+			dialog.getByRole("textbox", { name: "Name" }),
+			"Character model",
+		);
+		await userEvent.click(dialog.getByRole("button", { name: "Review" }));
+		await expect(dialog.getByText("Tiny text model")).toBeVisible();
+		await expect(args.onLaunch).not.toHaveBeenCalled();
+		await userEvent.click(dialog.getByRole("button", { name: "Start run" }));
+		await expect(args.onLaunch).toHaveBeenCalledWith({
+			projectId: "proj-support",
+			run: {
+				recipe: "project-script",
+				name: "Character model",
+				command: "/usr/local/bin/python3",
+				args: ["-u", "-c", expect.stringContaining("validation_loss")],
+				gpuIds: [],
+			},
+		});
 	},
 };

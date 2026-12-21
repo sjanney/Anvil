@@ -1,5 +1,5 @@
 import { spawn } from "node:child_process";
-import type { RunSpec } from "@anvil/core";
+import type { RunConfiguration, RunSpec } from "@anvil/core";
 import { stripTerminalRuntimeEnv } from "../../terminal/env-strip";
 
 // The pipe closes even if the host crashes. Keep it out of the trainer's fd table.
@@ -30,7 +30,12 @@ child.on("close", (code) => {
 });
 `;
 
-export function startRunProcess(spec: RunSpec, cwd: string, outputDir: string) {
+export function startRunProcess(
+	spec: RunSpec,
+	cwd: string,
+	outputDir: string,
+	configuration: RunConfiguration | null = null,
+) {
 	const shellEnv = stripTerminalRuntimeEnv(
 		Object.fromEntries(
 			Object.entries(process.env).filter(
@@ -47,6 +52,8 @@ export function startRunProcess(spec: RunSpec, cwd: string, outputDir: string) {
 				...shellEnv,
 				ELECTRON_RUN_AS_NODE: "1",
 				ANVIL_RUN_DIR: outputDir,
+				ANVIL_MODEL: configuration?.model ?? "",
+				ANVIL_DATASET: configuration?.dataset ?? "",
 				CUDA_VISIBLE_DEVICES: spec.gpuIds.join(","),
 			},
 			stdio: ["pipe", "pipe", "pipe"],

@@ -1,5 +1,6 @@
 import { buildHostRoutingKey } from "@superset/shared/host-routing";
 import {
+	type ComponentProps,
 	createContext,
 	type ReactNode,
 	useContext,
@@ -26,13 +27,43 @@ interface WorkspaceContextValue {
 
 const WorkspaceContext = createContext<WorkspaceContextValue | null>(null);
 
+interface WorkspaceProviderProps {
+	workspace: HostShapedWorkspace;
+	children: ReactNode;
+}
+
 export function WorkspaceProvider({
 	workspace,
 	children,
-}: {
-	workspace: HostShapedWorkspace;
-	children: ReactNode;
+	localClient,
+}: WorkspaceProviderProps & {
+	localClient?: ComponentProps<typeof WorkspaceTrpcProvider>["client"];
 }) {
+	if (!localClient)
+		return (
+			<LiveWorkspaceProvider workspace={workspace}>
+				{children}
+			</LiveWorkspaceProvider>
+		);
+
+	const hostUrl = "demo:";
+	return (
+		<WorkspaceContext.Provider value={{ workspace, hostUrl }}>
+			<WorkspaceTrpcProvider
+				cacheKey={workspace.id}
+				hostUrl={hostUrl}
+				client={localClient}
+			>
+				{children}
+			</WorkspaceTrpcProvider>
+		</WorkspaceContext.Provider>
+	);
+}
+
+function LiveWorkspaceProvider({
+	workspace,
+	children,
+}: WorkspaceProviderProps) {
 	const { machineId, activeHostUrl } = useLocalHostService();
 	const relayUrl = useRelayUrl();
 

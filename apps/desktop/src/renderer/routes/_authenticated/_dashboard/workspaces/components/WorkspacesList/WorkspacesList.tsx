@@ -239,57 +239,69 @@ export function WorkspacesList({ workspaces, isReady }: WorkspacesListProps) {
 	}
 
 	return (
-		// @container so rows can shed metadata as the pane narrows.
-		<div ref={scrollRef} className="@container min-h-0 flex-1 overflow-y-auto">
-			<div
-				className="relative w-full"
-				style={{ height: virtualizer.getTotalSize() }}
-			>
-				{virtualizer.getVirtualItems().map((virtualItem) => {
-					const item = items[virtualItem.index];
-					if (!item) return null;
-					const isActiveHeader =
-						item.kind === "header" &&
-						virtualItem.index ===
-							activeHeaderIndex(
-								virtualizer.range?.startIndex ?? 0,
-								headerIndexes,
-							);
-					return (
-						<div
-							key={virtualItem.key}
-							data-index={virtualItem.index}
-							ref={virtualizer.measureElement}
-							className={cn("w-full", item.kind === "header" && "z-[5]")}
-							style={
-								isActiveHeader
-									? { position: "sticky", top: 0 }
-									: {
-											position: "absolute",
-											top: 0,
-											left: 0,
-											transform: `translateY(${virtualItem.start}px)`,
-										}
-							}
-						>
-							{item.kind === "header" ? (
-								<SectionHeader
-									section={item.section}
-									isCollapsed={item.isCollapsed}
-									containsCurrent={item.containsCurrent}
-									onToggle={() => toggleCollapsed(item.collapseKey)}
-								/>
-							) : (
-								<WorkspaceRow
-									workspace={item.workspace}
-									isCurrentRoute={item.workspace.id === currentWorkspaceId}
-								/>
-							)}
-						</div>
-					);
-				})}
+		<section className="@container flex min-h-0 min-w-0 flex-col overflow-hidden rounded-xl border border-border">
+			<div className="flex items-center gap-3 border-border border-b bg-card px-4 py-3 text-muted-foreground text-xs font-medium sm:px-5">
+				<span className="min-w-0 flex-1 pl-7">
+					<Trans>Workspace</Trans>
+				</span>
+				<span className="hidden w-32 shrink-0 @min-[505px]:block">
+					<Trans>Project</Trans>
+				</span>
+				<span className="w-20 shrink-0 text-right">
+					<Trans>Activity</Trans>
+				</span>
 			</div>
-		</div>
+			<div ref={scrollRef} className="min-h-0 flex-1 overflow-y-auto">
+				<div
+					className="relative w-full"
+					style={{ height: virtualizer.getTotalSize() }}
+				>
+					{virtualizer.getVirtualItems().map((virtualItem) => {
+						const item = items[virtualItem.index];
+						if (!item) return null;
+						const isActiveHeader =
+							item.kind === "header" &&
+							virtualItem.index ===
+								activeHeaderIndex(
+									virtualizer.range?.startIndex ?? 0,
+									headerIndexes,
+								);
+						return (
+							<div
+								key={virtualItem.key}
+								data-index={virtualItem.index}
+								ref={virtualizer.measureElement}
+								className={cn("w-full", item.kind === "header" && "z-[5]")}
+								style={
+									isActiveHeader
+										? { position: "sticky", top: 0 }
+										: {
+												position: "absolute",
+												top: 0,
+												left: 0,
+												transform: `translateY(${virtualItem.start}px)`,
+											}
+								}
+							>
+								{item.kind === "header" ? (
+									<SectionHeader
+										section={item.section}
+										isCollapsed={item.isCollapsed}
+										containsCurrent={item.containsCurrent}
+										onToggle={() => toggleCollapsed(item.collapseKey)}
+									/>
+								) : (
+									<WorkspaceRow
+										workspace={item.workspace}
+										isCurrentRoute={item.workspace.id === currentWorkspaceId}
+									/>
+								)}
+							</div>
+						);
+					})}
+				</div>
+			</div>
+		</section>
 	);
 }
 

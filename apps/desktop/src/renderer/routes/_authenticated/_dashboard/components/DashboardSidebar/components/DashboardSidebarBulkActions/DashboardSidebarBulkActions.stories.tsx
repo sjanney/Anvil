@@ -13,7 +13,7 @@ import { prepareSidebarStory } from "../../storybook/prepareSidebarStory";
 const meta = {
 	component: BulkActionsStory,
 	beforeEach: prepareSidebarStory,
-	args: { project: BILLING_PROJECT, headerLabel: "Projects" },
+	args: { project: BILLING_PROJECT, headerLabel: "Repositories" },
 } satisfies Meta<typeof BulkActionsStory>;
 
 export default meta;
@@ -92,7 +92,7 @@ export const ClearingTheSelectionBringsTheHeaderBack: Story = {
 		);
 		await waitFor(() =>
 			expect(
-				within(canvasElement).getByRole("button", { name: "Projects" }),
+				within(canvasElement).getByRole("button", { name: "Repositories" }),
 			).toBeVisible(),
 		);
 	},

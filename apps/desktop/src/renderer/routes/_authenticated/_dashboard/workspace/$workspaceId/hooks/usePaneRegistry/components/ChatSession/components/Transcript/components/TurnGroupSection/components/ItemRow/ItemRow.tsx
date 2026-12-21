@@ -1,10 +1,16 @@
+import { Trans } from "@lingui/react/macro";
 import type { AvailableCommand, Decision, Item } from "@superset/chat/protocol";
 import { isKnownItem } from "@superset/chat/protocol";
 import { memo } from "react";
-// ANVIL: training run cards in the transcript
 import { AnvilRunCard } from "renderer/routes/_authenticated/_dashboard/components/AnvilRunCard";
+// ANVIL: training run cards in the transcript
+import { AnvilRunProposalCard } from "renderer/routes/_authenticated/_dashboard/components/AnvilRunProposalCard";
 import type { ChatForkTarget } from "../../../../../../types";
-import { anvilRunCall } from "../../../../utils/anvilRunCall";
+import { useAnvilRunCardOwners } from "../../../../providers/AnvilRunCardOwnersProvider";
+import {
+	anvilProposalCall,
+	anvilRunCall,
+} from "../../../../utils/anvilRunCall";
 import { pluginConnectCall } from "../../../../utils/pluginConnectCall";
 import { rowKindForItem } from "../../../../utils/rowKind";
 import { isNestedTool, subagentLines } from "../../../../utils/subagentLines";
@@ -53,6 +59,7 @@ export const ItemRow = memo(function ItemRow({
 	pending,
 	text,
 }: ItemRowProps) {
+	const runCardOwners = useAnvilRunCardOwners();
 	if (rowKindForItem(item) === "unknown" || !isKnownItem(item)) {
 		return <UnknownItemRow item={item} />;
 	}
@@ -92,12 +99,27 @@ export const ItemRow = memo(function ItemRow({
 				);
 			}
 			// ANVIL: a training run command shows its run under the call
+			const proposalId = anvilProposalCall(item);
+			if (proposalId) {
+				return (
+					<RailStep>
+						<AnvilRunProposalCard proposalId={proposalId} />
+					</RailStep>
+				);
+			}
 			const anvilRun = anvilRunCall(item);
-			if (anvilRun) {
+			if (anvilRun && runCardOwners.get(anvilRun.runId) === item.id) {
 				return (
 					<RailStep>
 						<div className="flex min-w-0 flex-col gap-1.5">
-							<ToolCallRow item={item} />
+							<details className="text-muted-foreground text-xs">
+								<summary className="w-fit cursor-pointer rounded-sm hover:text-foreground">
+									<Trans>Command</Trans>
+								</summary>
+								<div className="mt-1">
+									<ToolCallRow item={item} />
+								</div>
+							</details>
 							<AnvilRunCard runId={anvilRun.runId} />
 						</div>
 					</RailStep>

@@ -1,1 +1,1 @@
-export { anvilRunCall } from "./anvilRunCall";
+export { anvilProposalCall, anvilRunCall } from "./anvilRunCall";

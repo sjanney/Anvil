@@ -21,6 +21,7 @@ import {
 import { AcpChatSetting } from "./components/AcpChatSetting";
 import { AgentSessionPlacementSetting } from "./components/AgentSessionPlacementSetting";
 import { ChatSendModeSetting } from "./components/ChatSendModeSetting";
+import { DemoModeSetting } from "./components/DemoModeSetting";
 import { GithubStarRow } from "./components/GithubStarRow";
 import { TelemetrySetting } from "./components/TelemetrySetting";
 
@@ -31,6 +32,10 @@ interface BehaviorSettingsProps {
 export function BehaviorSettings({ visibleItems }: BehaviorSettingsProps) {
 	const { t } = useLingui();
 	const searchQuery = useSettingsSearchQuery();
+	const showDemo = isItemVisible(
+		SETTING_ITEM_ID.BEHAVIOR_DEMO_MODE,
+		visibleItems,
+	);
 	const showConfirmQuit = isItemVisible(
 		SETTING_ITEM_ID.BEHAVIOR_CONFIRM_QUIT,
 		visibleItems,
@@ -68,7 +73,7 @@ export function BehaviorSettings({ visibleItems }: BehaviorSettingsProps) {
 		visibleItems,
 	);
 	const showAppSection =
-		showConfirmQuit || showResourceMonitor || showParadevAnywhere;
+		showDemo || showConfirmQuit || showResourceMonitor || showParadevAnywhere;
 	const showAgentsSection =
 		showAgentSessionPlacement ||
 		showAcpChat ||
@@ -147,6 +152,7 @@ export function BehaviorSettings({ visibleItems }: BehaviorSettingsProps) {
 				{showAppSection && (
 					<SettingsSection title={t({ message: "App" })}>
 						<div className="rounded-lg border border-border overflow-hidden divide-y divide-border">
+							{showDemo && <DemoModeSetting searchQuery={searchQuery} />}
 							{showConfirmQuit && (
 								<div className="flex items-center justify-between gap-6 p-4">
 									<div className="space-y-0.5">

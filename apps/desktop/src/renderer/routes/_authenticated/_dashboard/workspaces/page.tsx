@@ -1,6 +1,11 @@
-import { createFileRoute, useNavigate } from "@tanstack/react-router";
+import {
+	createFileRoute,
+	useNavigate,
+	useRouter,
+} from "@tanstack/react-router";
 import { useDeferredValue, useEffect, useMemo, useRef } from "react";
 import { isTrueSearchParam } from "renderer/routes/_authenticated/_dashboard/utils/isTrueSearchParam";
+import { WorkspaceProjectNavigator } from "./components/WorkspaceProjectNavigator";
 import { WorkspacesBoard } from "./components/WorkspacesBoard";
 import { WorkspacesHeader } from "./components/WorkspacesHeader";
 import {
@@ -78,6 +83,7 @@ export const Route = createFileRoute("/_authenticated/_dashboard/workspaces/")({
 function WorkspacesPage() {
 	const search = Route.useSearch();
 	const navigate = useNavigate({ from: Route.fullPath });
+	const router = useRouter();
 
 	const searchQuery = useWorkspacesFilterStore((state) => state.searchQuery);
 	const whereFilter = useWorkspacesFilterStore((state) => state.whereFilter);
@@ -124,6 +130,8 @@ function WorkspacesPage() {
 	// The URL is only a deep-link mirror — one trailing update suffices.
 	useEffect(() => {
 		const timeout = setTimeout(() => {
+			if (router.history.location.pathname.replace(/\/$/, "") !== "/workspaces")
+				return;
 			const syncUrl = navigate({
 				search: {
 					q: searchQuery || undefined,
@@ -151,6 +159,7 @@ function WorkspacesPage() {
 		return () => clearTimeout(timeout);
 	}, [
 		navigate,
+		router,
 		searchQuery,
 		whereFilter,
 		projectFilters,
@@ -219,7 +228,7 @@ function WorkspacesPage() {
 	const deferredIsReady = useDeferredValue(isReady);
 
 	return (
-		<div className="flex h-full w-full flex-1 flex-col overflow-hidden">
+		<div className="@container flex h-full w-full flex-1 flex-col overflow-hidden">
 			<WorkspacesHeader
 				hostOptions={hostOptions}
 				projectOptions={projectOptions}
@@ -232,7 +241,7 @@ function WorkspacesPage() {
 				role="tabpanel"
 				id={VIEWS_PANEL_ID}
 				aria-labelledby={viewTabId(activeViewId)}
-				className="flex min-h-0 flex-1 flex-col"
+				className="anvil-page flex min-h-0 flex-1 flex-col pb-3 pt-3"
 			>
 				{viewMode === "board" ? (
 					<WorkspacesBoard
@@ -240,10 +249,15 @@ function WorkspacesPage() {
 						isReady={deferredIsReady}
 					/>
 				) : (
-					<WorkspacesList
-						workspaces={deferredWorkspaces}
-						isReady={deferredIsReady}
-					/>
+					<div className="grid min-h-0 min-w-0 flex-1 gap-4 @min-[980px]:has-[aside]:grid-cols-[minmax(0,1fr)_minmax(13rem,17rem)]">
+						<WorkspacesList
+							workspaces={deferredWorkspaces}
+							isReady={deferredIsReady}
+						/>
+						{projectOptions.length > 0 && (
+							<WorkspaceProjectNavigator projects={projectOptions} />
+						)}
+					</div>
 				)}
 			</div>
 		</div>

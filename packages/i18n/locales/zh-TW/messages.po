@@ -588,6 +588,10 @@ msgid "{0} Running"
 msgstr "{0}項執行中"
 
 #. placeholder {0}: selected.length
+msgid "{0} runs selected"
+msgstr "已選取 {0} 次執行"
+
+#. placeholder {0}: selected.length
 msgid "{0} selected"
 msgstr "已選取 {0} 個"
 
@@ -849,6 +853,9 @@ msgstr "30 天內 {calls} 次呼叫"
 
 msgid "{changedCount, plural, one {Changes · # file} other {Changes · # files}}"
 msgstr "{changedCount, plural, one {更改 · # 個檔案} other {更改 · # 個檔案}}"
+
+msgid "{checkpointCount} checkpoints saved"
+msgstr "已儲存 {checkpointCount} 個檢查點"
 
 msgid "{closedCount, plural, one {Closed # port} other {Closed # ports}}"
 msgstr "{closedCount, plural, one {已關閉#個埠} other {已關閉#個埠}}"
@@ -1151,6 +1158,9 @@ msgstr "{hiddenCount, plural, one {再顯示#個堆疊框架} other {再顯示#�
 
 msgid "{hiddenLabel} more. Type to narrow the list."
 msgstr "還有 {hiddenLabel} 個。輸入以縮小清單範圍。"
+
+msgid "{hiddenMetrics} more metrics"
+msgstr "還有 {hiddenMetrics} 項指標"
 
 msgid "{hostName} is offline"
 msgstr "{hostName}已離線"
@@ -1820,6 +1830,9 @@ msgstr "$0"
 msgid "$11.5M seed led by Union Square Ventures"
 msgstr "由 Union Square Ventures 領投的 1,150 萬美元種子輪"
 
+msgid "1 checkpoint saved"
+msgstr "已儲存 1 個檢查點"
+
 msgid "1 cookie · Forget this site"
 msgstr "1個cookie · 忘記此站點"
 
@@ -2162,6 +2175,10 @@ msgctxt "presence"
 msgid "Active"
 msgstr "活躍"
 
+msgctxt "training runs"
+msgid "Active"
+msgstr "進行中"
+
 msgid "active {lastActive}"
 msgstr "{lastActive}活躍"
 
@@ -2278,6 +2295,9 @@ msgstr "新增代理程式"
 msgid "Add an environment in Settings before creating a cloud workspace"
 msgstr "建立雲端工作區前，請先在設定中新增環境"
 
+msgid "Add an evaluation for my model…"
+msgstr "為我的模型新增評估…"
+
 msgid "Add Another"
 msgstr "再新增一個"
 
@@ -2310,6 +2330,9 @@ msgstr "新增描述..."
 
 msgid "Add environment variables"
 msgstr "新增環境變數"
+
+msgid "Add example"
+msgstr "新增範例"
 
 msgid "Add extension"
 msgstr "新增擴充功能"
@@ -2369,6 +2392,9 @@ msgstr "新增埠"
 msgid "Add project"
 msgstr "新增專案"
 
+msgid "Add project folder"
+msgstr "新增專案資料夾"
+
 msgid "Add Project from Folder"
 msgstr "從資料夾新增專案"
 
@@ -2407,9 +2433,6 @@ msgstr "新增團隊成員..."
 
 msgid "Add terminal"
 msgstr "新增終端"
-
-msgid "Add tests for the riskiest untested code…"
-msgstr "給風險最高又沒測試的程式碼補上測試…"
 
 msgid "Add tests where they're missing"
 msgstr "給缺測試的地方補測試"
@@ -2711,6 +2734,9 @@ msgstr "別名："
 msgid "aliases: {0}"
 msgstr "別名：{0}"
 
+msgid "Align with preference data"
+msgstr "使用偏好資料對齊模型"
+
 msgid "Alive"
 msgstr "執行中"
 
@@ -2718,6 +2744,10 @@ msgid "All"
 msgstr "全部"
 
 msgctxt "log scope"
+msgid "All"
+msgstr "全部"
+
+msgctxt "training runs"
 msgid "All"
 msgstr "全部"
 
@@ -3419,6 +3449,15 @@ msgstr "請 {0} 重新開始"
 msgid "Ask a member to add you to this channel"
 msgstr "請讓成員將你加入此頻道"
 
+msgid "Ask agent"
+msgstr "詢問代理程式"
+
+msgid "Ask agent to fix"
+msgstr "請代理程式修正"
+
+msgid "Ask agent which is better"
+msgstr "詢問代理程式哪次執行較好"
+
 msgid "Ask an agent for a design doc or a report. It builds the page and publishes it."
 msgstr "請代理程式寫一份設計文件或報告。它會建立頁面並發布。"
 
@@ -3433,6 +3472,9 @@ msgstr "要求批准"
 
 msgid "Ask for this to be removed"
 msgstr "請求移除"
+
+msgid "Ask the agent instead"
+msgstr "改請代理程式處理"
 
 msgid "Ask the agent, @mention files, run /commands"
 msgstr "向代理提問，用 @ 提及檔案，執行 /命令"
@@ -3836,6 +3878,9 @@ msgstr "此主機上新建worktree工作區的基準目錄。"
 msgid "Base directory for new worktrees on {selectedHostName}."
 msgstr "{selectedHostName}上新建worktree的基準目錄。"
 
+msgid "Base model"
+msgstr "基礎模型"
+
 #. placeholder {0}: linkedPR.prNumber
 msgid "based off PR #{0}"
 msgstr "基於PR #{0}"
@@ -3862,6 +3907,9 @@ msgstr "落後main ?個提交，需要變基"
 
 msgid "Being built right now."
 msgstr "正在構建中。"
+
+msgid "Best"
+msgstr "最佳"
 
 msgid "Beyond: F5 is not a near-term claim"
 msgstr "再往後：F5不是近期的主張"
@@ -4063,6 +4111,9 @@ msgstr "自備訂閱"
 msgid "Bringing over your v1 projects"
 msgstr "正在移轉你的 v1 專案"
 
+msgid "Browse"
+msgstr "瀏覽"
+
 msgid "Browse and install skills, MCP servers, and agent configs shared by the community."
 msgstr "瀏覽並安裝社群共享的技能、MCP伺服器和代理程式配置。"
 
@@ -4071,6 +4122,12 @@ msgstr "瀏覽 Dev…"
 
 msgid "Browse for directory"
 msgstr "瀏覽目錄"
+
+msgid "Browse models"
+msgstr "瀏覽模型"
+
+msgid "Browse models and datasets on Hugging Face and download them to this machine."
+msgstr "在 Hugging Face 上瀏覽模型和資料集，並下載到這台電腦。"
 
 msgid "Browse Paradev theme files shared by the community, including GitHub Dark Colorblind, Catppuccin, Ember, and One Dark Pro. Preview each palette."
 msgstr "瀏覽社群分享的 Paradev 佈景主題檔案，包含 GitHub Dark Colorblind、Catppuccin、Ember 與 One Dark Pro。可預覽每個配色。"
@@ -4364,6 +4421,9 @@ msgstr "取消方案"
 msgid "Cancel reply"
 msgstr "取消回覆"
 
+msgid "Cancel run"
+msgstr "取消執行"
+
 msgid "Cancel the automatic resume"
 msgstr "取消自動繼續"
 
@@ -4374,6 +4434,11 @@ msgctxt "project state"
 msgid "Canceled"
 msgstr "已取消"
 
+msgctxt "training run status"
+msgid "Canceled"
+msgstr "已取消"
+
+msgctxt "training run status"
 msgid "Canceling"
 msgstr "正在取消"
 
@@ -4638,6 +4703,9 @@ msgstr "檢查更新..."
 msgid "Check in on your agents from anywhere with our mobile app. Start work on your computer, cloud or remote machine. Comes with native PR, diff, and page viewer."
 msgstr "用我們的行動應用程式隨時隨地查看代理程式。在你的電腦、雲端或遠端機器上開始工作。內建原生的 PR、diff 和頁面檢視器。"
 
+msgid "Check my setup"
+msgstr "檢查我的環境"
+
 msgid "Check on agents and review their work from iPhone, iPad, or Android."
 msgstr "在 iPhone、iPad 或 Android 上查看代理程式並審查它們的工作。"
 
@@ -4652,6 +4720,9 @@ msgstr "檢查資源"
 
 msgid "Check Resources"
 msgstr "檢視資源"
+
+msgid "Check this machine for training"
+msgstr "檢查這部電腦是否能訓練模型"
 
 msgid "Check your access under Settings > Security on that device."
 msgstr "請在該裝置的「設定 > 安全性」中檢查你的存取權限。"
@@ -4779,6 +4850,9 @@ msgstr "選擇資料夾"
 msgid "Choose a parent directory"
 msgstr "選擇父目錄"
 
+msgid "Choose a project and review the run before adding it to the local queue."
+msgstr "選擇專案並確認執行設定，再加入本機佇列。"
+
 msgid "Choose a project from GitHub issues before opening an issue."
 msgstr "開啟議題前，請先在GitHub議題中選擇一個專案。"
 
@@ -4862,9 +4936,6 @@ msgstr "Claude Code、Codex、Cursor、OpenCode、Grok Build、Antigravity、Kir
 
 msgid "Claude is now running in workspace component-showcase."
 msgstr "Claude已在工作區component-showcase中執行。"
-
-msgid "Clean up stale TODOs…"
-msgstr "清理過期的TODO…"
 
 msgid "Clear"
 msgstr "透明"
@@ -5508,6 +5579,9 @@ msgstr "公司電子郵件"
 msgid "Compare"
 msgstr "對比"
 
+msgid "Compare my last two runs…"
+msgstr "比較最近兩次執行…"
+
 msgid "Compare Paradev | AI Coding Comparisons and Guides"
 msgstr "比較 Paradev | AI 編碼對照與指南"
 
@@ -5517,12 +5591,18 @@ msgstr "將 Paradev 與 Cursor、Claude Code、Codex、Windsurf、Devin、GitHub
 msgid "Compare plans"
 msgstr "方案對比"
 
+msgid "Compare runs"
+msgstr "比較執行"
+
 msgid "Compared against the default style"
 msgstr "與預設樣式做了對比"
 
 msgctxt "compare page type"
 msgid "Comparison"
 msgstr "比較"
+
+msgid "Comparison model"
+msgstr "對照模型"
 
 msgid "complete"
 msgstr "已結束"
@@ -5540,11 +5620,22 @@ msgctxt "project state"
 msgid "Completed"
 msgstr "已完成"
 
+msgctxt "training run status"
+msgid "Completed"
+msgstr "已完成"
+
+msgctxt "training runs"
+msgid "Completed"
+msgstr "已完成"
+
 msgid "component-showcase"
 msgstr "component-showcase"
 
 msgid "Composable form layout — pairs with @superset/ui/form for react-hook-form"
 msgstr "可組合的表單佈局——搭配@superset/ui/form用於react-hook-form"
+
+msgid "Compute"
+msgstr "運算資源"
 
 msgid "Conductor chat history. Export it in Conductor under Settings → Account"
 msgstr "Conductor 聊天紀錄。請在 Conductor 的 Settings → Account 中匯出"
@@ -6699,6 +6790,9 @@ msgstr "無法載入這個 Dev。"
 msgid "Couldn't load this run's payload."
 msgstr "無法載入此次執行的酬載。"
 
+msgid "Couldn't load training runs"
+msgstr "無法載入訓練執行"
+
 msgid "Couldn't load your chats. Trying again…"
 msgstr "無法載入你的聊天。正在重試…"
 
@@ -7409,6 +7503,12 @@ msgstr "資料與 API"
 msgid "Data display"
 msgstr "資料展示"
 
+msgid "Dataset"
+msgstr "資料集"
+
+msgid "Datasets"
+msgstr "資料集"
+
 msgid "Date"
 msgstr "日期"
 
@@ -7782,6 +7882,9 @@ msgstr "正在刪除..."
 msgid "Deleting…"
 msgstr "正在刪除…"
 
+msgid "Demo mode"
+msgstr "示範模式"
+
 msgid "Demote yourself?"
 msgstr "降低自己的角色？"
 
@@ -7895,6 +7998,9 @@ msgstr "開發者"
 
 msgid "Development build"
 msgstr "開發版本"
+
+msgid "Device"
+msgstr "裝置"
 
 msgid "Device: {selectedLabel}"
 msgstr "裝置：{selectedLabel}"
@@ -8136,9 +8242,6 @@ msgstr "顯示行動版側邊欄。"
 
 msgid "Do anything"
 msgstr "做任何事"
-
-msgid "Do anything in Paradev"
-msgstr "在 Paradev 中做任何事"
 
 msgid "Do I need my own coding agent subscriptions?"
 msgstr "我需要自備編碼代理程式的訂閱嗎？"
@@ -8450,9 +8553,6 @@ msgstr "每個介面都有各自的排版設定。更改會立即體現在即時
 msgid "Each workspace gets its own cloud machine and keeps working when your laptop is closed. Check in from your desktop or phone."
 msgstr "每個工作區都有獨立的雲端機器，筆電闔上也能繼續工作。可在桌面版或手機上查看進度。"
 
-msgid "Earlier log output was truncated."
-msgstr "較早的記錄輸出已截斷。"
-
 msgid "Early 2024"
 msgstr "2024年初"
 
@@ -8691,6 +8791,9 @@ msgstr "請輸入 {minimum} 至 {maximum} 之間的金額。"
 msgid "Enter new value"
 msgstr "輸入新值"
 
+msgid "Enter one argument per line."
+msgstr "每行輸入一個引數。"
+
 msgid "Enter this code on the ChatGPT sign-in page:"
 msgstr "在 ChatGPT 登入頁面輸入此代碼："
 
@@ -8753,6 +8856,9 @@ msgstr "esc退出"
 
 msgid "estimated cost"
 msgstr "預估費用"
+
+msgid "Evals"
+msgstr "評估"
 
 msgid "Event log"
 msgstr "事件記錄"
@@ -8884,6 +8990,9 @@ msgstr "舊路徑下已有的worktree將被孤立。你可以通過worktree流�
 msgid "exit {0}"
 msgstr "退出碼{0}"
 
+msgid "Exit code"
+msgstr "結束代碼"
+
 msgid "Exit design mode"
 msgstr "退出設計模式"
 
@@ -8898,6 +9007,10 @@ msgstr "結束全螢幕"
 
 msgid "Exited"
 msgstr "已退出"
+
+#. placeholder {0}: run.exitCode
+msgid "Exited with code {0}"
+msgstr "已結束，代碼為 {0}"
 
 msgid "Expand"
 msgstr "展開"
@@ -8936,6 +9049,9 @@ msgstr "展開語音"
 msgid "Expand workspace"
 msgstr "展開工作區"
 
+msgid "Expected answer"
+msgstr "預期回答"
+
 msgid "Experimental"
 msgstr "實驗功能"
 
@@ -8945,8 +9061,8 @@ msgstr "在你自己的雲端供應商上執行的實驗性雲端虛擬機"
 msgid "Expired"
 msgstr "已過期"
 
-msgid "Explain how this repository works…"
-msgstr "講講這個儲存庫是怎麼運作的…"
+msgid "Explain how training works in this repository"
+msgstr "說明此存放庫的訓練流程"
 
 msgid "Explain to me how this repository works"
 msgstr "講講這個儲存庫是怎麼運作的"
@@ -9037,6 +9153,14 @@ msgstr "失敗"
 msgctxt "tool call status"
 msgid "Failed"
 msgstr "失敗"
+
+msgctxt "training run status"
+msgid "Failed"
+msgstr "失敗"
+
+msgctxt "training runs"
+msgid "Failed or stopped"
+msgstr "失敗或已停止"
 
 msgid "Failed runs <0>· 7d</0>"
 msgstr "失敗執行 <0>· 7天</0>"
@@ -9510,6 +9634,9 @@ msgstr "最愛"
 msgid "Feature"
 msgstr "功能"
 
+msgid "Feature extraction"
+msgstr "特徵擷取"
+
 msgid "Featured"
 msgstr "精選"
 
@@ -9666,9 +9793,6 @@ msgstr "尋找"
 msgid "Find a person…"
 msgstr "尋找成員…"
 
-msgid "Find a small bug and fix it…"
-msgstr "找一個小bug並修好它…"
-
 msgid "Find a team…"
 msgstr "尋找團隊…"
 
@@ -9699,8 +9823,23 @@ msgstr "在此聊天中查詢"
 msgid "Find is not available for this page"
 msgstr "此頁面無法使用查詢"
 
+msgid "Find out why my last run failed"
+msgstr "找出上次執行失敗的原因"
+
+msgid "Find out why my last run failed…"
+msgstr "找出上次執行失敗的原因…"
+
 msgid "Finder"
 msgstr "Finder"
+
+msgid "Fine-tune a small model on my data…"
+msgstr "用我的資料微調小型模型…"
+
+msgid "Fine-tune a small model with LoRA"
+msgstr "用 LoRA 微調小型模型"
+
+msgid "Fine-tune with LoRA"
+msgstr "使用 LoRA 微調"
 
 msgid "Finish review"
 msgstr "完成審查"
@@ -9864,6 +10003,12 @@ msgstr "對於專案，請開啟匯入工具進行連結。"
 msgid "For bug reports and feature requests, the fastest path is a GitHub issue at <0>{githubHandle}</0>. Our community lives on <1>Discord</1>, and we post updates on <2>X ({xHandle})</2> and <3>LinkedIn</3>."
 msgstr "報告bug和提需求，最快的方式是在<0>{githubHandle}</0>提一個GitHub議題。我們的社群在<1>Discord</1>，更新會發布在<2>X（{xHandle}）</2>和<3>LinkedIn</3>。"
 
+msgid "For example Qwen/Qwen3-0.6B"
+msgstr "例如 Qwen/Qwen3-0.6B"
+
+msgid "For example Support answers"
+msgstr "例如 支援回覆"
+
 msgid "For groups"
 msgstr "適用於群組"
 
@@ -9996,6 +10141,9 @@ msgstr "免費版"
 
 msgid "Free credits"
 msgstr "免費額度"
+
+msgid "Free disk space"
+msgstr "可用磁碟空間"
 
 msgid "Free for everyone"
 msgstr "對所有人免費"
@@ -10370,6 +10518,14 @@ msgctxt "Paradev tool"
 msgid "Got workspace link"
 msgstr "已取得工作區連結"
 
+#. placeholder {0}: formatList(run.spec.gpuIds.map(String))
+msgctxt "which GPUs a training run uses"
+msgid "GPU {0}"
+msgstr "GPU {0}"
+
+msgid "GPUs"
+msgstr "GPU"
+
 msgid "Grant the OS permissions Paradev needs."
 msgstr "授予Paradev所需的系統權限。"
 
@@ -10423,6 +10579,9 @@ msgstr "訪客 {number}"
 
 msgid "Guide"
 msgstr "指南"
+
+msgid "Guided setup"
+msgstr "引導式設定"
 
 msgid "Guides"
 msgstr "指南"
@@ -10869,6 +11028,9 @@ msgstr "違法內容"
 
 msgid "Image"
 msgstr "圖片"
+
+msgid "Image and text to text"
+msgstr "圖像和文字轉文字"
 
 msgid "Image attachment"
 msgstr "圖片附件"
@@ -11370,9 +11532,6 @@ msgstr "OAuth響應無效。請重試。"
 
 msgid "Invalid Request"
 msgstr "無效請求"
-
-msgid "Invalid run spec"
-msgstr "執行規格無效"
 
 msgid "Invalid state parameter. Please try again."
 msgstr "state引數無效。請重試。"
@@ -12078,6 +12237,9 @@ msgstr "Linear正在限制請求，請幾分鐘後再試。"
 
 msgid "Linear issues"
 msgstr "Linear議題"
+
+msgid "Linear regression"
+msgstr "線性迴歸"
 
 #. placeholder {0}: m.startLine
 #. placeholder {0}: metadata.startLine
@@ -12961,9 +13123,6 @@ msgstr "訊息"
 msgid "Messages you send go to {name}."
 msgstr "你傳送的訊息將送給 {name}。"
 
-msgid "Metrics"
-msgstr "指標"
-
 msgid "Microphone"
 msgstr "麥克風"
 
@@ -13059,8 +13218,17 @@ msgstr "模型"
 msgid "Model"
 msgstr "模型"
 
+msgid "Model and dataset are optional and passed to your script as environment variables."
+msgstr "模型與資料集為選填項目，會以環境變數傳給指令碼。"
+
 msgid "Model context usage"
 msgstr "模型上下文用量"
+
+msgid "Model downloads require Python 3 and huggingface_hub."
+msgstr "下載模型需要 Python 3 和 huggingface_hub。"
+
+msgid "Model providers"
+msgstr "模型提供者"
 
 msgid "Model trends"
 msgstr "模型趨勢"
@@ -13473,6 +13641,9 @@ msgstr "新建 Dev"
 msgid "New environment"
 msgstr "新增環境"
 
+msgid "New eval"
+msgstr "新增評估"
+
 msgid "New File"
 msgstr "新建檔案"
 
@@ -13515,6 +13686,9 @@ msgstr "新建專案"
 msgid "New push to branch"
 msgstr "向分支推送了新提交"
 
+msgid "New run"
+msgstr "新增執行"
+
 msgid "New section"
 msgstr "新增區段"
 
@@ -13550,6 +13724,9 @@ msgstr "新建終端"
 
 msgid "New Terminal"
 msgstr "新建終端"
+
+msgid "New training run"
+msgstr "新增訓練執行"
 
 msgid "New view"
 msgstr "新增檢視"
@@ -13765,6 +13942,9 @@ msgstr "沒有可顯示的改動。"
 msgid "No chats found"
 msgstr "找不到聊天"
 
+msgid "No checkpoints yet. The run saves them in the checkpoints folder of its output folder."
+msgstr "尚無檢查點。執行會將檢查點儲存到輸出資料夾內的 checkpoints 子資料夾。"
+
 msgid "No checks"
 msgstr "無檢查"
 
@@ -13824,6 +14004,9 @@ msgstr "未找到貢獻者。"
 
 msgid "No credit card required."
 msgstr "無需信用卡。"
+
+msgid "No CUDA GPUs detected."
+msgstr "未偵測到 CUDA GPU。"
 
 msgid "No days available"
 msgstr "沒有可用的日期"
@@ -14015,6 +14198,9 @@ msgstr "沒有符合的頁面"
 msgid "No matching pull requests"
 msgstr "沒有符合的拉取請求"
 
+msgid "No matching runs"
+msgstr "沒有相符的執行"
+
 msgid "No matching tasks"
 msgstr "沒有符合的任務"
 
@@ -14162,6 +14348,9 @@ msgstr "沒有匹配的專案。"
 
 msgid "No projects on this host yet"
 msgstr "此主機上暫無專案"
+
+msgid "No projects on this machine yet."
+msgstr "這部電腦上還沒有專案。"
 
 msgid "No projects to link."
 msgstr "沒有可關聯的專案。"
@@ -14381,6 +14570,9 @@ msgstr "沒有人因此改變審查方式。"
 
 msgid "None"
 msgstr "無"
+
+msgid "None of these runs wrote metrics.json yet."
+msgstr "這些執行都尚未寫入 metrics.json。"
 
 msgid "None of this turn's files have changes here"
 msgstr "本輪的檔案在此處都沒有更改"
@@ -14872,6 +15064,9 @@ msgstr "只有主機擁有者可以允許雲端工作區存取它"
 msgid "Only the host owner can set its wake command"
 msgstr "只有主機擁有者才能設定其喚醒命令"
 
+msgid "Only the latest output is kept."
+msgstr "僅保留最新輸出。"
+
 msgid "Only the owner can change this"
 msgstr "只有擁有者可以變更此設定"
 
@@ -15285,6 +15480,9 @@ msgstr "開啟最近使用"
 msgid "Open roles"
 msgstr "空缺職位"
 
+msgid "Open run"
+msgstr "開啟執行"
+
 msgid "Open settings"
 msgstr "開啟設定"
 
@@ -15639,6 +15837,9 @@ msgstr "輸出"
 
 msgid "Output · merged PRs per week"
 msgstr "產出 · 每週合併的 PR 數"
+
+msgid "Output folder"
+msgstr "輸出資料夾"
 
 msgid "Output Schema"
 msgstr "輸出結構"
@@ -16375,6 +16576,9 @@ msgstr "播放動畫"
 msgid "Play the Paradev Pages demo"
 msgstr "播放 Paradev 頁面示範"
 
+msgid "Playground"
+msgstr "試驗場"
+
 msgid "Please check your internet connection and try again."
 msgstr "請檢查網路連線後重試。"
 
@@ -16792,6 +16996,9 @@ msgstr "專案已就緒，可從側邊欄開啟。"
 msgid "Project relocated to {0}"
 msgstr "專案已遷移到{0}"
 
+msgid "Project script"
+msgstr "專案指令碼"
+
 #. placeholder {0}: result.repoPath
 msgid "Project set up at {0}"
 msgstr "專案已設定在{0}"
@@ -16999,6 +17206,12 @@ msgstr "正在使工作區休眠"
 msgid "px"
 msgstr "px"
 
+msgid "Python 3"
+msgstr "Python 3"
+
+msgid "Python executable"
+msgstr "Python 執行檔"
+
 msgid "Query events and feature flags"
 msgstr "查詢事件和功能開關"
 
@@ -17043,6 +17256,10 @@ msgstr "加入佇列；按⌘↩引導目前回合"
 
 msgid "Queued"
 msgstr "排隊中"
+
+msgctxt "training run status"
+msgid "Queued"
+msgstr "已排入佇列"
 
 msgid "Queued · {position}"
 msgstr "排隊中 · {position}"
@@ -17359,6 +17576,9 @@ msgstr "正在讀取工作區活動"
 msgid "Reading your local usage…"
 msgstr "正在讀取本地用量…"
 
+msgid "Ready"
+msgstr "就緒"
+
 msgctxt "cloud workspace status"
 msgid "Ready"
 msgstr "就緒"
@@ -17430,6 +17650,9 @@ msgstr "最近使用的 App"
 msgid "Recent chats"
 msgstr "最近的聊天"
 
+msgid "Recent evals"
+msgstr "最近的評估"
+
 msgid "Recent invoices"
 msgstr "最近的帳單"
 
@@ -17450,6 +17673,9 @@ msgstr "最近"
 
 msgid "Recharts container + tooltip themed via --chart-1…5 tokens"
 msgstr "透過 --chart-1…5 權杖設定主題的 Recharts 容器與提示框"
+
+msgid "Recipe"
+msgstr "配方"
 
 msgid "Recommended size 256×256."
 msgstr "推薦尺寸256×256。"
@@ -18046,6 +18272,9 @@ msgstr "儲存庫URL或路徑"
 msgid "Request"
 msgstr "要求"
 
+msgid "Request access"
+msgstr "要求存取權"
+
 msgid "Request Body"
 msgstr "請求體"
 
@@ -18632,6 +18861,9 @@ msgstr "在您的設備上並行運行 10 多個編程代理"
 msgid "Run 10+ parallel coding agents on your machine."
 msgstr "在你的機器上並行執行10個以上的編碼代理程式。"
 
+msgid "Run a small CPU training job on synthetic data using Python 3."
+msgstr "使用 Python 3 和合成資料，在 CPU 上執行小型訓練工作。"
+
 msgid "Run again"
 msgstr "重新執行"
 
@@ -18675,11 +18907,17 @@ msgstr "在 Paradev 雲端工作區中執行編碼代理，筆電闔上也能繼
 msgid "Run commands and navigate the application."
 msgstr "執行命令並在應用中導航。"
 
+msgid "Run eval"
+msgstr "執行評估"
+
 msgid "Run history"
 msgstr "執行歷史"
 
 msgid "Run History"
 msgstr "執行歷史"
+
+msgid "Run ID"
+msgstr "執行 ID"
 
 msgid "Run in Workspace"
 msgstr "在工作區中執行"
@@ -18764,6 +19002,10 @@ msgid "Running"
 msgstr "執行中"
 
 msgctxt "tool call status"
+msgid "Running"
+msgstr "執行中"
+
+msgctxt "training run status"
 msgid "Running"
 msgstr "執行中"
 
@@ -19001,6 +19243,9 @@ msgstr "SCIM帳號開通"
 msgid "Scope"
 msgstr "範圍"
 
+msgid "Score a downloaded model on your own examples. Each eval runs as a training run."
+msgstr "用你自己的範例為已下載的模型評分。每次評估都會以一次訓練執行來進行。"
+
 #. placeholder {0}: String(MIN_ACTIVE_DAYS)
 msgid "Scoring starts once the board can see {0} days of usage."
 msgstr "當看板看到 {0} 天的使用資料後，才會開始計分。"
@@ -19219,6 +19464,9 @@ msgstr "在排行榜中搜尋對手"
 msgid "Search the web"
 msgstr "搜尋網頁"
 
+msgid "Search training runs"
+msgstr "搜尋訓練執行"
+
 msgid "Search triggers..."
 msgstr "搜尋觸發條件..."
 
@@ -19367,6 +19615,7 @@ msgid "Select"
 msgstr "選擇框"
 
 #. placeholder {0}: automation.name
+#. placeholder {0}: run.spec.name
 msgid "Select {0}"
 msgstr "選取 {0}"
 
@@ -19411,6 +19660,9 @@ msgstr "從下拉選單中選擇編輯器"
 
 msgid "Select an organization"
 msgstr "選擇一個組織"
+
+msgid "Select another run to compare"
+msgstr "再選取一次執行以比較"
 
 msgid "Select at least one repository"
 msgstr "請至少選擇一個儲存庫"
@@ -19496,6 +19748,9 @@ msgstr "選擇團隊"
 msgid "Select terminal script directory"
 msgstr "選擇終端指令碼目錄"
 
+msgid "Select two or more runs on this machine to compare."
+msgstr "請從這部電腦中選取至少兩次執行進行比較。"
+
 msgid "Select worktree location"
 msgstr "選擇worktree位置"
 
@@ -19525,6 +19780,9 @@ msgstr "自行託管"
 
 msgid "Send"
 msgstr "傳送"
+
+msgid "Send a prompt to a downloaded model, or to two models side by side."
+msgstr "向一個已下載的模型傳送提示詞，或同時傳送給兩個模型並排比較。"
 
 msgid "Send an invitation to join {organizationName}. Expires in 48 hours."
 msgstr "傳送加入{organizationName}的邀請。48小時後過期。"
@@ -19828,6 +20086,9 @@ msgstr "設定 → 遠端存取 → 「允許遠端工作區通過中繼存取�
 msgid "Settings are not available for this device"
 msgstr "此裝置無法使用設定"
 
+msgid "Settings that differ between the runs"
+msgstr "各次執行之間不同的設定"
+
 msgid "Settings..."
 msgstr "設定..."
 
@@ -20117,6 +20378,9 @@ msgstr "顯示評審評論"
 msgid "Show running agents under each workspace in the sidebar, with their live status."
 msgstr "在側邊欄每個工作區下顯示正在執行的代理程式及其即時狀態。"
 
+msgid "Show sample performance data in Anvil."
+msgstr "在 Anvil 中顯示範例效能資料。"
+
 msgid "Show Scripts Bar"
 msgstr "顯示指令碼欄"
 
@@ -20262,6 +20526,9 @@ msgstr "使用GitHub登入"
 
 msgid "Sign in with Google"
 msgstr "使用Google登入"
+
+msgid "Sign in with Hugging Face and request access to this model."
+msgstr "登入 Hugging Face 並要求存取此模型。"
 
 msgid "Sign out"
 msgstr "登出"
@@ -20908,6 +21175,9 @@ msgstr "開始新會話"
 msgid "Start or stop the workspace run command"
 msgstr "啟動或停止工作區執行命令"
 
+msgid "Start run"
+msgstr "開始執行"
+
 msgid "Start script"
 msgstr "啟動指令碼"
 
@@ -21095,6 +21365,10 @@ msgid "Stopped"
 msgstr "已停止"
 
 msgctxt "cloud workspace boot"
+msgid "Stopped"
+msgstr "已停止"
+
+msgctxt "training run status"
 msgid "Stopped"
 msgstr "已停止"
 
@@ -21690,6 +21964,9 @@ msgstr "在我的開發伺服器上測試註冊流程"
 msgid "Text"
 msgstr "正文"
 
+msgid "Text generation"
+msgstr "文字生成"
+
 msgid "Text input with emoji picker support"
 msgstr "支援emoji選擇器的文字輸入框"
 
@@ -21698,6 +21975,9 @@ msgstr "文字大小"
 
 msgid "Text style"
 msgstr "文字樣式"
+
+msgid "Text to image"
+msgstr "文字轉圖像"
 
 msgid "Textarea"
 msgstr "多行文字框"
@@ -22025,6 +22305,9 @@ msgstr "主機已上線。建立工作區時選擇它。"
 msgid "The host reported a failed update."
 msgstr "主機回報更新失敗。"
 
+msgid "The host service is not running"
+msgstr "主機服務未執行"
+
 msgid "The host service on this computer is not running."
 msgstr "這台電腦上的主機服務未執行。"
 
@@ -22203,6 +22486,12 @@ msgstr "其餘內容已省略：這一輪所做的超出了保留的範圍。"
 
 msgid "The rubric"
 msgstr "評分表"
+
+msgid "The run has not printed anything yet."
+msgstr "此次執行尚未產生輸出。"
+
+msgid "The run spec is not valid JSON."
+msgstr "執行規格不是有效的 JSON。"
 
 #. placeholder {0}: remoteHost?.name ?? t({ message: "the target host", })
 msgid "The run was skipped because <0>{0}</0> isn't connected to the Paradev relay. Make sure relay access is on in Settings > Remote Access on that device, then run it again."
@@ -22770,6 +23059,9 @@ msgstr "這個討論裡沒有可回覆的評論。"
 msgid "This thread is not open to agents. A person has to comment on it before an agent can reply."
 msgstr "此討論串尚未移交給代理程式。需要有人先從頁面上移交。"
 
+msgid "This training run is not on this machine."
+msgstr "此次訓練執行不在這部電腦上。"
+
 msgid "This turn"
 msgstr "本輪"
 
@@ -22905,6 +23197,9 @@ msgstr "到第一個工作區的時間"
 
 msgid "Tinted"
 msgstr "色調"
+
+msgid "Tiny text model"
+msgstr "微型文字模型"
 
 msgid "Tip"
 msgstr "提示"
@@ -23135,9 +23430,6 @@ msgstr "追蹤和管理從Linear同步的任務。不用離開Paradev就能掌�
 msgid "Track budgets and spending"
 msgstr "追蹤預算和支出"
 
-msgid "Track down that flaky test…"
-msgstr "揪出那個不穩定的測試…"
-
 msgid "Track file changes per turn"
 msgstr "依輪次追蹤檔案變更"
 
@@ -23150,8 +23442,20 @@ msgstr "追蹤品牌在 AI 搜尋中的表現"
 msgid "Tracking"
 msgstr "已追蹤"
 
+msgid "Train a character model on sample text using Python 3."
+msgstr "使用 Python 3 在範例文字上訓練字元級模型。"
+
+msgid "Train a tiny model from scratch"
+msgstr "從頭訓練微型模型"
+
+msgid "Train from scratch on sample text for 60 steps. Saves validation loss and a checkpoint."
+msgstr "使用範例文字從零開始訓練 60 步。儲存驗證損失和一個檢查點。"
+
 msgid "Training runs"
 msgstr "訓練執行"
+
+msgid "Training setup"
+msgstr "訓練設定"
 
 msgid "Transcribing"
 msgstr "正在轉寫"
@@ -23167,6 +23471,9 @@ msgstr "樹狀檢視"
 
 msgid "Trend"
 msgstr "趨勢"
+
+msgid "Trending"
+msgstr "熱門趨勢"
 
 msgid "Triage issues and failing CI"
 msgstr "分類 issue 和失敗的 CI"
@@ -23212,6 +23519,9 @@ msgstr "換個搜尋詞或篩選條件試試。"
 
 msgid "Try a different search term or another place."
 msgstr "試試其他搜尋詞或其他位置。"
+
+msgid "Try a few learning rates and compare"
+msgstr "嘗試並比較數個學習率"
 
 msgid "Try again"
 msgstr "重試"
@@ -23768,9 +24078,6 @@ msgstr "正在更新…"
 msgid "Upgrade"
 msgstr "升級"
 
-msgid "Upgrade a dependency and fix what breaks…"
-msgstr "升級一個相依性，並修好被它弄壞的地方…"
-
 msgid "Upgrade to {planName}"
 msgstr "升級到 {planName}"
 
@@ -23876,6 +24183,9 @@ msgstr "使用情境"
 
 msgid "Use Claude Code, Codex, or any coding agent. Choose per task or run several side by side."
 msgstr "使用Claude Code、Codex或任何編碼代理程式。按任務選擇，或讓多個並行執行。"
+
+msgid "Use example"
+msgstr "使用範例"
 
 msgid "Use global default"
 msgstr "使用全域性預設值"
@@ -24232,6 +24542,9 @@ msgctxt "Paradev tool"
 msgid "Waiting for terminal output"
 msgstr "正在等待終端輸出"
 
+msgid "Waiting for the GPU queue"
+msgstr "正在 GPU 佇列中等待"
+
 msgid "Waiting for the subagent's first message…"
 msgstr "正在等待子代理程式的第一則訊息…"
 
@@ -24431,6 +24744,9 @@ msgstr "你在頁面上看到了什麼？"
 msgid "What do you want to do?"
 msgstr "你想做什麼？"
 
+msgid "What do you want to train?"
+msgstr "你想訓練什麼？"
+
 msgid "What early users say"
 msgstr "早期使用者怎麼說"
 
@@ -24491,11 +24807,11 @@ msgstr "已發布內容"
 msgid "What should run automatically?"
 msgstr "哪些事應該自動執行？"
 
+msgid "What should the models answer?"
+msgstr "模型應該回答什麼？"
+
 msgid "What should the page show?"
 msgstr "頁面應顯示什麼?"
-
-msgid "What should we build next?"
-msgstr "接下來做點什麼？"
 
 msgid "What teams automate"
 msgstr "團隊都在自動化什麼"
@@ -24505,6 +24821,9 @@ msgstr "這些評論所針對的內容已不在頁面上，因此沒有標記。
 
 msgid "What this environment's builds and cloud workspaces run. Without one, the cloud reads the primary repository's .paradev/config.toml."
 msgstr "此環境的建置和雲端工作區執行的內容。沒有設定時，雲端讀取主要儲存庫的 .paradev/config.toml。"
+
+msgid "What this machine has for training, and the runs using it."
+msgstr "這台電腦可用於訓練的資源，以及正在使用它的執行。"
 
 msgid "What we believe"
 msgstr "我們的信念"
@@ -24851,8 +25170,8 @@ msgstr "撰寫回覆"
 msgid "Write a reply…"
 msgstr "寫一條回覆…"
 
-msgid "Write docs for the part everyone asks about…"
-msgstr "給大家最常問的那部分寫文件…"
+msgid "Write a run spec"
+msgstr "撰寫執行規格"
 
 msgid "Write once. Runs in every agent."
 msgstr "撰寫一次，在每個代理程式中執行。"

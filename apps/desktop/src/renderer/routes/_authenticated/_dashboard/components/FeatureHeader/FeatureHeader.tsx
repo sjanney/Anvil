@@ -44,7 +44,9 @@ export function FeatureHeader({
 	return (
 		<div className="flex flex-wrap items-center justify-between gap-3">
 			<div className="flex items-center gap-1.5">
-				<h1 className="font-semibold text-xl tracking-tight">{title}</h1>
+				<h1 className="font-medium text-[1.875rem] leading-tight tracking-tight">
+					{title}
+				</h1>
 				{docsUrl && (
 					<Tooltip>
 						<TooltipTrigger asChild>
@@ -75,6 +77,7 @@ export function FeatureHeader({
 					<ButtonGroup>
 						<Button
 							size="sm"
+							className="h-10 rounded-l-full px-4"
 							disabled={primaryAction.disabled}
 							onClick={primaryAction.onSelect}
 						>
@@ -85,7 +88,7 @@ export function FeatureHeader({
 							<DropdownMenuTrigger asChild>
 								<Button
 									size="sm"
-									className="px-2"
+									className="h-10 rounded-r-full px-3"
 									aria-label={t({ message: "More create options" })}
 								>
 									<LuChevronDown className="size-3.5" />

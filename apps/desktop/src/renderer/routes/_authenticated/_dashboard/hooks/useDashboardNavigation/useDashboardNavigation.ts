@@ -1,4 +1,4 @@
-import { useNavigate } from "@tanstack/react-router";
+import { useNavigate, useRouterState } from "@tanstack/react-router";
 import { GATED_FEATURES, usePaywall } from "renderer/components/Paywall";
 import { useMatchRoute } from "renderer/hooks/useMatchRoute";
 import { cloudTrpc } from "renderer/lib/cloud-trpc";
@@ -15,6 +15,9 @@ import {
 /** The rail's destinations. Each list screen reopens with the filters it last showed. */
 export function useDashboardNavigation() {
 	const navigate = useNavigate();
+	const pathname = useRouterState({
+		select: (state) => state.location.pathname.replace(/\/$/, ""),
+	});
 	const matchRoute = useMatchRoute();
 	const { gateFeature, hasAccess } = usePaywall();
 	const cloudUtils = cloudTrpc.useUtils();
@@ -44,8 +47,9 @@ export function useDashboardNavigation() {
 	};
 
 	return {
-		isHomeOpen: !!matchRoute({ to: "/new-workspace" }),
-		openHome: () => navigate({ to: "/new-workspace" }),
+		isHomeOpen: pathname === "/home",
+		isNewChatOpen: pathname === "/new-workspace",
+		openHome: () => navigate({ to: "/home" }),
 
 		isChannelsOpen: isChatSection,
 		openChannels: () => navigate({ to: "/chats" }),
@@ -53,7 +57,8 @@ export function useDashboardNavigation() {
 		isWorkspacesOpen: !!matchRoute({ to: "/workspaces" }),
 		openWorkspaces: () => navigate({ to: "/workspaces" }),
 
-		isTrainingOpen: !!matchRoute({ to: "/training", fuzzy: true }),
+		isTrainingOpen:
+			pathname === "/training" || pathname.startsWith("/training/"),
 		openTraining: () => navigate({ to: "/training" }),
 
 		isAutomationsOpen: !!matchRoute({ to: "/automations", fuzzy: true }),

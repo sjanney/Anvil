@@ -61,7 +61,7 @@ interface DashboardSidebarExpandedWorkspaceRowProps
 	onKeyboardActivate?: KeyboardEventHandler<HTMLDivElement>;
 	onWorkspaceChipsClick?: MouseEventHandler<HTMLDivElement>;
 	onDoubleClick?: () => void;
-	onCloseWorkspaceClick: () => void;
+	onCloseWorkspaceClick?: () => void;
 	onRemoveFromSidebarClick: () => void;
 	onRenameValueChange: (value: string) => void;
 	onSubmitRename: () => void;
@@ -387,7 +387,7 @@ export const DashboardSidebarExpandedWorkspaceRow = forwardRef<
 										/>
 									)}
 								</span>
-								{!isPending && !isSelected && (
+								{!isPending && !isSelected && onCloseWorkspaceClick && (
 									<div className="hidden items-center justify-end gap-1.5 group-hover:flex group-[:focus-within:not(:focus:not(:focus-visible))]:flex">
 										{shortcutLabel && (
 											<span className="shrink-0 font-mono text-[10px] tabular-nums text-muted-foreground">

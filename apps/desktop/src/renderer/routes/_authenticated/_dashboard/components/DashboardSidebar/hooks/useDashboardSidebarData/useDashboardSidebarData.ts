@@ -15,6 +15,7 @@ import { useKnownHosts } from "renderer/hooks/known-hosts/useKnownHosts";
 import { useActiveOrganizationId } from "renderer/hooks/useActiveOrganizationId";
 import { useCloudWorkspaces } from "renderer/hooks/useCloudWorkspaces";
 import { useRelayUrl } from "renderer/hooks/useRelayUrl";
+import { useAnvilDemoStore } from "renderer/lib/anvil-demo/store";
 import { authClient } from "renderer/lib/auth-client";
 import { getHostServiceClientByUrl } from "renderer/lib/host-service-client";
 import { hostQueryFn } from "renderer/lib/hostQueryFn";
@@ -55,6 +56,7 @@ import {
 	buildDashboardSidebarSessions,
 	partitionSidebarWorkspacesByPinned,
 } from "./buildDashboardSidebarProjects";
+import { demoWorkspace } from "./demoWorkspace";
 import {
 	derivePullRequestQueryTargets,
 	getDashboardSidebarPullRequestQueryKey,
@@ -151,6 +153,21 @@ function useStableDashboardSidebarProjects(
 }
 
 export function useDashboardSidebarData() {
+	const demoNow = useAnvilDemoStore((state) => state.demo?.now);
+	const demoSidebar = useMemo(() => {
+		if (demoNow === undefined) return null;
+		const sample = demoWorkspace(demoNow);
+		return {
+			groups: [],
+			hiddenProjects: [],
+			pinnedWorkspaces: [],
+			sessionWorkspaces: [sample],
+			sessionChildren: [{ type: "workspace" as const, workspace: sample }],
+			githubStatus: null,
+			refreshWorkspacePullRequest: () => {},
+			toggleProjectCollapsed: () => {},
+		};
+	}, [demoNow]);
 	const { t } = useLingui();
 	const collections = useCollections();
 	const { machineId, activeHostUrl } = useLocalHostService();
@@ -867,6 +884,8 @@ export function useDashboardSidebarData() {
 		[computedPinnedWorkspaces, cloudRowById],
 	);
 	const pinnedWorkspaces = useJsonStable(decoratedPinnedWorkspaces);
+
+	if (demoSidebar) return demoSidebar;
 
 	return {
 		groups,

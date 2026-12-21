@@ -8,24 +8,33 @@ import {
 	EmptyTitle,
 } from "@superset/ui/empty";
 import { Input } from "@superset/ui/input";
+import {
+	Select,
+	SelectContent,
+	SelectItem,
+	SelectTrigger,
+	SelectValue,
+} from "@superset/ui/select";
 import { Skeleton } from "@superset/ui/skeleton";
 import { Tabs, TabsList, TabsTrigger } from "@superset/ui/tabs";
-import { useState } from "react";
+import { type ReactNode, useState } from "react";
 import {
 	LuColumns2,
+	LuFolder,
+	LuPlus,
 	LuRotateCw,
 	LuSearch,
 	LuSearchX,
+	LuSparkles,
 	LuTriangleAlert,
 } from "react-icons/lu";
-import { FeatureHeader } from "renderer/routes/_authenticated/_dashboard/components/FeatureHeader";
+import { AnvilSectionIntro } from "../../../components/AnvilSectionIntro";
 import { TrainingEmptyState } from "./components/TrainingEmptyState";
 import { TrainingRunsTable } from "./components/TrainingRunsTable";
-import { TrainingStatCards } from "./components/TrainingStatCards";
 import type { TrainingRunRow, TrainingRunsFilter } from "./types";
 
 const TAB_CLASS =
-	"h-8 rounded-md px-3 data-[state=active]:bg-accent data-[state=active]:text-foreground data-[state=inactive]:text-muted-foreground";
+	"h-8 rounded-full px-3 data-[state=active]:bg-accent data-[state=active]:text-foreground data-[state=inactive]:text-muted-foreground";
 
 const IN_FILTER: Record<TrainingRunsFilter, (run: TrainingRunRow) => boolean> =
 	{
@@ -47,12 +56,14 @@ export interface TrainingRunsViewProps {
 	now: number;
 	isLoading: boolean;
 	errorMessage: string | null;
-	isAskingAgent: boolean;
 	onRetry: () => void;
 	onOpenRun: (runId: string) => void;
 	onNewRun: () => void;
 	onAskAgent: (prompt?: string) => void;
 	onCompare: (runIds: string[]) => void;
+	proposals?: ReactNode;
+	initialFilter?: TrainingRunsFilter;
+	initialProjectId?: string;
 }
 
 const MAX_COMPARED = 6;
@@ -63,16 +74,19 @@ export function TrainingRunsView({
 	now,
 	isLoading,
 	errorMessage,
-	isAskingAgent,
 	onRetry,
 	onOpenRun,
 	onNewRun,
 	onAskAgent,
 	onCompare,
+	proposals,
+	initialFilter = "all",
+	initialProjectId,
 }: TrainingRunsViewProps) {
 	const { t } = useLingui();
-	const [filter, setFilter] = useState<TrainingRunsFilter>("all");
+	const [filter, setFilter] = useState<TrainingRunsFilter>(initialFilter);
 	const [search, setSearch] = useState("");
+	const [projectId, setProjectId] = useState(initialProjectId ?? "all");
 	const [selected, setSelected] = useState<string[]>([]);
 	const toggleSelected = (runId: string) =>
 		setSelected((current) =>
@@ -81,18 +95,21 @@ export function TrainingRunsView({
 				: [...current, runId].slice(-MAX_COMPARED),
 		);
 	const query = search.trim().toLowerCase();
-	const visible = runs.filter(
+	const projectRuns =
+		projectId === "all"
+			? runs
+			: runs.filter((run) => run.projectId === projectId);
+	const visible = projectRuns.filter(
 		(run) =>
 			IN_FILTER[filter](run) &&
 			(!query ||
 				run.spec.name.toLowerCase().includes(query) ||
+				(projectNames.get(run.projectId) ?? "").toLowerCase().includes(query) ||
 				[run.spec.command, ...run.spec.args]
 					.join(" ")
 					.toLowerCase()
 					.includes(query)),
 	);
-	const count = (status: TrainingRunRow["status"]) =>
-		runs.filter((run) => run.status === status).length;
 	const hasRuns = runs.length > 0;
 	const tabs: { value: TrainingRunsFilter; label: string }[] = [
 		{ value: "all", label: t({ message: "All", context: "training runs" }) },
@@ -111,27 +128,33 @@ export function TrainingRunsView({
 	];
 
 	return (
-		<div className="mx-auto flex min-h-full w-full max-w-5xl flex-col px-8 pt-4 pb-12">
-			<FeatureHeader
+		<div className="flex min-w-0 flex-1 flex-col gap-4">
+			<AnvilSectionIntro
 				title={<Trans>Training runs</Trans>}
-				onCreate={() => onAskAgent()}
-				isCreating={isAskingAgent}
-				showCreate={hasRuns}
-				createDescription={<Trans>Describe what to train to your agent</Trans>}
-				primaryAction={{
-					label: <Trans>New run</Trans>,
-					onSelect: onNewRun,
-					disabled: false,
-				}}
+				actions={
+					<>
+						{hasRuns && (
+							<Button
+								variant="outline"
+								size="sm"
+								className="rounded-full"
+								onClick={() => onAskAgent()}
+							>
+								<LuSparkles aria-hidden />
+								<Trans>Create with AI</Trans>
+							</Button>
+						)}
+						<Button size="sm" className="rounded-full" onClick={onNewRun}>
+							<LuPlus aria-hidden />
+							<Trans>New run</Trans>
+						</Button>
+					</>
+				}
 			/>
+			{proposals}
 
 			{isLoading ? (
 				<div className="mt-5 space-y-2">
-					<div className="grid grid-cols-2 gap-2 lg:grid-cols-4">
-						{["a", "b", "c", "d"].map((key) => (
-							<Skeleton key={key} className="h-[62px] w-full" />
-						))}
-					</div>
 					{["e", "f", "g"].map((key) => (
 						<Skeleton key={key} className="h-12 w-full" />
 					))}
@@ -160,84 +183,104 @@ export function TrainingRunsView({
 					</Button>
 				</Empty>
 			) : !hasRuns ? (
-				<div className="flex flex-1 flex-col py-6">
-					<TrainingEmptyState
-						onAskAgent={onAskAgent}
-						isAskingAgent={isAskingAgent}
-						onNewRun={onNewRun}
-					/>
-				</div>
+				<TrainingEmptyState onAskAgent={onAskAgent} />
 			) : (
 				<>
-					<div className="mt-5">
-						<TrainingStatCards
-							running={count("running") + count("canceling")}
-							queued={count("queued")}
-							succeeded={count("succeeded")}
-							failed={count("failed")}
-						/>
-					</div>
-					<div className="mt-6 flex items-center justify-between gap-2">
-						<Tabs
-							value={filter}
-							onValueChange={(value) => setFilter(value as TrainingRunsFilter)}
-						>
-							<TabsList className="h-8 gap-1 bg-transparent p-0">
-								{tabs.map((tab) => (
-									<TabsTrigger
-										key={tab.value}
-										value={tab.value}
-										className={TAB_CLASS}
-									>
-										<span className="text-sm">{tab.label}</span>
-										<span className="ml-1 text-muted-foreground text-xs tabular-nums">
-											{runs.filter(IN_FILTER[tab.value]).length}
-										</span>
-									</TabsTrigger>
-								))}
-							</TabsList>
-						</Tabs>
-						<div className="relative">
-							<LuSearch className="-translate-y-1/2 pointer-events-none absolute top-1/2 left-2.5 size-3.5 text-muted-foreground" />
-							<Input
-								value={search}
-								onChange={(event) => setSearch(event.target.value)}
-								placeholder={t({ message: "Search" })}
-								aria-label={t({ message: "Search training runs" })}
-								className="h-8 w-44 pl-8"
-							/>
-						</div>
-					</div>
-					{selected.length > 0 && (
-						<div className="mt-3 flex items-center justify-between gap-2 rounded-lg border border-border bg-muted/30 py-1.5 pr-1.5 pl-3.5">
-							<span className="text-muted-foreground text-sm">
-								{selected.length < 2 ? (
-									<Trans>Select another run to compare</Trans>
-								) : (
-									<Trans>{selected.length} runs selected</Trans>
-								)}
-							</span>
-							<div className="flex items-center gap-1">
-								<Button
-									size="sm"
-									variant="ghost"
-									className="text-muted-foreground"
-									onClick={() => setSelected([])}
+					<div className="sticky top-0 z-10 min-w-0 rounded-xl border border-border bg-background">
+						<div className="flex flex-wrap items-center gap-2 border-border border-b px-3 py-2.5">
+							<div className="relative min-w-36 flex-1">
+								<LuSearch
+									aria-hidden
+									className="-translate-y-1/2 pointer-events-none absolute top-1/2 left-2.5 size-3.5 text-muted-foreground"
+								/>
+								<Input
+									type="search"
+									value={search}
+									onChange={(event) => setSearch(event.target.value)}
+									placeholder={t`Search training runs`}
+									aria-label={t`Search training runs`}
+									className="h-9 w-full rounded-lg border-transparent bg-muted/50 pl-8"
+								/>
+							</div>
+							<Select value={projectId} onValueChange={setProjectId}>
+								<SelectTrigger
+									aria-label={t`Project`}
+									className="min-w-0 max-w-52 rounded-lg"
 								>
-									<Trans>Clear</Trans>
-								</Button>
+									<LuFolder aria-hidden className="size-3.5 shrink-0" />
+									<SelectValue placeholder={t`Project`} />
+								</SelectTrigger>
+								<SelectContent>
+									<SelectItem value="all">
+										<Trans>All projects</Trans>
+									</SelectItem>
+									{projectId !== "all" && !projectNames.has(projectId) && (
+										<SelectItem value={projectId}>
+											<Trans>Project</Trans>
+										</SelectItem>
+									)}
+									{[...projectNames].map(([id, name]) => (
+										<SelectItem key={id} value={id}>
+											{name}
+										</SelectItem>
+									))}
+								</SelectContent>
+							</Select>
+						</div>
+						<div className="flex flex-wrap items-center justify-between gap-2 px-3 py-1.5">
+							<Tabs
+								value={filter}
+								onValueChange={(value) =>
+									setFilter(value as TrainingRunsFilter)
+								}
+							>
+								<TabsList className="h-auto flex-wrap justify-start gap-1 bg-transparent p-0">
+									{tabs.map((tab) => (
+										<TabsTrigger
+											key={tab.value}
+											value={tab.value}
+											className={TAB_CLASS}
+										>
+											<span>{tab.label}</span>
+											<span className="ml-1 rounded-md bg-muted px-1.5 text-muted-foreground text-xs tabular-nums">
+												{projectRuns.filter(IN_FILTER[tab.value]).length}
+											</span>
+										</TabsTrigger>
+									))}
+								</TabsList>
+							</Tabs>
+							<div className="flex flex-wrap items-center gap-2">
+								{selected.length > 0 && (
+									<>
+										<span className="text-muted-foreground text-xs">
+											{selected.length < 2 ? (
+												<Trans>Select another run to compare</Trans>
+											) : (
+												<Trans>{selected.length} runs selected</Trans>
+											)}
+										</span>
+										<Button
+											size="sm"
+											variant="ghost"
+											onClick={() => setSelected([])}
+										>
+											<Trans>Clear</Trans>
+										</Button>
+									</>
+								)}
 								<Button
 									size="sm"
+									variant={selected.length >= 2 ? "default" : "outline"}
 									disabled={selected.length < 2}
 									onClick={() => onCompare(selected)}
 								>
-									<LuColumns2 className="size-3.5" />
+									<LuColumns2 aria-hidden className="size-3.5" />
 									<Trans>Compare</Trans>
 								</Button>
 							</div>
 						</div>
-					)}
-					<div className="mt-3">
+					</div>
+					<div className="min-w-0">
 						{visible.length > 0 ? (
 							<TrainingRunsTable
 								runs={visible}

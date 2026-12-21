@@ -15,16 +15,29 @@ export function AnvilRunCard({ runId }: { runId: string }) {
 		run?.status === "canceling";
 	const now = useNow(CLOCK_TICK_MS, active);
 	if (!run) return null;
+	const canTry =
+		run.status === "succeeded" &&
+		run.artifacts.checkpoints.includes("bigram.json");
 	return (
 		<AnvilRunCardView
 			run={run}
 			metrics={run.artifacts.metrics}
+			samples={run.progress?.samples}
 			checkpointCount={run.artifacts.checkpoints.length}
 			now={now.getTime()}
 			onCancel={() => {
 				if (!cancel.isPending) cancel.mutate();
 			}}
 			onOpen={() => navigate({ to: "/training/$runId", params: { runId } })}
+			onTry={
+				canTry
+					? () =>
+							navigate({
+								to: "/training/playground",
+								search: { model: "anvil/tiny-text", checkpointRunId: runId },
+							})
+					: undefined
+			}
 		/>
 	);
 }

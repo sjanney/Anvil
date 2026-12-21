@@ -1,6 +1,6 @@
 import { describe, expect, test } from "bun:test";
 import type { ToolCall } from "@superset/chat/protocol";
-import { anvilRunCall } from "./anvilRunCall";
+import { anvilProposalCall, anvilRunCall } from "./anvilRunCall";
 
 const RUN_ID = "0b6f2c1e-8a4d-4c3b-9e2f-7d1a5c9e3b40";
 
@@ -65,4 +65,12 @@ describe("anvilRunCall", () => {
 		expect(anvilRunCall(bashCall("anvil run list", RUN_ID))).toBeNull();
 		expect(anvilRunCall(bashCall(`echo ${RUN_ID}`, RUN_ID))).toBeNull();
 	});
+});
+
+test("finds the approval ID returned by the starter command", () => {
+	const item = bashCall(
+		"anvil run starter",
+		JSON.stringify({ anvilProposalId: RUN_ID, status: "pending" }),
+	);
+	expect(anvilProposalCall(item)).toBe(RUN_ID);
 });

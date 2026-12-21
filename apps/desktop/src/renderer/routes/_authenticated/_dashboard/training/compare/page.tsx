@@ -3,10 +3,8 @@ import { useQueries, useQuery } from "@tanstack/react-query";
 import { createFileRoute, useNavigate } from "@tanstack/react-router";
 import { useCreateAgentSession } from "renderer/hooks/useCreateAgentSession";
 import { useNow } from "renderer/hooks/useNow";
-import { getHostServiceClientByUrl } from "renderer/lib/host-service-client";
+import { useAnvilHost } from "renderer/lib/anvil-demo/useAnvilHost";
 import { StateScreenShell } from "renderer/routes/_authenticated/_dashboard/components/StateScreenShell";
-import { useLocalHostService } from "renderer/routes/_authenticated/providers/LocalHostServiceProvider";
-import type { RunRecord } from "../types";
 import { RunComparisonView } from "./components/RunComparisonView";
 
 const CLOCK_TICK_MS = 30_000;
@@ -25,10 +23,7 @@ function ComparePage() {
 	const navigate = useNavigate();
 	const { runs: runsParam } = Route.useSearch();
 	const runIds = [...new Set(runsParam.split(",").filter(Boolean))];
-	const { activeHostUrl } = useLocalHostService();
-	const client = activeHostUrl
-		? getHostServiceClientByUrl(activeHostUrl)
-		: null;
+	const { activeHostUrl, client } = useAnvilHost();
 	const { createSession, isPending: isAskingAgent } = useCreateAgentSession();
 	const now = useNow(CLOCK_TICK_MS);
 	const results = useQueries({
@@ -56,7 +51,7 @@ function ComparePage() {
 	});
 	const runs = results
 		.map((result) => result.data)
-		.filter((run): run is RunRecord => !!run);
+		.filter((run) => run != null);
 	const settled = results.every((result) => !result.isPending);
 
 	if (runs.length < 2) {

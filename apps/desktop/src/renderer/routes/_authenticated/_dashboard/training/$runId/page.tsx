@@ -3,10 +3,9 @@ import { useQuery } from "@tanstack/react-query";
 import { createFileRoute, useNavigate } from "@tanstack/react-router";
 import { useCreateAgentSession } from "renderer/hooks/useCreateAgentSession";
 import { useNow } from "renderer/hooks/useNow";
-import { getHostServiceClientByUrl } from "renderer/lib/host-service-client";
+import { useAnvilHost } from "renderer/lib/anvil-demo/useAnvilHost";
 import { StateScreenShell } from "renderer/routes/_authenticated/_dashboard/components/StateScreenShell";
 import { useAnvilRun } from "renderer/routes/_authenticated/_dashboard/hooks/useAnvilRun";
-import { useLocalHostService } from "renderer/routes/_authenticated/providers/LocalHostServiceProvider";
 import { RunRecordView } from "./components/RunRecordView";
 
 const CLOCK_TICK_MS = 1000;
@@ -31,15 +30,12 @@ function askAboutRun(run: {
 function RunPage() {
 	const { runId } = Route.useParams();
 	const navigate = useNavigate();
-	const { activeHostUrl } = useLocalHostService();
+	const { activeHostUrl, client } = useAnvilHost();
 	const { run, cancel, isLoading } = useAnvilRun(runId);
 	const { createSession, isPending: isAskingAgent } = useCreateAgentSession();
 	const projects = useQuery({
 		queryKey: ["anvil-training", activeHostUrl, "projects"],
-		queryFn: () =>
-			activeHostUrl
-				? getHostServiceClientByUrl(activeHostUrl).project.list.query()
-				: [],
+		queryFn: () => client?.project.list.query() ?? [],
 		enabled: !!activeHostUrl,
 	});
 	const active =

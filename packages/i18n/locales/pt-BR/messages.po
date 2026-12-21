@@ -588,6 +588,10 @@ msgid "{0} Running"
 msgstr "{0} em execução"
 
 #. placeholder {0}: selected.length
+msgid "{0} runs selected"
+msgstr "Execuções selecionadas: {0}"
+
+#. placeholder {0}: selected.length
 msgid "{0} selected"
 msgstr "{0} selecionados"
 
@@ -849,6 +853,9 @@ msgstr "{calls} chamadas em 30 dias"
 
 msgid "{changedCount, plural, one {Changes · # file} other {Changes · # files}}"
 msgstr "{changedCount, plural, one {Alterações · # arquivo} other {Alterações · # arquivos}}"
+
+msgid "{checkpointCount} checkpoints saved"
+msgstr "Checkpoints salvos: {checkpointCount}"
 
 msgid "{closedCount, plural, one {Closed # port} other {Closed # ports}}"
 msgstr "{closedCount, plural, one {# porta fechada} other {# portas fechadas}}"
@@ -1151,6 +1158,9 @@ msgstr "{hiddenCount, plural, one {Mostrar mais # frame} other {Mostrar mais # f
 
 msgid "{hiddenLabel} more. Type to narrow the list."
 msgstr "Mais {hiddenLabel}. Digite para refinar a lista."
+
+msgid "{hiddenMetrics} more metrics"
+msgstr "Métricas adicionais: {hiddenMetrics}"
 
 msgid "{hostName} is offline"
 msgstr "{hostName} está offline"
@@ -1820,6 +1830,9 @@ msgstr "US$ 0"
 msgid "$11.5M seed led by Union Square Ventures"
 msgstr "Rodada seed de US$ 11,5 milhões liderada pela Union Square Ventures"
 
+msgid "1 checkpoint saved"
+msgstr "1 checkpoint salvo"
+
 msgid "1 cookie · Forget this site"
 msgstr "1 cookie · esquecer este site"
 
@@ -2162,6 +2175,10 @@ msgctxt "presence"
 msgid "Active"
 msgstr "Ativo"
 
+msgctxt "training runs"
+msgid "Active"
+msgstr "Ativas"
+
 msgid "active {lastActive}"
 msgstr "ativo {lastActive}"
 
@@ -2278,6 +2295,9 @@ msgstr "adicionar um agente"
 msgid "Add an environment in Settings before creating a cloud workspace"
 msgstr "Adicione um ambiente em Configurações antes de criar uma área de trabalho na nuvem"
 
+msgid "Add an evaluation for my model…"
+msgstr "Adicionar uma avaliação para meu modelo…"
+
 msgid "Add Another"
 msgstr "Adicionar outra"
 
@@ -2310,6 +2330,9 @@ msgstr "Adicionar descrição..."
 
 msgid "Add environment variables"
 msgstr "Adicionar variáveis de ambiente"
+
+msgid "Add example"
+msgstr "Adicionar exemplo"
 
 msgid "Add extension"
 msgstr "Adicionar extensão"
@@ -2369,6 +2392,9 @@ msgstr "Adicionar porta"
 msgid "Add project"
 msgstr "Adicionar projeto"
 
+msgid "Add project folder"
+msgstr "Adicionar pasta do projeto"
+
 msgid "Add Project from Folder"
 msgstr "Adicionar projeto de uma pasta"
 
@@ -2407,9 +2433,6 @@ msgstr "Adicionar membro à equipe..."
 
 msgid "Add terminal"
 msgstr "Adicionar terminal"
-
-msgid "Add tests for the riskiest untested code…"
-msgstr "Adicione testes para o código sem testes mais arriscado…"
 
 msgid "Add tests where they're missing"
 msgstr "Adicionar testes onde faltam"
@@ -2711,6 +2734,9 @@ msgstr "apelido:"
 msgid "aliases: {0}"
 msgstr "apelidos: {0}"
 
+msgid "Align with preference data"
+msgstr "Alinhar com dados de preferência"
+
 msgid "Alive"
 msgstr "Ativa"
 
@@ -2720,6 +2746,10 @@ msgstr "Todas"
 msgctxt "log scope"
 msgid "All"
 msgstr "Todos"
+
+msgctxt "training runs"
+msgid "All"
+msgstr "Todas"
 
 #. placeholder {0}: history.projects.length
 msgid "All {0} →"
@@ -3419,6 +3449,15 @@ msgstr "Pedir para {0} recomeçar"
 msgid "Ask a member to add you to this channel"
 msgstr "Peça a um membro para adicionar você a este canal"
 
+msgid "Ask agent"
+msgstr "Perguntar ao agente"
+
+msgid "Ask agent to fix"
+msgstr "Pedir ao agente para corrigir"
+
+msgid "Ask agent which is better"
+msgstr "Perguntar ao agente qual é melhor"
+
 msgid "Ask an agent for a design doc or a report. It builds the page and publishes it."
 msgstr "Peça a um agente um documento de design ou um relatório. Ele cria a página e publica."
 
@@ -3433,6 +3472,9 @@ msgstr "Pedir aprovação"
 
 msgid "Ask for this to be removed"
 msgstr "Pedir remoção"
+
+msgid "Ask the agent instead"
+msgstr "Pedir ao agente em vez disso"
 
 msgid "Ask the agent, @mention files, run /commands"
 msgstr "Peça ao agente, @mencione arquivos, use /comandos"
@@ -3836,6 +3878,9 @@ msgstr "Diretório base para novas áreas de trabalho com worktree neste host."
 msgid "Base directory for new worktrees on {selectedHostName}."
 msgstr "Diretório base para as novas worktrees em {selectedHostName}."
 
+msgid "Base model"
+msgstr "Modelo base"
+
 #. placeholder {0}: linkedPR.prNumber
 msgid "based off PR #{0}"
 msgstr "baseado no PR #{0}"
@@ -3862,6 +3907,9 @@ msgstr "? commits atrás da main, precisa de rebase"
 
 msgid "Being built right now."
 msgstr "Em construção agora."
+
+msgid "Best"
+msgstr "Melhor"
 
 msgid "Beyond: F5 is not a near-term claim"
 msgstr "Além disso: o F5 não é uma promessa de curto prazo"
@@ -4063,6 +4111,9 @@ msgstr "Traga sua própria assinatura"
 msgid "Bringing over your v1 projects"
 msgstr "Trazendo seus projetos da v1"
 
+msgid "Browse"
+msgstr "Explorar"
+
 msgid "Browse and install skills, MCP servers, and agent configs shared by the community."
 msgstr "Explore e instale skills, servidores MCP e configurações de agente compartilhados pela comunidade."
 
@@ -4071,6 +4122,12 @@ msgstr "Explorar Devs…"
 
 msgid "Browse for directory"
 msgstr "Procurar diretório"
+
+msgid "Browse models"
+msgstr "Explorar modelos"
+
+msgid "Browse models and datasets on Hugging Face and download them to this machine."
+msgstr "Explore modelos e conjuntos de dados no Hugging Face e baixe-os para esta máquina."
 
 msgid "Browse Paradev theme files shared by the community, including GitHub Dark Colorblind, Catppuccin, Ember, and One Dark Pro. Preview each palette."
 msgstr "Explore temas do Paradev compartilhados pela comunidade, incluindo GitHub Dark Colorblind, Catppuccin, Ember e One Dark Pro. Veja uma prévia de cada paleta."
@@ -4364,6 +4421,9 @@ msgstr "Cancelar plano"
 msgid "Cancel reply"
 msgstr "Cancelar resposta"
 
+msgid "Cancel run"
+msgstr "Cancelar execução"
+
 msgid "Cancel the automatic resume"
 msgstr "Cancelar a retomada automática"
 
@@ -4374,6 +4434,11 @@ msgctxt "project state"
 msgid "Canceled"
 msgstr "Cancelado"
 
+msgctxt "training run status"
+msgid "Canceled"
+msgstr "Cancelada"
+
+msgctxt "training run status"
 msgid "Canceling"
 msgstr "Cancelando"
 
@@ -4638,6 +4703,9 @@ msgstr "Verificar atualizações..."
 msgid "Check in on your agents from anywhere with our mobile app. Start work on your computer, cloud or remote machine. Comes with native PR, diff, and page viewer."
 msgstr "Acompanhe seus agentes de qualquer lugar com nosso app para celular. Comece o trabalho no seu computador, na nuvem ou em uma máquina remota. Inclui visualizadores nativos de PR, diff e páginas."
 
+msgid "Check my setup"
+msgstr "Verificar minha configuração"
+
 msgid "Check on agents and review their work from iPhone, iPad, or Android."
 msgstr "Acompanhe os agentes e revise o trabalho deles pelo iPhone, iPad ou Android."
 
@@ -4652,6 +4720,9 @@ msgstr "Verificar recursos"
 
 msgid "Check Resources"
 msgstr "Verificar recursos"
+
+msgid "Check this machine for training"
+msgstr "Verificar se esta máquina pode treinar modelos"
 
 msgid "Check your access under Settings > Security on that device."
 msgstr "Confira seu acesso em Configurações > Segurança nesse dispositivo."
@@ -4779,6 +4850,9 @@ msgstr "Escolher uma pasta"
 msgid "Choose a parent directory"
 msgstr "Escolha um diretório pai"
 
+msgid "Choose a project and review the run before adding it to the local queue."
+msgstr "Escolha um projeto e revise a execução antes de adicioná-la à fila local."
+
 msgid "Choose a project from GitHub issues before opening an issue."
 msgstr "Escolha um projeto em Issues do GitHub antes de abrir uma issue."
 
@@ -4862,9 +4936,6 @@ msgstr "Claude Code, Codex, Cursor, OpenCode, Grok Build, Antigravity, Kiro, Pi,
 
 msgid "Claude is now running in workspace component-showcase."
 msgstr "O Claude está rodando agora na área de trabalho component-showcase."
-
-msgid "Clean up stale TODOs…"
-msgstr "Limpe os TODOs antigos…"
 
 msgid "Clear"
 msgstr "Transparente"
@@ -5508,6 +5579,9 @@ msgstr "E-mail corporativo"
 msgid "Compare"
 msgstr "Comparar"
 
+msgid "Compare my last two runs…"
+msgstr "Comparar minhas duas últimas execuções…"
+
 msgid "Compare Paradev | AI Coding Comparisons and Guides"
 msgstr "Comparar o Paradev | Comparações e guias de programação com IA"
 
@@ -5517,12 +5591,18 @@ msgstr "Compare o Paradev com Cursor, Claude Code, Codex, Windsurf, Devin, GitHu
 msgid "Compare plans"
 msgstr "Comparar planos"
 
+msgid "Compare runs"
+msgstr "Comparar execuções"
+
 msgid "Compared against the default style"
 msgstr "Comparado ao estilo padrão"
 
 msgctxt "compare page type"
 msgid "Comparison"
 msgstr "Comparação"
+
+msgid "Comparison model"
+msgstr "Modelo de comparação"
 
 msgid "complete"
 msgstr "concluída"
@@ -5540,11 +5620,22 @@ msgctxt "project state"
 msgid "Completed"
 msgstr "Concluído"
 
+msgctxt "training run status"
+msgid "Completed"
+msgstr "Concluídas"
+
+msgctxt "training runs"
+msgid "Completed"
+msgstr "Concluídas"
+
 msgid "component-showcase"
 msgstr "component-showcase"
 
 msgid "Composable form layout — pairs with @superset/ui/form for react-hook-form"
 msgstr "Layout de formulário componível — combina com @superset/ui/form para react-hook-form"
+
+msgid "Compute"
+msgstr "Computação"
 
 msgid "Conductor chat history. Export it in Conductor under Settings → Account"
 msgstr "Histórico de chats do Conductor. Exporte-o no Conductor em Settings → Account"
@@ -6699,6 +6790,9 @@ msgstr "Não foi possível carregar este Dev."
 msgid "Couldn't load this run's payload."
 msgstr "Não foi possível carregar a carga útil desta execução."
 
+msgid "Couldn't load training runs"
+msgstr "Não foi possível carregar as execuções de treinamento"
+
 msgid "Couldn't load your chats. Trying again…"
 msgstr "Não foi possível carregar seus chats. Tentando novamente…"
 
@@ -7409,6 +7503,12 @@ msgstr "Dados e APIs"
 msgid "Data display"
 msgstr "Exibição de dados"
 
+msgid "Dataset"
+msgstr "Conjunto de dados"
+
+msgid "Datasets"
+msgstr "Conjuntos de dados"
+
 msgid "Date"
 msgstr "Data"
 
@@ -7782,6 +7882,9 @@ msgstr "Excluindo..."
 msgid "Deleting…"
 msgstr "Excluindo…"
 
+msgid "Demo mode"
+msgstr "Modo de demonstração"
+
 msgid "Demote yourself?"
 msgstr "Rebaixar você mesmo?"
 
@@ -7895,6 +7998,9 @@ msgstr "Pessoas desenvolvedoras"
 
 msgid "Development build"
 msgstr "Build de desenvolvimento"
+
+msgid "Device"
+msgstr "Dispositivo"
 
 msgid "Device: {selectedLabel}"
 msgstr "Dispositivo: {selectedLabel}"
@@ -8136,9 +8242,6 @@ msgstr "Exibe a barra lateral no celular."
 
 msgid "Do anything"
 msgstr "Faça qualquer coisa"
-
-msgid "Do anything in Paradev"
-msgstr "Faça qualquer coisa no Paradev"
 
 msgid "Do I need my own coding agent subscriptions?"
 msgstr "Preciso ter minhas próprias assinaturas de agentes de código?"
@@ -8450,9 +8553,6 @@ msgstr "Cada superfície tem a própria tipografia. As mudanças aparecem na hor
 msgid "Each workspace gets its own cloud machine and keeps working when your laptop is closed. Check in from your desktop or phone."
 msgstr "Cada área de trabalho tem sua própria máquina na nuvem e continua trabalhando com o notebook fechado. Acompanhe pelo desktop ou pelo celular."
 
-msgid "Earlier log output was truncated."
-msgstr "A parte inicial do log foi truncada."
-
 msgid "Early 2024"
 msgstr "Início de 2024"
 
@@ -8691,6 +8791,9 @@ msgstr "Insira um valor de {minimum} a {maximum}."
 msgid "Enter new value"
 msgstr "Digite um novo valor"
 
+msgid "Enter one argument per line."
+msgstr "Insira um argumento por linha."
+
 msgid "Enter this code on the ChatGPT sign-in page:"
 msgstr "Digite este código na página de login do ChatGPT:"
 
@@ -8753,6 +8856,9 @@ msgstr "esc para sair"
 
 msgid "estimated cost"
 msgstr "custo estimado"
+
+msgid "Evals"
+msgstr "Avaliações"
 
 msgid "Event log"
 msgstr "Log de eventos"
@@ -8884,6 +8990,9 @@ msgstr "As worktrees existentes no caminho antigo ficarão órfãs. Você pode r
 msgid "exit {0}"
 msgstr "saída {0}"
 
+msgid "Exit code"
+msgstr "Código de saída"
+
 msgid "Exit design mode"
 msgstr "Sair do modo design"
 
@@ -8898,6 +9007,10 @@ msgstr "Sair da tela cheia"
 
 msgid "Exited"
 msgstr "Encerrada"
+
+#. placeholder {0}: run.exitCode
+msgid "Exited with code {0}"
+msgstr "Terminou com o código {0}"
 
 msgid "Expand"
 msgstr "Expandir"
@@ -8936,6 +9049,9 @@ msgstr "Expandir voz"
 msgid "Expand workspace"
 msgstr "Expandir área de trabalho"
 
+msgid "Expected answer"
+msgstr "Resposta esperada"
+
 msgid "Experimental"
 msgstr "Experimental"
 
@@ -8945,8 +9061,8 @@ msgstr "VMs de nuvem experimentais no seu próprio provedor"
 msgid "Expired"
 msgstr "Expirado"
 
-msgid "Explain how this repository works…"
-msgstr "Explique como este repositório funciona…"
+msgid "Explain how training works in this repository"
+msgstr "Explicar como o treinamento funciona neste repositório"
 
 msgid "Explain to me how this repository works"
 msgstr "Explique como este repositório funciona"
@@ -9037,6 +9153,14 @@ msgstr "Falhou"
 msgctxt "tool call status"
 msgid "Failed"
 msgstr "Falhou"
+
+msgctxt "training run status"
+msgid "Failed"
+msgstr "Falhou"
+
+msgctxt "training runs"
+msgid "Failed or stopped"
+msgstr "Com falha ou interrompidas"
 
 msgid "Failed runs <0>· 7d</0>"
 msgstr "Execuções com falha <0>· 7d</0>"
@@ -9510,6 +9634,9 @@ msgstr "Favoritos"
 msgid "Feature"
 msgstr "Recurso"
 
+msgid "Feature extraction"
+msgstr "Extração de características"
+
 msgid "Featured"
 msgstr "Em destaque"
 
@@ -9666,9 +9793,6 @@ msgstr "Localizar"
 msgid "Find a person…"
 msgstr "Buscar uma pessoa…"
 
-msgid "Find a small bug and fix it…"
-msgstr "Ache um bug pequeno e corrija…"
-
 msgid "Find a team…"
 msgstr "Buscar um time…"
 
@@ -9699,8 +9823,23 @@ msgstr "Buscar neste chat"
 msgid "Find is not available for this page"
 msgstr "A busca não está disponível para esta página"
 
+msgid "Find out why my last run failed"
+msgstr "Descobrir por que minha última execução falhou"
+
+msgid "Find out why my last run failed…"
+msgstr "Descobrir por que minha última execução falhou…"
+
 msgid "Finder"
 msgstr "Finder"
+
+msgid "Fine-tune a small model on my data…"
+msgstr "Ajustar um modelo pequeno com meus dados…"
+
+msgid "Fine-tune a small model with LoRA"
+msgstr "Ajustar um modelo pequeno com LoRA"
+
+msgid "Fine-tune with LoRA"
+msgstr "Ajustar com LoRA"
 
 msgid "Finish review"
 msgstr "Concluir revisão"
@@ -9864,6 +10003,12 @@ msgstr "Para um projeto, abra o importador para vinculá-lo."
 msgid "For bug reports and feature requests, the fastest path is a GitHub issue at <0>{githubHandle}</0>. Our community lives on <1>Discord</1>, and we post updates on <2>X ({xHandle})</2> and <3>LinkedIn</3>."
 msgstr "Para relatar bugs e pedir recursos, o caminho mais rápido é abrir uma issue no GitHub em <0>{githubHandle}</0>. Nossa comunidade fica no <1>Discord</1>, e publicamos novidades no <2>X ({xHandle})</2> e no <3>LinkedIn</3>."
 
+msgid "For example Qwen/Qwen3-0.6B"
+msgstr "Por exemplo, Qwen/Qwen3-0.6B"
+
+msgid "For example Support answers"
+msgstr "Por exemplo, Respostas do suporte"
+
 msgid "For groups"
 msgstr "Para grupos"
 
@@ -9996,6 +10141,9 @@ msgstr "Grátis"
 
 msgid "Free credits"
 msgstr "Créditos gratuitos"
+
+msgid "Free disk space"
+msgstr "Espaço livre em disco"
 
 msgid "Free for everyone"
 msgstr "Grátis para todo mundo"
@@ -10370,6 +10518,14 @@ msgctxt "Paradev tool"
 msgid "Got workspace link"
 msgstr "Link da área de trabalho obtido"
 
+#. placeholder {0}: formatList(run.spec.gpuIds.map(String))
+msgctxt "which GPUs a training run uses"
+msgid "GPU {0}"
+msgstr "GPU {0}"
+
+msgid "GPUs"
+msgstr "GPUs"
+
 msgid "Grant the OS permissions Paradev needs."
 msgstr "Conceda as permissões do sistema de que o Paradev precisa."
 
@@ -10423,6 +10579,9 @@ msgstr "Convidado {number}"
 
 msgid "Guide"
 msgstr "Guia"
+
+msgid "Guided setup"
+msgstr "Configuração guiada"
 
 msgid "Guides"
 msgstr "Guias"
@@ -10869,6 +11028,9 @@ msgstr "Conteúdo ilegal"
 
 msgid "Image"
 msgstr "Imagem"
+
+msgid "Image and text to text"
+msgstr "De imagem e texto para texto"
 
 msgid "Image attachment"
 msgstr "Imagem anexada"
@@ -11370,9 +11532,6 @@ msgstr "Resposta OAuth inválida. Tente novamente."
 
 msgid "Invalid Request"
 msgstr "Requisição inválida"
-
-msgid "Invalid run spec"
-msgstr "Especificação de execução inválida"
 
 msgid "Invalid state parameter. Please try again."
 msgstr "Parâmetro de estado inválido. Tente novamente."
@@ -12078,6 +12237,9 @@ msgstr "O Linear está limitando as solicitações. Tente novamente em alguns mi
 
 msgid "Linear issues"
 msgstr "Issues do Linear"
+
+msgid "Linear regression"
+msgstr "Regressão linear"
 
 #. placeholder {0}: m.startLine
 #. placeholder {0}: metadata.startLine
@@ -12961,9 +13123,6 @@ msgstr "Mensagens"
 msgid "Messages you send go to {name}."
 msgstr "As mensagens que você enviar vão para {name}."
 
-msgid "Metrics"
-msgstr "Métricas"
-
 msgid "Microphone"
 msgstr "Microfone"
 
@@ -13059,8 +13218,17 @@ msgstr "modelo"
 msgid "Model"
 msgstr "Modelo"
 
+msgid "Model and dataset are optional and passed to your script as environment variables."
+msgstr "O modelo e o conjunto de dados são opcionais e são passados ao script como variáveis de ambiente."
+
 msgid "Model context usage"
 msgstr "Uso do contexto do modelo"
+
+msgid "Model downloads require Python 3 and huggingface_hub."
+msgstr "Para baixar modelos, é preciso ter Python 3 e huggingface_hub."
+
+msgid "Model providers"
+msgstr "Provedores de modelos"
 
 msgid "Model trends"
 msgstr "Tendências de modelos"
@@ -13473,6 +13641,9 @@ msgstr "Novo Dev"
 msgid "New environment"
 msgstr "Novo ambiente"
 
+msgid "New eval"
+msgstr "Nova avaliação"
+
 msgid "New File"
 msgstr "Novo arquivo"
 
@@ -13515,6 +13686,9 @@ msgstr "Novo projeto"
 msgid "New push to branch"
 msgstr "Novo push na branch"
 
+msgid "New run"
+msgstr "Nova execução"
+
 msgid "New section"
 msgstr "Nova seção"
 
@@ -13550,6 +13724,9 @@ msgstr "Novo terminal"
 
 msgid "New Terminal"
 msgstr "Novo terminal"
+
+msgid "New training run"
+msgstr "Nova execução de treinamento"
 
 msgid "New view"
 msgstr "Nova visualização"
@@ -13765,6 +13942,9 @@ msgstr "Nenhuma alteração para exibir."
 msgid "No chats found"
 msgstr "Nenhum chat encontrado"
 
+msgid "No checkpoints yet. The run saves them in the checkpoints folder of its output folder."
+msgstr "Ainda não há checkpoints. A execução os salva na subpasta checkpoints da pasta de saída."
+
 msgid "No checks"
 msgstr "Sem verificações"
 
@@ -13824,6 +14004,9 @@ msgstr "Nenhum contribuidor encontrado."
 
 msgid "No credit card required."
 msgstr "Sem cartão de crédito."
+
+msgid "No CUDA GPUs detected."
+msgstr "Nenhuma GPU CUDA detectada."
 
 msgid "No days available"
 msgstr "Nenhum dia disponível"
@@ -14015,6 +14198,9 @@ msgstr "Nenhuma página correspondente"
 msgid "No matching pull requests"
 msgstr "Nenhum pull request correspondente"
 
+msgid "No matching runs"
+msgstr "Nenhuma execução correspondente"
+
 msgid "No matching tasks"
 msgstr "Nenhuma tarefa correspondente"
 
@@ -14162,6 +14348,9 @@ msgstr "Nenhum projeto corresponde."
 
 msgid "No projects on this host yet"
 msgstr "Nenhum projeto neste host ainda"
+
+msgid "No projects on this machine yet."
+msgstr "Ainda não há projetos nesta máquina."
 
 msgid "No projects to link."
 msgstr "Nenhum projeto para vincular."
@@ -14381,6 +14570,9 @@ msgstr "Ninguém revisa de forma diferente por causa disso."
 
 msgid "None"
 msgstr "Nenhum"
+
+msgid "None of these runs wrote metrics.json yet."
+msgstr "Nenhuma dessas execuções gravou metrics.json ainda."
 
 msgid "None of this turn's files have changes here"
 msgstr "Nenhum arquivo deste turno tem alterações aqui"
@@ -14872,6 +15064,9 @@ msgstr "Só o dono do host pode permitir que áreas de trabalho na nuvem o acess
 msgid "Only the host owner can set its wake command"
 msgstr "Só o proprietário do host pode definir o comando de wake dele"
 
+msgid "Only the latest output is kept."
+msgstr "Apenas a saída mais recente é mantida."
+
 msgid "Only the owner can change this"
 msgstr "Somente o proprietário pode alterar isso"
 
@@ -15285,6 +15480,9 @@ msgstr "Abrir recente"
 msgid "Open roles"
 msgstr "Vagas abertas"
 
+msgid "Open run"
+msgstr "Abrir execução"
+
 msgid "Open settings"
 msgstr "Abrir configurações"
 
@@ -15639,6 +15837,9 @@ msgstr "Saída"
 
 msgid "Output · merged PRs per week"
 msgstr "Produção · PRs mesclados por semana"
+
+msgid "Output folder"
+msgstr "Pasta de saída"
 
 msgid "Output Schema"
 msgstr "Esquema de saída"
@@ -16375,6 +16576,9 @@ msgstr "Reproduzir a animação"
 msgid "Play the Paradev Pages demo"
 msgstr "Reproduzir a demo do Paradev Páginas"
 
+msgid "Playground"
+msgstr "Ambiente de testes"
+
 msgid "Please check your internet connection and try again."
 msgstr "Confira sua conexão com a internet e tente novamente."
 
@@ -16792,6 +16996,9 @@ msgstr "Projeto pronto. Abra-o pela barra lateral."
 msgid "Project relocated to {0}"
 msgstr "Projeto movido para {0}"
 
+msgid "Project script"
+msgstr "Script do projeto"
+
 #. placeholder {0}: result.repoPath
 msgid "Project set up at {0}"
 msgstr "Projeto configurado em {0}"
@@ -16999,6 +17206,12 @@ msgstr "Suspendendo área de trabalho"
 msgid "px"
 msgstr "px"
 
+msgid "Python 3"
+msgstr "Python 3"
+
+msgid "Python executable"
+msgstr "Executável do Python"
+
 msgid "Query events and feature flags"
 msgstr "Consultar eventos e feature flags"
 
@@ -17041,6 +17254,10 @@ msgstr "Enfileirar trabalho para os agentes"
 msgid "Queue; ⌘↩ to steer the running turn"
 msgstr "Na fila; ⌘↩ para redirecionar o turno em andamento"
 
+msgid "Queued"
+msgstr "Na fila"
+
+msgctxt "training run status"
 msgid "Queued"
 msgstr "Na fila"
 
@@ -17359,6 +17576,9 @@ msgstr "Lendo atividade da área de trabalho"
 msgid "Reading your local usage…"
 msgstr "Lendo seu uso local…"
 
+msgid "Ready"
+msgstr "Pronto"
+
 msgctxt "cloud workspace status"
 msgid "Ready"
 msgstr "Pronto"
@@ -17430,6 +17650,9 @@ msgstr "Apps recentes"
 msgid "Recent chats"
 msgstr "Chats recentes"
 
+msgid "Recent evals"
+msgstr "Avaliações recentes"
+
 msgid "Recent invoices"
 msgstr "Faturas recentes"
 
@@ -17450,6 +17673,9 @@ msgstr "Recentes"
 
 msgid "Recharts container + tooltip themed via --chart-1…5 tokens"
 msgstr "Contêiner do Recharts e tooltip com tema pelos tokens --chart-1…5"
+
+msgid "Recipe"
+msgstr "Receita"
 
 msgid "Recommended size 256×256."
 msgstr "Tamanho recomendado: 256×256."
@@ -18046,6 +18272,9 @@ msgstr "URL ou caminho do repositório"
 msgid "Request"
 msgstr "Solicitar"
 
+msgid "Request access"
+msgstr "Solicitar acesso"
+
 msgid "Request Body"
 msgstr "Corpo da requisição"
 
@@ -18632,6 +18861,9 @@ msgstr "Execute mais de 10 agentes de programação em paralelo na sua máquina"
 msgid "Run 10+ parallel coding agents on your machine."
 msgstr "Rode mais de 10 agentes de código em paralelo na sua máquina."
 
+msgid "Run a small CPU training job on synthetic data using Python 3."
+msgstr "Execute um treinamento pequeno na CPU com dados sintéticos e Python 3."
+
 msgid "Run again"
 msgstr "Executar novamente"
 
@@ -18675,11 +18907,17 @@ msgstr "Rode agentes de código em áreas de trabalho na nuvem do Paradev que se
 msgid "Run commands and navigate the application."
 msgstr "Execute comandos e navegue pelo aplicativo."
 
+msgid "Run eval"
+msgstr "Executar avaliação"
+
 msgid "Run history"
 msgstr "Histórico de execuções"
 
 msgid "Run History"
 msgstr "Histórico de execuções"
+
+msgid "Run ID"
+msgstr "ID da execução"
 
 msgid "Run in Workspace"
 msgstr "Executar na área de trabalho"
@@ -18764,6 +19002,10 @@ msgid "Running"
 msgstr "Em execução"
 
 msgctxt "tool call status"
+msgid "Running"
+msgstr "Em execução"
+
+msgctxt "training run status"
 msgid "Running"
 msgstr "Em execução"
 
@@ -19001,6 +19243,9 @@ msgstr "Provisionamento SCIM"
 msgid "Scope"
 msgstr "Escopo"
 
+msgid "Score a downloaded model on your own examples. Each eval runs as a training run."
+msgstr "Avalie um modelo baixado com seus próprios exemplos. Cada avaliação roda como uma execução de treinamento."
+
 #. placeholder {0}: String(MIN_ACTIVE_DAYS)
 msgid "Scoring starts once the board can see {0} days of usage."
 msgstr "A pontuação começa quando o quadro tem {0} dias de uso."
@@ -19219,6 +19464,9 @@ msgstr "Buscar um adversário na classificação"
 msgid "Search the web"
 msgstr "Pesquise na web"
 
+msgid "Search training runs"
+msgstr "Buscar execuções de treinamento"
+
 msgid "Search triggers..."
 msgstr "Buscar gatilhos..."
 
@@ -19367,6 +19615,7 @@ msgid "Select"
 msgstr "Select"
 
 #. placeholder {0}: automation.name
+#. placeholder {0}: run.spec.name
 msgid "Select {0}"
 msgstr "Selecionar {0}"
 
@@ -19411,6 +19660,9 @@ msgstr "Selecione um editor no menu"
 
 msgid "Select an organization"
 msgstr "Selecione uma organização"
+
+msgid "Select another run to compare"
+msgstr "Selecione outra execução para comparar"
 
 msgid "Select at least one repository"
 msgstr "Selecione pelo menos um repositório"
@@ -19496,6 +19748,9 @@ msgstr "Selecionar equipes"
 msgid "Select terminal script directory"
 msgstr "Selecionar o diretório do script de terminal"
 
+msgid "Select two or more runs on this machine to compare."
+msgstr "Selecione pelo menos duas execuções nesta máquina para compará-las."
+
 msgid "Select worktree location"
 msgstr "Selecionar o local das worktrees"
 
@@ -19525,6 +19780,9 @@ msgstr "Auto-hospedado"
 
 msgid "Send"
 msgstr "Enviar"
+
+msgid "Send a prompt to a downloaded model, or to two models side by side."
+msgstr "Envie um prompt para um modelo baixado, ou para dois modelos lado a lado."
 
 msgid "Send an invitation to join {organizationName}. Expires in 48 hours."
 msgstr "Envie um convite para entrar em {organizationName}. Expira em 48 horas."
@@ -19828,6 +20086,9 @@ msgstr "Configurações → Acesso remoto → “Permitir acesso remoto a este d
 msgid "Settings are not available for this device"
 msgstr "As configurações não estão disponíveis para este dispositivo"
 
+msgid "Settings that differ between the runs"
+msgstr "Configurações que diferem entre as execuções"
+
 msgid "Settings..."
 msgstr "Configurações..."
 
@@ -20117,6 +20378,9 @@ msgstr "Mostrar os comentários de revisão"
 msgid "Show running agents under each workspace in the sidebar, with their live status."
 msgstr "Mostra os agentes em execução sob cada área de trabalho na barra lateral, com o status ao vivo."
 
+msgid "Show sample performance data in Anvil."
+msgstr "Exiba dados de desempenho de exemplo no Anvil."
+
 msgid "Show Scripts Bar"
 msgstr "Mostrar a barra de scripts"
 
@@ -20262,6 +20526,9 @@ msgstr "Entrar com o GitHub"
 
 msgid "Sign in with Google"
 msgstr "Entrar com o Google"
+
+msgid "Sign in with Hugging Face and request access to this model."
+msgstr "Entre no Hugging Face e solicite acesso a este modelo."
 
 msgid "Sign out"
 msgstr "Sair"
@@ -20908,6 +21175,9 @@ msgstr "Iniciar nova sessão"
 msgid "Start or stop the workspace run command"
 msgstr "Iniciar ou parar o comando de execução da área de trabalho"
 
+msgid "Start run"
+msgstr "Iniciar execução"
+
 msgid "Start script"
 msgstr "Script de inicialização"
 
@@ -21097,6 +21367,10 @@ msgstr "Parado"
 msgctxt "cloud workspace boot"
 msgid "Stopped"
 msgstr "Parada"
+
+msgctxt "training run status"
+msgid "Stopped"
+msgstr "Interrompida"
 
 msgid "Stopped by the usage limit"
 msgstr "Interrompido pelo limite de uso"
@@ -21690,6 +21964,9 @@ msgstr "teste o fluxo de cadastro no meu servidor de desenvolvimento"
 msgid "Text"
 msgstr "Texto"
 
+msgid "Text generation"
+msgstr "Geração de texto"
+
 msgid "Text input with emoji picker support"
 msgstr "Campo de texto com suporte a seletor de emoji"
 
@@ -21698,6 +21975,9 @@ msgstr "Tamanho do texto"
 
 msgid "Text style"
 msgstr "Estilo de texto"
+
+msgid "Text to image"
+msgstr "De texto para imagem"
 
 msgid "Textarea"
 msgstr "Textarea"
@@ -22025,6 +22305,9 @@ msgstr "O host está online. Escolha-o ao criar uma área de trabalho."
 msgid "The host reported a failed update."
 msgstr "O host relatou uma falha na atualização."
 
+msgid "The host service is not running"
+msgstr "O serviço do host não está em execução"
+
 msgid "The host service on this computer is not running."
 msgstr "O serviço de host deste computador não está em execução."
 
@@ -22203,6 +22486,12 @@ msgstr "O restante foi omitido: este turno fez mais do que é guardado."
 
 msgid "The rubric"
 msgstr "A régua"
+
+msgid "The run has not printed anything yet."
+msgstr "A execução ainda não gerou nenhuma saída."
+
+msgid "The run spec is not valid JSON."
+msgstr "A especificação da execução não é um JSON válido."
 
 #. placeholder {0}: remoteHost?.name ?? t({ message: "the target host", })
 msgid "The run was skipped because <0>{0}</0> isn't connected to the Paradev relay. Make sure relay access is on in Settings > Remote Access on that device, then run it again."
@@ -22770,6 +23059,9 @@ msgstr "Esta thread não tem comentário para responder."
 msgid "This thread is not open to agents. A person has to comment on it before an agent can reply."
 msgstr "Esta thread não foi passada para um agente. Alguém precisa repassá-la pela página primeiro."
 
+msgid "This training run is not on this machine."
+msgstr "Esta execução de treinamento não está nesta máquina."
+
 msgid "This turn"
 msgstr "Este turno"
 
@@ -22905,6 +23197,9 @@ msgstr "Tempo até a primeira área de trabalho"
 
 msgid "Tinted"
 msgstr "Colorido"
+
+msgid "Tiny text model"
+msgstr "Modelo de texto pequeno"
 
 msgid "Tip"
 msgstr "Dica"
@@ -23135,9 +23430,6 @@ msgstr "Acompanhe e gerencie tarefas sincronizadas do Linear. Fique por dentro d
 msgid "Track budgets and spending"
 msgstr "Acompanhar orçamentos e gastos"
 
-msgid "Track down that flaky test…"
-msgstr "Investigue aquele teste instável…"
-
 msgid "Track file changes per turn"
 msgstr "Acompanhar alterações de arquivos por turno"
 
@@ -23150,8 +23442,20 @@ msgstr "Acompanhe sua marca na busca por IA"
 msgid "Tracking"
 msgstr "Acompanhando"
 
+msgid "Train a character model on sample text using Python 3."
+msgstr "Treine um modelo de caracteres com um texto de exemplo usando Python 3."
+
+msgid "Train a tiny model from scratch"
+msgstr "Treinar um modelo minúsculo do zero"
+
+msgid "Train from scratch on sample text for 60 steps. Saves validation loss and a checkpoint."
+msgstr "Treine do zero com texto de exemplo por 60 etapas. Salva a perda de validação e um ponto de verificação."
+
 msgid "Training runs"
 msgstr "Execuções de treinamento"
+
+msgid "Training setup"
+msgstr "Configuração do treinamento"
 
 msgid "Transcribing"
 msgstr "Transcrevendo"
@@ -23167,6 +23471,9 @@ msgstr "Visualização em árvore"
 
 msgid "Trend"
 msgstr "Tendência"
+
+msgid "Trending"
+msgstr "Em alta"
 
 msgid "Triage issues and failing CI"
 msgstr "Triar issues e CI com falha"
@@ -23212,6 +23519,9 @@ msgstr "Tente outra busca ou outro filtro."
 
 msgid "Try a different search term or another place."
 msgstr "Tente outro termo de busca ou outro lugar."
+
+msgid "Try a few learning rates and compare"
+msgstr "Experimentar e comparar algumas taxas de aprendizado"
 
 msgid "Try again"
 msgstr "Tentar novamente"
@@ -23768,9 +24078,6 @@ msgstr "Atualizando…"
 msgid "Upgrade"
 msgstr "Fazer upgrade"
 
-msgid "Upgrade a dependency and fix what breaks…"
-msgstr "Atualize uma dependência e conserte o que quebrar…"
-
 msgid "Upgrade to {planName}"
 msgstr "Fazer upgrade para {planName}"
 
@@ -23876,6 +24183,9 @@ msgstr "Casos de uso"
 
 msgid "Use Claude Code, Codex, or any coding agent. Choose per task or run several side by side."
 msgstr "Use Claude Code, Codex ou qualquer agente de código. Escolha por tarefa ou rode vários lado a lado."
+
+msgid "Use example"
+msgstr "Usar exemplo"
 
 msgid "Use global default"
 msgstr "Usar o padrão global"
@@ -24232,6 +24542,9 @@ msgctxt "Paradev tool"
 msgid "Waiting for terminal output"
 msgstr "Aguardando saída do terminal"
 
+msgid "Waiting for the GPU queue"
+msgstr "Aguardando na fila da GPU"
+
 msgid "Waiting for the subagent's first message…"
 msgstr "Aguardando a primeira mensagem do subagente…"
 
@@ -24431,6 +24744,9 @@ msgstr "O que você viu na página?"
 msgid "What do you want to do?"
 msgstr "O que você quer fazer?"
 
+msgid "What do you want to train?"
+msgstr "O que você quer treinar?"
+
 msgid "What early users say"
 msgstr "O que dizem os primeiros usuários"
 
@@ -24491,11 +24807,11 @@ msgstr "O que foi lançado"
 msgid "What should run automatically?"
 msgstr "O que deve rodar automaticamente?"
 
+msgid "What should the models answer?"
+msgstr "O que os modelos devem responder?"
+
 msgid "What should the page show?"
 msgstr "O que a página deve mostrar?"
-
-msgid "What should we build next?"
-msgstr "O que vamos construir agora?"
 
 msgid "What teams automate"
 msgstr "O que as equipes automatizam"
@@ -24505,6 +24821,9 @@ msgstr "Aquilo a que se referiam não está mais na página, então não têm ma
 
 msgid "What this environment's builds and cloud workspaces run. Without one, the cloud reads the primary repository's .paradev/config.toml."
 msgstr "O que os builds e as áreas de trabalho na nuvem deste ambiente executam. Sem ela, a nuvem lê o .paradev/config.toml do repositório principal."
+
+msgid "What this machine has for training, and the runs using it."
+msgstr "O que esta máquina tem para treinamento e as execuções que a usam."
 
 msgid "What we believe"
 msgstr "No que acreditamos"
@@ -24851,8 +25170,8 @@ msgstr "Escreva uma resposta"
 msgid "Write a reply…"
 msgstr "Escreva uma resposta…"
 
-msgid "Write docs for the part everyone asks about…"
-msgstr "Escreva a documentação da parte que todo mundo pergunta…"
+msgid "Write a run spec"
+msgstr "Escrever uma especificação de execução"
 
 msgid "Write once. Runs in every agent."
 msgstr "Escreva uma vez. Funciona em todos os agentes."

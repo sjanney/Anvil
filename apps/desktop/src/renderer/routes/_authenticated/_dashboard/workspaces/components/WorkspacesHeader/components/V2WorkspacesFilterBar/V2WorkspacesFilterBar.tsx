@@ -170,7 +170,7 @@ export function V2WorkspacesFilterBar({
 	const viewCapTitle = t({ message: `Up to ${MAX_SAVED_VIEWS} saved views` });
 
 	return (
-		<div className="flex min-h-10 flex-wrap items-center gap-1.5 px-6 py-1">
+		<div className="flex min-h-10 flex-wrap items-center gap-1.5 px-3 py-1.5">
 			{whereFilter !== WHERE_FILTER_ANYWHERE ? (
 				<FilterChip
 					label={t({ message: `Host is ${whereLabel}` })}

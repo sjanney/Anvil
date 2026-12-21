@@ -588,6 +588,10 @@ msgid "{0} Running"
 msgstr "{0} bezig"
 
 #. placeholder {0}: selected.length
+msgid "{0} runs selected"
+msgstr "Geselecteerde runs: {0}"
+
+#. placeholder {0}: selected.length
 msgid "{0} selected"
 msgstr "{0} geselecteerd"
 
@@ -849,6 +853,9 @@ msgstr "{calls} aanroepen in 30 dagen"
 
 msgid "{changedCount, plural, one {Changes · # file} other {Changes · # files}}"
 msgstr "{changedCount, plural, one {Wijzigingen · # bestand} other {Wijzigingen · # bestanden}}"
+
+msgid "{checkpointCount} checkpoints saved"
+msgstr "Opgeslagen checkpoints: {checkpointCount}"
 
 msgid "{closedCount, plural, one {Closed # port} other {Closed # ports}}"
 msgstr "{closedCount, plural, one {# poort gesloten} other {# poorten gesloten}}"
@@ -1151,6 +1158,9 @@ msgstr "{hiddenCount, plural, one {# frame meer tonen} other {# frames meer tone
 
 msgid "{hiddenLabel} more. Type to narrow the list."
 msgstr "Nog {hiddenLabel}. Typ om de lijst te verfijnen."
+
+msgid "{hiddenMetrics} more metrics"
+msgstr "Extra meetwaarden: {hiddenMetrics}"
 
 msgid "{hostName} is offline"
 msgstr "{hostName} is offline"
@@ -1820,6 +1830,9 @@ msgstr "$0"
 msgid "$11.5M seed led by Union Square Ventures"
 msgstr "Seedronde van $ 11,5 mln onder leiding van Union Square Ventures"
 
+msgid "1 checkpoint saved"
+msgstr "1 checkpoint opgeslagen"
+
 msgid "1 cookie · Forget this site"
 msgstr "1 cookie · deze site vergeten"
 
@@ -2162,6 +2175,10 @@ msgctxt "presence"
 msgid "Active"
 msgstr "Actief"
 
+msgctxt "training runs"
+msgid "Active"
+msgstr "Actief"
+
 msgid "active {lastActive}"
 msgstr "actief {lastActive}"
 
@@ -2278,6 +2295,9 @@ msgstr "een agent toevoegen"
 msgid "Add an environment in Settings before creating a cloud workspace"
 msgstr "Voeg een omgeving toe in Instellingen voordat je een cloudwerkruimte aanmaakt"
 
+msgid "Add an evaluation for my model…"
+msgstr "Een evaluatie voor mijn model toevoegen…"
+
 msgid "Add Another"
 msgstr "Nog een toevoegen"
 
@@ -2310,6 +2330,9 @@ msgstr "Beschrijving toevoegen..."
 
 msgid "Add environment variables"
 msgstr "Omgevingsvariabelen toevoegen"
+
+msgid "Add example"
+msgstr "Voorbeeld toevoegen"
 
 msgid "Add extension"
 msgstr "Extensie toevoegen"
@@ -2369,6 +2392,9 @@ msgstr "Poort toevoegen"
 msgid "Add project"
 msgstr "Project toevoegen"
 
+msgid "Add project folder"
+msgstr "Projectmap toevoegen"
+
 msgid "Add Project from Folder"
 msgstr "Project toevoegen uit map"
 
@@ -2407,9 +2433,6 @@ msgstr "Teamlid toevoegen..."
 
 msgid "Add terminal"
 msgstr "Terminal toevoegen"
-
-msgid "Add tests for the riskiest untested code…"
-msgstr "Voeg tests toe voor de riskantste ongeteste code…"
 
 msgid "Add tests where they're missing"
 msgstr "Tests toevoegen waar ze ontbreken"
@@ -2711,6 +2734,9 @@ msgstr "alias:"
 msgid "aliases: {0}"
 msgstr "aliassen: {0}"
 
+msgid "Align with preference data"
+msgstr "Afstemmen met voorkeursdata"
+
 msgid "Alive"
 msgstr "Actief"
 
@@ -2718,6 +2744,10 @@ msgid "All"
 msgstr "Alle"
 
 msgctxt "log scope"
+msgid "All"
+msgstr "Alle"
+
+msgctxt "training runs"
 msgid "All"
 msgstr "Alle"
 
@@ -3419,6 +3449,15 @@ msgstr "{0} vragen opnieuw te beginnen"
 msgid "Ask a member to add you to this channel"
 msgstr "Vraag een lid om je aan dit kanaal toe te voegen"
 
+msgid "Ask agent"
+msgstr "Agent vragen"
+
+msgid "Ask agent to fix"
+msgstr "Agent om een oplossing vragen"
+
+msgid "Ask agent which is better"
+msgstr "Agent vragen welke run beter is"
+
 msgid "Ask an agent for a design doc or a report. It builds the page and publishes it."
 msgstr "Vraag een agent om een ontwerpdocument of rapport. Hij maakt de pagina en publiceert die."
 
@@ -3433,6 +3472,9 @@ msgstr "Om goedkeuring vragen"
 
 msgid "Ask for this to be removed"
 msgstr "Vraag om verwijdering"
+
+msgid "Ask the agent instead"
+msgstr "In plaats daarvan de agent vragen"
 
 msgid "Ask the agent, @mention files, run /commands"
 msgstr "Vraag de agent, @vermeld bestanden, gebruik /commando's"
@@ -3836,6 +3878,9 @@ msgstr "Basismap voor nieuwe worktree-werkruimtes op deze host."
 msgid "Base directory for new worktrees on {selectedHostName}."
 msgstr "Basismap voor nieuwe worktrees op {selectedHostName}."
 
+msgid "Base model"
+msgstr "Basismodel"
+
 #. placeholder {0}: linkedPR.prNumber
 msgid "based off PR #{0}"
 msgstr "gebaseerd op PR #{0}"
@@ -3862,6 +3907,9 @@ msgstr "? commits achter op main, rebase nodig"
 
 msgid "Being built right now."
 msgstr "Wordt nu gebouwd."
+
+msgid "Best"
+msgstr "Beste"
 
 msgid "Beyond: F5 is not a near-term claim"
 msgstr "Verder: F5 is geen claim voor de korte termijn"
@@ -4063,6 +4111,9 @@ msgstr "Gebruik je eigen abonnement"
 msgid "Bringing over your v1 projects"
 msgstr "Je v1-projecten worden overgezet"
 
+msgid "Browse"
+msgstr "Bladeren"
+
 msgid "Browse and install skills, MCP servers, and agent configs shared by the community."
 msgstr "Blader door skills, MCP-servers en agentconfiguraties die de community deelt, en installeer ze."
 
@@ -4071,6 +4122,12 @@ msgstr "Devs bekijken…"
 
 msgid "Browse for directory"
 msgstr "Map kiezen"
+
+msgid "Browse models"
+msgstr "Modellen bekijken"
+
+msgid "Browse models and datasets on Hugging Face and download them to this machine."
+msgstr "Bekijk modellen en datasets op Hugging Face en download ze naar deze computer."
 
 msgid "Browse Paradev theme files shared by the community, including GitHub Dark Colorblind, Catppuccin, Ember, and One Dark Pro. Preview each palette."
 msgstr "Bekijk Paradev-themabestanden die door de community zijn gedeeld, waaronder GitHub Dark Colorblind, Catppuccin, Ember en One Dark Pro. Bekijk elk palet vooraf."
@@ -4364,6 +4421,9 @@ msgstr "Plan opzeggen"
 msgid "Cancel reply"
 msgstr "Antwoord annuleren"
 
+msgid "Cancel run"
+msgstr "Run annuleren"
+
 msgid "Cancel the automatic resume"
 msgstr "Automatisch hervatten annuleren"
 
@@ -4374,6 +4434,11 @@ msgctxt "project state"
 msgid "Canceled"
 msgstr "Geannuleerd"
 
+msgctxt "training run status"
+msgid "Canceled"
+msgstr "Geannuleerd"
+
+msgctxt "training run status"
 msgid "Canceling"
 msgstr "Bezig met annuleren"
 
@@ -4638,6 +4703,9 @@ msgstr "Controleren op updates..."
 msgid "Check in on your agents from anywhere with our mobile app. Start work on your computer, cloud or remote machine. Comes with native PR, diff, and page viewer."
 msgstr "Bekijk je agents overal met onze mobiele app. Start werk op je computer, in de cloud of op een externe machine. Met native weergaven voor PR's, diffs en pages."
 
+msgid "Check my setup"
+msgstr "Mijn instellingen controleren"
+
 msgid "Check on agents and review their work from iPhone, iPad, or Android."
 msgstr "Volg agents en beoordeel hun werk vanaf je iPhone, iPad of Android-toestel."
 
@@ -4652,6 +4720,9 @@ msgstr "Resources controleren"
 
 msgid "Check Resources"
 msgstr "Resources controleren"
+
+msgid "Check this machine for training"
+msgstr "Controleren of deze computer modellen kan trainen"
 
 msgid "Check your access under Settings > Security on that device."
 msgstr "Controleer je toegang onder Instellingen > Beveiliging op dat apparaat."
@@ -4779,6 +4850,9 @@ msgstr "Kies een map"
 msgid "Choose a parent directory"
 msgstr "Kies een bovenliggende map"
 
+msgid "Choose a project and review the run before adding it to the local queue."
+msgstr "Kies een project en controleer de run voordat je deze aan de lokale wachtrij toevoegt."
+
 msgid "Choose a project from GitHub issues before opening an issue."
 msgstr "Kies een project bij GitHub-issues voordat je een issue opent."
 
@@ -4862,9 +4936,6 @@ msgstr "Claude Code, Codex, Cursor, OpenCode, Grok Build, Antigravity, Kiro, Pi,
 
 msgid "Claude is now running in workspace component-showcase."
 msgstr "Claude draait nu in werkruimte component-showcase."
-
-msgid "Clean up stale TODOs…"
-msgstr "Ruim verouderde TODO's op…"
 
 msgid "Clear"
 msgstr "Helder"
@@ -5508,6 +5579,9 @@ msgstr "Zakelijk e-mailadres"
 msgid "Compare"
 msgstr "Vergelijken"
 
+msgid "Compare my last two runs…"
+msgstr "Mijn laatste twee runs vergelijken…"
+
 msgid "Compare Paradev | AI Coding Comparisons and Guides"
 msgstr "Paradev vergelijken | AI-codeervergelijkingen en gidsen"
 
@@ -5517,12 +5591,18 @@ msgstr "Vergelijk Paradev met Cursor, Claude Code, Codex, Windsurf, Devin, GitHu
 msgid "Compare plans"
 msgstr "Plannen vergelijken"
 
+msgid "Compare runs"
+msgstr "Runs vergelijken"
+
 msgid "Compared against the default style"
 msgstr "Vergeleken met de standaardstijl"
 
 msgctxt "compare page type"
 msgid "Comparison"
 msgstr "Vergelijking"
+
+msgid "Comparison model"
+msgstr "Vergelijkingsmodel"
 
 msgid "complete"
 msgstr "afgerond"
@@ -5540,11 +5620,22 @@ msgctxt "project state"
 msgid "Completed"
 msgstr "Voltooid"
 
+msgctxt "training run status"
+msgid "Completed"
+msgstr "Voltooid"
+
+msgctxt "training runs"
+msgid "Completed"
+msgstr "Voltooid"
+
 msgid "component-showcase"
 msgstr "component-showcase"
 
 msgid "Composable form layout — pairs with @superset/ui/form for react-hook-form"
 msgstr "Samenstelbare formulierlay-out — combineert met @superset/ui/form voor react-hook-form"
+
+msgid "Compute"
+msgstr "Rekenkracht"
 
 msgid "Conductor chat history. Export it in Conductor under Settings → Account"
 msgstr "Conductor-chatgeschiedenis. Exporteer die in Conductor onder Settings → Account"
@@ -6699,6 +6790,9 @@ msgstr "Deze Dev kon niet worden geladen."
 msgid "Couldn't load this run's payload."
 msgstr "Kan de payload van deze run niet laden."
 
+msgid "Couldn't load training runs"
+msgstr "Trainingsruns konden niet worden geladen"
+
 msgid "Couldn't load your chats. Trying again…"
 msgstr "Je chats konden niet worden geladen. Opnieuw proberen…"
 
@@ -7409,6 +7503,12 @@ msgstr "Data en API's"
 msgid "Data display"
 msgstr "Gegevensweergave"
 
+msgid "Dataset"
+msgstr "Dataset"
+
+msgid "Datasets"
+msgstr "Datasets"
+
 msgid "Date"
 msgstr "Datum"
 
@@ -7782,6 +7882,9 @@ msgstr "Verwijderen..."
 msgid "Deleting…"
 msgstr "Verwijderen…"
 
+msgid "Demo mode"
+msgstr "Demomodus"
+
 msgid "Demote yourself?"
 msgstr "Jezelf degraderen?"
 
@@ -7895,6 +7998,9 @@ msgstr "Ontwikkelaars"
 
 msgid "Development build"
 msgstr "Ontwikkelbuild"
+
+msgid "Device"
+msgstr "Apparaat"
 
 msgid "Device: {selectedLabel}"
 msgstr "Apparaat: {selectedLabel}"
@@ -8136,9 +8242,6 @@ msgstr "Toont de mobiele zijbalk."
 
 msgid "Do anything"
 msgstr "Doe wat je wilt"
-
-msgid "Do anything in Paradev"
-msgstr "Doe wat je wilt in Paradev"
 
 msgid "Do I need my own coding agent subscriptions?"
 msgstr "Heb ik eigen abonnementen op coding agents nodig?"
@@ -8450,9 +8553,6 @@ msgstr "Elk oppervlak heeft zijn eigen typografie. Wijzigingen zie je meteen in 
 msgid "Each workspace gets its own cloud machine and keeps working when your laptop is closed. Check in from your desktop or phone."
 msgstr "Elke werkruimte krijgt een eigen cloudmachine en werkt door als je laptop dicht is. Kijk mee op je desktop of telefoon."
 
-msgid "Earlier log output was truncated."
-msgstr "Eerdere loguitvoer is ingekort."
-
 msgid "Early 2024"
 msgstr "Begin 2024"
 
@@ -8691,6 +8791,9 @@ msgstr "Voer een bedrag in van {minimum} tot {maximum}."
 msgid "Enter new value"
 msgstr "Nieuwe waarde invoeren"
 
+msgid "Enter one argument per line."
+msgstr "Voer één argument per regel in."
+
 msgid "Enter this code on the ChatGPT sign-in page:"
 msgstr "Voer deze code in op de inlogpagina van ChatGPT:"
 
@@ -8753,6 +8856,9 @@ msgstr "esc om te verlaten"
 
 msgid "estimated cost"
 msgstr "geschatte kosten"
+
+msgid "Evals"
+msgstr "Evaluaties"
 
 msgid "Event log"
 msgstr "Gebeurtenislog"
@@ -8884,6 +8990,9 @@ msgstr "Bestaande worktrees onder het oude pad raken los. Je kunt ze opnieuw imp
 msgid "exit {0}"
 msgstr "exit {0}"
 
+msgid "Exit code"
+msgstr "Afsluitcode"
+
 msgid "Exit design mode"
 msgstr "Designmodus verlaten"
 
@@ -8898,6 +9007,10 @@ msgstr "Volledig scherm verlaten"
 
 msgid "Exited"
 msgstr "Afgesloten"
+
+#. placeholder {0}: run.exitCode
+msgid "Exited with code {0}"
+msgstr "Afgesloten met code {0}"
 
 msgid "Expand"
 msgstr "Uitklappen"
@@ -8936,6 +9049,9 @@ msgstr "Spraak uitvouwen"
 msgid "Expand workspace"
 msgstr "Werkruimte uitklappen"
 
+msgid "Expected answer"
+msgstr "Verwacht antwoord"
+
 msgid "Experimental"
 msgstr "Experimenteel"
 
@@ -8945,8 +9061,8 @@ msgstr "Experimentele cloud-VM's bij je eigen provider"
 msgid "Expired"
 msgstr "Verlopen"
 
-msgid "Explain how this repository works…"
-msgstr "Leg uit hoe deze repository werkt…"
+msgid "Explain how training works in this repository"
+msgstr "Uitleggen hoe training in deze repository werkt"
 
 msgid "Explain to me how this repository works"
 msgstr "Leg me uit hoe deze repository werkt"
@@ -9037,6 +9153,14 @@ msgstr "Mislukt"
 msgctxt "tool call status"
 msgid "Failed"
 msgstr "Mislukt"
+
+msgctxt "training run status"
+msgid "Failed"
+msgstr "Mislukt"
+
+msgctxt "training runs"
+msgid "Failed or stopped"
+msgstr "Mislukt of gestopt"
 
 msgid "Failed runs <0>· 7d</0>"
 msgstr "Mislukte uitvoeringen <0>· 7d</0>"
@@ -9510,6 +9634,9 @@ msgstr "Favorieten"
 msgid "Feature"
 msgstr "Functie"
 
+msgid "Feature extraction"
+msgstr "Kenmerkextractie"
+
 msgid "Featured"
 msgstr "Uitgelicht"
 
@@ -9666,9 +9793,6 @@ msgstr "Zoeken"
 msgid "Find a person…"
 msgstr "Persoon zoeken…"
 
-msgid "Find a small bug and fix it…"
-msgstr "Vind een kleine bug en fix die…"
-
 msgid "Find a team…"
 msgstr "Team zoeken…"
 
@@ -9699,8 +9823,23 @@ msgstr "Zoeken in deze chat"
 msgid "Find is not available for this page"
 msgstr "Zoeken is niet beschikbaar voor deze pagina"
 
+msgid "Find out why my last run failed"
+msgstr "Uitzoeken waarom mijn laatste run mislukte"
+
+msgid "Find out why my last run failed…"
+msgstr "Uitzoeken waarom mijn laatste run mislukte…"
+
 msgid "Finder"
 msgstr "Finder"
+
+msgid "Fine-tune a small model on my data…"
+msgstr "Een klein model finetunen met mijn data…"
+
+msgid "Fine-tune a small model with LoRA"
+msgstr "Een klein model finetunen met LoRA"
+
+msgid "Fine-tune with LoRA"
+msgstr "Finetunen met LoRA"
 
 msgid "Finish review"
 msgstr "Review afronden"
@@ -9864,6 +10003,12 @@ msgstr "Open voor een project de importer om het te koppelen."
 msgid "For bug reports and feature requests, the fastest path is a GitHub issue at <0>{githubHandle}</0>. Our community lives on <1>Discord</1>, and we post updates on <2>X ({xHandle})</2> and <3>LinkedIn</3>."
 msgstr "Voor bugmeldingen en featureverzoeken is een GitHub-issue op <0>{githubHandle}</0> de snelste route. Onze community zit op <1>Discord</1> en we plaatsen updates op <2>X ({xHandle})</2> en <3>LinkedIn</3>."
 
+msgid "For example Qwen/Qwen3-0.6B"
+msgstr "Bijvoorbeeld Qwen/Qwen3-0.6B"
+
+msgid "For example Support answers"
+msgstr "Bijvoorbeeld Supportantwoorden"
+
 msgid "For groups"
 msgstr "Voor groepen"
 
@@ -9996,6 +10141,9 @@ msgstr "Free"
 
 msgid "Free credits"
 msgstr "Gratis tegoed"
+
+msgid "Free disk space"
+msgstr "Vrije schijfruimte"
 
 msgid "Free for everyone"
 msgstr "Gratis voor iedereen"
@@ -10370,6 +10518,14 @@ msgctxt "Paradev tool"
 msgid "Got workspace link"
 msgstr "Werkruimtelink opgehaald"
 
+#. placeholder {0}: formatList(run.spec.gpuIds.map(String))
+msgctxt "which GPUs a training run uses"
+msgid "GPU {0}"
+msgstr "GPU {0}"
+
+msgid "GPUs"
+msgstr "GPU’s"
+
 msgid "Grant the OS permissions Paradev needs."
 msgstr "Geef Paradev de OS-rechten die het nodig heeft."
 
@@ -10423,6 +10579,9 @@ msgstr "Gast {number}"
 
 msgid "Guide"
 msgstr "Gids"
+
+msgid "Guided setup"
+msgstr "Begeleide configuratie"
 
 msgid "Guides"
 msgstr "Gidsen"
@@ -10869,6 +11028,9 @@ msgstr "Illegale inhoud"
 
 msgid "Image"
 msgstr "Afbeelding"
+
+msgid "Image and text to text"
+msgstr "Van beeld en tekst naar tekst"
 
 msgid "Image attachment"
 msgstr "Afbeeldingsbijlage"
@@ -11370,9 +11532,6 @@ msgstr "Ongeldig OAuth-antwoord. Probeer het opnieuw."
 
 msgid "Invalid Request"
 msgstr "Ongeldig verzoek"
-
-msgid "Invalid run spec"
-msgstr "Ongeldige uitvoeringsspecificatie"
 
 msgid "Invalid state parameter. Please try again."
 msgstr "Ongeldige state-parameter. Probeer het opnieuw."
@@ -12078,6 +12237,9 @@ msgstr "Linear beperkt het aantal verzoeken. Probeer het over een paar minuten o
 
 msgid "Linear issues"
 msgstr "Linear-issues"
+
+msgid "Linear regression"
+msgstr "Lineaire regressie"
 
 #. placeholder {0}: m.startLine
 #. placeholder {0}: metadata.startLine
@@ -12961,9 +13123,6 @@ msgstr "Berichten"
 msgid "Messages you send go to {name}."
 msgstr "Berichten die je stuurt gaan naar {name}."
 
-msgid "Metrics"
-msgstr "Metrieken"
-
 msgid "Microphone"
 msgstr "Microfoon"
 
@@ -13059,8 +13218,17 @@ msgstr "model"
 msgid "Model"
 msgstr "Model"
 
+msgid "Model and dataset are optional and passed to your script as environment variables."
+msgstr "Het model en de dataset zijn optioneel en worden als omgevingsvariabelen aan je script doorgegeven."
+
 msgid "Model context usage"
 msgstr "Contextgebruik van model"
+
+msgid "Model downloads require Python 3 and huggingface_hub."
+msgstr "Voor modeldownloads zijn Python 3 en huggingface_hub vereist."
+
+msgid "Model providers"
+msgstr "Modelaanbieders"
 
 msgid "Model trends"
 msgstr "Modeltrends"
@@ -13473,6 +13641,9 @@ msgstr "Nieuwe Dev"
 msgid "New environment"
 msgstr "Nieuwe omgeving"
 
+msgid "New eval"
+msgstr "Nieuwe evaluatie"
+
 msgid "New File"
 msgstr "Nieuw bestand"
 
@@ -13515,6 +13686,9 @@ msgstr "Nieuw project"
 msgid "New push to branch"
 msgstr "Nieuwe push naar branch"
 
+msgid "New run"
+msgstr "Nieuwe run"
+
 msgid "New section"
 msgstr "Nieuwe sectie"
 
@@ -13550,6 +13724,9 @@ msgstr "Nieuwe terminal"
 
 msgid "New Terminal"
 msgstr "Nieuwe terminal"
+
+msgid "New training run"
+msgstr "Nieuwe trainingsrun"
 
 msgid "New view"
 msgstr "Nieuwe weergave"
@@ -13765,6 +13942,9 @@ msgstr "Geen wijzigingen om te tonen."
 msgid "No chats found"
 msgstr "Geen chats gevonden"
 
+msgid "No checkpoints yet. The run saves them in the checkpoints folder of its output folder."
+msgstr "Nog geen checkpoints. De run bewaart ze in de submap checkpoints van de uitvoermap."
+
 msgid "No checks"
 msgstr "Geen checks"
 
@@ -13824,6 +14004,9 @@ msgstr "Geen contributors gevonden."
 
 msgid "No credit card required."
 msgstr "Geen creditcard nodig."
+
+msgid "No CUDA GPUs detected."
+msgstr "Geen CUDA-GPU’s gedetecteerd."
 
 msgid "No days available"
 msgstr "Geen dagen beschikbaar"
@@ -14015,6 +14198,9 @@ msgstr "Geen overeenkomende pagina's"
 msgid "No matching pull requests"
 msgstr "Geen overeenkomende pull requests"
 
+msgid "No matching runs"
+msgstr "Geen overeenkomende runs"
+
 msgid "No matching tasks"
 msgstr "Geen overeenkomende taken"
 
@@ -14162,6 +14348,9 @@ msgstr "Geen overeenkomende projecten."
 
 msgid "No projects on this host yet"
 msgstr "Nog geen projecten op deze host"
+
+msgid "No projects on this machine yet."
+msgstr "Er staan nog geen projecten op deze computer."
 
 msgid "No projects to link."
 msgstr "Geen projecten om te koppelen."
@@ -14381,6 +14570,9 @@ msgstr "Niemand reviewt er anders door."
 
 msgid "None"
 msgstr "Geen"
+
+msgid "None of these runs wrote metrics.json yet."
+msgstr "Geen van deze runs heeft al metrics.json geschreven."
 
 msgid "None of this turn's files have changes here"
 msgstr "Geen van de bestanden van deze beurt heeft hier wijzigingen"
@@ -14872,6 +15064,9 @@ msgstr "Alleen de eigenaar van de host kan cloudwerkruimtes er toegang toe geven
 msgid "Only the host owner can set its wake command"
 msgstr "Alleen de eigenaar van de host kan het wake-commando instellen"
 
+msgid "Only the latest output is kept."
+msgstr "Alleen de recentste uitvoer wordt bewaard."
+
 msgid "Only the owner can change this"
 msgstr "Alleen de eigenaar kan dit wijzigen"
 
@@ -15285,6 +15480,9 @@ msgstr "Recent openen"
 msgid "Open roles"
 msgstr "Openstaande vacatures"
 
+msgid "Open run"
+msgstr "Run openen"
+
 msgid "Open settings"
 msgstr "Instellingen openen"
 
@@ -15639,6 +15837,9 @@ msgstr "Output"
 
 msgid "Output · merged PRs per week"
 msgstr "Productie · samengevoegde PR’s per week"
+
+msgid "Output folder"
+msgstr "Uitvoermap"
 
 msgid "Output Schema"
 msgstr "Outputschema"
@@ -16375,6 +16576,9 @@ msgstr "Animatie afspelen"
 msgid "Play the Paradev Pages demo"
 msgstr "Speel de demo van Paradev Pagina's af"
 
+msgid "Playground"
+msgstr "Speelruimte"
+
 msgid "Please check your internet connection and try again."
 msgstr "Controleer je internetverbinding en probeer het opnieuw."
 
@@ -16792,6 +16996,9 @@ msgstr "Project klaar. Open het via de zijbalk."
 msgid "Project relocated to {0}"
 msgstr "Project verplaatst naar {0}"
 
+msgid "Project script"
+msgstr "Projectscript"
+
 #. placeholder {0}: result.repoPath
 msgid "Project set up at {0}"
 msgstr "Project ingesteld op {0}"
@@ -16999,6 +17206,12 @@ msgstr "Werkruimte in slaapstand zetten"
 msgid "px"
 msgstr "px"
 
+msgid "Python 3"
+msgstr "Python 3"
+
+msgid "Python executable"
+msgstr "Uitvoerbaar Python-bestand"
+
 msgid "Query events and feature flags"
 msgstr "Bevraag events en feature flags"
 
@@ -17043,6 +17256,10 @@ msgstr "In wachtrij; ⌘↩ om de lopende beurt bij te sturen"
 
 msgid "Queued"
 msgstr "In wachtrij"
+
+msgctxt "training run status"
+msgid "Queued"
+msgstr "In de wachtrij"
 
 msgid "Queued · {position}"
 msgstr "In wachtrij · {position}"
@@ -17359,6 +17576,9 @@ msgstr "Werkruimteactiviteit lezen"
 msgid "Reading your local usage…"
 msgstr "Je lokale gebruik wordt gelezen…"
 
+msgid "Ready"
+msgstr "Gereed"
+
 msgctxt "cloud workspace status"
 msgid "Ready"
 msgstr "Gereed"
@@ -17430,6 +17650,9 @@ msgstr "Recente apps"
 msgid "Recent chats"
 msgstr "Recente chats"
 
+msgid "Recent evals"
+msgstr "Recente evaluaties"
+
 msgid "Recent invoices"
 msgstr "Recente facturen"
 
@@ -17450,6 +17673,9 @@ msgstr "Recent"
 
 msgid "Recharts container + tooltip themed via --chart-1…5 tokens"
 msgstr "Recharts-container en tooltip, gestyled met de tokens --chart-1…5"
+
+msgid "Recipe"
+msgstr "Recept"
 
 msgid "Recommended size 256×256."
 msgstr "Aanbevolen formaat 256×256."
@@ -18046,6 +18272,9 @@ msgstr "Repository-URL of pad"
 msgid "Request"
 msgstr "Aanvragen"
 
+msgid "Request access"
+msgstr "Toegang aanvragen"
+
 msgid "Request Body"
 msgstr "Request body"
 
@@ -18632,6 +18861,9 @@ msgstr "Voer meer dan 10 programmeeragenten parallel uit op je computer"
 msgid "Run 10+ parallel coding agents on your machine."
 msgstr "Draai 10+ parallelle coding agents op je machine."
 
+msgid "Run a small CPU training job on synthetic data using Python 3."
+msgstr "Voer met Python 3 een kleine training op de CPU uit met synthetische data."
+
 msgid "Run again"
 msgstr "Opnieuw uitvoeren"
 
@@ -18675,11 +18907,17 @@ msgstr "Draai coding agents in Paradev-cloudwerkruimtes die doorwerken als je la
 msgid "Run commands and navigate the application."
 msgstr "Opdrachten uitvoeren en door de app navigeren."
 
+msgid "Run eval"
+msgstr "Evaluatie uitvoeren"
+
 msgid "Run history"
 msgstr "Uitvoeringsgeschiedenis"
 
 msgid "Run History"
 msgstr "Uitvoeringsgeschiedenis"
+
+msgid "Run ID"
+msgstr "Run-ID"
 
 msgid "Run in Workspace"
 msgstr "Uitvoeren in werkruimte"
@@ -18766,6 +19004,10 @@ msgstr "Actief"
 msgctxt "tool call status"
 msgid "Running"
 msgstr "Actief"
+
+msgctxt "training run status"
+msgid "Running"
+msgstr "Bezig"
 
 msgid "Running \"{name}\" now"
 msgstr "\"{name}\" wordt nu uitgevoerd"
@@ -19001,6 +19243,9 @@ msgstr "SCIM-provisioning"
 msgid "Scope"
 msgstr "Bereik"
 
+msgid "Score a downloaded model on your own examples. Each eval runs as a training run."
+msgstr "Beoordeel een gedownload model op je eigen voorbeelden. Elke evaluatie draait als een trainingsrun."
+
 #. placeholder {0}: String(MIN_ACTIVE_DAYS)
 msgid "Scoring starts once the board can see {0} days of usage."
 msgstr "De score start zodra het bord {0} dagen gebruik ziet."
@@ -19219,6 +19464,9 @@ msgstr "Een tegenstander in de ranglijst zoeken"
 msgid "Search the web"
 msgstr "Doorzoek het web"
 
+msgid "Search training runs"
+msgstr "Trainingsruns zoeken"
+
 msgid "Search triggers..."
 msgstr "Triggers zoeken..."
 
@@ -19367,6 +19615,7 @@ msgid "Select"
 msgstr "Select"
 
 #. placeholder {0}: automation.name
+#. placeholder {0}: run.spec.name
 msgid "Select {0}"
 msgstr "{0} selecteren"
 
@@ -19411,6 +19660,9 @@ msgstr "Kies een editor in het dropdownmenu"
 
 msgid "Select an organization"
 msgstr "Kies een organisatie"
+
+msgid "Select another run to compare"
+msgstr "Selecteer nog een run om te vergelijken"
 
 msgid "Select at least one repository"
 msgstr "Selecteer minstens één repository"
@@ -19496,6 +19748,9 @@ msgstr "Teams kiezen"
 msgid "Select terminal script directory"
 msgstr "Map voor terminalscript kiezen"
 
+msgid "Select two or more runs on this machine to compare."
+msgstr "Selecteer minstens twee runs op deze computer om ze te vergelijken."
+
 msgid "Select worktree location"
 msgstr "Locatie voor worktree kiezen"
 
@@ -19525,6 +19780,9 @@ msgstr "Zelf gehost"
 
 msgid "Send"
 msgstr "Versturen"
+
+msgid "Send a prompt to a downloaded model, or to two models side by side."
+msgstr "Stuur een prompt naar een gedownload model, of naar twee modellen naast elkaar."
 
 msgid "Send an invitation to join {organizationName}. Expires in 48 hours."
 msgstr "Stuur een uitnodiging om lid te worden van {organizationName}. Verloopt na 48 uur."
@@ -19828,6 +20086,9 @@ msgstr "Instellingen → Externe toegang → “Externe toegang tot dit apparaat
 msgid "Settings are not available for this device"
 msgstr "Instellingen zijn niet beschikbaar voor dit apparaat"
 
+msgid "Settings that differ between the runs"
+msgstr "Instellingen die per run verschillen"
+
 msgid "Settings..."
 msgstr "Instellingen..."
 
@@ -20117,6 +20378,9 @@ msgstr "Reviewopmerkingen tonen"
 msgid "Show running agents under each workspace in the sidebar, with their live status."
 msgstr "Toon draaiende agents onder elke werkruimte in de zijbalk, met hun actuele status."
 
+msgid "Show sample performance data in Anvil."
+msgstr "Toon voorbeeldgegevens over prestaties in Anvil."
+
 msgid "Show Scripts Bar"
 msgstr "Scriptsbalk tonen"
 
@@ -20262,6 +20526,9 @@ msgstr "Inloggen met GitHub"
 
 msgid "Sign in with Google"
 msgstr "Inloggen met Google"
+
+msgid "Sign in with Hugging Face and request access to this model."
+msgstr "Meld je aan bij Hugging Face en vraag toegang aan tot dit model."
 
 msgid "Sign out"
 msgstr "Uitloggen"
@@ -20908,6 +21175,9 @@ msgstr "Nieuwe sessie starten"
 msgid "Start or stop the workspace run command"
 msgstr "Het run-commando van de werkruimte starten of stoppen"
 
+msgid "Start run"
+msgstr "Run starten"
+
 msgid "Start script"
 msgstr "Startscript"
 
@@ -21095,6 +21365,10 @@ msgid "Stopped"
 msgstr "Gestopt"
 
 msgctxt "cloud workspace boot"
+msgid "Stopped"
+msgstr "Gestopt"
+
+msgctxt "training run status"
 msgid "Stopped"
 msgstr "Gestopt"
 
@@ -21690,6 +21964,9 @@ msgstr "test de aanmeldflow op mijn devserver"
 msgid "Text"
 msgstr "Tekst"
 
+msgid "Text generation"
+msgstr "Tekstgeneratie"
+
 msgid "Text input with emoji picker support"
 msgstr "Tekstinvoer met ondersteuning voor een emojikiezer"
 
@@ -21698,6 +21975,9 @@ msgstr "Tekstgrootte"
 
 msgid "Text style"
 msgstr "Tekststijl"
+
+msgid "Text to image"
+msgstr "Van tekst naar beeld"
 
 msgid "Textarea"
 msgstr "Textarea"
@@ -22025,6 +22305,9 @@ msgstr "De host is online. Kies hem wanneer je een werkruimte aanmaakt."
 msgid "The host reported a failed update."
 msgstr "De host meldde een mislukte update."
 
+msgid "The host service is not running"
+msgstr "De hostservice is niet actief"
+
 msgid "The host service on this computer is not running."
 msgstr "De hostservice op deze computer draait niet."
 
@@ -22203,6 +22486,12 @@ msgstr "De rest is weggelaten: deze beurt deed meer dan er wordt bewaard."
 
 msgid "The rubric"
 msgstr "De rubric"
+
+msgid "The run has not printed anything yet."
+msgstr "De run heeft nog geen uitvoer geproduceerd."
+
+msgid "The run spec is not valid JSON."
+msgstr "De runspecificatie is geen geldige JSON."
 
 #. placeholder {0}: remoteHost?.name ?? t({ message: "the target host", })
 msgid "The run was skipped because <0>{0}</0> isn't connected to the Paradev relay. Make sure relay access is on in Settings > Remote Access on that device, then run it again."
@@ -22770,6 +23059,9 @@ msgstr "Deze thread heeft geen opmerking om op te reageren."
 msgid "This thread is not open to agents. A person has to comment on it before an agent can reply."
 msgstr "Deze thread is niet aan een agent overgedragen. Iemand moet hem eerst vanaf de pagina overdragen."
 
+msgid "This training run is not on this machine."
+msgstr "Deze trainingsrun staat niet op deze computer."
+
 msgid "This turn"
 msgstr "Deze beurt"
 
@@ -22905,6 +23197,9 @@ msgstr "Tijd tot eerste werkruimte"
 
 msgid "Tinted"
 msgstr "Getint"
+
+msgid "Tiny text model"
+msgstr "Klein tekstmodel"
 
 msgid "Tip"
 msgstr "Tip"
@@ -23135,9 +23430,6 @@ msgstr "Volg en beheer taken die vanuit Linear zijn gesynchroniseerd. Houd overz
 msgid "Track budgets and spending"
 msgstr "Houd budgetten en uitgaven bij"
 
-msgid "Track down that flaky test…"
-msgstr "Spoor die flaky test op…"
-
 msgid "Track file changes per turn"
 msgstr "Bestandswijzigingen per beurt bijhouden"
 
@@ -23150,8 +23442,20 @@ msgstr "Volg je merk in AI-zoekmachines"
 msgid "Tracking"
 msgstr "Bijgehouden"
 
+msgid "Train a character model on sample text using Python 3."
+msgstr "Train met Python 3 een tekenmodel op voorbeeldtekst."
+
+msgid "Train a tiny model from scratch"
+msgstr "Een piepklein model vanaf nul trainen"
+
+msgid "Train from scratch on sample text for 60 steps. Saves validation loss and a checkpoint."
+msgstr "Train vanaf nul in 60 stappen op voorbeeldtekst. Slaat het validatieverlies en een checkpoint op."
+
 msgid "Training runs"
 msgstr "Trainingsruns"
+
+msgid "Training setup"
+msgstr "Training instellen"
 
 msgid "Transcribing"
 msgstr "Transcriberen"
@@ -23167,6 +23471,9 @@ msgstr "Boomweergave"
 
 msgid "Trend"
 msgstr "Verloop"
+
+msgid "Trending"
+msgstr "Trending"
 
 msgid "Triage issues and failing CI"
 msgstr "Triageer issues en falende CI"
@@ -23212,6 +23519,9 @@ msgstr "Probeer een andere zoekopdracht of filter."
 
 msgid "Try a different search term or another place."
 msgstr "Probeer een andere zoekterm of een andere plek."
+
+msgid "Try a few learning rates and compare"
+msgstr "Verschillende leersnelheden proberen en vergelijken"
 
 msgid "Try again"
 msgstr "Opnieuw proberen"
@@ -23768,9 +24078,6 @@ msgstr "Bijwerken…"
 msgid "Upgrade"
 msgstr "Upgraden"
 
-msgid "Upgrade a dependency and fix what breaks…"
-msgstr "Werk een dependency bij en fix wat er stukgaat…"
-
 msgid "Upgrade to {planName}"
 msgstr "Upgraden naar {planName}"
 
@@ -23876,6 +24183,9 @@ msgstr "Toepassingen"
 
 msgid "Use Claude Code, Codex, or any coding agent. Choose per task or run several side by side."
 msgstr "Gebruik Claude Code, Codex of welke coding agent dan ook. Kies per taak of laat er meerdere naast elkaar draaien."
+
+msgid "Use example"
+msgstr "Voorbeeld gebruiken"
 
 msgid "Use global default"
 msgstr "Globale standaard gebruiken"
@@ -24232,6 +24542,9 @@ msgctxt "Paradev tool"
 msgid "Waiting for terminal output"
 msgstr "Wachten op terminaluitvoer"
 
+msgid "Waiting for the GPU queue"
+msgstr "Wacht in de GPU-wachtrij"
+
 msgid "Waiting for the subagent's first message…"
 msgstr "Wachten op het eerste bericht van de subagent…"
 
@@ -24431,6 +24744,9 @@ msgstr "Wat heb je op de pagina gezien?"
 msgid "What do you want to do?"
 msgstr "Wat wil je doen?"
 
+msgid "What do you want to train?"
+msgstr "Wat wil je trainen?"
+
 msgid "What early users say"
 msgstr "Wat de eerste gebruikers zeggen"
 
@@ -24491,11 +24807,11 @@ msgstr "Wat er is uitgebracht"
 msgid "What should run automatically?"
 msgstr "Wat moet automatisch draaien?"
 
+msgid "What should the models answer?"
+msgstr "Waarop moeten de modellen antwoorden?"
+
 msgid "What should the page show?"
 msgstr "Wat moet de pagina laten zien?"
-
-msgid "What should we build next?"
-msgstr "Wat gaan we hierna bouwen?"
 
 msgid "What teams automate"
 msgstr "Wat teams automatiseren"
@@ -24505,6 +24821,9 @@ msgstr "Waar deze op sloegen staat niet meer op de pagina, dus ze hebben geen ma
 
 msgid "What this environment's builds and cloud workspaces run. Without one, the cloud reads the primary repository's .paradev/config.toml."
 msgstr "Wat de builds en cloudwerkruimtes van deze omgeving uitvoeren. Zonder deze leest de cloud de .paradev/config.toml van de primaire repository."
+
+msgid "What this machine has for training, and the runs using it."
+msgstr "Wat deze computer heeft voor training, en de runs die hem gebruiken."
 
 msgid "What we believe"
 msgstr "Waar we in geloven"
@@ -24851,8 +25170,8 @@ msgstr "Schrijf een antwoord"
 msgid "Write a reply…"
 msgstr "Schrijf een antwoord…"
 
-msgid "Write docs for the part everyone asks about…"
-msgstr "Schrijf docs voor het onderdeel waar iedereen naar vraagt…"
+msgid "Write a run spec"
+msgstr "Een runspecificatie schrijven"
 
 msgid "Write once. Runs in every agent."
 msgstr "Eén keer schrijven. Draait in elke agent."

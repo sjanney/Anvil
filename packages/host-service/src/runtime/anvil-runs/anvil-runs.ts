@@ -1,10 +1,27 @@
+import { execFile } from "node:child_process";
 import { randomUUID } from "node:crypto";
 import { mkdirSync } from "node:fs";
-import { join } from "node:path";
-import type { RunSpec, RunStatus } from "@anvil/core";
-import { and, asc, desc, eq, inArray, isNull } from "drizzle-orm";
-import { anvilTrainingRuns, type HostDb, projects } from "../../db";
-import { readRunArtifacts } from "./artifacts";
+import { dirname, join } from "node:path";
+import { promisify } from "node:util";
+import type {
+	RunConfiguration,
+	RunProvenance,
+	RunSpec,
+	RunStatus,
+} from "@anvil/core";
+import { and, asc, count, desc, eq, inArray, isNull } from "drizzle-orm";
+import {
+	anvilRunProposals,
+	anvilTrainingRuns,
+	type HostDb,
+	hostSettings,
+	projects,
+	workspaces,
+} from "../../db";
+import { readRunArtifacts, readRunProgress } from "./artifacts";
+import { pythonVersion, readTrainingCompute } from "./compute";
+import { HubDownloads } from "./hugging-face";
+import { LocalPlayground } from "./local-model";
 import { startRunProcess } from "./local-process";
 
 const LOG_TAIL_CHARS = 64 * 1024;
@@ -30,8 +47,13 @@ interface ActiveRun {
 }
 
 export class AnvilRuns {
+	readonly modelDownloads = new HubDownloads();
+	readonly playground = new LocalPlayground();
 	private active: ActiveRun | undefined;
 	private stopped = false;
+	private computeProbe:
+		| { expiresAt: number; result: ReturnType<typeof readTrainingCompute> }
+		| undefined;
 
 	constructor(
 		private readonly db: HostDb,
@@ -54,6 +76,7 @@ export class AnvilRuns {
 				id: anvilTrainingRuns.id,
 				projectId: anvilTrainingRuns.projectId,
 				spec: anvilTrainingRuns.spec,
+				configuration: anvilTrainingRuns.configuration,
 				status: anvilTrainingRuns.status,
 				createdAt: anvilTrainingRuns.createdAt,
 				startedAt: anvilTrainingRuns.startedAt,
@@ -86,13 +109,23 @@ export class AnvilRuns {
 		return Boolean(this.projectPath(projectId));
 	}
 
-	enqueue(projectId: string, spec: RunSpec, id: string = randomUUID()) {
+	enqueue(
+		projectId: string,
+		spec: RunSpec,
+		id: string = randomUUID(),
+		options: {
+			configuration?: RunConfiguration;
+			provenance?: RunProvenance;
+		} = {},
+	) {
 		this.db
 			.insert(anvilTrainingRuns)
 			.values({
 				id,
 				projectId,
 				spec,
+				configuration: options.configuration,
+				provenance: options.provenance,
 				status: "queued",
 				createdAt: Date.now(),
 			})
@@ -100,6 +133,150 @@ export class AnvilRuns {
 			.run();
 		this.advance();
 		return this.find(id);
+	}
+
+	compute() {
+		const now = Date.now();
+		if (!this.computeProbe || this.computeProbe.expiresAt <= now) {
+			this.computeProbe = {
+				expiresAt: now + 5000,
+				result: readTrainingCompute(
+					dirname(this.outputRoot),
+					this.pythonPath() ?? "python3",
+				),
+			};
+		}
+		return this.computeProbe.result;
+	}
+
+	pythonPath() {
+		return (
+			this.db
+				.select({ interpreter: hostSettings.trainingPython })
+				.from(hostSettings)
+				.where(eq(hostSettings.id, 1))
+				.get()?.interpreter ?? null
+		);
+	}
+
+	async setPythonPath(interpreter: string | null) {
+		if (interpreter && !(await pythonVersion(interpreter))) return false;
+		this.db
+			.insert(hostSettings)
+			.values({ id: 1, trainingPython: interpreter })
+			.onConflictDoUpdate({
+				target: hostSettings.id,
+				set: { trainingPython: interpreter },
+			})
+			.run();
+		this.computeProbe = undefined;
+		return true;
+	}
+
+	queue() {
+		const counts = this.db
+			.select({ status: anvilTrainingRuns.status, total: count() })
+			.from(anvilTrainingRuns)
+			.where(
+				inArray(anvilTrainingRuns.status, ["queued", "running", "canceling"]),
+			)
+			.groupBy(anvilTrainingRuns.status)
+			.all();
+		return {
+			queued: counts.find(({ status }) => status === "queued")?.total ?? 0,
+			active: counts
+				.filter(({ status }) => status !== "queued")
+				.reduce((sum, entry) => sum + entry.total, 0),
+		};
+	}
+
+	progress(id: string) {
+		return readRunProgress(join(this.outputRoot, id));
+	}
+
+	proposals() {
+		return this.db
+			.select()
+			.from(anvilRunProposals)
+			.where(eq(anvilRunProposals.status, "pending"))
+			.orderBy(desc(anvilRunProposals.createdAt))
+			.limit(100)
+			.all();
+	}
+
+	proposal(id: string) {
+		return this.db
+			.select()
+			.from(anvilRunProposals)
+			.where(eq(anvilRunProposals.id, id))
+			.get();
+	}
+
+	propose(projectId: string, workspaceId: string | undefined, spec: RunSpec) {
+		return this.db
+			.insert(anvilRunProposals)
+			.values({
+				id: randomUUID(),
+				projectId,
+				workspaceId,
+				spec,
+				status: "pending",
+				createdAt: Date.now(),
+			})
+			.returning()
+			.get();
+	}
+
+	decline(id: string) {
+		this.db
+			.update(anvilRunProposals)
+			.set({ status: "declined" })
+			.where(
+				and(
+					eq(anvilRunProposals.id, id),
+					eq(anvilRunProposals.status, "pending"),
+				),
+			)
+			.run();
+		return this.proposal(id);
+	}
+
+	async approve(id: string, editedSpec?: RunSpec) {
+		const proposal = this.proposal(id);
+		if (!proposal || proposal.status !== "pending") return proposal;
+		const provenance = await this.provenance(
+			proposal.projectId,
+			proposal.workspaceId ?? undefined,
+		);
+		const approved = this.db.transaction((transaction) => {
+			const updated = transaction
+				.update(anvilRunProposals)
+				.set({ status: "approved", ...(editedSpec && { spec: editedSpec }) })
+				.where(
+					and(
+						eq(anvilRunProposals.id, id),
+						eq(anvilRunProposals.status, "pending"),
+					),
+				)
+				.returning()
+				.get();
+			if (updated) {
+				transaction
+					.insert(anvilTrainingRuns)
+					.values({
+						id,
+						projectId: proposal.projectId,
+						spec: updated.spec,
+						provenance,
+						status: "queued",
+						createdAt: Date.now(),
+					})
+					.run();
+			}
+			return updated;
+		});
+		if (approved) this.advance();
+		return approved ?? this.proposal(id);
 	}
 
 	async artifacts(id: string) {
@@ -122,11 +299,54 @@ export class AnvilRuns {
 
 	async stop() {
 		this.stopped = true;
+		this.modelDownloads.stop();
 		const active = this.active;
 		if (!active) return;
 		active.cancelStatus ??= "interrupted";
 		active.child.stdin.end();
 		await active.exited;
+	}
+
+	workspacePath(projectId: string, workspaceId: string) {
+		return this.db
+			.select({ path: workspaces.worktreePath })
+			.from(workspaces)
+			.where(
+				and(
+					eq(workspaces.id, workspaceId),
+					eq(workspaces.projectId, projectId),
+					isNull(workspaces.archivedAt),
+				),
+			)
+			.get()?.path;
+	}
+
+	async provenance(
+		projectId: string,
+		workspaceId: string | undefined,
+	): Promise<RunProvenance> {
+		const cwd = workspaceId
+			? this.workspacePath(projectId, workspaceId)
+			: this.projectPath(projectId);
+		const options = { cwd, timeout: 1000, maxBuffer: 64 * 1024 };
+		const execute = promisify(execFile);
+		const [head, status] = cwd
+			? await Promise.all([
+					execute("git", ["rev-parse", "--verify", "HEAD"], options).catch(
+						() => null,
+					),
+					execute(
+						"git",
+						["status", "--porcelain", "--untracked-files=normal"],
+						options,
+					).catch(() => null),
+				])
+			: [null, null];
+		return {
+			workspaceId: workspaceId ?? null,
+			commit: head?.stdout.trim() ?? null,
+			dirty: status ? status.stdout.length > 0 : null,
+		};
 	}
 
 	private projectPath(projectId: string) {
@@ -148,13 +368,24 @@ export class AnvilRuns {
 				.get();
 			if (!next) return;
 			try {
-				const cwd = this.projectPath(next.projectId);
+				const workspaceId = next.provenance?.workspaceId ?? null;
+				const cwd = workspaceId
+					? this.workspacePath(next.projectId, workspaceId)
+					: this.projectPath(next.projectId);
 				if (!cwd)
-					throw new Error("The project was removed before the run started.");
+					throw new Error(
+						"The project or workspace was removed before the run started.",
+					);
 				const outputDir = join(this.outputRoot, next.id);
 				mkdirSync(outputDir, { recursive: true, mode: 0o700 });
-				this.update(next.id, { status: "running", startedAt: Date.now() });
-				this.watch(next.id, this.startProcess(next.spec, cwd, outputDir));
+				this.update(next.id, {
+					status: "running",
+					startedAt: Date.now(),
+				});
+				this.watch(
+					next.id,
+					this.startProcess(next.spec, cwd, outputDir, next.configuration),
+				);
 			} catch (error) {
 				this.update(next.id, {
 					status: "failed",

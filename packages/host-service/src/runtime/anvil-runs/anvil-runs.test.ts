@@ -68,3 +68,43 @@ test("serializes runs, cancels the active process, and retains its output", asyn
 		rmSync(root, { recursive: true, force: true });
 	}
 });
+
+test("an approved proposal starts once and preserves the approved specification", async () => {
+	const root = mkdtempSync(join(tmpdir(), "anvil-proposals-"));
+	const sqlite = new Database(":memory:");
+	try {
+		const db = drizzle(sqlite, { schema });
+		runMigrations(db, resolve(import.meta.dir, "../../../drizzle"));
+		db.insert(schema.projects).values({ id: "project", repoPath: root }).run();
+		const process = trainingProcess();
+		const started: string[] = [];
+		const runs = new AnvilRuns(db as unknown as HostDb, root, (spec) => {
+			started.push(spec.name);
+			return process;
+		});
+		const spec = runSpecSchema.parse({
+			version: 1,
+			name: "Proposed",
+			command: "python3",
+		});
+		const first = runs.propose("project", undefined, spec);
+		expect(runs.find(first.id)).toBeUndefined();
+		const approvedSpec = { ...spec, name: "Approved with edits" };
+		await Promise.all([
+			runs.approve(first.id, approvedSpec),
+			runs.approve(first.id, approvedSpec),
+		]);
+		expect(started).toEqual(["Approved with edits"]);
+		expect(runs.proposal(first.id)?.status).toBe("approved");
+		expect(runs.find(first.id)?.spec).toEqual(approvedSpec);
+		const second = runs.propose("project", undefined, spec);
+		runs.decline(second.id);
+		await runs.approve(second.id);
+		expect(runs.find(second.id)).toBeUndefined();
+		process.emit("close", 0);
+		await runs.stop();
+	} finally {
+		sqlite.close();
+		rmSync(root, { recursive: true, force: true });
+	}
+});

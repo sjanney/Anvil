@@ -588,6 +588,10 @@ msgid "{0} Running"
 msgstr "{0}개 실행 중"
 
 #. placeholder {0}: selected.length
+msgid "{0} runs selected"
+msgstr "선택한 실행: {0}개"
+
+#. placeholder {0}: selected.length
 msgid "{0} selected"
 msgstr "{0}개 선택됨"
 
@@ -849,6 +853,9 @@ msgstr "30일간 호출 {calls}회"
 
 msgid "{changedCount, plural, one {Changes · # file} other {Changes · # files}}"
 msgstr "{changedCount, plural, one {변경 · 파일 #개} other {변경 · 파일 #개}}"
+
+msgid "{checkpointCount} checkpoints saved"
+msgstr "저장된 체크포인트: {checkpointCount}개"
 
 msgid "{closedCount, plural, one {Closed # port} other {Closed # ports}}"
 msgstr "{closedCount, plural, one {포트 #개를 닫았습니다} other {포트 #개를 닫았습니다}}"
@@ -1151,6 +1158,9 @@ msgstr "{hiddenCount, plural, one {프레임 #개 더 보기} other {프레임 #
 
 msgid "{hiddenLabel} more. Type to narrow the list."
 msgstr "{hiddenLabel}개 더 있음. 입력하여 목록을 좁히세요."
+
+msgid "{hiddenMetrics} more metrics"
+msgstr "추가 지표: {hiddenMetrics}개"
 
 msgid "{hostName} is offline"
 msgstr "{hostName}이(가) 오프라인입니다"
@@ -1820,6 +1830,9 @@ msgstr "$0"
 msgid "$11.5M seed led by Union Square Ventures"
 msgstr "Union Square Ventures가 주도한 1,150만 달러 시드 투자"
 
+msgid "1 checkpoint saved"
+msgstr "체크포인트 1개 저장됨"
+
 msgid "1 cookie · Forget this site"
 msgstr "쿠키 1개 · 이 사이트 잊기"
 
@@ -2162,6 +2175,10 @@ msgctxt "presence"
 msgid "Active"
 msgstr "활성"
 
+msgctxt "training runs"
+msgid "Active"
+msgstr "활성"
+
 msgid "active {lastActive}"
 msgstr "{lastActive} 활동"
 
@@ -2278,6 +2295,9 @@ msgstr "에이전트를 추가할"
 msgid "Add an environment in Settings before creating a cloud workspace"
 msgstr "클라우드 워크스페이스를 만들기 전에 설정에서 환경을 추가하세요"
 
+msgid "Add an evaluation for my model…"
+msgstr "내 모델에 평가 추가…"
+
 msgid "Add Another"
 msgstr "하나 더 추가"
 
@@ -2310,6 +2330,9 @@ msgstr "설명 추가..."
 
 msgid "Add environment variables"
 msgstr "환경 변수 추가"
+
+msgid "Add example"
+msgstr "예제 추가"
 
 msgid "Add extension"
 msgstr "확장 프로그램 추가"
@@ -2369,6 +2392,9 @@ msgstr "포트 추가"
 msgid "Add project"
 msgstr "프로젝트 추가"
 
+msgid "Add project folder"
+msgstr "프로젝트 폴더 추가"
+
 msgid "Add Project from Folder"
 msgstr "폴더에서 프로젝트 추가"
 
@@ -2407,9 +2433,6 @@ msgstr "팀 멤버 추가..."
 
 msgid "Add terminal"
 msgstr "터미널 추가"
-
-msgid "Add tests for the riskiest untested code…"
-msgstr "테스트가 없는 가장 위험한 코드에 테스트 추가…"
 
 msgid "Add tests where they're missing"
 msgstr "빠진 테스트 추가하기"
@@ -2711,6 +2734,9 @@ msgstr "별칭:"
 msgid "aliases: {0}"
 msgstr "별칭: {0}"
 
+msgid "Align with preference data"
+msgstr "선호도 데이터로 정렬"
+
 msgid "Alive"
 msgstr "실행 중"
 
@@ -2718,6 +2744,10 @@ msgid "All"
 msgstr "전체"
 
 msgctxt "log scope"
+msgid "All"
+msgstr "전체"
+
+msgctxt "training runs"
 msgid "All"
 msgstr "전체"
 
@@ -3419,6 +3449,15 @@ msgstr "{0}에게 다시 시작 요청"
 msgid "Ask a member to add you to this channel"
 msgstr "멤버에게 이 채널에 추가해 달라고 요청하세요"
 
+msgid "Ask agent"
+msgstr "에이전트에게 질문"
+
+msgid "Ask agent to fix"
+msgstr "에이전트에게 수정 요청"
+
+msgid "Ask agent which is better"
+msgstr "어느 실행이 더 나은지 에이전트에게 질문"
+
 msgid "Ask an agent for a design doc or a report. It builds the page and publishes it."
 msgstr "에이전트에게 디자인 문서나 보고서를 요청하세요. 페이지를 만들고 게시합니다."
 
@@ -3433,6 +3472,9 @@ msgstr "승인 요청"
 
 msgid "Ask for this to be removed"
 msgstr "삭제 요청"
+
+msgid "Ask the agent instead"
+msgstr "대신 에이전트에게 요청"
 
 msgid "Ask the agent, @mention files, run /commands"
 msgstr "에이전트에게 요청하고, @로 파일을 언급하고, /명령을 실행하세요"
@@ -3836,6 +3878,9 @@ msgstr "이 호스트에서 새 worktree 워크스페이스가 만들어질 기�
 msgid "Base directory for new worktrees on {selectedHostName}."
 msgstr "{selectedHostName}에서 새 worktree를 만들 기본 디렉터리입니다."
 
+msgid "Base model"
+msgstr "기본 모델"
+
 #. placeholder {0}: linkedPR.prNumber
 msgid "based off PR #{0}"
 msgstr "PR #{0} 기반"
@@ -3862,6 +3907,9 @@ msgstr "main보다 커밋 ?개 뒤처짐, 리베이스 필요"
 
 msgid "Being built right now."
 msgstr "지금 만들고 있습니다."
+
+msgid "Best"
+msgstr "최고"
 
 msgid "Beyond: F5 is not a near-term claim"
 msgstr "그 너머: F5는 단기 전망이 아닙니다"
@@ -4063,6 +4111,9 @@ msgstr "기존 구독 그대로 사용"
 msgid "Bringing over your v1 projects"
 msgstr "v1 프로젝트를 옮기는 중"
 
+msgid "Browse"
+msgstr "찾아보기"
+
 msgid "Browse and install skills, MCP servers, and agent configs shared by the community."
 msgstr "커뮤니티가 공유한 스킬, MCP 서버, 에이전트 설정을 둘러보고 설치하세요."
 
@@ -4071,6 +4122,12 @@ msgstr "Dev 둘러보기…"
 
 msgid "Browse for directory"
 msgstr "디렉터리 찾아보기"
+
+msgid "Browse models"
+msgstr "모델 둘러보기"
+
+msgid "Browse models and datasets on Hugging Face and download them to this machine."
+msgstr "Hugging Face에서 모델과 데이터셋을 둘러보고 이 컴퓨터에 다운로드합니다."
 
 msgid "Browse Paradev theme files shared by the community, including GitHub Dark Colorblind, Catppuccin, Ember, and One Dark Pro. Preview each palette."
 msgstr "GitHub Dark Colorblind, Catppuccin, Ember, One Dark Pro 등 커뮤니티가 공유한 Paradev 테마 파일을 둘러보고 각 팔레트를 미리 보세요."
@@ -4364,6 +4421,9 @@ msgstr "플랜 해지"
 msgid "Cancel reply"
 msgstr "답글 취소"
 
+msgid "Cancel run"
+msgstr "실행 취소"
+
 msgid "Cancel the automatic resume"
 msgstr "자동 재개 취소"
 
@@ -4374,6 +4434,11 @@ msgctxt "project state"
 msgid "Canceled"
 msgstr "취소됨"
 
+msgctxt "training run status"
+msgid "Canceled"
+msgstr "취소됨"
+
+msgctxt "training run status"
 msgid "Canceling"
 msgstr "취소 중"
 
@@ -4638,6 +4703,9 @@ msgstr "업데이트 확인..."
 msgid "Check in on your agents from anywhere with our mobile app. Start work on your computer, cloud or remote machine. Comes with native PR, diff, and page viewer."
 msgstr "모바일 앱으로 어디서나 에이전트를 확인하세요. 내 컴퓨터, 클라우드, 원격 머신에서 작업을 시작할 수 있습니다. 네이티브 PR, diff, 페이지 뷰어를 제공합니다."
 
+msgid "Check my setup"
+msgstr "내 환경 확인"
+
 msgid "Check on agents and review their work from iPhone, iPad, or Android."
 msgstr "iPhone, iPad, Android에서 에이전트를 확인하고 작업을 검토하세요."
 
@@ -4652,6 +4720,9 @@ msgstr "리소스 확인"
 
 msgid "Check Resources"
 msgstr "리소스 확인"
+
+msgid "Check this machine for training"
+msgstr "이 컴퓨터에서 모델을 학습할 수 있는지 확인"
 
 msgid "Check your access under Settings > Security on that device."
 msgstr "해당 기기의 설정 > 보안에서 접근 권한을 확인해 주세요."
@@ -4779,6 +4850,9 @@ msgstr "폴더 선택"
 msgid "Choose a parent directory"
 msgstr "상위 디렉터리 선택"
 
+msgid "Choose a project and review the run before adding it to the local queue."
+msgstr "프로젝트를 선택하고 실행을 검토한 뒤 로컬 대기열에 추가하세요."
+
 msgid "Choose a project from GitHub issues before opening an issue."
 msgstr "이슈를 열기 전에 GitHub 이슈 화면에서 프로젝트를 선택하세요."
 
@@ -4862,9 +4936,6 @@ msgstr "Claude Code, Codex, Cursor, OpenCode, Grok Build, Antigravity, Kiro, Pi,
 
 msgid "Claude is now running in workspace component-showcase."
 msgstr "이제 워크스페이스 component-showcase에서 Claude가 실행 중입니다."
-
-msgid "Clean up stale TODOs…"
-msgstr "오래된 TODO 정리…"
 
 msgid "Clear"
 msgstr "투명"
@@ -5508,6 +5579,9 @@ msgstr "회사 이메일"
 msgid "Compare"
 msgstr "비교"
 
+msgid "Compare my last two runs…"
+msgstr "최근 두 실행 비교…"
+
 msgid "Compare Paradev | AI Coding Comparisons and Guides"
 msgstr "Paradev 비교 | AI 코딩 비교와 가이드"
 
@@ -5517,12 +5591,18 @@ msgstr "Paradev를 Cursor, Claude Code, Codex, Windsurf, Devin, GitHub Copilot �
 msgid "Compare plans"
 msgstr "플랜 비교"
 
+msgid "Compare runs"
+msgstr "실행 비교"
+
 msgid "Compared against the default style"
 msgstr "기본 스타일과 비교함"
 
 msgctxt "compare page type"
 msgid "Comparison"
 msgstr "비교"
+
+msgid "Comparison model"
+msgstr "비교 모델"
 
 msgid "complete"
 msgstr "종료"
@@ -5540,11 +5620,22 @@ msgctxt "project state"
 msgid "Completed"
 msgstr "완료됨"
 
+msgctxt "training run status"
+msgid "Completed"
+msgstr "완료"
+
+msgctxt "training runs"
+msgid "Completed"
+msgstr "완료"
+
 msgid "component-showcase"
 msgstr "component-showcase"
 
 msgid "Composable form layout — pairs with @superset/ui/form for react-hook-form"
 msgstr "조합 가능한 폼 레이아웃 — react-hook-form을 쓰려면 @superset/ui/form과 함께 사용하세요"
+
+msgid "Compute"
+msgstr "컴퓨팅"
 
 msgid "Conductor chat history. Export it in Conductor under Settings → Account"
 msgstr "Conductor 채팅 기록. Conductor의 Settings → Account에서 내보내세요"
@@ -6699,6 +6790,9 @@ msgstr "이 Dev를 불러오지 못했습니다."
 msgid "Couldn't load this run's payload."
 msgstr "이 실행의 페이로드를 불러오지 못했습니다."
 
+msgid "Couldn't load training runs"
+msgstr "학습 실행을 불러올 수 없습니다"
+
 msgid "Couldn't load your chats. Trying again…"
 msgstr "채팅을 불러오지 못했습니다. 다시 시도하는 중…"
 
@@ -7409,6 +7503,12 @@ msgstr "데이터 및 API"
 msgid "Data display"
 msgstr "데이터 표시"
 
+msgid "Dataset"
+msgstr "데이터셋"
+
+msgid "Datasets"
+msgstr "데이터셋"
+
 msgid "Date"
 msgstr "날짜"
 
@@ -7782,6 +7882,9 @@ msgstr "삭제하는 중..."
 msgid "Deleting…"
 msgstr "삭제하는 중…"
 
+msgid "Demo mode"
+msgstr "데모 모드"
+
 msgid "Demote yourself?"
 msgstr "자신을 강등할까요?"
 
@@ -7895,6 +7998,9 @@ msgstr "개발자"
 
 msgid "Development build"
 msgstr "개발 빌드"
+
+msgid "Device"
+msgstr "장치"
 
 msgid "Device: {selectedLabel}"
 msgstr "기기: {selectedLabel}"
@@ -8136,9 +8242,6 @@ msgstr "모바일 사이드바를 표시합니다."
 
 msgid "Do anything"
 msgstr "무엇이든 해보세요"
-
-msgid "Do anything in Paradev"
-msgstr "Paradev에서 무엇이든 해보세요"
 
 msgid "Do I need my own coding agent subscriptions?"
 msgstr "코딩 에이전트 구독이 따로 필요한가요?"
@@ -8450,9 +8553,6 @@ msgstr "각 화면마다 타이포그래피를 따로 설정합니다. 변경 �
 msgid "Each workspace gets its own cloud machine and keeps working when your laptop is closed. Check in from your desktop or phone."
 msgstr "워크스페이스마다 전용 클라우드 머신이 있어 노트북을 덮어도 계속 작업합니다. 데스크톱이나 휴대폰에서 확인하세요."
 
-msgid "Earlier log output was truncated."
-msgstr "이전 로그 출력이 잘렸습니다."
-
 msgid "Early 2024"
 msgstr "2024년 초"
 
@@ -8691,6 +8791,9 @@ msgstr "{minimum}~{maximum} 사이의 금액을 입력하세요."
 msgid "Enter new value"
 msgstr "새 값 입력"
 
+msgid "Enter one argument per line."
+msgstr "한 줄에 인수 하나를 입력하세요."
+
 msgid "Enter this code on the ChatGPT sign-in page:"
 msgstr "ChatGPT 로그인 페이지에 이 코드를 입력하세요:"
 
@@ -8753,6 +8856,9 @@ msgstr "esc로 종료"
 
 msgid "estimated cost"
 msgstr "예상 비용"
+
+msgid "Evals"
+msgstr "평가"
 
 msgid "Event log"
 msgstr "이벤트 로그"
@@ -8884,6 +8990,9 @@ msgstr "기존 경로 아래의 worktree는 연결이 끊깁니다. worktree 흐
 msgid "exit {0}"
 msgstr "exit {0}"
 
+msgid "Exit code"
+msgstr "종료 코드"
+
 msgid "Exit design mode"
 msgstr "디자인 모드 종료"
 
@@ -8898,6 +9007,10 @@ msgstr "전체 화면 종료"
 
 msgid "Exited"
 msgstr "종료됨"
+
+#. placeholder {0}: run.exitCode
+msgid "Exited with code {0}"
+msgstr "코드 {0}(으)로 종료됨"
 
 msgid "Expand"
 msgstr "펼치기"
@@ -8936,6 +9049,9 @@ msgstr "음성 펼치기"
 msgid "Expand workspace"
 msgstr "워크스페이스 펼치기"
 
+msgid "Expected answer"
+msgstr "기대 답변"
+
 msgid "Experimental"
 msgstr "실험실"
 
@@ -8945,8 +9061,8 @@ msgstr "자체 제공업체에서 실행하는 실험적 클라우드 VM"
 msgid "Expired"
 msgstr "만료됨"
 
-msgid "Explain how this repository works…"
-msgstr "이 리포지토리가 어떻게 동작하는지 설명…"
+msgid "Explain how training works in this repository"
+msgstr "이 저장소에서 학습이 어떻게 진행되는지 설명"
 
 msgid "Explain to me how this repository works"
 msgstr "이 리포지토리가 어떻게 동작하는지 설명해 줘"
@@ -9037,6 +9153,14 @@ msgstr "실패"
 msgctxt "tool call status"
 msgid "Failed"
 msgstr "실패"
+
+msgctxt "training run status"
+msgid "Failed"
+msgstr "실패"
+
+msgctxt "training runs"
+msgid "Failed or stopped"
+msgstr "실패 또는 중지"
 
 msgid "Failed runs <0>· 7d</0>"
 msgstr "실패한 실행 <0>· 7일</0>"
@@ -9510,6 +9634,9 @@ msgstr "즐겨찾기"
 msgid "Feature"
 msgstr "기능"
 
+msgid "Feature extraction"
+msgstr "특징 추출"
+
 msgid "Featured"
 msgstr "추천"
 
@@ -9666,9 +9793,6 @@ msgstr "찾기"
 msgid "Find a person…"
 msgstr "사람 찾기…"
 
-msgid "Find a small bug and fix it…"
-msgstr "작은 버그를 찾아서 고치기…"
-
 msgid "Find a team…"
 msgstr "팀 찾기…"
 
@@ -9699,8 +9823,23 @@ msgstr "이 채팅에서 찾기"
 msgid "Find is not available for this page"
 msgstr "이 페이지에서는 찾기를 사용할 수 없습니다"
 
+msgid "Find out why my last run failed"
+msgstr "마지막 실행이 실패한 이유 알아보기"
+
+msgid "Find out why my last run failed…"
+msgstr "마지막 실행이 실패한 이유 알아보기…"
+
 msgid "Finder"
 msgstr "Finder"
+
+msgid "Fine-tune a small model on my data…"
+msgstr "내 데이터로 소규모 모델 미세 조정…"
+
+msgid "Fine-tune a small model with LoRA"
+msgstr "LoRA로 소규모 모델 미세 조정"
+
+msgid "Fine-tune with LoRA"
+msgstr "LoRA로 미세 조정"
 
 msgid "Finish review"
 msgstr "리뷰 마치기"
@@ -9864,6 +10003,12 @@ msgstr "프로젝트는 가져오기 도구를 열어 연결하세요."
 msgid "For bug reports and feature requests, the fastest path is a GitHub issue at <0>{githubHandle}</0>. Our community lives on <1>Discord</1>, and we post updates on <2>X ({xHandle})</2> and <3>LinkedIn</3>."
 msgstr "버그 신고와 기능 요청은 <0>{githubHandle}</0>에 GitHub 이슈를 남기는 것이 가장 빠릅니다. 커뮤니티는 <1>Discord</1>에 있고, 소식은 <2>X ({xHandle})</2>와 <3>LinkedIn</3>에 올립니다."
 
+msgid "For example Qwen/Qwen3-0.6B"
+msgstr "예: Qwen/Qwen3-0.6B"
+
+msgid "For example Support answers"
+msgstr "예: 지원 답변"
+
 msgid "For groups"
 msgstr "그룹용"
 
@@ -9996,6 +10141,9 @@ msgstr "무료"
 
 msgid "Free credits"
 msgstr "무료 크레딧"
+
+msgid "Free disk space"
+msgstr "디스크 여유 공간"
 
 msgid "Free for everyone"
 msgstr "누구나 무료"
@@ -10370,6 +10518,14 @@ msgctxt "Paradev tool"
 msgid "Got workspace link"
 msgstr "워크스페이스 링크 가져오기 완료"
 
+#. placeholder {0}: formatList(run.spec.gpuIds.map(String))
+msgctxt "which GPUs a training run uses"
+msgid "GPU {0}"
+msgstr "GPU {0}"
+
+msgid "GPUs"
+msgstr "GPU"
+
 msgid "Grant the OS permissions Paradev needs."
 msgstr "Paradev에 필요한 OS 권한을 허용합니다."
 
@@ -10423,6 +10579,9 @@ msgstr "게스트 {number}"
 
 msgid "Guide"
 msgstr "가이드"
+
+msgid "Guided setup"
+msgstr "단계별 설정"
 
 msgid "Guides"
 msgstr "가이드"
@@ -10869,6 +11028,9 @@ msgstr "불법 콘텐츠"
 
 msgid "Image"
 msgstr "이미지"
+
+msgid "Image and text to text"
+msgstr "이미지 및 텍스트를 텍스트로"
 
 msgid "Image attachment"
 msgstr "이미지 첨부 파일"
@@ -11370,9 +11532,6 @@ msgstr "OAuth 응답이 올바르지 않습니다. 다시 시도해 주세요."
 
 msgid "Invalid Request"
 msgstr "잘못된 요청"
-
-msgid "Invalid run spec"
-msgstr "잘못된 실행 사양"
 
 msgid "Invalid state parameter. Please try again."
 msgstr "state 매개변수가 올바르지 않습니다. 다시 시도해 주세요."
@@ -12078,6 +12237,9 @@ msgstr "Linear가 요청을 제한하고 있습니다. 몇 분 후 다시 시도
 
 msgid "Linear issues"
 msgstr "Linear 이슈"
+
+msgid "Linear regression"
+msgstr "선형 회귀"
 
 #. placeholder {0}: m.startLine
 #. placeholder {0}: metadata.startLine
@@ -12961,9 +13123,6 @@ msgstr "메시지"
 msgid "Messages you send go to {name}."
 msgstr "보내는 메시지는 {name}에게 전달됩니다."
 
-msgid "Metrics"
-msgstr "지표"
-
 msgid "Microphone"
 msgstr "마이크"
 
@@ -13059,8 +13218,17 @@ msgstr "모델"
 msgid "Model"
 msgstr "모델"
 
+msgid "Model and dataset are optional and passed to your script as environment variables."
+msgstr "모델과 데이터셋은 선택 사항이며 스크립트에 환경 변수로 전달됩니다."
+
 msgid "Model context usage"
 msgstr "모델 컨텍스트 사용량"
+
+msgid "Model downloads require Python 3 and huggingface_hub."
+msgstr "모델을 다운로드하려면 Python 3과 huggingface_hub가 필요합니다."
+
+msgid "Model providers"
+msgstr "모델 제공업체"
 
 msgid "Model trends"
 msgstr "모델 추이"
@@ -13473,6 +13641,9 @@ msgstr "새 Dev"
 msgid "New environment"
 msgstr "새 환경"
 
+msgid "New eval"
+msgstr "새 평가"
+
 msgid "New File"
 msgstr "새 파일"
 
@@ -13515,6 +13686,9 @@ msgstr "새 프로젝트"
 msgid "New push to branch"
 msgstr "브랜치에 새 푸시"
 
+msgid "New run"
+msgstr "새 실행"
+
 msgid "New section"
 msgstr "새 섹션"
 
@@ -13550,6 +13724,9 @@ msgstr "새 터미널"
 
 msgid "New Terminal"
 msgstr "새 터미널"
+
+msgid "New training run"
+msgstr "새 학습 실행"
 
 msgid "New view"
 msgstr "새 뷰"
@@ -13765,6 +13942,9 @@ msgstr "표시할 변경 사항이 없습니다."
 msgid "No chats found"
 msgstr "채팅을 찾을 수 없습니다"
 
+msgid "No checkpoints yet. The run saves them in the checkpoints folder of its output folder."
+msgstr "아직 체크포인트가 없습니다. 실행은 출력 폴더 안의 checkpoints 폴더에 체크포인트를 저장합니다."
+
 msgid "No checks"
 msgstr "검사 없음"
 
@@ -13824,6 +14004,9 @@ msgstr "기여자를 찾을 수 없습니다."
 
 msgid "No credit card required."
 msgstr "신용카드가 필요 없습니다."
+
+msgid "No CUDA GPUs detected."
+msgstr "CUDA GPU가 감지되지 않았습니다."
 
 msgid "No days available"
 msgstr "사용 가능한 날짜 없음"
@@ -14015,6 +14198,9 @@ msgstr "일치하는 페이지가 없습니다"
 msgid "No matching pull requests"
 msgstr "일치하는 풀 리퀘스트가 없습니다"
 
+msgid "No matching runs"
+msgstr "일치하는 실행 없음"
+
 msgid "No matching tasks"
 msgstr "일치하는 작업이 없습니다"
 
@@ -14162,6 +14348,9 @@ msgstr "일치하는 프로젝트가 없습니다."
 
 msgid "No projects on this host yet"
 msgstr "아직 이 호스트에 프로젝트가 없습니다"
+
+msgid "No projects on this machine yet."
+msgstr "이 컴퓨터에 아직 프로젝트가 없습니다."
 
 msgid "No projects to link."
 msgstr "연결할 프로젝트가 없습니다."
@@ -14381,6 +14570,9 @@ msgstr "그 때문에 리뷰 방식을 바꾸는 사람은 없습니다."
 
 msgid "None"
 msgstr "없음"
+
+msgid "None of these runs wrote metrics.json yet."
+msgstr "이 실행들은 아직 metrics.json을 작성하지 않았습니다."
 
 msgid "None of this turn's files have changes here"
 msgstr "이 턴의 파일 중 여기에서 변경된 파일이 없습니다"
@@ -14872,6 +15064,9 @@ msgstr "호스트 소유자만 클라우드 워크스페이스의 접근을 허�
 msgid "Only the host owner can set its wake command"
 msgstr "호스트 소유자만 wake 명령을 설정할 수 있습니다"
 
+msgid "Only the latest output is kept."
+msgstr "가장 최근 출력만 보관됩니다."
+
 msgid "Only the owner can change this"
 msgstr "소유자만 변경할 수 있습니다"
 
@@ -15285,6 +15480,9 @@ msgstr "최근 항목 열기"
 msgid "Open roles"
 msgstr "채용 공고"
 
+msgid "Open run"
+msgstr "실행 열기"
+
 msgid "Open settings"
 msgstr "설정 열기"
 
@@ -15639,6 +15837,9 @@ msgstr "출력"
 
 msgid "Output · merged PRs per week"
 msgstr "산출 · 주당 병합된 PR"
+
+msgid "Output folder"
+msgstr "출력 폴더"
 
 msgid "Output Schema"
 msgstr "출력 스키마"
@@ -16375,6 +16576,9 @@ msgstr "애니메이션 재생"
 msgid "Play the Paradev Pages demo"
 msgstr "Paradev 페이지 데모 재생"
 
+msgid "Playground"
+msgstr "플레이그라운드"
+
 msgid "Please check your internet connection and try again."
 msgstr "인터넷 연결을 확인하고 다시 시도해 주세요."
 
@@ -16792,6 +16996,9 @@ msgstr "프로젝트 준비 완료. 사이드바에서 열어 보세요."
 msgid "Project relocated to {0}"
 msgstr "프로젝트를 {0}(으)로 이동했습니다"
 
+msgid "Project script"
+msgstr "프로젝트 스크립트"
+
 #. placeholder {0}: result.repoPath
 msgid "Project set up at {0}"
 msgstr "{0}에 프로젝트를 설정했습니다"
@@ -16999,6 +17206,12 @@ msgstr "워크스페이스 절전 중"
 msgid "px"
 msgstr "px"
 
+msgid "Python 3"
+msgstr "Python 3"
+
+msgid "Python executable"
+msgstr "Python 실행 파일"
+
 msgid "Query events and feature flags"
 msgstr "이벤트와 기능 플래그 조회"
 
@@ -17043,6 +17256,10 @@ msgstr "대기열에 추가; ⌘↩로 진행 중인 턴 방향 전환"
 
 msgid "Queued"
 msgstr "대기열"
+
+msgctxt "training run status"
+msgid "Queued"
+msgstr "대기열에 있음"
 
 msgid "Queued · {position}"
 msgstr "대기열 · {position}"
@@ -17359,6 +17576,9 @@ msgstr "워크스페이스 활동 읽는 중"
 msgid "Reading your local usage…"
 msgstr "로컬 사용량을 읽는 중…"
 
+msgid "Ready"
+msgstr "준비됨"
+
 msgctxt "cloud workspace status"
 msgid "Ready"
 msgstr "준비됨"
@@ -17430,6 +17650,9 @@ msgstr "최근 앱"
 msgid "Recent chats"
 msgstr "최근 채팅"
 
+msgid "Recent evals"
+msgstr "최근 평가"
+
 msgid "Recent invoices"
 msgstr "최근 청구서"
 
@@ -17450,6 +17673,9 @@ msgstr "최근 항목"
 
 msgid "Recharts container + tooltip themed via --chart-1…5 tokens"
 msgstr "--chart-1…5 토큰으로 테마가 적용된 Recharts 컨테이너와 툴팁"
+
+msgid "Recipe"
+msgstr "레시피"
 
 msgid "Recommended size 256×256."
 msgstr "권장 크기 256×256."
@@ -18046,6 +18272,9 @@ msgstr "리포지토리 URL 또는 경로"
 msgid "Request"
 msgstr "요청"
 
+msgid "Request access"
+msgstr "액세스 요청"
+
 msgid "Request Body"
 msgstr "요청 본문"
 
@@ -18632,6 +18861,9 @@ msgstr "기기에서 10개 이상의 코딩 에이전트를 병렬로 실행"
 msgid "Run 10+ parallel coding agents on your machine."
 msgstr "내 머신에서 10개 이상의 코딩 에이전트를 병렬로 실행합니다."
 
+msgid "Run a small CPU training job on synthetic data using Python 3."
+msgstr "Python 3과 합성 데이터로 소규모 CPU 학습을 실행합니다."
+
 msgid "Run again"
 msgstr "다시 실행"
 
@@ -18675,11 +18907,17 @@ msgstr "노트북을 덮어도 계속 작업하는 Paradev 클라우드 워크�
 msgid "Run commands and navigate the application."
 msgstr "명령을 실행하고 앱을 탐색합니다."
 
+msgid "Run eval"
+msgstr "평가 실행"
+
 msgid "Run history"
 msgstr "실행 기록"
 
 msgid "Run History"
 msgstr "실행 기록"
+
+msgid "Run ID"
+msgstr "실행 ID"
 
 msgid "Run in Workspace"
 msgstr "워크스페이스에서 실행"
@@ -18764,6 +19002,10 @@ msgid "Running"
 msgstr "실행 중"
 
 msgctxt "tool call status"
+msgid "Running"
+msgstr "실행 중"
+
+msgctxt "training run status"
 msgid "Running"
 msgstr "실행 중"
 
@@ -19001,6 +19243,9 @@ msgstr "SCIM 프로비저닝"
 msgid "Scope"
 msgstr "범위"
 
+msgid "Score a downloaded model on your own examples. Each eval runs as a training run."
+msgstr "다운로드한 모델을 직접 만든 예시로 채점합니다. 각 평가는 학습 실행으로 진행됩니다."
+
 #. placeholder {0}: String(MIN_ACTIVE_DAYS)
 msgid "Scoring starts once the board can see {0} days of usage."
 msgstr "보드가 {0}일치 사용 기록을 확보하면 점수 산정이 시작됩니다."
@@ -19219,6 +19464,9 @@ msgstr "순위표에서 대결 상대 검색"
 msgid "Search the web"
 msgstr "웹 검색"
 
+msgid "Search training runs"
+msgstr "학습 실행 검색"
+
 msgid "Search triggers..."
 msgstr "트리거 검색..."
 
@@ -19367,6 +19615,7 @@ msgid "Select"
 msgstr "선택"
 
 #. placeholder {0}: automation.name
+#. placeholder {0}: run.spec.name
 msgid "Select {0}"
 msgstr "{0} 선택"
 
@@ -19411,6 +19660,9 @@ msgstr "드롭다운에서 편집기를 선택하세요"
 
 msgid "Select an organization"
 msgstr "조직을 선택하세요"
+
+msgid "Select another run to compare"
+msgstr "비교할 다른 실행 선택"
 
 msgid "Select at least one repository"
 msgstr "리포지토리를 하나 이상 선택하세요"
@@ -19496,6 +19748,9 @@ msgstr "팀 선택"
 msgid "Select terminal script directory"
 msgstr "터미널 스크립트 디렉터리 선택"
 
+msgid "Select two or more runs on this machine to compare."
+msgstr "비교하려면 이 컴퓨터의 실행을 두 개 이상 선택하세요."
+
 msgid "Select worktree location"
 msgstr "worktree 위치 선택"
 
@@ -19525,6 +19780,9 @@ msgstr "셀프 호스팅"
 
 msgid "Send"
 msgstr "보내기"
+
+msgid "Send a prompt to a downloaded model, or to two models side by side."
+msgstr "다운로드한 모델 하나 또는 두 모델에 나란히 프롬프트를 보냅니다."
 
 msgid "Send an invitation to join {organizationName}. Expires in 48 hours."
 msgstr "{organizationName}에 참여하도록 초대를 보냅니다. 48시간 후 만료됩니다."
@@ -19828,6 +20086,9 @@ msgstr "설정 → 원격 액세스 → “릴레이를 통해 이 기기에 원
 msgid "Settings are not available for this device"
 msgstr "이 기기에서는 설정을 사용할 수 없습니다"
 
+msgid "Settings that differ between the runs"
+msgstr "실행별로 다른 설정"
+
 msgid "Settings..."
 msgstr "설정..."
 
@@ -20117,6 +20378,9 @@ msgstr "리뷰 코멘트 표시"
 msgid "Show running agents under each workspace in the sidebar, with their live status."
 msgstr "사이드바의 워크스페이스마다 실행 중인 에이전트와 실시간 상태를 표시합니다."
 
+msgid "Show sample performance data in Anvil."
+msgstr "Anvil에 예제 성능 데이터를 표시합니다."
+
 msgid "Show Scripts Bar"
 msgstr "스크립트 바 표시"
 
@@ -20262,6 +20526,9 @@ msgstr "GitHub로 로그인"
 
 msgid "Sign in with Google"
 msgstr "Google로 로그인"
+
+msgid "Sign in with Hugging Face and request access to this model."
+msgstr "Hugging Face에 로그인하고 이 모델에 대한 액세스를 요청하세요."
 
 msgid "Sign out"
 msgstr "로그아웃"
@@ -20908,6 +21175,9 @@ msgstr "새 세션 시작"
 msgid "Start or stop the workspace run command"
 msgstr "워크스페이스 실행 명령을 시작하거나 중지합니다"
 
+msgid "Start run"
+msgstr "실행 시작"
+
 msgid "Start script"
 msgstr "시작 스크립트"
 
@@ -21095,6 +21365,10 @@ msgid "Stopped"
 msgstr "중지됨"
 
 msgctxt "cloud workspace boot"
+msgid "Stopped"
+msgstr "중지됨"
+
+msgctxt "training run status"
 msgid "Stopped"
 msgstr "중지됨"
 
@@ -21690,6 +21964,9 @@ msgstr "내 개발 서버에서 가입 흐름을 테스트해 줘"
 msgid "Text"
 msgstr "텍스트"
 
+msgid "Text generation"
+msgstr "텍스트 생성"
+
 msgid "Text input with emoji picker support"
 msgstr "이모지 선택기를 지원하는 텍스트 입력"
 
@@ -21698,6 +21975,9 @@ msgstr "텍스트 크기"
 
 msgid "Text style"
 msgstr "텍스트 스타일"
+
+msgid "Text to image"
+msgstr "텍스트를 이미지로"
 
 msgid "Textarea"
 msgstr "텍스트 영역"
@@ -22025,6 +22305,9 @@ msgstr "호스트가 온라인입니다. 워크스페이스를 만들 때 선택
 msgid "The host reported a failed update."
 msgstr "호스트가 업데이트 실패를 보고했습니다."
 
+msgid "The host service is not running"
+msgstr "호스트 서비스가 실행되고 있지 않습니다"
+
 msgid "The host service on this computer is not running."
 msgstr "이 컴퓨터의 호스트 서비스가 실행 중이 아닙니다."
 
@@ -22203,6 +22486,12 @@ msgstr "나머지는 생략되었습니다. 이 턴은 보관되는 양보다 �
 
 msgid "The rubric"
 msgstr "평가 기준표"
+
+msgid "The run has not printed anything yet."
+msgstr "아직 실행 출력이 없습니다."
+
+msgid "The run spec is not valid JSON."
+msgstr "실행 명세가 유효한 JSON이 아닙니다."
 
 #. placeholder {0}: remoteHost?.name ?? t({ message: "the target host", })
 msgid "The run was skipped because <0>{0}</0> isn't connected to the Paradev relay. Make sure relay access is on in Settings > Remote Access on that device, then run it again."
@@ -22770,6 +23059,9 @@ msgstr "이 스레드에는 답글을 달 코멘트가 없습니다."
 msgid "This thread is not open to agents. A person has to comment on it before an agent can reply."
 msgstr "이 스레드는 아직 에이전트에게 넘겨지지 않았습니다. 먼저 페이지에서 누군가 넘겨야 합니다."
 
+msgid "This training run is not on this machine."
+msgstr "이 학습 실행은 이 컴퓨터에 없습니다."
+
 msgid "This turn"
 msgstr "이 턴"
 
@@ -22905,6 +23197,9 @@ msgstr "첫 워크스페이스까지 걸린 시간"
 
 msgid "Tinted"
 msgstr "색조"
+
+msgid "Tiny text model"
+msgstr "소형 텍스트 모델"
 
 msgid "Tip"
 msgstr "팁"
@@ -23135,9 +23430,6 @@ msgstr "Linear에서 동기화된 작업을 추적하고 관리하세요. Parade
 msgid "Track budgets and spending"
 msgstr "예산과 지출 관리"
 
-msgid "Track down that flaky test…"
-msgstr "불안정한 테스트 추적하기…"
-
 msgid "Track file changes per turn"
 msgstr "턴별 파일 변경 추적"
 
@@ -23150,8 +23442,20 @@ msgstr "AI 검색에서 브랜드 노출 추적"
 msgid "Tracking"
 msgstr "추적 기간"
 
+msgid "Train a character model on sample text using Python 3."
+msgstr "Python 3으로 예제 텍스트에서 문자 단위 모델을 학습합니다."
+
+msgid "Train a tiny model from scratch"
+msgstr "아주 작은 모델을 처음부터 학습"
+
+msgid "Train from scratch on sample text for 60 steps. Saves validation loss and a checkpoint."
+msgstr "예제 텍스트를 사용해 처음부터 60단계 동안 학습합니다. 검증 손실과 체크포인트를 저장합니다."
+
 msgid "Training runs"
 msgstr "학습 실행"
+
+msgid "Training setup"
+msgstr "학습 설정"
 
 msgid "Transcribing"
 msgstr "받아쓰기 중"
@@ -23167,6 +23471,9 @@ msgstr "트리 보기"
 
 msgid "Trend"
 msgstr "추이"
+
+msgid "Trending"
+msgstr "급상승"
 
 msgid "Triage issues and failing CI"
 msgstr "이슈와 실패한 CI 분류"
@@ -23212,6 +23519,9 @@ msgstr "다른 검색어나 필터를 사용해 보세요."
 
 msgid "Try a different search term or another place."
 msgstr "다른 검색어를 쓰거나 다른 위치를 선택해 보세요."
+
+msgid "Try a few learning rates and compare"
+msgstr "여러 학습률을 시험하고 비교"
 
 msgid "Try again"
 msgstr "다시 시도"
@@ -23768,9 +24078,6 @@ msgstr "업데이트하는 중…"
 msgid "Upgrade"
 msgstr "업그레이드"
 
-msgid "Upgrade a dependency and fix what breaks…"
-msgstr "의존성을 업그레이드하고 깨진 부분 고치기…"
-
 msgid "Upgrade to {planName}"
 msgstr "{planName}(으)로 업그레이드"
 
@@ -23876,6 +24183,9 @@ msgstr "사용 사례"
 
 msgid "Use Claude Code, Codex, or any coding agent. Choose per task or run several side by side."
 msgstr "Claude Code, Codex 등 어떤 코딩 에이전트든 사용하세요. 작업마다 고르거나 여러 개를 나란히 돌리세요."
+
+msgid "Use example"
+msgstr "예제 사용"
 
 msgid "Use global default"
 msgstr "전역 기본값 사용"
@@ -24232,6 +24542,9 @@ msgctxt "Paradev tool"
 msgid "Waiting for terminal output"
 msgstr "터미널 출력 대기 중"
 
+msgid "Waiting for the GPU queue"
+msgstr "GPU 대기열에서 대기 중"
+
 msgid "Waiting for the subagent's first message…"
 msgstr "서브 에이전트의 첫 메시지를 기다리는 중…"
 
@@ -24431,6 +24744,9 @@ msgstr "페이지에서 무엇을 보셨나요?"
 msgid "What do you want to do?"
 msgstr "무엇을 하고 싶으신가요?"
 
+msgid "What do you want to train?"
+msgstr "어떤 모델을 학습하고 싶으신가요?"
+
 msgid "What early users say"
 msgstr "초기 사용자들의 이야기"
 
@@ -24491,11 +24807,11 @@ msgstr "출시된 내용"
 msgid "What should run automatically?"
 msgstr "무엇을 자동으로 실행할까요?"
 
+msgid "What should the models answer?"
+msgstr "모델이 무엇에 답해야 하나요?"
+
 msgid "What should the page show?"
 msgstr "페이지에 무엇을 표시할까요?"
-
-msgid "What should we build next?"
-msgstr "다음으로 무엇을 만들까요?"
 
 msgid "What teams automate"
 msgstr "팀이 자동화하는 일"
@@ -24505,6 +24821,9 @@ msgstr "작성 기준이 된 대상이 페이지에 더 이상 없어 핀이 없
 
 msgid "What this environment's builds and cloud workspaces run. Without one, the cloud reads the primary repository's .paradev/config.toml."
 msgstr "이 환경의 빌드와 클라우드 워크스페이스에서 실행되는 내용입니다. 설정이 없으면 클라우드는 기본 리포지토리의 .paradev/config.toml을 읽습니다."
+
+msgid "What this machine has for training, and the runs using it."
+msgstr "이 컴퓨터가 학습에 쓸 수 있는 자원과 이를 사용하는 실행입니다."
 
 msgid "What we believe"
 msgstr "우리가 믿는 것"
@@ -24851,8 +25170,8 @@ msgstr "답글 작성"
 msgid "Write a reply…"
 msgstr "답글 작성…"
 
-msgid "Write docs for the part everyone asks about…"
-msgstr "모두가 궁금해하는 부분에 문서 작성…"
+msgid "Write a run spec"
+msgstr "실행 명세 작성"
 
 msgid "Write once. Runs in every agent."
 msgstr "한 번 작성하면 모든 에이전트에서 실행됩니다."

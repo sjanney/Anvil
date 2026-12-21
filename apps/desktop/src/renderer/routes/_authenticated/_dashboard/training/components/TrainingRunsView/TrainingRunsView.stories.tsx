@@ -1,4 +1,5 @@
 import type { Meta, StoryObj } from "@storybook/react-vite";
+import { StoryRouter } from "renderer/lib/storybook/StoryRouter";
 import { expect, fn, userEvent, within } from "storybook/test";
 import { NOW, PROJECT_NAMES, RUNS } from "../../fixtures";
 import { TrainingRunsView } from "./TrainingRunsView";
@@ -8,9 +9,11 @@ const meta = {
 	parameters: { layout: "fullscreen" },
 	decorators: [
 		(Story) => (
-			<div className="fixed inset-0 overflow-auto bg-background">
-				<Story />
-			</div>
+			<StoryRouter initialPath="/training">
+				<div className="fixed inset-0 overflow-auto bg-background">
+					<Story />
+				</div>
+			</StoryRouter>
 		),
 	],
 	args: {
@@ -19,7 +22,6 @@ const meta = {
 		now: NOW,
 		isLoading: false,
 		errorMessage: null,
-		isAskingAgent: false,
 		onRetry: fn(),
 		onOpenRun: fn(),
 		onNewRun: fn(),
@@ -60,7 +62,7 @@ export const SearchWithNoMatch: Story = {
 	play: async ({ canvasElement }) => {
 		const canvas = within(canvasElement);
 		await userEvent.type(
-			canvas.getByRole("textbox", { name: "Search training runs" }),
+			canvas.getByRole("searchbox", { name: "Search training runs" }),
 			"mistral",
 		);
 		await expect(canvas.getByText("No matching runs")).toBeVisible();
@@ -112,5 +114,20 @@ export const Loading: Story = {
 export const LoadError: Story = {
 	args: {
 		errorMessage: "Training runs require a local macOS or Linux host.",
+	},
+};
+
+export const FilteredToProject: Story = {
+	args: { initialProjectId: "proj-tiny" },
+	play: async ({ canvas }) => {
+		await expect(
+			canvas.getByRole("combobox", { name: "Project" }),
+		).toHaveTextContent(PROJECT_NAMES.get("proj-tiny") ?? "");
+		await expect(
+			canvas.getByRole("button", { name: "TinyStories 15M from scratch" }),
+		).toBeVisible();
+		await expect(
+			canvas.queryByRole("button", { name: /LoRA rank 32/ }),
+		).not.toBeInTheDocument();
 	},
 };

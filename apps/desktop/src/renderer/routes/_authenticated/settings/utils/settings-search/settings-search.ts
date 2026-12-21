@@ -43,6 +43,7 @@ export const SETTING_ITEM_ID = {
 
 	KEYBOARD_SHORTCUTS: "keyboard-shortcuts",
 	BEHAVIOR_CONFIRM_QUIT: "behavior-confirm-quit",
+	BEHAVIOR_DEMO_MODE: "behavior-demo-mode",
 	BEHAVIOR_FILE_AUTO_SAVE: "behavior-file-auto-save",
 	BEHAVIOR_AGENT_SESSION_PLACEMENT: "behavior-agent-session-placement",
 	BEHAVIOR_ACP_CHAT: "behavior-acp-chat",
@@ -646,6 +647,13 @@ const SETTINGS_ITEMS: SettingsItem[] = [
 			"alt",
 			"customize",
 		],
+	},
+	{
+		id: SETTING_ITEM_ID.BEHAVIOR_DEMO_MODE,
+		section: "behavior",
+		title: "Demo mode",
+		description: "Show sample performance data in Anvil.",
+		keywords: ["demo", "presentation", "sample data", "showcase"],
 	},
 	{
 		id: SETTING_ITEM_ID.BEHAVIOR_CONFIRM_QUIT,

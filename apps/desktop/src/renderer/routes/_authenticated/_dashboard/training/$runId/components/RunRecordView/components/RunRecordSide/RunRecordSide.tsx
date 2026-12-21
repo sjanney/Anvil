@@ -1,6 +1,7 @@
 import { Trans } from "@lingui/react/macro";
 import { formatElapsed } from "@superset/i18n/format";
 import { useFormat } from "@superset/i18n/use-format";
+import { Link } from "@tanstack/react-router";
 import { AnvilRunStatusBadge } from "renderer/routes/_authenticated/_dashboard/components/AnvilRunStatusBadge";
 import { PropertyRow } from "renderer/routes/_authenticated/_dashboard/components/PropertyRow";
 import type { RunRecord } from "../../../../../types";
@@ -22,6 +23,27 @@ export function RunRecordSide({ run, projectName, now }: RunRecordSideProps) {
 			<PropertyRow label={<Trans>Project</Trans>}>
 				{projectName ?? empty}
 			</PropertyRow>
+			{run.configuration?.model && (
+				<PropertyRow label={<Trans>Model</Trans>}>
+					<span className="break-all">{run.configuration.model}</span>
+				</PropertyRow>
+			)}
+			{run.configuration?.dataset && (
+				<PropertyRow label={<Trans>Dataset</Trans>}>
+					<span className="break-all">{run.configuration.dataset}</span>
+				</PropertyRow>
+			)}
+			{run.provenance?.workspaceId && (
+				<PropertyRow label={<Trans>Workspace</Trans>}>
+					<Link
+						className="text-link hover:underline"
+						to="/workspace/$workspaceId"
+						params={{ workspaceId: run.provenance.workspaceId }}
+					>
+						<Trans>Open workspace</Trans>
+					</Link>
+				</PropertyRow>
+			)}
 			<PropertyRow label={<Trans>GPUs</Trans>}>
 				{run.spec.gpuIds.length > 0
 					? formatList(run.spec.gpuIds.map(String))
@@ -44,29 +66,41 @@ export function RunRecordSide({ run, projectName, now }: RunRecordSideProps) {
 					empty
 				)}
 			</PropertyRow>
-			<PropertyRow label={<Trans>Exit code</Trans>}>
-				{run.exitCode !== null ? (
-					<span className="font-mono tabular-nums">{run.exitCode}</span>
-				) : (
-					empty
+			<details className="mt-3 border-t border-border pt-2">
+				<summary className="cursor-pointer px-1.5 py-1.5 font-medium">
+					<Trans>Details</Trans>
+				</summary>
+				{run.provenance?.commit && (
+					<PropertyRow label={<Trans>Commit</Trans>}>
+						<span className="font-mono text-xs" title={run.provenance.commit}>
+							{run.provenance.commit.slice(0, 8)}
+						</span>
+					</PropertyRow>
 				)}
-			</PropertyRow>
-			<PropertyRow label={<Trans>Run ID</Trans>}>
-				<span
-					className="min-w-0 cursor-text select-text truncate font-mono text-xs"
-					title={run.id}
-				>
-					{run.id}
-				</span>
-			</PropertyRow>
-			<PropertyRow label={<Trans>Output folder</Trans>}>
-				<span
-					className="min-w-0 cursor-text select-text truncate font-mono text-xs"
-					title={run.artifacts.path}
-				>
-					{run.artifacts.path}
-				</span>
-			</PropertyRow>
+				<PropertyRow label={<Trans>Exit code</Trans>}>
+					{run.exitCode !== null ? (
+						<span className="font-mono tabular-nums">{run.exitCode}</span>
+					) : (
+						empty
+					)}
+				</PropertyRow>
+				<PropertyRow label={<Trans>Run ID</Trans>}>
+					<span
+						className="min-w-0 cursor-text select-text truncate font-mono text-xs"
+						title={run.id}
+					>
+						{run.id}
+					</span>
+				</PropertyRow>
+				<PropertyRow label={<Trans>Output folder</Trans>}>
+					<span
+						className="min-w-0 cursor-text select-text truncate font-mono text-xs"
+						title={run.artifacts.path}
+					>
+						{run.artifacts.path}
+					</span>
+				</PropertyRow>
+			</details>
 		</aside>
 	);
 }

@@ -1,7 +1,10 @@
+import { Trans } from "@lingui/react/macro";
+import { Badge } from "@superset/ui/badge";
 import { cn } from "@superset/ui/utils";
 import { useEffect, useRef } from "react";
 import { ZoomStable } from "renderer/components/ZoomStable";
 import { useZoomFactor } from "renderer/hooks/useZoomFactor";
+import { useAnvilDemoStore } from "renderer/lib/anvil-demo/store";
 import { electronTrpc } from "renderer/lib/electron-trpc";
 import { electronTrpcClient } from "renderer/lib/trpc-client";
 import {
@@ -16,6 +19,7 @@ import {
 	useTitleBarSlots,
 } from "../../providers/TitleBarSlotsProvider";
 import { AppMenuButton } from "../AppMenuButton";
+import { SidebarSearchButton } from "../DashboardSidebar/components/SidebarSearchButton";
 import { NavigationControls } from "../NavigationControls";
 import { NAVIGATION_RAIL_WIDTH } from "../NavigationRail";
 import { OfflineBadge } from "../OfflineBadge";
@@ -46,6 +50,7 @@ const EDGE_DRAG_HEIGHT = 6;
  * counter-zoom their content to match.
  */
 export function TitleBar() {
+	const isDemo = useAnvilDemoStore((state) => state.demo !== null);
 	const { setMain, setSide, mainClaims, contentCard } = useTitleBarSlots();
 	const leadingRef = useRef<HTMLDivElement>(null);
 	const sideWidth = useTitleBarSideWidth();
@@ -128,13 +133,20 @@ export function TitleBar() {
 					)}
 					<div className="flex shrink-0 items-center">
 						<ZoomStable enabled={isMac} className="flex items-center gap-0.5">
-							<NavigationControls />
+							{/* ANVIL: keep search with the sidebar and history controls. */}
 							<SidebarToggle />
+							<SidebarSearchButton compact />
+							<NavigationControls />
 							{isListPanelCollapsed && <WorkspaceSwitcherButton />}
 							{isListPanelCollapsed && <NewWorkspaceButton />}
 							<PortsDropdown align="start" />
 							<OfflineBadge />
 							<UpdateButton />
+							{isDemo && (
+								<Badge className="ml-2 whitespace-nowrap" variant="secondary">
+									<Trans>Demo mode</Trans>
+								</Badge>
+							)}
 						</ZoomStable>
 					</div>
 					<div className="drag h-full min-w-1 flex-1" />

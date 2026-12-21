@@ -14,9 +14,13 @@ import { RailAlertDot } from "../RailAlertDot";
 
 interface PinnableRailButtonProps {
 	destination: RailDestination;
+	expanded?: boolean;
 }
 
-export function PinnableRailButton({ destination }: PinnableRailButtonProps) {
+export function PinnableRailButton({
+	destination,
+	expanded,
+}: PinnableRailButtonProps) {
 	const setPinned = useRailPinsStore((state) => state.setPinned);
 
 	return (
@@ -25,6 +29,8 @@ export function PinnableRailButton({ destination }: PinnableRailButtonProps) {
 				<div>
 					<RailButton
 						label={destination.alertLabel ?? destination.label}
+						expanded={expanded}
+						displayLabel={destination.label}
 						icon={destination.icon}
 						isIconFilled={destination.isIconFilled}
 						isActive={destination.isActive}
@@ -33,7 +39,7 @@ export function PinnableRailButton({ destination }: PinnableRailButtonProps) {
 							destination.alertLabel ? (
 								<RailAlertDot
 									className={cn(
-										"absolute top-2 right-2",
+										expanded ? "shrink-0" : "absolute top-2 right-2",
 										destination.alertClassName,
 									)}
 								/>

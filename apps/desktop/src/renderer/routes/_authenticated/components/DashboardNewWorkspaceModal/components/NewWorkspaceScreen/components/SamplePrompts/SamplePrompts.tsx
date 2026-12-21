@@ -1,4 +1,5 @@
 import { useLingui } from "@lingui/react/macro";
+import { Button } from "@superset/ui/button";
 import { LightbulbIcon } from "lucide-react";
 import { track } from "renderer/lib/analytics";
 import { DismissSuggestionsButton } from "../DismissSuggestionsButton";
@@ -21,17 +22,19 @@ export function SamplePrompts({
 }: SamplePromptsProps) {
 	const { t } = useLingui();
 	return (
-		<div className="group relative flex flex-col items-start gap-0.5 px-1 pb-2">
+		<div className="group relative flex flex-wrap items-start gap-2 pr-7">
 			{canDismiss && <DismissSuggestionsButton onDismiss={onDismiss} />}
 			{prompts.map((sample) => (
-				<button
+				<Button
 					key={sample.id}
 					type="button"
-					className="flex cursor-pointer items-center gap-2 rounded-md px-2 py-1.5 text-sm text-muted-foreground transition-colors hover:text-foreground"
+					variant="outline"
+					size="sm"
+					className="h-auto min-h-9 max-w-full whitespace-normal rounded-full bg-background px-3 py-1.5 text-left"
 					onClick={() => {
 						track("new_workspace_sample_prompt_clicked", {
 							prompt_id: sample.id,
-							layout: "rows",
+							layout: "chips",
 							tier,
 						});
 						onSelect(sample.prompt);
@@ -39,7 +42,7 @@ export function SamplePrompts({
 				>
 					<LightbulbIcon className="size-3.5 shrink-0" />
 					{t(sample.label)}
-				</button>
+				</Button>
 			))}
 		</div>
 	);

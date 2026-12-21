@@ -1,6 +1,7 @@
 import { useLingui } from "@lingui/react/macro";
 import { Avatar } from "@superset/ui/atoms/Avatar";
 import { Badge } from "@superset/ui/badge";
+import { cn } from "@superset/ui/utils";
 import type { ComponentProps } from "react";
 import { HiChevronUpDown } from "react-icons/hi2";
 
@@ -18,6 +19,7 @@ interface OrganizationDropdownTriggerProps extends ComponentProps<"button"> {
 	userName?: string | null;
 	userImage?: string | null;
 	planLabel?: string | null;
+	showUser?: boolean;
 }
 
 export function OrganizationDropdownTrigger({
@@ -28,6 +30,7 @@ export function OrganizationDropdownTrigger({
 	userName,
 	userImage,
 	planLabel,
+	showUser = false,
 	...props
 }: OrganizationDropdownTriggerProps) {
 	const { t } = useLingui();
@@ -83,18 +86,28 @@ export function OrganizationDropdownTrigger({
 		return (
 			<button
 				type="button"
-				className="group flex w-full items-center gap-2 rounded-md px-2 py-1 text-[13px] font-medium text-muted-foreground transition-colors hover:bg-fill-hover hover:text-foreground min-w-0"
+				className={cn(
+					"group flex w-full items-center gap-2 rounded-md px-2 py-1 text-[13px] font-medium transition-colors hover:bg-fill-hover hover:text-foreground min-w-0",
+					showUser ? "text-foreground" : "text-muted-foreground",
+				)}
 				{...props}
 			>
 				{menuLabel}
 				<Avatar
 					size="xs"
-					fullName={organizationName}
-					image={organizationLogo}
-					className="rounded size-4 shrink-0"
+					fullName={
+						showUser ? (userName ?? organizationName) : organizationName
+					}
+					image={showUser ? userImage : organizationLogo}
+					className={cn(
+						"shrink-0",
+						showUser ? "size-6 rounded-full" : "size-4 rounded",
+					)}
 				/>
-				<span className="truncate">{displayName}</span>
-				{planBadge}
+				<span className="truncate">
+					{showUser ? (userName ?? displayName) : displayName}
+				</span>
+				{!showUser && planBadge}
 			</button>
 		);
 	}

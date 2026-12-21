@@ -49,11 +49,13 @@ import { useScrollAnchorKey } from "./hooks/useScrollAnchorKey";
 import { useScrollbarGutter } from "./hooks/useScrollbarGutter";
 import { useTranscriptFind } from "./hooks/useTranscriptFind";
 import { useTranscriptWindow } from "./hooks/useTranscriptWindow";
+import { AnvilRunCardOwnersProvider } from "./providers/AnvilRunCardOwnersProvider";
 import { ChatImageGalleryProvider } from "./providers/ChatImageGalleryProvider";
 import { useNestedItems } from "./providers/NestedItemsProvider";
 import { TranscriptHarnessProvider } from "./providers/TranscriptHarnessProvider";
 import { useTranscriptPlugins } from "./providers/TranscriptPluginsProvider";
-import { anvilRunCall } from "./utils/anvilRunCall";
+import { anvilProposalCall, anvilRunCall } from "./utils/anvilRunCall";
+import { anvilRunCardOwners } from "./utils/anvilRunCardOwners";
 import { copySourceText } from "./utils/copySourceText";
 import { galleryImages } from "./utils/galleryImages";
 import { pluginConnectCall } from "./utils/pluginConnectCall";
@@ -232,6 +234,8 @@ export function Transcript({
 	}, [approvals, snapshot.items]);
 
 	const { childrenByParent } = useNestedItems();
+	// ANVIL: one run card per training run
+	const runCardOwners = useMemo(() => anvilRunCardOwners(groups), [groups]);
 	const { rows, inlineReplyKeys } = useMemo(
 		() =>
 			replyFooters(
@@ -245,7 +249,8 @@ export function Transcript({
 						subagentLines(tool, childrenByParent.get(tool.id)) !== null ||
 						pluginConnectCall(tool) !== null ||
 						// ANVIL: keep training run cards out of collapsed tool groups
-						anvilRunCall(tool) !== null,
+						runCardOwners.get(anvilRunCall(tool)?.runId ?? "") === tool.id ||
+						anvilProposalCall(tool) !== null,
 				),
 			),
 		[
@@ -254,6 +259,7 @@ export function Transcript({
 			pendingApprovalTargets,
 			commandsInApprovals,
 			childrenByParent,
+			runCardOwners,
 		],
 	);
 
@@ -409,85 +415,87 @@ export function Transcript({
 			className="relative flex min-h-0 min-w-0 flex-1 flex-col"
 		>
 			<ChatImageGalleryProvider images={gallery}>
-				<TranscriptFindBar
-					currentIndex={find.currentIndex}
-					inputRef={find.inputRef}
-					isOpen={find.isOpen}
-					loading={
-						find.loading || (find.isOpen && hasOlder && !olderPages.failed)
-					}
-					matchCount={find.matchCount}
-					onClose={find.close}
-					onNext={find.next}
-					onPrevious={find.previous}
-					onQueryChange={find.setQuery}
-					query={find.query}
-				/>
-				<MessageScroller.Viewport
-					aria-label={t({ message: "Messages" })}
-					className={cn(
-						"ph-no-capture min-h-0 flex-1 overflow-y-auto [scrollbar-gutter:stable_both-edges]",
-						CHAT_SCROLLER_GUTTER_CLASSNAME,
-					)}
-					onCopy={copySourceText}
-					onKeyDown={onViewportKeyDown}
-					onMouseUp={replySelection.onMouseUp}
-					onPointerDown={onViewportPointerDown}
-					onTouchMove={markReaderScroll}
-					onWheel={markReaderScroll}
-					ref={viewportRef}
-					style={
-						{ "--scrollbar-gutter": `${scrollbarGutter}px` } as CSSProperties
-					}
-				>
-					{hasOlder && (
-						<div
+				<AnvilRunCardOwnersProvider value={runCardOwners}>
+					<TranscriptFindBar
+						currentIndex={find.currentIndex}
+						inputRef={find.inputRef}
+						isOpen={find.isOpen}
+						loading={
+							find.loading || (find.isOpen && hasOlder && !olderPages.failed)
+						}
+						matchCount={find.matchCount}
+						onClose={find.close}
+						onNext={find.next}
+						onPrevious={find.previous}
+						onQueryChange={find.setQuery}
+						query={find.query}
+					/>
+					<MessageScroller.Viewport
+						aria-label={t({ message: "Messages" })}
+						className={cn(
+							"ph-no-capture min-h-0 flex-1 overflow-y-auto [scrollbar-gutter:stable_both-edges]",
+							CHAT_SCROLLER_GUTTER_CLASSNAME,
+						)}
+						onCopy={copySourceText}
+						onKeyDown={onViewportKeyDown}
+						onMouseUp={replySelection.onMouseUp}
+						onPointerDown={onViewportPointerDown}
+						onTouchMove={markReaderScroll}
+						onWheel={markReaderScroll}
+						ref={viewportRef}
+						style={
+							{ "--scrollbar-gutter": `${scrollbarGutter}px` } as CSSProperties
+						}
+					>
+						{hasOlder && (
+							<div
+								className={cn(
+									CHAT_COLUMN_CLASSNAME,
+									"flex h-10 items-center justify-center",
+								)}
+								ref={olderPages.sentinelRef}
+							>
+								{olderPages.failed ? (
+									<Button onClick={olderPages.retry} size="sm" variant="ghost">
+										<Trans>Couldn't load earlier messages. Retry</Trans>
+									</Button>
+								) : (
+									olderPages.loading && <Spinner className="size-4" />
+								)}
+							</div>
+						)}
+						{transcriptWindow.startIndex > 0 && (
+							<div
+								aria-hidden="true"
+								ref={transcriptWindow.spacerRef}
+								style={{ height: transcriptWindow.spacerHeight }}
+							/>
+						)}
+						<MessageScroller.Content
 							className={cn(
 								CHAT_COLUMN_CLASSNAME,
-								"flex h-10 items-center justify-center",
+								"flex select-text flex-col pt-4 pb-8",
 							)}
-							ref={olderPages.sentinelRef}
 						>
-							{olderPages.failed ? (
-								<Button onClick={olderPages.retry} size="sm" variant="ghost">
-									<Trans>Couldn't load earlier messages. Retry</Trans>
-								</Button>
-							) : (
-								olderPages.loading && <Spinner className="size-4" />
-							)}
-						</div>
-					)}
-					{transcriptWindow.startIndex > 0 && (
-						<div
-							aria-hidden="true"
-							ref={transcriptWindow.spacerRef}
-							style={{ height: transcriptWindow.spacerHeight }}
+							<TranscriptHarnessProvider value={snapshot.session?.harness}>
+								{contentChildren}
+							</TranscriptHarnessProvider>
+						</MessageScroller.Content>
+					</MessageScroller.Viewport>
+					<div className="pointer-events-none absolute inset-x-0 bottom-9 flex justify-center">
+						<ScrollToBottomButton />
+					</div>
+					{replySelection.selection && onQuote && viewport && (
+						<ReplySelectionToolbar
+							anchor={replySelection.selection.anchor}
+							boundary={viewport}
+							onAddToChat={() => replySelection.commit(onQuote)}
+							onCopied={replySelection.dismiss}
+							ref={replySelection.toolbarRef}
+							text={replySelection.selection.text}
 						/>
 					)}
-					<MessageScroller.Content
-						className={cn(
-							CHAT_COLUMN_CLASSNAME,
-							"flex select-text flex-col pt-4 pb-8",
-						)}
-					>
-						<TranscriptHarnessProvider value={snapshot.session?.harness}>
-							{contentChildren}
-						</TranscriptHarnessProvider>
-					</MessageScroller.Content>
-				</MessageScroller.Viewport>
-				<div className="pointer-events-none absolute inset-x-0 bottom-9 flex justify-center">
-					<ScrollToBottomButton />
-				</div>
-				{replySelection.selection && onQuote && viewport && (
-					<ReplySelectionToolbar
-						anchor={replySelection.selection.anchor}
-						boundary={viewport}
-						onAddToChat={() => replySelection.commit(onQuote)}
-						onCopied={replySelection.dismiss}
-						ref={replySelection.toolbarRef}
-						text={replySelection.selection.text}
-					/>
-				)}
+				</AnvilRunCardOwnersProvider>
 			</ChatImageGalleryProvider>
 		</MessageScroller.Root>
 	);

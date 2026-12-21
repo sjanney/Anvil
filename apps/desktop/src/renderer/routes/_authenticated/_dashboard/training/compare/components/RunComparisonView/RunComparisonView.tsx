@@ -7,6 +7,7 @@ import type { ReactNode } from "react";
 import { LuBot, LuCheck, LuChevronRight } from "react-icons/lu";
 import { AnvilRunStatusBadge } from "renderer/routes/_authenticated/_dashboard/components/AnvilRunStatusBadge";
 import { PageHeader } from "renderer/routes/_authenticated/_dashboard/components/PageHeader";
+import { RunProgressChart } from "../../../components/RunProgressChart";
 import type { RunRecord } from "../../../types";
 import { bestRunByMetric } from "../../utils/bestRunByMetric";
 
@@ -155,9 +156,9 @@ export function RunComparisonView({
 				}
 			/>
 			<div className="min-h-0 flex-1 overflow-y-auto">
-				<div className="mx-auto w-full max-w-5xl px-8 pt-4 pb-12">
+				<div className="mx-auto w-full max-w-[1440px] px-4 pt-6 pb-10 md:px-8">
 					<div className="flex flex-wrap items-center justify-between gap-3">
-						<h1 className="font-semibold text-xl tracking-tight">
+						<h1 className="font-medium text-[1.875rem] leading-tight tracking-tight">
 							<Trans>Compare runs</Trans>
 						</h1>
 						<Button
@@ -169,6 +170,16 @@ export function RunComparisonView({
 							<LuBot className="size-3.5" />
 							<Trans>Ask agent which is better</Trans>
 						</Button>
+					</div>
+
+					<div className="mt-4">
+						<RunProgressChart
+							series={runs.flatMap((run) =>
+								run.progress?.samples.length
+									? [{ name: run.spec.name, samples: run.progress.samples }]
+									: [],
+							)}
+						/>
 					</div>
 
 					<div className="mt-5 overflow-x-auto rounded-xl border border-border">

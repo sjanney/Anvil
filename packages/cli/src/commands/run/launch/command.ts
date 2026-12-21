@@ -3,6 +3,7 @@ import { runSpecSchema } from "@anvil/core";
 import { CLIError, positional, string } from "@superset/cli-framework";
 import { command } from "../../../lib/command";
 import { localRunClient, runOptions, runOverSsh } from "../local";
+import { resolveRunTarget } from "../target";
 
 export default command({
 	description: "Queue a training run from a JSON spec",
@@ -42,25 +43,9 @@ export default command({
 			);
 		}
 		const client = localRunClient(options.dataDir);
-		const projects = await client.project.list.query();
-		const target = options.project;
-		const project = target
-			? (projects.find((p) => p.id === target || p.repoPath === target) ??
-				(projects.filter((p) => p.name === target).length === 1
-					? projects.find((p) => p.name === target)
-					: undefined))
-			: projects.length === 1
-				? projects[0]
-				: undefined;
-		if (!project) {
-			throw new CLIError(
-				"Choose a local project with --project",
-				projects.map((p) => `${p.name} (${p.id})`).join("\n") ||
-					"Add a project in Anvil first",
-			);
-		}
+		const target = await resolveRunTarget(client, options.project);
 		const data = await client.anvilRuns.launch.mutate({
-			projectId: project.id,
+			...target,
 			spec: parsed.data,
 		});
 		return { data, message: data ? `${data.id} (${data.status})` : undefined };

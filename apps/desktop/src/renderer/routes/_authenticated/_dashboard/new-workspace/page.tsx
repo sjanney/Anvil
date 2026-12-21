@@ -1,4 +1,7 @@
 import { createFileRoute } from "@tanstack/react-router";
+import { Redirect } from "renderer/components/Redirect";
+import { DEMO_WORKSPACE_ID } from "renderer/lib/anvil-demo/fixtures";
+import { useAnvilDemoStore } from "renderer/lib/anvil-demo/store";
 import { isTrueSearchParam } from "renderer/routes/_authenticated/_dashboard/utils/isTrueSearchParam";
 import { NewWorkspaceScreen } from "renderer/routes/_authenticated/components/DashboardNewWorkspaceModal/components/NewWorkspaceScreen";
 import { DashboardNewWorkspaceDraftProvider } from "renderer/routes/_authenticated/components/DashboardNewWorkspaceModal/DashboardNewWorkspaceDraftContext";
@@ -23,6 +26,15 @@ export const Route = createFileRoute(
  */
 function NewWorkspacePage() {
 	const { projectId, session, host } = Route.useSearch();
+	const isDemo = useAnvilDemoStore((state) => state.demo !== null);
+	if (isDemo)
+		return (
+			<Redirect
+				to="/workspace/$workspaceId"
+				params={{ workspaceId: DEMO_WORKSPACE_ID }}
+				replace
+			/>
+		);
 	return (
 		<DashboardNewWorkspaceDraftProvider onClose={() => {}}>
 			<NewWorkspaceScreen

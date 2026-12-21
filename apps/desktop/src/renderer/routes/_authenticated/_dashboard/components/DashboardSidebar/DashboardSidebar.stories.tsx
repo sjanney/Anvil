@@ -1,4 +1,5 @@
 import type { Meta, StoryObj } from "@storybook/react-vite";
+import { useSidebarLaneOrderStore } from "renderer/stores/sidebar-lane-order";
 import {
 	expect,
 	fireEvent,
@@ -83,22 +84,21 @@ export const CollapsingAProjectHidesItsWorkspaces: Story = {
 	},
 };
 
-export const CollapsingTheSessionsLaneHidesItsRows: Story = {
+export const CollapsingTheChatsLaneHidesItsRows: Story = {
 	play: async ({ canvasElement }) => {
 		const canvas = within(canvasElement);
-		await userEvent.click(canvas.getByRole("button", { name: "Sessions" }));
+		const chats = canvas.getByRole("button", { name: "Chats" });
+		await userEvent.click(chats);
 		await waitFor(() =>
 			expect(
 				canvas.queryByText("Summarize the Tuesday incident"),
 			).not.toBeInTheDocument(),
 		);
-		await expect(
-			canvas.getByRole("button", { name: "New session" }),
-		).toBeVisible();
+		await expect(chats).toBeVisible();
 	},
 };
 
-const LANES = ["Pinned", "Projects", "Sessions"];
+const LANES = ["Pinned", "Chats", "Repositories"];
 
 function laneHeader(canvasElement: HTMLElement, label: string) {
 	return within(canvasElement).getByRole("button", { name: label });
@@ -106,35 +106,40 @@ function laneHeader(canvasElement: HTMLElement, label: string) {
 
 const top = (element: HTMLElement) => element.getBoundingClientRect().top;
 
-export const DraggingSessionsAboveProjectsPutsItUnderPinned: Story = {
+export const DraggingChatsAboveRepositoriesPutsItUnderPinned: Story = {
+	beforeEach: () => {
+		useSidebarLaneOrderStore.setState({
+			order: ["pinned", "workspaces", "sessions"],
+		});
+	},
 	play: async ({ canvasElement }) => {
-		await dragWithMouse(laneHeader(canvasElement, "Sessions"), {
-			ghostText: "Sessions",
+		await dragWithMouse(laneHeader(canvasElement, "Chats"), {
+			ghostText: "Chats",
 			travel: (ghostTop) =>
-				top(laneHeader(canvasElement, "Projects")) - 4 - ghostTop,
+				top(laneHeader(canvasElement, "Repositories")) - 4 - ghostTop,
 		});
 		await waitFor(() =>
 			expect(laneOrder(canvasElement, LANES)).toEqual([
 				"Pinned",
-				"Sessions",
-				"Projects",
+				"Chats",
+				"Repositories",
 			]),
 		);
 	},
 };
 
-export const DraggingSessionsAbovePinnedPutsItFirst: Story = {
+export const DraggingChatsAbovePinnedPutsItFirst: Story = {
 	play: async ({ canvasElement }) => {
-		await dragWithMouse(laneHeader(canvasElement, "Sessions"), {
-			ghostText: "Sessions",
+		await dragWithMouse(laneHeader(canvasElement, "Chats"), {
+			ghostText: "Chats",
 			travel: (ghostTop) =>
 				top(laneHeader(canvasElement, "Pinned")) - 12 - ghostTop,
 		});
 		await waitFor(() =>
 			expect(laneOrder(canvasElement, LANES)).toEqual([
-				"Sessions",
+				"Chats",
 				"Pinned",
-				"Projects",
+				"Repositories",
 			]),
 		);
 	},
@@ -143,8 +148,8 @@ export const DraggingSessionsAbovePinnedPutsItFirst: Story = {
 export const PickingUpALaneAndReleasingItChangesNothing: Story = {
 	play: async ({ canvasElement }) => {
 		const canvas = within(canvasElement);
-		await dragWithMouse(laneHeader(canvasElement, "Projects"), {
-			ghostText: "Projects",
+		await dragWithMouse(laneHeader(canvasElement, "Repositories"), {
+			ghostText: "Repositories",
 			travel: () => 0,
 		});
 		await expectWithinFrames(async () =>
@@ -166,7 +171,9 @@ export const DraggingAProjectOntoAnEmptySectionHeaderMovesItThere: Story = {
 		await waitFor(() => {
 			const project = top(canvas.getByText("Billing service"));
 			expect(project).toBeGreaterThan(top(canvas.getByText("Archive")));
-			expect(project).toBeLessThan(top(laneHeader(canvasElement, "Projects")));
+			expect(project).toBeLessThan(
+				top(laneHeader(canvasElement, "Repositories")),
+			);
 		});
 	},
 };
