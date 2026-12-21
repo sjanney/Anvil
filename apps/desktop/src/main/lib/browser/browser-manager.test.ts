@@ -725,19 +725,11 @@ describe("deep links from guest pages", () => {
 		return { urls, stop: () => browserManager.off("deep-link", listener) };
 	}
 
-	test("a superset:// link click is cancelled in the guest and handed to the app", () => {
+	test("a anvil:// link click is cancelled in the guest and handed to the app", () => {
 		const wc = register("pane-deep-link");
 		const { urls, stop } = collectDeepLinks();
-		expect(navigate(wc, "superset://pages/my-page")).toBe(true);
-		expect(urls).toEqual(["superset://pages/my-page"]);
-		stop();
-	});
-
-	test("a paradev:// link click is handed to the app", () => {
-		const wc = register("pane-deep-link-paradev");
-		const { urls, stop } = collectDeepLinks();
-		expect(navigate(wc, "paradev://pages/my-page")).toBe(true);
-		expect(urls).toEqual(["paradev://pages/my-page"]);
+		expect(navigate(wc, "anvil://pages/my-page")).toBe(true);
+		expect(urls).toEqual(["anvil://pages/my-page"]);
 		stop();
 	});
 
@@ -750,18 +742,18 @@ describe("deep links from guest pages", () => {
 		stop();
 	});
 
-	test("a target=_blank superset:// link is denied as a window and handed to the app", () => {
+	test("a target=_blank anvil:// link is denied as a window and handed to the app", () => {
 		const wc = register("pane-deep-link-blank");
 		const { urls, stop } = collectDeepLinks();
 		const result = wc.windowOpen?.({
-			url: "superset://pages/my-page",
+			url: "anvil://pages/my-page",
 			frameName: "_blank",
 			features: "",
 			disposition: "foreground-tab",
 			referrer: { url: "", policy: "default" },
 		} as Electron.HandlerDetails);
 		expect(result?.action).toBe("deny");
-		expect(urls).toEqual(["superset://pages/my-page"]);
+		expect(urls).toEqual(["anvil://pages/my-page"]);
 		stop();
 	});
 

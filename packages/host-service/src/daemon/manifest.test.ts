@@ -107,14 +107,14 @@ describe("assertIsolatedDaemonNamespaceInTests", () => {
 		expect(() =>
 			assertIsolatedDaemonNamespaceInTests({
 				NODE_ENV: "test",
-				SUPERSET_HOME_DIR: path.join(os.homedir(), ".paradev"),
+				SUPERSET_HOME_DIR: path.join(os.homedir(), ".anvil"),
 			}),
 		).toThrow(/isolated temp dir/);
 		// Aliases of the default home must not slip past the guard.
 		expect(() =>
 			assertIsolatedDaemonNamespaceInTests({
 				NODE_ENV: "test",
-				SUPERSET_HOME_DIR: `${path.join(os.homedir(), ".paradev")}${path.sep}`,
+				SUPERSET_HOME_DIR: `${path.join(os.homedir(), ".anvil")}${path.sep}`,
 			}),
 		).toThrow(/isolated temp dir/);
 		expect(() =>
@@ -124,7 +124,7 @@ describe("assertIsolatedDaemonNamespaceInTests", () => {
 					os.homedir(),
 					"somewhere",
 					"..",
-					".paradev",
+					".anvil",
 				),
 			}),
 		).toThrow(/isolated temp dir/);

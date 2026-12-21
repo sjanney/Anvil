@@ -6,28 +6,26 @@ import {
 } from "./deep-link";
 
 describe("isDeepLinkUrl", () => {
-	test("accepts superset:// and paradev://", () => {
-		expect(isDeepLinkUrl("superset://tasks/a")).toBe(true);
-		expect(isDeepLinkUrl("paradev://tasks/a")).toBe(true);
-		expect(isDeepLinkUrl("PARADEV://tasks/a")).toBe(true);
+	test("accepts anvil://", () => {
+		expect(isDeepLinkUrl("anvil://tasks/a")).toBe(true);
+		expect(isDeepLinkUrl("ANVIL://tasks/a")).toBe(true);
 	});
 
 	test("rejects other schemes and look-alike prefixes", () => {
 		expect(isDeepLinkUrl("https://paradev.com")).toBe(false);
-		expect(isDeepLinkUrl("paradevx://tasks/a")).toBe(false);
+		expect(isDeepLinkUrl("paradev://tasks/a")).toBe(false);
+		expect(isDeepLinkUrl("superset://tasks/a")).toBe(false);
+		expect(isDeepLinkUrl("anvilx://tasks/a")).toBe(false);
 		expect(isDeepLinkUrl("C:\\Program Files\\Paradev")).toBe(false);
 		expect(isDeepLinkUrl("superset-other://tasks/a", ["superset"])).toBe(false);
 	});
 });
 
 describe("findDeepLinkInArgv", () => {
-	test("finds a link of either scheme among other args", () => {
+	test("finds a link among other args", () => {
 		const exec = ["/usr/bin/superset", "--no-sandbox"];
-		expect(findDeepLinkInArgv([...exec, "superset://tasks/a"])).toBe(
-			"superset://tasks/a",
-		);
-		expect(findDeepLinkInArgv([...exec, "paradev://tasks/a"])).toBe(
-			"paradev://tasks/a",
+		expect(findDeepLinkInArgv([...exec, "anvil://tasks/a"])).toBe(
+			"anvil://tasks/a",
 		);
 		expect(findDeepLinkInArgv([...exec, "--new-window"])).toBeUndefined();
 	});
