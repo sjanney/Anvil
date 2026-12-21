@@ -5,6 +5,7 @@ import type {
 	RunProvenance,
 	RunSpec,
 	RunStatus,
+	RunStopReason,
 } from "@anvil/core";
 
 export interface RunRecord {
@@ -16,6 +17,7 @@ export interface RunRecord {
 	startedAt: number | null;
 	finishedAt: number | null;
 	exitCode: number | null;
+	stopReason?: RunStopReason | null;
 	configuration?: RunConfiguration | null;
 	provenance?: RunProvenance | null;
 	progress?: { samples: RunMetricSample[]; checkpoints: RunCheckpoint[] };

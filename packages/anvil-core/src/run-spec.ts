@@ -11,6 +11,43 @@ export const runSpecSchema = z.strictObject({
 	command: argumentSchema.pipe(z.string().min(1)),
 	args: z.array(argumentSchema).max(128).default([]),
 	gpuIds: z.array(z.number().int().min(0).max(255)).max(16).default([]),
+	seed: z
+		.number()
+		.int()
+		.min(0)
+		.max(2 ** 32 - 1)
+		.optional()
+		.describe("Random seed. The script reads it from ANVIL_SEED."),
+	data: z
+		.array(argumentSchema.pipe(z.string().min(1)))
+		.max(16)
+		.optional()
+		.describe(
+			"Dataset files or folders, relative to the project. Anvil fingerprints them.",
+		),
+	limits: z
+		.strictObject({
+			maxMinutes: z.number().int().min(1).optional(),
+			stallMinutes: z.number().int().min(1).optional(),
+			stopOnDivergence: z.boolean().optional(),
+		})
+		.optional()
+		.describe(
+			"Limits for this run. maxMinutes can only shorten the host's limit.",
+		),
+	resume: z
+		.strictObject({
+			runId: z.uuid(),
+			checkpoint: z
+				.string()
+				.min(1)
+				.max(255)
+				.refine((name) => !/[\\/\0]/.test(name) && !/^\.+$/.test(name)),
+		})
+		.optional()
+		.describe(
+			"Checkpoint to continue from. The script reads its path from ANVIL_RESUME_FROM.",
+		),
 });
 
 export type RunSpec = z.output<typeof runSpecSchema>;
@@ -50,7 +87,57 @@ export interface RunProvenance {
 	workspaceId: string | null;
 	commit: string | null;
 	dirty: boolean | null;
+	/** Git tree of the code, uncommitted changes included. Equal trees are equal code. */
+	tree?: string | null;
+	/** Git commit that holds the exact code, uncommitted changes included. */
+	snapshot?: string | null;
+	/** The code changed between the launch and the start of the run. */
+	changedSinceLaunch?: boolean;
+	/** The run used a copy of a saved snapshot, not the live checkout. */
+	exact?: boolean;
+	environment?: RunEnvironment | null;
+	data?: DataFingerprint[];
 }
+
+export interface RunEnvironment {
+	python: string;
+	platform: string;
+	packages: Record<string, string>;
+}
+
+export interface DataFingerprint {
+	path: string;
+	/** `metadata` covers names, sizes and times only, for data too large to read. */
+	kind: "content" | "metadata" | "missing";
+	hash: string | null;
+	bytes: number;
+}
+
+export const runStopReasons = [
+	"time_limit",
+	"stalled",
+	"diverged",
+	"disk_low",
+	"budget",
+] as const;
+
+export type RunStopReason = (typeof runStopReasons)[number];
+
+export const trainingLimitsSchema = z.strictObject({
+	maxRunMinutes: z.number().int().min(1).max(43_200),
+	maxQueuedRuns: z.number().int().min(1).max(1000),
+	minFreeDiskGiB: z.number().min(0).max(100_000),
+	stallMinutes: z.number().int().min(1).max(43_200),
+});
+
+export type TrainingLimits = z.output<typeof trainingLimitsSchema>;
+
+export const DEFAULT_TRAINING_LIMITS: TrainingLimits = {
+	maxRunMinutes: 360,
+	maxQueuedRuns: 20,
+	minFreeDiskGiB: 10,
+	stallMinutes: 30,
+};
 
 export interface TrainingCompute {
 	python: string | null;

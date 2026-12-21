@@ -98,7 +98,11 @@ export function RunRecordView({
 
 			{run.status === "failed" && (
 				<div className="mt-4 rounded-xl border border-destructive/30 px-4 py-3.5">
-					<AnvilRunFailure logTail={run.logTail} exitCode={run.exitCode} />
+					<AnvilRunFailure
+						logTail={run.logTail}
+						exitCode={run.exitCode}
+						stopReason={run.stopReason}
+					/>
 				</div>
 			)}
 			{run.progress?.samples.length ? (

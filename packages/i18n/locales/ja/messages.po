@@ -428,6 +428,12 @@ msgstr "{0} · 古い"
 msgid "{0} (you)"
 msgstr "{0}（自分）"
 
+#. placeholder {0}: metricLabel(live.key)
+#. placeholder {1}: formatNumber(live.value, { maximumSignificantDigits: 4 })
+#. placeholder {2}: formatNumber(live.step)
+msgid "{0} {1} at step {2}"
+msgstr "ステップ {2} で {0} {1}"
+
 #. placeholder {0}: actor.login
 msgid "{0} {actorVerb}"
 msgstr "{0}が{actorVerb}"
@@ -444,6 +450,11 @@ msgstr "{0}の操作"
 #. placeholder {0}: account.provider
 msgid "{0} API key"
 msgstr "{0} APIキー"
+
+#. placeholder {0}: metricLabel(live.key)
+#. placeholder {1}: formatNumber(live.step)
+msgid "{0} at step {1}"
+msgstr "ステップ {1} の {0}"
 
 #. placeholder {0}: formatTokens(belowGap > 0n ? belowGap : 0n)
 msgid "{0} behind you"
@@ -830,6 +841,12 @@ msgstr "{agentLabel} をクラウドで実行するには、アカウントが�
 msgid "{agents} sessions resume when you open their workspace."
 msgstr "{agents} のセッションは、そのワークスペースを開くと再開されます。"
 
+msgid "{amount} better than the previous best"
+msgstr "これまでの最高より {amount} 良い"
+
+msgid "{amount} short of the previous best"
+msgstr "これまでの最高まであと {amount}"
+
 msgid "{appName} may be closed"
 msgstr "{appName}が終了しているかもしれません"
 
@@ -1158,9 +1175,6 @@ msgstr "{hiddenCount, plural, one {さらに#件のフレームを表示} other 
 
 msgid "{hiddenLabel} more. Type to narrow the list."
 msgstr "他 {hiddenLabel} 件。入力してリストを絞り込みます。"
-
-msgid "{hiddenMetrics} more metrics"
-msgstr "その他の指標: {hiddenMetrics} 件"
 
 msgid "{hostName} is offline"
 msgstr "{hostName}はオフラインです"
@@ -1770,6 +1784,14 @@ msgstr "+{hiddenCount}"
 msgid "+{hiddenCount} earlier"
 msgstr "以前の{hiddenCount}件"
 
+msgid "+{hiddenCount} more"
+msgstr "他 {hiddenCount} 件"
+
+#. placeholder {0}: best.spec.name
+#. placeholder {1}: formatNumber(bestValue, { maximumSignificantDigits: 4 })
+msgid "<0>{0}</0> has the best result: {metric} {1}"
+msgstr "<0>{0}</0> の結果が最も良好です: {metric} {1}"
+
 #. placeholder {0}: remoteHost.name
 msgid "<0>{0}</0> isn't connected to the Paradev relay, so its runs will be skipped. Check its <1>host settings</1>, and make sure relay access is on in Settings > Remote Access on that device."
 msgstr "<0>{0}</0>はParadevリレーに接続されていないため、実行はスキップされます。<1>ホスト設定</1>を確認し、そのデバイスの「設定 > リモートアクセス」でリレーアクセスが有効になっていることを確認してください。"
@@ -2029,6 +2051,12 @@ msgstr "プロンプトとトリガー、そして実行ごとのワークスペ
 
 msgid "A pull request always gets its own worktree"
 msgstr "プルリクエストには常に専用のワークツリーが作られます"
+
+msgid "A Python package is missing."
+msgstr "Python パッケージが不足しています。"
+
+msgid "A quick first run on built-in text. No GPU needed."
+msgstr "内蔵テキストを使った手軽な最初の実行です。GPU は不要です。"
 
 msgid "A quote can be up to {limit} characters"
 msgstr "引用は {limit} 文字までです"
@@ -2899,6 +2927,9 @@ msgstr "全期間"
 msgid "All time"
 msgstr "全期間"
 
+msgid "All types"
+msgstr "すべての種類"
+
 msgid "All updates"
 msgstr "すべてのアップデート"
 
@@ -3085,6 +3116,21 @@ msgstr "AnthropicがこのAPIキーを拒否しました。"
 
 msgid "Anthropic rejected this token."
 msgstr "Anthropicがこのトークンを拒否しました。"
+
+msgid "Anvil stopped this run at its time limit."
+msgstr "制限時間に達したため、Anvil がこの実行を停止しました。"
+
+msgid "Anvil stopped this run because it made no progress."
+msgstr "進行が止まったため、Anvil がこの実行を停止しました。"
+
+msgid "Anvil stopped this run because its experiment ran out of time."
+msgstr "実験の残り時間がなくなったため、Anvil がこの実行を停止しました。"
+
+msgid "Anvil stopped this run because its loss was no longer a number."
+msgstr "損失が数値でなくなったため、Anvil がこの実行を停止しました。"
+
+msgid "Anvil stopped this run because the disk was almost full."
+msgstr "ディスクの空きがほとんどないため、Anvil がこの実行を停止しました。"
 
 msgid "any account"
 msgstr "すべてのアカウント"
@@ -3451,9 +3497,6 @@ msgstr "メンバーにこのチャンネルへの追加を依頼してくださ
 
 msgid "Ask agent"
 msgstr "エージェントに質問"
-
-msgid "Ask agent to fix"
-msgstr "エージェントに修正を依頼"
 
 msgid "Ask agent which is better"
 msgstr "どの実行が優れているかエージェントに聞く"
@@ -4126,9 +4169,6 @@ msgstr "ディレクトリを参照"
 msgid "Browse models"
 msgstr "モデルを探す"
 
-msgid "Browse models and datasets on Hugging Face and download them to this machine."
-msgstr "Hugging Face のモデルとデータセットを探して、このマシンにダウンロードします。"
-
 msgid "Browse Paradev theme files shared by the community, including GitHub Dark Colorblind, Catppuccin, Ember, and One Dark Pro. Preview each palette."
 msgstr "GitHub Dark Colorblind、Catppuccin、Ember、One Dark Proなど、コミュニティが共有するParadevのテーマファイルを閲覧し、各パレットをプレビューできます。"
 
@@ -4437,10 +4477,6 @@ msgstr "キャンセル"
 msgctxt "training run status"
 msgid "Canceled"
 msgstr "キャンセル済み"
-
-msgctxt "training run status"
-msgid "Canceling"
-msgstr "キャンセル中"
 
 msgid "Canceling..."
 msgstr "キャンセル中..."
@@ -5594,6 +5630,9 @@ msgstr "プランを比較"
 msgid "Compare runs"
 msgstr "実行を比較"
 
+msgid "Compare these {count} runs"
+msgstr "これら {count} 件の実行を比較"
+
 msgid "Compared against the default style"
 msgstr "デフォルトスタイルと比較"
 
@@ -5959,9 +5998,6 @@ msgid "Contact the {companyName} team with questions, feedback, or support reque
 msgstr "ご質問、フィードバック、サポートのご依頼は{companyName}チームまでお問い合わせください。このページからメッセージを送るか、バグやアイデアはGitHubでIssueを作成してください。"
 
 msgid "Contact us"
-msgstr "お問い合わせ"
-
-msgid "Contact Us"
 msgstr "お問い合わせ"
 
 msgid "Contains this text..."
@@ -6593,9 +6629,6 @@ msgstr "エージェントを停止できませんでした"
 
 msgid "Could not stop watching"
 msgstr "監視を停止できませんでした"
-
-msgid "Could not submit prompt. Try again."
-msgstr "プロンプトを送信できませんでした。もう一度お試しください。"
 
 msgid "Could not sync"
 msgstr "同期できませんでした"
@@ -7921,9 +7954,6 @@ msgstr "エージェントに作業内容を説明する"
 msgid "Describe what you need. Paradev creates a workspace with its own worktree and branch for the task."
 msgstr "必要なことを説明してください。Paradevがそのタスク用に、専用のワークツリーとブランチを持つワークスペースを作成します。"
 
-msgid "Describe what you'd like to see built…"
-msgstr "作ってほしいものを説明してください…"
-
 msgid "Description"
 msgstr "説明"
 
@@ -8182,9 +8212,6 @@ msgstr "切断されました"
 
 msgid "Disconnecting..."
 msgstr "接続を解除中..."
-
-msgid "Discord"
-msgstr "Discord"
 
 msgid "Discord and GitHub"
 msgstr "DiscordとGitHub"
@@ -8707,9 +8734,6 @@ msgstr "リンクをメールで送る"
 msgid "Email received in Gmail"
 msgstr "Gmailでメール受信"
 
-msgid "Email Support"
-msgstr "メールサポート"
-
 msgid "Embedded browser improvements"
 msgstr "内蔵ブラウザの改善"
 
@@ -9008,9 +9032,8 @@ msgstr "フルスクリーンを終了"
 msgid "Exited"
 msgstr "終了済み"
 
-#. placeholder {0}: run.exitCode
-msgid "Exited with code {0}"
-msgstr "コード {0} で終了しました"
+msgid "Exited with code {exitCode}"
+msgstr "コード {exitCode} で終了しました"
 
 msgid "Expand"
 msgstr "展開"
@@ -9871,6 +9894,9 @@ msgstr "全体表示"
 msgid "Fix all failing checks"
 msgstr "失敗したチェックをすべて修正"
 
+msgid "Fix and rerun"
+msgstr "修正して再実行"
+
 msgid "Fix bugs the moment they're filed"
 msgstr "バグは報告された瞬間に修正"
 
@@ -10311,9 +10337,6 @@ msgstr "始める"
 
 msgid "Get started with cloud"
 msgstr "クラウドを使い始める"
-
-msgid "Get support"
-msgstr "サポートを受ける"
 
 msgid "Get the best out of Pro"
 msgstr "Proを最大限に活用する"
@@ -11764,9 +11787,6 @@ msgstr "再起動するまで、そのワークスペースとターミナルは
 msgid "Its workspaces and their worktrees are removed from disk now instead of after 30 days. The repository folder and worktrees with uncommitted changes are kept."
 msgstr "ワークスペースとそのワークツリーは、30 日後ではなく今すぐディスクから削除されます。リポジトリのフォルダーと未コミットの変更があるワークツリーは残ります。"
 
-msgid "Jane Doe"
-msgstr "山田太郎"
-
 msgid "Japan is its second-largest market after the US, with over 13,000 developers, and Asia as a whole now accounts for more users than the US."
 msgstr "日本は米国に次ぐ第 2 の市場で、1 万 3,000 人以上の開発者が利用しています。また、アジア全体のユーザー数は米国を上回っています。"
 
@@ -11775,9 +11795,6 @@ msgstr "JetBrains"
 
 msgid "Join"
 msgstr "参加"
-
-msgid "Join Discord"
-msgstr "Discordに参加"
 
 msgid "Join our Discord"
 msgstr "Discordに参加"
@@ -12021,6 +12038,9 @@ msgstr "最新(v{latestVersion})"
 
 msgid "Latest news"
 msgstr "最新ニュース"
+
+msgid "Latest results"
+msgstr "最新の結果"
 
 msgid "Launch"
 msgstr "起動"
@@ -13227,8 +13247,8 @@ msgstr "モデルのコンテキスト使用量"
 msgid "Model downloads require Python 3 and huggingface_hub."
 msgstr "モデルのダウンロードには Python 3 と huggingface_hub が必要です。"
 
-msgid "Model providers"
-msgstr "モデル提供元"
+msgid "Model size"
+msgstr "モデルサイズ"
 
 msgid "Model trends"
 msgstr "モデルの推移"
@@ -13542,6 +13562,9 @@ msgstr "必要なもの"
 msgid "Needs Action"
 msgstr "対応が必要"
 
+msgid "Needs approval"
+msgstr "承認が必要"
+
 msgid "Needs attention"
 msgstr "要対応"
 
@@ -13562,6 +13585,9 @@ msgstr "要更新"
 
 msgid "Needs update"
 msgstr "要更新"
+
+msgid "Needs you"
+msgstr "対応が必要"
 
 msgctxt "agent status"
 msgid "Needs you"
@@ -13941,9 +13967,6 @@ msgstr "表示する変更がありません。"
 
 msgid "No chats found"
 msgstr "チャットが見つかりません"
-
-msgid "No checkpoints yet. The run saves them in the checkpoints folder of its output folder."
-msgstr "チェックポイントはまだありません。出力フォルダー内の checkpoints フォルダーに保存されます。"
 
 msgid "No checks"
 msgstr "チェックなし"
@@ -14406,6 +14429,9 @@ msgstr "レビューなし"
 msgid "No role fits me. Should I still reach out?"
 msgstr "合うポジションがありません。それでも連絡してよいですか?"
 
+msgid "No run is clearly best on the results so far."
+msgstr "これまでの結果では、明らかに最良と言える実行はありません。"
+
 msgid "No runs yet"
 msgstr "実行はまだありません"
 
@@ -14588,6 +14614,9 @@ msgstr "2026年の話ではない"
 
 msgid "Not a member of this organization"
 msgstr "この組織のメンバーではありません"
+
+msgid "Not all of these runs finished."
+msgstr "完了していない実行が含まれています。"
 
 msgid "Not authenticated. Please sign in."
 msgstr "認証されていません。サインインしてください。"
@@ -16455,6 +16484,9 @@ msgstr "環境を選択"
 msgid "Pick an icon and a color, or upload a custom image. Defaults to the linked GitHub owner's avatar."
 msgstr "アイコンと色を選ぶか、独自の画像をアップロードします。既定ではリンクされたGitHubオーナーのアバターになります。"
 
+msgid "Pick an open model as your base, then train it on your data in a chat."
+msgstr "オープンモデルをベースに選び、チャットで自分のデータを使って学習させます。"
+
 msgid "Pick any"
 msgstr "いくつでも選択"
 
@@ -16725,6 +16757,9 @@ msgstr "PRのURL"
 
 msgid "PR URL must match {repoMismatch}."
 msgstr "PRのURLは{repoMismatch}と一致する必要があります。"
+
+msgid "Predict a number from columns of data."
+msgstr "データの列から数値を予測します。"
 
 msgid "Prediction progress"
 msgstr "予測の進捗"
@@ -17034,9 +17069,6 @@ msgstr "プロジェクト"
 msgid "Prompt"
 msgstr "プロンプト"
 
-msgid "Prompt a coding agent to build what you want to see in Paradev. If we like your prompt, we'll run it and merge the result."
-msgstr "Paradevで見たいものをコーディングエージェントへのプロンプトとして投稿してください。良いプロンプトは実際に実行し、結果をマージします。"
-
 msgid "Prompt history"
 msgstr "プロンプト履歴"
 
@@ -17048,9 +17080,6 @@ msgstr "プロンプトプレビュー"
 
 msgid "Prompt restored"
 msgstr "プロンプトを復元しました"
-
-msgid "Prompt submitted. Thanks!"
-msgstr "プロンプトを送信しました。ありがとうございます!"
 
 msgid "Prompt transport"
 msgstr "プロンプトの受け渡し"
@@ -18221,9 +18250,6 @@ msgstr "リポジトリ"
 msgid "Report"
 msgstr "報告"
 
-msgid "Report Issue"
-msgstr "問題を報告"
-
 msgid "Report not found"
 msgstr "報告が見つかりません"
 
@@ -18271,9 +18297,6 @@ msgstr "リポジトリのURLまたはパス"
 
 msgid "Request"
 msgstr "依頼"
-
-msgid "Request access"
-msgstr "アクセスをリクエスト"
 
 msgid "Request Body"
 msgstr "リクエストボディ"
@@ -18910,6 +18933,12 @@ msgstr "コマンドを実行し、アプリ内を移動します。"
 msgid "Run eval"
 msgstr "評価を実行"
 
+msgid "Run failed"
+msgstr "実行に失敗しました"
+
+msgid "Run finished"
+msgstr "実行が完了しました"
+
 msgid "Run history"
 msgstr "実行履歴"
 
@@ -18951,6 +18980,9 @@ msgstr "インポートした各ワークスペースでセットアップスク
 
 msgid "Run spec"
 msgstr "実行仕様"
+
+msgid "Run stopped"
+msgstr "実行を停止しました"
 
 msgid "run tasks in workspaces"
 msgstr "タスクをワークスペースで実行する"
@@ -19028,6 +19060,10 @@ msgstr "実行中"
 msgid "Running…"
 msgstr "実行中…"
 
+msgctxt "training section"
+msgid "Runs"
+msgstr "実行"
+
 msgid "Runs a local command on your machine"
 msgstr "マシン上でローカルコマンドを実行します"
 
@@ -19060,6 +19096,9 @@ msgstr "寝ている間も動く"
 
 msgid "Same as Switch Workspace"
 msgstr "「ワークスペースを切り替え」と同じ"
+
+msgid "Same as the previous best"
+msgstr "これまでの最高と同じ"
 
 msgid "Same session"
 msgstr "同じセッション"
@@ -19174,6 +19213,9 @@ msgstr "このワークスペースを、インストール済みのものも含
 
 msgid "Saving a checkpoint to {name}..."
 msgstr "{name} にチェックポイントを保存中..."
+
+msgid "Saving a checkpoint, then stopping. This can take 30 seconds."
+msgstr "チェックポイントを保存してから停止します。30 秒ほどかかることがあります。"
 
 msgid "Saving as an environment..."
 msgstr "環境として保存しています..."
@@ -20083,8 +20125,8 @@ msgstr "設定 → リモートアクセス →「リレー経由でこのデバ
 msgid "Settings are not available for this device"
 msgstr "このデバイスでは設定を利用できません"
 
-msgid "Settings that differ between the runs"
-msgstr "実行ごとに異なる設定"
+msgid "Settings that stayed the same"
+msgstr "変わらなかった設定"
 
 msgid "Settings..."
 msgstr "設定..."
@@ -20688,6 +20730,13 @@ msgstr "工場の自律性を6段階に分け、その間にあるゲートと�
 msgid "Size"
 msgstr "サイズ"
 
+msgctxt "number of model parameters"
+msgid "Size"
+msgstr "サイズ"
+
+msgid "Size is the number of parameters. Memory is what the model needs to load in 16-bit precision. Training needs more."
+msgstr "サイズはパラメーター数です。メモリは 16 ビット精度でモデルを読み込むのに必要な量です。学習にはさらに必要です。"
+
 msgid "Skeleton"
 msgstr "Skeleton"
 
@@ -21166,6 +21215,9 @@ msgstr "新しく始める"
 msgid "Start from a template"
 msgstr "テンプレートから開始"
 
+msgid "Start from an open model"
+msgstr "オープンモデルから始める"
+
 msgid "Start new session"
 msgstr "新しいセッションを開始"
 
@@ -21259,8 +21311,14 @@ msgstr "{date} 開始"
 msgid "Starts a fresh session in this workspace"
 msgstr "このワークスペースで新しいセッションを開始します"
 
+msgid "Starts after {waitingFor}"
+msgstr "{waitingFor} の後に開始"
+
 msgid "Starts at {label} when it next wakes"
 msgstr "次回の起動時に {label} で起動します"
+
+msgid "Starts when this machine is free"
+msgstr "このマシンが空いたら開始"
 
 msgid "State"
 msgstr "状態"
@@ -21298,6 +21356,10 @@ msgstr "「軌道修正」は追加メッセージを進行中のターンに送
 
 msgid "Steer the running turn; ⌘↩ to queue"
 msgstr "実行中のターンを軌道修正。⌘↩でキューに追加"
+
+#. placeholder {0}: formatNumber(Number(payload[0]?.payload.step))
+msgid "Step {0}"
+msgstr "ステップ {0}"
 
 msgid "Steps 3 and 4 repeat until the page is right."
 msgstr "ページが仕上がるまでステップ3と4を繰り返します。"
@@ -21382,6 +21444,10 @@ msgstr "ページの監視を停止しました"
 msgid "Stopped."
 msgstr "停止しました。"
 
+msgctxt "training run status"
+msgid "Stopping"
+msgstr "停止中"
+
 msgid "Stopping an agent"
 msgstr "エージェントを停止中"
 
@@ -21431,17 +21497,11 @@ msgstr "プロンプトを投稿"
 msgid "Submit an agent idea"
 msgstr "エージェントのアイデアを送る"
 
-msgid "Submit prompt"
-msgstr "プロンプトを投稿"
-
 msgid "Submit prompt rate limiting is not configured"
 msgstr "プロンプト送信のレート制限が設定されていません"
 
 msgid "Submit your plugin"
 msgstr "プラグインを送信"
-
-msgid "Submitting…"
-msgstr "送信中…"
 
 msgid "SUBSCRIBE"
 msgstr "登録する"
@@ -21460,6 +21520,9 @@ msgstr "成功しました!"
 
 msgid "Successful runs <0>· 7d</0>"
 msgstr "成功した実行 <0>· 7日</0>"
+
+msgid "Suggest next run"
+msgstr "次の実行を提案"
 
 msgid "Suggested"
 msgstr "提案"
@@ -21822,6 +21885,9 @@ msgstr "タスク、CLI、エージェントはこの設定に従います。各
 
 msgid "Tax ID"
 msgstr "税ID"
+
+msgid "Teach an open model your style or task from examples."
+msgstr "例を使って、オープンモデルに自分のスタイルやタスクを教えます。"
 
 msgid "Teal"
 msgstr "ティール"
@@ -22280,6 +22346,9 @@ msgstr "フル機能のワークスペース。エージェントを並列実行
 msgid "The funds and angels who back our team."
 msgstr "私たちのチームを支援するファンドとエンジェル投資家。"
 
+msgid "The GPU ran out of memory."
+msgstr "GPU のメモリが不足しました。"
+
 #. placeholder {0}: info.version
 msgid "The host came back on {0}, not {targetVersion}."
 msgstr "ホストは{targetVersion}ではなく{0}で復帰しました。"
@@ -22466,6 +22535,9 @@ msgstr "プロジェクトのチェックアウトをそのまま使用: ファ�
 msgid "The provider answered {0}."
 msgstr "プロバイダーが{0}を返しました。"
 
+msgid "The recorded settings are the same. The difference may be in the code."
+msgstr "記録された設定は同じです。違いはコードにあるかもしれません。"
+
 msgid "The recovery period has ended. Contact support@paradev.com."
 msgstr "復元期間は終了しました。support@paradev.comまでご連絡ください。"
 
@@ -22484,11 +22556,17 @@ msgstr "残りは省略されました。このターンは保存できる量を
 msgid "The rubric"
 msgstr "ルーブリック"
 
+msgid "The run could not find a file it needs."
+msgstr "実行に必要なファイルが見つかりませんでした。"
+
 msgid "The run has not printed anything yet."
 msgstr "まだ出力はありません。"
 
 msgid "The run spec is not valid JSON."
 msgstr "実行仕様が有効な JSON ではありません。"
+
+msgid "The run stopped with an error."
+msgstr "エラーのため実行が停止しました。"
 
 #. placeholder {0}: remoteHost?.name ?? t({ message: "the target host", })
 msgid "The run was skipped because <0>{0}</0> isn't connected to the Paradev relay. Make sure relay access is on in Settings > Remote Access on that device, then run it again."
@@ -22532,6 +22610,9 @@ msgstr "その上に積まれたプルリクエストもキューから外れま
 
 msgid "The starting point a cloud workspace boots from. Variables set here reach every sandbox started from it."
 msgstr "クラウドワークスペースの起動元となる出発点 — ベースイメージ、または設定済みでフォークしたいサンドボックス。"
+
+msgid "The system stopped the process. It may have run out of memory."
+msgstr "システムがプロセスを停止しました。メモリ不足の可能性があります。"
 
 msgid "the target host"
 msgstr "対象ホスト"
@@ -22625,6 +22706,9 @@ msgstr "これらのフォルダにはファイルが残っていますが、新
 msgid "These ports are still in use"
 msgstr "これらのポートはまだ使用中です"
 
+msgid "These runs used different data, so their results may not compare fairly."
+msgstr "これらの実行は異なるデータを使っているため、結果を公平に比較できない可能性があります。"
+
 msgid "They run on the subscriptions and keys you already have."
 msgstr "お持ちのサブスクリプションとキーでそのまま動きます。"
 
@@ -22705,6 +22789,9 @@ msgstr "このオートメーションは別の組織にあります"
 
 msgid "This browser is not signed in to Paradev. Sign in to continue to {connectorName}."
 msgstr "このブラウザは Paradev にサインインしていません。サインインして {connectorName} に進んでください。"
+
+msgid "This build doesn't update automatically yet."
+msgstr "このビルドはまだ自動更新に対応していません。"
 
 msgid "This build has no snapshot to restore"
 msgstr "このビルドには復元できるスナップショットがありません"
@@ -23448,6 +23535,9 @@ msgstr "ごく小さなモデルをゼロから学習"
 msgid "Train from scratch on sample text for 60 steps. Saves validation loss and a checkpoint."
 msgstr "サンプルテキストを使い、60 ステップでゼロから学習します。検証損失とチェックポイントを保存します。"
 
+msgid "Training now"
+msgstr "学習中"
+
 msgid "Training runs"
 msgstr "トレーニング実行"
 
@@ -23903,6 +23993,10 @@ msgstr "次の実行"
 msgid "Up Next"
 msgstr "次に着手"
 
+#. placeholder {0}: formatNumber(limit, { notation: "compact" })
+msgid "Up to {0}"
+msgstr "{0} まで"
+
 msgctxt "members"
 msgid "Up to {count}"
 msgstr "最大 {count} 人"
@@ -24172,6 +24266,9 @@ msgstr "別のポートを使用"
 msgid "Use Any Agents"
 msgstr "好きなエージェントを使う"
 
+msgid "Use as base"
+msgstr "ベースとして使用"
+
 msgid "Use as workspace run"
 msgstr "ワークスペースの実行に使用"
 
@@ -24195,6 +24292,9 @@ msgstr "小文字、数字、ハイフン、アンダースコアを使用して
 
 msgid "Use more browser features: {features}"
 msgstr "ブラウザの追加機能を使用: {features}"
+
+msgid "Use pairs of better and worse answers."
+msgstr "良い回答と悪い回答のペアを使います。"
 
 msgid "Use Paradev anywhere"
 msgstr "どこでもParadevを使う"
@@ -24539,9 +24639,6 @@ msgctxt "Paradev tool"
 msgid "Waiting for terminal output"
 msgstr "ターミナル出力を待っています"
 
-msgid "Waiting for the GPU queue"
-msgstr "GPU のキューで待機中"
-
 msgid "Waiting for the subagent's first message…"
 msgstr "サブエージェントの最初のメッセージを待っています…"
 
@@ -24731,6 +24828,9 @@ msgstr "福利厚生は?"
 
 msgid "What builders say about Paradev"
 msgstr "ビルダーが語るParadev"
+
+msgid "What changed"
+msgstr "変更点"
 
 msgid "What comes with you"
 msgstr "引き継げるもの"
@@ -25526,9 +25626,6 @@ msgstr "前回の支払いに失敗しました。"
 
 msgid "Your name"
 msgstr "あなたの名前"
-
-msgid "Your name <0>(if we use your prompt, we'll credit you in the changelog)</0>"
-msgstr "お名前 <0>(プロンプトを採用した場合、changelogでクレジットします)</0>"
 
 msgid "Your organization"
 msgstr "あなたの組織"

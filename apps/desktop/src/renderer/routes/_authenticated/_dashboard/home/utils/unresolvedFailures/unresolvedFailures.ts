@@ -1,15 +1,16 @@
-import type { RunStatus } from "@anvil/core";
+import type { RunStatus, RunStopReason } from "@anvil/core";
 
 interface FailureCandidate {
 	projectId: string;
 	status: RunStatus;
 	createdAt: number;
 	finishedAt: number | null;
+	stopReason?: RunStopReason | null;
 }
 
 const MAX_AGE_MS = 7 * 24 * 60 * 60 * 1000;
 
-/** The newest failure of each project from the last week, if nobody launched a run there after it failed. */
+/** The newest unplanned failure of each project from the last week, if nobody launched a run there after it failed. */
 export function unresolvedFailures<T extends FailureCandidate>(
 	runs: readonly T[],
 	now: number,
@@ -22,7 +23,11 @@ export function unresolvedFailures<T extends FailureCandidate>(
 			Math.max(run.createdAt, lastLaunch.get(run.projectId) ?? 0),
 		);
 		const known = newestFailure.get(run.projectId);
-		if (run.status === "failed" && (!known || failedAt(run) > failedAt(known)))
+		if (
+			run.status === "failed" &&
+			run.stopReason !== "budget" &&
+			(!known || failedAt(run) > failedAt(known))
+		)
 			newestFailure.set(run.projectId, run);
 	}
 	return [...newestFailure.values()].filter(

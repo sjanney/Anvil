@@ -25,6 +25,7 @@ test("lists only recent failures that no later run of the project replaced", () 
 				run("fixed", "b", "failed", 2),
 				run("retry", "b", "running", 1),
 				run("old", "c", "failed", 9),
+				{ ...run("spent", "e", "failed", 1), stopReason: "budget" as const },
 				run("sweep", "d", "failed", 2),
 				run("queued with it", "d", "running", 1.9),
 			],

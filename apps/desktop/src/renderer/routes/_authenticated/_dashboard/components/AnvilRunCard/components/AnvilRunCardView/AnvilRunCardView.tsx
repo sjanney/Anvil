@@ -3,6 +3,7 @@ import type {
 	RunMetricSample,
 	RunSpec,
 	RunStatus,
+	RunStopReason,
 } from "@anvil/core";
 import { Trans, useLingui } from "@lingui/react/macro";
 import { formatElapsed } from "@superset/i18n/format";
@@ -31,6 +32,7 @@ export interface AnvilRunCardViewProps {
 		startedAt: number | null;
 		finishedAt: number | null;
 		exitCode: number | null;
+		stopReason?: RunStopReason | null;
 		logTail: string;
 		configuration?: RunConfiguration | null;
 	};
@@ -150,7 +152,11 @@ export function AnvilRunCardView({
 				</p>
 			)}
 			{status === "failed" && (
-				<AnvilRunFailure logTail={run.logTail} exitCode={run.exitCode} />
+				<AnvilRunFailure
+					logTail={run.logTail}
+					exitCode={run.exitCode}
+					stopReason={run.stopReason}
+				/>
 			)}
 
 			{(figure || !!samples?.length) && (

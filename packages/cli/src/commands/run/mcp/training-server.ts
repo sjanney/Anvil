@@ -1,18 +1,37 @@
-import { runSpecSchema } from "@anvil/core";
+import { experimentInputSchema, runSpecSchema } from "@anvil/core";
 import { McpServer } from "@modelcontextprotocol/sdk/server/mcp.js";
 import { z } from "zod";
-import type { localRunClient } from "../local";
+import { type localRunClient, runLinks } from "../local";
 import { resolveRunTarget } from "../target";
 
 const runId = { id: z.uuid().describe("Run ID") };
-const launchInput = {
-	spec: runSpecSchema,
-	project: z
-		.string()
+const project = z
+	.string()
+	.optional()
+	.describe(
+		"Project name, path, or ID. Omit it to use the current workspace's project.",
+	);
+const launchInput = { spec: runSpecSchema, project };
+const linkInput = {
+	experiment: z
+		.uuid()
 		.optional()
-		.describe(
-			"Project name, path, or ID. Omit it to use the current workspace's project.",
-		),
+		.describe("Experiment ID. The run uses that experiment's budget."),
+	hypothesis: z
+		.string()
+		.max(4000)
+		.optional()
+		.describe("What you expect this run to show, written before it starts"),
+};
+const starts = {
+	readOnlyHint: false,
+	destructiveHint: true,
+	openWorldHint: true,
+};
+const writes = {
+	readOnlyHint: false,
+	destructiveHint: false,
+	openWorldHint: false,
 };
 const search = {
 	query: z.string().trim().max(120).describe("Words to search for"),
@@ -32,21 +51,160 @@ export function createTrainingServer(
 		"run_launch",
 		{
 			description:
-				"Start a training run on this machine. The command runs from the project root without a shell. Runs start one at a time, in order. Without gpuIds the run uses the CPU. Returns the run ID; use run_get to follow it. If the user asks to review the run first, use run_propose.",
-			inputSchema: launchInput,
-			annotations: {
-				readOnlyHint: false,
-				destructiveHint: true,
-				openWorldHint: true,
-			},
+				"Start a training run on this machine. The command runs from the project root without a shell. Runs start one at a time, in order. Without gpuIds the run uses the CPU. Returns the run ID. When the run ends, Anvil sends a message to the agent session that launched it, if it can identify that session. If the user asks to review the run first, use run_propose.",
+			inputSchema: { ...launchInput, ...linkInput },
+			annotations: starts,
 		},
-		async ({ spec, project }) => {
+		async ({ spec, project, ...links }) => {
 			const client = host();
 			const target = await resolveRunTarget(client, project);
 			return structured({
-				run: await client.anvilRuns.launch.mutate({ ...target, spec }),
+				run: await client.anvilRuns.launch.mutate({
+					...target,
+					spec,
+					...runLinks(links),
+				}),
 			});
 		},
+	);
+	server.registerTool(
+		"run_again",
+		{
+			description:
+				"Run a training run again. Give a new seed to measure how much results vary. Returns the new run and what changed since the original: code, Python packages and data. With exact, the run uses the saved code of the original.",
+			inputSchema: {
+				...runId,
+				seed: runSpecSchema.shape.seed,
+				name: runSpecSchema.shape.name.optional(),
+				exact: z
+					.boolean()
+					.optional()
+					.describe(
+						"Use the saved code. The script must read ignored files, such as data, from ANVIL_PROJECT_DIR.",
+					),
+				...linkInput,
+			},
+			annotations: starts,
+		},
+		async ({ id, seed, name, exact, ...links }) =>
+			structured(
+				await host().anvilRuns.rerun.mutate({
+					id,
+					seed,
+					name,
+					exact,
+					...runLinks(links),
+				}),
+			),
+	);
+	server.registerTool(
+		"run_resume",
+		{
+			description:
+				"Start a new run that continues from a checkpoint of an ended run. The script must read ANVIL_RESUME_FROM; a script that ignores it starts from zero.",
+			inputSchema: {
+				...runId,
+				checkpoint: z
+					.string()
+					.optional()
+					.describe("Checkpoint name. Omit it to use the newest one."),
+				name: runSpecSchema.shape.name.optional(),
+				maxMinutes: z.number().int().min(1).optional(),
+				...linkInput,
+			},
+			annotations: starts,
+		},
+		async ({ id, checkpoint, name, maxMinutes, ...links }) =>
+			structured({
+				run: await host().anvilRuns.resume.mutate({
+					id,
+					checkpoint,
+					name,
+					maxMinutes,
+					...runLinks(links),
+				}),
+			}),
+	);
+	server.registerTool(
+		"run_note",
+		{
+			description:
+				"Save the hypothesis or the conclusion of a run in its history.",
+			inputSchema: {
+				...runId,
+				hypothesis: linkInput.hypothesis,
+				conclusion: z
+					.string()
+					.max(4000)
+					.optional()
+					.describe("What the run showed, with the numbers that support it"),
+			},
+			annotations: writes,
+		},
+		async (input) =>
+			structured({
+				run: summarize(await host().anvilRuns.note.mutate(input)),
+			}),
+	);
+	server.registerTool(
+		"experiment_start",
+		{
+			description:
+				"Start an experiment: a goal, one metric from metrics.json, and a budget of runs and minutes. Anvil refuses runs over the budget. Then launch runs with its ID.",
+			inputSchema: { ...experimentInputSchema.shape, project },
+			annotations: writes,
+		},
+		async ({ project, ...input }) => {
+			const client = host();
+			const target = await resolveRunTarget(client, project);
+			return structured({
+				experiment: await client.anvilRuns.experiments.start.mutate({
+					...input,
+					...target,
+				}),
+			});
+		},
+	);
+	server.registerTool(
+		"experiment_list",
+		{
+			description: "List the training experiments on this machine.",
+			inputSchema: {},
+			annotations: reads,
+		},
+		async () =>
+			structured({
+				experiments: await host().anvilRuns.experiments.list.query({}),
+			}),
+	);
+	server.registerTool(
+		"experiment_get",
+		{
+			description:
+				"Get the runs, the remaining budget and the results of an experiment. Results group runs that differ only by seed. The verdict compares the best candidate with the first one, and is unproven unless both have two or more seeds and their results do not overlap.",
+			inputSchema: { id: z.uuid().describe("Experiment ID") },
+			annotations: reads,
+		},
+		async ({ id }) =>
+			structured({
+				experiment: await host().anvilRuns.experiments.get.query({ id }),
+			}),
+	);
+	server.registerTool(
+		"experiment_finish",
+		{
+			description:
+				"Close an experiment with a conclusion and cancel its unfinished runs. Anvil decides from the recorded metrics if the target was met.",
+			inputSchema: {
+				id: z.uuid().describe("Experiment ID"),
+				conclusion: z.string().trim().min(1).max(4000),
+			},
+			annotations: { ...writes, destructiveHint: true },
+		},
+		async (input) =>
+			structured({
+				experiment: await host().anvilRuns.experiments.finish.mutate(input),
+			}),
 	);
 	server.registerTool(
 		"run_propose",
@@ -54,17 +212,17 @@ export function createTrainingServer(
 			description:
 				"Show a training run to the user for approval in Anvil. It starts only after the user approves it. Use this when the user asks to review a run before it starts.",
 			inputSchema: launchInput,
-			annotations: {
-				readOnlyHint: false,
-				destructiveHint: false,
-				openWorldHint: false,
-			},
+			annotations: writes,
 		},
 		async ({ spec, project }) => {
 			const client = host();
 			const target = await resolveRunTarget(client, project);
 			return structured(
-				await client.anvilRuns.propose.mutate({ ...target, spec }),
+				await client.anvilRuns.propose.mutate({
+					...target,
+					spec,
+					terminalId: runLinks({}).terminalId,
+				}),
 			);
 		},
 	);
@@ -82,10 +240,8 @@ export function createTrainingServer(
 			},
 		},
 		async ({ id }) => {
-			const { logTail: _, ...run } = await host().anvilRuns.cancel.mutate({
-				id,
-			});
-			return structured({ run });
+			const run = await host().anvilRuns.cancel.mutate({ id });
+			return structured({ run: summarize(run) });
 		},
 	);
 	server.registerTool(
@@ -101,13 +257,13 @@ export function createTrainingServer(
 		"run_get",
 		{
 			description:
-				"Get the status, exit code, metrics and checkpoints of a training run. Use run_logs for its output.",
+				"Get the status, stop reason, metrics, checkpoints and recorded inputs of a training run. Use run_logs for its output.",
 			inputSchema: runId,
 			annotations: reads,
 		},
 		async ({ id }) => {
-			const { logTail: _, ...run } = await host().anvilRuns.get.query({ id });
-			return structured({ run });
+			const run = await host().anvilRuns.get.query({ id });
+			return structured({ run: summarize(run) });
 		},
 	);
 	server.registerTool(
@@ -167,13 +323,35 @@ export function createTrainingServer(
 		"compute_status",
 		{
 			description:
-				"Read local Python, disk space, CUDA GPUs, and the training queue.",
+				"Read local Python, disk space, CUDA GPUs, the training queue, and the limits that the user set for this machine.",
 			inputSchema: {},
 			annotations: reads,
 		},
 		async () => structured({ compute: await host().anvilRuns.compute.query() }),
 	);
 	return server;
+}
+
+/** Leaves out the log and the package list, which can be very long. */
+function summarize<
+	T extends {
+		logTail: string;
+		provenance: {
+			environment?: { packages: Record<string, string> } | null;
+		} | null;
+	},
+>({ logTail: _, provenance, ...run }: T) {
+	const { packages, ...environment } = provenance?.environment ?? {};
+	return {
+		...run,
+		provenance: provenance && {
+			...provenance,
+			environment: packages && {
+				...environment,
+				packageCount: Object.keys(packages).length,
+			},
+		},
+	};
 }
 
 function structured<T extends Record<string, unknown>>(data: T) {

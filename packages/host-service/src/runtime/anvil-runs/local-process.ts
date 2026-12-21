@@ -44,6 +44,7 @@ export function startRunProcess(
 	cwd: string,
 	outputDir: string,
 	configuration: RunConfiguration | null = null,
+	anvilEnv: Record<string, string> = {},
 ) {
 	const shellEnv = stripTerminalRuntimeEnv(
 		Object.fromEntries(
@@ -61,6 +62,13 @@ export function startRunProcess(
 				PYTHONUNBUFFERED: "1",
 				...shellEnv,
 				ELECTRON_RUN_AS_NODE: "1",
+				...(spec.seed !== undefined && {
+					ANVIL_SEED: String(spec.seed),
+					PYTHONHASHSEED: String(spec.seed),
+				}),
+				ANVIL_PROJECT_DIR: cwd,
+				ANVIL_RESUME_FROM: "",
+				...anvilEnv,
 				ANVIL_RUN_DIR: outputDir,
 				ANVIL_MODEL: configuration?.model ?? "",
 				ANVIL_DATASET: configuration?.dataset ?? "",

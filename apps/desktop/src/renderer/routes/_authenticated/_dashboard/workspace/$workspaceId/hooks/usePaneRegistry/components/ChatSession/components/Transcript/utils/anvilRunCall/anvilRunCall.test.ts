@@ -98,3 +98,16 @@ test("tells a tool launch from a tool proposal", () => {
 		runId: RUN_ID,
 	});
 });
+
+test("a repeat shows the new run, not the original in its arguments", () => {
+	const original = "11111111-1111-4111-8111-111111111111";
+	const output = JSON.stringify({ run: { id: RUN_ID, parentRunId: original } });
+	expect(anvilRunCall(bashCall(`anvil run again ${original}`, output))).toEqual(
+		{ runId: RUN_ID },
+	);
+	const tool = bashCall("", output, {
+		toolName: "mcp__anvil-training__run_again",
+		rawInput: { id: original },
+	});
+	expect(anvilRunCall(tool)).toEqual({ runId: RUN_ID });
+});

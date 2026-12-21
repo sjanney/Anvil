@@ -1,3 +1,4 @@
+import type { RunStopReason } from "@anvil/core";
 import { Trans } from "@lingui/react/macro";
 import { runFailure } from "../../training/utils/runFailure";
 
@@ -5,15 +6,33 @@ import { runFailure } from "../../training/utils/runFailure";
 export function AnvilRunFailure({
 	logTail,
 	exitCode,
+	stopReason,
 }: {
 	logTail: string;
 	exitCode: number | null;
+	stopReason?: RunStopReason | null;
 }) {
 	const { cause, line } = runFailure(logTail, exitCode);
 	return (
 		<div className="min-w-0 space-y-1.5">
 			<p className="text-sm">
-				{cause === "gpu-memory" ? (
+				{stopReason === "time_limit" ? (
+					<Trans>Anvil stopped this run at its time limit.</Trans>
+				) : stopReason === "stalled" ? (
+					<Trans>Anvil stopped this run because it made no progress.</Trans>
+				) : stopReason === "diverged" ? (
+					<Trans>
+						Anvil stopped this run because its loss was no longer a number.
+					</Trans>
+				) : stopReason === "disk_low" ? (
+					<Trans>
+						Anvil stopped this run because the disk was almost full.
+					</Trans>
+				) : stopReason === "budget" ? (
+					<Trans>
+						Anvil stopped this run because its experiment ran out of time.
+					</Trans>
+				) : cause === "gpu-memory" ? (
 					<Trans>The GPU ran out of memory.</Trans>
 				) : cause === "missing-package" ? (
 					<Trans>A Python package is missing.</Trans>

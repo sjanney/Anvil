@@ -7,11 +7,15 @@ export const BUNDLED_SKILLS = [
 	},
 	{
 		name: "anvil-evaluate-model",
-		description: "Evaluate checkpoints and compare training runs",
+		description: "Compare runs and judge if a result is real",
+	},
+	{
+		name: "anvil-run-experiments",
+		description: "Improve a model toward a goal within a budget",
 	},
 	{
 		name: "anvil-train-model",
-		description: "Plan, approve, and monitor a training run",
+		description: "Launch, monitor, repeat, and fix training runs",
 	},
 	{
 		name: "automate",

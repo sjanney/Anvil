@@ -4,7 +4,7 @@ import { tinyTextModelSpec } from "@anvil/core";
 import { resolveAppHomeDir } from "@superset/agent-setup/paths";
 import { boolean, CLIError, string } from "@superset/cli-framework";
 import { command } from "../../../lib/command";
-import { localRunClient } from "../local";
+import { localRunClient, runLinks } from "../local";
 import { resolveRunTarget } from "../target";
 
 export default command({
@@ -61,7 +61,11 @@ export default command({
 		}
 		const target = await resolveRunTarget(client, project);
 		if (!options.review) {
-			const data = await client.anvilRuns.launch.mutate({ ...target, spec });
+			const data = await client.anvilRuns.launch.mutate({
+				...target,
+				spec,
+				...runLinks({}),
+			});
 			return {
 				data,
 				message: data ? `${data.id} (${data.status})` : undefined,

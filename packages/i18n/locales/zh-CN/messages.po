@@ -428,6 +428,12 @@ msgstr "{0} · 落后"
 msgid "{0} (you)"
 msgstr "{0}（你）"
 
+#. placeholder {0}: metricLabel(live.key)
+#. placeholder {1}: formatNumber(live.value, { maximumSignificantDigits: 4 })
+#. placeholder {2}: formatNumber(live.step)
+msgid "{0} {1} at step {2}"
+msgstr "第 {2} 步时 {0} 为 {1}"
+
 #. placeholder {0}: actor.login
 msgid "{0} {actorVerb}"
 msgstr "{0}{actorVerb}"
@@ -444,6 +450,11 @@ msgstr "{0}的操作"
 #. placeholder {0}: account.provider
 msgid "{0} API key"
 msgstr "{0} API密钥"
+
+#. placeholder {0}: metricLabel(live.key)
+#. placeholder {1}: formatNumber(live.step)
+msgid "{0} at step {1}"
+msgstr "第 {1} 步的 {0}"
 
 #. placeholder {0}: formatTokens(belowGap > 0n ? belowGap : 0n)
 msgid "{0} behind you"
@@ -830,6 +841,12 @@ msgstr "{agentLabel} 需要账号才能在云端运行。"
 msgid "{agents} sessions resume when you open their workspace."
 msgstr "打开对应工作区时，{agents} 会话会恢复。"
 
+msgid "{amount} better than the previous best"
+msgstr "比之前的最佳结果好 {amount}"
+
+msgid "{amount} short of the previous best"
+msgstr "比之前的最佳结果差 {amount}"
+
 msgid "{appName} may be closed"
 msgstr "{appName}可能已关闭"
 
@@ -1158,9 +1175,6 @@ msgstr "{hiddenCount, plural, one {再显示#个栈帧} other {再显示#个栈�
 
 msgid "{hiddenLabel} more. Type to narrow the list."
 msgstr "还有 {hiddenLabel} 个。输入以缩小列表范围。"
-
-msgid "{hiddenMetrics} more metrics"
-msgstr "还有 {hiddenMetrics} 项指标"
 
 msgid "{hostName} is offline"
 msgstr "{hostName}已离线"
@@ -1770,6 +1784,14 @@ msgstr "+{hiddenCount}"
 msgid "+{hiddenCount} earlier"
 msgstr "更早的+{hiddenCount}条"
 
+msgid "+{hiddenCount} more"
+msgstr "还有 {hiddenCount} 项"
+
+#. placeholder {0}: best.spec.name
+#. placeholder {1}: formatNumber(bestValue, { maximumSignificantDigits: 4 })
+msgid "<0>{0}</0> has the best result: {metric} {1}"
+msgstr "<0>{0}</0> 的结果最好：{metric} {1}"
+
 #. placeholder {0}: remoteHost.name
 msgid "<0>{0}</0> isn't connected to the Paradev relay, so its runs will be skipped. Check its <1>host settings</1>, and make sure relay access is on in Settings > Remote Access on that device."
 msgstr "<0>{0}</0>没有连接到Paradev中继，它的运行会被跳过。请检查它的<1>主机设置</1>，并确认该设备的“设置>远程访问”中开启了中继访问。"
@@ -2029,6 +2051,12 @@ msgstr "一个提示词、几个触发器，每次运行一个工作区"
 
 msgid "A pull request always gets its own worktree"
 msgstr "拉取请求总是使用自己的 worktree"
+
+msgid "A Python package is missing."
+msgstr "缺少一个 Python 包。"
+
+msgid "A quick first run on built-in text. No GPU needed."
+msgstr "使用内置文本快速完成首次运行。无需 GPU。"
 
 msgid "A quote can be up to {limit} characters"
 msgstr "引用最多 {limit} 个字符"
@@ -2899,6 +2927,9 @@ msgstr "全部时间"
 msgid "All time"
 msgstr "全部时间"
 
+msgid "All types"
+msgstr "所有类型"
+
 msgid "All updates"
 msgstr "全部更新"
 
@@ -3085,6 +3116,21 @@ msgstr "Anthropic拒绝了此API密钥。"
 
 msgid "Anthropic rejected this token."
 msgstr "Anthropic拒绝了此令牌。"
+
+msgid "Anvil stopped this run at its time limit."
+msgstr "已达到时间限制，Anvil 停止了此次运行。"
+
+msgid "Anvil stopped this run because it made no progress."
+msgstr "此次运行没有进展，Anvil 已将其停止。"
+
+msgid "Anvil stopped this run because its experiment ran out of time."
+msgstr "实验时间已用完，Anvil 停止了此次运行。"
+
+msgid "Anvil stopped this run because its loss was no longer a number."
+msgstr "损失不再是有效数字，Anvil 停止了此次运行。"
+
+msgid "Anvil stopped this run because the disk was almost full."
+msgstr "磁盘即将写满，Anvil 停止了此次运行。"
 
 msgid "any account"
 msgstr "任意账号"
@@ -3451,9 +3497,6 @@ msgstr "请让成员将你加入此频道"
 
 msgid "Ask agent"
 msgstr "询问智能体"
-
-msgid "Ask agent to fix"
-msgstr "请智能体修复"
 
 msgid "Ask agent which is better"
 msgstr "询问智能体哪次运行更好"
@@ -4126,9 +4169,6 @@ msgstr "浏览目录"
 msgid "Browse models"
 msgstr "浏览模型"
 
-msgid "Browse models and datasets on Hugging Face and download them to this machine."
-msgstr "在 Hugging Face 上浏览模型和数据集，并下载到这台电脑。"
-
 msgid "Browse Paradev theme files shared by the community, including GitHub Dark Colorblind, Catppuccin, Ember, and One Dark Pro. Preview each palette."
 msgstr "浏览社区共享的 Paradev 主题文件，包括 GitHub Dark Colorblind、Catppuccin、Ember 和 One Dark Pro。可预览每个配色。"
 
@@ -4437,10 +4477,6 @@ msgstr "已取消"
 msgctxt "training run status"
 msgid "Canceled"
 msgstr "已取消"
-
-msgctxt "training run status"
-msgid "Canceling"
-msgstr "正在取消"
 
 msgid "Canceling..."
 msgstr "正在取消..."
@@ -5594,6 +5630,9 @@ msgstr "方案对比"
 msgid "Compare runs"
 msgstr "比较运行"
 
+msgid "Compare these {count} runs"
+msgstr "比较这 {count} 次运行"
+
 msgid "Compared against the default style"
 msgstr "与默认样式做了对比"
 
@@ -5959,9 +5998,6 @@ msgid "Contact the {companyName} team with questions, feedback, or support reque
 msgstr "如有问题、反馈或支持需求，请联系 {companyName} 团队。可以在此页面发送留言，或在 GitHub 上提交 issue 报告 bug 和想法。"
 
 msgid "Contact us"
-msgstr "联系我们"
-
-msgid "Contact Us"
 msgstr "联系我们"
 
 msgid "Contains this text..."
@@ -6593,9 +6629,6 @@ msgstr "无法停止智能体"
 
 msgid "Could not stop watching"
 msgstr "无法停止关注"
-
-msgid "Could not submit prompt. Try again."
-msgstr "无法提交提示词。请重试。"
 
 msgid "Could not sync"
 msgstr "无法同步"
@@ -7921,9 +7954,6 @@ msgstr "向智能体描述工作内容"
 msgid "Describe what you need. Paradev creates a workspace with its own worktree and branch for the task."
 msgstr "描述你的需求。Paradev 会为该任务创建一个拥有自己 worktree 和分支的工作区。"
 
-msgid "Describe what you'd like to see built…"
-msgstr "描述你希望实现的功能…"
-
 msgid "Description"
 msgstr "说明"
 
@@ -8182,9 +8212,6 @@ msgstr "已断开"
 
 msgid "Disconnecting..."
 msgstr "正在断开连接..."
-
-msgid "Discord"
-msgstr "Discord"
 
 msgid "Discord and GitHub"
 msgstr "Discord 和 GitHub"
@@ -8707,9 +8734,6 @@ msgstr "把链接发到我的邮箱"
 msgid "Email received in Gmail"
 msgstr "在Gmail中收到邮件"
 
-msgid "Email Support"
-msgstr "邮件支持"
-
 msgid "Embedded browser improvements"
 msgstr "内嵌浏览器改进"
 
@@ -9008,9 +9032,8 @@ msgstr "退出全屏"
 msgid "Exited"
 msgstr "已退出"
 
-#. placeholder {0}: run.exitCode
-msgid "Exited with code {0}"
-msgstr "已退出，代码为 {0}"
+msgid "Exited with code {exitCode}"
+msgstr "已退出，代码为 {exitCode}"
 
 msgid "Expand"
 msgstr "展开"
@@ -9871,6 +9894,9 @@ msgstr "适应窗口"
 msgid "Fix all failing checks"
 msgstr "修复所有失败的检查"
 
+msgid "Fix and rerun"
+msgstr "修复并重新运行"
+
 msgid "Fix bugs the moment they're filed"
 msgstr "问题一提交就修复"
 
@@ -10311,9 +10337,6 @@ msgstr "开始使用"
 
 msgid "Get started with cloud"
 msgstr "开始使用云"
-
-msgid "Get support"
-msgstr "获取支持"
 
 msgid "Get the best out of Pro"
 msgstr "充分利用 Pro"
@@ -11764,9 +11787,6 @@ msgstr "在它重启之前，其工作区和终端都不可用，请使用Parade
 msgid "Its workspaces and their worktrees are removed from disk now instead of after 30 days. The repository folder and worktrees with uncommitted changes are kept."
 msgstr "其工作区及工作树将立即从磁盘移除，而不是在 30 天后。仓库文件夹和有未提交更改的工作树会保留。"
 
-msgid "Jane Doe"
-msgstr "张三"
-
 msgid "Japan is its second-largest market after the US, with over 13,000 developers, and Asia as a whole now accounts for more users than the US."
 msgstr "日本是仅次于美国的第二大市场，拥有超过 13,000 名开发者，而整个亚洲的用户数如今已超过美国。"
 
@@ -11775,9 +11795,6 @@ msgstr "JetBrains"
 
 msgid "Join"
 msgstr "加入"
-
-msgid "Join Discord"
-msgstr "加入Discord"
 
 msgid "Join our Discord"
 msgstr "加入我们的Discord"
@@ -12021,6 +12038,9 @@ msgstr "最新（v{latestVersion}）"
 
 msgid "Latest news"
 msgstr "最新动态"
+
+msgid "Latest results"
+msgstr "最新结果"
 
 msgid "Launch"
 msgstr "启动"
@@ -13227,8 +13247,8 @@ msgstr "模型上下文用量"
 msgid "Model downloads require Python 3 and huggingface_hub."
 msgstr "下载模型需要 Python 3 和 huggingface_hub。"
 
-msgid "Model providers"
-msgstr "模型提供方"
+msgid "Model size"
+msgstr "模型大小"
 
 msgid "Model trends"
 msgstr "模型趋势"
@@ -13542,6 +13562,9 @@ msgstr "需要"
 msgid "Needs Action"
 msgstr "需要处理"
 
+msgid "Needs approval"
+msgstr "需要批准"
+
 msgid "Needs attention"
 msgstr "需要处理"
 
@@ -13562,6 +13585,9 @@ msgstr "需要更新"
 
 msgid "Needs update"
 msgstr "需要更新"
+
+msgid "Needs you"
+msgstr "需要你处理"
 
 msgctxt "agent status"
 msgid "Needs you"
@@ -13941,9 +13967,6 @@ msgstr "没有可显示的改动。"
 
 msgid "No chats found"
 msgstr "未找到聊天"
-
-msgid "No checkpoints yet. The run saves them in the checkpoints folder of its output folder."
-msgstr "暂无检查点。运行会将检查点保存到输出文件夹内的 checkpoints 子文件夹。"
 
 msgid "No checks"
 msgstr "无检查"
@@ -14406,6 +14429,9 @@ msgstr "没有审查"
 msgid "No role fits me. Should I still reach out?"
 msgstr "没有适合我的职位，还可以联系你们吗？"
 
+msgid "No run is clearly best on the results so far."
+msgstr "就目前的结果看，没有明显最好的运行。"
+
 msgid "No runs yet"
 msgstr "还没有运行过"
 
@@ -14588,6 +14614,9 @@ msgstr "不是2026年的主张"
 
 msgid "Not a member of this organization"
 msgstr "不是此组织的成员"
+
+msgid "Not all of these runs finished."
+msgstr "这些运行并未全部完成。"
 
 msgid "Not authenticated. Please sign in."
 msgstr "未通过身份验证。请登录。"
@@ -16455,6 +16484,9 @@ msgstr "选择环境"
 msgid "Pick an icon and a color, or upload a custom image. Defaults to the linked GitHub owner's avatar."
 msgstr "选择图标和颜色，或上传自定义图片。默认使用关联的GitHub所有者头像。"
 
+msgid "Pick an open model as your base, then train it on your data in a chat."
+msgstr "选择一个开放模型作为基础，然后在聊天中用你的数据训练它。"
+
 msgid "Pick any"
 msgstr "可多选"
 
@@ -16725,6 +16757,9 @@ msgstr "PR链接"
 
 msgid "PR URL must match {repoMismatch}."
 msgstr "PR的URL必须匹配{repoMismatch}。"
+
+msgid "Predict a number from columns of data."
+msgstr "根据数据列预测一个数值。"
 
 msgid "Prediction progress"
 msgstr "预测阅读进度"
@@ -17034,9 +17069,6 @@ msgstr "项目"
 msgid "Prompt"
 msgstr "提示词"
 
-msgid "Prompt a coding agent to build what you want to see in Paradev. If we like your prompt, we'll run it and merge the result."
-msgstr "用提示词让编码智能体实现你想在Paradev中看到的功能。如果我们喜欢你的提示词，就会运行它并合并结果。"
-
 msgid "Prompt history"
 msgstr "提示词历史"
 
@@ -17048,9 +17080,6 @@ msgstr "提示词预览"
 
 msgid "Prompt restored"
 msgstr "提示词已恢复"
-
-msgid "Prompt submitted. Thanks!"
-msgstr "提示词已提交，谢谢！"
 
 msgid "Prompt transport"
 msgstr "提示词传递方式"
@@ -18221,9 +18250,6 @@ msgstr "仓库"
 msgid "Report"
 msgstr "举报"
 
-msgid "Report Issue"
-msgstr "报告问题"
-
 msgid "Report not found"
 msgstr "未找到举报"
 
@@ -18271,9 +18297,6 @@ msgstr "仓库URL或路径"
 
 msgid "Request"
 msgstr "请求"
-
-msgid "Request access"
-msgstr "申请访问"
 
 msgid "Request Body"
 msgstr "请求体"
@@ -18910,6 +18933,12 @@ msgstr "运行命令并在应用中导航。"
 msgid "Run eval"
 msgstr "运行评估"
 
+msgid "Run failed"
+msgstr "运行失败"
+
+msgid "Run finished"
+msgstr "运行已完成"
+
 msgid "Run history"
 msgstr "运行历史"
 
@@ -18951,6 +18980,9 @@ msgstr "在每个导入的工作区中运行初始化脚本"
 
 msgid "Run spec"
 msgstr "运行规格"
+
+msgid "Run stopped"
+msgstr "运行已停止"
 
 msgid "run tasks in workspaces"
 msgstr "在工作区中运行任务"
@@ -19028,6 +19060,10 @@ msgstr "正在运行"
 msgid "Running…"
 msgstr "运行中…"
 
+msgctxt "training section"
+msgid "Runs"
+msgstr "运行"
+
 msgid "Runs a local command on your machine"
 msgstr "在你的机器上运行本地命令"
 
@@ -19060,6 +19096,9 @@ msgstr "你睡觉时也在运行"
 
 msgid "Same as Switch Workspace"
 msgstr "与“切换工作区”相同"
+
+msgid "Same as the previous best"
+msgstr "与之前的最佳结果相同"
 
 msgid "Same session"
 msgstr "同一会话"
@@ -19174,6 +19213,9 @@ msgstr "按当前状态保存此工作区，包括其中安装的所有内容。
 
 msgid "Saving a checkpoint to {name}..."
 msgstr "正在将检查点保存到 {name}..."
+
+msgid "Saving a checkpoint, then stopping. This can take 30 seconds."
+msgstr "正在保存检查点，随后停止。这可能需要 30 秒。"
 
 msgid "Saving as an environment..."
 msgstr "正在保存为环境..."
@@ -20083,8 +20125,8 @@ msgstr "设置 → 远程访问 → “允许通过中继远程访问本设备�
 msgid "Settings are not available for this device"
 msgstr "此设备不支持设置"
 
-msgid "Settings that differ between the runs"
-msgstr "各次运行之间不同的设置"
+msgid "Settings that stayed the same"
+msgstr "未变化的设置"
 
 msgid "Settings..."
 msgstr "设置..."
@@ -20688,6 +20730,13 @@ msgstr "工厂自主的六个等级、等级之间的关卡，以及我们对202
 msgid "Size"
 msgstr "大小"
 
+msgctxt "number of model parameters"
+msgid "Size"
+msgstr "大小"
+
+msgid "Size is the number of parameters. Memory is what the model needs to load in 16-bit precision. Training needs more."
+msgstr "大小是指参数数量。内存是指以 16 位精度加载模型所需的量。训练需要更多。"
+
 msgid "Skeleton"
 msgstr "骨架屏"
 
@@ -21166,6 +21215,9 @@ msgstr "重新开始"
 msgid "Start from a template"
 msgstr "从模板开始"
 
+msgid "Start from an open model"
+msgstr "从开放模型开始"
+
 msgid "Start new session"
 msgstr "开始新会话"
 
@@ -21259,8 +21311,14 @@ msgstr "{date} 开始"
 msgid "Starts a fresh session in this workspace"
 msgstr "在这个工作区里开一个新会话"
 
+msgid "Starts after {waitingFor}"
+msgstr "在 {waitingFor} 之后开始"
+
 msgid "Starts at {label} when it next wakes"
 msgstr "下次唤醒时将以 {label} 启动"
+
+msgid "Starts when this machine is free"
+msgstr "此计算机空闲后开始"
 
 msgid "State"
 msgstr "状态"
@@ -21298,6 +21356,10 @@ msgstr "“引导”会把后续消息送入正在进行的回合。“加入队
 
 msgid "Steer the running turn; ⌘↩ to queue"
 msgstr "引导当前轮次；按⌘↩加入队列"
+
+#. placeholder {0}: formatNumber(Number(payload[0]?.payload.step))
+msgid "Step {0}"
+msgstr "第 {0} 步"
 
 msgid "Steps 3 and 4 repeat until the page is right."
 msgstr "第 3 步和第 4 步会重复，直到页面满意为止。"
@@ -21382,6 +21444,10 @@ msgstr "已停止关注页面"
 msgid "Stopped."
 msgstr "已停止。"
 
+msgctxt "training run status"
+msgid "Stopping"
+msgstr "正在停止"
+
 msgid "Stopping an agent"
 msgstr "正在停止智能体"
 
@@ -21431,17 +21497,11 @@ msgstr "提交提示词"
 msgid "Submit an agent idea"
 msgstr "提交一个智能体点子"
 
-msgid "Submit prompt"
-msgstr "提交提示词"
-
 msgid "Submit prompt rate limiting is not configured"
 msgstr "未配置提示词提交速率限制"
 
 msgid "Submit your plugin"
 msgstr "提交你的插件"
-
-msgid "Submitting…"
-msgstr "正在提交…"
 
 msgid "SUBSCRIBE"
 msgstr "订阅"
@@ -21460,6 +21520,9 @@ msgstr "成功！"
 
 msgid "Successful runs <0>· 7d</0>"
 msgstr "成功运行 <0>· 7天</0>"
+
+msgid "Suggest next run"
+msgstr "建议下一次运行"
 
 msgid "Suggested"
 msgstr "推荐"
@@ -21822,6 +21885,9 @@ msgstr "任务、CLI 和智能体都遵循此设置。每位成员使用自己�
 
 msgid "Tax ID"
 msgstr "税号"
+
+msgid "Teach an open model your style or task from examples."
+msgstr "用示例让开放模型学会你的风格或任务。"
 
 msgid "Teal"
 msgstr "蓝绿色"
@@ -22280,6 +22346,9 @@ msgstr "完整的工作区。并行运行智能体，让每个智能体独占自
 msgid "The funds and angels who back our team."
 msgstr "支持我们团队的基金和天使投资人。"
 
+msgid "The GPU ran out of memory."
+msgstr "GPU 内存不足。"
+
 #. placeholder {0}: info.version
 msgid "The host came back on {0}, not {targetVersion}."
 msgstr "主机以 {0} 而非 {targetVersion} 恢复。"
@@ -22466,6 +22535,9 @@ msgstr "按原样使用项目的检出: 文件和分支是共享的"
 msgid "The provider answered {0}."
 msgstr "提供商返回了{0}。"
 
+msgid "The recorded settings are the same. The difference may be in the code."
+msgstr "记录的设置相同。差异可能在代码中。"
+
 msgid "The recovery period has ended. Contact support@paradev.com."
 msgstr "恢复期已结束。请联系support@paradev.com。"
 
@@ -22484,11 +22556,17 @@ msgstr "其余内容已省略：这一轮所做的超出了保留的范围。"
 msgid "The rubric"
 msgstr "评分表"
 
+msgid "The run could not find a file it needs."
+msgstr "运行找不到所需的文件。"
+
 msgid "The run has not printed anything yet."
 msgstr "此次运行还没有输出。"
 
 msgid "The run spec is not valid JSON."
 msgstr "运行规范不是有效的 JSON。"
+
+msgid "The run stopped with an error."
+msgstr "运行因错误而停止。"
 
 #. placeholder {0}: remoteHost?.name ?? t({ message: "the target host", })
 msgid "The run was skipped because <0>{0}</0> isn't connected to the Paradev relay. Make sure relay access is on in Settings > Remote Access on that device, then run it again."
@@ -22532,6 +22610,9 @@ msgstr "它上面的堆叠拉取请求也会离开队列。每一个都必须重
 
 msgid "The starting point a cloud workspace boots from. Variables set here reach every sandbox started from it."
 msgstr "云端工作区启动的起点 — 一个基础镜像，或你已配置好、想要 fork 的沙箱。"
+
+msgid "The system stopped the process. It may have run out of memory."
+msgstr "系统停止了该进程。可能是内存不足。"
 
 msgid "the target host"
 msgstr "目标主机"
@@ -22625,6 +22706,9 @@ msgstr "这些文件夹中仍有你的文件，但没有自动迁移到新版 Pa
 msgid "These ports are still in use"
 msgstr "这些端口仍在使用中"
 
+msgid "These runs used different data, so their results may not compare fairly."
+msgstr "这些运行使用了不同的数据，因此结果可能无法公平比较。"
+
 msgid "They run on the subscriptions and keys you already have."
 msgstr "它们使用你已有的订阅和密钥运行。"
 
@@ -22705,6 +22789,9 @@ msgstr "此自动化位于其他组织"
 
 msgid "This browser is not signed in to Paradev. Sign in to continue to {connectorName}."
 msgstr "此浏览器未登录 Paradev。请登录以继续前往 {connectorName}。"
+
+msgid "This build doesn't update automatically yet."
+msgstr "此版本尚不支持自动更新。"
 
 msgid "This build has no snapshot to restore"
 msgstr "此构建没有可恢复的快照"
@@ -23448,6 +23535,9 @@ msgstr "从零开始训练微型模型"
 msgid "Train from scratch on sample text for 60 steps. Saves validation loss and a checkpoint."
 msgstr "使用示例文本从零开始训练 60 步。保存验证损失和一个检查点。"
 
+msgid "Training now"
+msgstr "正在训练"
+
 msgid "Training runs"
 msgstr "训练运行"
 
@@ -23903,6 +23993,10 @@ msgstr "即将运行"
 msgid "Up Next"
 msgstr "即将开始"
 
+#. placeholder {0}: formatNumber(limit, { notation: "compact" })
+msgid "Up to {0}"
+msgstr "最多 {0}"
+
 msgctxt "members"
 msgid "Up to {count}"
 msgstr "最多 {count} 名"
@@ -24172,6 +24266,9 @@ msgstr "使用其他端口"
 msgid "Use Any Agents"
 msgstr "使用任意智能体"
 
+msgid "Use as base"
+msgstr "用作基础"
+
 msgid "Use as workspace run"
 msgstr "用作工作区运行脚本"
 
@@ -24195,6 +24292,9 @@ msgstr "请使用小写字母、数字、连字符和下划线"
 
 msgid "Use more browser features: {features}"
 msgstr "使用更多浏览器功能：{features}"
+
+msgid "Use pairs of better and worse answers."
+msgstr "使用由较好和较差回答组成的配对。"
 
 msgid "Use Paradev anywhere"
 msgstr "随处使用 Paradev"
@@ -24539,9 +24639,6 @@ msgctxt "Paradev tool"
 msgid "Waiting for terminal output"
 msgstr "正在等待终端输出"
 
-msgid "Waiting for the GPU queue"
-msgstr "正在 GPU 队列中等待"
-
 msgid "Waiting for the subagent's first message…"
 msgstr "正在等待子智能体的第一条消息…"
 
@@ -24731,6 +24828,9 @@ msgstr "有哪些福利？"
 
 msgid "What builders say about Paradev"
 msgstr "开发者怎么评价Paradev"
+
+msgid "What changed"
+msgstr "变化内容"
 
 msgid "What comes with you"
 msgstr "哪些可以带走"
@@ -25526,9 +25626,6 @@ msgstr "上次付款失败。"
 
 msgid "Your name"
 msgstr "你的姓名"
-
-msgid "Your name <0>(if we use your prompt, we'll credit you in the changelog)</0>"
-msgstr "你的名字 <0>（若我们采用你的提示词，会在更新日志中署名致谢）</0>"
 
 msgid "Your organization"
 msgstr "你的组织"

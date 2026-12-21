@@ -8,7 +8,12 @@ const id = "00000000-0000-4000-8000-000000000001";
 
 test("an agent launches, reads and cancels a run", async () => {
 	const calls: unknown[] = [];
-	const run = { id, logTail: "one\ntwo\nthree\n", logTruncated: false };
+	const run = {
+		id,
+		logTail: "one\ntwo\nthree\n",
+		logTruncated: false,
+		provenance: null,
+	};
 	const host = {
 		project: {
 			list: {
@@ -49,7 +54,7 @@ test("an agent launches, reads and cancels a run", async () => {
 		truncated: true,
 	});
 	expect(await call("run_cancel", { id })).toEqual({
-		run: { id, logTruncated: false, status: "canceling" },
+		run: { id, logTruncated: false, provenance: null, status: "canceling" },
 	});
 	expect(calls).toEqual([
 		expect.objectContaining({
@@ -57,6 +62,39 @@ test("an agent launches, reads and cancels a run", async () => {
 			spec: { ...spec, args: [], gpuIds: [] },
 		}),
 		{ id },
+	]);
+	await client.close();
+});
+
+test("every tool has a description and the experiment ID reaches the host", async () => {
+	const calls: unknown[] = [];
+	const host = {
+		anvilRuns: {
+			rerun: {
+				mutate: async (input: unknown) => {
+					calls.push(input);
+					return { run: { id }, differences: { code: true } };
+				},
+			},
+		},
+	} as unknown as ReturnType<typeof localRunClient>;
+	const [serverTransport, clientTransport] =
+		InMemoryTransport.createLinkedPair();
+	const client = new Client({ name: "test", version: "0" });
+	await createTrainingServer(() => host).connect(serverTransport);
+	await client.connect(clientTransport);
+	const { tools } = await client.listTools();
+	expect(tools.filter(({ description }) => !description)).toEqual([]);
+	const result = await client.callTool({
+		name: "run_again",
+		arguments: { id, seed: 2, experiment: id },
+	});
+	expect(result.structuredContent).toEqual({
+		run: { id },
+		differences: { code: true },
+	});
+	expect(calls).toEqual([
+		expect.objectContaining({ id, seed: 2, experimentId: id }),
 	]);
 	await client.close();
 });

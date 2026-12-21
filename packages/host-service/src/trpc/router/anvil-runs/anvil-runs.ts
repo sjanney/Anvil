@@ -1,5 +1,11 @@
 import { isAbsolute } from "node:path";
-import { guidedRunSchema, guidedRunSpec, runSpecSchema } from "@anvil/core";
+import {
+	experimentInputSchema,
+	guidedRunSchema,
+	guidedRunSpec,
+	runSpecSchema,
+	trainingLimitsSchema,
+} from "@anvil/core";
 import { TRPCError } from "@trpc/server";
 import { z } from "zod";
 import type { AnvilRuns } from "../../../runtime/anvil-runs/anvil-runs";
@@ -14,9 +20,11 @@ import {
 	playgroundInput,
 } from "../../../runtime/anvil-runs/local-model";
 import { readTinyTextCheckpoint } from "../../../runtime/anvil-runs/tiny-text-checkpoint";
+import { TrainingError } from "../../../runtime/anvil-runs/training-error";
+import type { TerminalAgentStore } from "../../../terminal-agents/store";
 import { machineOnlyProcedure, router } from "../../index";
 
-const localRun = machineOnlyProcedure.use(({ ctx, next }) => {
+const localRun = machineOnlyProcedure.use(async ({ ctx, next }) => {
 	if (
 		!ctx.isLocalCaller ||
 		!ctx.runtime.anvilRuns ||
@@ -27,10 +35,46 @@ const localRun = machineOnlyProcedure.use(({ ctx, next }) => {
 			message: "Training runs require a local macOS or Linux host.",
 		});
 	}
-	return next({ ctx: { anvilRuns: ctx.runtime.anvilRuns } });
+	const result = await next({ ctx: { anvilRuns: ctx.runtime.anvilRuns } });
+	if (!result.ok && result.error.cause instanceof TrainingError) {
+		const { code, message } = result.error.cause;
+		throw new TRPCError({ code, message });
+	}
+	return result;
 });
 
 const runId = z.object({ id: z.uuid() });
+const note = z.string().trim().max(4000);
+const runLinks = z.object({
+	experimentId: z.uuid().optional(),
+	hypothesis: note.optional(),
+	/** Terminal of the agent that Anvil wakes when the run ends. */
+	terminalId: z.string().min(1).max(200).optional(),
+});
+
+function links(
+	{ terminalId, ...rest }: z.output<typeof runLinks>,
+	store: TerminalAgentStore,
+) {
+	const agent = terminalId
+		? store.getChatOrTerminalAgent(terminalId)
+		: undefined;
+	return { ...rest, notify: agent?.endedAt === undefined ? agent : undefined };
+}
+
+function assertTarget(
+	runs: AnvilRuns,
+	{ projectId, workspaceId }: { projectId: string; workspaceId?: string },
+) {
+	if (
+		!runs.hasProject(projectId) ||
+		(workspaceId && !runs.workspacePath(projectId, workspaceId))
+	)
+		throw new TRPCError({
+			code: "NOT_FOUND",
+			message: "The project or workspace is unavailable on this host.",
+		});
+}
 
 async function tinyTextCheckpoint(runs: AnvilRuns, id: string | undefined) {
 	if (!id) return undefined;
@@ -92,23 +136,16 @@ export const anvilRunsRouter = router({
 				projectId: z.string().min(1),
 				workspaceId: z.string().min(1).optional(),
 				spec: runSpecSchema,
+				terminalId: runLinks.shape.terminalId,
 			}),
 		)
 		.mutation(({ ctx, input }) => {
-			if (
-				!ctx.anvilRuns.hasProject(input.projectId) ||
-				(input.workspaceId &&
-					!ctx.anvilRuns.workspacePath(input.projectId, input.workspaceId))
-			) {
-				throw new TRPCError({
-					code: "NOT_FOUND",
-					message: "The project or workspace is unavailable on this host.",
-				});
-			}
+			assertTarget(ctx.anvilRuns, input);
 			const proposal = ctx.anvilRuns.propose(
 				input.projectId,
 				input.workspaceId,
 				input.spec,
+				links(input, ctx.terminalAgentStore).notify,
 			);
 			return { ...proposal, anvilProposalId: proposal.id };
 		}),
@@ -168,20 +205,17 @@ export const anvilRunsRouter = router({
 					message: "The project is unavailable on this host.",
 				});
 			}
-			return ctx.anvilRuns.enqueue(
+			return ctx.anvilRuns.launch(
 				input.projectId,
+				undefined,
 				evaluationSpec(
 					input,
 					ctx.anvilRuns.pythonPath() ?? undefined,
 					await tinyTextCheckpoint(ctx.anvilRuns, input.checkpointRunId),
 				),
-				input.id,
 				{
+					id: input.id,
 					configuration: { recipe: "evaluation", model: input.model },
-					provenance: await ctx.anvilRuns.provenance(
-						input.projectId,
-						undefined,
-					),
 				},
 			);
 		}),
@@ -209,6 +243,7 @@ export const anvilRunsRouter = router({
 		interpreter: ctx.anvilRuns.pythonPath(),
 		...(await ctx.anvilRuns.compute()),
 		queue: ctx.anvilRuns.queue(),
+		limits: ctx.anvilRuns.limits(),
 	})),
 	list: localRun.query(({ ctx }) => ctx.anvilRuns.listWithMetrics()),
 	get: localRun.input(runId).query(async ({ ctx, input }) => {
@@ -226,36 +261,100 @@ export const anvilRunsRouter = router({
 	}),
 	launch: localRun
 		.input(
-			z.object({
+			runLinks.extend({
 				id: z.uuid().optional(),
 				projectId: z.string().min(1),
 				spec: runSpecSchema,
 				workspaceId: z.string().min(1).optional(),
 			}),
 		)
-		.mutation(async ({ ctx, input }) => {
-			if (!ctx.anvilRuns.hasProject(input.projectId)) {
-				throw new TRPCError({
-					code: "NOT_FOUND",
-					message: "The project is unavailable on this host.",
-				});
-			}
-			if (
-				input.workspaceId &&
-				!ctx.anvilRuns.workspacePath(input.projectId, input.workspaceId)
-			) {
-				throw new TRPCError({
-					code: "NOT_FOUND",
-					message: "The workspace is unavailable in this project.",
-				});
-			}
-			return ctx.anvilRuns.enqueue(input.projectId, input.spec, input.id, {
-				provenance: await ctx.anvilRuns.provenance(
-					input.projectId,
-					input.workspaceId,
-				),
+		.mutation(({ ctx, input }) => {
+			const { id, projectId, workspaceId, spec, ...rest } = input;
+			assertTarget(ctx.anvilRuns, input);
+			return ctx.anvilRuns.launch(projectId, workspaceId, spec, {
+				...links(rest, ctx.terminalAgentStore),
+				id,
 			});
 		}),
+	rerun: localRun
+		.input(
+			runLinks.extend({
+				id: z.uuid(),
+				seed: runSpecSchema.shape.seed,
+				name: runSpecSchema.shape.name.optional(),
+				exact: z.boolean().optional(),
+			}),
+		)
+		.mutation(({ ctx, input }) => {
+			const { id, seed, name, exact, ...rest } = input;
+			return ctx.anvilRuns.rerun(id, {
+				...links(rest, ctx.terminalAgentStore),
+				seed,
+				name,
+				exact,
+			});
+		}),
+	resume: localRun
+		.input(
+			runLinks.extend({
+				id: z.uuid(),
+				checkpoint: z.string().min(1).max(255).optional(),
+				name: runSpecSchema.shape.name.optional(),
+				maxMinutes: z.number().int().min(1).optional(),
+			}),
+		)
+		.mutation(({ ctx, input }) => {
+			const { id, checkpoint, name, maxMinutes, ...rest } = input;
+			return ctx.anvilRuns.resume(id, {
+				...links(rest, ctx.terminalAgentStore),
+				checkpoint,
+				name,
+				maxMinutes,
+			});
+		}),
+	note: localRun
+		.input(
+			runId.extend({
+				hypothesis: note.optional(),
+				conclusion: note.optional(),
+			}),
+		)
+		.mutation(({ ctx, input: { id, ...notes } }) =>
+			ctx.anvilRuns.note(id, notes),
+		),
+	limits: localRun.query(({ ctx }) => ctx.anvilRuns.limits()),
+	setLimits: localRun
+		.input(trainingLimitsSchema.partial())
+		.mutation(({ ctx, input }) => ctx.anvilRuns.setLimits(input)),
+	experiments: router({
+		start: localRun
+			.input(
+				experimentInputSchema.extend({
+					projectId: z.string().min(1),
+					workspaceId: z.string().min(1).optional(),
+				}),
+			)
+			.mutation(({ ctx, input: { projectId, workspaceId, ...input } }) => {
+				assertTarget(ctx.anvilRuns, { projectId, workspaceId });
+				return ctx.anvilRuns.experiments.start(projectId, workspaceId, input);
+			}),
+		list: localRun
+			.input(z.object({ projectId: z.string().min(1).optional() }))
+			.query(({ ctx, input }) =>
+				ctx.anvilRuns.experiments.list(input.projectId),
+			),
+		get: localRun
+			.input(runId)
+			.query(({ ctx, input }) => ctx.anvilRuns.experiments.get(input.id)),
+		finish: localRun
+			.input(runId.extend({ conclusion: note.min(1) }))
+			.mutation(({ ctx, input }) =>
+				ctx.anvilRuns.experiments.finish(input.id, input.conclusion),
+			),
+		stop: localRun
+			.input(runId)
+			.mutation(({ ctx, input }) => ctx.anvilRuns.experiments.stop(input.id)),
+	}),
 	launchGuided: localRun
 		.input(
 			z.object({
@@ -280,15 +379,12 @@ export const anvilRunsRouter = router({
 					message: "The built-in recipe requires Python 3.",
 				});
 			}
-			return ctx.anvilRuns.enqueue(
+			return ctx.anvilRuns.launch(
 				input.projectId,
+				undefined,
 				guidedRunSpec(input.run, ctx.anvilRuns.pythonPath() ?? undefined),
-				input.id,
 				{
-					provenance: await ctx.anvilRuns.provenance(
-						input.projectId,
-						undefined,
-					),
+					id: input.id,
 					configuration:
 						input.run.recipe === "linear-regression"
 							? { recipe: input.run.recipe }

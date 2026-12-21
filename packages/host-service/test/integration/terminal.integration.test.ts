@@ -33,6 +33,8 @@ import { __setAccountShellForTesting } from "../../src/terminal/user-shell.ts";
 import { type BasicScenario, createBasicScenario } from "../helpers/scenarios";
 import { seedTerminalSession } from "../helpers/seed";
 
+const isolatedHome = process.env.SUPERSET_HOME_DIR ?? "";
+
 describe("terminal router integration", () => {
 	let scenario: BasicScenario;
 	let sessionHome: string;
@@ -61,7 +63,7 @@ describe("terminal router integration", () => {
 		// on that in tests).
 		await scenario?.dispose();
 		delete process.env.SUPERSET_PTY_DAEMON_SOCKET;
-		delete process.env.SUPERSET_HOME_DIR;
+		process.env.SUPERSET_HOME_DIR = isolatedHome;
 		rmSync(sessionHome, { recursive: true, force: true });
 	});
 

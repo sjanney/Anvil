@@ -1432,7 +1432,7 @@ describe("ptyDaemonSocketPath", () => {
 		expect(
 			ptyDaemonSocketPath(ORG, {
 				NODE_ENV: "production",
-				SUPERSET_HOME_DIR: path.join(os.homedir(), ".paradev"),
+				SUPERSET_HOME_DIR: path.join(os.homedir(), ".anvil"),
 			}),
 		).toBe(legacyPath());
 	});
@@ -1478,7 +1478,7 @@ describe("ptyDaemonSocketPath", () => {
 		expect(() =>
 			ptyDaemonSocketPath(ORG, {
 				NODE_ENV: "test",
-				SUPERSET_HOME_DIR: path.join(os.homedir(), ".paradev"),
+				SUPERSET_HOME_DIR: path.join(os.homedir(), ".anvil"),
 			}),
 		).toThrow(/isolated temp dir/);
 		expect(() =>
@@ -1521,7 +1521,7 @@ describe("ptyDaemonSocketPath", () => {
 		expect(
 			ptyDaemonSocketPath(ORG, {
 				NODE_ENV: "development",
-				SUPERSET_HOME_DIR: `${path.join(os.homedir(), ".paradev")}/../.paradev/`,
+				SUPERSET_HOME_DIR: `${path.join(os.homedir(), ".anvil")}/../.anvil/`,
 			}),
 		).toBe(legacyPath());
 	});

@@ -2,7 +2,14 @@ import { readFile } from "node:fs/promises";
 import { runSpecSchema } from "@anvil/core";
 import { CLIError, positional, string } from "@superset/cli-framework";
 import { command } from "../../../lib/command";
-import { localRunClient, runOptions, runOverSsh } from "../local";
+import {
+	localRunClient,
+	runLinkOptions,
+	runLinks,
+	runOptions,
+	runOverSsh,
+	toFlags,
+} from "../local";
 import { resolveRunTarget } from "../target";
 
 export default command({
@@ -10,6 +17,7 @@ export default command({
 	args: [positional("spec").required().desc("Path to a run spec JSON file")],
 	options: {
 		...runOptions,
+		...runLinkOptions,
 		project: string().desc("Project name, path, or ID on this host"),
 	},
 	skipMiddleware: true,
@@ -34,10 +42,17 @@ export default command({
 			);
 		}
 		if (options.ssh) {
-			const project = options.project ? [`--project=${options.project}`] : [];
 			return runOverSsh(
 				options.ssh,
-				["launch", "-", ...project],
+				[
+					"launch",
+					"-",
+					...toFlags({
+						project: options.project,
+						experiment: options.experiment,
+						hypothesis: options.hypothesis,
+					}),
+				],
 				options.dataDir,
 				JSON.stringify(parsed.data),
 			);
@@ -47,6 +62,7 @@ export default command({
 		const data = await client.anvilRuns.launch.mutate({
 			...target,
 			spec: parsed.data,
+			...runLinks(options),
 		});
 		return { data, message: data ? `${data.id} (${data.status})` : undefined };
 	},

@@ -1,7 +1,14 @@
 import { Database } from "bun:sqlite";
 import { expect, spyOn, test } from "bun:test";
 import { EventEmitter } from "node:events";
-import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from "node:fs";
+import {
+	mkdirSync,
+	mkdtempSync,
+	readFileSync,
+	rmSync,
+	utimesSync,
+	writeFileSync,
+} from "node:fs";
 import { tmpdir } from "node:os";
 import { join, resolve } from "node:path";
 import { PassThrough } from "node:stream";
@@ -10,7 +17,9 @@ import { runMigrations } from "@superset/shared/sqlite-migrations";
 import { drizzle } from "drizzle-orm/bun-sqlite";
 import type { HostDb } from "../../db";
 import * as schema from "../../db/schema";
-import { AnvilRuns } from "./anvil-runs";
+import { AnvilRuns, type AnvilRunsDependencies } from "./anvil-runs";
+
+const roomyDisk = { freeDiskBytes: () => null };
 
 function trainingProcess() {
 	return Object.assign(new EventEmitter(), {
@@ -28,11 +37,17 @@ test("serializes runs, cancels the active process, and retains its output", asyn
 		runMigrations(db, resolve(import.meta.dir, "../../../drizzle"));
 		db.insert(schema.projects).values({ id: "project", repoPath: root }).run();
 		const children: ReturnType<typeof trainingProcess>[] = [];
-		const runs = new AnvilRuns(db as unknown as HostDb, root, () => {
-			const process = trainingProcess();
-			children.push(process);
-			return process;
-		});
+		const runs = new AnvilRuns(
+			db as unknown as HostDb,
+			root,
+			() => {
+				const process = trainingProcess();
+				children.push(process);
+				return process;
+			},
+			undefined,
+			roomyDisk,
+		);
 		const spec = runSpecSchema.parse({
 			version: 1,
 			name: "Regression",
@@ -78,22 +93,29 @@ function setup(repoPath?: string) {
 		.values({ id: "project", repoPath: repoPath ?? root })
 		.run();
 	const children: ReturnType<typeof trainingProcess>[] = [];
-	const open = (ready?: Promise<unknown>) =>
+	const starts: { cwd: string; env: Record<string, string> | undefined }[] = [];
+	const open = (
+		ready?: Promise<unknown>,
+		dependencies?: AnvilRunsDependencies,
+	) =>
 		new AnvilRuns(
 			db as unknown as HostDb,
 			root,
-			() => {
+			(_spec, cwd, _directory, _configuration, env) => {
 				const child = trainingProcess();
 				children.push(child);
+				starts.push({ cwd, env });
 				return child;
 			},
 			ready,
+			{ ...roomyDisk, ...dependencies },
 		);
 	return {
 		root,
 		db,
 		sqlite,
 		children,
+		starts,
 		open,
 		[Symbol.dispose]() {
 			sqlite.close();
@@ -201,10 +223,16 @@ test("an approved proposal starts once and preserves the approved specification"
 		db.insert(schema.projects).values({ id: "project", repoPath: root }).run();
 		const process = trainingProcess();
 		const started: string[] = [];
-		const runs = new AnvilRuns(db as unknown as HostDb, root, (spec) => {
-			started.push(spec.name);
-			return process;
-		});
+		const runs = new AnvilRuns(
+			db as unknown as HostDb,
+			root,
+			(spec) => {
+				started.push(spec.name);
+				return process;
+			},
+			undefined,
+			roomyDisk,
+		);
 		const spec = runSpecSchema.parse({
 			version: 1,
 			name: "Proposed",
@@ -248,4 +276,187 @@ test("lists each run with the results it saved", async () => {
 	);
 	expect(metrics.get("scored")).toEqual({ val_loss: 0.5 });
 	expect(metrics.get("silent")).toBeNull();
+});
+
+const GIB = 1024 ** 3;
+
+async function until(check: () => boolean) {
+	const deadline = Date.now() + 3000;
+	while (!check() && Date.now() < deadline) await Bun.sleep(5);
+	expect(check()).toBe(true);
+}
+
+test("the queue limit refuses new runs but still answers a repeated launch", () => {
+	using host = setup();
+	const runs = host.open();
+	runs.setLimits({ maxQueuedRuns: 1 });
+	runs.enqueue("project", spec("active"), "active");
+	runs.enqueue("project", spec("queued"), "queued");
+	expect(() => runs.enqueue("project", spec("extra"), "extra")).toThrow(
+		"already holds 1 runs",
+	);
+	expect(runs.enqueue("project", spec("queued"), "queued")?.status).toBe(
+		"queued",
+	);
+});
+
+test("a low disk holds the queue until there is space", () => {
+	using host = setup();
+	let free = GIB;
+	const runs = host.open(undefined, { freeDiskBytes: () => free });
+	expect(runs.enqueue("project", spec("run"), "run")?.status).toBe("queued");
+	expect(runs.queue().blocked).toBe("disk_low");
+	free = 100 * GIB;
+	runs.setLimits({});
+	expect(runs.find("run")?.status).toBe("running");
+	expect(runs.queue().blocked).toBeNull();
+});
+
+test("a diverged run stops, keeps the reason, and wakes its agent", async () => {
+	using host = setup();
+	const agent = {
+		terminalId: "terminal",
+		workspaceId: "workspace",
+		agentId: "claude" as const,
+		startedAt: 1,
+		lastEventAt: 1,
+		lastEventType: "Start",
+	};
+	const woken: unknown[] = [];
+	const runs = host.open(undefined, {
+		watchdogMs: 5,
+		notifyAgent: async (...message) => woken.push(message),
+	});
+	runs.enqueue("project", spec("run"), "run", { notify: agent });
+	writeFileSync(
+		join(host.root, "run", "metrics.jsonl"),
+		'{"step":1,"loss":2.5}\n{"step":2,"loss":NaN}\n{"step":3,"loss":NaN}\n{"step":4,"loss":NaN}\n',
+	);
+	await until(() => runs.find("run")?.status === "canceling");
+	expect(host.children[0]?.stdin.writableEnded).toBe(true);
+	host.children[0]?.emit("close", 0);
+	const run = runs.find("run");
+	expect(run).toMatchObject({ status: "failed", stopReason: "diverged" });
+	expect(run?.logTail).toContain("not a finite number");
+	expect(run).not.toHaveProperty("notify");
+	expect(woken).toEqual([
+		[
+			agent,
+			{ id: "run", name: "run", status: "failed", stopReason: "diverged" },
+		],
+	]);
+});
+
+test("a run that Anvil was stopping stays failed after a restart", () => {
+	using host = setup();
+	host.db
+		.insert(schema.anvilTrainingRuns)
+		.values({
+			id: "run",
+			projectId: "project",
+			spec: spec("run"),
+			status: "canceling",
+			stopReason: "time_limit",
+			createdAt: 1,
+		})
+		.run();
+	expect(host.open().find("run")?.status).toBe("failed");
+});
+
+test("resume continues from the newest complete checkpoint", async () => {
+	using host = setup();
+	const runs = host.open();
+	const id = crypto.randomUUID();
+	runs.enqueue("project", spec("run"), id);
+	const checkpoints = join(host.root, id, "checkpoints");
+	mkdirSync(checkpoints);
+	for (const [index, name] of [
+		"step-2.pt",
+		"step-10.pt",
+		"step-20.pt.tmp",
+	].entries()) {
+		writeFileSync(join(checkpoints, name), "");
+		utimesSync(join(checkpoints, name), index, index);
+	}
+	await expect(runs.resume(id)).rejects.toThrow("Wait for the run to end");
+	host.children[0]?.emit("close", 1);
+	const resumed = await runs.resume(id);
+	expect(resumed).toMatchObject({ parentRunId: id, status: "running" });
+	expect(host.starts[1]?.env?.ANVIL_RESUME_FROM).toBe(
+		join(checkpoints, "step-10.pt"),
+	);
+	await expect(runs.resume(id, { checkpoint: "missing" })).rejects.toThrow(
+		"does not exist",
+	);
+});
+
+test("an experiment enforces its budget and decides itself if the goal is met", async () => {
+	using host = setup();
+	const runs = host.open();
+	const { id } = runs.experiments.start("project", undefined, {
+		goal: "Lower the loss",
+		metric: "loss",
+		direction: "min",
+		target: 0.5,
+		maxRuns: 2,
+		maxMinutes: 60,
+	});
+	const options = { experimentId: id };
+	runs.enqueue("project", spec("first"), "first", options);
+	writeFileSync(join(host.root, "first", "metrics.json"), '{"loss":0.9}');
+	host.children[0]?.emit("close", 0);
+	runs.enqueue("project", spec("second"), "second", options);
+	expect(() =>
+		runs.enqueue("project", spec("third"), "third", options),
+	).toThrow("used all of its runs");
+	expect(await runs.experiments.finish(id, "Not there yet")).toMatchObject({
+		status: "finished",
+		conclusion: "Not there yet",
+		budget: { runsLeft: 0 },
+		results: { best: { mean: 0.9 }, targetMet: false },
+	});
+	expect(runs.find("second")?.status).toBe("canceling");
+	expect(() => runs.enqueue("project", spec("late"), "late", options)).toThrow(
+		"has ended",
+	);
+});
+
+test("an exact rerun uses the saved code, and a normal rerun reports the change", async () => {
+	const repo = mkdtempSync(join(tmpdir(), "anvil-repo-"));
+	try {
+		using host = setup(repo);
+		await Bun.$`git init -q && echo old > train.py && echo old > data.txt`
+			.cwd(repo)
+			.quiet();
+		const runs = host.open();
+		const shell = runSpecSchema.parse({
+			version: 1,
+			name: "run",
+			command: "./train.sh",
+			seed: 1,
+			data: ["data.txt"],
+		});
+		const first = await runs.launch("project", undefined, shell);
+		if (!first) throw new Error("Could not launch the run");
+		await until(() => runs.find(first.id)?.provenance?.data !== undefined);
+		host.children[0]?.emit("close", 0);
+		writeFileSync(join(repo, "train.py"), "new\n");
+		writeFileSync(join(repo, "data.txt"), "new\n");
+		const normal = await runs.rerun(first.id, { seed: 2 });
+		expect(normal.differences).toMatchObject({
+			code: true,
+			data: ["data.txt"],
+		});
+		expect(normal.run?.spec.seed).toBe(2);
+		expect(host.starts[1]?.cwd).toBe(repo);
+		host.children[1]?.emit("close", 0);
+		const exact = await runs.rerun(first.id, { exact: true });
+		expect(exact.run?.parentRunId).toBe(first.id);
+		const source = host.starts[2]?.cwd ?? "";
+		expect(readFileSync(join(source, "train.py"), "utf8")).toBe("old\n");
+		expect(host.starts[2]?.env?.ANVIL_PROJECT_DIR).toBe(repo);
+		await runs.stop();
+	} finally {
+		rmSync(repo, { recursive: true, force: true });
+	}
 });

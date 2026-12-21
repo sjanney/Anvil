@@ -1,16 +1,92 @@
 ---
 name: anvil-train-model
-description: Train a model from scratch or fine-tune a model in Anvil, from choosing a recipe through launch and checkpoint creation. Use when a user asks to start, plan, or troubleshoot an Anvil training run.
+description: Train or fine-tune a model in Anvil, from data checks and a smoke run through launch, monitoring, resume, and diagnosis of failed runs. Use when a user asks to start, plan, repeat, resume, or troubleshoot an Anvil training run.
 ---
 
 # Train a model in Anvil
 
-For a first from-scratch run, offer the built-in tiny character model. It uses Python 3, sample text, and CPU. It initializes its own weights and produces validation loss and a checkpoint in one bounded run. Ask whether the user wants the sample or their own data if their request does not say. For the sample, run `anvil run starter`, which starts the run immediately. Add `--review` when the user wants to approve it first. Use `--project` when the user has chosen a project. Otherwise Anvil creates or reuses its own starter project.
+Use the Anvil MCP tools when you have them. Otherwise use the CLI. Both control the same runs.
 
-For custom training, identify the expected output, dataset, and hardware constraints. Reserve a held-out validation split and record the seed. For from-scratch training choose an architecture and tokenizer that fit the hardware. For fine-tuning, confirm the base model, dataset format, and access. Keep downloads and dependency installation explicit when they are required. Never put credentials in training specs, logs, or prompts.
+| Task | Tool | CLI |
+| --- | --- | --- |
+| Check Python, GPUs, disk, queue, limits | `compute_status` | `anvil run limits` for limits only |
+| Start a run | `run_launch` | `anvil run launch -` with the spec on stdin |
+| Ask for approval first | `run_propose` | `anvil run propose -` |
+| Read a run | `run_get`, `run_logs` | `anvil run get ID`, `anvil run logs ID` |
+| Repeat a run | `run_again` | `anvil run again ID --seed 2` |
+| Continue from a checkpoint | `run_resume` | `anvil run resume ID` |
+| Save what you learned | `run_note` | `anvil run note ID --conclusion "..."` |
 
-Show the plan in chat before you launch it. Include the dataset and validation split, model or architecture, execution device, maximum steps or time, and the checkpoints and metrics the user should expect. Identify any runtime or cost estimate as an estimate. Use existing Anvil MCP tools when available. Otherwise use `anvil run launch -` with a version-1 JSON spec on stdin, with an explicit project when the current workspace does not identify one. A launch starts training without an approval step, so launch only what the user asked for. When the user asks to review a run first, use the `run_propose` tool or `anvil run propose -`.
+For "make this better" or any other goal that needs several runs, use the `anvil-run-experiments` skill. To judge a trained model, use `anvil-evaluate-model`.
 
-A proposal ID is also the run ID after approval, and the run does not start until the user approves it in Anvil. Start with a short smoke run when a custom pipeline has not been tested. Stay within the workload the user asked for. Ask before the next step changes the compute target, budget, or training duration.
+## First model
 
-Write numeric step metrics to `$ANVIL_RUN_DIR/metrics.jsonl`, final validation metrics to `$ANVIL_RUN_DIR/metrics.json`, and checkpoints under `$ANVIL_RUN_DIR/checkpoints`. Read the run through `anvil run get` and use `anvil run logs` for failures. Report what actually finished, validation results, and the checkpoint’s next action. Use the Anvil evaluation skill when the user wants to compare experiments.
+If the user only wants to see training work, run `anvil run starter`. It trains a tiny character model from scratch in one short CPU run, with only Python 3. It starts immediately. Add `--review` if the user wants to approve it first. Do not present this model as useful: it shows the workflow.
+
+## Custom training
+
+1. **Learn the task.** Find the expected output, the data, the metric, and which direction is better. Ask only for what the project and the request do not tell you.
+2. **Check the machine.** Call `compute_status`. Choose a model that fits the free GPU memory. Use the project's own Python environment, for example `.venv/bin/python`.
+3. **Read the data.** Look at real rows, not only the schema. Count rows, empty values, duplicates, and labels. Print one example exactly as the model will see it, after tokenization and the chat template.
+4. **Split before you process.** Keep a validation set that training never reads. Remove duplicates across the splits. Keep rows from one user, document, or time period in one split.
+5. **Set a baseline.** Know the score of a trivial answer or of the unmodified base model. Without it, a loss has no meaning.
+6. **Write the script.** Follow [references/training-script.md](references/training-script.md) and copy [scripts/anvil_run.py](scripts/anvil_run.py) into the project. Pass each hyperparameter as an argument, so the spec records it.
+7. **Do a smoke run.** Use a few steps, a few rows, and `maxMinutes` of 5. Check that the loss falls, that `metrics.json` and a checkpoint exist, and that `run_resume` continues at the correct step. For a new model or loss, also check that it can overfit one batch.
+8. **Launch the full run.** Tell the user the data, model, device, steps, time limit, and expected files first. Mark each estimate as an estimate. Base the time on the speed of the smoke run.
+
+A launch starts without approval, so launch only what the user asked for. If the user asks to review it, propose it instead. Ask before you increase the time, move to other hardware, or download large files.
+
+## Run spec
+
+```json
+{
+  "version": 1,
+  "name": "Small classifier, lr 3e-4",
+  "command": ".venv/bin/python",
+  "args": ["train.py", "--lr", "3e-4", "--steps", "2000"],
+  "gpuIds": [0],
+  "seed": 1,
+  "data": ["data/train.jsonl", "data/validation.jsonl"],
+  "limits": { "maxMinutes": 90, "stallMinutes": 20 }
+}
+```
+
+- `command` runs without a shell from the project folder. Pipes, `&&`, and `$VARS` do not work.
+- Without `gpuIds` the run uses the CPU, also when the machine has a GPU.
+- List each local data file in `data`. Anvil then reports if the data changed between two runs.
+- Anvil hides nothing in a spec. Never put a token or password in it, in the log, or in a message.
+- Set `stopOnDivergence` to `false` in `limits` only if a rising loss is normal, for example in reinforcement learning.
+
+Anvil runs one job at a time. A queued run uses the code that exists when it starts, so do not edit the training code while runs wait. If that happened, `provenance.changedSinceLaunch` is true.
+
+## While it runs
+
+When a run ends, Anvil sends a message to your session if it knows which session launched the run. Finish your turn and tell the user what is running. Do not poll in a loop. If no message arrives, read the run when the user returns.
+
+## When it stops
+
+Read `status`, `stopReason`, and the last log lines before you change anything. The first error in the log is usually the cause.
+
+| What you see | Likely cause | Next step |
+| --- | --- | --- |
+| `diverged` | Learning rate too high, bad rows, or mixed precision overflow | Find the step where the loss jumped. Check that batch, then lower the learning rate, add warmup, or clip gradients. Do not resume from a checkpoint after the jump |
+| `stalled` | Deadlock in the data loader, a slow download, or no logging | Test with zero loader workers. Log during long steps |
+| `time_limit` | The job is longer than its limit | If the loss still improves, `run_resume`. Ask the user before you exceed the time they agreed to |
+| `disk_low` | Too many checkpoints or caches | Keep fewer checkpoints. Ask before you delete anything |
+| `budget` | The experiment has no time left | Report the results so far |
+| Exit code 137, or "killed by SIGKILL" | The system had no memory left | Reduce the batch size or loader workers |
+| CUDA out of memory | The batch or sequence is too large | Halve the batch and double gradient accumulation. Then try gradient checkpointing |
+| Loss does not move | Frozen weights, wrong labels, or learning rate too low | Overfit one batch to find out which |
+| Training loss falls, validation loss rises | Overfitting | Keep the best checkpoint, not the last one |
+
+`interrupted` means that Anvil closed during the run. Resume it if it saved a checkpoint.
+
+Change one thing for each retry, and say what you expect it to do. After two failures with the same cause, stop and show the user the evidence.
+
+## Repeat a run
+
+`run_again` reports what changed since the original: code, packages, and data. Read that report before you compare the two results. Set `exact` to use the saved code of the original. Packages and data are not saved, so an exact repeat still uses the current ones. The same seed can give slightly different numbers on a GPU.
+
+## Report
+
+Give the run ID, the final status, the validation metric beside the baseline, the checkpoint to use, and what is still unknown. Take each number from the run, not from memory. Say so if a run stopped early or if no validation data was used.
