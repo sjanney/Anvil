@@ -20,15 +20,15 @@ export function SettingsSection({
 	const searchQuery = useSettingsSearchQuery();
 
 	return (
-		<section className="space-y-3">
+		<section className="space-y-4">
 			<div className="flex items-start justify-between gap-4">
 				<div className="min-w-0">
-					<h3 className="flex items-center gap-2 text-base font-semibold">
+					<h3 className="flex items-center gap-2 text-lg font-medium tracking-tight">
 						{icon}
 						<HighlightText text={title} query={searchQuery} />
 					</h3>
 					{description ? (
-						<p className="text-xs text-muted-foreground mt-0.5">
+						<p className="text-sm text-muted-foreground mt-0.5">
 							<HighlightText text={description} query={searchQuery} />
 						</p>
 					) : null}

@@ -171,12 +171,14 @@ test("waits for the previous supervisor and the environment after a restart", as
 	expect(runs.find("queued")?.status).toBe("running");
 });
 
-test("a project removal cancels its active and queued runs", () => {
+test("a project removal cancels its unfinished runs and proposals", () => {
 	using host = setup();
 	const runs = host.open();
 	runs.enqueue("project", spec("active"), "active");
 	runs.enqueue("project", spec("queued"), "queued");
+	const proposal = runs.propose("project", undefined, spec("proposed"));
 	runs.cancelProject("project");
+	expect(runs.proposal(proposal.id)?.status).toBe("declined");
 	expect(runs.find("active")?.status).toBe("canceling");
 	expect(runs.find("queued")?.status).toBe("canceled");
 });
@@ -188,4 +190,44 @@ test("a missing project folder fails the run with a clear message", () => {
 		status: "failed",
 		logTail: "The project folder does not exist: /anvil/missing",
 	});
+});
+
+test("an approved proposal starts once and preserves the approved specification", async () => {
+	const root = mkdtempSync(join(tmpdir(), "anvil-proposals-"));
+	const sqlite = new Database(":memory:");
+	try {
+		const db = drizzle(sqlite, { schema });
+		runMigrations(db, resolve(import.meta.dir, "../../../drizzle"));
+		db.insert(schema.projects).values({ id: "project", repoPath: root }).run();
+		const process = trainingProcess();
+		const started: string[] = [];
+		const runs = new AnvilRuns(db as unknown as HostDb, root, (spec) => {
+			started.push(spec.name);
+			return process;
+		});
+		const spec = runSpecSchema.parse({
+			version: 1,
+			name: "Proposed",
+			command: "python3",
+		});
+		const first = runs.propose("project", undefined, spec);
+		expect(runs.find(first.id)).toBeUndefined();
+		const approvedSpec = { ...spec, name: "Approved with edits" };
+		await Promise.all([
+			runs.approve(first.id, approvedSpec),
+			runs.approve(first.id, approvedSpec),
+		]);
+		expect(started).toEqual(["Approved with edits"]);
+		expect(runs.proposal(first.id)?.status).toBe("approved");
+		expect(runs.find(first.id)?.spec).toEqual(approvedSpec);
+		const second = runs.propose("project", undefined, spec);
+		runs.decline(second.id);
+		await runs.approve(second.id);
+		expect(runs.find(second.id)).toBeUndefined();
+		process.emit("close", 0);
+		await runs.stop();
+	} finally {
+		sqlite.close();
+		rmSync(root, { recursive: true, force: true });
+	}
 });

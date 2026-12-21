@@ -1,5 +1,6 @@
 import { useLingui } from "@lingui/react/macro";
 import { LuGripVertical } from "react-icons/lu";
+import { useParadevShell } from "renderer/hooks/useParadevShell";
 import type { SidebarLaneKey } from "renderer/stores/sidebar-lane-order";
 import { PROJECT_COLOR_DEFAULT } from "shared/constants/project-colors";
 import type {
@@ -24,16 +25,17 @@ export function SidebarDragOverlay({
 	accentColor,
 }: SidebarDragOverlayProps) {
 	const { t } = useLingui();
+	const isParadevShell = useParadevShell();
 	if (!activeItem) return null;
 
 	if (activeItem.type === "lane") {
 		const labels: Record<SidebarLaneKey, string> = {
 			pinned: t({ message: "Pinned" }),
-			workspaces: t({ message: "Projects" }),
-			sessions: t({ message: "Sessions" }),
+			workspaces: isParadevShell ? t`Repositories` : t`Projects`,
+			sessions: isParadevShell ? t`Chats` : t`Sessions`,
 		};
 		return (
-			<div className="flex h-7 w-full items-center pl-4 pr-2 text-[10px] font-semibold uppercase tracking-[0.075em] text-muted-foreground">
+			<div className="flex h-7 w-full items-center pl-4 pr-2 text-[10px] font-semibold uppercase tracking-[0.075em] text-muted-foreground shell-next:h-8 shell-next:pl-5 shell-next:text-xs shell-next:font-medium shell-next:normal-case shell-next:tracking-normal">
 				<span className="min-w-0 truncate">{labels[activeItem.lane]}</span>
 			</div>
 		);

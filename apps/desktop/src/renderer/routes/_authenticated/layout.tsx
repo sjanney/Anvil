@@ -35,7 +35,6 @@ import { PendingDeletionScreen } from "renderer/routes/_authenticated/components
 import { PostHogPlanFlags } from "renderer/routes/_authenticated/components/PostHogPlanFlags";
 import { PostOnboardingSetup } from "renderer/routes/_authenticated/components/PostOnboardingSetup";
 import { RealtimeNudges } from "renderer/routes/_authenticated/components/RealtimeNudges";
-import { StarNagObserver } from "renderer/routes/_authenticated/components/StarNagObserver";
 import {
 	V1AutoMigration,
 	V1MigrationContinuity,
@@ -291,7 +290,7 @@ function AuthenticatedLayout() {
 									<NotificationController />
 									<ChatsStoreBridge />
 									<DockBadgeController />
-									<StarNagObserver />
+									{/* ANVIL: no Paradev GitHub star toast */}
 									<LeaderboardAutoPublish />
 									{isOnboarded && (
 										<>

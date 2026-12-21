@@ -1,0 +1,1 @@
+ALTER TABLE `host_settings` ADD `training_python` text;

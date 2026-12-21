@@ -40,8 +40,10 @@ import { SubmitPromptDialog } from "./components/SubmitPromptDialog";
 
 export function OrganizationDropdown({
 	variant = "topbar",
+	showUser = false,
 }: {
 	variant?: OrganizationDropdownVariant;
+	showUser?: boolean;
 }) {
 	const { t } = useLingui();
 	const { data: session } = authClient.useSession();
@@ -97,6 +99,7 @@ export function OrganizationDropdown({
 			userName={userName}
 			userImage={session?.user?.image}
 			planLabel={isPaid ? planLabel : null}
+			showUser={showUser}
 		/>
 	);
 

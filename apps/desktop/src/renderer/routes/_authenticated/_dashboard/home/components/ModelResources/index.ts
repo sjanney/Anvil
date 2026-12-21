@@ -1,0 +1,1 @@
+export { ModelResources } from "./ModelResources";

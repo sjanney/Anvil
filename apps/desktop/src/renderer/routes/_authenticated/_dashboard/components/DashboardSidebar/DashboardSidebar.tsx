@@ -9,7 +9,6 @@ import { memo, useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { HiOutlineCog6Tooth } from "react-icons/hi2";
 import {
 	SidebarCardSlot,
-	useHiringCard,
 	usePaymentFailedCard,
 	useReleaseNotesCard,
 } from "renderer/components/SidebarCardSlot";
@@ -19,8 +18,8 @@ import { useMatchRoute } from "renderer/hooks/useMatchRoute";
 import { useParadevShell } from "renderer/hooks/useParadevShell";
 import { useUserPreferences } from "renderer/hooks/useUserPreferences";
 import { useHotkeyDisplay } from "renderer/hotkeys";
+import { useAnvilDemoStore } from "renderer/lib/anvil-demo/store";
 import { ChatsSidebar } from "renderer/routes/_authenticated/_dashboard/chats/components/ChatsSidebar";
-import { ParadevAnywhereButton } from "renderer/routes/_authenticated/_dashboard/components/ParadevAnywhereButton";
 import { OrganizationDropdown } from "renderer/routes/_authenticated/_dashboard/components/TopBar/components/OrganizationDropdown";
 import { useIsChatSection } from "renderer/routes/_authenticated/_dashboard/hooks/useIsChatSection";
 import { useDashboardSidebarState } from "renderer/routes/_authenticated/hooks/useDashboardSidebarState";
@@ -28,13 +27,12 @@ import { useLocalHostService } from "renderer/routes/_authenticated/providers/Lo
 import { useNotificationStore } from "renderer/stores/notifications";
 import { useReleaseNotesCardStore } from "renderer/stores/release-notes-card";
 import { useSidebarSectionsCollapseStore } from "renderer/stores/sidebar-sections-collapse";
+import { NavigationRail } from "../NavigationRail";
 import { DashboardSidebarGithubNotice } from "./components/DashboardSidebarGithubNotice";
 import { DashboardSidebarHeader } from "./components/DashboardSidebarHeader";
 import { DashboardSidebarHoverCardOverlay } from "./components/DashboardSidebarHoverCardOverlay";
 import { DashboardSidebarLanesView } from "./components/DashboardSidebarLanesView";
 import { DashboardSidebarSectionRenameProvider } from "./components/DashboardSidebarSectionRenameContext";
-import { DashboardSidebarShellHeader } from "./components/DashboardSidebarShellHeader";
-import { useGettingStartedCard } from "./components/GettingStartedCard";
 import { useSetupScriptCard } from "./components/SetupScriptCard";
 import { useBlockedDragNotice } from "./hooks/useBlockedDragNotice";
 import { useDashboardSidebarData } from "./hooks/useDashboardSidebarData";
@@ -209,8 +207,9 @@ const DashboardSidebarContent = memo(function DashboardSidebarContent({
 	// The sort modes only reorder rows inside a project, so the project list
 	// is still the manual order and stays draggable; only a filter, which
 	// hides projects outright, makes a project drop unsafe to commit.
-	const isProjectDragDisabled = isFilterActive;
-	const isChildDragDisabled = sortMode !== "manual" || isFilterActive;
+	const isDemo = useAnvilDemoStore((state) => state.demo !== null);
+	const isProjectDragDisabled = isDemo || isFilterActive;
+	const isChildDragDisabled = isDemo || sortMode !== "manual" || isFilterActive;
 	useBlockedDragNotice({
 		reason: isFilterActive ? "filter" : sortMode !== "manual" ? "sort" : null,
 		onSwitchToManualOrder: () => setSidebarProjectSortMode("manual"),
@@ -344,12 +343,10 @@ const DashboardSidebarContent = memo(function DashboardSidebarContent({
 		projectId: activeProject?.id ?? null,
 		projectName: activeProject?.name ?? null,
 	});
-	const gettingStartedCard = useGettingStartedCard();
 	const releaseNotesCard = useReleaseNotesCard();
 	const isPreviewingReleaseNotes = useReleaseNotesCardStore(
 		(s) => s.isPreviewing,
 	);
-	const hiringCard = useHiringCard({ surface: "v2" });
 
 	const handleReorderProjects = useCallback(
 		(
@@ -406,11 +403,62 @@ const DashboardSidebarContent = memo(function DashboardSidebarContent({
 				isPreviewingReleaseNotes ? releaseNotesCard : null,
 				paymentFailedCard,
 				setupScriptCard,
-				gettingStartedCard,
+				// ANVIL: no Paradev getting-started checklist or hiring card.
 				releaseNotesCard,
-				hiringCard,
 			]}
 		/>
+	);
+
+	const footer = (
+		<div
+			ref={footerRef}
+			className={cn(
+				isCollapsed
+					? "flex flex-col items-center gap-2 py-2"
+					: "flex min-h-12 shrink-0 items-center gap-1 border-t border-border px-2.5 py-2",
+			)}
+		>
+			{isCollapsed ? (
+				<OrganizationDropdown variant="collapsed" />
+			) : (
+				<div className="min-w-0 flex-1">
+					<OrganizationDropdown variant="expanded" showUser={isParadevShell} />
+				</div>
+			)}
+
+			<UpdatesPill isCollapsed={isCollapsed} />
+			{/* ANVIL: no Paradev mobile and remote promo */}
+			{!isParadevShell && (
+				<Tooltip delayDuration={300}>
+					<TooltipTrigger asChild>
+						<button
+							type="button"
+							aria-label={t({
+								message: "Settings",
+							})}
+							onClick={() => navigate({ to: "/settings/account" })}
+							className={cn(
+								"flex size-8 shrink-0 items-center justify-center rounded-md transition-colors",
+								isSettingsOpen
+									? "bg-fill-selected text-muted-foreground"
+									: "text-muted-foreground hover:bg-fill-hover",
+							)}
+						>
+							<HiOutlineCog6Tooth className="size-3.5" />
+						</button>
+					</TooltipTrigger>
+					<TooltipContent side={isCollapsed ? "right" : "top"}>
+						{settingsHotkey !== "Unassigned"
+							? t({
+									message: `Settings (${settingsHotkey})`,
+								})
+							: t({
+									message: "Settings",
+								})}
+					</TooltipContent>
+				</Tooltip>
+			)}
+		</div>
 	);
 
 	return (
@@ -440,14 +488,14 @@ const DashboardSidebarContent = memo(function DashboardSidebarContent({
 								{isParadevShell ? (
 									!isCollapsed && (
 										<div
-											className="flex h-full flex-col"
+											className="flex h-full flex-col border-r border-border"
 											data-workspace-selection-surface
 										>
-											{!isChatSection && <DashboardSidebarShellHeader />}
 											<OverflowFadeContainer
 												fadeEdges={["top", "bottom"]}
 												className="flex-1 overflow-y-auto hide-scrollbar"
 											>
+												<NavigationRail expanded />
 												{isChannelsEnabled && isChatSection && <ChatsSidebar />}
 												{!isChatSection && (
 													<>
@@ -460,6 +508,7 @@ const DashboardSidebarContent = memo(function DashboardSidebarContent({
 												)}
 											</OverflowFadeContainer>
 											{cardSlot}
+											{footer}
 										</div>
 									)
 								) : (
@@ -481,59 +530,7 @@ const DashboardSidebarContent = memo(function DashboardSidebarContent({
 											{workspaceList}
 										</OverflowFadeContainer>
 										{cardSlot}
-										<div
-											ref={footerRef}
-											className={cn(
-												isCollapsed
-													? "flex flex-col items-center gap-2 py-2"
-													: "flex items-center gap-1 p-2",
-											)}
-										>
-											{isCollapsed ? (
-												<OrganizationDropdown variant="collapsed" />
-											) : (
-												<div className="min-w-0 flex-1">
-													<OrganizationDropdown variant="expanded" />
-												</div>
-											)}
-
-											<UpdatesPill isCollapsed={isCollapsed} />
-											<ParadevAnywhereButton
-												variant="footer"
-												side={isCollapsed ? "right" : "top"}
-												anchorRef={isCollapsed ? undefined : footerRef}
-											/>
-											<Tooltip delayDuration={300}>
-												<TooltipTrigger asChild>
-													<button
-														type="button"
-														aria-label={t({
-															message: "Settings",
-														})}
-														onClick={() =>
-															navigate({ to: "/settings/account" })
-														}
-														className={cn(
-															"flex size-8 shrink-0 items-center justify-center rounded-md transition-colors",
-															isSettingsOpen
-																? "bg-fill-selected text-muted-foreground"
-																: "text-muted-foreground hover:bg-fill-hover",
-														)}
-													>
-														<HiOutlineCog6Tooth className="size-3.5" />
-													</button>
-												</TooltipTrigger>
-												<TooltipContent side={isCollapsed ? "right" : "top"}>
-													{settingsHotkey !== "Unassigned"
-														? t({
-																message: `Settings (${settingsHotkey})`,
-															})
-														: t({
-																message: "Settings",
-															})}
-												</TooltipContent>
-											</Tooltip>
-										</div>
+										{footer}
 									</div>
 								)}
 							</DashboardSidebarDndProvider>

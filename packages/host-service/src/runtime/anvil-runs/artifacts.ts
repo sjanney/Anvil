@@ -1,7 +1,11 @@
 import { constants } from "node:fs";
-import { open, readdir } from "node:fs/promises";
+import { lstat, open, readdir } from "node:fs/promises";
 import { join } from "node:path";
-import { runMetricsSchema } from "@anvil/core";
+import {
+	type RunCheckpoint,
+	type RunMetricSample,
+	runMetricsSchema,
+} from "@anvil/core";
 
 const MAX_METRICS_BYTES = 64 * 1024;
 
@@ -42,5 +46,88 @@ async function readMetrics(file: string) {
 		}
 	} catch {
 		return null;
+	}
+}
+
+const HISTORY_BYTES = 256 * 1024;
+const MAX_SAMPLES = 600;
+
+export async function readRunProgress(directory: string) {
+	const [samples, checkpoints] = await Promise.all([
+		readMetricHistory(join(directory, "metrics.jsonl")),
+		readCheckpointDetails(join(directory, "checkpoints")),
+	]);
+	return { samples, checkpoints };
+}
+
+async function readMetricHistory(file: string): Promise<RunMetricSample[]> {
+	try {
+		const handle = await open(
+			file,
+			constants.O_RDONLY | constants.O_NOFOLLOW | constants.O_NONBLOCK,
+		);
+		try {
+			const stat = await handle.stat();
+			if (!stat.isFile()) return [];
+			const length = Math.min(stat.size, HISTORY_BYTES);
+			const offset = stat.size - length;
+			const buffer = Buffer.alloc(length);
+			const { bytesRead } = await handle.read(buffer, 0, length, offset);
+			const lines = buffer.toString("utf8", 0, bytesRead).split("\n");
+			// The trainer may still be writing the last line, and a tail can start mid-line.
+			lines.pop();
+			if (offset > 0) lines.shift();
+			const byStep = new Map<number, RunMetricSample>();
+			for (const line of lines) {
+				const sample = parseMetricSample(line);
+				if (sample) byStep.set(sample.step, sample);
+			}
+			return [...byStep.values()]
+				.sort((a, b) => a.step - b.step)
+				.slice(-MAX_SAMPLES);
+		} finally {
+			await handle.close();
+		}
+	} catch {
+		return [];
+	}
+}
+
+function parseMetricSample(line: string): RunMetricSample | null {
+	try {
+		const parsed = runMetricsSchema.safeParse(JSON.parse(line));
+		if (!parsed.success) return null;
+		const { step, ...values } = parsed.data;
+		if (step === undefined || !Number.isSafeInteger(step) || step < 0)
+			return null;
+		return { step, values };
+	} catch {
+		return null;
+	}
+}
+
+async function readCheckpointDetails(
+	directory: string,
+): Promise<RunCheckpoint[]> {
+	try {
+		if (!(await lstat(directory)).isDirectory()) return [];
+		const names = await readdir(directory);
+		const results = await Promise.all(
+			names
+				.sort()
+				.slice(0, 100)
+				.map(async (name) => {
+					const info = await lstat(join(directory, name)).catch(() => null);
+					if (!info || (!info.isFile() && !info.isDirectory())) return null;
+					return {
+						name,
+						updatedAt: info.mtimeMs,
+						sizeBytes: info.isFile() ? info.size : null,
+					};
+				}),
+		);
+		return results.filter((checkpoint) => checkpoint !== null);
+	} catch {
+		return [];
 	}
 }

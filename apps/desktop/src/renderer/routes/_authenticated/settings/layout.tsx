@@ -214,7 +214,7 @@ function SettingsLayout() {
 						{usesFullWidthContent ? (
 							<Outlet />
 						) : (
-							<div className="mx-auto max-w-4xl">
+							<div className="mx-auto max-w-5xl">
 								<Outlet />
 							</div>
 						)}

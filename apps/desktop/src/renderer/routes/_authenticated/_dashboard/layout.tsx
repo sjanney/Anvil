@@ -6,6 +6,7 @@ import { useMatchRoute } from "renderer/hooks/useMatchRoute";
 import { useParadevShell } from "renderer/hooks/useParadevShell";
 import { useQuickCreateWorkspace } from "renderer/hooks/useQuickCreateWorkspace";
 import { useHotkey } from "renderer/hotkeys";
+import { useAnvilDemoStore } from "renderer/lib/anvil-demo/store";
 import { DashboardSidebar } from "renderer/routes/_authenticated/_dashboard/components/DashboardSidebar";
 import { DashboardSidebarPortsProvider } from "renderer/routes/_authenticated/_dashboard/components/DashboardSidebar/providers/DashboardSidebarPortsProvider";
 import { PortForwardsProvider } from "renderer/routes/_authenticated/_dashboard/components/DashboardSidebar/providers/PortForwardsProvider";
@@ -42,6 +43,7 @@ export const Route = createFileRoute("/_authenticated/_dashboard")({
 const browserPaneHold = browserRuntimeRegistry.createHold();
 
 function DashboardLayout() {
+	const isDemo = useAnvilDemoStore((state) => state.demo !== null);
 	const navigate = useNavigate();
 
 	const isParadevShell = useParadevShell();
@@ -113,14 +115,18 @@ function DashboardLayout() {
 	);
 
 	// Global hotkeys for dashboard
-	useHotkey("OPEN_SETTINGS", () => navigate({ to: "/settings/account" }));
+	useHotkey("OPEN_SETTINGS", () =>
+		navigate({ to: isDemo ? "/settings/behavior" : "/settings/account" }),
+	);
 	useHotkey("SHOW_HOTKEYS", () => navigate({ to: "/settings/keyboard" }), {
 		ignoreEventWhen: (e) => e.defaultPrevented,
 	});
 	useHotkey("TOGGLE_WORKSPACE_SIDEBAR", toggleWorkspaceSidebarCollapsed);
 	useHotkey("NEW_WORKSPACE", () => openNewWorkspaceInViewedProject());
-	useHotkey("QUICK_CREATE_WORKSPACE", () =>
-		quickCreateWorkspace(currentWorkspace?.projectId ?? null),
+	useHotkey(
+		"QUICK_CREATE_WORKSPACE",
+		() => quickCreateWorkspace(currentWorkspace?.projectId ?? null),
+		{ enabled: !isDemo },
 	);
 
 	useHotkey(
@@ -187,12 +193,13 @@ function DashboardLayout() {
 							<div className="flex h-full w-full flex-col overflow-hidden bg-shell-frame">
 								<TitleBar />
 								<div className="flex min-h-0 flex-1">
-									<NavigationRail />
+									{/* ANVIL: labeled navigation lives inside the expanded sidebar. */}
+									{isWorkspaceSidebarCollapsed && <NavigationRail />}
 									<WorkspaceSidebarPanel
 										collapsedWidth={0}
 										slides
 										hold={browserPaneHold}
-										className="mb-1.5 h-auto self-stretch rounded-l-[10px] border-y border-l border-r-0 bg-sidebar [--sidebar:var(--shell-sidebar)]"
+										className="h-auto self-stretch bg-sidebar [--sidebar:var(--shell-sidebar)]"
 									>
 										<DashboardSidebar />
 									</WorkspaceSidebarPanel>

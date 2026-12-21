@@ -1,4 +1,5 @@
 import { useLingui } from "@lingui/react/macro";
+import { acpHarnessForPreset } from "@superset/chat/core";
 import { draftText } from "@superset/chat-ui/PromptInput";
 import { errorMessage } from "@superset/i18n/errors";
 import { isCloudUsageRefusal } from "@superset/shared/billing";
@@ -29,6 +30,7 @@ interface Overrides {
 	ignoreDraft?: boolean;
 	cloudAgent?: WorkspaceCreateAgent;
 	fromOnboarding?: boolean;
+	preferChat?: boolean;
 }
 
 /**
@@ -313,7 +315,10 @@ export function useSubmitWorkspace(
 				: null;
 
 			const openAsChat =
-				wantAgent && (await resolveOpenAsChat(selectedPresetId));
+				wantAgent &&
+				(overrides?.preferChat
+					? !!acpHarnessForPreset(selectedPresetId)
+					: await resolveOpenAsChat(selectedPresetId));
 			const agents = wantAgent
 				? [
 						{

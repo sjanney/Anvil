@@ -20,8 +20,8 @@ describe("sanitizeSidebarLaneOrder", () => {
 	test("falls back to the default order for a value that is not a list", () => {
 		expect(sanitizeSidebarLaneOrder(undefined)).toEqual([
 			"pinned",
-			"workspaces",
 			"sessions",
+			"workspaces",
 		]);
 	});
 });

@@ -1,216 +1,142 @@
-import { runSpecSchema } from "@anvil/core";
-import { Trans, useLingui } from "@lingui/react/macro";
+import { useLingui } from "@lingui/react/macro";
 import { errorMessage } from "@superset/i18n/errors";
-import { Button } from "@superset/ui/button";
-import { Textarea } from "@superset/ui/textarea";
-import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
-import { createFileRoute } from "@tanstack/react-router";
-import { type FormEvent, useState } from "react";
-import { getHostServiceClientByUrl } from "renderer/lib/host-service-client";
-import { useLocalHostService } from "renderer/routes/_authenticated/providers/LocalHostServiceProvider";
-import { RunDetails } from "./components/RunDetails";
+import { toast } from "@superset/ui/sonner";
+import { createFileRoute, useNavigate } from "@tanstack/react-router";
+import { useState } from "react";
+import { useNow } from "renderer/hooks/useNow";
+import { useOpenNewSession } from "renderer/hooks/useOpenNewWorkspace";
+import { useFolderFirstImport } from "renderer/routes/_authenticated/_dashboard/components/AddRepositoryModals/hooks/useFolderFirstImport";
+import { useNewWorkspaceDraftStore } from "renderer/stores/new-workspace-draft";
+import { AnvilRunProposalCard } from "../components/AnvilRunProposalCard";
+import { NewRunDialog } from "./components/NewRunDialog";
+import { TrainingRunsView } from "./components/TrainingRunsView";
+import { TrainingWorkspace } from "./components/TrainingWorkspace";
+import { TRAINING_AGENT_PROMPT } from "./constants";
+import { useTrainingRuns } from "./hooks/useTrainingRuns";
+
+const CLOCK_TICK_MS = 30_000;
 
 export const Route = createFileRoute("/_authenticated/_dashboard/training/")({
+	validateSearch: (
+		search: Record<string, unknown>,
+	): { newRun?: true; status?: "active"; projectId?: string } => ({
+		newRun: search.newRun === true ? true : undefined,
+		status: search.status === "active" ? "active" : undefined,
+		projectId:
+			typeof search.projectId === "string" ? search.projectId : undefined,
+	}),
 	component: TrainingPage,
 });
 
-const exampleSpec = JSON.stringify(
-	{
-		version: 1,
-		name: "Linear regression",
-		command: "python3",
-		args: ["-u", "train.py"],
-	},
-	null,
-	2,
-);
-
 function TrainingPage() {
+	const navigate = useNavigate();
 	const { t } = useLingui();
-	const { activeHostUrl } = useLocalHostService();
-	const client = activeHostUrl
-		? getHostServiceClientByUrl(activeHostUrl)
-		: null;
-	const cache = useQueryClient();
-	const key = ["anvil-training", activeHostUrl];
-	const [projectId, setProjectId] = useState("");
-	const [spec, setSpec] = useState("");
-	const [selected, setSelected] = useState<string>();
-	const [invalid, setInvalid] = useState(false);
-	const projects = useQuery({
-		queryKey: [...key, "projects"],
-		queryFn: () => client?.project.list.query() ?? Promise.resolve([]),
-		enabled: !!client,
-	});
-	const runs = useQuery({
-		queryKey: [...key, "list"],
-		queryFn: () => client?.anvilRuns.list.query() ?? Promise.resolve([]),
-		enabled: !!client,
-		refetchInterval: (query) => (query.state.status === "error" ? false : 3000),
-		retry: false,
-	});
-	const activeProject =
-		projectId ||
-		(projects.data?.length === 1 ? projects.data[0]?.id : undefined);
-	const runId = selected ?? runs.data?.[0]?.id;
-	const details = useQuery({
-		queryKey: [...key, "run", runId],
-		queryFn: async () =>
-			client && runId ? client.anvilRuns.get.query({ id: runId }) : null,
-		enabled: !!client && !!runId,
-		retry: false,
-		refetchInterval: (query) => {
-			const status = query.state.data?.status;
-			return status === "queued" ||
-				status === "running" ||
-				status === "canceling"
-				? 1000
-				: false;
-		},
-	});
-	const launch = useMutation({
-		mutationFn: (
-			input: Parameters<
-				NonNullable<typeof client>["anvilRuns"]["launch"]["mutate"]
-			>[0],
-		) => {
-			if (!client) throw new Error(t`Unavailable`);
-			return client.anvilRuns.launch.mutate(input);
-		},
-		onSuccess: (run) => {
-			if (run) setSelected(run.id);
-			void cache.invalidateQueries({ queryKey: key });
-		},
-	});
-	const cancel = useMutation({
-		mutationFn: (id: string) =>
-			client?.anvilRuns.cancel.mutate({ id }) ?? Promise.resolve(null),
-		onSuccess: () => cache.invalidateQueries({ queryKey: key }),
-	});
-	function submit(event: FormEvent<HTMLFormElement>) {
-		event.preventDefault();
-		try {
-			const parsed = runSpecSchema.parse(JSON.parse(spec));
-			setInvalid(false);
-			launch.mutate({
-				id: crypto.randomUUID(),
-				projectId: activeProject ?? "",
-				spec: parsed,
+	const { newRun, status, projectId } = Route.useSearch();
+	const [manualNewRun, setNewRunOpen] = useState(false);
+	const isNewRunOpen = manualNewRun || newRun === true;
+	const closeNewRun = () => {
+		setNewRunOpen(false);
+		if (newRun)
+			void navigate({
+				to: "/training",
+				search: { status, projectId },
+				replace: true,
 			});
-		} catch {
-			setInvalid(true);
-		}
-	}
+	};
+	const {
+		runs,
+		proposals,
+		projects,
+		refreshProjects,
+		isLoading,
+		error,
+		refetch,
+		launch,
+		compute,
+		computeUnavailable,
+	} = useTrainingRuns(isNewRunOpen, true);
+	const folderImport = useFolderFirstImport({
+		onError: (message) => toast.error(t`Import failed: ${message}`),
+	});
+	const openNewSession = useOpenNewSession();
+	const now = useNow(CLOCK_TICK_MS);
+	const projectNames = new Map(projects.map(({ id, name }) => [id, name]));
 
-	const error =
-		runs.error ??
-		projects.error ??
-		details.error ??
-		launch.error ??
-		cancel.error;
+	const openRun = (runId: string) =>
+		navigate({ to: "/training/$runId", params: { runId } });
+	const askAgent = (prompt: string = TRAINING_AGENT_PROMPT) => {
+		closeNewRun();
+		const draft = useNewWorkspaceDraftStore.getState();
+		draft.resetDraft();
+		draft.updateDraft({ promptDraft: [{ type: "text", text: prompt }] });
+		openNewSession();
+	};
+
 	return (
-		<main className="h-full overflow-auto bg-background p-6">
-			<div className="mx-auto max-w-5xl space-y-5">
-				<h1 className="text-xl font-semibold">
-					<Trans>Training runs</Trans>
-				</h1>
-				{error && (
-					<p role="alert" className="text-sm text-destructive">
-						{errorMessage(error)}
-					</p>
-				)}
-				<div className="grid gap-5 lg:grid-cols-[minmax(16rem,1fr)_minmax(0,2fr)]">
-					<div className="space-y-4">
-						<form onSubmit={submit} className="space-y-3 rounded-lg border p-4">
-							<label className="block space-y-1 text-sm">
-								<span>
-									<Trans>Project</Trans>
-								</span>
-								<select
-									className="block w-full rounded border bg-background px-2 py-1.5"
-									value={activeProject ?? ""}
-									onChange={(event) => setProjectId(event.target.value)}
-								>
-									<option value="">
-										<Trans>Select a project</Trans>
-									</option>
-									{projects.data?.map((project) => (
-										<option key={project.id} value={project.id}>
-											{project.name}
-										</option>
-									))}
-								</select>
-							</label>
-							<label
-								htmlFor="anvil-run-spec"
-								className="block space-y-1 text-sm"
-							>
-								<span>
-									<Trans>Run spec</Trans>
-								</span>
-								<Textarea
-									id="anvil-run-spec"
-									className="min-h-40 font-mono text-xs"
-									aria-invalid={invalid}
-									value={spec}
-									placeholder={exampleSpec}
-									onChange={(event) => {
-										setSpec(event.target.value);
-										setInvalid(false);
-									}}
+		<TrainingWorkspace>
+			<TrainingRunsView
+				key={`${status ?? "all"}:${projectId ?? ""}`}
+				initialFilter={status}
+				initialProjectId={projectId}
+				proposals={
+					proposals.length > 0 && (
+						<section className="grid min-w-0 gap-3 @min-[860px]:grid-cols-2">
+							{proposals.map((proposal) => (
+								<AnvilRunProposalCard
+									key={proposal.id}
+									proposalId={proposal.id}
+									projectName={projectNames.get(proposal.projectId)}
+									showRun={false}
 								/>
-							</label>
-							{invalid && (
-								<p role="alert" className="text-sm text-destructive">
-									<Trans>Invalid run spec</Trans>
-								</p>
-							)}
-							<Button
-								type="submit"
-								disabled={
-									!client ||
-									runs.isError ||
-									!activeProject ||
-									!spec ||
-									launch.isPending
-								}
-							>
-								<Trans>Run</Trans>
-							</Button>
-						</form>
-						{runs.data?.length === 0 && (
-							<p className="text-sm text-muted-foreground">
-								<Trans>No runs yet</Trans>
-							</p>
-						)}
-						<ul className="space-y-1">
-							{runs.data?.map((run) => (
-								<li key={run.id}>
-									<Button
-										className="w-full justify-start"
-										variant={run.id === runId ? "secondary" : "ghost"}
-										onClick={() => setSelected(run.id)}
-									>
-										<span className="truncate">{run.spec.name}</span>
-									</Button>
-								</li>
 							))}
-						</ul>
-					</div>
-					{details.data && (
-						<RunDetails
-							name={details.data.spec.name}
-							status={details.data.status}
-							logTail={details.data.logTail}
-							logTruncated={details.data.logTruncated}
-							artifacts={details.data.artifacts}
-							onCancel={() => {
-								if (runId && !cancel.isPending) cancel.mutate(runId);
-							}}
-						/>
-					)}
-				</div>
-			</div>
-		</main>
+						</section>
+					)
+				}
+				runs={runs}
+				projectNames={projectNames}
+				now={now.getTime()}
+				isLoading={isLoading}
+				errorMessage={error ? errorMessage(error) : null}
+				onRetry={refetch}
+				onOpenRun={openRun}
+				onNewRun={() => {
+					launch.reset();
+					setNewRunOpen(true);
+				}}
+				onAskAgent={askAgent}
+				onCompare={(runIds) =>
+					navigate({
+						to: "/training/compare",
+						search: { runs: runIds.join(",") },
+					})
+				}
+			/>
+			{isNewRunOpen && (
+				<NewRunDialog
+					open={isNewRunOpen}
+					onOpenChange={(open) => {
+						if (open) setNewRunOpen(true);
+						else closeNewRun();
+					}}
+					projects={projects}
+					compute={compute}
+					guidedAvailable={!computeUnavailable}
+					isLaunching={launch.isPending}
+					launchError={launch.error ? errorMessage(launch.error) : null}
+					onLaunch={(input) =>
+						launch.mutate(input, {
+							onSuccess: (run) => {
+								setNewRunOpen(false);
+								if (run) openRun(run.id);
+							},
+						})
+					}
+					onAskAgent={() => askAgent()}
+					onAddProject={async () => {
+						if (await folderImport.start()) refreshProjects();
+					}}
+				/>
+			)}
+		</TrainingWorkspace>
 	);
 }

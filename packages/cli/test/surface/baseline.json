@@ -3382,6 +3382,61 @@
 			],
 			"args": []
 		},
+		"run propose": {
+			"runnable": true,
+			"sandbox": false,
+			"options": [
+				{
+					"name": "data-dir",
+					"aliases": [],
+					"type": "string",
+					"required": false
+				},
+				{
+					"name": "project",
+					"aliases": [],
+					"type": "string",
+					"required": false
+				}
+			],
+			"args": [
+				{
+					"name": "spec",
+					"required": true
+				}
+			]
+		},
+		"run starter": {
+			"runnable": true,
+			"sandbox": false,
+			"options": [
+				{
+					"name": "data-dir",
+					"aliases": [],
+					"type": "string",
+					"required": false
+				},
+				{
+					"name": "name",
+					"aliases": [],
+					"type": "string",
+					"required": false
+				},
+				{
+					"name": "project",
+					"aliases": [],
+					"type": "string",
+					"required": false
+				},
+				{
+					"name": "review",
+					"aliases": [],
+					"type": "boolean",
+					"required": false
+				}
+			],
+			"args": []
+		},
 		"schema": {
 			"runnable": true,
 			"options": [],

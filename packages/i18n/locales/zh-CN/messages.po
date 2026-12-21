@@ -588,6 +588,10 @@ msgid "{0} Running"
 msgstr "{0}项运行中"
 
 #. placeholder {0}: selected.length
+msgid "{0} runs selected"
+msgstr "已选择 {0} 次运行"
+
+#. placeholder {0}: selected.length
 msgid "{0} selected"
 msgstr "已选择 {0} 个"
 
@@ -849,6 +853,9 @@ msgstr "30 天内 {calls} 次调用"
 
 msgid "{changedCount, plural, one {Changes · # file} other {Changes · # files}}"
 msgstr "{changedCount, plural, one {更改 · # 个文件} other {更改 · # 个文件}}"
+
+msgid "{checkpointCount} checkpoints saved"
+msgstr "已保存 {checkpointCount} 个检查点"
 
 msgid "{closedCount, plural, one {Closed # port} other {Closed # ports}}"
 msgstr "{closedCount, plural, one {已关闭#个端口} other {已关闭#个端口}}"
@@ -1151,6 +1158,9 @@ msgstr "{hiddenCount, plural, one {再显示#个栈帧} other {再显示#个栈�
 
 msgid "{hiddenLabel} more. Type to narrow the list."
 msgstr "还有 {hiddenLabel} 个。输入以缩小列表范围。"
+
+msgid "{hiddenMetrics} more metrics"
+msgstr "还有 {hiddenMetrics} 项指标"
 
 msgid "{hostName} is offline"
 msgstr "{hostName}已离线"
@@ -1820,6 +1830,9 @@ msgstr "$0"
 msgid "$11.5M seed led by Union Square Ventures"
 msgstr "由 Union Square Ventures 领投的 1150 万美元种子轮"
 
+msgid "1 checkpoint saved"
+msgstr "已保存 1 个检查点"
+
 msgid "1 cookie · Forget this site"
 msgstr "1个cookie · 忘记此站点"
 
@@ -2162,6 +2175,10 @@ msgctxt "presence"
 msgid "Active"
 msgstr "活跃"
 
+msgctxt "training runs"
+msgid "Active"
+msgstr "活动中"
+
 msgid "active {lastActive}"
 msgstr "{lastActive}活跃"
 
@@ -2278,6 +2295,9 @@ msgstr "添加智能体"
 msgid "Add an environment in Settings before creating a cloud workspace"
 msgstr "创建云端工作区前，请先在设置中添加一个环境"
 
+msgid "Add an evaluation for my model…"
+msgstr "为我的模型添加评估…"
+
 msgid "Add Another"
 msgstr "再添加一个"
 
@@ -2310,6 +2330,9 @@ msgstr "添加描述..."
 
 msgid "Add environment variables"
 msgstr "添加环境变量"
+
+msgid "Add example"
+msgstr "添加示例"
 
 msgid "Add extension"
 msgstr "添加扩展程序"
@@ -2369,6 +2392,9 @@ msgstr "添加端口"
 msgid "Add project"
 msgstr "添加项目"
 
+msgid "Add project folder"
+msgstr "添加项目文件夹"
+
 msgid "Add Project from Folder"
 msgstr "从文件夹添加项目"
 
@@ -2407,9 +2433,6 @@ msgstr "添加团队成员..."
 
 msgid "Add terminal"
 msgstr "添加终端"
-
-msgid "Add tests for the riskiest untested code…"
-msgstr "给风险最高又没测试的代码补上测试…"
 
 msgid "Add tests where they're missing"
 msgstr "给缺测试的地方补测试"
@@ -2711,6 +2734,9 @@ msgstr "别名："
 msgid "aliases: {0}"
 msgstr "别名：{0}"
 
+msgid "Align with preference data"
+msgstr "使用偏好数据对齐模型"
+
 msgid "Alive"
 msgstr "运行中"
 
@@ -2718,6 +2744,10 @@ msgid "All"
 msgstr "全部"
 
 msgctxt "log scope"
+msgid "All"
+msgstr "全部"
+
+msgctxt "training runs"
 msgid "All"
 msgstr "全部"
 
@@ -3419,6 +3449,15 @@ msgstr "让 {0} 重新开始"
 msgid "Ask a member to add you to this channel"
 msgstr "请让成员将你加入此频道"
 
+msgid "Ask agent"
+msgstr "询问智能体"
+
+msgid "Ask agent to fix"
+msgstr "请智能体修复"
+
+msgid "Ask agent which is better"
+msgstr "询问智能体哪次运行更好"
+
 msgid "Ask an agent for a design doc or a report. It builds the page and publishes it."
 msgstr "让智能体写一份设计文档或报告。它会生成页面并发布。"
 
@@ -3433,6 +3472,9 @@ msgstr "请求批准"
 
 msgid "Ask for this to be removed"
 msgstr "请求移除"
+
+msgid "Ask the agent instead"
+msgstr "改为请智能体处理"
 
 msgid "Ask the agent, @mention files, run /commands"
 msgstr "向智能体提问，用 @ 提及文件，运行 /命令"
@@ -3836,6 +3878,9 @@ msgstr "此主机上新建worktree工作区的基准目录。"
 msgid "Base directory for new worktrees on {selectedHostName}."
 msgstr "{selectedHostName}上新建worktree的基准目录。"
 
+msgid "Base model"
+msgstr "基础模型"
+
 #. placeholder {0}: linkedPR.prNumber
 msgid "based off PR #{0}"
 msgstr "基于PR #{0}"
@@ -3862,6 +3907,9 @@ msgstr "落后main ?个提交，需要变基"
 
 msgid "Being built right now."
 msgstr "正在构建中。"
+
+msgid "Best"
+msgstr "最佳"
 
 msgid "Beyond: F5 is not a near-term claim"
 msgstr "再往后：F5不是近期的主张"
@@ -4063,6 +4111,9 @@ msgstr "自带订阅"
 msgid "Bringing over your v1 projects"
 msgstr "正在迁移你的 v1 项目"
 
+msgid "Browse"
+msgstr "浏览"
+
 msgid "Browse and install skills, MCP servers, and agent configs shared by the community."
 msgstr "浏览并安装社区共享的技能、MCP服务器和智能体配置。"
 
@@ -4071,6 +4122,12 @@ msgstr "浏览 Dev…"
 
 msgid "Browse for directory"
 msgstr "浏览目录"
+
+msgid "Browse models"
+msgstr "浏览模型"
+
+msgid "Browse models and datasets on Hugging Face and download them to this machine."
+msgstr "在 Hugging Face 上浏览模型和数据集，并下载到这台电脑。"
 
 msgid "Browse Paradev theme files shared by the community, including GitHub Dark Colorblind, Catppuccin, Ember, and One Dark Pro. Preview each palette."
 msgstr "浏览社区共享的 Paradev 主题文件，包括 GitHub Dark Colorblind、Catppuccin、Ember 和 One Dark Pro。可预览每个配色。"
@@ -4364,6 +4421,9 @@ msgstr "取消方案"
 msgid "Cancel reply"
 msgstr "取消回复"
 
+msgid "Cancel run"
+msgstr "取消运行"
+
 msgid "Cancel the automatic resume"
 msgstr "取消自动继续"
 
@@ -4374,6 +4434,11 @@ msgctxt "project state"
 msgid "Canceled"
 msgstr "已取消"
 
+msgctxt "training run status"
+msgid "Canceled"
+msgstr "已取消"
+
+msgctxt "training run status"
 msgid "Canceling"
 msgstr "正在取消"
 
@@ -4638,6 +4703,9 @@ msgstr "检查更新..."
 msgid "Check in on your agents from anywhere with our mobile app. Start work on your computer, cloud or remote machine. Comes with native PR, diff, and page viewer."
 msgstr "用我们的移动应用随时随地查看智能体。在你的电脑、云端或远程机器上开始工作。内置原生的 PR、diff 和页面查看器。"
 
+msgid "Check my setup"
+msgstr "检查我的配置"
+
 msgid "Check on agents and review their work from iPhone, iPad, or Android."
 msgstr "在 iPhone、iPad 或 Android 上查看智能体并审查它们的工作。"
 
@@ -4652,6 +4720,9 @@ msgstr "检查资源"
 
 msgid "Check Resources"
 msgstr "查看资源"
+
+msgid "Check this machine for training"
+msgstr "检查此计算机能否训练模型"
 
 msgid "Check your access under Settings > Security on that device."
 msgstr "请在该设备的“设置 > 安全”中检查你的访问权限。"
@@ -4779,6 +4850,9 @@ msgstr "选择文件夹"
 msgid "Choose a parent directory"
 msgstr "选择父目录"
 
+msgid "Choose a project and review the run before adding it to the local queue."
+msgstr "选择项目并检查运行设置，然后将其加入本地队列。"
+
 msgid "Choose a project from GitHub issues before opening an issue."
 msgstr "打开议题前，请先在GitHub议题中选择一个项目。"
 
@@ -4862,9 +4936,6 @@ msgstr "Claude Code、Codex、Cursor、OpenCode、Grok Build、Antigravity、Kir
 
 msgid "Claude is now running in workspace component-showcase."
 msgstr "Claude已在工作区component-showcase中运行。"
-
-msgid "Clean up stale TODOs…"
-msgstr "清理过期的TODO…"
 
 msgid "Clear"
 msgstr "透明"
@@ -5508,6 +5579,9 @@ msgstr "公司邮箱"
 msgid "Compare"
 msgstr "对比"
 
+msgid "Compare my last two runs…"
+msgstr "比较最近两次运行…"
+
 msgid "Compare Paradev | AI Coding Comparisons and Guides"
 msgstr "Paradev 对比 | AI 编码对比与指南"
 
@@ -5517,12 +5591,18 @@ msgstr "将 Paradev 与 Cursor、Claude Code、Codex、Windsurf、Devin、GitHub
 msgid "Compare plans"
 msgstr "方案对比"
 
+msgid "Compare runs"
+msgstr "比较运行"
+
 msgid "Compared against the default style"
 msgstr "与默认样式做了对比"
 
 msgctxt "compare page type"
 msgid "Comparison"
 msgstr "对比"
+
+msgid "Comparison model"
+msgstr "对比模型"
 
 msgid "complete"
 msgstr "已结束"
@@ -5540,11 +5620,22 @@ msgctxt "project state"
 msgid "Completed"
 msgstr "已完成"
 
+msgctxt "training run status"
+msgid "Completed"
+msgstr "已完成"
+
+msgctxt "training runs"
+msgid "Completed"
+msgstr "已完成"
+
 msgid "component-showcase"
 msgstr "component-showcase"
 
 msgid "Composable form layout — pairs with @superset/ui/form for react-hook-form"
 msgstr "可组合的表单布局——搭配@superset/ui/form用于react-hook-form"
+
+msgid "Compute"
+msgstr "计算资源"
 
 msgid "Conductor chat history. Export it in Conductor under Settings → Account"
 msgstr "Conductor 聊天记录。请在 Conductor 的 Settings → Account 中导出"
@@ -6699,6 +6790,9 @@ msgstr "无法加载这个 Dev。"
 msgid "Couldn't load this run's payload."
 msgstr "无法加载此次运行的负载。"
 
+msgid "Couldn't load training runs"
+msgstr "无法加载训练运行"
+
 msgid "Couldn't load your chats. Trying again…"
 msgstr "无法加载你的聊天。正在重试…"
 
@@ -7409,6 +7503,12 @@ msgstr "数据与 API"
 msgid "Data display"
 msgstr "数据展示"
 
+msgid "Dataset"
+msgstr "数据集"
+
+msgid "Datasets"
+msgstr "数据集"
+
 msgid "Date"
 msgstr "日期"
 
@@ -7782,6 +7882,9 @@ msgstr "正在删除..."
 msgid "Deleting…"
 msgstr "正在删除…"
 
+msgid "Demo mode"
+msgstr "演示模式"
+
 msgid "Demote yourself?"
 msgstr "降低自己的角色？"
 
@@ -7895,6 +7998,9 @@ msgstr "开发者"
 
 msgid "Development build"
 msgstr "开发版本"
+
+msgid "Device"
+msgstr "设备"
 
 msgid "Device: {selectedLabel}"
 msgstr "设备：{selectedLabel}"
@@ -8136,9 +8242,6 @@ msgstr "显示移动端侧边栏。"
 
 msgid "Do anything"
 msgstr "做任何事"
-
-msgid "Do anything in Paradev"
-msgstr "在 Paradev 中做任何事"
 
 msgid "Do I need my own coding agent subscriptions?"
 msgstr "我需要自备编码智能体的订阅吗？"
@@ -8450,9 +8553,6 @@ msgstr "每个界面都有各自的排版设置。更改会立即体现在实时
 msgid "Each workspace gets its own cloud machine and keeps working when your laptop is closed. Check in from your desktop or phone."
 msgstr "每个工作区都有独立的云端机器，笔记本合上也能继续工作。可在桌面端或手机上查看进度。"
 
-msgid "Earlier log output was truncated."
-msgstr "较早的日志输出已截断。"
-
 msgid "Early 2024"
 msgstr "2024年初"
 
@@ -8691,6 +8791,9 @@ msgstr "请输入 {minimum} 至 {maximum} 之间的金额。"
 msgid "Enter new value"
 msgstr "输入新值"
 
+msgid "Enter one argument per line."
+msgstr "每行输入一个参数。"
+
 msgid "Enter this code on the ChatGPT sign-in page:"
 msgstr "在 ChatGPT 登录页面输入此代码："
 
@@ -8753,6 +8856,9 @@ msgstr "esc退出"
 
 msgid "estimated cost"
 msgstr "预计费用"
+
+msgid "Evals"
+msgstr "评估"
 
 msgid "Event log"
 msgstr "事件日志"
@@ -8884,6 +8990,9 @@ msgstr "旧路径下已有的worktree将被孤立。你可以通过worktree流�
 msgid "exit {0}"
 msgstr "退出码{0}"
 
+msgid "Exit code"
+msgstr "退出代码"
+
 msgid "Exit design mode"
 msgstr "退出设计模式"
 
@@ -8898,6 +9007,10 @@ msgstr "退出全屏"
 
 msgid "Exited"
 msgstr "已退出"
+
+#. placeholder {0}: run.exitCode
+msgid "Exited with code {0}"
+msgstr "已退出，代码为 {0}"
 
 msgid "Expand"
 msgstr "展开"
@@ -8936,6 +9049,9 @@ msgstr "展开语音"
 msgid "Expand workspace"
 msgstr "展开工作区"
 
+msgid "Expected answer"
+msgstr "预期回答"
+
 msgid "Experimental"
 msgstr "实验功能"
 
@@ -8945,8 +9061,8 @@ msgstr "在你自己的云服务商上运行的实验性云虚拟机"
 msgid "Expired"
 msgstr "已过期"
 
-msgid "Explain how this repository works…"
-msgstr "讲讲这个仓库是怎么运作的…"
+msgid "Explain how training works in this repository"
+msgstr "解释此仓库中的训练流程"
 
 msgid "Explain to me how this repository works"
 msgstr "讲讲这个仓库是怎么运作的"
@@ -9037,6 +9153,14 @@ msgstr "失败"
 msgctxt "tool call status"
 msgid "Failed"
 msgstr "失败"
+
+msgctxt "training run status"
+msgid "Failed"
+msgstr "失败"
+
+msgctxt "training runs"
+msgid "Failed or stopped"
+msgstr "失败或已停止"
 
 msgid "Failed runs <0>· 7d</0>"
 msgstr "失败运行 <0>· 7天</0>"
@@ -9510,6 +9634,9 @@ msgstr "收藏"
 msgid "Feature"
 msgstr "功能"
 
+msgid "Feature extraction"
+msgstr "特征提取"
+
 msgid "Featured"
 msgstr "精选"
 
@@ -9666,9 +9793,6 @@ msgstr "查找"
 msgid "Find a person…"
 msgstr "查找成员…"
 
-msgid "Find a small bug and fix it…"
-msgstr "找一个小bug并修好它…"
-
 msgid "Find a team…"
 msgstr "查找团队…"
 
@@ -9699,8 +9823,23 @@ msgstr "在此聊天中查找"
 msgid "Find is not available for this page"
 msgstr "此页面无法使用查找"
 
+msgid "Find out why my last run failed"
+msgstr "找出上次运行失败的原因"
+
+msgid "Find out why my last run failed…"
+msgstr "找出上次运行失败的原因…"
+
 msgid "Finder"
 msgstr "Finder"
+
+msgid "Fine-tune a small model on my data…"
+msgstr "用我的数据微调小型模型…"
+
+msgid "Fine-tune a small model with LoRA"
+msgstr "用 LoRA 微调小型模型"
+
+msgid "Fine-tune with LoRA"
+msgstr "使用 LoRA 微调"
 
 msgid "Finish review"
 msgstr "完成审查"
@@ -9864,6 +10003,12 @@ msgstr "对于项目，请打开导入器进行关联。"
 msgid "For bug reports and feature requests, the fastest path is a GitHub issue at <0>{githubHandle}</0>. Our community lives on <1>Discord</1>, and we post updates on <2>X ({xHandle})</2> and <3>LinkedIn</3>."
 msgstr "报告bug和提需求，最快的方式是在<0>{githubHandle}</0>提一个GitHub议题。我们的社区在<1>Discord</1>，更新会发布在<2>X（{xHandle}）</2>和<3>LinkedIn</3>。"
 
+msgid "For example Qwen/Qwen3-0.6B"
+msgstr "例如 Qwen/Qwen3-0.6B"
+
+msgid "For example Support answers"
+msgstr "例如 支持回复"
+
 msgid "For groups"
 msgstr "适用于群组"
 
@@ -9996,6 +10141,9 @@ msgstr "免费版"
 
 msgid "Free credits"
 msgstr "免费额度"
+
+msgid "Free disk space"
+msgstr "可用磁盘空间"
 
 msgid "Free for everyone"
 msgstr "对所有人免费"
@@ -10370,6 +10518,14 @@ msgctxt "Paradev tool"
 msgid "Got workspace link"
 msgstr "已获取工作区链接"
 
+#. placeholder {0}: formatList(run.spec.gpuIds.map(String))
+msgctxt "which GPUs a training run uses"
+msgid "GPU {0}"
+msgstr "GPU {0}"
+
+msgid "GPUs"
+msgstr "GPU"
+
 msgid "Grant the OS permissions Paradev needs."
 msgstr "授予Paradev所需的系统权限。"
 
@@ -10423,6 +10579,9 @@ msgstr "访客 {number}"
 
 msgid "Guide"
 msgstr "指南"
+
+msgid "Guided setup"
+msgstr "引导式设置"
 
 msgid "Guides"
 msgstr "指南"
@@ -10869,6 +11028,9 @@ msgstr "违法内容"
 
 msgid "Image"
 msgstr "图片"
+
+msgid "Image and text to text"
+msgstr "图像和文本转文本"
 
 msgid "Image attachment"
 msgstr "图片附件"
@@ -11370,9 +11532,6 @@ msgstr "OAuth响应无效。请重试。"
 
 msgid "Invalid Request"
 msgstr "无效请求"
-
-msgid "Invalid run spec"
-msgstr "运行规格无效"
 
 msgid "Invalid state parameter. Please try again."
 msgstr "state参数无效。请重试。"
@@ -12078,6 +12237,9 @@ msgstr "Linear正在限制请求，请几分钟后重试。"
 
 msgid "Linear issues"
 msgstr "Linear议题"
+
+msgid "Linear regression"
+msgstr "线性回归"
 
 #. placeholder {0}: m.startLine
 #. placeholder {0}: metadata.startLine
@@ -12961,9 +13123,6 @@ msgstr "消息"
 msgid "Messages you send go to {name}."
 msgstr "你发送的消息将发给 {name}。"
 
-msgid "Metrics"
-msgstr "指标"
-
 msgid "Microphone"
 msgstr "麦克风"
 
@@ -13059,8 +13218,17 @@ msgstr "模型"
 msgid "Model"
 msgstr "模型"
 
+msgid "Model and dataset are optional and passed to your script as environment variables."
+msgstr "模型和数据集为可选项，将作为环境变量传给你的脚本。"
+
 msgid "Model context usage"
 msgstr "模型上下文用量"
+
+msgid "Model downloads require Python 3 and huggingface_hub."
+msgstr "下载模型需要 Python 3 和 huggingface_hub。"
+
+msgid "Model providers"
+msgstr "模型提供方"
 
 msgid "Model trends"
 msgstr "模型趋势"
@@ -13473,6 +13641,9 @@ msgstr "新建 Dev"
 msgid "New environment"
 msgstr "新建环境"
 
+msgid "New eval"
+msgstr "新建评估"
+
 msgid "New File"
 msgstr "新建文件"
 
@@ -13515,6 +13686,9 @@ msgstr "新建项目"
 msgid "New push to branch"
 msgstr "向分支推送了新提交"
 
+msgid "New run"
+msgstr "新建运行"
+
 msgid "New section"
 msgstr "新建分区"
 
@@ -13550,6 +13724,9 @@ msgstr "新建终端"
 
 msgid "New Terminal"
 msgstr "新建终端"
+
+msgid "New training run"
+msgstr "新建训练运行"
 
 msgid "New view"
 msgstr "新建视图"
@@ -13765,6 +13942,9 @@ msgstr "没有可显示的改动。"
 msgid "No chats found"
 msgstr "未找到聊天"
 
+msgid "No checkpoints yet. The run saves them in the checkpoints folder of its output folder."
+msgstr "暂无检查点。运行会将检查点保存到输出文件夹内的 checkpoints 子文件夹。"
+
 msgid "No checks"
 msgstr "无检查"
 
@@ -13824,6 +14004,9 @@ msgstr "未找到贡献者。"
 
 msgid "No credit card required."
 msgstr "无需信用卡。"
+
+msgid "No CUDA GPUs detected."
+msgstr "未检测到 CUDA GPU。"
 
 msgid "No days available"
 msgstr "没有可用的日期"
@@ -14015,6 +14198,9 @@ msgstr "没有匹配的页面"
 msgid "No matching pull requests"
 msgstr "没有匹配的拉取请求"
 
+msgid "No matching runs"
+msgstr "没有匹配的运行"
+
 msgid "No matching tasks"
 msgstr "没有匹配的任务"
 
@@ -14162,6 +14348,9 @@ msgstr "没有匹配的项目。"
 
 msgid "No projects on this host yet"
 msgstr "此主机上暂无项目"
+
+msgid "No projects on this machine yet."
+msgstr "此计算机上还没有项目。"
 
 msgid "No projects to link."
 msgstr "没有可关联的项目。"
@@ -14381,6 +14570,9 @@ msgstr "没有人因此改变审查方式。"
 
 msgid "None"
 msgstr "无"
+
+msgid "None of these runs wrote metrics.json yet."
+msgstr "这些运行均未写入 metrics.json。"
 
 msgid "None of this turn's files have changes here"
 msgstr "本轮的文件在此处都没有更改"
@@ -14872,6 +15064,9 @@ msgstr "只有主机所有者可以允许云端工作区访问它"
 msgid "Only the host owner can set its wake command"
 msgstr "只有主机所有者才能设置其唤醒命令"
 
+msgid "Only the latest output is kept."
+msgstr "仅保留最新输出。"
+
 msgid "Only the owner can change this"
 msgstr "只有所有者可以更改此设置"
 
@@ -15285,6 +15480,9 @@ msgstr "打开最近使用"
 msgid "Open roles"
 msgstr "空缺职位"
 
+msgid "Open run"
+msgstr "打开运行"
+
 msgid "Open settings"
 msgstr "打开设置"
 
@@ -15639,6 +15837,9 @@ msgstr "输出"
 
 msgid "Output · merged PRs per week"
 msgstr "产出 · 每周合并的 PR 数"
+
+msgid "Output folder"
+msgstr "输出文件夹"
 
 msgid "Output Schema"
 msgstr "输出结构"
@@ -16375,6 +16576,9 @@ msgstr "播放动画"
 msgid "Play the Paradev Pages demo"
 msgstr "播放 Paradev 页面演示"
 
+msgid "Playground"
+msgstr "试验场"
+
 msgid "Please check your internet connection and try again."
 msgstr "请检查网络连接后重试。"
 
@@ -16792,6 +16996,9 @@ msgstr "项目已就绪，可从侧边栏打开。"
 msgid "Project relocated to {0}"
 msgstr "项目已迁移到{0}"
 
+msgid "Project script"
+msgstr "项目脚本"
+
 #. placeholder {0}: result.repoPath
 msgid "Project set up at {0}"
 msgstr "项目已设置在{0}"
@@ -16999,6 +17206,12 @@ msgstr "正在使工作区休眠"
 msgid "px"
 msgstr "px"
 
+msgid "Python 3"
+msgstr "Python 3"
+
+msgid "Python executable"
+msgstr "Python 可执行文件"
+
 msgid "Query events and feature flags"
 msgstr "查询事件和功能开关"
 
@@ -17043,6 +17256,10 @@ msgstr "加入队列；按⌘↩引导当前轮次"
 
 msgid "Queued"
 msgstr "排队中"
+
+msgctxt "training run status"
+msgid "Queued"
+msgstr "已排队"
 
 msgid "Queued · {position}"
 msgstr "排队中 · {position}"
@@ -17359,6 +17576,9 @@ msgstr "正在读取工作区活动"
 msgid "Reading your local usage…"
 msgstr "正在读取本地用量…"
 
+msgid "Ready"
+msgstr "就绪"
+
 msgctxt "cloud workspace status"
 msgid "Ready"
 msgstr "就绪"
@@ -17430,6 +17650,9 @@ msgstr "最近使用的应用"
 msgid "Recent chats"
 msgstr "最近的聊天"
 
+msgid "Recent evals"
+msgstr "最近的评估"
+
 msgid "Recent invoices"
 msgstr "最近的账单"
 
@@ -17450,6 +17673,9 @@ msgstr "最近"
 
 msgid "Recharts container + tooltip themed via --chart-1…5 tokens"
 msgstr "通过 --chart-1…5 令牌设置主题的 Recharts 容器和提示框"
+
+msgid "Recipe"
+msgstr "配方"
 
 msgid "Recommended size 256×256."
 msgstr "推荐尺寸256×256。"
@@ -18046,6 +18272,9 @@ msgstr "仓库URL或路径"
 msgid "Request"
 msgstr "请求"
 
+msgid "Request access"
+msgstr "申请访问"
+
 msgid "Request Body"
 msgstr "请求体"
 
@@ -18632,6 +18861,9 @@ msgstr "在您的设备上并行运行 10 多个编程代理"
 msgid "Run 10+ parallel coding agents on your machine."
 msgstr "在你的机器上并行运行10个以上的编码智能体。"
 
+msgid "Run a small CPU training job on synthetic data using Python 3."
+msgstr "使用 Python 3 和合成数据在 CPU 上运行一个小型训练任务。"
+
 msgid "Run again"
 msgstr "重新运行"
 
@@ -18675,11 +18907,17 @@ msgstr "在 Paradev 云工作区中运行编码智能体，笔记本合上也能
 msgid "Run commands and navigate the application."
 msgstr "运行命令并在应用中导航。"
 
+msgid "Run eval"
+msgstr "运行评估"
+
 msgid "Run history"
 msgstr "运行历史"
 
 msgid "Run History"
 msgstr "运行历史"
+
+msgid "Run ID"
+msgstr "运行 ID"
 
 msgid "Run in Workspace"
 msgstr "在工作区中运行"
@@ -18764,6 +19002,10 @@ msgid "Running"
 msgstr "运行中"
 
 msgctxt "tool call status"
+msgid "Running"
+msgstr "运行中"
+
+msgctxt "training run status"
 msgid "Running"
 msgstr "运行中"
 
@@ -19001,6 +19243,9 @@ msgstr "SCIM账号开通"
 msgid "Scope"
 msgstr "范围"
 
+msgid "Score a downloaded model on your own examples. Each eval runs as a training run."
+msgstr "用你自己的示例为已下载的模型打分。每次评估都作为一次训练运行执行。"
+
 #. placeholder {0}: String(MIN_ACTIVE_DAYS)
 msgid "Scoring starts once the board can see {0} days of usage."
 msgstr "当看板看到 {0} 天的使用数据后，才会开始计分。"
@@ -19219,6 +19464,9 @@ msgstr "在排行榜中搜索对手"
 msgid "Search the web"
 msgstr "搜索网页"
 
+msgid "Search training runs"
+msgstr "搜索训练运行"
+
 msgid "Search triggers..."
 msgstr "搜索触发器..."
 
@@ -19367,6 +19615,7 @@ msgid "Select"
 msgstr "选择框"
 
 #. placeholder {0}: automation.name
+#. placeholder {0}: run.spec.name
 msgid "Select {0}"
 msgstr "选择 {0}"
 
@@ -19411,6 +19660,9 @@ msgstr "从下拉菜单中选择编辑器"
 
 msgid "Select an organization"
 msgstr "选择一个组织"
+
+msgid "Select another run to compare"
+msgstr "再选择一次运行进行比较"
 
 msgid "Select at least one repository"
 msgstr "请至少选择一个仓库"
@@ -19495,6 +19747,9 @@ msgstr "选择团队"
 
 msgid "Select terminal script directory"
 msgstr "选择终端脚本目录"
+
+msgid "Select two or more runs on this machine to compare."
+msgstr "请选择此计算机上的至少两次运行进行比较。"
 
 msgid "Select worktree location"
 msgstr "选择worktree位置"
@@ -19828,6 +20083,9 @@ msgstr "设置 → 远程访问 → “允许通过中继远程访问本设备�
 msgid "Settings are not available for this device"
 msgstr "此设备不支持设置"
 
+msgid "Settings that differ between the runs"
+msgstr "各次运行之间不同的设置"
+
 msgid "Settings..."
 msgstr "设置..."
 
@@ -20117,6 +20375,9 @@ msgstr "显示评审评论"
 msgid "Show running agents under each workspace in the sidebar, with their live status."
 msgstr "在侧边栏每个工作区下显示正在运行的智能体及其实时状态。"
 
+msgid "Show sample performance data in Anvil."
+msgstr "在 Anvil 中显示示例性能数据。"
+
 msgid "Show Scripts Bar"
 msgstr "显示脚本栏"
 
@@ -20262,6 +20523,9 @@ msgstr "使用GitHub登录"
 
 msgid "Sign in with Google"
 msgstr "使用Google登录"
+
+msgid "Sign in with Hugging Face and request access to this model."
+msgstr "登录 Hugging Face 并申请访问此模型。"
 
 msgid "Sign out"
 msgstr "退出登录"
@@ -20908,6 +21172,9 @@ msgstr "开始新会话"
 msgid "Start or stop the workspace run command"
 msgstr "启动或停止工作区运行命令"
 
+msgid "Start run"
+msgstr "开始运行"
+
 msgid "Start script"
 msgstr "启动脚本"
 
@@ -21095,6 +21362,10 @@ msgid "Stopped"
 msgstr "已停止"
 
 msgctxt "cloud workspace boot"
+msgid "Stopped"
+msgstr "已停止"
+
+msgctxt "training run status"
 msgid "Stopped"
 msgstr "已停止"
 
@@ -21690,6 +21961,9 @@ msgstr "在我的开发服务器上测试注册流程"
 msgid "Text"
 msgstr "正文"
 
+msgid "Text generation"
+msgstr "文本生成"
+
 msgid "Text input with emoji picker support"
 msgstr "支持emoji选择器的文本输入框"
 
@@ -21698,6 +21972,9 @@ msgstr "文字大小"
 
 msgid "Text style"
 msgstr "文本样式"
+
+msgid "Text to image"
+msgstr "文本转图像"
 
 msgid "Textarea"
 msgstr "多行文本框"
@@ -22025,6 +22302,9 @@ msgstr "主机已在线。创建工作区时选择它。"
 msgid "The host reported a failed update."
 msgstr "主机报告更新失败。"
 
+msgid "The host service is not running"
+msgstr "主机服务未运行"
+
 msgid "The host service on this computer is not running."
 msgstr "这台电脑上的主机服务未运行。"
 
@@ -22203,6 +22483,12 @@ msgstr "其余内容已省略：这一轮所做的超出了保留的范围。"
 
 msgid "The rubric"
 msgstr "评分表"
+
+msgid "The run has not printed anything yet."
+msgstr "此次运行还没有输出。"
+
+msgid "The run spec is not valid JSON."
+msgstr "运行规范不是有效的 JSON。"
 
 #. placeholder {0}: remoteHost?.name ?? t({ message: "the target host", })
 msgid "The run was skipped because <0>{0}</0> isn't connected to the Paradev relay. Make sure relay access is on in Settings > Remote Access on that device, then run it again."
@@ -22770,6 +23056,9 @@ msgstr "这个讨论里没有可回复的评论。"
 msgid "This thread is not open to agents. A person has to comment on it before an agent can reply."
 msgstr "此讨论串尚未对智能体开放。需要先有人评论，智能体才能回复。"
 
+msgid "This training run is not on this machine."
+msgstr "此次训练运行不在此计算机上。"
+
 msgid "This turn"
 msgstr "本轮"
 
@@ -22905,6 +23194,9 @@ msgstr "到首个工作区的时间"
 
 msgid "Tinted"
 msgstr "色调"
+
+msgid "Tiny text model"
+msgstr "微型文本模型"
 
 msgid "Tip"
 msgstr "提示"
@@ -23135,9 +23427,6 @@ msgstr "跟踪和管理从Linear同步的任务。不用离开Paradev就能掌�
 msgid "Track budgets and spending"
 msgstr "跟踪预算和支出"
 
-msgid "Track down that flaky test…"
-msgstr "揪出那个不稳定的测试…"
-
 msgid "Track file changes per turn"
 msgstr "按轮跟踪文件更改"
 
@@ -23150,8 +23439,20 @@ msgstr "追踪品牌在 AI 搜索中的表现"
 msgid "Tracking"
 msgstr "已跟踪"
 
+msgid "Train a character model on sample text using Python 3."
+msgstr "使用 Python 3 在示例文本上训练字符级模型。"
+
+msgid "Train a tiny model from scratch"
+msgstr "从零开始训练微型模型"
+
+msgid "Train from scratch on sample text for 60 steps. Saves validation loss and a checkpoint."
+msgstr "使用示例文本从零开始训练 60 步。保存验证损失和一个检查点。"
+
 msgid "Training runs"
 msgstr "训练运行"
+
+msgid "Training setup"
+msgstr "训练设置"
 
 msgid "Transcribing"
 msgstr "正在转写"
@@ -23167,6 +23468,9 @@ msgstr "树状视图"
 
 msgid "Trend"
 msgstr "趋势"
+
+msgid "Trending"
+msgstr "热门趋势"
 
 msgid "Triage issues and failing CI"
 msgstr "分拣 issue 和失败的 CI"
@@ -23212,6 +23516,9 @@ msgstr "换个搜索词或筛选条件试试。"
 
 msgid "Try a different search term or another place."
 msgstr "试试其他搜索词或其他位置。"
+
+msgid "Try a few learning rates and compare"
+msgstr "尝试并比较几个学习率"
 
 msgid "Try again"
 msgstr "重试"
@@ -23768,9 +24075,6 @@ msgstr "正在更新…"
 msgid "Upgrade"
 msgstr "升级"
 
-msgid "Upgrade a dependency and fix what breaks…"
-msgstr "升级一个依赖，并修好被它弄坏的地方…"
-
 msgid "Upgrade to {planName}"
 msgstr "升级到 {planName}"
 
@@ -23876,6 +24180,9 @@ msgstr "使用场景"
 
 msgid "Use Claude Code, Codex, or any coding agent. Choose per task or run several side by side."
 msgstr "使用Claude Code、Codex或任何编码智能体。按任务选择，或让多个并行运行。"
+
+msgid "Use example"
+msgstr "使用示例"
 
 msgid "Use global default"
 msgstr "使用全局默认值"
@@ -24232,6 +24539,9 @@ msgctxt "Paradev tool"
 msgid "Waiting for terminal output"
 msgstr "正在等待终端输出"
 
+msgid "Waiting for the GPU queue"
+msgstr "正在 GPU 队列中等待"
+
 msgid "Waiting for the subagent's first message…"
 msgstr "正在等待子智能体的第一条消息…"
 
@@ -24431,6 +24741,9 @@ msgstr "你在页面上看到了什么？"
 msgid "What do you want to do?"
 msgstr "你想做什么？"
 
+msgid "What do you want to train?"
+msgstr "你想训练什么？"
+
 msgid "What early users say"
 msgstr "早期用户怎么说"
 
@@ -24491,11 +24804,11 @@ msgstr "已发布内容"
 msgid "What should run automatically?"
 msgstr "哪些事应该自动运行？"
 
+msgid "What should the models answer?"
+msgstr "模型应该回答什么？"
+
 msgid "What should the page show?"
 msgstr "页面应展示什么?"
-
-msgid "What should we build next?"
-msgstr "接下来做点什么？"
 
 msgid "What teams automate"
 msgstr "团队都在自动化什么"
@@ -24505,6 +24818,9 @@ msgstr "这些评论所针对的内容已不在页面上，因此没有标记。
 
 msgid "What this environment's builds and cloud workspaces run. Without one, the cloud reads the primary repository's .paradev/config.toml."
 msgstr "此环境的构建和云端工作区运行的内容。没有配置时，云端读取主仓库的 .paradev/config.toml。"
+
+msgid "What this machine has for training, and the runs using it."
+msgstr "这台电脑可用于训练的资源，以及正在使用它的运行。"
 
 msgid "What we believe"
 msgstr "我们的信念"
@@ -24851,8 +25167,8 @@ msgstr "写回复"
 msgid "Write a reply…"
 msgstr "写一条回复…"
 
-msgid "Write docs for the part everyone asks about…"
-msgstr "给大家最常问的那部分写文档…"
+msgid "Write a run spec"
+msgstr "编写运行规范"
 
 msgid "Write once. Runs in every agent."
 msgstr "编写一次，在每个智能体中运行。"

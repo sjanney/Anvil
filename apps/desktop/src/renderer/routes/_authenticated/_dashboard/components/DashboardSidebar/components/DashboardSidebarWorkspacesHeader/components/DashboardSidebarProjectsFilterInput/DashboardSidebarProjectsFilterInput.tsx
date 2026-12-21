@@ -2,6 +2,7 @@ import { useLingui } from "@lingui/react/macro";
 import { Tooltip, TooltipContent, TooltipTrigger } from "@superset/ui/tooltip";
 import { useEffect, useRef } from "react";
 import { HiMagnifyingGlass, HiXMark } from "react-icons/hi2";
+import { useParadevShell } from "renderer/hooks/useParadevShell";
 
 interface DashboardSidebarProjectsFilterInputProps {
 	query: string;
@@ -22,6 +23,7 @@ export function DashboardSidebarProjectsFilterInput({
 	onExpandedChange,
 }: DashboardSidebarProjectsFilterInputProps) {
 	const { t } = useLingui();
+	const isParadevShell = useParadevShell();
 	const inputRef = useRef<HTMLInputElement>(null);
 
 	// Focus when the user opens the input, not when the header remounts with
@@ -33,9 +35,7 @@ export function DashboardSidebarProjectsFilterInput({
 		wasExpandedRef.current = isExpanded;
 	}, [isExpanded]);
 
-	const filterLabel = t({
-		message: "Filter projects",
-	});
+	const filterLabel = isParadevShell ? t`Filter` : t`Filter projects`;
 
 	if (!isExpanded) {
 		return (
@@ -82,9 +82,7 @@ export function DashboardSidebarProjectsFilterInput({
 				onBlur={() => {
 					if (query.trim() === "") collapse();
 				}}
-				placeholder={t({
-					message: "Filter projects…",
-				})}
+				placeholder={isParadevShell ? t`Filter…` : t`Filter projects…`}
 				aria-label={filterLabel}
 				className="h-6 w-full min-w-0 bg-transparent text-xs font-normal normal-case tracking-normal text-foreground placeholder:text-muted-foreground focus:outline-none"
 			/>

@@ -40,6 +40,7 @@ interface WorkspaceClientProviderProps {
 	cacheKey: string;
 	hostUrl: string;
 	children: ReactNode;
+	client?: Pick<WorkspaceClientContextValue, "trpcClient" | "queryClient">;
 	headers?: HostServiceLinkOptions["headers"];
 	wsToken?: () => string | null;
 }
@@ -115,9 +116,12 @@ export function WorkspaceClientProvider({
 	hostUrl,
 	headers,
 	wsToken,
+	client,
 	children,
 }: WorkspaceClientProviderProps) {
-	const clients = getWorkspaceClients(cacheKey, hostUrl, headers, wsToken);
+	const clients = client
+		? { ...client, hostUrl, getWsToken: wsToken ?? (() => null) }
+		: getWorkspaceClients(cacheKey, hostUrl, headers, wsToken);
 	const contextValue: WorkspaceClientContextValue = {
 		hostUrl: clients.hostUrl,
 		queryClient: clients.queryClient,

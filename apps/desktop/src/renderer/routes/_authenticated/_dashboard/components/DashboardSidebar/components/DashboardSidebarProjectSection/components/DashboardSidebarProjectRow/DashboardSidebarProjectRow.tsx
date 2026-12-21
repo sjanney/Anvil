@@ -3,6 +3,7 @@ import { Tooltip, TooltipContent, TooltipTrigger } from "@superset/ui/tooltip";
 import { cn } from "@superset/ui/utils";
 import { type ComponentPropsWithoutRef, forwardRef } from "react";
 import { HiChevronRight, HiMiniPlus } from "react-icons/hi2";
+import { LuFolder } from "react-icons/lu";
 import { ProjectThumbnail } from "renderer/routes/_authenticated/components/ProjectThumbnail";
 import { RenameInput } from "renderer/screens/main/components/WorkspaceSidebar/RenameInput";
 
@@ -68,7 +69,7 @@ export const DashboardSidebarProjectRow = forwardRef<
 							}
 				}
 				className={cn(
-					"group mx-2 flex h-7 items-center rounded-md pl-2 pr-1 text-[13px] font-medium",
+					"group mx-2 flex h-7 items-center rounded-md pl-2 pr-1 text-[13px] font-medium shell-next:mx-2.5 shell-next:h-8 shell-next:pl-2.5",
 					"transition-colors",
 					isActive
 						? "bg-fill-selected hover:bg-fill-selected"
@@ -83,8 +84,17 @@ export const DashboardSidebarProjectRow = forwardRef<
 							projectName={projectName}
 							iconUrl={iconUrl}
 							color={projectColor}
-							className="size-4 group-hover:hidden"
+							className={cn(
+								"size-4 group-hover:hidden",
+								!iconUrl && !projectColor && "shell-next:hidden",
+							)}
 						/>
+						{!iconUrl && !projectColor && (
+							<LuFolder
+								aria-hidden
+								className="hidden size-4 text-muted-foreground shell-next:block shell-next:group-hover:hidden"
+							/>
+						)}
 						<HiChevronRight
 							className={cn(
 								"hidden size-4 text-muted-foreground transition-transform group-hover:block",

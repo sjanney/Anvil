@@ -1,7 +1,8 @@
 import { create } from "zustand";
 import { persist } from "zustand/middleware";
 
-export const SIDEBAR_LANES = ["pinned", "workspaces", "sessions"] as const;
+// ANVIL: agent sessions come before projects
+export const SIDEBAR_LANES = ["pinned", "sessions", "workspaces"] as const;
 
 export type SidebarLaneKey = (typeof SIDEBAR_LANES)[number];
 

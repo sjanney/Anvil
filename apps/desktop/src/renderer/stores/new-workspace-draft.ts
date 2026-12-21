@@ -37,6 +37,7 @@ export interface NewWorkspaceDraft {
 	isSession: boolean;
 	checkout: WorkspaceCheckout;
 	promptDraft: ComposerDraftSegment[];
+	trainingBaseModel?: string;
 	baseBranch: string | null;
 	baseBranchSource: BaseBranchSource | null;
 	workspaceName: string;
@@ -68,6 +69,7 @@ function buildInitialDraft(): NewWorkspaceDraft {
 		isSession: false,
 		checkout: useWorkspaceCreateDefaultsStore.getState().checkout,
 		promptDraft: [],
+		trainingBaseModel: undefined,
 		baseBranch: null,
 		baseBranchSource: null,
 		workspaceName: "",

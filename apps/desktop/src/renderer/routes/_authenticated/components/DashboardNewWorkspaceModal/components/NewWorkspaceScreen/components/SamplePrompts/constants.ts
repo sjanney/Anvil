@@ -15,6 +15,47 @@ export interface SamplePrompt {
  * below decide what appears and in what order.
  */
 const SAMPLE_PROMPTS: Record<string, SamplePrompt> = {
+	// ANVIL: training prompts; the Paradev coding prompts below are unused.
+	"check-training-setup": {
+		id: "check-training-setup",
+		label: msg({
+			message: "Check this machine for training",
+		}),
+		prompt:
+			"Check whether this machine is ready to train models: Python version, PyTorch, CUDA or Apple MPS, GPU model and free memory, and free disk space. Report what is missing and how to fix it. Then prepare a tiny smoke run with `anvil run propose` and report its result after I approve it.",
+	},
+	"explain-training-code": {
+		id: "explain-training-code",
+		label: msg({
+			message: "Explain how training works in this repository",
+		}),
+		prompt:
+			"Explain how training works in this repository: the entry points, where the data comes from, the model and its configuration, where checkpoints and metrics go, and how to start a run. Keep it practical and point me to the files to read first.",
+	},
+	"fine-tune-lora": {
+		id: "fine-tune-lora",
+		label: msg({
+			message: "Fine-tune a small model with LoRA",
+		}),
+		prompt:
+			"Help me fine-tune a small open model with LoRA in this repository. Ask me for the base model and my dataset, check my GPU memory, write the training script, and choose settings that fit. Write metrics.json and checkpoints to $ANVIL_RUN_DIR. Propose it with `anvil run propose`. Once approved, follow it with `anvil run get` and `anvil run logs`, and tell me how it goes.",
+	},
+	"debug-last-run": {
+		id: "debug-last-run",
+		label: msg({
+			message: "Find out why my last run failed",
+		}),
+		prompt:
+			"Find my most recent failed training run with `anvil run list`, read its output with `anvil run logs`, and find the cause. Explain it, propose a fix, and relaunch the run only after I agree.",
+	},
+	"sweep-learning-rate": {
+		id: "sweep-learning-rate",
+		label: msg({
+			message: "Try a few learning rates and compare",
+		}),
+		prompt:
+			"Take the training script in this repository and run a small learning-rate sweep: three to five values, short runs, proposed with `anvil run propose`. Wait for approval before running them. Compare the final metrics, tell me which value is best and why, and suggest the next experiment.",
+	},
 	"set-up-project": {
 		id: "set-up-project",
 		label: msg({
@@ -84,19 +125,11 @@ const SAMPLE_PROMPTS: Record<string, SamplePrompt> = {
  */
 export const SAMPLE_PROMPT_TIERS = {
 	"first-run": [
-		"set-up-project",
-		"explain-repo",
-		"fix-small-bug",
-		"add-missing-tests",
-		"improve-agent-docs",
+		"check-training-setup",
+		"explain-training-code",
+		"fine-tune-lora",
 	],
-	returning: [
-		"set-up-project",
-		"explain-superset",
-		"improve-agent-docs",
-		"add-missing-tests",
-		"clean-up-todos",
-	],
+	returning: ["fine-tune-lora", "debug-last-run", "sweep-learning-rate"],
 } satisfies Record<string, string[]>;
 
 export type SamplePromptTier = keyof typeof SAMPLE_PROMPT_TIERS;
@@ -125,27 +158,18 @@ export function selectSamplePrompts(
  */
 export const PROMPT_PLACEHOLDERS: MessageDescriptor[] = [
 	msg({
-		message: "What do you want to do?",
+		message: "What do you want to train?",
 	}),
 	msg({
-		message: "Find a small bug and fix it…",
+		message: "Fine-tune a small model on my data…",
 	}),
 	msg({
-		message: "Add tests for the riskiest untested code…",
+		message: "Find out why my last run failed…",
 	}),
 	msg({
-		message: "Explain how this repository works…",
+		message: "Compare my last two runs…",
 	}),
 	msg({
-		message: "Track down that flaky test…",
-	}),
-	msg({
-		message: "Upgrade a dependency and fix what breaks…",
-	}),
-	msg({
-		message: "Clean up stale TODOs…",
-	}),
-	msg({
-		message: "Write docs for the part everyone asks about…",
+		message: "Add an evaluation for my model…",
 	}),
 ];

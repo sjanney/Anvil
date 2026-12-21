@@ -1,4 +1,9 @@
-import { type RunSpec, runStatuses } from "@anvil/core";
+import {
+	type RunConfiguration,
+	type RunProvenance,
+	type RunSpec,
+	runStatuses,
+} from "@anvil/core";
 import type {
 	AgentDefinitionId,
 	AgentIdentityId,
@@ -138,6 +143,8 @@ export const projects = sqliteTable(
  */
 export const hostSettings = sqliteTable("host_settings", {
 	id: integer().primaryKey().default(1),
+	// ANVIL: optional interpreter for local recipes, downloads, and inference.
+	trainingPython: text("training_python"),
 	worktreeBaseDir: text("worktree_base_dir"),
 	branchPrefixMode: text("branch_prefix_mode").$type<BranchPrefixMode>(),
 	branchPrefixCustom: text("branch_prefix_custom"),
@@ -451,6 +458,8 @@ export const anvilTrainingRuns = sqliteTable(
 		id: text().primaryKey(),
 		projectId: text("project_id").notNull(),
 		spec: text({ mode: "json" }).$type<RunSpec>().notNull(),
+		configuration: text({ mode: "json" }).$type<RunConfiguration>(),
+		provenance: text({ mode: "json" }).$type<RunProvenance>(),
 		status: text({ enum: runStatuses }).notNull(),
 		createdAt: integer("created_at").notNull(),
 		startedAt: integer("started_at"),
@@ -465,3 +474,13 @@ export const anvilTrainingRuns = sqliteTable(
 		index("anvil_training_runs_created_idx").on(table.createdAt, table.id),
 	],
 );
+
+// ANVIL: proposals are separate from the run queue until a person approves them.
+export const anvilRunProposals = sqliteTable("anvil_run_proposals", {
+	id: text().primaryKey(),
+	projectId: text("project_id").notNull(),
+	workspaceId: text("workspace_id"),
+	spec: text({ mode: "json" }).$type<RunSpec>().notNull(),
+	createdAt: integer("created_at").notNull(),
+	status: text({ enum: ["pending", "approved", "declined"] }).notNull(),
+});

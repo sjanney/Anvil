@@ -42,6 +42,7 @@ import { useChatSendMode } from "renderer/hooks/useChatSendMode";
 import { usePluginMentionOptions } from "renderer/hooks/usePluginMentionOptions";
 import { useStableList } from "renderer/hooks/useStableList";
 import { authClient } from "renderer/lib/auth-client";
+import { TrainingChatStarter } from "renderer/routes/_authenticated/_dashboard/components/TrainingChatStarter";
 import { useWorkspaceEnvironment } from "renderer/routes/_authenticated/_dashboard/hooks/useWorkspaceEnvironment";
 import { useChatTurnSnapshotsEnabled } from "renderer/stores/chat-turn-snapshots";
 import type { OpenFile } from "../../../../../../types";
@@ -147,6 +148,7 @@ export function SessionView({
 	onNewChat,
 	workspaceId,
 	hostReady,
+	persistDraft = true,
 }: {
 	client: SessionClient;
 	chatKey: string;
@@ -212,6 +214,7 @@ export function SessionView({
 	onOpenHistory?: () => void;
 	onNewChat?: () => void;
 	hostReady?: boolean;
+	persistDraft?: boolean;
 }) {
 	const { t } = useLingui();
 	const snapshotWorktree = useChatTurnSnapshotsEnabled();
@@ -883,6 +886,20 @@ export function SessionView({
 								loading={!loaded}
 							/>
 						)}
+						{loaded &&
+							session.history === "loaded" &&
+							!session.hasOlder &&
+							!focusedSubagentId &&
+							timeline.length === 0 &&
+							transcriptOutbox.length === 0 && (
+								<div className="absolute inset-0 flex">
+									<TrainingChatStarter
+										onSelect={(prompt) =>
+											composerRef.current?.insertPrompt(prompt)
+										}
+									/>
+								</div>
+							)}
 						{!focusedSubagentId && rail.length > 1 && (
 							<ChatHistorySidebarScroller
 								className="absolute inset-y-0 left-0 my-auto hidden h-fit max-h-full flex-col pl-3 @[56rem]:flex"
@@ -954,7 +971,7 @@ export function SessionView({
 					currentModeId={sessionState?.modeId}
 					onSetMode={onSetMode}
 					draftKey={subagent.draftKey}
-					draftPersisted={subagent.target === undefined}
+					draftPersisted={persistDraft && subagent.target === undefined}
 					inputRef={composerRef}
 					history={history}
 					isActive={isActive}

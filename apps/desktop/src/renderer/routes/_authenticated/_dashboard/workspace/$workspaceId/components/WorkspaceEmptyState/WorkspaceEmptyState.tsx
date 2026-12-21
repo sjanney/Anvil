@@ -1,14 +1,11 @@
-import { useLingui } from "@lingui/react/macro";
+import { Trans, useLingui } from "@lingui/react/macro";
 import { useMemo } from "react";
 import type { IconType } from "react-icons";
 import { BsTerminalPlus } from "react-icons/bs";
 import { LuGitCompareArrows, LuMessageSquare, LuSearch } from "react-icons/lu";
 import { TbWorld } from "react-icons/tb";
-import { GitHubStarPill } from "renderer/components/GitHubStarPill";
 import { useHotkeyDisplay } from "renderer/hotkeys";
-import supersetEmptyStateWordmark from "renderer/screens/main/components/WorkspaceView/ContentView/TabsContent/assets/superset-empty-state-wordmark.svg";
 import { EmptyTabActionButton } from "renderer/screens/main/components/WorkspaceView/ContentView/TabsContent/components/EmptyTabActionButton";
-import { useTheme } from "renderer/stores/theme";
 
 interface WorkspaceEmptyStateProps {
 	onOpenBrowser: () => void;
@@ -34,7 +31,6 @@ export function WorkspaceEmptyState({
 	onOpenTerminal,
 }: WorkspaceEmptyStateProps) {
 	const { t } = useLingui();
-	const activeTheme = useTheme();
 	const { keys: newGroupDisplay } = useHotkeyDisplay("NEW_GROUP");
 	const { keys: newChatDisplay } = useHotkeyDisplay("NEW_CHAT");
 	const { keys: newBrowserDisplay } = useHotkeyDisplay("NEW_BROWSER");
@@ -43,15 +39,6 @@ export function WorkspaceEmptyState({
 
 	const actions = useMemo<Array<WorkspaceEmptyStateAction>>(
 		() => [
-			{
-				id: "terminal",
-				label: t({
-					message: "Open Terminal",
-				}),
-				display: newGroupDisplay,
-				icon: BsTerminalPlus,
-				onClick: onOpenTerminal,
-			},
 			...(onOpenChat
 				? [
 						{
@@ -63,6 +50,15 @@ export function WorkspaceEmptyState({
 						},
 					]
 				: []),
+			{
+				id: "terminal",
+				label: t({
+					message: "Open Terminal",
+				}),
+				display: newGroupDisplay,
+				icon: BsTerminalPlus,
+				onClick: onOpenTerminal,
+			},
 			{
 				id: "browser",
 				label: t({
@@ -107,21 +103,12 @@ export function WorkspaceEmptyState({
 	);
 
 	return (
-		<div className="flex h-full flex-1 items-center justify-center px-6 py-10">
-			<div className="w-full max-w-xl">
-				<div className="mb-7 flex items-center justify-center py-3">
-					<img
-						alt="Paradev"
-						className={`h-8 w-auto select-none ${
-							activeTheme?.type === "dark"
-								? "opacity-85"
-								: "brightness-0 opacity-75"
-						}`}
-						draggable={false}
-						src={supersetEmptyStateWordmark}
-					/>
-				</div>
-				<div className="mx-auto grid w-full max-w-md gap-0.5">
+		<div className="@container flex min-h-0 w-full flex-1 overflow-y-auto">
+			<div className="anvil-page my-auto grid max-w-4xl gap-5 py-6">
+				<h2 className="font-medium text-[clamp(1.5rem,3.5cqw,2.375rem)] tracking-tight">
+					<Trans>No tabs open</Trans>
+				</h2>
+				<div className="grid items-stretch gap-2 @min-[620px]:grid-cols-2">
 					{actions.map((action) => (
 						<EmptyTabActionButton
 							key={action.id}
@@ -129,10 +116,10 @@ export function WorkspaceEmptyState({
 							icon={action.icon}
 							label={action.label}
 							onClick={action.onClick}
+							className="h-auto min-h-12 min-w-0 whitespace-normal rounded-lg border border-border bg-card py-2 text-left text-foreground [&>span:first-child]:min-w-0"
 						/>
 					))}
 				</div>
-				<GitHubStarPill className="mt-6" />
 			</div>
 		</div>
 	);

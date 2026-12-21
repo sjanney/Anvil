@@ -80,6 +80,7 @@ export function DashboardSidebarSectionHeader({
 			}}
 			className={cn(
 				"group flex h-7 w-full shrink-0 items-center gap-1.5 pl-4 pr-2 text-[10px] font-semibold uppercase tracking-[0.075em] text-muted-foreground transition-colors",
+				"shell-next:h-8 shell-next:pl-5 shell-next:text-xs shell-next:font-medium shell-next:normal-case shell-next:tracking-normal",
 				className,
 			)}
 		>

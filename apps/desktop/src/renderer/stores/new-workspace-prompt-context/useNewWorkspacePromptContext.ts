@@ -28,10 +28,11 @@ export interface NewWorkspacePromptContextApi {
 export function useNewWorkspacePromptContext(args: {
 	projectId: string | null;
 	hostId: string | null;
+	trainingBaseModel?: string;
 	linkedPR: LinkedPR | null;
 	linkedIssues: LinkedIssue[];
 }): NewWorkspacePromptContextApi {
-	const { projectId, hostId, linkedPR, linkedIssues } = args;
+	const { projectId, hostId, linkedPR, linkedIssues, trainingBaseModel } = args;
 	const { machineId, activeHostUrl } = useLocalHostService();
 	const activeOrganizationId = useActiveOrganizationId();
 	const relayUrl = useRelayUrl();
@@ -87,12 +88,14 @@ export function useNewWorkspacePromptContext(args: {
 					.getState()
 					.awaitPending(buildArgs.timeoutMs);
 				return buildSubmitPrompt({
-					userPrompt: buildArgs.userPrompt,
+					userPrompt: trainingBaseModel
+						? `${buildArgs.userPrompt}\n\nPreferred base model for training (Hugging Face): ${trainingBaseModel}`
+						: buildArgs.userPrompt,
 					linkedPR: buildArgs.linkedPR,
 					linkedIssues: buildArgs.linkedIssues,
 				});
 			},
 		}),
-		[],
+		[trainingBaseModel],
 	);
 }

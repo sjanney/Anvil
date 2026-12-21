@@ -41,9 +41,14 @@ import { SortableDestinationRow } from "./components/SortableDestinationRow";
 interface RailMoreMenuProps {
 	destinations: RailDestination[];
 	isActive: boolean;
+	expanded?: boolean;
 }
 
-export function RailMoreMenu({ destinations, isActive }: RailMoreMenuProps) {
+export function RailMoreMenu({
+	destinations,
+	isActive,
+	expanded = false,
+}: RailMoreMenuProps) {
 	const { t } = useLingui();
 	const setPinned = useRailPinsStore((state) => state.setPinned);
 	const setVisibleOrder = useRailPinsStore((state) => state.setVisibleOrder);
@@ -68,16 +73,28 @@ export function RailMoreMenu({ destinations, isActive }: RailMoreMenuProps) {
 								offRailAlertLabel ? alertDescriptionId : undefined
 							}
 							aria-current={isActive ? "page" : undefined}
-							className={railButtonClass(isActive)}
+							className={railButtonClass(isActive, expanded)}
 						>
 							<Ellipsis
-								className={RAIL_ICON_CLASS}
+								className={`${RAIL_ICON_CLASS} shrink-0`}
 								strokeWidth={RAIL_ICON_STROKE_WIDTH}
 							/>
+							{expanded && (
+								<span className="min-w-0 flex-1 truncate">
+									<Trans>More</Trans>
+								</span>
+							)}
 							{offRailAlertLabel && (
 								<>
-									<RailAlertDot className="absolute top-2 right-2" />
+									<RailAlertDot
+										className={expanded ? "shrink-0" : "absolute top-2 right-2"}
+									/>
 									<span id={alertDescriptionId} className="sr-only">
+										{expanded && (
+											<span className="min-w-0 flex-1 truncate">
+												<Trans>More</Trans>
+											</span>
+										)}
 										{offRailAlertLabel}
 									</span>
 								</>

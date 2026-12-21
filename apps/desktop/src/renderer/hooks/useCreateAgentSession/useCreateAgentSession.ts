@@ -8,6 +8,8 @@ import {
 	agentLaunchPreset,
 	useResolveOpenAsChat,
 } from "renderer/hooks/useResolveOpenAsChat";
+import { DEMO_WORKSPACE_ID } from "renderer/lib/anvil-demo/fixtures";
+import { useAnvilDemoStore } from "renderer/lib/anvil-demo/store";
 import { AGENT_STORAGE_KEY } from "renderer/routes/_authenticated/components/DashboardNewWorkspaceModal/components/DashboardNewWorkspaceForm/PromptGroup/types";
 import { useLocalHostService } from "renderer/routes/_authenticated/providers/LocalHostServiceProvider";
 import { useWorkspaceCreates } from "renderer/stores/workspace-creates";
@@ -33,6 +35,18 @@ export function useCreateAgentSession() {
 		} = {},
 	): Promise<boolean> => {
 		if (busy.current) return false;
+		const demo = useAnvilDemoStore.getState().demo;
+		if (demo) {
+			await demo.chat.prompt({
+				clientId: crypto.randomUUID(),
+				content: [{ type: "text", text: prompt }],
+			});
+			await navigate({
+				to: "/workspace/$workspaceId",
+				params: { workspaceId: DEMO_WORKSPACE_ID },
+			});
+			return true;
+		}
 		if (!machineId) {
 			toast.error(t({ message: "Host service is not running" }));
 			return false;
