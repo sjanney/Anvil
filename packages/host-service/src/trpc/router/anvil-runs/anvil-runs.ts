@@ -210,7 +210,7 @@ export const anvilRunsRouter = router({
 		...(await ctx.anvilRuns.compute()),
 		queue: ctx.anvilRuns.queue(),
 	})),
-	list: localRun.query(({ ctx }) => ctx.anvilRuns.list()),
+	list: localRun.query(({ ctx }) => ctx.anvilRuns.listWithMetrics()),
 	get: localRun.input(runId).query(async ({ ctx, input }) => {
 		const run = ctx.anvilRuns.find(input.id);
 		if (!run)

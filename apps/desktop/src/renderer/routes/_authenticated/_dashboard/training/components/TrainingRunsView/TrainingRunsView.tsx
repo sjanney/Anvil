@@ -29,12 +29,13 @@ import {
 	LuTriangleAlert,
 } from "react-icons/lu";
 import { AnvilSectionIntro } from "../../../components/AnvilSectionIntro";
+import { bestRunIds } from "../../utils/runMetrics";
 import { TrainingEmptyState } from "./components/TrainingEmptyState";
 import { TrainingRunsTable } from "./components/TrainingRunsTable";
 import type { TrainingRunRow, TrainingRunsFilter } from "./types";
 
 const TAB_CLASS =
-	"h-8 rounded-full px-3 data-[state=active]:bg-accent data-[state=active]:text-foreground data-[state=inactive]:text-muted-foreground";
+	"h-8 px-3 data-[state=active]:bg-accent data-[state=active]:text-foreground data-[state=inactive]:text-muted-foreground";
 
 const IN_FILTER: Record<TrainingRunsFilter, (run: TrainingRunRow) => boolean> =
 	{
@@ -105,12 +106,14 @@ export function TrainingRunsView({
 			(!query ||
 				run.spec.name.toLowerCase().includes(query) ||
 				(projectNames.get(run.projectId) ?? "").toLowerCase().includes(query) ||
+				(run.configuration?.model ?? "").toLowerCase().includes(query) ||
 				[run.spec.command, ...run.spec.args]
 					.join(" ")
 					.toLowerCase()
 					.includes(query)),
 	);
 	const hasRuns = runs.length > 0;
+	const bestIds = bestRunIds(runs);
 	const tabs: { value: TrainingRunsFilter; label: string }[] = [
 		{ value: "all", label: t({ message: "All", context: "training runs" }) },
 		{
@@ -130,21 +133,16 @@ export function TrainingRunsView({
 	return (
 		<div className="flex min-w-0 flex-1 flex-col gap-4">
 			<AnvilSectionIntro
-				title={<Trans>Training runs</Trans>}
+				title={<Trans context="training section">Runs</Trans>}
 				actions={
 					<>
 						{hasRuns && (
-							<Button
-								variant="outline"
-								size="sm"
-								className="rounded-full"
-								onClick={() => onAskAgent()}
-							>
+							<Button variant="outline" size="sm" onClick={() => onAskAgent()}>
 								<LuSparkles aria-hidden />
 								<Trans>Create with AI</Trans>
 							</Button>
 						)}
-						<Button size="sm" className="rounded-full" onClick={onNewRun}>
+						<Button size="sm" onClick={onNewRun}>
 							<LuPlus aria-hidden />
 							<Trans>New run</Trans>
 						</Button>
@@ -284,6 +282,7 @@ export function TrainingRunsView({
 						{visible.length > 0 ? (
 							<TrainingRunsTable
 								runs={visible}
+								bestIds={bestIds}
 								projectNames={projectNames}
 								now={now}
 								onOpenRun={onOpenRun}

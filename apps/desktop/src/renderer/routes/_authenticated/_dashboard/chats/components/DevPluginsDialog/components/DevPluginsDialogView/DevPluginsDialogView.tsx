@@ -136,7 +136,7 @@ export function DevPluginsDialogView({
 						{row(
 							"paradev",
 							"superset",
-							"Paradev",
+							"Anvil",
 							t({ message: "Start workspaces and coding agents" }),
 							paradevAccess,
 							setParadevAccess,

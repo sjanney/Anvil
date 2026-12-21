@@ -20,6 +20,12 @@ export const hubSearchInput = z.object({
 			"text-to-image",
 		])
 		.optional(),
+	author: z
+		.string()
+		.max(96)
+		.regex(/^[\w][\w.-]*$/)
+		.optional(),
+	maxParameters: z.number().int().positive().optional(),
 });
 
 const catalogEntry = z.object({
@@ -28,20 +34,37 @@ const catalogEntry = z.object({
 	likes: z.number().nonnegative().optional(),
 	pipeline_tag: z.string().optional(),
 	gated: z.union([z.boolean(), z.string()]).optional(),
+	safetensors: z.object({ total: z.number().positive() }).nullish().catch(null),
+	tags: z.array(z.string()).optional(),
 });
+
+/** GGUF files only run in llama.cpp, so such a repository can be neither trained nor opened here. */
+function isQuantizedOnly({
+	tags,
+	safetensors,
+}: z.output<typeof catalogEntry>): boolean {
+	return !!tags?.includes("gguf") && !safetensors;
+}
 
 export async function searchHub(
 	kind: "models" | "datasets",
 	input: z.output<typeof hubSearchInput>,
 ) {
 	const url = new URL(`/api/${kind}`, HUB);
-	url.searchParams.set("limit", "24");
+	url.searchParams.set("limit", kind === "models" ? "48" : "24");
 	if (input.query) url.searchParams.set("search", input.query);
 	url.searchParams.set("sort", input.sort);
 	url.searchParams.set("direction", "-1");
 	if (input.task && kind === "models")
 		url.searchParams.set("pipeline_tag", input.task);
-	if (kind === "models") url.searchParams.append("expand[]", "pipeline_tag");
+	if (input.author) url.searchParams.set("author", input.author);
+	if (kind === "models") {
+		if (input.maxParameters)
+			url.searchParams.set("num_parameters", `max:${input.maxParameters}`);
+		for (const field of ["pipeline_tag", "safetensors", "tags"]) {
+			url.searchParams.append("expand[]", field);
+		}
+	}
 	for (const field of ["downloads", "likes", "gated"]) {
 		url.searchParams.append("expand[]", field);
 	}
@@ -52,10 +75,18 @@ export async function searchHub(
 	if (!result.ok)
 		throw new Error(`Hugging Face returned HTTP ${result.status}.`);
 	const entries = z.array(z.unknown()).parse(await result.json());
-	return entries.flatMap((entry) => {
+	const found = entries.flatMap((entry) => {
 		const parsed = catalogEntry.safeParse(entry);
-		if (!parsed.success) return [];
-		const { id, downloads, likes, pipeline_tag: task, gated } = parsed.data;
+		if (!parsed.success || isQuantizedOnly(parsed.data)) return [];
+		const {
+			id,
+			downloads,
+			likes,
+			pipeline_tag: task,
+			gated,
+			safetensors,
+			tags,
+		} = parsed.data;
 		return [
 			{
 				id,
@@ -63,9 +94,15 @@ export async function searchHub(
 				likes: likes ?? 0,
 				task: task ?? null,
 				gated: !!gated,
+				parameters: safetensors?.total ?? null,
+				license:
+					tags
+						?.find((tag) => tag.startsWith("license:"))
+						?.slice("license:".length) ?? null,
 			},
 		];
 	});
+	return found.slice(0, 24);
 }
 
 type DownloadState =

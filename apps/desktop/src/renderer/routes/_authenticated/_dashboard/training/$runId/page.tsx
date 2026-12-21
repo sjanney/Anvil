@@ -6,6 +6,9 @@ import { useNow } from "renderer/hooks/useNow";
 import { useAnvilHost } from "renderer/lib/anvil-demo/useAnvilHost";
 import { StateScreenShell } from "renderer/routes/_authenticated/_dashboard/components/StateScreenShell";
 import { useAnvilRun } from "renderer/routes/_authenticated/_dashboard/hooks/useAnvilRun";
+import { useRunHistory } from "../hooks/useRunHistory";
+import { previousBest } from "../utils/runMetrics";
+import { fixRunPrompt, reviewRunPrompt } from "../utils/runPrompts";
 import { RunRecordView } from "./components/RunRecordView";
 
 const CLOCK_TICK_MS = 1000;
@@ -16,22 +19,12 @@ export const Route = createFileRoute(
 	component: RunPage,
 });
 
-function askAboutRun(run: {
-	id: string;
-	spec: { name: string };
-	status: string;
-}) {
-	const read = `Read it with \`anvil run get ${run.id}\` and \`anvil run logs ${run.id}\`.`;
-	return run.status === "failed"
-		? `Anvil training run ${run.id} ("${run.spec.name}") failed. ${read} Find out why, fix the cause in the code or the run spec, and launch it again with \`anvil run launch\` when I agree.`
-		: `Look at Anvil training run ${run.id} ("${run.spec.name}"). ${read} Tell me how it is going and what you would change for the next run.`;
-}
-
 function RunPage() {
 	const { runId } = Route.useParams();
 	const navigate = useNavigate();
 	const { activeHostUrl, client } = useAnvilHost();
 	const { run, cancel, isLoading } = useAnvilRun(runId);
+	const history = useRunHistory();
 	const { createSession, isPending: isAskingAgent } = useCreateAgentSession();
 	const projects = useQuery({
 		queryKey: ["anvil-training", activeHostUrl, "projects"],
@@ -63,13 +56,20 @@ function RunPage() {
 				projects.data?.find((project) => project.id === run.projectId)?.name ??
 				null
 			}
+			previousBest={previousBest(
+				{ ...run, metrics: run.artifacts.metrics },
+				history,
+			)}
 			now={now.getTime()}
 			isCanceling={cancel.isPending}
 			isAskingAgent={isAskingAgent}
 			onBack={() => navigate({ to: "/training" })}
 			onCancel={() => cancel.mutate()}
 			onAskAgent={() =>
-				void createSession(askAboutRun(run), { preferChat: true })
+				void createSession(
+					run.status === "failed" ? fixRunPrompt(run) : reviewRunPrompt(run),
+					{ preferChat: true },
+				)
 			}
 		/>
 	);

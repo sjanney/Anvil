@@ -1,4 +1,4 @@
-import type { RunSpec, RunStatus } from "@anvil/core";
+import type { RunConfiguration, RunSpec, RunStatus } from "@anvil/core";
 
 export interface TrainingRunRow {
 	id: string;
@@ -9,6 +9,9 @@ export interface TrainingRunRow {
 	startedAt: number | null;
 	finishedAt: number | null;
 	exitCode: number | null;
+	configuration?: RunConfiguration | null;
+	/** Absent from a host older than this field. */
+	metrics?: Record<string, number> | null;
 }
 
 export type TrainingRunsFilter = "all" | "active" | "finished" | "failed";

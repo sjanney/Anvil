@@ -11,7 +11,7 @@ const MAX_METRICS_BYTES = 64 * 1024;
 
 export async function readRunArtifacts(directory: string) {
 	const [metrics, checkpoints] = await Promise.all([
-		readMetrics(join(directory, "metrics.json")),
+		readRunMetrics(directory),
 		readdir(join(directory, "checkpoints"), { withFileTypes: true }).catch(
 			() => [],
 		),
@@ -24,6 +24,10 @@ export async function readRunArtifacts(directory: string) {
 			.sort()
 			.slice(0, 100),
 	};
+}
+
+export function readRunMetrics(directory: string) {
+	return readMetrics(join(directory, "metrics.json"));
 }
 
 async function readMetrics(file: string) {

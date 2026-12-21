@@ -5,14 +5,18 @@ import { Link } from "@tanstack/react-router";
 import { LuBot, LuChevronRight, LuPackage } from "react-icons/lu";
 import { RecordLayout } from "renderer/routes/_authenticated/_dashboard/components/RecordLayout";
 import { RecordSection } from "renderer/routes/_authenticated/_dashboard/components/RecordSection";
+import { AnvilRunDelta } from "../../../../components/AnvilRunDelta";
+import { AnvilRunFailure } from "../../../../components/AnvilRunFailure";
 import { RunProgressChart } from "../../../components/RunProgressChart";
 import type { RunRecord } from "../../../types";
+import { headlineMetric, metricLabel } from "../../../utils/runMetrics";
 import { RunOutput } from "./components/RunOutput";
 import { RunRecordSide } from "./components/RunRecordSide";
 
 export interface RunRecordViewProps {
 	run: RunRecord;
 	projectName: string | null;
+	previousBest?: number | null;
 	now: number;
 	isCanceling: boolean;
 	isAskingAgent: boolean;
@@ -24,6 +28,7 @@ export interface RunRecordViewProps {
 export function RunRecordView({
 	run,
 	projectName,
+	previousBest = null,
 	now,
 	isCanceling,
 	isAskingAgent,
@@ -33,7 +38,10 @@ export function RunRecordView({
 }: RunRecordViewProps) {
 	const { formatNumber } = useFormat();
 	const command = [run.spec.command, ...run.spec.args].join(" ");
-	const metrics = Object.entries(run.artifacts.metrics ?? {});
+	const headline = headlineMetric(run.artifacts.metrics);
+	const metrics = Object.entries(run.artifacts.metrics ?? {}).toSorted(
+		([a], [b]) => Number(b === headline?.key) - Number(a === headline?.key),
+	);
 	const checkpoints = new Map(
 		run.progress?.checkpoints.map((entry) => [entry.name, entry]),
 	);
@@ -48,7 +56,7 @@ export function RunRecordView({
 						onClick={onBack}
 						className="text-muted-foreground hover:text-foreground"
 					>
-						<Trans>Training runs</Trans>
+						<Trans context="training section">Runs</Trans>
 					</button>
 					<LuChevronRight className="size-3 text-muted-foreground" />
 					<span className="min-w-0 truncate">{run.spec.name}</span>
@@ -58,13 +66,13 @@ export function RunRecordView({
 				<>
 					<Button
 						size="sm"
-						variant="ghost"
+						variant={run.status === "failed" ? "default" : "outline"}
 						onClick={onAskAgent}
 						disabled={isAskingAgent}
 					>
 						<LuBot className="size-3.5" />
 						{run.status === "failed" ? (
-							<Trans>Ask agent to fix</Trans>
+							<Trans>Fix and rerun</Trans>
 						) : (
 							<Trans>Ask agent</Trans>
 						)}
@@ -88,6 +96,11 @@ export function RunRecordView({
 				{run.spec.name}
 			</h1>
 
+			{run.status === "failed" && (
+				<div className="mt-4 rounded-xl border border-destructive/30 px-4 py-3.5">
+					<AnvilRunFailure logTail={run.logTail} exitCode={run.exitCode} />
+				</div>
+			)}
 			{run.progress?.samples.length ? (
 				<div className="mt-4">
 					<RunProgressChart
@@ -95,8 +108,11 @@ export function RunRecordView({
 					/>
 				</div>
 			) : null}
-			<RecordSection title={<Trans>Results</Trans>} className="mt-6 max-w-none">
-				{metrics.length > 0 ? (
+			{metrics.length > 0 && (
+				<RecordSection
+					title={<Trans>Results</Trans>}
+					className="mt-6 max-w-none"
+				>
 					<dl className="grid grid-cols-[repeat(auto-fit,minmax(min(100%,9rem),1fr))] gap-3">
 						{metrics.map(([key, value]) => (
 							<div
@@ -107,26 +123,30 @@ export function RunRecordView({
 									className="truncate text-muted-foreground text-xs"
 									title={key}
 								>
-									{key}
+									{metricLabel(key)}
 								</dt>
 								<dd className="mt-1 font-medium text-2xl tabular-nums leading-tight">
 									{formatNumber(value, { maximumSignificantDigits: 4 })}
 								</dd>
+								{key === headline?.key && (
+									<dd>
+										<AnvilRunDelta
+											metric={headline}
+											previousBest={previousBest}
+										/>
+									</dd>
+								)}
 							</div>
 						))}
 					</dl>
-				) : (
-					<p className="text-muted-foreground text-sm">
-						<Trans>No results</Trans>
-					</p>
-				)}
-			</RecordSection>
+				</RecordSection>
+			)}
 
-			<RecordSection
-				title={<Trans>Checkpoints</Trans>}
-				className="mt-6 max-w-none"
-			>
-				{run.artifacts.checkpoints.length > 0 ? (
+			{run.artifacts.checkpoints.length > 0 && (
+				<RecordSection
+					title={<Trans>Checkpoints</Trans>}
+					className="mt-6 max-w-none"
+				>
 					<ul className="divide-y divide-border rounded-lg border border-border">
 						{run.artifacts.checkpoints.map((name) => (
 							<li
@@ -176,15 +196,8 @@ export function RunRecordView({
 							</li>
 						))}
 					</ul>
-				) : (
-					<p className="text-muted-foreground text-sm">
-						<Trans>
-							No checkpoints yet. The run saves them in the checkpoints folder
-							of its output folder.
-						</Trans>
-					</p>
-				)}
-			</RecordSection>
+				</RecordSection>
+			)}
 			<details
 				className="mt-5 rounded-xl border border-border bg-card px-4 py-3"
 				open={run.status === "failed" || canCancel}

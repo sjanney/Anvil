@@ -13,8 +13,10 @@ import {
 	SelectTrigger,
 	SelectValue,
 } from "@superset/ui/select";
+import { cn } from "@superset/ui/utils";
 import { useState } from "react";
 import { CartesianGrid, Line, LineChart, XAxis, YAxis } from "recharts";
+import { defaultMetric, metricLabel } from "../../utils/runMetrics";
 
 interface RunProgressChartProps {
 	series: { name: string; samples: RunMetricSample[] }[];
@@ -45,9 +47,7 @@ export function RunProgressChart({
 	const metric =
 		selectedMetric && metrics.includes(selectedMetric)
 			? selectedMetric
-			: metrics.includes("loss")
-				? "loss"
-				: metrics[0];
+			: defaultMetric(metrics);
 	if (!metric) return null;
 
 	const steps = new Map<number, Record<string, number>>();
@@ -74,8 +74,18 @@ export function RunProgressChart({
 		formatNumber(value, { maximumSignificantDigits: 4 });
 
 	return (
-		<section className="space-y-2 rounded-xl border border-border bg-card p-3">
-			<div className="flex flex-wrap items-center justify-between gap-2">
+		<section
+			className={cn(
+				"min-w-0",
+				!compact && "space-y-2 rounded-xl border border-border bg-card p-3",
+			)}
+		>
+			<div
+				className={cn(
+					"flex flex-wrap items-center justify-between gap-2",
+					compact && "sr-only",
+				)}
+			>
 				<h3 className="font-medium text-sm">
 					<Trans>Progress</Trans>
 				</h3>
@@ -87,27 +97,33 @@ export function RunProgressChart({
 						<SelectContent>
 							{metrics.map((key) => (
 								<SelectItem key={key} value={key}>
-									{key}
+									{metricLabel(key)}
 								</SelectItem>
 							))}
 						</SelectContent>
 					</Select>
 				) : (
-					<span className="text-muted-foreground text-xs">{metric}</span>
+					<span className="text-muted-foreground text-xs">
+						{metricLabel(metric)}
+					</span>
 				)}
 			</div>
 			<ChartContainer
 				config={config}
 				className={
-					compact ? "aspect-auto h-20 w-full" : "aspect-auto h-52 w-full"
+					compact ? "aspect-auto h-16 w-full" : "aspect-auto h-52 w-full"
 				}
 			>
 				<LineChart
 					data={points}
 					accessibilityLayer
-					margin={{ left: 4, right: 12, top: 8 }}
+					margin={
+						compact
+							? { left: 2, right: 2, top: 4, bottom: 4 }
+							: { left: 4, right: 12, top: 8 }
+					}
 				>
-					<CartesianGrid vertical={false} />
+					{!compact && <CartesianGrid vertical={false} />}
 					<XAxis
 						dataKey="step"
 						type="number"
@@ -115,8 +131,23 @@ export function RunProgressChart({
 						hide={compact}
 						tickFormatter={shortNumber}
 					/>
-					<YAxis hide={compact} width={60} tickFormatter={shortNumber} />
-					<ChartTooltip content={<ChartTooltipContent />} />
+					<YAxis
+						hide={compact}
+						width={60}
+						domain={["auto", "auto"]}
+						tickFormatter={shortNumber}
+					/>
+					<ChartTooltip
+						content={
+							<ChartTooltipContent
+								labelFormatter={(_, payload) => (
+									<Trans>
+										Step {formatNumber(Number(payload[0]?.payload.step))}
+									</Trans>
+								)}
+							/>
+						}
+					/>
 					{series.map((entry, index) => (
 						<Line
 							key={`${entry.name}-${index}`}

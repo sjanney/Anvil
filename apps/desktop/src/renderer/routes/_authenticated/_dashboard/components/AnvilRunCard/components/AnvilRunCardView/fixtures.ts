@@ -61,3 +61,7 @@ export const FAILED_RUN: AnvilRunCardViewProps["run"] = {
 		"torch.OutOfMemoryError: CUDA out of memory. Tried to allocate 2.00 GiB",
 	].join("\n"),
 };
+
+export const SAMPLES = [2.1, 1.7, 1.52, 1.41, 1.36, 1.33].map(
+	(loss, index) => ({ step: (index + 1) * 40, values: { loss } }),
+);

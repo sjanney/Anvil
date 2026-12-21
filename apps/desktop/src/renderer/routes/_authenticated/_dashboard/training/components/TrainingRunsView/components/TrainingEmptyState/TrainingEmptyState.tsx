@@ -20,15 +20,11 @@ export function TrainingEmptyState({
 					<Trans>No runs yet</Trans>
 				</h2>
 				<div className="flex flex-wrap gap-2">
-					<Button
-						size="sm"
-						className="rounded-full"
-						onClick={() => onAskAgent()}
-					>
+					<Button size="sm" onClick={() => onAskAgent()}>
 						<LuBot aria-hidden />
 						<Trans>Create with AI</Trans>
 					</Button>
-					<Button asChild size="sm" variant="outline" className="rounded-full">
+					<Button asChild size="sm" variant="outline">
 						<Link to="/training/compute">
 							<Trans>Check my setup</Trans>
 						</Link>

@@ -6,6 +6,7 @@ import {
 	NOW,
 	QUEUED_RUN,
 	RUNNING_RUN,
+	SAMPLES,
 	SUCCEEDED_METRICS,
 	SUCCEEDED_RUN,
 } from "./fixtures";
@@ -42,7 +43,10 @@ export const Running: Story = {
 };
 
 export const Queued: Story = {
-	args: { run: QUEUED_RUN },
+	args: { run: QUEUED_RUN, waitingFor: "Llama 3.2 1B · LoRA rank 16" },
+	play: async ({ canvas }) => {
+		await expect(canvas.getByText(/Starts after Llama/)).toBeVisible();
+	},
 };
 
 export const Completed: Story = {
@@ -50,12 +54,15 @@ export const Completed: Story = {
 		run: SUCCEEDED_RUN,
 		metrics: SUCCEEDED_METRICS,
 		checkpointCount: 3,
+		previousBest: 1.2,
+		samples: SAMPLES,
 		onTry: fn(),
+		onSuggestNext: fn(),
 	},
 	play: async ({ canvasElement, args }) => {
 		const canvas = within(canvasElement);
 		await expect(canvas.getByText("0.8731")).toBeVisible();
-		await expect(canvas.getByText("2 more metrics")).toBeVisible();
+		await expect(canvas.getByText("+1 more")).toBeVisible();
 		await userEvent.click(canvas.getByRole("button", { name: "Playground" }));
 		await expect(args.onTry).toHaveBeenCalledOnce();
 		await expect(
@@ -64,12 +71,33 @@ export const Completed: Story = {
 	},
 };
 
-export const Failed: Story = {
-	args: { run: FAILED_RUN },
-	play: async ({ canvasElement }) => {
+export const Live: Story = { args: { samples: SAMPLES } };
+
+export const Stopping: Story = {
+	args: { run: { ...RUNNING_RUN, status: "canceling" }, samples: SAMPLES },
+	play: async ({ canvas }) => {
+		await expect(canvas.getByText(/Saving a checkpoint/)).toBeVisible();
 		await expect(
-			within(canvasElement).getByText("Exited with code 1"),
-		).toBeVisible();
+			canvas.queryByRole("button", { name: "Cancel run" }),
+		).not.toBeInTheDocument();
+	},
+};
+
+export const Failed: Story = {
+	args: { run: FAILED_RUN, onFix: fn() },
+	play: async ({ canvas, args }) => {
+		await expect(canvas.getByText("The GPU ran out of memory.")).toBeVisible();
+		await userEvent.click(
+			canvas.getByRole("button", { name: "Fix and rerun" }),
+		);
+		await expect(args.onFix).toHaveBeenCalledOnce();
+	},
+};
+
+export const FailedForUnknownReason: Story = {
+	args: { run: { ...FAILED_RUN, logTail: "" } },
+	play: async ({ canvas }) => {
+		await expect(canvas.getByText("Exited with code 1")).toBeVisible();
 	},
 };
 

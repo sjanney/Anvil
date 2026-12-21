@@ -42,12 +42,20 @@ with small, predictable merges.
 | App home | `~/.anvil` | `packages/agent-setup/src/paths.ts` |
 | No sharing with an installed Paradev | Legacy profile pin and `~/.superset` move turned off | `apps/desktop/src/main/index.ts`, `legacy-home-move.ts` |
 | CLI | Shown name `anvil`; `paradev` and `superset` stay as aliases | `cli.config.ts`, `bin-aliases.ts`, `bundled-cli.ts` |
-| Icons, mark, wordmark | Replaced files; SVG sources in `docs/anvil/assets` | icon files, `SupersetLogo.tsx`, `SupersetIcon.tsx` |
+| Icons, mark, wordmark | Replaced files; SVG sources in `docs/anvil/assets`. The mark is `renderer/components/AnvilMark` | icon files, `SupersetLogo.tsx` |
+| Hardcoded names outside the catalogs | "Paradev" changed to "Anvil" in string literals: CLI output, host service errors, agent wrappers, prompts, checkpoint commit author. One-word swaps, not marked line by line | `packages/cli`, `packages/host-service`, `packages/agent-setup`, `packages/shared`, `apps/desktop` |
+| Updates | Turned off until Anvil has a release feed; upstream's feed would replace Anvil with Paradev | `auto-updater.ts`, `electron-builder*.ts` |
+| Help links, release notes card, "Submit a prompt" | Removed: they led to Paradev's team | `menu.ts`, `HelpSubMenu.tsx`, `SettingsSidebar.tsx`, `OnboardingHelpLinks.tsx`, `DashboardSidebar.tsx` |
+
+Kept as "Paradev" on purpose: `LICENSE` and the README fork notice, the terminal
+version reply `Paradev (xterm.js)` (agents detect it), `anvil feedback` (it sends
+to the Paradev team), hosted service URLs, and old app names used to find
+existing data.
 
 Not rebranded yet (follow-up, low risk): marketing site, docs site, mobile app,
 email templates, the `COMPANY` URLs (they still point at paradev.com /
-superset.sh), lowercase `paradev` command names inside UI strings, the
-`.paradev/` project config folder.
+superset.sh; in-page "Learn more" links still use them), lowercase `paradev`
+command names inside UI strings, the `.paradev/` project config folder.
 
 ## Decisions taken in Phase 0
 

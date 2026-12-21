@@ -1,7 +1,7 @@
 import { Database } from "bun:sqlite";
 import { expect, spyOn, test } from "bun:test";
 import { EventEmitter } from "node:events";
-import { mkdtempSync, rmSync, writeFileSync } from "node:fs";
+import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join, resolve } from "node:path";
 import { PassThrough } from "node:stream";
@@ -230,4 +230,22 @@ test("an approved proposal starts once and preserves the approved specification"
 		sqlite.close();
 		rmSync(root, { recursive: true, force: true });
 	}
+});
+
+test("lists each run with the results it saved", async () => {
+	using host = setup();
+	const runs = host.open();
+	runs.enqueue("project", spec("scored"), "scored");
+	runs.enqueue("project", spec("silent"), "silent");
+	mkdirSync(join(host.root, "scored"), { recursive: true });
+	writeFileSync(
+		join(host.root, "scored", "metrics.json"),
+		JSON.stringify({ val_loss: 0.5 }),
+	);
+	host.children[0]?.emit("close", 0);
+	const metrics = new Map(
+		(await runs.listWithMetrics()).map((run) => [run.id, run.metrics]),
+	);
+	expect(metrics.get("scored")).toEqual({ val_loss: 0.5 });
+	expect(metrics.get("silent")).toBeNull();
 });

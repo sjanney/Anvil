@@ -57,7 +57,7 @@ export const Failed: Story = {
 	args: { run: FAILED_RECORD },
 	play: async ({ canvasElement, args }) => {
 		await userEvent.click(
-			within(canvasElement).getByRole("button", { name: "Ask agent to fix" }),
+			within(canvasElement).getByRole("button", { name: "Fix and rerun" }),
 		);
 		await expect(args.onAskAgent).toHaveBeenCalledOnce();
 	},

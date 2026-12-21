@@ -3,6 +3,8 @@ import { cn } from "@superset/ui/utils";
 import { useNavigate } from "@tanstack/react-router";
 import { LuMessageSquarePlus, LuSettings } from "react-icons/lu";
 import { TbSmartHome } from "react-icons/tb";
+import { AnvilMark } from "renderer/components/AnvilMark";
+import { SupersetLogo } from "renderer/components/SupersetLogo";
 import { useOpenNewSession } from "renderer/hooks/useOpenNewWorkspace";
 import { useAnvilDemoStore } from "renderer/lib/anvil-demo/store";
 import { RailButton } from "renderer/routes/_authenticated/_dashboard/components/RailButton";
@@ -41,6 +43,13 @@ export function NavigationRail({ expanded = false }: { expanded?: boolean }) {
 			)}
 			style={expanded ? undefined : { width: NAVIGATION_RAIL_WIDTH }}
 		>
+			{expanded ? (
+				<div className="flex px-2 pt-0.5 pb-3">
+					<SupersetLogo className="h-5 w-auto" />
+				</div>
+			) : (
+				<AnvilMark className="mb-1 size-7" />
+			)}
 			<RailButton
 				label={t`New chat`}
 				primary

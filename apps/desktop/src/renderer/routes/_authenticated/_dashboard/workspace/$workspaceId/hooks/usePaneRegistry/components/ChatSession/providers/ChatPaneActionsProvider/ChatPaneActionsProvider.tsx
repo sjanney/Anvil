@@ -50,6 +50,8 @@ export type ChatPaneActions = {
 	/** Absent where messages can't be edited, such as while the chat resumes. */
 	editMessage?: ((itemId: string, text: string) => void) | undefined;
 	editableMessageIds?: ReadonlySet<string> | undefined;
+	/** ANVIL: sends a prompt a card offers. Absent where a prompt would answer an open question instead. */
+	askAgent?: ((prompt: string) => void) | undefined;
 };
 
 const ChatPaneActionsContext = createContext<ChatPaneActions>({});
@@ -72,6 +74,7 @@ export function ChatPaneActionsProvider({
 	getOpenFilePaths,
 	editMessage,
 	editableMessageIds,
+	askAgent,
 }: ChatPaneActions & { children: ReactNode }) {
 	const value = useMemo<ChatPaneActions>(
 		() => ({
@@ -86,6 +89,7 @@ export function ChatPaneActionsProvider({
 			getOpenFilePaths,
 			editMessage,
 			editableMessageIds,
+			askAgent,
 		}),
 		[
 			sessionId,
@@ -99,6 +103,7 @@ export function ChatPaneActionsProvider({
 			getOpenFilePaths,
 			editMessage,
 			editableMessageIds,
+			askAgent,
 		],
 	);
 	return (

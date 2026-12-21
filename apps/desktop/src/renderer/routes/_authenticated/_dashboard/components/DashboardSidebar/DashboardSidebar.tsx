@@ -403,8 +403,7 @@ const DashboardSidebarContent = memo(function DashboardSidebarContent({
 				isPreviewingReleaseNotes ? releaseNotesCard : null,
 				paymentFailedCard,
 				setupScriptCard,
-				// ANVIL: no Paradev getting-started checklist or hiring card.
-				releaseNotesCard,
+				// ANVIL: no Paradev getting-started checklist, hiring card or release notes.
 			]}
 		/>
 	);

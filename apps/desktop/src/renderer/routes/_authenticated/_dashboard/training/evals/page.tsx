@@ -18,6 +18,7 @@ import { useAnvilHost } from "renderer/lib/anvil-demo/useAnvilHost";
 import { AnvilRunStatusBadge } from "../../components/AnvilRunStatusBadge";
 import { AnvilSectionIntro } from "../../components/AnvilSectionIntro";
 import { DownloadedModelOptions } from "../components/DownloadedModelOptions";
+import { TrainingNavigation } from "../components/TrainingNavigation";
 import { TrainingWorkspace } from "../components/TrainingWorkspace";
 import { useTrainingRuns } from "../hooks/useTrainingRuns";
 
@@ -95,7 +96,7 @@ function TrainingEvalsPage() {
 	}
 
 	return (
-		<TrainingWorkspace>
+		<TrainingWorkspace tabs={<TrainingNavigation />}>
 			<AnvilSectionIntro
 				title={<Trans>Evals</Trans>}
 				description={
@@ -219,7 +220,6 @@ function TrainingEvalsPage() {
 						<Button
 							type="button"
 							variant="outline"
-							className="rounded-full"
 							disabled={examples.length >= 16}
 							onClick={() =>
 								setExamples((rows) => [...rows, crypto.randomUUID()])
@@ -229,7 +229,6 @@ function TrainingEvalsPage() {
 						</Button>
 						<Button
 							type="submit"
-							className="rounded-full"
 							disabled={!client || !selectedProject || evaluate.isPending}
 						>
 							<Trans>Run eval</Trans>

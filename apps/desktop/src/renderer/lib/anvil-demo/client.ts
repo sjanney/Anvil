@@ -29,7 +29,10 @@ function respond(path: string, input: Record<string, unknown>) {
 		case "project.list":
 			return [...DEMO_PROJECTS].map(([id, name]) => ({ id, name }));
 		case "anvilRuns.list":
-			return demo.runs;
+			return demo.runs.map((run) => ({
+				...run,
+				metrics: run.artifacts.metrics,
+			}));
 		case "anvilRuns.get":
 			return demo.runs.find(({ id }) => id === input.id) ?? null;
 		case "anvilRuns.proposals":
@@ -71,9 +74,11 @@ function respond(path: string, input: Record<string, unknown>) {
 		case "anvilRuns.models": {
 			const search = String(input.query ?? "").toLowerCase();
 			const sorted = DEMO_MODELS.filter(
-				({ id, task }) =>
+				({ id, task, parameters }) =>
 					id.toLowerCase().includes(search) &&
-					(!input.task || task === input.task),
+					(!input.task || task === input.task) &&
+					(!input.author || id.startsWith(`${input.author}/`)) &&
+					parameters <= Number(input.maxParameters ?? Infinity),
 			);
 			return input.sort === "downloads"
 				? sorted.toSorted((a, b) => b.downloads - a.downloads)

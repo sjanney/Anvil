@@ -1,1 +1,1 @@
-export { type HubTask, useHubCatalog } from "./useHubCatalog";
+export { type HubEntry, type HubTask, useHubCatalog } from "./useHubCatalog";

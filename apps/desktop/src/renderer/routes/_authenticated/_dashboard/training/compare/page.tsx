@@ -5,6 +5,7 @@ import { useCreateAgentSession } from "renderer/hooks/useCreateAgentSession";
 import { useNow } from "renderer/hooks/useNow";
 import { useAnvilHost } from "renderer/lib/anvil-demo/useAnvilHost";
 import { StateScreenShell } from "renderer/routes/_authenticated/_dashboard/components/StateScreenShell";
+import { compareRunsPrompt } from "../utils/runPrompts";
 import { RunComparisonView } from "./components/RunComparisonView";
 
 const CLOCK_TICK_MS = 30_000;
@@ -66,12 +67,6 @@ function ComparePage() {
 		);
 	}
 
-	const prompt = `Compare these Anvil training runs: ${runs
-		.map((run) => `${run.id} ("${run.spec.name}")`)
-		.join(
-			", ",
-		)}. Read each with \`anvil run get <id>\` and \`anvil run logs <id>\`. Tell me which one is better and why, and what to try next.`;
-
 	return (
 		<RunComparisonView
 			runs={runs}
@@ -84,7 +79,9 @@ function ComparePage() {
 			onOpenRun={(runId) =>
 				navigate({ to: "/training/$runId", params: { runId } })
 			}
-			onAskAgent={() => void createSession(prompt, { preferChat: true })}
+			onAskAgent={() =>
+				void createSession(compareRunsPrompt(runs), { preferChat: true })
+			}
 		/>
 	);
 }

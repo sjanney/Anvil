@@ -36,12 +36,7 @@ const config: Configuration = {
 		await normalizeLinuxFileModes(context);
 	},
 
-	publish: {
-		provider: "github",
-		owner: "paradevai",
-		repo: "paradev",
-		releaseType: "prerelease",
-	},
+	publish: null, // ANVIL: no release feed yet
 
 	dmg: {
 		...baseConfig.dmg,
@@ -52,7 +47,7 @@ const config: Configuration = {
 	mac: {
 		...baseConfig.mac,
 		...(existsSync(canaryMacIconPath) ? { icon: canaryMacIconPath } : {}),
-		artifactName: `Paradev-Canary-\${version}-\${arch}.\${ext}`,
+		artifactName: `Anvil-Canary-\${version}-\${arch}.\${ext}`,
 		extendInfo: {
 			...baseConfig.mac?.extendInfo,
 			CFBundleName: productName,
@@ -88,7 +83,7 @@ const config: Configuration = {
 	win: {
 		...baseConfig.win,
 		...(existsSync(canaryWinIconPath) ? { icon: canaryWinIconPath } : {}),
-		artifactName: `Paradev-Canary-\${version}-\${arch}.\${ext}`,
+		artifactName: `Anvil-Canary-\${version}-\${arch}.\${ext}`,
 	},
 };
 

@@ -49,13 +49,14 @@ import { useScrollAnchorKey } from "./hooks/useScrollAnchorKey";
 import { useScrollbarGutter } from "./hooks/useScrollbarGutter";
 import { useTranscriptFind } from "./hooks/useTranscriptFind";
 import { useTranscriptWindow } from "./hooks/useTranscriptWindow";
-import { AnvilRunCardOwnersProvider } from "./providers/AnvilRunCardOwnersProvider";
+import { AnvilRunCardsProvider } from "./providers/AnvilRunCardsProvider";
 import { ChatImageGalleryProvider } from "./providers/ChatImageGalleryProvider";
 import { useNestedItems } from "./providers/NestedItemsProvider";
 import { TranscriptHarnessProvider } from "./providers/TranscriptHarnessProvider";
 import { useTranscriptPlugins } from "./providers/TranscriptPluginsProvider";
 import { anvilProposalCall, anvilRunCall } from "./utils/anvilRunCall";
 import { anvilRunCardOwners } from "./utils/anvilRunCardOwners";
+import { anvilRunComparisons } from "./utils/anvilRunComparisons";
 import { copySourceText } from "./utils/copySourceText";
 import { galleryImages } from "./utils/galleryImages";
 import { pluginConnectCall } from "./utils/pluginConnectCall";
@@ -235,7 +236,10 @@ export function Transcript({
 
 	const { childrenByParent } = useNestedItems();
 	// ANVIL: one run card per training run
-	const runCardOwners = useMemo(() => anvilRunCardOwners(groups), [groups]);
+	const runCards = useMemo(() => {
+		const owners = anvilRunCardOwners(groups);
+		return { owners, comparisons: anvilRunComparisons(groups, owners) };
+	}, [groups]);
 	const { rows, inlineReplyKeys } = useMemo(
 		() =>
 			replyFooters(
@@ -249,7 +253,7 @@ export function Transcript({
 						subagentLines(tool, childrenByParent.get(tool.id)) !== null ||
 						pluginConnectCall(tool) !== null ||
 						// ANVIL: keep training run cards out of collapsed tool groups
-						runCardOwners.get(anvilRunCall(tool)?.runId ?? "") === tool.id ||
+						runCards.owners.get(anvilRunCall(tool)?.runId ?? "") === tool.id ||
 						anvilProposalCall(tool) !== null,
 				),
 			),
@@ -259,7 +263,7 @@ export function Transcript({
 			pendingApprovalTargets,
 			commandsInApprovals,
 			childrenByParent,
-			runCardOwners,
+			runCards,
 		],
 	);
 
@@ -415,7 +419,7 @@ export function Transcript({
 			className="relative flex min-h-0 min-w-0 flex-1 flex-col"
 		>
 			<ChatImageGalleryProvider images={gallery}>
-				<AnvilRunCardOwnersProvider value={runCardOwners}>
+				<AnvilRunCardsProvider value={runCards}>
 					<TranscriptFindBar
 						currentIndex={find.currentIndex}
 						inputRef={find.inputRef}
@@ -495,7 +499,7 @@ export function Transcript({
 							text={replySelection.selection.text}
 						/>
 					)}
-				</AnvilRunCardOwnersProvider>
+				</AnvilRunCardsProvider>
 			</ChatImageGalleryProvider>
 		</MessageScroller.Root>
 	);

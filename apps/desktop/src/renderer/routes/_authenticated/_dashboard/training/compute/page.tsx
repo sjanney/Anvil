@@ -56,7 +56,7 @@ function TrainingComputePage() {
 					</Trans>
 				}
 				actions={
-					<Button asChild size="sm" className="rounded-full">
+					<Button asChild size="sm">
 						<Link to="/training" search={{ newRun: true }}>
 							<Trans>New run</Trans>
 						</Link>
@@ -127,7 +127,7 @@ function TrainingComputePage() {
 													<dd className="tabular-nums">
 														{gpu.usedMiB === null || gpu.memoryMiB === null
 															? "—"
-															: `${formatNumber(gpu.usedMiB)} / ${formatNumber(gpu.memoryMiB)} MiB`}
+															: `${formatNumber(gpu.usedMiB / 1024, { maximumFractionDigits: 1 })} / ${formatNumber(gpu.memoryMiB / 1024, { style: "unit", unit: "gigabyte", maximumFractionDigits: 0 })}`}
 													</dd>
 													{gpu.usedMiB !== null &&
 														gpu.memoryMiB !== null &&
@@ -193,11 +193,7 @@ function TrainingComputePage() {
 										placeholder="python3"
 										className="min-w-28 flex-1"
 									/>
-									<Button
-										type="submit"
-										className="rounded-full"
-										disabled={python.isPending}
-									>
+									<Button type="submit" disabled={python.isPending}>
 										<Trans>Save</Trans>
 									</Button>
 								</div>

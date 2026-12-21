@@ -108,7 +108,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
 		return (
 			<div className="relative flex h-screen w-screen items-center justify-center bg-background">
 				<div className="drag absolute inset-x-0 top-0 h-12" />
-				<SupersetLogo className="h-8 w-auto" gradient />
+				<SupersetLogo className="h-8 w-auto" pulse />
 			</div>
 		);
 	}

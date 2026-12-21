@@ -175,7 +175,9 @@ function OnboardingFlowLayout() {
 			<div className="flex-1 overflow-auto">
 				{currentStep ? (
 					<div className="mx-auto flex min-h-full w-full max-w-[744px] flex-col px-8 pb-10">
-						<SupersetLogo className="mt-6 h-4 w-auto self-start" />
+						<div className="mt-6 flex">
+							<SupersetLogo className="h-5 w-auto" />
+						</div>
 						<div className="flex flex-1 flex-col justify-center gap-6 py-10">
 							<div>
 								<h1 className="font-medium text-foreground text-xl">

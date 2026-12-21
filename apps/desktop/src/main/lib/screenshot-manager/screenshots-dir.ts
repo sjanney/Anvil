@@ -2,7 +2,7 @@ import { existsSync } from "node:fs";
 import { join } from "node:path";
 
 const LEGACY_DIR_NAME = "Superset Screenshots";
-const DIR_NAME = "Paradev Screenshots";
+const DIR_NAME = "Anvil Screenshots";
 
 export function resolveScreenshotsDir(
 	picturesDir: string,

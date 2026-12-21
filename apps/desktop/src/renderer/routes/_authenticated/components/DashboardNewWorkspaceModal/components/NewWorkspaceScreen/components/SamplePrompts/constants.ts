@@ -22,7 +22,7 @@ const SAMPLE_PROMPTS: Record<string, SamplePrompt> = {
 			message: "Check this machine for training",
 		}),
 		prompt:
-			"Check whether this machine is ready to train models: Python version, PyTorch, CUDA or Apple MPS, GPU model and free memory, and free disk space. Report what is missing and how to fix it. Then prepare a tiny smoke run with `anvil run propose` and report its result after I approve it.",
+			"Check whether this machine is ready to train models: Python version, PyTorch, CUDA or Apple MPS, GPU model and free memory, and free disk space. Report what is missing and how to fix it. Then launch a tiny smoke run with `anvil run launch` and report its result.",
 	},
 	"explain-training-code": {
 		id: "explain-training-code",
@@ -38,7 +38,7 @@ const SAMPLE_PROMPTS: Record<string, SamplePrompt> = {
 			message: "Fine-tune a small model with LoRA",
 		}),
 		prompt:
-			"Help me fine-tune a small open model with LoRA in this repository. Ask me for the base model and my dataset, check my GPU memory, write the training script, and choose settings that fit. Write metrics.json and checkpoints to $ANVIL_RUN_DIR. Propose it with `anvil run propose`. Once approved, follow it with `anvil run get` and `anvil run logs`, and tell me how it goes.",
+			"Help me fine-tune a small open model with LoRA in this repository. Ask me for the base model and my dataset, check my GPU memory, write the training script, and choose settings that fit. Write metrics.json and checkpoints to $ANVIL_RUN_DIR. Launch it with `anvil run launch`, follow it with `anvil run get` and `anvil run logs`, and tell me how it goes.",
 	},
 	"debug-last-run": {
 		id: "debug-last-run",
@@ -46,7 +46,7 @@ const SAMPLE_PROMPTS: Record<string, SamplePrompt> = {
 			message: "Find out why my last run failed",
 		}),
 		prompt:
-			"Find my most recent failed training run with `anvil run list`, read its output with `anvil run logs`, and find the cause. Explain it, propose a fix, and relaunch the run only after I agree.",
+			"Find my most recent failed training run with `anvil run list`, read its output with `anvil run logs`, and find the cause. Explain it, fix it, and launch the run again with `anvil run launch`.",
 	},
 	"sweep-learning-rate": {
 		id: "sweep-learning-rate",
@@ -54,14 +54,14 @@ const SAMPLE_PROMPTS: Record<string, SamplePrompt> = {
 			message: "Try a few learning rates and compare",
 		}),
 		prompt:
-			"Take the training script in this repository and run a small learning-rate sweep: three to five values, short runs, proposed with `anvil run propose`. Wait for approval before running them. Compare the final metrics, tell me which value is best and why, and suggest the next experiment.",
+			"Take the training script in this repository and run a small learning-rate sweep: three to five values, short runs, launched with `anvil run launch`. Compare the final metrics, tell me which value is best and why, and suggest the next experiment.",
 	},
 	"set-up-project": {
 		id: "set-up-project",
 		label: msg({
 			message: "Set up this project for Paradev",
 		}),
-		prompt: `Set up this repository to work well with Paradev workspaces. Read ${CANONICAL_URLS.DOCS}/setup-teardown-scripts and create a .paradev/config.json (if .superset/ already has a config.json or config.toml and .paradev/ has neither, edit that config and keep its scripts in .superset/ instead) with: setup commands that install dependencies and copy untracked files (like .env) from "$SUPERSET_ROOT_PATH" into new workspaces, teardown commands that stop anything setup starts, and a run command that launches the dev server. If parallel workspaces would collide on dev-server ports, make the scripts pick a free port per workspace (see ${CANONICAL_URLS.DOCS}/ports). When you're done, summarize what you configured and how to use it.`,
+		prompt: `Set up this repository to work well with Anvil workspaces. Read ${CANONICAL_URLS.DOCS}/setup-teardown-scripts and create a .paradev/config.json (if .superset/ already has a config.json or config.toml and .paradev/ has neither, edit that config and keep its scripts in .superset/ instead) with: setup commands that install dependencies and copy untracked files (like .env) from "$SUPERSET_ROOT_PATH" into new workspaces, teardown commands that stop anything setup starts, and a run command that launches the dev server. If parallel workspaces would collide on dev-server ports, make the scripts pick a free port per workspace (see ${CANONICAL_URLS.DOCS}/ports). When you're done, summarize what you configured and how to use it.`,
 	},
 	"explain-repo": {
 		id: "explain-repo",
@@ -108,7 +108,7 @@ const SAMPLE_PROMPTS: Record<string, SamplePrompt> = {
 		label: msg({
 			message: "Get more out of Paradev",
 		}),
-		prompt: `Read ${CANONICAL_URLS.DOCS} and figure out how I should be using Paradev for this specific repository. Cover how to run several workspaces in parallel without them colliding, what belongs in the repository's Paradev config (.paradev/, or .superset/ in older setups), and which agent settings suit this codebase. Be concrete about this repo rather than generic, and end with the two or three changes worth making first.`,
+		prompt: `Read ${CANONICAL_URLS.DOCS} and figure out how I should be using Anvil for this specific repository. Cover how to run several workspaces in parallel without them colliding, what belongs in the repository's Anvil config (.paradev/, or .superset/ in older setups), and which agent settings suit this codebase. Be concrete about this repo rather than generic, and end with the two or three changes worth making first.`,
 	},
 };
 

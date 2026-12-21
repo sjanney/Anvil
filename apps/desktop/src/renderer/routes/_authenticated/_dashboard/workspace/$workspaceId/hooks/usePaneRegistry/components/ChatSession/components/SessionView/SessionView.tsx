@@ -87,12 +87,14 @@ import {
 	type WorkDrawerHandle,
 } from "../WorkDrawer";
 import { AccountLimitNotice } from "./components/AccountLimitNotice";
+import { ActiveRunNotice } from "./components/ActiveRunNotice";
 import { ComposerChips } from "./components/ComposerChips";
 import { HistoryNotice } from "./components/HistoryNotice";
 import { SetupRunningNotice } from "./components/SetupRunningNotice";
 import { SubagentNotice } from "./components/SubagentNotice";
 import { TranscriptLoadState } from "./components/TranscriptLoadState";
 import { UsageLimitNotice } from "./components/UsageLimitNotice";
+import { useActiveChatRun } from "./hooks/useActiveChatRun";
 import { useAgentSignIn } from "./hooks/useAgentSignIn";
 import { useFailureRecovery } from "./hooks/useFailureRecovery";
 import { useLaunchPromptDelivered } from "./hooks/useLaunchPromptDelivered";
@@ -553,6 +555,14 @@ export function SessionView({
 		sendPrompt: sendKeepingDraft,
 		softSteer,
 	});
+	// ANVIL: run cards ask the agent in this chat
+	const askAgent = useCallback(
+		(prompt: string) => {
+			const content: UserContent[] = [{ type: "text", text: prompt }];
+			void onSend(content, { steer: false, draft: contentDraft(content) });
+		},
+		[onSend],
+	);
 	const {
 		focusedId: focusedSubagentId,
 		parentTitle: subagentParentTitle,
@@ -802,6 +812,12 @@ export function SessionView({
 		<SetupRunningNotice />
 	);
 
+	// ANVIL: the chat's active training run stays in view
+	const activeRunId = useActiveChatRun(timeline);
+	const activeRunNotice = activeRunId && !focusedSubagentId && (
+		<ActiveRunNotice runId={activeRunId} />
+	);
+
 	// w-full because the pane lays its children out in a row: without it this
 	// sizes to its content and leaves the right of the pane empty.
 	return (
@@ -809,6 +825,7 @@ export function SessionView({
 			sessionId={client.sessionId}
 			editMessage={editMessage}
 			editableMessageIds={editableIds}
+			askAgent={approvals.length === 0 ? askAgent : undefined}
 			openDiff={openDiff}
 			turnChanges={turnChanges}
 			openFile={openFile}
@@ -953,7 +970,7 @@ export function SessionView({
 							</>
 						) : undefined
 					}
-					status={setupRunningNotice || undefined}
+					status={setupRunningNotice || activeRunNotice || undefined}
 					onExit={returnToComposer}
 					paneRef={paneRef}
 					queue={drawerQueue}

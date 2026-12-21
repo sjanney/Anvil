@@ -1,7 +1,6 @@
 import { Trans, useLingui } from "@lingui/react/macro";
 import { errorMessage } from "@superset/i18n/errors";
 import { useFormat } from "@superset/i18n/use-format";
-import { Badge } from "@superset/ui/badge";
 import { Button } from "@superset/ui/button";
 import { Input } from "@superset/ui/input";
 import {
@@ -15,22 +14,31 @@ import { Skeleton } from "@superset/ui/skeleton";
 import { cn } from "@superset/ui/utils";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { Link } from "@tanstack/react-router";
-import { useEffect, useState } from "react";
-import { LuArrowUpRight, LuDownload, LuLock, LuSearch } from "react-icons/lu";
+import { type ReactNode, useEffect, useState } from "react";
+import { LuSearch } from "react-icons/lu";
 import { useAnvilHost } from "renderer/lib/anvil-demo/useAnvilHost";
-import { ModelIcon } from "../../../components/ModelIcon";
 import { type HubTask, useHubCatalog } from "../../hooks/useHubCatalog";
+import { MODEL_PROVIDERS, ModelProviders } from "../ModelProviders";
+import { HubRow } from "./components/HubRow";
 
 interface HubBrowserProps {
 	kind: "models" | "datasets";
 	onSelect?: (id: string) => void;
 	initialQuery?: string;
+	initialProvider?: string;
+	selectLabel?: ReactNode;
+	showPlayground?: boolean;
 }
+
+const SIZE_LIMITS = [2e9, 10e9, 35e9];
 
 export function HubBrowser({
 	kind,
 	onSelect,
 	initialQuery = "",
+	initialProvider,
+	selectLabel,
+	showPlayground = false,
 }: HubBrowserProps) {
 	const { t } = useLingui();
 	const { formatNumber } = useFormat();
@@ -39,7 +47,12 @@ export function HubBrowser({
 	const [text, setText] = useState(initialQuery);
 	const [query, setQuery] = useState(initialQuery);
 	const [sort, setSort] = useState<"downloads" | "trendingScore">("downloads");
-	const [task, setTask] = useState<HubTask | "all">("all");
+	const [task, setTask] = useState<HubTask | "all">();
+	const [author, setAuthor] = useState(initialProvider);
+	const [maxParameters, setMaxParameters] = useState<number>();
+	const provider = MODEL_PROVIDERS.find((entry) => entry.author === author);
+	const shownTask =
+		task ?? (provider?.search || query ? "all" : "text-generation");
 	const searchLabel = kind === "models" ? t`Search models` : t`Search`;
 	const downloadKey = ["anvil-model-downloads", activeHostUrl];
 
@@ -50,9 +63,11 @@ export function HubBrowser({
 
 	const catalog = useHubCatalog({
 		kind,
-		query,
+		query: query || provider?.search,
 		sort,
-		task: task === "all" ? undefined : task,
+		task: kind === "datasets" || shownTask === "all" ? undefined : shownTask,
+		author: provider?.author,
+		maxParameters,
 	});
 	const downloads = useQuery({
 		queryKey: downloadKey,
@@ -83,6 +98,12 @@ export function HubBrowser({
 
 	return (
 		<div className="@container min-w-0 space-y-4">
+			{kind === "models" && (
+				<ModelProviders
+					selected={author ?? null}
+					onSelect={(next) => setAuthor(next === author ? undefined : next)}
+				/>
+			)}
 			<div className="flex flex-wrap items-center justify-between gap-2 rounded-xl border border-border bg-card p-2">
 				<div className="relative min-w-40 flex-1">
 					<LuSearch
@@ -101,15 +122,15 @@ export function HubBrowser({
 				</div>
 				{kind === "models" && (
 					<Select
-						value={task}
-						onValueChange={(value: typeof task) => setTask(value)}
+						value={shownTask}
+						onValueChange={(value: HubTask | "all") => setTask(value)}
 					>
-						<SelectTrigger aria-label={t`Task`} className="rounded-full">
+						<SelectTrigger aria-label={t`Task`}>
 							<SelectValue />
 						</SelectTrigger>
 						<SelectContent>
 							<SelectItem value="all">
-								<Trans>All</Trans>
+								<Trans>All types</Trans>
 							</SelectItem>
 							<SelectItem value="text-generation">
 								<Trans>Text generation</Trans>
@@ -126,13 +147,37 @@ export function HubBrowser({
 						</SelectContent>
 					</Select>
 				)}
+				{kind === "models" && (
+					<Select
+						value={String(maxParameters ?? "any")}
+						onValueChange={(value) =>
+							setMaxParameters(value === "any" ? undefined : Number(value))
+						}
+					>
+						<SelectTrigger aria-label={t`Model size`}>
+							<SelectValue />
+						</SelectTrigger>
+						<SelectContent>
+							<SelectItem value="any">
+								<Trans>Any size</Trans>
+							</SelectItem>
+							{SIZE_LIMITS.map((limit) => (
+								<SelectItem key={limit} value={String(limit)}>
+									<Trans>
+										Up to {formatNumber(limit, { notation: "compact" })}
+									</Trans>
+								</SelectItem>
+							))}
+						</SelectContent>
+					</Select>
+				)}
 				<Select
 					value={sort}
 					onValueChange={(value: "downloads" | "trendingScore") =>
 						setSort(value)
 					}
 				>
-					<SelectTrigger aria-label={t`Sort by`} className="rounded-full">
+					<SelectTrigger aria-label={t`Sort by`}>
 						<SelectValue />
 					</SelectTrigger>
 					<SelectContent>
@@ -195,9 +240,11 @@ export function HubBrowser({
 				</p>
 			) : (
 				<div className="space-y-3">
-					{kind === "models" && !query && task === "all" && (
-						<h2 className="font-medium text-lg">
-							{sort === "downloads" ? (
+					{kind === "models" && !query && (
+						<h2 className="font-medium text-base">
+							{provider ? (
+								provider.name
+							) : sort === "downloads" ? (
 								<Trans>Popular models</Trans>
 							) : (
 								<Trans>Trending</Trans>
@@ -206,138 +253,49 @@ export function HubBrowser({
 					)}
 					<ul
 						className={cn(
-							"grid",
-							onSelect || kind === "datasets"
-								? "divide-y divide-border rounded-xl border border-border bg-card"
-								: "gap-3 @min-[690px]:grid-cols-2 @min-[1150px]:grid-cols-3",
+							"divide-y divide-border rounded-xl border border-border bg-card transition-opacity",
+							catalog.isPlaceholderData && "opacity-60",
 						)}
 					>
-						{catalog.data.map((item) => {
-							const status = downloads.data?.find(
-								({ id }) => id === item.id,
-							)?.status;
-							const url = new URL(
-								kind === "datasets" ? `/datasets/${item.id}` : `/${item.id}`,
-								"https://huggingface.co",
-							);
-							return (
-								<li
-									key={item.id}
-									className={cn(
-										"min-w-0 gap-3 p-3.5",
-										onSelect || kind === "datasets"
-											? "flex flex-wrap items-center justify-between"
-											: "grid grid-rows-[1fr_auto] rounded-xl border border-border bg-card",
-									)}
-								>
-									<div className="flex min-w-0 flex-1 items-center gap-3">
-										{kind === "models" && <ModelIcon id={item.id} />}
-										<div className="min-w-0 space-y-1">
-											<a
-												href={url.toString()}
-												target="_blank"
-												rel="noreferrer"
-												className="inline-flex max-w-full items-center gap-1.5 font-medium text-sm hover:underline"
+						{catalog.data.map((entry) => (
+							<HubRow
+								key={entry.id}
+								kind={kind}
+								entry={entry}
+								status={
+									downloads.data?.find(({ id }) => id === entry.id)?.status
+								}
+								canDownload={!active && !download.isPending}
+								onDownload={
+									kind === "models"
+										? () => download.mutate(entry.id)
+										: undefined
+								}
+								onSelect={onSelect && (() => onSelect(entry.id))}
+								selectLabel={selectLabel}
+								readyAction={
+									showPlayground ? (
+										<Button asChild variant="ghost" size="sm">
+											<Link
+												to="/training/playground"
+												search={{ model: entry.id }}
 											>
-												<span className="truncate">{item.id}</span>
-												<LuArrowUpRight
-													aria-hidden
-													className="size-3.5 shrink-0"
-												/>
-											</a>
-											<div className="flex flex-wrap items-center gap-2 text-muted-foreground text-xs">
-												{item.task && (
-													<Badge variant="secondary">{item.task}</Badge>
-												)}
-												<span className="inline-flex items-center gap-1">
-													<LuDownload aria-hidden className="size-3" />
-													{formatNumber(item.downloads)}{" "}
-													<span className="sr-only">
-														<Trans>Downloads</Trans>
-													</span>
-												</span>
-												{item.gated && (
-													<Badge variant="outline">
-														<LuLock aria-hidden className="size-3" />
-														<Trans>Request access</Trans>
-													</Badge>
-												)}
-											</div>
-											{status === "unavailable" && (
-												<p className="text-muted-foreground text-xs">
-													<Trans>
-														Model downloads require Python 3 and
-														huggingface_hub.
-													</Trans>
-												</p>
-											)}
-											{status === "access-required" && (
-												<p className="text-muted-foreground text-xs">
-													<Trans>
-														Sign in with Hugging Face and request access to this
-														model.
-													</Trans>
-												</p>
-											)}
-											{status === "failed" && (
-												<p className="text-destructive text-xs">
-													<Trans>Download failed</Trans>
-												</p>
-											)}
-										</div>
-									</div>
-									<div className="flex flex-wrap items-center gap-2">
-										{kind === "models" && status === "downloaded" && (
-											<Badge variant="success">
-												<Trans>Ready</Trans>
-											</Badge>
-										)}
-										{kind === "models" && status !== "downloaded" && (
-											<Button
-												type="button"
-												variant="outline"
-												size="sm"
-												className="rounded-full"
-												disabled={!!active || download.isPending}
-												onClick={() => download.mutate(item.id)}
-											>
-												{status === "downloading" ? (
-													<Trans>Downloading</Trans>
-												) : (
-													<Trans>Download</Trans>
-												)}
-											</Button>
-										)}
-										{!onSelect && status === "downloaded" && (
-											<Button
-												asChild
-												variant="outline"
-												size="sm"
-												className="rounded-full"
-											>
-												<Link
-													to="/training/playground"
-													search={{ model: item.id }}
-												>
-													<Trans>Playground</Trans>
-												</Link>
-											</Button>
-										)}
-										{onSelect && (
-											<Button
-												type="button"
-												size="sm"
-												className="rounded-full"
-												onClick={() => onSelect(item.id)}
-											>
-												<Trans>Select</Trans>
-											</Button>
-										)}
-									</div>
-								</li>
-							);
-						})}
+												<Trans>Playground</Trans>
+											</Link>
+										</Button>
+									) : undefined
+								}
+							/>
+						))}
 					</ul>
+					{kind === "models" && (
+						<p className="text-muted-foreground text-xs">
+							<Trans>
+								Size is the number of parameters. Memory is what the model needs
+								to load in 16-bit precision. Training needs more.
+							</Trans>
+						</p>
+					)}
 				</div>
 			)}
 		</div>

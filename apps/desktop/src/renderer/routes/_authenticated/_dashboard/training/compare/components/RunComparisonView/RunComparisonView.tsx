@@ -9,7 +9,10 @@ import { AnvilRunStatusBadge } from "renderer/routes/_authenticated/_dashboard/c
 import { PageHeader } from "renderer/routes/_authenticated/_dashboard/components/PageHeader";
 import { RunProgressChart } from "../../../components/RunProgressChart";
 import type { RunRecord } from "../../../types";
-import { bestRunByMetric } from "../../utils/bestRunByMetric";
+import { bestRunByMetric } from "../../../utils/bestRunByMetric";
+import { runArguments } from "../../../utils/runArguments";
+import { metricLabel } from "../../../utils/runMetrics";
+import { ComparisonSummary } from "./components/ComparisonSummary";
 
 export interface RunComparisonViewProps {
 	runs: RunRecord[];
@@ -47,19 +50,10 @@ function ValueRow({
 	values: { key: string; text: string }[];
 	mono: boolean;
 }) {
-	const differs = new Set(values.map((value) => value.text)).size > 1;
 	return (
 		<tr className="border-border/50 border-t">
 			<th scope="row" className={LABEL_CELL}>
-				<span className="flex items-center gap-1.5">
-					{label}
-					{differs && (
-						<span
-							aria-hidden
-							className="size-1.5 shrink-0 rounded-full bg-warning"
-						/>
-					)}
-				</span>
+				<span className={cn("break-words", mono && "font-mono")}>{label}</span>
 			</th>
 			{values.map((value) => (
 				<td
@@ -67,7 +61,6 @@ function ValueRow({
 					className={cn(
 						"break-words px-4 py-2.5 align-top",
 						mono ? "font-mono text-xs" : "text-sm",
-						differs ? "text-foreground" : "text-muted-foreground",
 					)}
 				>
 					{value.text}
@@ -93,33 +86,63 @@ export function RunComparisonView({
 		...new Set(runs.flatMap((run) => Object.keys(run.artifacts.metrics ?? {}))),
 	].sort();
 	const none = "—";
+	const argumentsOf = new Map(
+		runs.map((run) => [run.id, runArguments(run.spec.args)]),
+	);
+	const argumentKeys = [
+		...new Set([...argumentsOf.values()].flatMap((entry) => [...entry.keys()])),
+	];
 	const settings: {
+		key: string;
 		label: ReactNode;
 		value: (run: RunRecord) => string;
 		mono?: boolean;
 	}[] = [
 		{
-			label: <Trans>Project</Trans>,
-			value: (run) => projectNames.get(run.projectId) ?? none,
+			key: "model",
+			label: <Trans>Model</Trans>,
+			value: (run) => run.configuration?.model ?? none,
 		},
 		{
+			key: "dataset",
+			label: <Trans>Dataset</Trans>,
+			value: (run) => run.configuration?.dataset ?? none,
+		},
+		...argumentKeys.map((name) => ({
+			key: `argument:${name}`,
+			label: name ?? <Trans>Arguments</Trans>,
+			value: (run: RunRecord) => {
+				const value = argumentsOf.get(run.id)?.get(name);
+				return value === undefined ? none : value || t`On`;
+			},
+			mono: name !== null,
+		})),
+		{
+			key: "command",
 			label: <Trans>Command</Trans>,
 			value: (run) => run.spec.command,
 			mono: true,
 		},
 		{
-			label: <Trans>Arguments</Trans>,
-			value: (run) => run.spec.args.join(" ") || none,
-			mono: true,
+			key: "project",
+			label: <Trans>Project</Trans>,
+			value: (run) => projectNames.get(run.projectId) ?? none,
 		},
 		{
-			label: <Trans>GPUs</Trans>,
+			key: "gpus",
+			label: <Trans>Compute</Trans>,
 			value: (run) =>
 				run.spec.gpuIds.length > 0
-					? formatList(run.spec.gpuIds.map(String))
-					: none,
+					? t({
+							message: `GPU ${formatList(run.spec.gpuIds.map(String))}`,
+							context: "which GPUs a training run uses",
+						})
+					: t`CPU`,
 		},
+	];
+	const outcomes: typeof settings = [
 		{
+			key: "duration",
 			label: <Trans>Duration</Trans>,
 			value: (run) =>
 				run.startedAt
@@ -127,14 +150,25 @@ export function RunComparisonView({
 					: none,
 		},
 		{
-			label: <Trans>Exit code</Trans>,
-			value: (run) => (run.exitCode === null ? none : String(run.exitCode)),
-		},
-		{
+			key: "checkpoints",
 			label: <Trans>Checkpoints</Trans>,
 			value: (run) => formatNumber(run.artifacts.checkpoints.length),
 		},
 	];
+	const isChanged = (row: (typeof settings)[number]) =>
+		new Set(runs.map(row.value)).size > 1;
+	const changed = settings.filter(isChanged);
+	const same = settings.filter(
+		(row) => !isChanged(row) && runs[0] && row.value(runs[0]) !== none,
+	);
+	const row = ({ key, label, value, mono }: (typeof settings)[number]) => (
+		<ValueRow
+			key={key}
+			label={label}
+			mono={mono === true}
+			values={runs.map((run) => ({ key: run.id, text: value(run) }))}
+		/>
+	);
 
 	return (
 		<div className="relative flex h-full w-full flex-1 flex-col overflow-hidden">
@@ -146,7 +180,7 @@ export function RunComparisonView({
 							onClick={onBack}
 							className="text-muted-foreground hover:text-foreground"
 						>
-							<Trans>Training runs</Trans>
+							<Trans context="training section">Runs</Trans>
 						</button>
 						<LuChevronRight className="size-3 text-muted-foreground" />
 						<span className="truncate">
@@ -172,7 +206,8 @@ export function RunComparisonView({
 						</Button>
 					</div>
 
-					<div className="mt-4">
+					<div className="mt-4 space-y-4">
+						<ComparisonSummary runs={runs} />
 						<RunProgressChart
 							series={runs.flatMap((run) =>
 								run.progress?.samples.length
@@ -239,7 +274,7 @@ export function RunComparisonView({
 											<tr key={key} className="border-border/50 border-t">
 												<th scope="row" className={LABEL_CELL}>
 													<span className="block truncate" title={key}>
-														{key}
+														{metricLabel(key)}
 													</span>
 												</th>
 												{runs.map((run) => {
@@ -250,7 +285,8 @@ export function RunComparisonView({
 															key={run.id}
 															className={cn(
 																"px-4 py-2.5 align-top tabular-nums",
-																isBest && "font-medium text-success",
+																isBest &&
+																	"font-medium text-emerald-700 dark:text-emerald-400",
 															)}
 														>
 															<span className="inline-flex items-center gap-1">
@@ -274,28 +310,54 @@ export function RunComparisonView({
 										);
 									})
 								)}
+								{outcomes.map(row)}
 								<SectionRow span={span}>
-									<Trans>Settings</Trans>
+									<Trans>What changed</Trans>
 								</SectionRow>
-								{settings.map((row, index) => (
-									<ValueRow
-										// biome-ignore lint/suspicious/noArrayIndexKey: the settings rows are a fixed list
-										key={index}
-										label={row.label}
-										mono={row.mono === true}
-										values={runs.map((run) => ({
-											key: run.id,
-											text: row.value(run),
-										}))}
-									/>
-								))}
+								{changed.length > 0 ? (
+									changed.map(row)
+								) : (
+									<tr className="border-border/50 border-t">
+										<td
+											colSpan={span}
+											className="px-4 py-3 text-muted-foreground text-sm"
+										>
+											<Trans>
+												The recorded settings are the same. The difference may
+												be in the code.
+											</Trans>
+										</td>
+									</tr>
+								)}
 							</tbody>
 						</table>
 					</div>
-					<p className="mt-3 flex items-center gap-1.5 text-muted-foreground text-xs">
-						<span aria-hidden className="size-1.5 rounded-full bg-warning" />
-						<Trans>Settings that differ between the runs</Trans>
-					</p>
+					{same.length > 0 && runs[0] && (
+						<details className="mt-3 text-sm">
+							<summary className="w-fit cursor-pointer rounded-sm text-muted-foreground hover:text-foreground">
+								<Trans>Settings that stayed the same</Trans>
+							</summary>
+							<dl className="mt-2 grid grid-cols-[auto_minmax(0,1fr)] gap-x-6 gap-y-1.5 px-4">
+								{same.map(({ key, label, value, mono }) => (
+									<div key={key} className="contents">
+										<dt
+											className={cn(
+												"text-muted-foreground text-xs leading-5",
+												mono && "font-mono",
+											)}
+										>
+											{label}
+										</dt>
+										<dd
+											className={cn("break-words", mono && "font-mono text-xs")}
+										>
+											{runs[0] && value(runs[0])}
+										</dd>
+									</div>
+								))}
+							</dl>
+						</details>
+					)}
 				</div>
 			</div>
 		</div>

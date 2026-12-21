@@ -1,1 +1,0 @@
-export { PopularModels } from "./PopularModels";

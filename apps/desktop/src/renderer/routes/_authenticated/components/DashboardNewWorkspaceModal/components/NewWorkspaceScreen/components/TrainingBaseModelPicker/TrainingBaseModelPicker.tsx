@@ -46,12 +46,12 @@ export function TrainingBaseModelPicker({
 				</Button>
 			)}
 			<Dialog open={open} onOpenChange={setOpen}>
-				<DialogContent className="max-h-[85vh] overflow-y-auto rounded-2xl sm:max-w-3xl">
+				<DialogContent className="max-h-[85vh] overflow-y-auto rounded-2xl sm:max-w-4xl">
 					<DialogHeader>
 						<DialogTitle>
 							<Trans>Base model</Trans>
 						</DialogTitle>
-						<DialogDescription>Hugging Face</DialogDescription>
+						<DialogDescription>{"Hugging Face"}</DialogDescription>
 					</DialogHeader>
 					{open && (
 						<HubBrowser

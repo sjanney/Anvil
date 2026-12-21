@@ -12,6 +12,7 @@ import { useAnvilHost } from "renderer/lib/anvil-demo/useAnvilHost";
 import { AnvilSectionIntro } from "../../components/AnvilSectionIntro";
 import { ModelIcon } from "../../components/ModelIcon";
 import { DownloadedModelOptions } from "../components/DownloadedModelOptions";
+import { TrainingNavigation } from "../components/TrainingNavigation";
 import { TrainingWorkspace } from "../components/TrainingWorkspace";
 
 export const Route = createFileRoute(
@@ -77,11 +78,11 @@ function TrainingPlaygroundPage() {
 	}
 
 	return (
-		<TrainingWorkspace>
+		<TrainingWorkspace tabs={<TrainingNavigation />}>
 			<AnvilSectionIntro
 				title={<Trans>Playground</Trans>}
 				actions={
-					<Button asChild variant="outline" size="sm" className="rounded-full">
+					<Button asChild variant="outline" size="sm">
 						<Link to="/training/models">
 							<Trans>Browse models</Trans>
 							<LuArrowRight aria-hidden />
@@ -193,11 +194,7 @@ function TrainingPlaygroundPage() {
 							rows={2}
 							placeholder={t`What should the models answer?`}
 						/>
-						<Button
-							type="submit"
-							className="rounded-full"
-							disabled={!client || generate.isPending}
-						>
+						<Button type="submit" disabled={!client || generate.isPending}>
 							<LuSend aria-hidden className="size-3.5" />
 							{generate.isPending ? (
 								<Trans>Running</Trans>

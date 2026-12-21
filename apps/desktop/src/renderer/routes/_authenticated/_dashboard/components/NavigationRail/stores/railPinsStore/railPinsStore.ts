@@ -5,9 +5,11 @@ export const RAIL_PINS_STORAGE_KEY = "rail-pins";
 
 // ANVIL: training first; code review destinations live in the More menu
 export const DEFAULT_RAIL_PINS = {
-	workspaces: true,
 	training: true,
-	automations: true,
+	models: true,
+	compute: true,
+	workspaces: false,
+	automations: false,
 	chat: false,
 	pages: false,
 	plugins: false,

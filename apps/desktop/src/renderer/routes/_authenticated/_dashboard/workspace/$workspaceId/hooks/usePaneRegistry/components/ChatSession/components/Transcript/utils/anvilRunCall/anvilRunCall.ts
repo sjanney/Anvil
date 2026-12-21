@@ -69,3 +69,12 @@ export function anvilProposalCall(item: ToolCall): string | null {
 	const marker = PROPOSAL_ID.exec(outputText(item))?.[1];
 	return marker ? (RUN_ID.exec(marker)?.[0]?.toLowerCase() ?? null) : null;
 }
+
+/** Whether the call started the run it shows, and did not only read it. */
+export function launchesAnvilRun(item: ToolCall): boolean {
+	const tool = anvilTool(item);
+	if (tool) return tool === "run_launch";
+	const command = toolCallCommand(item);
+	const verb = command && RUN_COMMAND.exec(unwrapShellCommand(command))?.[1];
+	return verb === "launch" || verb === "starter";
+}

@@ -95,7 +95,7 @@ function describeRejection(
 }
 
 /** Installs from before the Paradev rename keep logging under "Superset". */
-const DESKTOP_APP_NAMES = ["Paradev", "Superset"];
+const DESKTOP_APP_NAMES = ["Anvil", "Paradev", "Superset"];
 
 /** electron-log's default main.log location for the desktop app. */
 function appLogPath(appName: string): string {

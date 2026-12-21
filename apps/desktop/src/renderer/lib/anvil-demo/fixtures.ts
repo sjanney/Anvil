@@ -20,6 +20,10 @@ interface DemoRunSpec {
 	model?: string;
 	gpu?: number;
 	baseline?: number;
+	args?: string[];
+	script?: string;
+	dataset?: string;
+	log?: string;
 }
 
 const RUNS: DemoRunSpec[] = [
@@ -32,6 +36,7 @@ const RUNS: DemoRunSpec[] = [
 		status: "succeeded",
 		model: "Qwen/Qwen3-4B-Instruct-2507",
 		metric: 0.64,
+		args: ["--rank", "16"],
 		baseline: 1.84,
 		gpu: 0,
 	},
@@ -44,6 +49,7 @@ const RUNS: DemoRunSpec[] = [
 		status: "succeeded",
 		model: "Qwen/Qwen3-4B-Instruct-2507",
 		metric: 0.66,
+		args: ["--rank", "32"],
 		baseline: 1.83,
 		gpu: 0,
 	},
@@ -56,6 +62,7 @@ const RUNS: DemoRunSpec[] = [
 		status: "succeeded",
 		model: "Qwen/Qwen3-4B-Instruct-2507",
 		metric: 0.72,
+		args: ["--rank", "8"],
 		baseline: 1.86,
 		gpu: 0,
 	},
@@ -87,6 +94,7 @@ const RUNS: DemoRunSpec[] = [
 		duration: 2,
 		status: "succeeded",
 		metric: 1.91,
+		script: "bigram.py",
 		baseline: 3.08,
 	},
 	{
@@ -146,7 +154,19 @@ const RUNS: DemoRunSpec[] = [
 		duration: 1,
 		status: "succeeded",
 		metric: 0.002,
+		script: "linear_regression.py",
+		dataset: "Synthetic line",
 		baseline: 1.4,
+	},
+	{
+		id: "missing-adapter",
+		project: "evals",
+		name: "Rank 32 · support eval",
+		age: 9,
+		duration: 1,
+		status: "failed",
+		model: "Support adapter r32",
+		log: "Loading adapter\nFileNotFoundError: checkpoints/rank-32-final",
 	},
 ];
 
@@ -163,6 +183,12 @@ export function makeDemoRuns(now: number): RunRecord[] {
 			metric,
 			gpu,
 			baseline,
+			args = [],
+			script = project === "evals" ? "evaluate.py" : "train.py",
+			dataset = project === "stories"
+				? "roneneldan/TinyStories"
+				: "Support QA examples",
+			log,
 		}) => {
 			const createdAt = now - age * MINUTE;
 			const startedAt = status === "queued" ? null : createdAt + 10_000;
@@ -200,7 +226,7 @@ export function makeDemoRuns(now: number): RunRecord[] {
 					version: 1,
 					name,
 					command: "python3",
-					args: [project === "evals" ? "evaluate.py" : "train.py"],
+					args: [script, ...args],
 					gpuIds: gpu === undefined ? [] : [gpu],
 				},
 				status,
@@ -211,19 +237,17 @@ export function makeDemoRuns(now: number): RunRecord[] {
 				configuration: {
 					recipe: project === "evals" ? "evaluation" : "project-script",
 					model,
-					dataset:
-						project === "stories"
-							? "roneneldan/TinyStories"
-							: "Support QA examples",
+					dataset,
 				},
 				logTail:
-					status === "failed"
+					log ??
+					(status === "failed"
 						? "Loaded model and tokenized 2,400 examples\nCUDA out of memory while allocating 2.00 GiB"
 						: status === "running"
 							? "Dataset split committed\nStep 280: loss=2.450\nCheckpoint saved at step 260"
 							: status === "succeeded"
 								? "Validation finished\nRun artifacts saved"
-								: "",
+								: ""),
 				logTruncated: false,
 				progress: { samples, checkpoints: [] },
 				artifacts: {
@@ -260,6 +284,8 @@ export const DEMO_MODELS = [
 		downloads: 1_310_000,
 		likes: 1250,
 		gated: false,
+		parameters: 4_022_468_096,
+		license: "apache-2.0",
 	},
 	{
 		id: "meta-llama/Llama-3.2-1B-Instruct",
@@ -267,6 +293,8 @@ export const DEMO_MODELS = [
 		downloads: 1_020_000,
 		likes: 920,
 		gated: true,
+		parameters: 1_235_814_400,
+		license: "llama3.2",
 	},
 	{
 		id: "google/gemma-3-4b-it",
@@ -274,6 +302,8 @@ export const DEMO_MODELS = [
 		downloads: 805_000,
 		likes: 851,
 		gated: true,
+		parameters: 4_300_079_472,
+		license: "gemma",
 	},
 	{
 		id: "mistralai/Mistral-7B-Instruct-v0.3",
@@ -281,6 +311,62 @@ export const DEMO_MODELS = [
 		downloads: 512_000,
 		likes: 605,
 		gated: false,
+		parameters: 7_248_023_552,
+		license: "apache-2.0",
+	},
+	{
+		id: "Qwen/Qwen3-0.6B",
+		task: "text-generation",
+		downloads: 1_180_000,
+		likes: 980,
+		gated: false,
+		parameters: 751_632_384,
+		license: "apache-2.0",
+	},
+	{
+		id: "Qwen/Qwen3-14B",
+		task: "text-generation",
+		downloads: 640_000,
+		likes: 410,
+		gated: false,
+		parameters: 14_768_307_200,
+		license: "apache-2.0",
+	},
+	{
+		id: "microsoft/Phi-4-mini-instruct",
+		task: "text-generation",
+		downloads: 301_000,
+		likes: 690,
+		gated: false,
+		parameters: 3_836_021_760,
+		license: "mit",
+	},
+	{
+		id: "HuggingFaceTB/SmolLM2-135M-Instruct",
+		task: "text-generation",
+		downloads: 1_129_000,
+		likes: 320,
+		gated: false,
+		parameters: 134_515_008,
+		license: "apache-2.0",
+	},
+	{
+		id: "allenai/OLMo-2-0425-1B-Instruct",
+		task: "text-generation",
+		downloads: 209_000,
+		likes: 76,
+		gated: false,
+		parameters: 1_484_916_736,
+		license: "apache-2.0",
+	},
+	{
+		id: "deepseek-ai/DeepSeek-R1",
+		task: "text-generation",
+		downloads: 2_283_000,
+		likes: 12900,
+		gated: false,
+		parameters: 684_489_845_504,
+		license: "mit",
 	},
 	{
 		id: "sentence-transformers/all-MiniLM-L6-v2",
@@ -288,6 +374,8 @@ export const DEMO_MODELS = [
 		downloads: 9_400_000,
 		likes: 845,
 		gated: false,
+		parameters: 22_713_728,
+		license: "apache-2.0",
 	},
 ];
 

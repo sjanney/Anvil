@@ -1,1 +1,5 @@
-export { anvilProposalCall, anvilRunCall } from "./anvilRunCall";
+export {
+	anvilProposalCall,
+	anvilRunCall,
+	launchesAnvilRun,
+} from "./anvilRunCall";

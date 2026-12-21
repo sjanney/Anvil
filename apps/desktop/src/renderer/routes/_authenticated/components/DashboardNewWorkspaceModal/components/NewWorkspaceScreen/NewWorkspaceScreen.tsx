@@ -22,6 +22,7 @@ import { AnimatePresence, motion } from "framer-motion";
 import { HistoryIcon, Settings2Icon } from "lucide-react";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { LuGitPullRequest } from "react-icons/lu";
+import { AnvilMark } from "renderer/components/AnvilMark";
 import { GATED_FEATURES, paywall } from "renderer/components/Paywall";
 import { env } from "renderer/env.renderer";
 import { useHostProjects } from "renderer/hooks/host-projects/useHostProjects";
@@ -1383,6 +1384,7 @@ export function NewWorkspaceScreen({
 				<div className="flex min-h-0 flex-1 flex-col overflow-y-auto">
 					<div className="anvil-page my-auto grid max-w-6xl gap-5 py-8 @min-[720px]:py-12">
 						<div className="min-w-0 space-y-2">
+							<AnvilMark className="mb-4 size-11" />
 							{preSelectedSession ? (
 								<>
 									<h1 className="font-medium text-sm text-muted-foreground">

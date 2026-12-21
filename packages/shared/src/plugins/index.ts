@@ -303,8 +303,8 @@ export const PLUGIN_CATALOG: readonly PluginCatalogEntry[] = [
 	{
 		name: "superset",
 		version: "1.0.0",
-		description: "Manage Paradev workspaces, tasks, and automations",
-		interface: { displayName: "Paradev", category: "Productivity" },
+		description: "Manage Anvil workspaces, tasks, and automations",
+		interface: { displayName: "Anvil", category: "Productivity" },
 		mcpServers: {
 			superset: { type: "http", url: CANONICAL_URLS.MCP },
 		},

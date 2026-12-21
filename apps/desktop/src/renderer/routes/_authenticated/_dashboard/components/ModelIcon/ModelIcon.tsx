@@ -1,4 +1,5 @@
 import { cn } from "@superset/ui/utils";
+import allenAiLogo from "./assets/allenai.png";
 import argmaxLogo from "./assets/argmaxinc.png";
 import autogluonLogo from "./assets/autogluon.png";
 import baaiLogo from "./assets/baai.png";
@@ -8,18 +9,22 @@ import deepseekLogo from "./assets/deepseek-ai.png";
 import googleLogo from "./assets/google.png";
 import huggingFaceLogo from "./assets/hugging-face.png";
 import llamaLogo from "./assets/llama.png";
+import microsoftLogo from "./assets/microsoft.png";
 import mistralLogo from "./assets/mistralai.png";
 import openAiCommunityLogo from "./assets/openai-community.png";
 import qwenLogo from "./assets/qwen.png";
 import sentenceTransformersLogo from "./assets/sentence-transformers.png";
 
 const LOGOS: Record<string, string> = {
+	allenai: allenAiLogo,
 	argmaxinc: argmaxLogo,
 	autogluon: autogluonLogo,
 	baai: baaiLogo,
 	"comfy-org": comfyLogo,
 	"cross-encoder": crossEncoderLogo,
 	"deepseek-ai": deepseekLogo,
+	huggingfacetb: huggingFaceLogo,
+	microsoft: microsoftLogo,
 	mistralai: mistralLogo,
 	"openai-community": openAiCommunityLogo,
 	"sentence-transformers": sentenceTransformersLogo,

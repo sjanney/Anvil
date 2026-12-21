@@ -9,13 +9,13 @@ import {
 
 describe("isRailDestinationPinned", () => {
 	test("uses the default until the user overrides it", () => {
-		expect(isRailDestinationPinned({}, "workspaces")).toBe(true);
+		expect(isRailDestinationPinned({}, "training")).toBe(true);
 		expect(isRailDestinationPinned({}, "chat")).toBe(false);
 	});
 
 	test("an override wins over the default in both directions", () => {
-		const overrides = { workspaces: false, chat: true };
-		expect(isRailDestinationPinned(overrides, "workspaces")).toBe(false);
+		const overrides = { training: false, chat: true };
+		expect(isRailDestinationPinned(overrides, "training")).toBe(false);
 		expect(isRailDestinationPinned(overrides, "chat")).toBe(true);
 	});
 });
@@ -35,8 +35,10 @@ describe("withRailOrder", () => {
 			["tasks", "workspaces", "pages", "automations", "pullRequests"],
 		);
 		expect(order).toEqual([
-			"tasks",
 			"training",
+			"models",
+			"compute",
+			"tasks",
 			"workspaces",
 			"chat",
 			"pages",
@@ -48,9 +50,8 @@ describe("withRailOrder", () => {
 
 	test("stores nothing when the order is the default again", () => {
 		const moved = withRailOrder([], ["chat", "workspaces"]);
-		expect(resolveRailOrder(moved).slice(0, 4)).toEqual([
+		expect(resolveRailOrder(moved).slice(3, 6)).toEqual([
 			"chat",
-			"training",
 			"automations",
 			"workspaces",
 		]);

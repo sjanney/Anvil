@@ -51,7 +51,7 @@ export default command({
 				) {
 					throw new CLIError(
 						"This host is too old for `paradev notifications show`",
-						"Update the Paradev desktop app on that host",
+						"Update the Anvil desktop app on that host",
 					);
 				}
 				throw error;
@@ -59,7 +59,7 @@ export default command({
 		if (!result.shown) {
 			throw new CLIError(
 				"The desktop app could not show a notification",
-				"Notifications are not supported or are turned off for Paradev in system settings",
+				"Notifications are not supported or are turned off for Anvil in system settings",
 			);
 		}
 		return {

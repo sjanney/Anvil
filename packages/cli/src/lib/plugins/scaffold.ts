@@ -135,7 +135,7 @@ export function scaffoldPlugin(
 		name,
 		version: "0.1.0",
 		description,
-		author: { name: ctx.marketplace.owner?.name ?? "Paradev" },
+		author: { name: ctx.marketplace.owner?.name ?? "Anvil" },
 		license: "MIT",
 		extensions: { [SUPERSET_EXTENSION]: extension },
 	};
@@ -152,7 +152,7 @@ export function scaffoldPlugin(
 	ctx.marketplace.plugins.push({
 		name,
 		description,
-		author: { name: ctx.marketplace.owner?.name ?? "Paradev" },
+		author: { name: ctx.marketplace.owner?.name ?? "Anvil" },
 		category: marketplaceCategory(category),
 		source: `./plugins/${name}`,
 	});

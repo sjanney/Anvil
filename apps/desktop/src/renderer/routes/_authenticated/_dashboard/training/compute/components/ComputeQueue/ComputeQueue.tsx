@@ -57,7 +57,7 @@ export function ComputeQueue({
 					/>
 					<Trans>Queue</Trans>
 				</h2>
-				<Button asChild variant="ghost" size="sm" className="rounded-full">
+				<Button asChild variant="ghost" size="sm">
 					<Link to="/training" search={{ status: "active" }}>
 						<Trans>Training runs</Trans>
 						<LuArrowRight aria-hidden className="size-3.5" />

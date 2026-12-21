@@ -198,7 +198,7 @@ export function GuidedRunFields({
 					if (!open) setCatalog(null);
 				}}
 			>
-				<DialogContent className="max-h-[85vh] overflow-y-auto rounded-2xl sm:max-w-3xl">
+				<DialogContent className="max-h-[85vh] overflow-y-auto rounded-2xl sm:max-w-4xl">
 					<DialogHeader>
 						<DialogTitle>
 							{catalog === "datasets" ? (

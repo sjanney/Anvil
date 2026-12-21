@@ -26,7 +26,7 @@ export default defineConfig({
 		apiKey: string()
 			.env("SUPERSET_API_KEY")
 			.desc(
-				"Use a Paradev API key (sk_live_…) instead of OAuth login. $PARADEV_API_KEY also works",
+				"Use an Anvil API key (sk_live_…) instead of OAuth login. $PARADEV_API_KEY also works",
 			),
 	},
 	audiences: () =>

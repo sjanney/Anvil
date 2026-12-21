@@ -18,7 +18,7 @@ import {
 	projects,
 	workspaces,
 } from "../../db";
-import { readRunArtifacts, readRunProgress } from "./artifacts";
+import { readRunArtifacts, readRunMetrics, readRunProgress } from "./artifacts";
 import { pythonVersion, readTrainingCompute } from "./compute";
 import { HubDownloads } from "./hugging-face";
 import { LocalPlayground } from "./local-model";
@@ -53,6 +53,7 @@ export class AnvilRuns {
 	readonly modelDownloads = new HubDownloads();
 	readonly playground = new LocalPlayground();
 	private active: ActiveRun | undefined;
+	private readonly finishedMetrics = new Map<string, Record<string, number>>();
 	private ready = false;
 	private stopped = false;
 	private computeProbe:
@@ -95,6 +96,23 @@ export class AnvilRuns {
 			.orderBy(desc(anvilTrainingRuns.createdAt), desc(anvilTrainingRuns.id))
 			.limit(100)
 			.all();
+	}
+
+	async listWithMetrics() {
+		return Promise.all(
+			this.list().map(async (run) => ({
+				...run,
+				metrics: await this.metrics(run.id, run.finishedAt !== null),
+			})),
+		);
+	}
+
+	private async metrics(id: string, finished: boolean) {
+		const known = this.finishedMetrics.get(id);
+		if (known) return known;
+		const metrics = await readRunMetrics(join(this.outputRoot, id));
+		if (finished && metrics) this.finishedMetrics.set(id, metrics);
+		return metrics;
 	}
 
 	find(id: string): Run | undefined {

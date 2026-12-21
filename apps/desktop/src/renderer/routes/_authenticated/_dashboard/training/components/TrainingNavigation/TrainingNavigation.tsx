@@ -1,25 +1,17 @@
 import { useLingui } from "@lingui/react/macro";
 import { Link } from "@tanstack/react-router";
-import {
-	LuActivity,
-	LuBoxes,
-	LuFlaskConical,
-	LuListChecks,
-	LuServer,
-} from "react-icons/lu";
+import { LuBoxes, LuFlaskConical, LuListChecks } from "react-icons/lu";
 
 export function TrainingNavigation() {
 	const { t } = useLingui();
 	const tabs = [
-		{ to: "/training", label: t`Training runs`, icon: LuActivity },
-		{ to: "/training/models", label: t`Models`, icon: LuBoxes },
+		{ to: "/training/models", label: t`Browse`, icon: LuBoxes },
 		{ to: "/training/playground", label: t`Playground`, icon: LuFlaskConical },
 		{ to: "/training/evals", label: t`Evals`, icon: LuListChecks },
-		{ to: "/training/compute", label: t`Compute`, icon: LuServer },
 	] as const;
 	return (
 		<nav
-			aria-label={t`Training runs`}
+			aria-label={t`Models`}
 			className="no-drag min-w-0 overflow-x-auto hide-scrollbar"
 		>
 			<ul className="flex w-max items-stretch gap-1">

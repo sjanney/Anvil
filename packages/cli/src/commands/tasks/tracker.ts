@@ -8,7 +8,7 @@ import type { CliToolContext } from "../../lib/tool-context";
 export const trackerOption = string()
 	.enum("superset", "linear")
 	.desc(
-		"Work on Paradev tasks or Linear issues (default: the organization's setting)",
+		"Work on Anvil tasks or Linear issues (default: the organization's setting)",
 	);
 
 /** Resolved once up front, so the command knows which shape the operation returns. */

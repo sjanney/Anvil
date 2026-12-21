@@ -1,20 +1,22 @@
-import { Trans } from "@lingui/react/macro";
 import type { AvailableCommand, Decision, Item } from "@superset/chat/protocol";
 import { isKnownItem } from "@superset/chat/protocol";
 import { memo } from "react";
 import { AnvilRunCard } from "renderer/routes/_authenticated/_dashboard/components/AnvilRunCard";
 // ANVIL: training run cards in the transcript
 import { AnvilRunProposalCard } from "renderer/routes/_authenticated/_dashboard/components/AnvilRunProposalCard";
+import { useChatPaneActions } from "../../../../../../providers/ChatPaneActionsProvider";
 import type { ChatForkTarget } from "../../../../../../types";
-import { useAnvilRunCardOwners } from "../../../../providers/AnvilRunCardOwnersProvider";
+import { useAnvilRunCards } from "../../../../providers/AnvilRunCardsProvider";
 import {
 	anvilProposalCall,
 	anvilRunCall,
+	launchesAnvilRun,
 } from "../../../../utils/anvilRunCall";
 import { pluginConnectCall } from "../../../../utils/pluginConnectCall";
 import { rowKindForItem } from "../../../../utils/rowKind";
 import { isNestedTool, subagentLines } from "../../../../utils/subagentLines";
 import { AgentMessageRow } from "../../../AgentMessageRow";
+import { AnvilRunCompareLink } from "../../../AnvilRunCompareLink";
 import { ApprovalRow } from "../../../ApprovalRow";
 import { NestedToolCallRow } from "../../../NestedToolCallRow";
 import { NoticeRow } from "../../../NoticeRow";
@@ -59,7 +61,8 @@ export const ItemRow = memo(function ItemRow({
 	pending,
 	text,
 }: ItemRowProps) {
-	const runCardOwners = useAnvilRunCardOwners();
+	const runCards = useAnvilRunCards();
+	const { askAgent } = useChatPaneActions();
 	if (rowKindForItem(item) === "unknown" || !isKnownItem(item)) {
 		return <UnknownItemRow item={item} />;
 	}
@@ -108,19 +111,18 @@ export const ItemRow = memo(function ItemRow({
 				);
 			}
 			const anvilRun = anvilRunCall(item);
-			if (anvilRun && runCardOwners.get(anvilRun.runId) === item.id) {
+			const comparedRuns = runCards.comparisons.get(item.id);
+			if (anvilRun && runCards.owners.get(anvilRun.runId) === item.id) {
 				return (
 					<RailStep>
 						<div className="flex min-w-0 flex-col gap-1.5">
-							<details className="text-muted-foreground text-xs">
-								<summary className="w-fit cursor-pointer rounded-sm hover:text-foreground">
-									<Trans>Command</Trans>
-								</summary>
-								<div className="mt-1">
-									<ToolCallRow item={item} />
-								</div>
-							</details>
-							<AnvilRunCard runId={anvilRun.runId} />
+							<AnvilRunCard
+								runId={anvilRun.runId}
+								compact={!launchesAnvilRun(item)}
+								command={<ToolCallRow item={item} />}
+								onAskAgent={askAgent}
+							/>
+							{comparedRuns && <AnvilRunCompareLink runIds={comparedRuns} />}
 						</div>
 					</RailStep>
 				);

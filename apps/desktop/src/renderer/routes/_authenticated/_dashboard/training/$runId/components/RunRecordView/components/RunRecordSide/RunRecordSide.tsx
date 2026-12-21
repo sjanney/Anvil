@@ -1,4 +1,4 @@
-import { Trans } from "@lingui/react/macro";
+import { Trans, useLingui } from "@lingui/react/macro";
 import { formatElapsed } from "@superset/i18n/format";
 import { useFormat } from "@superset/i18n/use-format";
 import { Link } from "@tanstack/react-router";
@@ -13,6 +13,7 @@ interface RunRecordSideProps {
 }
 
 export function RunRecordSide({ run, projectName, now }: RunRecordSideProps) {
+	const { t } = useLingui();
 	const { formatDateTime, formatList } = useFormat();
 	const empty = <span className="text-muted-foreground">—</span>;
 	return (
@@ -44,10 +45,13 @@ export function RunRecordSide({ run, projectName, now }: RunRecordSideProps) {
 					</Link>
 				</PropertyRow>
 			)}
-			<PropertyRow label={<Trans>GPUs</Trans>}>
+			<PropertyRow label={<Trans>Compute</Trans>}>
 				{run.spec.gpuIds.length > 0
-					? formatList(run.spec.gpuIds.map(String))
-					: empty}
+					? t({
+							message: `GPU ${formatList(run.spec.gpuIds.map(String))}`,
+							context: "which GPUs a training run uses",
+						})
+					: t`CPU`}
 			</PropertyRow>
 			<PropertyRow label={<Trans>Queued</Trans>}>
 				<span className="tabular-nums">
