@@ -835,6 +835,8 @@ export const projectRouter = router({
 		.input(z.object({ projectId: z.string().uuid() }))
 		.mutation(async ({ ctx, input }) => {
 			const deleted = await softDeleteProject(ctx, input.projectId);
+			// ANVIL: training runs stop with the project.
+			ctx.runtime?.anvilRuns?.cancelProject(input.projectId);
 			return { success: true, repoPath: deleted?.repoPath ?? null };
 		}),
 

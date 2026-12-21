@@ -66,6 +66,7 @@ import {
 	resumeSandboxStartHookRun,
 	runSandboxSelfSeed,
 } from "./runtime/sandbox-self-seed";
+import { waitForTerminalBaseEnv } from "./terminal/env";
 import {
 	isAgentTerminalAlive,
 	registerWorkspaceTerminalRoute,
@@ -351,7 +352,12 @@ export function createApp(options: CreateAppOptions): CreateAppResult {
 		process.env.SUPERSET_HOST_RUN_MODE === "sandbox" ||
 		process.platform === "win32"
 			? undefined
-			: new AnvilRuns(db, join(dirname(config.dbPath), "anvil-runs"));
+			: new AnvilRuns(
+					db,
+					join(dirname(config.dbPath), "anvil-runs"),
+					undefined,
+					waitForTerminalBaseEnv(),
+				);
 	const runtime = {
 		agentJobs,
 		anvilRuns,
