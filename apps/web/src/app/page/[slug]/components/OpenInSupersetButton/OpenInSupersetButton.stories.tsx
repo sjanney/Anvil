@@ -22,23 +22,23 @@ type Story = StoryObj<typeof meta>;
 export const Default: Story = {
 	play: async ({ canvasElement }) => {
 		const link = within(canvasElement).getByRole("link", {
-			name: "Open in Paradev",
+			name: "Open in Anvil",
 		});
 		await expect(link).toBeVisible();
-		await expect(link).toHaveAttribute("href", `paradev://pages/${PAGE_SLUG}`);
+		await expect(link).toHaveAttribute("href", `anvil://pages/${PAGE_SLUG}`);
 	},
 };
 
 export const Tooltip: Story = {
 	play: async ({ canvasElement }) => {
 		await userEvent.hover(
-			within(canvasElement).getByRole("link", { name: "Open in Paradev" }),
+			within(canvasElement).getByRole("link", { name: "Open in Anvil" }),
 		);
 		await waitFor(() =>
 			expect(within(document.body).getByRole("tooltip")).toBeVisible(),
 		);
 		await expect(within(document.body).getByRole("tooltip")).toHaveTextContent(
-			"Open in Paradev",
+			"Open in Anvil",
 		);
 	},
 };

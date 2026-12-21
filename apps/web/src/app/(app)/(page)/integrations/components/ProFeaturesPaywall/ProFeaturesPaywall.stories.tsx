@@ -35,11 +35,9 @@ export const FromGitHub: Story = {
 		const body = within(document.body);
 		await waitFor(() => expect(body.getByRole("dialog")).toBeVisible());
 		await expect(
-			body.getByText(/Reach this Mac from anywhere via the Paradev relay/),
+			body.getByText(/Reach this Mac from anywhere via the Anvil relay/),
 		).toBeVisible();
-		await userEvent.click(
-			body.getByRole("button", { name: "Get Paradev Pro" }),
-		);
+		await userEvent.click(body.getByRole("button", { name: "Get Anvil Pro" }));
 		await expect(storyRouter.push).toHaveBeenCalledWith(
 			"/settings/billing/plans",
 		);

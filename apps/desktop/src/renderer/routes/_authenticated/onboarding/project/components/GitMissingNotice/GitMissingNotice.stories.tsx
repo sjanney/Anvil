@@ -207,7 +207,7 @@ export const ToolsInstalledGitNotFound: Story = {
 		const canvas = within(canvasElement);
 		await expect(
 			await canvas.findByText(
-				"Apple says the tools are installed, but Paradev can't find Git.",
+				"Apple says the tools are installed, but Anvil can't find Git.",
 			),
 		).toBeVisible();
 		await expect(

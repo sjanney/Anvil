@@ -22,7 +22,7 @@ export const Redirecting: Story = {
 			canvas.getByRole("link", { name: "Click here if not redirected" }),
 		).toHaveAttribute(
 			"href",
-			expect.stringMatching(/^paradev:\/\/plugins\/linear/),
+			expect.stringMatching(/^anvil:\/\/plugins\/linear/),
 		);
 	},
 };

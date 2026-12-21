@@ -19,7 +19,7 @@ export const Redirecting: Story = {
 		).toBeVisible();
 		await expect(
 			canvas.getByRole("link", { name: "Click here if not redirected" }),
-		).toHaveAttribute("href", "paradev://tasks/fix-flaky-checkout-test");
+		).toHaveAttribute("href", "anvil://tasks/fix-flaky-checkout-test");
 	},
 };
 

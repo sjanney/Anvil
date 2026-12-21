@@ -42,7 +42,7 @@ export const SessionExpired: Story = {
 	play: async ({ canvasElement }) => {
 		await expect(
 			within(canvasElement).getByText(
-				"Your Paradev session in this browser has expired. Sign in again to continue.",
+				"Your Anvil session in this browser has expired. Sign in again to continue.",
 			),
 		).toBeVisible();
 	},
@@ -55,7 +55,7 @@ export const ForConnector: Story = {
 		await expect(canvas.getByText("Sign in to connect Claude")).toBeVisible();
 		await expect(
 			canvas.getByText(
-				"This browser is not signed in to Paradev. Sign in to continue to Claude.",
+				"This browser is not signed in to Anvil. Sign in to continue to Claude.",
 			),
 		).toBeVisible();
 	},
@@ -66,7 +66,7 @@ export const ForConnectorSessionExpired: Story = {
 	play: async ({ canvasElement }) => {
 		await expect(
 			within(canvasElement).getByText(
-				"Your Paradev session in this browser has expired. Sign in again to continue to Claude.",
+				"Your Anvil session in this browser has expired. Sign in again to continue to Claude.",
 			),
 		).toBeVisible();
 	},

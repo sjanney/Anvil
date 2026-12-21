@@ -58,7 +58,7 @@ export const AlreadyLinkedByOwner: Story = {
 	}),
 	play: async () => {
 		await expectToast(
-			"This Linear account is already connected to another Paradev organization by Jordan Alvarez. Ask them to disconnect it there first.",
+			"This Linear account is already connected to another Anvil organization by Jordan Alvarez. Ask them to disconnect it there first.",
 		);
 	},
 };
@@ -69,7 +69,7 @@ export const AlreadyLinkedNoOwner: Story = {
 	}),
 	play: async () => {
 		await expectToast(
-			"This Linear account is already connected by another Paradev organization.",
+			"This Linear account is already connected by another Anvil organization.",
 		);
 	},
 };

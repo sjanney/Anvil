@@ -34,7 +34,7 @@ export const SignedOut: Story = {
 		await expect(canvas.getByRole("button", { name: "Report" })).toBeVisible();
 		await expect(
 			canvas.getByText(
-				"This page was published by a Paradev user. Its contents are unverified.",
+				"This page was published by an Anvil user. Its contents are unverified.",
 			),
 		).toBeVisible();
 	},
@@ -46,7 +46,7 @@ export const SignedInOutsider: Story = {
 	play: async ({ canvasElement }) => {
 		const canvas = within(canvasElement);
 		await expect(
-			canvas.getByRole("link", { name: "Open in Paradev" }),
+			canvas.getByRole("link", { name: "Open in Anvil" }),
 		).toBeVisible();
 		await expect(canvas.queryByRole("link", { name: "Sign in" })).toBeNull();
 	},

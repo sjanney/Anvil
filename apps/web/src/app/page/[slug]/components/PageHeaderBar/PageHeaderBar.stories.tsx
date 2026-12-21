@@ -80,7 +80,7 @@ export const Owner: Story = {
 			canvas.getByRole("button", { name: /^Comment on this page/ }),
 		).toBeVisible();
 		await expect(
-			canvas.getByRole("link", { name: "Open in Paradev" }),
+			canvas.getByRole("link", { name: "Open in Anvil" }),
 		).toBeVisible();
 		await expect(
 			canvas.getByRole("button", { name: "Share page" }),

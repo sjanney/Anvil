@@ -6,7 +6,7 @@ const meta = {
 	title: "Auth/Desktop/Redirect",
 	component: DesktopRedirect,
 	args: {
-		url: "paradev://auth/callback?token=story-token&expiresAt=2026-12-18T15%3A30%3A00.000Z&state=desktop-state-7f3a",
+		url: "anvil://auth/callback?token=story-token&expiresAt=2026-12-18T15%3A30%3A00.000Z&state=desktop-state-7f3a",
 	},
 } satisfies Meta<typeof DesktopRedirect>;
 
@@ -20,10 +20,10 @@ export const Opening: Story = {
 			canvas.getByRole("heading", { name: "You're signed in" }),
 		).toBeVisible();
 		await waitFor(() =>
-			expect(canvas.getByText("Opening Paradev…")).toBeVisible(),
+			expect(canvas.getByText("Opening Anvil…")).toBeVisible(),
 		);
 		await expect(
-			canvas.getByRole("link", { name: "Open Paradev" }),
+			canvas.getByRole("link", { name: "Open Anvil" }),
 		).toBeVisible();
 	},
 };

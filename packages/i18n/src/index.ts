@@ -11,7 +11,7 @@ import {
 
 export { i18n };
 // ANVIL: every catalog goes through rebrandMessages.
-export const enMessages = rebrandMessages(upstreamEnMessages);
+export const enMessages = rebrandMessages(upstreamEnMessages, "en");
 export * from "./locales";
 
 // English is bundled: it is the fallback for any message a translation is
@@ -93,7 +93,7 @@ export function inferLocaleWithSource(): {
 /** Returns a request's catalog without changing the active global locale. */
 export async function getLocaleMessages(locale: SupportedLocale) {
 	const load = CATALOGS[locale];
-	return load ? rebrandMessages((await load()).messages) : enMessages;
+	return load ? rebrandMessages((await load()).messages, locale) : enMessages;
 }
 
 /** Loads a catalog without activating it. Resolves immediately if cached. */
