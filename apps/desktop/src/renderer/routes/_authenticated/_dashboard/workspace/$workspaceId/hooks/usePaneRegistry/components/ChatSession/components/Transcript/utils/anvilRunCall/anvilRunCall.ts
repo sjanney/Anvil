@@ -2,7 +2,8 @@ import type { ToolCall } from "@superset/chat/protocol";
 import { toolCallCommand, unwrapShellCommand } from "../shellIntent";
 
 const RUN_COMMAND =
-	/(?:^|[\s;&|(])(?:\S*\/)?(?:anvil|paradev|superset)\s+run\s+(launch|starter|get|logs|cancel)\b([^;&|\n]*)/;
+	/(?:^|[\s;&|(])(?:\S*\/)?(?:anvil|paradev|superset)\s+run\s+(launch|starter|again|resume|get|logs|cancel|note)\b([^;&|\n]*)/;
+const STARTS_RUN = new Set(["launch", "starter", "again", "resume"]);
 const RUN_ID =
 	/\b[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}\b/i;
 
@@ -24,7 +25,9 @@ const PROPOSAL_ID = /anvilProposalId(?:"\s*:\s*"|=)([^"\s]+)/;
 
 function anvilTool(item: ToolCall): string | undefined {
 	const name = item.mcpServer?.tool ?? item.toolName.split("__").at(-1);
-	return /^run_(?:launch|propose|get|logs|cancel)$/.exec(name ?? "")?.[0];
+	return /^run_(?:launch|again|resume|propose|get|logs|cancel|note)$/.exec(
+		name ?? "",
+	)?.[0];
 }
 
 function findRunId(text: string): { runId: string } | null {
@@ -36,18 +39,17 @@ function findRunId(text: string): { runId: string } | null {
 export function anvilRunCall(item: ToolCall): { runId: string } | null {
 	const tool = anvilTool(item);
 	if (tool === "run_propose") return null;
-	if (tool && tool !== "run_launch")
-		return findRunId(JSON.stringify(item.rawInput ?? null));
-	if (tool) return launchedRun(item);
+	if (tool)
+		return STARTS_RUN.has(tool.slice("run_".length))
+			? launchedRun(item)
+			: findRunId(JSON.stringify(item.rawInput ?? null));
 	const command = toolCallCommand(item);
 	if (!command) return null;
 	const match = RUN_COMMAND.exec(unwrapShellCommand(command));
 	if (!match) return null;
 	const [, verb, rest = ""] = match;
 	if (/--ssh\b/.test(rest)) return null;
-	return verb === "launch" || verb === "starter"
-		? launchedRun(item)
-		: findRunId(rest);
+	return verb && STARTS_RUN.has(verb) ? launchedRun(item) : findRunId(rest);
 }
 
 function launchedRun(item: ToolCall) {

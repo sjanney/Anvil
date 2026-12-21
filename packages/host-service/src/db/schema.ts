@@ -1,8 +1,11 @@
 import {
+	experimentStatuses,
 	type RunConfiguration,
 	type RunProvenance,
 	type RunSpec,
 	runStatuses,
+	runStopReasons,
+	type TrainingLimits,
 } from "@anvil/core";
 import type {
 	AgentDefinitionId,
@@ -13,10 +16,12 @@ import {
 	index,
 	integer,
 	primaryKey,
+	real,
 	sqliteTable,
 	text,
 	uniqueIndex,
 } from "drizzle-orm/sqlite-core";
+import type { TerminalAgentBinding } from "../terminal-agents/types";
 import type { ArchiveReason } from "../workspaces/archive-state";
 
 export const terminalSessions = sqliteTable(
@@ -145,6 +150,9 @@ export const hostSettings = sqliteTable("host_settings", {
 	id: integer().primaryKey().default(1),
 	// ANVIL: optional interpreter for local recipes, downloads, and inference.
 	trainingPython: text("training_python"),
+	trainingLimits: text("training_limits", {
+		mode: "json",
+	}).$type<TrainingLimits>(),
 	worktreeBaseDir: text("worktree_base_dir"),
 	branchPrefixMode: text("branch_prefix_mode").$type<BranchPrefixMode>(),
 	branchPrefixCustom: text("branch_prefix_custom"),
@@ -469,8 +477,16 @@ export const anvilTrainingRuns = sqliteTable(
 		logTruncated: integer("log_truncated", { mode: "boolean" })
 			.notNull()
 			.default(false),
+		stopReason: text("stop_reason", { enum: runStopReasons }),
+		activeMs: integer("active_ms").notNull().default(0),
+		parentRunId: text("parent_run_id"),
+		experimentId: text("experiment_id"),
+		hypothesis: text(),
+		conclusion: text(),
+		notify: text({ mode: "json" }).$type<TerminalAgentBinding>(),
 	},
 	(table) => [
+		index("anvil_training_runs_experiment_idx").on(table.experimentId),
 		index("anvil_training_runs_created_idx").on(table.createdAt, table.id),
 	],
 );
@@ -483,4 +499,22 @@ export const anvilRunProposals = sqliteTable("anvil_run_proposals", {
 	spec: text({ mode: "json" }).$type<RunSpec>().notNull(),
 	createdAt: integer("created_at").notNull(),
 	status: text({ enum: ["pending", "approved", "declined"] }).notNull(),
+	notify: text({ mode: "json" }).$type<TerminalAgentBinding>(),
+});
+
+// ANVIL: a goal with a budget. Its runs point at it through experimentId.
+export const anvilExperiments = sqliteTable("anvil_experiments", {
+	id: text().primaryKey(),
+	projectId: text("project_id").notNull(),
+	workspaceId: text("workspace_id"),
+	goal: text().notNull(),
+	metric: text().notNull(),
+	direction: text({ enum: ["min", "max"] }).notNull(),
+	target: real(),
+	maxRuns: integer("max_runs").notNull(),
+	maxMinutes: integer("max_minutes").notNull(),
+	status: text({ enum: experimentStatuses }).notNull(),
+	conclusion: text(),
+	createdAt: integer("created_at").notNull(),
+	finishedAt: integer("finished_at"),
 });

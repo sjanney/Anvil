@@ -40,6 +40,7 @@ import type { ApiAuthProvider } from "./providers/auth";
 import type { HostAuthProvider } from "./providers/host-auth";
 import { AgentJobRunner } from "./runtime/agent-jobs";
 import { AnvilRuns } from "./runtime/anvil-runs";
+import { deliverToAgent, runMessage } from "./runtime/anvil-runs/notify-agent";
 import {
 	ARCHIVED_WORKSPACE_CLEANUP_TICK_MS,
 	getArchivedWorkspaceRetentionHours,
@@ -357,6 +358,30 @@ export function createApp(options: CreateAppOptions): CreateAppResult {
 					join(dirname(config.dbPath), "anvil-runs"),
 					undefined,
 					waitForTerminalBaseEnv(),
+					{
+						notifyAgent: (expected, run) =>
+							deliverToAgent({
+								expected,
+								getAgent: () =>
+									terminalAgentStore.getChatOrTerminalAgent(
+										expected.terminalId,
+									),
+								send: async () => {
+									const result = await sendToAgent({
+										terminalId: expected.terminalId,
+										workspaceId: expected.workspaceId,
+										text: runMessage(run),
+										submit: true,
+										expectedAgent: expected,
+										terminalAgentStore,
+										chatRuntime: () => chatV3.runtime(),
+										db,
+										eventBus,
+									});
+									if ("error" in result) throw new Error(result.error);
+								},
+							}),
+					},
 				);
 	const runtime = {
 		agentJobs,

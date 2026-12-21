@@ -1,7 +1,7 @@
 import { runSpecSchema } from "@anvil/core";
 import { CLIError, positional, string } from "@superset/cli-framework";
 import { command } from "../../../lib/command";
-import { localRunClient } from "../local";
+import { localRunClient, runLinks } from "../local";
 import { resolveRunTarget } from "../target";
 
 export default command({
@@ -37,6 +37,7 @@ export default command({
 		const data = await client.anvilRuns.propose.mutate({
 			...target,
 			spec: parsed.data,
+			terminalId: runLinks({}).terminalId,
 		});
 		return { data, message: `anvilProposalId=${data.id}` };
 	},

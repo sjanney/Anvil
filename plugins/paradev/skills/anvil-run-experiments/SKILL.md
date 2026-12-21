@@ -1,0 +1,70 @@
+---
+name: anvil-run-experiments
+description: Improve a model toward a goal in Anvil with a series of training runs inside a fixed budget. Use when a user asks to improve a metric, tune hyperparameters, compare ideas, or let an agent run training experiments on its own.
+---
+
+# Run experiments in Anvil
+
+An experiment is a goal, one metric, and a budget. Anvil enforces the budget, records each run, and decides from the metrics if the target was met. You choose what to try.
+
+Read `anvil-train-model` first if the project has no training script that works in Anvil. Tool names below have CLI forms under `anvil run experiment`.
+
+## 1. Agree on the goal
+
+You need four things:
+
+- **Metric**: a number that the script writes to `metrics.json`, measured on validation data.
+- **Direction and target**: for example, `min` and `0.35`. Leave out the target if the user has none.
+- **Budget**: runs and total minutes. The defaults are 10 runs and 360 minutes.
+- **Freedom**: what you may change. The validation data and the metric code are never included.
+
+Take these from the request when you can. Ask one short question if the metric or the budget is unclear. Then call `experiment_start`, and tell the user the budget.
+
+## 2. Measure the baseline
+
+The first setup in the experiment is the baseline. Launch the current setup two times with two seeds, before you change anything. Do smoke runs without the experiment ID, because the first finished setup becomes the baseline. The gap between the two seeds is the noise. An idea that wins by less than the noise has not won.
+
+Reserve budget now: two runs for the baseline and one or two at the end to confirm the winner.
+
+## 3. Repeat
+
+1. **Read the evidence.** Call `experiment_get` for results, budget, and earlier hypotheses. Look at the curves and wrong outputs of the last run, not only its score.
+2. **Choose one idea.** Take the one with the best expected gain for its cost. Fix errors in the data before you tune the model. Usual order: data, learning rate, regularization or model size, then small details.
+3. **Write the hypothesis.** Pass it to `run_launch` before the run: "Loss is flat after step 500, so a higher learning rate should reach below 0.40." Include the experiment ID and a seed.
+4. **Change one thing.** Pass it as an argument in the spec. Two changes in one run hide which one helped.
+5. **End your turn.** Anvil sends a message when the run ends. Do not poll.
+6. **Write the conclusion.** Use `run_note` with the numbers. State if the hypothesis was wrong. A failed idea is a result.
+
+Save budget with short runs: compare several ideas at a small step count, and give the full length only to the best ones. A short run is a different setup, so compare it only with other short runs.
+
+To launch several runs at one time, vary only the arguments. Do not edit code while runs wait, because a waiting run uses the code that exists when it starts.
+
+## 4. Confirm
+
+A single good run is not a win. Repeat the best setup with a new seed by using `run_again`. The `verdict` in `experiment_get` compares it with the baseline:
+
+- `better`: both sides have two or more seeds and the results do not overlap.
+- `unproven`: add a seed, or report that the gain is not proven.
+- `worse`: return to the best earlier setup.
+
+If you edit any file between the seeds, they are not repeats, because the code is different.
+
+## 5. Finish
+
+Stop when the target is met and confirmed, the budget is used, or three ideas in a row give no gain. Do not use the remaining budget only because it is there. If you have no good idea left, say so.
+
+Call `experiment_finish` with a conclusion. Then report:
+
+- the goal, and if it was met
+- baseline and best result, with seeds and range
+- what helped, what did not, and what you did not test
+- the run ID and checkpoint to use
+- the best next experiment, if there is one
+
+## Rules
+
+- Never change the validation data, the metric, or the target to get a better score. If they are wrong, stop and tell the user. The old results are then not comparable.
+- Never train on validation or test rows.
+- Do not change the host limits and do not start a second experiment to get more budget. Ask the user.
+- Report each run, also failed and canceled ones.
+- Stop and ask if two runs in a row fail for the same reason.

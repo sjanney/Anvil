@@ -3248,6 +3248,61 @@
 			"options": [],
 			"args": []
 		},
+		"run again": {
+			"runnable": true,
+			"sandbox": false,
+			"options": [
+				{
+					"name": "data-dir",
+					"aliases": [],
+					"type": "string",
+					"required": false
+				},
+				{
+					"name": "exact",
+					"aliases": [],
+					"type": "boolean",
+					"required": false
+				},
+				{
+					"name": "experiment",
+					"aliases": [],
+					"type": "string",
+					"required": false
+				},
+				{
+					"name": "hypothesis",
+					"aliases": [],
+					"type": "string",
+					"required": false
+				},
+				{
+					"name": "name",
+					"aliases": [],
+					"type": "string",
+					"required": false
+				},
+				{
+					"name": "seed",
+					"aliases": [],
+					"type": "number",
+					"required": false,
+					"int": true
+				},
+				{
+					"name": "ssh",
+					"aliases": [],
+					"type": "string",
+					"required": false
+				}
+			],
+			"args": [
+				{
+					"name": "id",
+					"required": true
+				}
+			]
+		},
 		"run cancel": {
 			"runnable": true,
 			"sandbox": false,
@@ -3260,6 +3315,144 @@
 				},
 				{
 					"name": "ssh",
+					"aliases": [],
+					"type": "string",
+					"required": false
+				}
+			],
+			"args": [
+				{
+					"name": "id",
+					"required": true
+				}
+			]
+		},
+		"run experiment": {
+			"runnable": false,
+			"options": [],
+			"args": []
+		},
+		"run experiment finish": {
+			"runnable": true,
+			"sandbox": false,
+			"options": [
+				{
+					"name": "conclusion",
+					"aliases": [],
+					"type": "string",
+					"required": true
+				},
+				{
+					"name": "data-dir",
+					"aliases": [],
+					"type": "string",
+					"required": false
+				}
+			],
+			"args": [
+				{
+					"name": "id",
+					"required": true
+				}
+			]
+		},
+		"run experiment get": {
+			"runnable": true,
+			"sandbox": false,
+			"options": [
+				{
+					"name": "data-dir",
+					"aliases": [],
+					"type": "string",
+					"required": false
+				}
+			],
+			"args": [
+				{
+					"name": "id",
+					"required": true
+				}
+			]
+		},
+		"run experiment list": {
+			"runnable": true,
+			"sandbox": false,
+			"options": [
+				{
+					"name": "data-dir",
+					"aliases": [],
+					"type": "string",
+					"required": false
+				}
+			],
+			"args": []
+		},
+		"run experiment start": {
+			"runnable": true,
+			"sandbox": false,
+			"options": [
+				{
+					"name": "data-dir",
+					"aliases": [],
+					"type": "string",
+					"required": false
+				},
+				{
+					"name": "direction",
+					"aliases": [],
+					"type": "string",
+					"required": true,
+					"enum": ["min", "max"]
+				},
+				{
+					"name": "goal",
+					"aliases": [],
+					"type": "string",
+					"required": true
+				},
+				{
+					"name": "max-minutes",
+					"aliases": [],
+					"type": "number",
+					"required": false,
+					"default": 360,
+					"int": true
+				},
+				{
+					"name": "max-runs",
+					"aliases": [],
+					"type": "number",
+					"required": false,
+					"default": 10,
+					"int": true
+				},
+				{
+					"name": "metric",
+					"aliases": [],
+					"type": "string",
+					"required": true
+				},
+				{
+					"name": "project",
+					"aliases": [],
+					"type": "string",
+					"required": false
+				},
+				{
+					"name": "target",
+					"aliases": [],
+					"type": "number",
+					"required": false
+				}
+			],
+			"args": []
+		},
+		"run experiment stop": {
+			"runnable": true,
+			"sandbox": false,
+			"options": [
+				{
+					"name": "data-dir",
 					"aliases": [],
 					"type": "string",
 					"required": false
@@ -3307,6 +3500,18 @@
 					"required": false
 				},
 				{
+					"name": "experiment",
+					"aliases": [],
+					"type": "string",
+					"required": false
+				},
+				{
+					"name": "hypothesis",
+					"aliases": [],
+					"type": "string",
+					"required": false
+				},
+				{
 					"name": "project",
 					"aliases": [],
 					"type": "string",
@@ -3325,6 +3530,52 @@
 					"required": true
 				}
 			]
+		},
+		"run limits": {
+			"runnable": true,
+			"sandbox": false,
+			"options": [
+				{
+					"name": "data-dir",
+					"aliases": [],
+					"type": "string",
+					"required": false
+				},
+				{
+					"name": "max-queued-runs",
+					"aliases": [],
+					"type": "number",
+					"required": false,
+					"int": true
+				},
+				{
+					"name": "max-run-minutes",
+					"aliases": [],
+					"type": "number",
+					"required": false,
+					"int": true
+				},
+				{
+					"name": "min-free-disk-gib",
+					"aliases": [],
+					"type": "number",
+					"required": false
+				},
+				{
+					"name": "ssh",
+					"aliases": [],
+					"type": "string",
+					"required": false
+				},
+				{
+					"name": "stall-minutes",
+					"aliases": [],
+					"type": "number",
+					"required": false,
+					"int": true
+				}
+			],
+			"args": []
 		},
 		"run list": {
 			"runnable": true,
@@ -3382,6 +3633,42 @@
 			],
 			"args": []
 		},
+		"run note": {
+			"runnable": true,
+			"sandbox": false,
+			"options": [
+				{
+					"name": "conclusion",
+					"aliases": [],
+					"type": "string",
+					"required": false
+				},
+				{
+					"name": "data-dir",
+					"aliases": [],
+					"type": "string",
+					"required": false
+				},
+				{
+					"name": "hypothesis",
+					"aliases": [],
+					"type": "string",
+					"required": false
+				},
+				{
+					"name": "ssh",
+					"aliases": [],
+					"type": "string",
+					"required": false
+				}
+			],
+			"args": [
+				{
+					"name": "id",
+					"required": true
+				}
+			]
+		},
 		"run propose": {
 			"runnable": true,
 			"sandbox": false,
@@ -3402,6 +3689,61 @@
 			"args": [
 				{
 					"name": "spec",
+					"required": true
+				}
+			]
+		},
+		"run resume": {
+			"runnable": true,
+			"sandbox": false,
+			"options": [
+				{
+					"name": "checkpoint",
+					"aliases": [],
+					"type": "string",
+					"required": false
+				},
+				{
+					"name": "data-dir",
+					"aliases": [],
+					"type": "string",
+					"required": false
+				},
+				{
+					"name": "experiment",
+					"aliases": [],
+					"type": "string",
+					"required": false
+				},
+				{
+					"name": "hypothesis",
+					"aliases": [],
+					"type": "string",
+					"required": false
+				},
+				{
+					"name": "max-minutes",
+					"aliases": [],
+					"type": "number",
+					"required": false,
+					"int": true
+				},
+				{
+					"name": "name",
+					"aliases": [],
+					"type": "string",
+					"required": false
+				},
+				{
+					"name": "ssh",
+					"aliases": [],
+					"type": "string",
+					"required": false
+				}
+			],
+			"args": [
+				{
+					"name": "id",
 					"required": true
 				}
 			]

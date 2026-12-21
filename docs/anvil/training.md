@@ -79,6 +79,45 @@ MCP server to the agent with command `anvil` and arguments `["run", "mcp"]`.
 `run_launch` starts a run and `run_propose` asks for approval first. Other tools
 cancel and read runs, search models and datasets, and report compute status. They reach only the host on the same machine.
 
+## Limits
+
+Anvil stops a run when it reaches the time limit, makes no progress, has a loss
+that is not a number or that explodes, or when the disk is almost full. The run
+gets the status failed and a stop reason, and has 30 seconds to save a
+checkpoint. Time while the machine sleeps does not count.
+
+`anvil run limits` shows the limits of the host. The defaults are 6 hours for
+each run, 20 queued runs, 10 GiB of free disk to start a run, and 30 minutes
+without progress. Change one with, for example,
+`anvil run limits --max-run-minutes 600`. A spec can set `limits.maxMinutes`,
+which only shortens the host limit, `limits.stallMinutes`, and
+`limits.stopOnDivergence`.
+
+## Repeat and resume
+
+At launch, Anvil saves the code of a Git project, with uncommitted and untracked
+files, as a commit under `refs/anvil/runs/<run id>` in the local repository. It
+does not change your branch, index, or files. A normal `git push` does not send
+these refs. Ignored files and `.env` files that Git does not track stay out.
+Anvil saves no snapshot if the changed files are more than 100 MB. When the run
+starts, Anvil also records the Python packages and a fingerprint of each path in
+`data`.
+
+`anvil run again <id>` repeats a run and reports what changed. `--seed 2` uses
+another seed, and `--exact` uses the saved code. `anvil run resume <id>`
+continues from the newest checkpoint. The script receives `ANVIL_SEED`,
+`ANVIL_PROJECT_DIR`, and `ANVIL_RESUME_FROM`.
+
+## Experiments
+
+An experiment has a goal, a metric from `metrics.json`, and a budget of runs and
+minutes. Start one with `anvil run experiment start`, and launch runs with
+`--experiment <id>`. Anvil refuses runs over the budget, groups runs that differ
+only by seed, and decides from the metrics if the target was met. When a run
+ends, Anvil wakes the agent that launched it, between its turns.
+
+## Other machines
+
 Use `--ssh user@host` on the run commands to target another machine through
 your existing SSH configuration. Anvil's CLI must be on PATH on that machine,
 its local host service must be running, and the project and training script

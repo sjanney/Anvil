@@ -16,6 +16,34 @@ export const runOptions = {
 	),
 };
 
+/** Options for a command that starts a run. */
+export const runLinkOptions = {
+	experiment: string().desc("Experiment ID that this run belongs to"),
+	hypothesis: string().desc("What you expect this run to show"),
+};
+
+/** The host wakes the agent in this terminal when the run ends. */
+export function runLinks(options: {
+	experiment?: string;
+	hypothesis?: string;
+}) {
+	return {
+		experimentId: options.experiment,
+		hypothesis: options.hypothesis,
+		terminalId: readPublicEnv("TERMINAL_ID"),
+	};
+}
+
+export function toFlags(
+	options: Record<string, string | number | boolean | undefined>,
+) {
+	return Object.entries(options).flatMap(([name, value]) =>
+		value === undefined || value === false
+			? []
+			: [value === true ? `--${name}` : `--${name}=${value}`],
+	);
+}
+
 export function localRunClient(dataDir?: string) {
 	const localHome = join(
 		resolve(
