@@ -141,11 +141,17 @@ def record_validation(step, loss):
 
 def train_with_mlx():
     import mlx.core as mx
+    from mlx import nn
     from mlx.utils import tree_flatten
     from mlx_lm import load
     from mlx_lm.lora import CONFIG_DEFAULTS, train_model
     from mlx_lm.tuner.callbacks import TrainingCallback
     from mlx_lm.tuner.datasets import create_dataset
+
+    # mlx_lm computes the loss in the precision of the model. Half precision
+    # rounds small losses to steps of about 0.06, which hides real differences.
+    cross_entropy = nn.losses.cross_entropy
+    nn.losses.cross_entropy = lambda logits, *rest, **options: cross_entropy(logits.astype(mx.float32), *rest, **options)
 
     model, tokenizer = load(args.model)
     train, validation, kind = prepare(tokenizer)
