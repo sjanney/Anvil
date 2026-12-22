@@ -10,7 +10,7 @@ There are two ways to run the app from source. Most changes need only the first.
 ## Run Anvil
 
 ```bash
-git clone https://github.com/sjanney/Furlong.git anvil
+git clone https://github.com/sjanney/Anvil.git
 cd Anvil
 bun install --frozen-lockfile
 bun run dev:anvil

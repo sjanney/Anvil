@@ -6,7 +6,7 @@ Thank you for helping keep Anvil's users safe by reporting vulnerabilities respo
 
 Please do not report security vulnerabilities through public GitHub issues or social media.
 
-Use GitHub's private vulnerability reporting: the ["Report a vulnerability"](https://github.com/sjanney/Furlong/security/advisories/new) button under the Security tab of this repository.
+Use GitHub's private vulnerability reporting: the ["Report a vulnerability"](https://github.com/sjanney/Anvil/security/advisories/new) button under the Security tab of this repository.
 
 Please include as much of the following as you can:
 

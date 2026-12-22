@@ -6,9 +6,9 @@
 
 The open-source workspace for training open models with Claude Code, Codex, and any coding agent.
 
-[**Get started**](#get-started) &nbsp;&bull;&nbsp; [Documentation](docs/anvil/training.md) &nbsp;&bull;&nbsp; [Contributing](CONTRIBUTING.md) &nbsp;&bull;&nbsp; [Issues](https://github.com/sjanney/Furlong/issues)
+[**Get started**](#get-started) &nbsp;&bull;&nbsp; [Documentation](docs/anvil/training.md) &nbsp;&bull;&nbsp; [Contributing](CONTRIBUTING.md) &nbsp;&bull;&nbsp; [Issues](https://github.com/sjanney/Anvil/issues)
 
-[![GitHub stars](https://img.shields.io/github/stars/sjanney/Furlong?style=flat&logo=github)](https://github.com/sjanney/Furlong/stargazers)
+[![GitHub stars](https://img.shields.io/github/stars/sjanney/Anvil?style=flat&logo=github)](https://github.com/sjanney/Anvil/stargazers)
 [![License](https://img.shields.io/badge/license-MIT-blue?style=flat)](LICENSE.md)
 
 </div>
@@ -31,7 +31,7 @@ There is no packaged download yet, so you run Anvil from source.
 1. **Install the tools.** You need [Bun](https://bun.sh/) 1.4.3 or later, [Git](https://git-scm.com/), and Python 3.
 2. **Start the app.**
    ```bash
-   git clone https://github.com/sjanney/Furlong.git anvil
+   git clone https://github.com/sjanney/Anvil.git
    cd Anvil
    bun install --frozen-lockfile
    bun run dev:anvil
@@ -288,14 +288,14 @@ Training, evals and the Playground run on your machine. Anvil contacts Hugging F
 
 Bug reports, ideas and pull requests are welcome. Start the app with `bun run dev:anvil`, and read [CONTRIBUTING.md](CONTRIBUTING.md) for the checks to run and how to open a pull request. The [codebase map](docs/anvil/CODEBASE_MAP.md) shows where things live, and the [fork strategy](docs/anvil/FORK_STRATEGY.md) explains how Anvil keeps up with Paradev.
 
-<a href="https://github.com/sjanney/Furlong/graphs/contributors">
-  <img src="https://contrib.rocks/image?repo=sjanney/Furlong&max=48" alt="Contributors to Anvil and Paradev" />
+<a href="https://github.com/sjanney/Anvil/graphs/contributors">
+  <img src="https://contrib.rocks/image?repo=sjanney/Anvil&max=48" alt="Contributors to Anvil and Paradev" />
 </a>
 
 ## Community
 
-- **[Star this repo](https://github.com/sjanney/Furlong)** to follow along
-- **[GitHub Issues](https://github.com/sjanney/Furlong/issues)**: report bugs, request features, and ask questions
+- **[Star this repo](https://github.com/sjanney/Anvil)** to follow along
+- **[GitHub Issues](https://github.com/sjanney/Anvil/issues)**: report bugs, request features, and ask questions
 - **[Security policy](SECURITY.md)**: report a vulnerability privately
 
 ## License

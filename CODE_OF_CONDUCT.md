@@ -60,7 +60,7 @@ representative at an online or offline event.
 
 Instances of abusive, harassing, or otherwise unacceptable behavior may be
 reported privately to the maintainers through the
-["Report a vulnerability"](https://github.com/sjanney/Furlong/security/advisories/new)
+["Report a vulnerability"](https://github.com/sjanney/Anvil/security/advisories/new)
 form. Start the title with "Conduct".
 All complaints will be reviewed and investigated promptly and fairly.
 

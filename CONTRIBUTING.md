@@ -5,14 +5,14 @@ Thanks for contributing! Please follow our [code of conduct](./CODE_OF_CONDUCT.m
 ## Before you start
 
 - **Bug fixes, docs, and small improvements**: open a PR directly. No issue needed.
-- **New features or larger changes**: [open an issue](https://github.com/sjanney/Furlong/issues/new/choose) first so we can agree on the approach before you build it.
-- **Questions**: [open an issue](https://github.com/sjanney/Furlong/issues/new/choose). There is no chat server.
+- **New features or larger changes**: [open an issue](https://github.com/sjanney/Anvil/issues/new/choose) first so we can agree on the approach before you build it.
+- **Questions**: [open an issue](https://github.com/sjanney/Anvil/issues/new/choose). There is no chat server.
 - **Changes that are not about training**: Anvil is a fork of [Paradev](https://github.com/paradevai/paradev) and takes its updates. If your change to the terminal, chat, diff viewer or browser helps Paradev users too, propose it there, and Anvil gets it with the next merge.
 
 ## Local development
 
 ```bash
-git clone https://github.com/sjanney/Furlong.git anvil
+git clone https://github.com/sjanney/Anvil.git
 cd Anvil
 bun install --frozen-lockfile
 bun run dev:anvil
