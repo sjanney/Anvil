@@ -249,7 +249,7 @@ export function TrainingRunsView({
 							</Tabs>
 							<div className="flex flex-wrap items-center gap-2">
 								{selected.length > 0 && (
-									<>
+									<div className="flex items-center gap-2 motion-safe:animate-in motion-safe:fade-in-0 motion-safe:slide-in-from-right-2 motion-safe:duration-200">
 										<span className="text-muted-foreground text-xs">
 											{selected.length < 2 ? (
 												<Trans>Select another run to compare</Trans>
@@ -264,7 +264,7 @@ export function TrainingRunsView({
 										>
 											<Trans>Clear</Trans>
 										</Button>
-									</>
+									</div>
 								)}
 								<Button
 									size="sm"

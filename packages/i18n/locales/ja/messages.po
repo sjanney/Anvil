@@ -3126,8 +3126,8 @@ msgstr "進行が止まったため、Anvil がこの実行を停止しました
 msgid "Anvil stopped this run because its experiment ran out of time."
 msgstr "実験の残り時間がなくなったため、Anvil がこの実行を停止しました。"
 
-msgid "Anvil stopped this run because its loss was no longer a number."
-msgstr "損失が数値でなくなったため、Anvil がこの実行を停止しました。"
+msgid "Anvil stopped this run because its loss grew too much or was no longer a number."
+msgstr "損失が大きくなりすぎたか数値でなくなったため、Anvil がこの実行を停止しました。"
 
 msgid "Anvil stopped this run because the disk was almost full."
 msgstr "ディスクの空きがほとんどないため、Anvil がこの実行を停止しました。"
@@ -21316,6 +21316,10 @@ msgstr "{waitingFor} の後に開始"
 
 msgid "Starts at {label} when it next wakes"
 msgstr "次回の起動時に {label} で起動します"
+
+#. placeholder {0}: formatNumber(neededDiskSpace, { style: "unit", unit: "gigabyte", })
+msgid "Starts when {0} of disk space is free"
+msgstr "ディスクの空き容量が {0} になると開始します"
 
 msgid "Starts when this machine is free"
 msgstr "このマシンが空いたら開始"

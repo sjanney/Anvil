@@ -3126,8 +3126,8 @@ msgstr "Anvil đã dừng lần chạy này vì không có tiến triển."
 msgid "Anvil stopped this run because its experiment ran out of time."
 msgstr "Anvil đã dừng lần chạy này vì thí nghiệm đã hết thời gian."
 
-msgid "Anvil stopped this run because its loss was no longer a number."
-msgstr "Anvil đã dừng lần chạy này vì giá trị mất mát không còn là một con số."
+msgid "Anvil stopped this run because its loss grew too much or was no longer a number."
+msgstr "Anvil đã dừng lần chạy này vì giá trị mất mát tăng quá cao hoặc không còn là một con số."
 
 msgid "Anvil stopped this run because the disk was almost full."
 msgstr "Anvil đã dừng lần chạy này vì ổ đĩa gần đầy."
@@ -21316,6 +21316,10 @@ msgstr "Bắt đầu sau {waitingFor}"
 
 msgid "Starts at {label} when it next wakes"
 msgstr "Sẽ khởi động với {label} ở lần đánh thức tiếp theo"
+
+#. placeholder {0}: formatNumber(neededDiskSpace, { style: "unit", unit: "gigabyte", })
+msgid "Starts when {0} of disk space is free"
+msgstr "Bắt đầu khi ổ đĩa còn trống {0}"
 
 msgid "Starts when this machine is free"
 msgstr "Bắt đầu khi máy này rảnh"

@@ -3126,8 +3126,8 @@ msgstr "Anvil bu çalıştırmayı ilerlemediği için durdurdu."
 msgid "Anvil stopped this run because its experiment ran out of time."
 msgstr "Anvil bu çalıştırmayı deneyin süresi dolduğu için durdurdu."
 
-msgid "Anvil stopped this run because its loss was no longer a number."
-msgstr "Anvil bu çalıştırmayı kayıp değeri artık bir sayı olmadığı için durdurdu."
+msgid "Anvil stopped this run because its loss grew too much or was no longer a number."
+msgstr "Anvil bu çalıştırmayı, kayıp değeri çok arttığı veya artık bir sayı olmadığı için durdurdu."
 
 msgid "Anvil stopped this run because the disk was almost full."
 msgstr "Anvil bu çalıştırmayı disk neredeyse dolduğu için durdurdu."
@@ -21316,6 +21316,10 @@ msgstr "{waitingFor} bittikten sonra başlar"
 
 msgid "Starts at {label} when it next wakes"
 msgstr "Bir sonraki uyanışında {label} boyutunda başlayacak"
+
+#. placeholder {0}: formatNumber(neededDiskSpace, { style: "unit", unit: "gigabyte", })
+msgid "Starts when {0} of disk space is free"
+msgstr "Diskte {0} boş alan olduğunda başlar"
 
 msgid "Starts when this machine is free"
 msgstr "Bu makine boşaldığında başlar"

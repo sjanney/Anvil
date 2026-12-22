@@ -1,5 +1,5 @@
 import type { Meta, StoryObj } from "@storybook/react-vite";
-import { expect, fn, userEvent, within } from "storybook/test";
+import { expect, fn, userEvent, waitFor, within } from "storybook/test";
 import {
 	COMPLETED_RECORD,
 	FAILED_RECORD,
@@ -46,7 +46,7 @@ export const Completed: Story = {
 	args: { run: COMPLETED_RECORD, projectName: "tiny-stories" },
 	play: async ({ canvasElement }) => {
 		const canvas = within(canvasElement);
-		await expect(canvas.getByText("412,000,000")).toBeVisible();
+		await waitFor(() => expect(canvas.getByText("412M")).toBeVisible());
 		await expect(
 			canvas.queryByRole("button", { name: "Cancel run" }),
 		).not.toBeInTheDocument();

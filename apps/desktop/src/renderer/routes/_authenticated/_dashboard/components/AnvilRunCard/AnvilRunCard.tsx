@@ -1,7 +1,9 @@
 import { Trans } from "@lingui/react/macro";
+import { cn } from "@superset/ui/utils";
 import { useNavigate } from "@tanstack/react-router";
 import { type ReactNode, useState } from "react";
 import { useNow } from "renderer/hooks/useNow";
+import { AnvilDisclosure } from "renderer/routes/_authenticated/_dashboard/components/AnvilDisclosure";
 import { useAnvilRun } from "renderer/routes/_authenticated/_dashboard/hooks/useAnvilRun";
 import { useRunHistory } from "renderer/routes/_authenticated/_dashboard/training/hooks/useRunHistory";
 import { previousBest } from "renderer/routes/_authenticated/_dashboard/training/utils/runMetrics";
@@ -11,6 +13,7 @@ import {
 } from "renderer/routes/_authenticated/_dashboard/training/utils/runPrompts";
 import { AnvilRunCardView } from "./components/AnvilRunCardView";
 import { AnvilRunRowView } from "./components/AnvilRunRowView";
+import { useNeededDiskSpace } from "./hooks/useNeededDiskSpace";
 
 const CLOCK_TICK_MS = 1000;
 
@@ -35,15 +38,16 @@ export function AnvilRunCard({
 		run?.status === "queued" ||
 		run?.status === "running" ||
 		run?.status === "canceling";
+	const neededDiskSpace = useNeededDiskSpace(run?.status === "queued");
 	const now = useNow(CLOCK_TICK_MS, active);
 	if (active && !expanded) setExpanded(true);
 	const commandDetails = command ? (
-		<details className="text-muted-foreground text-xs">
-			<summary className="w-fit cursor-pointer rounded-sm hover:text-foreground">
-				<Trans>Command</Trans>
-			</summary>
+		<AnvilDisclosure
+			label={<Trans>Command</Trans>}
+			className="text-muted-foreground text-xs"
+		>
 			<div className="mt-1">{command}</div>
-		</details>
+		</AnvilDisclosure>
 	) : null;
 	if (!run) return commandDetails;
 	const { metrics, checkpoints } = run.artifacts;
@@ -58,7 +62,13 @@ export function AnvilRunCard({
 			/>
 		);
 	return (
-		<div className="flex min-w-0 flex-col gap-1.5">
+		<div
+			className={cn(
+				"flex min-w-0 flex-col gap-1.5",
+				compact &&
+					"motion-safe:animate-in motion-safe:fade-in-0 motion-safe:slide-in-from-top-1 motion-safe:duration-200",
+			)}
+		>
 			{commandDetails}
 			<AnvilRunCardView
 				run={run}
@@ -71,6 +81,7 @@ export function AnvilRunCard({
 						({ status }) => status === "running" || status === "canceling",
 					)?.spec.name
 				}
+				neededDiskSpace={neededDiskSpace}
 				now={now.getTime()}
 				onCancel={() => {
 					if (!cancel.isPending) cancel.mutate();

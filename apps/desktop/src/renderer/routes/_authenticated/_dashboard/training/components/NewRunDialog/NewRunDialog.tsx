@@ -28,6 +28,7 @@ import {
 import { Textarea } from "@superset/ui/textarea";
 import { type FormEvent, useState } from "react";
 import { LuBot, LuFolderPlus } from "react-icons/lu";
+import { AnvilDisclosure } from "renderer/routes/_authenticated/_dashboard/components/AnvilDisclosure";
 import {
 	GuidedRunFields,
 	type TrainingRecipe,
@@ -324,14 +325,14 @@ export function NewRunDialog({
 								)}
 							</dl>
 							{draft.recipe === "project-script" && (
-								<details className="text-muted-foreground text-sm">
-									<summary className="cursor-pointer">
-										<Trans>Command</Trans>
-									</summary>
+								<AnvilDisclosure
+									label={<Trans>Command</Trans>}
+									className="text-muted-foreground text-sm"
+								>
 									<pre className="mt-2 whitespace-pre-wrap break-words font-mono text-xs">
 										{[draft.command, ...draft.args].join("\n")}
 									</pre>
-								</details>
+								</AnvilDisclosure>
 							)}
 						</section>
 					) : (

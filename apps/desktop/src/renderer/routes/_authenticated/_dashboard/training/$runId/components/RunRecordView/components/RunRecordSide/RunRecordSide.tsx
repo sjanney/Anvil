@@ -2,6 +2,7 @@ import { Trans, useLingui } from "@lingui/react/macro";
 import { formatElapsed } from "@superset/i18n/format";
 import { useFormat } from "@superset/i18n/use-format";
 import { Link } from "@tanstack/react-router";
+import { AnvilDisclosure } from "renderer/routes/_authenticated/_dashboard/components/AnvilDisclosure";
 import { AnvilRunStatusBadge } from "renderer/routes/_authenticated/_dashboard/components/AnvilRunStatusBadge";
 import { PropertyRow } from "renderer/routes/_authenticated/_dashboard/components/PropertyRow";
 import type { RunRecord } from "../../../../../types";
@@ -70,10 +71,11 @@ export function RunRecordSide({ run, projectName, now }: RunRecordSideProps) {
 					empty
 				)}
 			</PropertyRow>
-			<details className="mt-3 border-t border-border pt-2">
-				<summary className="cursor-pointer px-1.5 py-1.5 font-medium">
-					<Trans>Details</Trans>
-				</summary>
+			<AnvilDisclosure
+				label={<Trans>Details</Trans>}
+				className="mt-3 border-border border-t pt-2"
+				triggerClassName="px-1.5 py-1.5 font-medium"
+			>
 				{run.provenance?.commit && (
 					<PropertyRow label={<Trans>Commit</Trans>}>
 						<span className="font-mono text-xs" title={run.provenance.commit}>
@@ -104,7 +106,7 @@ export function RunRecordSide({ run, projectName, now }: RunRecordSideProps) {
 						{run.artifacts.path}
 					</span>
 				</PropertyRow>
-			</details>
+			</AnvilDisclosure>
 		</aside>
 	);
 }

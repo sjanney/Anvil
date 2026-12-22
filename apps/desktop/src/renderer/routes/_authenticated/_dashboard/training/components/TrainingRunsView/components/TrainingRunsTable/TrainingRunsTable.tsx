@@ -124,7 +124,7 @@ export function TrainingRunsTable({
 										</span>
 										<LuChevronRight
 											aria-hidden
-											className="size-3.5 shrink-0 text-muted-foreground opacity-50 group-hover:opacity-100"
+											className="size-3.5 shrink-0 text-muted-foreground opacity-50 transition-[opacity,transform] group-hover:translate-x-0.5 group-hover:opacity-100 motion-reduce:transition-none"
 										/>
 									</button>
 								</TableCell>
