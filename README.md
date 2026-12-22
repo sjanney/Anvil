@@ -72,6 +72,8 @@ Pick an open model and a dataset, check the settings, and start. Anvil holds bac
 
 Ask Claude Code or Codex in a chat. It can start runs, read their logs and metrics, and tell you what to try next. Anvil messages the agent when a run ends. Prefer to look first? Ask it to propose the run, and nothing starts until you approve it.
 
+For a large job, an agent can lead a [team](docs/anvil/training.md#agent-teams): each worker gets its own workspace, and you follow all of them in **Teams**.
+
 [Docs →](docs/anvil/training.md#let-an-agent-run-it)
 
 </td>

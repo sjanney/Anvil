@@ -45,6 +45,7 @@ import {
 	findRecipient,
 	noticeText,
 } from "./runtime/anvil-runs/notify-agent";
+import { AnvilTeams } from "./runtime/anvil-teams";
 import {
 	ARCHIVED_WORKSPACE_CLEANUP_TICK_MS,
 	getArchivedWorkspaceRetentionHours,
@@ -82,6 +83,7 @@ import {
 } from "./terminal-agents";
 import { sendToAgent } from "./terminal-agents/send-to-agent";
 import { appRouter } from "./trpc/router";
+import { createWorkerHost } from "./trpc/router/anvil-teams";
 import {
 	ATTACHMENT_SWEEP_INTERVAL_MS,
 	sweepAttachmentStore,
@@ -391,6 +393,7 @@ export function createApp(options: CreateAppOptions): CreateAppResult {
 	const runtime = {
 		agentJobs,
 		anvilRuns,
+		anvilTeams: undefined as AnvilTeams | undefined,
 		filesystem,
 		pullRequests: pullRequestRuntime,
 		pageWatch,
@@ -435,6 +438,13 @@ export function createApp(options: CreateAppOptions): CreateAppResult {
 			}),
 		onAppend: (envelope) => chatSync.noteAppend(envelope),
 	});
+	runtime.anvilTeams =
+		agentOutbox &&
+		new AnvilTeams(db, {
+			workers: createWorkerHost(chatAgentContext),
+			outbox: agentOutbox,
+			findAgent: (expected) => findRecipient(terminalAgentStore, expected),
+		});
 	// A box whose owner has it keeps its chats in the cloud as they happen; a
 	// machine someone owns pushes a chat only when it moves.
 	const stopChatSync =
@@ -712,6 +722,7 @@ export function createApp(options: CreateAppOptions): CreateAppResult {
 
 	const ownsDb = options.db === undefined;
 	const dispose = async (): Promise<void> => {
+		runtime.anvilTeams?.stop();
 		agentOutbox?.stop();
 		await anvilRuns?.stop();
 		stopChatSync?.();

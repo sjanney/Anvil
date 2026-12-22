@@ -9,4 +9,5 @@ export {
 	suggestRunName,
 } from "./recipes";
 export * from "./run-spec";
+export * from "./team";
 export { isTinyTextModelSpec, tinyTextModelSpec } from "./tiny-text-model";

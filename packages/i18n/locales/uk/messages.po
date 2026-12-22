@@ -1191,6 +1191,9 @@ msgstr "{displayName} вимкнено. Увімкніть його, щоб аг
 msgid "{distance} ago"
 msgstr "{distance} тому"
 
+msgid "{done} of {total} tasks done"
+msgstr "Готово завдань: {done} з {total}"
+
 msgid "{duration, plural, one {Thought for # second} other {Thought for # seconds}}"
 msgstr "{duration, plural, one {Думав # секунду} few {Думав # секунди} many {Думав # секунд} other {Думав # секунди}}"
 
@@ -1672,6 +1675,9 @@ msgstr "{restarted, plural, one {Перезапущено # агента.} few {
 
 msgid "{restoredCount, plural, one {Undid the changes to # file.} other {Undid the changes to # files.}}"
 msgstr "{restoredCount, plural, one {Скасовано зміни в # файлі.} few {Скасовано зміни в # файлах.} many {Скасовано зміни в # файлах.} other {Скасовано зміни в # файла.}}"
+
+msgid "{running} of {limit} workers"
+msgstr "Виконавці: {running} з {limit}"
 
 msgid "{runningCount, plural, one {Restart # running agent} other {Restart # running agents}}"
 msgstr "{runningCount, plural, one {Перезапустити # запущеного агента} few {Перезапустити # запущені агенти} many {Перезапустити # запущених агентів} other {Перезапустити # запущеного агента}}"
@@ -2772,6 +2778,10 @@ msgstr "Перенесіть робочі простори v1 до відпов�
 msgid "After"
 msgstr "Після"
 
+msgctxt "team task that must be done first"
+msgid "After"
+msgstr "Після"
+
 msgid "After 1 day"
 msgstr "Через 1 день"
 
@@ -3033,6 +3043,9 @@ msgstr "Усе в поточній вкладці"
 
 msgid "All in current tab (split panes)"
 msgstr "Усе в поточній вкладці (розділені панелі)"
+
+msgid "All its workers stop now. Their workspaces and branches stay."
+msgstr "Усі виконавці зараз зупиняться. Їхні робочі простори та гілки залишаться."
 
 msgid "All labels"
 msgstr "Усі мітки"
@@ -3732,6 +3745,9 @@ msgstr "Попросіть агента підготувати дизайн-до
 msgid "Ask an agent to publish one from the desktop app."
 msgstr "Попросіть агента опублікувати її з десктопного застосунку."
 
+msgid "Ask an agent to split a large job. Each worker gets its own workspace, and you can follow all of them here."
+msgstr "Попросіть агента розділити велику роботу. Кожен виконавець отримає власний робочий простір, а стежити за всіма можна тут."
+
 msgid "Ask before you close a terminal, tab, or port that still has a process running in it"
 msgstr "Запитувати перед закриттям термінала, вкладки або порту, у якому ще працює процес"
 
@@ -4256,6 +4272,10 @@ msgid "blocked"
 msgstr "заблоковано"
 
 msgctxt "pull request status"
+msgid "Blocked"
+msgstr "Заблоковано"
+
+msgctxt "team task"
 msgid "Blocked"
 msgstr "Заблоковано"
 
@@ -8647,6 +8667,10 @@ msgctxt "task status"
 msgid "Done"
 msgstr "Готово"
 
+msgctxt "team task"
+msgid "Done"
+msgstr "Готово"
+
 msgid "Done — the bordered chip style used by the presets bar is now the default for every tooltip, and the copy-pasted overrides are removed (net −90 lines)."
 msgstr "Готово — стиль чипа з рамкою, який використовується на панелі пресетів, тепер типовий для всіх підказок, а скопійовані перевизначення прибрано (разом −90 рядків)."
 
@@ -9542,6 +9566,10 @@ msgctxt "cloud workspace status"
 msgid "Failed"
 msgstr "Помилка"
 
+msgctxt "team task"
+msgid "Failed"
+msgstr "Помилка"
+
 msgctxt "tool call status"
 msgid "Failed"
 msgstr "Помилка"
@@ -10263,6 +10291,10 @@ msgstr "Завершіть вхід у {account} у браузері. Після
 msgid "Finish signing in to {agentLabel} in your browser"
 msgstr "Завершіть вхід у {agentLabel} у браузері"
 
+msgid "Finished"
+msgstr "Завершено"
+
+msgctxt "agent team"
 msgid "Finished"
 msgstr "Завершено"
 
@@ -11485,6 +11517,10 @@ msgstr "Простоює"
 msgctxt "cloud workspace boot"
 msgid "Idle"
 msgstr "Простій"
+
+msgctxt "team task"
+msgid "Idle"
+msgstr "Простоює"
 
 msgid "Idle · branch pushed"
 msgstr "Простоює · гілку запушено"
@@ -14163,6 +14199,9 @@ msgctxt "agent status"
 msgid "Needs you"
 msgstr "Чекає на вас"
 
+msgid "Needs your permission"
+msgstr "Потрібен ваш дозвіл"
+
 msgid "Nerd Fonts"
 msgstr "Nerd Fonts"
 
@@ -14472,6 +14511,9 @@ msgstr "Немає агента, який може налаштувати сер
 
 msgid "No agent is configured on this host"
 msgstr "На цьому хості не налаштовано жодного агента"
+
+msgid "No agent teams yet"
+msgstr "Команд агентів ще немає"
 
 #. placeholder {0}: host.name
 msgid "No agents configured on {0}"
@@ -15255,6 +15297,9 @@ msgstr "Зараз не виявлено в робочому просторі"
 msgid "Not enough data yet"
 msgstr "Поки що недостатньо даних"
 
+msgid "Not enough disk space"
+msgstr "Недостатньо місця на диску"
+
 msgid "Not enough history in this range to draw a chart."
 msgstr "За цей період недостатньо історії, щоб побудувати графік."
 
@@ -15330,6 +15375,10 @@ msgstr "Вхід не виконано · потрібно для приватн
 
 msgid "not sorted"
 msgstr "не відсортовано"
+
+msgctxt "team task"
+msgid "Not started"
+msgstr "Не розпочато"
 
 msgid "Not synced yet"
 msgstr "Ще не синхронізовано"
@@ -16240,6 +16289,9 @@ msgstr "Відкрийте файл, щоб побачити його повні
 msgid "Open the global command palette"
 msgstr "Відкрити глобальну палітру команд"
 
+msgid "Open the lead"
+msgstr "Відкрити головного агента"
+
 msgid "Open the new workspace modal"
 msgstr "Відкрити вікно нового робочого простору"
 
@@ -16260,6 +16312,12 @@ msgstr "Відкрийте сторінку входу та введіть це�
 
 msgid "open the task in a workspace"
 msgstr "відкрити завдання в робочому просторі"
+
+msgid "Open the worker"
+msgstr "Відкрити виконавця"
+
+msgid "Open the worker of {title}"
+msgstr "Відкрити виконавця завдання {title}"
 
 msgid "Open the workspace in the app picked in the Open In menu (VS Code, Cursor, etc.)"
 msgstr "Відкрити робочий простір у застосунку, вибраному в меню «Відкрити в» (VS Code, Cursor тощо)"
@@ -18339,6 +18397,9 @@ msgstr "Готові спробувати Paradev?"
 msgid "Reapply all commits"
 msgstr "Повторно застосувати всі коміти"
 
+msgid "Reason"
+msgstr "Причина"
+
 msgid "Reasoning"
 msgstr "Міркування"
 
@@ -19593,6 +19654,10 @@ msgstr "Запуск"
 
 msgid "Run \"gh auth login\" or set GITHUB_TOKEN"
 msgstr "Виконайте «gh auth login» або задайте GITHUB_TOKEN"
+
+#. placeholder {0}: formatNumber(index + 1)
+msgid "Run {0}"
+msgstr "Запуск {0}"
 
 #. placeholder {0}: automation.name
 msgid "Run {0} now"
@@ -21969,6 +22034,9 @@ msgstr "Створити новий робочий простір з {branch}"
 msgid "Start a session"
 msgstr "Почати сеанс"
 
+msgid "Start a team"
+msgstr "Запустити команду"
+
 msgid "Start again"
 msgstr "Почати знову"
 
@@ -22056,6 +22124,10 @@ msgstr "запускається"
 
 msgid "Starting"
 msgstr "Запуск"
+
+msgctxt "team task"
+msgid "Starting"
+msgstr "Запускається"
 
 msgid "Starting {agentLabel}"
 msgstr "Запускаємо {agentLabel}"
@@ -22200,6 +22272,9 @@ msgstr "Зупинити {label}"
 msgid "Stop {name}"
 msgstr "Зупинити {name}"
 
+msgid "Stop {title}"
+msgstr "Зупинити {title}"
+
 msgid "Stop a silent run after (minutes)"
 msgstr "Зупиняти мовчазний запуск через (хвилини)"
 
@@ -22219,11 +22294,17 @@ msgstr "Зупиніть Paradev тут, щоб видалити з іншого
 msgid "Stop response"
 msgstr "Зупинити відповідь"
 
+msgid "Stop team"
+msgstr "Зупинити команду"
+
 msgid "Stop the agent and send this now"
 msgstr "Зупинити агента й надіслати це зараз"
 
 msgid "Stop the agent before you edit a message"
 msgstr "Зупиніть агента, перш ніж редагувати повідомлення"
+
+msgid "Stop this team?"
+msgstr "Зупинити цю команду?"
 
 msgid "Stop watching"
 msgstr "Припинити стеження"
@@ -22240,11 +22321,19 @@ msgstr "зупинено"
 msgid "Stopped"
 msgstr "Зупинено"
 
+msgctxt "agent team"
+msgid "Stopped"
+msgstr "Зупинено"
+
 msgctxt "cloud workspace boot"
 msgid "Stopped"
 msgstr "Зупинено"
 
 msgctxt "experiment status"
+msgid "Stopped"
+msgstr "Зупинено"
+
+msgctxt "team task"
 msgid "Stopped"
 msgstr "Зупинено"
 
@@ -24049,6 +24138,9 @@ msgstr "Цей субагент зупинено"
 msgid "This subscription is already linked to another organization."
 msgstr "Ця підписка вже прив’язана до іншої організації."
 
+msgid "This team is not on this machine."
+msgstr "Цієї команди немає на цьому комп’ютері."
+
 msgid "This terminal has no output to hand over yet."
 msgstr "Цей термінал ще не має виводу, який можна передати."
 
@@ -25666,6 +25758,12 @@ msgstr "Чекає на вашу відповідь"
 msgid "Waiting on background work"
 msgstr "Очікування фонових завдань"
 
+msgid "Waits for a free worker"
+msgstr "Чекає на вільного виконавця"
+
+msgid "Waits for other tasks"
+msgstr "Чекає на інші завдання"
+
 msgid "Waking up…"
 msgstr "Прокидається…"
 
@@ -26134,6 +26232,10 @@ msgid "Working"
 msgstr "Працює"
 
 msgctxt "agent status"
+msgid "Working"
+msgstr "Працює"
+
+msgctxt "team task"
 msgid "Working"
 msgstr "Працює"
 

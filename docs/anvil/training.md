@@ -97,6 +97,32 @@ arguments `["run", "mcp"]`. `run_launch` starts a run and `run_propose` asks for
 approval first. Other tools cancel and read runs, search models and datasets, and
 report compute status. They reach only the host on the same machine.
 
+## Agent teams
+
+For a large job, ask an agent to use a team. It becomes the lead: it splits the
+job into tasks, and Anvil starts a worker agent for each one. Open **Teams** to
+follow them, open a worker, or stop one.
+
+- **Workspaces.** Each worker gets its own workspace and branch, from the last
+  commit of the lead's branch. A task that only reads can share the lead's
+  checkout.
+- **Order.** A task starts when the tasks it depends on are done. Its worker gets
+  their results.
+- **Reports.** A worker reports a summary, the changed files, its checks and its
+  training runs. Anvil refuses a report if the work is not committed or a run
+  does not exist. It does not check that the summary is true: the lead does that.
+- **Messages.** Anvil messages the lead when a task is done, blocked or failed. If
+  a worker stops without a report, Anvil asks it for one, and then tells the lead.
+- **Limits.** The lead sets how many workers run at the same time: 3 if it does not
+  say, and 8 at most. All teams together run up to 8. A new workspace waits until
+  10 GB of disk is free, and more while other new workspaces install their packages.
+
+The lead starts workers without approval. If you want to see the plan first, say so
+in your request. Anvil never merges the branches or deletes the workspaces of a
+team. Teams run on one machine and continue after you restart Anvil.
+
+`anvil team --help` lists the commands.
+
 ## Your own script
 
 Choose **Run a project script** in **New run**, and enter one argument per line.

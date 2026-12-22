@@ -1,0 +1,1 @@
+export { TeamTaskGlyph } from "./TeamTaskGlyph";

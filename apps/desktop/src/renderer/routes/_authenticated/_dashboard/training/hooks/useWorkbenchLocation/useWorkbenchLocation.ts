@@ -2,7 +2,8 @@ import { useParams, useRouterState, useSearch } from "@tanstack/react-router";
 import type { TrainingRunsFilter } from "../../types";
 
 /** Sections under /training that have their own page and not the runs list. */
-const OTHER_SECTIONS = /^\/training\/(models|playground|evals|compute)(\/|$)/;
+const OTHER_SECTIONS =
+	/^\/training\/(models|playground|evals|compute|teams)(\/|$)/;
 
 /** What the page on screen asks the workbench to show. The address changes earlier, while the next page still loads. */
 export function useWorkbenchLocation() {

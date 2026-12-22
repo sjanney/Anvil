@@ -1197,6 +1197,9 @@ msgstr "{displayName} 已關閉。請將其開啟，讓代理程式可以使用�
 msgid "{distance} ago"
 msgstr "{distance}前"
 
+msgid "{done} of {total} tasks done"
+msgstr "已完成 {done}/{total} 個任務"
+
 msgid "{duration, plural, one {Thought for # second} other {Thought for # seconds}}"
 msgstr "{duration, plural, one {思考了#秒} other {思考了#秒}}"
 
@@ -1678,6 +1681,9 @@ msgstr "{restarted, plural, other {已重新啟動 # 個代理程式。}}"
 
 msgid "{restoredCount, plural, one {Undid the changes to # file.} other {Undid the changes to # files.}}"
 msgstr "{restoredCount, plural, one {已撤銷 # 個檔案的更改。} other {已撤銷 # 個檔案的更改。}}"
+
+msgid "{running} of {limit} workers"
+msgstr "{running}/{limit} 個工作代理"
 
 msgid "{runningCount, plural, one {Restart # running agent} other {Restart # running agents}}"
 msgstr "{runningCount, plural, other {重新啟動 # 個執行中的代理程式}}"
@@ -2778,6 +2784,10 @@ msgstr "將 v1 工作區遷入已匯入的對應 v2 專案。"
 msgid "After"
 msgstr "變更後"
 
+msgctxt "team task that must be done first"
+msgid "After"
+msgstr "前置任務"
+
 msgid "After 1 day"
 msgstr "1 天後"
 
@@ -3039,6 +3049,9 @@ msgstr "全部在目前分頁"
 
 msgid "All in current tab (split panes)"
 msgstr "全部在目前分頁（分屏窗格）"
+
+msgid "All its workers stop now. Their workspaces and branches stay."
+msgstr "所有工作代理會立即停止，它們的工作區和分支會保留。"
 
 msgid "All labels"
 msgstr "所有標籤"
@@ -3738,6 +3751,9 @@ msgstr "請代理程式寫一份設計文件或報告。它會建立頁面並發
 msgid "Ask an agent to publish one from the desktop app."
 msgstr "請代理程式從桌面應用程式發佈一個頁面。"
 
+msgid "Ask an agent to split a large job. Each worker gets its own workspace, and you can follow all of them here."
+msgstr "請代理拆分一項大型工作。每個工作代理都有自己的工作區，你可以在這裡查看所有進度。"
+
 msgid "Ask before you close a terminal, tab, or port that still has a process running in it"
 msgstr "關閉仍有程序在執行的終端機、分頁或連接埠前先詢問"
 
@@ -4264,6 +4280,10 @@ msgstr "已阻止"
 msgctxt "pull request status"
 msgid "Blocked"
 msgstr "已封鎖"
+
+msgctxt "team task"
+msgid "Blocked"
+msgstr "受阻"
 
 msgid "Blocked by Branch Rules"
 msgstr "被分支規則阻止"
@@ -8653,6 +8673,10 @@ msgctxt "task status"
 msgid "Done"
 msgstr "已完成"
 
+msgctxt "team task"
+msgid "Done"
+msgstr "完成"
+
 msgid "Done — the bordered chip style used by the presets bar is now the default for every tooltip, and the copy-pasted overrides are removed (net −90 lines)."
 msgstr "完成——預設欄使用的帶邊框chip樣式現在是所有tooltip的預設樣式，複製貼上出來的樣式覆蓋也都移除了（淨減90行）。"
 
@@ -9548,6 +9572,10 @@ msgctxt "cloud workspace status"
 msgid "Failed"
 msgstr "失敗"
 
+msgctxt "team task"
+msgid "Failed"
+msgstr "失敗"
+
 msgctxt "tool call status"
 msgid "Failed"
 msgstr "失敗"
@@ -10271,6 +10299,10 @@ msgstr "請在瀏覽器中完成 {agentLabel} 登入"
 
 msgid "Finished"
 msgstr "已完成"
+
+msgctxt "agent team"
+msgid "Finished"
+msgstr "已結束"
 
 msgctxt "experiment status"
 msgid "Finished"
@@ -11491,6 +11523,10 @@ msgstr "空閒"
 msgctxt "cloud workspace boot"
 msgid "Idle"
 msgstr "閒置"
+
+msgctxt "team task"
+msgid "Idle"
+msgstr "空閒"
 
 msgid "Idle · branch pushed"
 msgstr "空閒 · 分支已推送"
@@ -14169,6 +14205,9 @@ msgctxt "agent status"
 msgid "Needs you"
 msgstr "需要你"
 
+msgid "Needs your permission"
+msgstr "需要你的許可"
+
 msgid "Nerd Fonts"
 msgstr "Nerd Fonts"
 
@@ -14478,6 +14517,9 @@ msgstr "沒有可用來設定環境的代理程式"
 
 msgid "No agent is configured on this host"
 msgstr "此主機上未設定任何代理程式"
+
+msgid "No agent teams yet"
+msgstr "還沒有代理團隊"
 
 #. placeholder {0}: host.name
 msgid "No agents configured on {0}"
@@ -15261,6 +15303,9 @@ msgstr "目前未在工作區中偵測到"
 msgid "Not enough data yet"
 msgstr "資料尚不足"
 
+msgid "Not enough disk space"
+msgstr "磁碟空間不足"
+
 msgid "Not enough history in this range to draw a chart."
 msgstr "此區間內的歷史資料不足，無法繪製圖表。"
 
@@ -15336,6 +15381,10 @@ msgstr "未登入 · 私人儲存庫和拉取請求需要它"
 
 msgid "not sorted"
 msgstr "未排序"
+
+msgctxt "team task"
+msgid "Not started"
+msgstr "未開始"
 
 msgid "Not synced yet"
 msgstr "尚未同步"
@@ -16246,6 +16295,9 @@ msgstr "開啟檔案以檢視完整內容或進行編輯。"
 msgid "Open the global command palette"
 msgstr "開啟全域性命令面板"
 
+msgid "Open the lead"
+msgstr "開啟主代理"
+
 msgid "Open the new workspace modal"
 msgstr "開啟新建工作區彈窗"
 
@@ -16266,6 +16318,12 @@ msgstr "開啟登入頁面並輸入此代碼。之後 Codex 將在本機和雲�
 
 msgid "open the task in a workspace"
 msgstr "在工作區中開啟任務"
+
+msgid "Open the worker"
+msgstr "開啟工作代理"
+
+msgid "Open the worker of {title}"
+msgstr "開啟「{title}」的工作代理"
 
 msgid "Open the workspace in the app picked in the Open In menu (VS Code, Cursor, etc.)"
 msgstr "在「開啟方式」選單中選定的應用（VS Code、Cursor等）中開啟工作區"
@@ -18345,6 +18403,9 @@ msgstr "準備好試試Paradev了嗎？"
 msgid "Reapply all commits"
 msgstr "重新套用所有提交"
 
+msgid "Reason"
+msgstr "原因"
+
 msgid "Reasoning"
 msgstr "推理"
 
@@ -19599,6 +19660,10 @@ msgstr "執行"
 
 msgid "Run \"gh auth login\" or set GITHUB_TOKEN"
 msgstr "執行 \"gh auth login\" 或設定 GITHUB_TOKEN"
+
+#. placeholder {0}: formatNumber(index + 1)
+msgid "Run {0}"
+msgstr "執行 {0}"
 
 #. placeholder {0}: automation.name
 msgid "Run {0} now"
@@ -21975,6 +22040,9 @@ msgstr "從 {branch} 建立新工作區"
 msgid "Start a session"
 msgstr "開始一個會話"
 
+msgid "Start a team"
+msgstr "啟動團隊"
+
 msgid "Start again"
 msgstr "重新開始"
 
@@ -22060,6 +22128,10 @@ msgstr "已啟動聊天工作階段"
 msgid "starting"
 msgstr "啟動中"
 
+msgid "Starting"
+msgstr "啟動中"
+
+msgctxt "team task"
 msgid "Starting"
 msgstr "啟動中"
 
@@ -22206,6 +22278,9 @@ msgstr "停止 {label}"
 msgid "Stop {name}"
 msgstr "停止 {name}"
 
+msgid "Stop {title}"
+msgstr "停止「{title}」"
+
 msgid "Stop a silent run after (minutes)"
 msgstr "停止無輸出執行前的等待時間（分鐘）"
 
@@ -22225,11 +22300,17 @@ msgstr "在此停止Paradev，然後從其他裝置刪除。"
 msgid "Stop response"
 msgstr "停止回覆"
 
+msgid "Stop team"
+msgstr "停止團隊"
+
 msgid "Stop the agent and send this now"
 msgstr "停止代理並立即傳送"
 
 msgid "Stop the agent before you edit a message"
 msgstr "編輯訊息前請先停止代理程式"
+
+msgid "Stop this team?"
+msgstr "停止此團隊？"
 
 msgid "Stop watching"
 msgstr "停止關注"
@@ -22246,11 +22327,19 @@ msgstr "已停止"
 msgid "Stopped"
 msgstr "已停止"
 
+msgctxt "agent team"
+msgid "Stopped"
+msgstr "已停止"
+
 msgctxt "cloud workspace boot"
 msgid "Stopped"
 msgstr "已停止"
 
 msgctxt "experiment status"
+msgid "Stopped"
+msgstr "已停止"
+
+msgctxt "team task"
 msgid "Stopped"
 msgstr "已停止"
 
@@ -24055,6 +24144,9 @@ msgstr "此子代理程式已停止"
 msgid "This subscription is already linked to another organization."
 msgstr "此訂閱已連結到另一個組織。"
 
+msgid "This team is not on this machine."
+msgstr "此團隊不在這台機器上。"
+
 msgid "This terminal has no output to hand over yet."
 msgstr "這個終端還沒有可交接的輸出。"
 
@@ -25672,6 +25764,12 @@ msgstr "等待你的輸入"
 msgid "Waiting on background work"
 msgstr "正在等待背景工作"
 
+msgid "Waits for a free worker"
+msgstr "等待空閒的工作代理"
+
+msgid "Waits for other tasks"
+msgstr "等待其他任務"
+
 msgid "Waking up…"
 msgstr "正在喚醒…"
 
@@ -26142,6 +26240,10 @@ msgstr "工作中"
 msgctxt "agent status"
 msgid "Working"
 msgstr "執行中"
+
+msgctxt "team task"
+msgid "Working"
+msgstr "工作中"
 
 #. placeholder {0}: Math.floor(seconds / 60)
 #. placeholder {1}: seconds % 60

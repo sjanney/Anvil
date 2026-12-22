@@ -4951,6 +4951,250 @@
 				}
 			]
 		},
+		"team": {
+			"runnable": false,
+			"options": [],
+			"args": []
+		},
+		"team add": {
+			"runnable": true,
+			"sandbox": false,
+			"options": [
+				{
+					"name": "data-dir",
+					"aliases": [],
+					"type": "string",
+					"required": false
+				}
+			],
+			"args": [
+				{
+					"name": "id",
+					"required": true
+				},
+				{
+					"name": "tasks",
+					"required": true
+				}
+			]
+		},
+		"team blocked": {
+			"runnable": true,
+			"sandbox": false,
+			"options": [
+				{
+					"name": "data-dir",
+					"aliases": [],
+					"type": "string",
+					"required": false
+				},
+				{
+					"name": "needs",
+					"aliases": [],
+					"type": "string",
+					"required": false
+				},
+				{
+					"name": "reason",
+					"aliases": [],
+					"type": "string",
+					"required": true
+				}
+			],
+			"args": [
+				{
+					"name": "id",
+					"required": true
+				}
+			]
+		},
+		"team continue": {
+			"runnable": true,
+			"sandbox": false,
+			"options": [
+				{
+					"name": "data-dir",
+					"aliases": [],
+					"type": "string",
+					"required": false
+				},
+				{
+					"name": "message",
+					"aliases": [],
+					"type": "string",
+					"required": true
+				}
+			],
+			"args": [
+				{
+					"name": "id",
+					"required": true
+				}
+			]
+		},
+		"team done": {
+			"runnable": true,
+			"sandbox": false,
+			"options": [
+				{
+					"name": "allow-uncommitted",
+					"aliases": [],
+					"type": "boolean",
+					"required": false
+				},
+				{
+					"name": "checks",
+					"aliases": [],
+					"type": "string",
+					"required": false
+				},
+				{
+					"name": "data-dir",
+					"aliases": [],
+					"type": "string",
+					"required": false
+				},
+				{
+					"name": "files",
+					"aliases": [],
+					"type": "string",
+					"required": false
+				},
+				{
+					"name": "runs",
+					"aliases": [],
+					"type": "string",
+					"required": false
+				},
+				{
+					"name": "summary",
+					"aliases": [],
+					"type": "string",
+					"required": true
+				}
+			],
+			"args": [
+				{
+					"name": "id",
+					"required": true
+				}
+			]
+		},
+		"team finish": {
+			"runnable": true,
+			"sandbox": false,
+			"options": [
+				{
+					"name": "conclusion",
+					"aliases": [],
+					"type": "string",
+					"required": true
+				},
+				{
+					"name": "data-dir",
+					"aliases": [],
+					"type": "string",
+					"required": false
+				}
+			],
+			"args": [
+				{
+					"name": "id",
+					"required": true
+				}
+			]
+		},
+		"team get": {
+			"runnable": true,
+			"sandbox": false,
+			"options": [
+				{
+					"name": "data-dir",
+					"aliases": [],
+					"type": "string",
+					"required": false
+				}
+			],
+			"args": [
+				{
+					"name": "id",
+					"required": true
+				}
+			]
+		},
+		"team list": {
+			"runnable": true,
+			"sandbox": false,
+			"options": [
+				{
+					"name": "data-dir",
+					"aliases": [],
+					"type": "string",
+					"required": false
+				}
+			],
+			"args": []
+		},
+		"team start": {
+			"runnable": true,
+			"sandbox": false,
+			"options": [
+				{
+					"name": "data-dir",
+					"aliases": [],
+					"type": "string",
+					"required": false
+				},
+				{
+					"name": "project",
+					"aliases": [],
+					"type": "string",
+					"required": false
+				}
+			],
+			"args": [
+				{
+					"name": "plan",
+					"required": true
+				}
+			]
+		},
+		"team stop": {
+			"runnable": true,
+			"sandbox": false,
+			"options": [
+				{
+					"name": "data-dir",
+					"aliases": [],
+					"type": "string",
+					"required": false
+				}
+			],
+			"args": [
+				{
+					"name": "id",
+					"required": true
+				}
+			]
+		},
+		"team stop-task": {
+			"runnable": true,
+			"sandbox": false,
+			"options": [
+				{
+					"name": "data-dir",
+					"aliases": [],
+					"type": "string",
+					"required": false
+				}
+			],
+			"args": [
+				{
+					"name": "id",
+					"required": true
+				}
+			]
+		},
 		"terminals": {
 			"runnable": false,
 			"aliases": ["term"],

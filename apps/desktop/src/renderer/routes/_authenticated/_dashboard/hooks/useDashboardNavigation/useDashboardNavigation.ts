@@ -15,6 +15,7 @@ import {
 const MODELS_PATH = "/training/models";
 const TEST_PATHS = ["/training/playground", "/training/evals"];
 const COMPUTE_PATH = "/training/compute";
+const TEAMS_PATH = "/training/teams";
 
 /** The rail's destinations. Each list screen reopens with the filters it last showed. */
 export function useDashboardNavigation() {
@@ -63,6 +64,7 @@ export function useDashboardNavigation() {
 			pathname === "/training" ||
 			(pathname.startsWith("/training/") &&
 				pathname !== COMPUTE_PATH &&
+				pathname !== TEAMS_PATH &&
 				pathname !== MODELS_PATH &&
 				!TEST_PATHS.includes(pathname)),
 		openTraining: () => navigate({ to: "/training" }),
@@ -75,6 +77,9 @@ export function useDashboardNavigation() {
 
 		isComputeOpen: pathname === COMPUTE_PATH,
 		openCompute: () => navigate({ to: COMPUTE_PATH }),
+
+		isTeamsOpen: pathname === TEAMS_PATH,
+		openTeams: () => navigate({ to: TEAMS_PATH }),
 
 		isAutomationsOpen: !!matchRoute({ to: "/automations", fuzzy: true }),
 		openAutomations,
