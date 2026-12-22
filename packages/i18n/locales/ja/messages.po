@@ -1164,6 +1164,9 @@ msgstr "{displayName} はオフになっています。エージェントが使�
 msgid "{distance} ago"
 msgstr "{distance}前"
 
+msgid "{done} of {total} tasks done"
+msgstr "{total} 件中 {done} 件のタスクが完了"
+
 msgid "{duration, plural, one {Thought for # second} other {Thought for # seconds}}"
 msgstr "{duration, plural, one {#秒間思考しました} other {#秒間思考しました}}"
 
@@ -1642,6 +1645,9 @@ msgstr "{restarted, plural, other {#件のエージェントを再起動しま�
 
 msgid "{restoredCount, plural, one {Undid the changes to # file.} other {Undid the changes to # files.}}"
 msgstr "{restoredCount, plural, one {#件のファイルの変更を取り消しました。} other {#件のファイルの変更を取り消しました。}}"
+
+msgid "{running} of {limit} workers"
+msgstr "ワーカー {running} / {limit}"
 
 msgid "{runningCount, plural, one {Restart # running agent} other {Restart # running agents}}"
 msgstr "{runningCount, plural, other {実行中の#件のエージェントを再起動}}"
@@ -2729,6 +2735,10 @@ msgstr "v1ワークスペースをインポート済みのv2プロジェクト�
 msgid "After"
 msgstr "変更後"
 
+msgctxt "team task that must be done first"
+msgid "After"
+msgstr "先行タスク"
+
 msgid "After 1 day"
 msgstr "1日後"
 
@@ -2990,6 +3000,9 @@ msgstr "すべて現在のタブで"
 
 msgid "All in current tab (split panes)"
 msgstr "すべて現在のタブで(ペイン分割)"
+
+msgid "All its workers stop now. Their workspaces and branches stay."
+msgstr "すべてのワーカーが今すぐ停止します。ワークスペースとブランチは残ります。"
 
 msgid "All labels"
 msgstr "すべてのラベル"
@@ -3683,6 +3696,9 @@ msgstr "エージェントにデザインドキュメントやレポートを頼
 msgid "Ask an agent to publish one from the desktop app."
 msgstr "デスクトップアプリからエージェントに公開してもらいましょう。"
 
+msgid "Ask an agent to split a large job. Each worker gets its own workspace, and you can follow all of them here."
+msgstr "大きな作業の分割をエージェントに依頼できます。各ワーカーは専用のワークスペースを使い、ここですべての状況を確認できます。"
+
 msgid "Ask before you close a terminal, tab, or port that still has a process running in it"
 msgstr "プロセスが実行中のターミナル、タブ、ポートを閉じる前に確認します"
 
@@ -4207,6 +4223,10 @@ msgid "blocked"
 msgstr "ブロック"
 
 msgctxt "pull request status"
+msgid "Blocked"
+msgstr "ブロック中"
+
+msgctxt "team task"
 msgid "Blocked"
 msgstr "ブロック中"
 
@@ -8601,6 +8621,10 @@ msgctxt "task status"
 msgid "Done"
 msgstr "完了"
 
+msgctxt "team task"
+msgid "Done"
+msgstr "完了"
+
 msgid "Done — the bordered chip style used by the presets bar is now the default for every tooltip, and the copy-pasted overrides are removed (net −90 lines)."
 msgstr "完了 — プリセットバーで使っていた枠線付きチップスタイルをすべてのtooltipのデフォルトにし、コピペされたオーバーライドを削除しました(差し引き−90行)。"
 
@@ -9489,6 +9513,10 @@ msgctxt "cloud workspace status"
 msgid "Failed"
 msgstr "失敗"
 
+msgctxt "team task"
+msgid "Failed"
+msgstr "失敗"
+
 msgctxt "tool call status"
 msgid "Failed"
 msgstr "失敗"
@@ -10209,6 +10237,10 @@ msgstr "ブラウザで {agentLabel} へのサインインを完了してくだ�
 
 msgid "Finished"
 msgstr "完了"
+
+msgctxt "agent team"
+msgid "Finished"
+msgstr "終了"
 
 msgctxt "experiment status"
 msgid "Finished"
@@ -11430,6 +11462,10 @@ msgid "Idle"
 msgstr "アイドル"
 
 msgctxt "cloud workspace boot"
+msgid "Idle"
+msgstr "アイドル"
+
+msgctxt "team task"
 msgid "Idle"
 msgstr "アイドル"
 
@@ -14099,6 +14135,9 @@ msgctxt "agent status"
 msgid "Needs you"
 msgstr "要対応"
 
+msgid "Needs your permission"
+msgstr "許可が必要です"
+
 msgid "Nerd Fonts"
 msgstr "Nerd Fonts"
 
@@ -14405,6 +14444,9 @@ msgstr "環境をセットアップできるエージェントがありません
 
 msgid "No agent is configured on this host"
 msgstr "このホストにはエージェントが設定されていません"
+
+msgid "No agent teams yet"
+msgstr "エージェントチームはまだありません"
 
 #. placeholder {0}: host.name
 msgid "No agents configured on {0}"
@@ -15185,6 +15227,9 @@ msgstr "現在ワークスペースで検出されていません"
 msgid "Not enough data yet"
 msgstr "まだ十分なデータがありません"
 
+msgid "Not enough disk space"
+msgstr "ディスクの空き容量が不足しています"
+
 msgid "Not enough history in this range to draw a chart."
 msgstr "この期間には、グラフを描くのに十分な履歴がありません。"
 
@@ -15260,6 +15305,10 @@ msgstr "未サインイン · プライベートリポジトリとプルリク�
 
 msgid "not sorted"
 msgstr "並べ替えなし"
+
+msgctxt "team task"
+msgid "Not started"
+msgstr "未開始"
 
 msgid "Not synced yet"
 msgstr "未同期"
@@ -16170,6 +16219,9 @@ msgstr "ファイルを開くと、全体を表示したり編集したりでき
 msgid "Open the global command palette"
 msgstr "グローバルコマンドパレットを開く"
 
+msgid "Open the lead"
+msgstr "リーダーを開く"
+
 msgid "Open the new workspace modal"
 msgstr "新規ワークスペースのモーダルを開く"
 
@@ -16190,6 +16242,12 @@ msgstr "サインインページを開いてこのコードを入力してくだ
 
 msgid "open the task in a workspace"
 msgstr "タスクをワークスペースで開く"
+
+msgid "Open the worker"
+msgstr "ワーカーを開く"
+
+msgid "Open the worker of {title}"
+msgstr "{title} のワーカーを開く"
 
 msgid "Open the workspace in the app picked in the Open In menu (VS Code, Cursor, etc.)"
 msgstr "「開く」メニューで選んだアプリ (VS Code、Cursorなど) でワークスペースを開く"
@@ -18255,6 +18313,9 @@ msgstr "Paradevを試してみませんか?"
 msgid "Reapply all commits"
 msgstr "すべてのコミットを再適用"
 
+msgid "Reason"
+msgstr "理由"
+
 msgid "Reasoning"
 msgstr "推論"
 
@@ -19499,6 +19560,10 @@ msgstr "実行"
 
 msgid "Run \"gh auth login\" or set GITHUB_TOKEN"
 msgstr "\"gh auth login\" を実行するか GITHUB_TOKEN を設定してください"
+
+#. placeholder {0}: formatNumber(index + 1)
+msgid "Run {0}"
+msgstr "実行 {0}"
 
 #. placeholder {0}: automation.name
 msgid "Run {0} now"
@@ -21875,6 +21940,9 @@ msgstr "{branch} から新しいワークスペースを開始"
 msgid "Start a session"
 msgstr "セッションを開始"
 
+msgid "Start a team"
+msgstr "チームを開始"
+
 msgid "Start again"
 msgstr "やり直す"
 
@@ -21960,6 +22028,10 @@ msgstr "チャットセッションを開始しました"
 msgid "starting"
 msgstr "起動中"
 
+msgid "Starting"
+msgstr "起動中"
+
+msgctxt "team task"
 msgid "Starting"
 msgstr "起動中"
 
@@ -22100,6 +22172,9 @@ msgstr "{label} を停止"
 msgid "Stop {name}"
 msgstr "{name} を停止"
 
+msgid "Stop {title}"
+msgstr "{title} を停止"
+
 msgid "Stop a silent run after (minutes)"
 msgstr "出力のない実行を停止するまでの時間 (分)"
 
@@ -22119,11 +22194,17 @@ msgstr "別のデバイスから削除するには、ここでParadevを停止�
 msgid "Stop response"
 msgstr "応答を停止"
 
+msgid "Stop team"
+msgstr "チームを停止"
+
 msgid "Stop the agent and send this now"
 msgstr "エージェントを停止して今すぐ送信"
 
 msgid "Stop the agent before you edit a message"
 msgstr "メッセージを編集する前にエージェントを停止してください"
+
+msgid "Stop this team?"
+msgstr "このチームを停止しますか？"
 
 msgid "Stop watching"
 msgstr "監視を停止"
@@ -22140,6 +22221,10 @@ msgstr "停止"
 msgid "Stopped"
 msgstr "停止しました"
 
+msgctxt "agent team"
+msgid "Stopped"
+msgstr "停止しました"
+
 msgctxt "cloud workspace boot"
 msgid "Stopped"
 msgstr "停止"
@@ -22147,6 +22232,10 @@ msgstr "停止"
 msgctxt "experiment status"
 msgid "Stopped"
 msgstr "停止"
+
+msgctxt "team task"
+msgid "Stopped"
+msgstr "停止しました"
 
 msgctxt "training run status"
 msgid "Stopped"
@@ -23937,6 +24026,9 @@ msgstr "このサブエージェントは停止しました"
 msgid "This subscription is already linked to another organization."
 msgstr "このサブスクリプションはすでに別の組織にリンクされています。"
 
+msgid "This team is not on this machine."
+msgstr "このチームはこのマシンにありません。"
+
 msgid "This terminal has no output to hand over yet."
 msgstr "このターミナルには引き継げる出力がまだありません。"
 
@@ -25532,6 +25624,12 @@ msgstr "入力を待っています"
 msgid "Waiting on background work"
 msgstr "バックグラウンド処理を待っています"
 
+msgid "Waits for a free worker"
+msgstr "ワーカーの空きを待っています"
+
+msgid "Waits for other tasks"
+msgstr "他のタスクを待っています"
+
 msgid "Waking up…"
 msgstr "起動中…"
 
@@ -25996,6 +26094,10 @@ msgstr "作業中"
 msgctxt "agent status"
 msgid "Working"
 msgstr "実行中"
+
+msgctxt "team task"
+msgid "Working"
+msgstr "作業中"
 
 #. placeholder {0}: Math.floor(seconds / 60)
 #. placeholder {1}: seconds % 60

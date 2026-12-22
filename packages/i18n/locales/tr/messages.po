@@ -1164,6 +1164,9 @@ msgstr "{displayName} kapalı. Ajanın kullanabilmesi için açın."
 msgid "{distance} ago"
 msgstr "{distance} önce"
 
+msgid "{done} of {total} tasks done"
+msgstr "{total} görevden {done} tanesi tamamlandı"
+
 msgid "{duration, plural, one {Thought for # second} other {Thought for # seconds}}"
 msgstr "{duration, plural, one {# saniye düşündü} other {# saniye düşündü}}"
 
@@ -1642,6 +1645,9 @@ msgstr "{restarted, plural, one {# ajan yeniden başlatıldı.} other {# ajan ye
 
 msgid "{restoredCount, plural, one {Undid the changes to # file.} other {Undid the changes to # files.}}"
 msgstr "{restoredCount, plural, one {# dosyadaki değişiklikler geri alındı.} other {# dosyadaki değişiklikler geri alındı.}}"
+
+msgid "{running} of {limit} workers"
+msgstr "{limit} çalışandan {running} tanesi etkin"
 
 msgid "{runningCount, plural, one {Restart # running agent} other {Restart # running agents}}"
 msgstr "{runningCount, plural, one {Çalışan # ajanı yeniden başlat} other {Çalışan # ajanı yeniden başlat}}"
@@ -2729,6 +2735,10 @@ msgstr "v1 çalışma alanlarını içe aktarılan v2 projelerine bağlayın."
 msgid "After"
 msgstr "Sonra"
 
+msgctxt "team task that must be done first"
+msgid "After"
+msgstr "Önce gelenler"
+
 msgid "After 1 day"
 msgstr "1 gün sonra"
 
@@ -2990,6 +3000,9 @@ msgstr "Tümü geçerli sekmede"
 
 msgid "All in current tab (split panes)"
 msgstr "Tümü geçerli sekmede (bölünmüş bölmeler)"
+
+msgid "All its workers stop now. Their workspaces and branches stay."
+msgstr "Tüm çalışanlar şimdi durur. Çalışma alanları ve dalları kalır."
 
 msgid "All labels"
 msgstr "Tüm etiketler"
@@ -3683,6 +3696,9 @@ msgstr "Bir ajandan tasarım belgesi veya rapor isteyin. Sayfayı oluşturup yay
 msgid "Ask an agent to publish one from the desktop app."
 msgstr "Bir ajandan masaüstü uygulamasından bir tane yayımlamasını isteyin."
 
+msgid "Ask an agent to split a large job. Each worker gets its own workspace, and you can follow all of them here."
+msgstr "Bir ajandan büyük bir işi bölmesini isteyin. Her çalışan kendi çalışma alanını alır ve hepsini buradan izleyebilirsiniz."
+
 msgid "Ask before you close a terminal, tab, or port that still has a process running in it"
 msgstr "İçinde hâlâ çalışan bir işlem olan bir terminali, sekmeyi veya portu kapatmadan önce sor"
 
@@ -4207,6 +4223,10 @@ msgid "blocked"
 msgstr "engellendi"
 
 msgctxt "pull request status"
+msgid "Blocked"
+msgstr "Engellendi"
+
+msgctxt "team task"
 msgid "Blocked"
 msgstr "Engellendi"
 
@@ -8601,6 +8621,10 @@ msgctxt "task status"
 msgid "Done"
 msgstr "Bitti"
 
+msgctxt "team task"
+msgid "Done"
+msgstr "Tamamlandı"
+
 msgid "Done — the bordered chip style used by the presets bar is now the default for every tooltip, and the copy-pasted overrides are removed (net −90 lines)."
 msgstr "Tamam — hazır ayarlar çubuğunun kullandığı çerçeveli çip stili artık her tooltip için varsayılan ve kopyala-yapıştır geçersiz kılmalar kaldırıldı (net −90 satır)."
 
@@ -9489,6 +9513,10 @@ msgctxt "cloud workspace status"
 msgid "Failed"
 msgstr "Başarısız"
 
+msgctxt "team task"
+msgid "Failed"
+msgstr "Başarısız"
+
 msgctxt "tool call status"
 msgid "Failed"
 msgstr "Başarısız"
@@ -10209,6 +10237,10 @@ msgstr "{agentLabel} oturum açma işlemini tarayıcınızda tamamlayın"
 
 msgid "Finished"
 msgstr "Tamamlandı"
+
+msgctxt "agent team"
+msgid "Finished"
+msgstr "Bitti"
 
 msgctxt "experiment status"
 msgid "Finished"
@@ -11430,6 +11462,10 @@ msgid "Idle"
 msgstr "Boşta"
 
 msgctxt "cloud workspace boot"
+msgid "Idle"
+msgstr "Boşta"
+
+msgctxt "team task"
 msgid "Idle"
 msgstr "Boşta"
 
@@ -14099,6 +14135,9 @@ msgctxt "agent status"
 msgid "Needs you"
 msgstr "Seni bekliyor"
 
+msgid "Needs your permission"
+msgstr "İzniniz gerekiyor"
+
 msgid "Nerd Fonts"
 msgstr "Nerd Fonts"
 
@@ -14405,6 +14444,9 @@ msgstr "Ortamı kurmak için kullanılabilir ajan yok"
 
 msgid "No agent is configured on this host"
 msgstr "Bu ana makinede yapılandırılmış bir ajan yok"
+
+msgid "No agent teams yet"
+msgstr "Henüz ajan ekibi yok"
 
 #. placeholder {0}: host.name
 msgid "No agents configured on {0}"
@@ -15185,6 +15227,9 @@ msgstr "Şu anda çalışma alanında algılanmıyor"
 msgid "Not enough data yet"
 msgstr "Henüz yeterli veri yok"
 
+msgid "Not enough disk space"
+msgstr "Yeterli disk alanı yok"
+
 msgid "Not enough history in this range to draw a chart."
 msgstr "Bu aralıkta grafik çizmek için yeterli geçmiş yok."
 
@@ -15260,6 +15305,10 @@ msgstr "Oturum açılmadı · özel depolar ve pull request'ler için gerekli"
 
 msgid "not sorted"
 msgstr "sıralanmamış"
+
+msgctxt "team task"
+msgid "Not started"
+msgstr "Başlamadı"
 
 msgid "Not synced yet"
 msgstr "Henüz eşitlenmedi"
@@ -16170,6 +16219,9 @@ msgstr "Tamamını görmek veya düzenlemek için dosyayı aç."
 msgid "Open the global command palette"
 msgstr "Genel komut paletini aç"
 
+msgid "Open the lead"
+msgstr "Lideri aç"
+
 msgid "Open the new workspace modal"
 msgstr "Yeni çalışma alanı penceresini aç"
 
@@ -16190,6 +16242,12 @@ msgstr "Oturum açma sayfasını açın ve bu kodu girin. Ardından Codex bu hes
 
 msgid "open the task in a workspace"
 msgstr "görevi çalışma alanında açma"
+
+msgid "Open the worker"
+msgstr "Çalışanı aç"
+
+msgid "Open the worker of {title}"
+msgstr "{title} çalışanını aç"
 
 msgid "Open the workspace in the app picked in the Open In menu (VS Code, Cursor, etc.)"
 msgstr "Çalışma alanını \"Şununla aç\" menüsünde seçilen uygulamada aç (VS Code, Cursor vb.)"
@@ -18255,6 +18313,9 @@ msgstr "Paradev'i denemeye hazır mısınız?"
 msgid "Reapply all commits"
 msgstr "Tüm commit'leri yeniden uygular"
 
+msgid "Reason"
+msgstr "Neden"
+
 msgid "Reasoning"
 msgstr "Akıl yürütme"
 
@@ -19499,6 +19560,10 @@ msgstr "Çalıştır"
 
 msgid "Run \"gh auth login\" or set GITHUB_TOKEN"
 msgstr "\"gh auth login\" çalıştırın veya GITHUB_TOKEN ayarlayın"
+
+#. placeholder {0}: formatNumber(index + 1)
+msgid "Run {0}"
+msgstr "Çalıştırma {0}"
 
 #. placeholder {0}: automation.name
 msgid "Run {0} now"
@@ -21875,6 +21940,9 @@ msgstr "{branch} dalından yeni bir çalışma alanı başlat"
 msgid "Start a session"
 msgstr "Bir oturum başlat"
 
+msgid "Start a team"
+msgstr "Ekip başlat"
+
 msgid "Start again"
 msgstr "Yeniden başla"
 
@@ -21960,6 +22028,10 @@ msgstr "Sohbet oturumu başlatıldı"
 msgid "starting"
 msgstr "başlatılıyor"
 
+msgid "Starting"
+msgstr "Başlatılıyor"
+
+msgctxt "team task"
 msgid "Starting"
 msgstr "Başlatılıyor"
 
@@ -22100,6 +22172,9 @@ msgstr "{label} öğesini durdur"
 msgid "Stop {name}"
 msgstr "{name} öğesini durdur"
 
+msgid "Stop {title}"
+msgstr "Durdur: {title}"
+
 msgid "Stop a silent run after (minutes)"
 msgstr "Sessiz çalıştırmayı durdurma süresi (dakika)"
 
@@ -22119,11 +22194,17 @@ msgstr "Başka bir cihazdan silmek için Paradev'i burada durdurun."
 msgid "Stop response"
 msgstr "Yanıtı durdur"
 
+msgid "Stop team"
+msgstr "Ekibi durdur"
+
 msgid "Stop the agent and send this now"
 msgstr "Ajanı durdur ve şimdi gönder"
 
 msgid "Stop the agent before you edit a message"
 msgstr "Bir mesajı düzenlemeden önce ajanı durdurun"
+
+msgid "Stop this team?"
+msgstr "Bu ekip durdurulsun mu?"
 
 msgid "Stop watching"
 msgstr "İzlemeyi durdur"
@@ -22140,11 +22221,19 @@ msgstr "durduruldu"
 msgid "Stopped"
 msgstr "Durduruldu"
 
+msgctxt "agent team"
+msgid "Stopped"
+msgstr "Durduruldu"
+
 msgctxt "cloud workspace boot"
 msgid "Stopped"
 msgstr "Durduruldu"
 
 msgctxt "experiment status"
+msgid "Stopped"
+msgstr "Durduruldu"
+
+msgctxt "team task"
 msgid "Stopped"
 msgstr "Durduruldu"
 
@@ -23937,6 +24026,9 @@ msgstr "Bu alt ajan durduruldu"
 msgid "This subscription is already linked to another organization."
 msgstr "Bu abonelik zaten başka bir kuruluşa bağlı."
 
+msgid "This team is not on this machine."
+msgstr "Bu ekip bu makinede değil."
+
 msgid "This terminal has no output to hand over yet."
 msgstr "Bu terminalde henüz devredilecek çıktı yok."
 
@@ -25532,6 +25624,12 @@ msgstr "Girdinizi bekliyor"
 msgid "Waiting on background work"
 msgstr "Arka plan işi bekleniyor"
 
+msgid "Waits for a free worker"
+msgstr "Boş bir çalışan bekliyor"
+
+msgid "Waits for other tasks"
+msgstr "Diğer görevleri bekliyor"
+
 msgid "Waking up…"
 msgstr "Uyanıyor…"
 
@@ -25994,6 +26092,10 @@ msgid "Working"
 msgstr "Çalışıyor"
 
 msgctxt "agent status"
+msgid "Working"
+msgstr "Çalışıyor"
+
+msgctxt "team task"
 msgid "Working"
 msgstr "Çalışıyor"
 

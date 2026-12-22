@@ -5,7 +5,11 @@ import {
 	type RunSpec,
 	runStatuses,
 	runStopReasons,
+	type TeamTaskReport,
 	type TrainingLimits,
+	teamStatuses,
+	teamTaskPlaces,
+	teamTaskStatuses,
 } from "@anvil/core";
 import type {
 	AgentDefinitionId,
@@ -532,3 +536,56 @@ export const anvilExperiments = sqliteTable("anvil_experiments", {
 	createdAt: integer("created_at").notNull(),
 	finishedAt: integer("finished_at"),
 });
+
+// ANVIL: a lead agent's plan. Its tasks run in worker agents.
+export const anvilTeams = sqliteTable("anvil_teams", {
+	id: text().primaryKey(),
+	projectId: text("project_id").notNull(),
+	workspaceId: text("workspace_id"),
+	name: text().notNull(),
+	goal: text().notNull(),
+	maxWorkers: integer("max_workers").notNull(),
+	status: text({ enum: teamStatuses }).notNull(),
+	conclusion: text(),
+	lead: text({ mode: "json" }).$type<TerminalAgentBinding>(),
+	createdAt: integer("created_at").notNull(),
+	finishedAt: integer("finished_at"),
+});
+
+export const anvilTeamTasks = sqliteTable(
+	"anvil_team_tasks",
+	{
+		id: text().primaryKey(),
+		teamId: text("team_id")
+			.notNull()
+			.references(() => anvilTeams.id, { onDelete: "cascade" }),
+		position: integer().notNull(),
+		key: text().notNull(),
+		title: text().notNull(),
+		instructions: text().notNull(),
+		dependsOn: text("depends_on", { mode: "json" }).$type<string[]>().notNull(),
+		place: text({ enum: teamTaskPlaces }).notNull(),
+		agent: text().notNull(),
+		model: text(),
+		effort: text(),
+		status: text({ enum: teamTaskStatuses }).notNull(),
+		workspaceId: text("workspace_id"),
+		branch: text(),
+		terminalId: text("terminal_id"),
+		chatSessionId: text("chat_session_id"),
+		agentSessionId: text("agent_session_id"),
+		/** What the lead wants after an earlier attempt. */
+		followUp: text("follow_up"),
+		report: text({ mode: "json" }).$type<TeamTaskReport>(),
+		/** Why the task is blocked or failed. */
+		reason: text(),
+		/** When Anvil asked the worker for the report that it did not send. */
+		remindedAt: integer("reminded_at"),
+		leadToldIdle: integer("lead_told_idle", { mode: "boolean" })
+			.notNull()
+			.default(false),
+		startedAt: integer("started_at"),
+		finishedAt: integer("finished_at"),
+	},
+	(table) => [index("anvil_team_tasks_team_idx").on(table.teamId)],
+);

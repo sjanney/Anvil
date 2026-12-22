@@ -9,6 +9,7 @@ export const DEFAULT_RAIL_PINS = {
 	models: true,
 	test: true,
 	compute: true,
+	teams: true,
 	workspaces: false,
 	automations: false,
 	chat: false,

@@ -1164,6 +1164,9 @@ msgstr "{displayName} je vypnutý. Zapněte ho, aby ho agent mohl používat."
 msgid "{distance} ago"
 msgstr "před {distance}"
 
+msgid "{done} of {total} tasks done"
+msgstr "Hotové úkoly: {done} z {total}"
+
 msgid "{duration, plural, one {Thought for # second} other {Thought for # seconds}}"
 msgstr "{duration, plural, one {Přemýšlel # sekundu} few {Přemýšlel # sekundy} many {Přemýšlel # sekundy} other {Přemýšlel # sekund}}"
 
@@ -1642,6 +1645,9 @@ msgstr "{restarted, plural, one {Restartován # agent.} few {Restartováni # age
 
 msgid "{restoredCount, plural, one {Undid the changes to # file.} other {Undid the changes to # files.}}"
 msgstr "{restoredCount, plural, one {Změny v # souboru byly vráceny.} few {Změny v # souborech byly vráceny.} many {Změny v # souboru byly vráceny.} other {Změny v # souborech byly vráceny.}}"
+
+msgid "{running} of {limit} workers"
+msgstr "Pracovníci: {running} z {limit}"
 
 msgid "{runningCount, plural, one {Restart # running agent} other {Restart # running agents}}"
 msgstr "{runningCount, plural, one {Restartovat # běžícího agenta} few {Restartovat # běžící agenty} many {Restartovat # běžícího agenta} other {Restartovat # běžících agentů}}"
@@ -2729,6 +2735,10 @@ msgstr "Přiřaďte pracovní prostory v1 k odpovídajícím importovaným proje
 msgid "After"
 msgstr "Po"
 
+msgctxt "team task that must be done first"
+msgid "After"
+msgstr "Po"
+
 msgid "After 1 day"
 msgstr "Po 1 dni"
 
@@ -2990,6 +3000,9 @@ msgstr "Vše v aktuální kartě"
 
 msgid "All in current tab (split panes)"
 msgstr "Vše v aktuální kartě (rozdělené panely)"
+
+msgid "All its workers stop now. Their workspaces and branches stay."
+msgstr "Všichni pracovníci se teď zastaví. Jejich pracovní prostory a větve zůstanou."
 
 msgid "All labels"
 msgstr "Všechny štítky"
@@ -3683,6 +3696,9 @@ msgstr "Požádejte agenta o designový dokument nebo report. Vytvoří stránku
 msgid "Ask an agent to publish one from the desktop app."
 msgstr "Požádejte agenta, aby nějakou publikoval z desktopové aplikace."
 
+msgid "Ask an agent to split a large job. Each worker gets its own workspace, and you can follow all of them here."
+msgstr "Požádejte agenta, aby rozdělil velkou práci. Každý pracovník dostane vlastní pracovní prostor a všechny můžete sledovat tady."
+
 msgid "Ask before you close a terminal, tab, or port that still has a process running in it"
 msgstr "Zeptat se před zavřením terminálu, karty nebo portu, ve kterém stále běží proces"
 
@@ -4207,6 +4223,10 @@ msgid "blocked"
 msgstr "zablokováno"
 
 msgctxt "pull request status"
+msgid "Blocked"
+msgstr "Blokováno"
+
+msgctxt "team task"
 msgid "Blocked"
 msgstr "Blokováno"
 
@@ -8601,6 +8621,10 @@ msgctxt "task status"
 msgid "Done"
 msgstr "Hotovo"
 
+msgctxt "team task"
+msgid "Done"
+msgstr "Hotovo"
+
 msgid "Done — the bordered chip style used by the presets bar is now the default for every tooltip, and the copy-pasted overrides are removed (net −90 lines)."
 msgstr "Hotovo — orámovaný styl čipu z lišty přednastavení je teď výchozí pro každý tooltip a zkopírované přepisy jsou pryč (čistě −90 řádků)."
 
@@ -9489,6 +9513,10 @@ msgctxt "cloud workspace status"
 msgid "Failed"
 msgstr "Selhalo"
 
+msgctxt "team task"
+msgid "Failed"
+msgstr "Selhalo"
+
 msgctxt "tool call status"
 msgid "Failed"
 msgstr "Selhalo"
@@ -10207,6 +10235,10 @@ msgstr "Dokončete přihlášení k {account} v prohlížeči. Agent pak sám po
 msgid "Finish signing in to {agentLabel} in your browser"
 msgstr "Dokončete přihlášení do {agentLabel} v prohlížeči"
 
+msgid "Finished"
+msgstr "Dokončeno"
+
+msgctxt "agent team"
 msgid "Finished"
 msgstr "Dokončeno"
 
@@ -11430,6 +11462,10 @@ msgid "Idle"
 msgstr "Nečinný"
 
 msgctxt "cloud workspace boot"
+msgid "Idle"
+msgstr "Nečinný"
+
+msgctxt "team task"
 msgid "Idle"
 msgstr "Nečinný"
 
@@ -14099,6 +14135,9 @@ msgctxt "agent status"
 msgid "Needs you"
 msgstr "Čeká na tebe"
 
+msgid "Needs your permission"
+msgstr "Potřebuje vaše povolení"
+
 msgid "Nerd Fonts"
 msgstr "Nerd Fonts"
 
@@ -14405,6 +14444,9 @@ msgstr "K nastavení prostředí není k dispozici žádný agent"
 
 msgid "No agent is configured on this host"
 msgstr "Na tomto hostiteli není nakonfigurován žádný agent"
+
+msgid "No agent teams yet"
+msgstr "Zatím žádné týmy agentů"
 
 #. placeholder {0}: host.name
 msgid "No agents configured on {0}"
@@ -15185,6 +15227,9 @@ msgstr "V pracovním prostoru teď není vidět"
 msgid "Not enough data yet"
 msgstr "Zatím není dostatek dat"
 
+msgid "Not enough disk space"
+msgstr "Nedostatek místa na disku"
+
 msgid "Not enough history in this range to draw a chart."
 msgstr "V tomto období není dost historie pro vykreslení grafu."
 
@@ -15260,6 +15305,10 @@ msgstr "Nepřihlášeno · potřeba pro soukromé repozitáře a pull requesty"
 
 msgid "not sorted"
 msgstr "neseřazeno"
+
+msgctxt "team task"
+msgid "Not started"
+msgstr "Nezahájeno"
 
 msgid "Not synced yet"
 msgstr "Zatím nesynchronizováno"
@@ -16170,6 +16219,9 @@ msgstr "Otevřete soubor, abyste ho viděli celý nebo ho upravili."
 msgid "Open the global command palette"
 msgstr "Otevřít globální paletu příkazů"
 
+msgid "Open the lead"
+msgstr "Otevřít vedoucího"
+
 msgid "Open the new workspace modal"
 msgstr "Otevřít okno nového pracovního prostoru"
 
@@ -16190,6 +16242,12 @@ msgstr "Otevřete přihlašovací stránku a zadejte tento kód. Codex pak bude 
 
 msgid "open the task in a workspace"
 msgstr "otevřít úkol v pracovním prostoru"
+
+msgid "Open the worker"
+msgstr "Otevřít pracovníka"
+
+msgid "Open the worker of {title}"
+msgstr "Otevřít pracovníka úkolu {title}"
 
 msgid "Open the workspace in the app picked in the Open In menu (VS Code, Cursor, etc.)"
 msgstr "Otevřít pracovní prostor v aplikaci vybrané v nabídce „Otevřít v“ (VS Code, Cursor atd.)"
@@ -18255,6 +18313,9 @@ msgstr "Chcete Paradev vyzkoušet?"
 msgid "Reapply all commits"
 msgstr "Znovu aplikuje všechny commity"
 
+msgid "Reason"
+msgstr "Důvod"
+
 msgid "Reasoning"
 msgstr "Uvažování"
 
@@ -19499,6 +19560,10 @@ msgstr "Spustit"
 
 msgid "Run \"gh auth login\" or set GITHUB_TOKEN"
 msgstr "Spusťte \"gh auth login\" nebo nastavte GITHUB_TOKEN"
+
+#. placeholder {0}: formatNumber(index + 1)
+msgid "Run {0}"
+msgstr "Běh {0}"
 
 #. placeholder {0}: automation.name
 msgid "Run {0} now"
@@ -21875,6 +21940,9 @@ msgstr "Založit nový pracovní prostor z {branch}"
 msgid "Start a session"
 msgstr "Spustit relaci"
 
+msgid "Start a team"
+msgstr "Spustit tým"
+
 msgid "Start again"
 msgstr "Začít znovu"
 
@@ -21962,6 +22030,10 @@ msgstr "spouští se"
 
 msgid "Starting"
 msgstr "Spouštím"
+
+msgctxt "team task"
+msgid "Starting"
+msgstr "Spouští se"
 
 msgid "Starting {agentLabel}"
 msgstr "Spouštím {agentLabel}"
@@ -22100,6 +22172,9 @@ msgstr "Zastavit {label}"
 msgid "Stop {name}"
 msgstr "Zastavit {name}"
 
+msgid "Stop {title}"
+msgstr "Zastavit {title}"
+
 msgid "Stop a silent run after (minutes)"
 msgstr "Zastavit nečinný běh po (minuty)"
 
@@ -22119,11 +22194,17 @@ msgstr "Ukončete tady Paradev, ať ho smažete z jiného zařízení."
 msgid "Stop response"
 msgstr "Zastavit odpověď"
 
+msgid "Stop team"
+msgstr "Zastavit tým"
+
 msgid "Stop the agent and send this now"
 msgstr "Zastavit agenta a odeslat hned"
 
 msgid "Stop the agent before you edit a message"
 msgstr "Před úpravou zprávy zastavte agenta"
+
+msgid "Stop this team?"
+msgstr "Zastavit tento tým?"
 
 msgid "Stop watching"
 msgstr "Přestat sledovat"
@@ -22140,11 +22221,19 @@ msgstr "zastaveno"
 msgid "Stopped"
 msgstr "Zastaveno"
 
+msgctxt "agent team"
+msgid "Stopped"
+msgstr "Zastaveno"
+
 msgctxt "cloud workspace boot"
 msgid "Stopped"
 msgstr "Zastaveno"
 
 msgctxt "experiment status"
+msgid "Stopped"
+msgstr "Zastaveno"
+
+msgctxt "team task"
 msgid "Stopped"
 msgstr "Zastaveno"
 
@@ -23937,6 +24026,9 @@ msgstr "Tento subagent byl zastaven"
 msgid "This subscription is already linked to another organization."
 msgstr "Toto předplatné je už propojeno s jinou organizací."
 
+msgid "This team is not on this machine."
+msgstr "Tento tým není v tomto počítači."
+
 msgid "This terminal has no output to hand over yet."
 msgstr "Tento terminál zatím nemá žádný výstup k předání."
 
@@ -25532,6 +25624,12 @@ msgstr "Čeká na váš vstup"
 msgid "Waiting on background work"
 msgstr "Čeká se na práci na pozadí"
 
+msgid "Waits for a free worker"
+msgstr "Čeká na volného pracovníka"
+
+msgid "Waits for other tasks"
+msgstr "Čeká na jiné úkoly"
+
 msgid "Waking up…"
 msgstr "Probouzí se…"
 
@@ -25994,6 +26092,10 @@ msgid "Working"
 msgstr "Pracuje"
 
 msgctxt "agent status"
+msgid "Working"
+msgstr "Pracuje"
+
+msgctxt "team task"
 msgid "Working"
 msgstr "Pracuje"
 

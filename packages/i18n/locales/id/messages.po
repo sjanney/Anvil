@@ -1164,6 +1164,9 @@ msgstr "{displayName} dinonaktifkan. Aktifkan agar agen dapat menggunakannya."
 msgid "{distance} ago"
 msgstr "{distance} lalu"
 
+msgid "{done} of {total} tasks done"
+msgstr "{done} dari {total} tugas selesai"
+
 msgid "{duration, plural, one {Thought for # second} other {Thought for # seconds}}"
 msgstr "{duration, plural, one {Berpikir # detik} other {Berpikir # detik}}"
 
@@ -1642,6 +1645,9 @@ msgstr "{restarted, plural, other {# agen dimulai ulang.}}"
 
 msgid "{restoredCount, plural, one {Undid the changes to # file.} other {Undid the changes to # files.}}"
 msgstr "{restoredCount, plural, one {Perubahan pada # file dibatalkan.} other {Perubahan pada # file dibatalkan.}}"
+
+msgid "{running} of {limit} workers"
+msgstr "{running} dari {limit} pekerja"
 
 msgid "{runningCount, plural, one {Restart # running agent} other {Restart # running agents}}"
 msgstr "{runningCount, plural, other {Mulai ulang # agen yang berjalan}}"
@@ -2729,6 +2735,10 @@ msgstr "Gabungkan ruang kerja v1 ke proyek v2 terkait yang telah diimpor."
 msgid "After"
 msgstr "Sesudah"
 
+msgctxt "team task that must be done first"
+msgid "After"
+msgstr "Setelah"
+
 msgid "After 1 day"
 msgstr "Setelah 1 hari"
 
@@ -2990,6 +3000,9 @@ msgstr "Semua di tab saat ini"
 
 msgid "All in current tab (split panes)"
 msgstr "Semua di tab saat ini (panel terbagi)"
+
+msgid "All its workers stop now. Their workspaces and branches stay."
+msgstr "Semua pekerjanya berhenti sekarang. Workspace dan branch mereka tetap ada."
 
 msgid "All labels"
 msgstr "Semua label"
@@ -3683,6 +3696,9 @@ msgstr "Minta agen membuat dokumen desain atau laporan. Agen membuat halamannya 
 msgid "Ask an agent to publish one from the desktop app."
 msgstr "Minta agen untuk memublikasikan satu dari aplikasi desktop."
 
+msgid "Ask an agent to split a large job. Each worker gets its own workspace, and you can follow all of them here."
+msgstr "Minta agen untuk membagi pekerjaan besar. Setiap pekerja mendapat workspace sendiri, dan Anda dapat memantau semuanya di sini."
+
 msgid "Ask before you close a terminal, tab, or port that still has a process running in it"
 msgstr "Tanyakan sebelum menutup terminal, tab, atau port yang masih menjalankan proses"
 
@@ -4209,6 +4225,10 @@ msgstr "terblokir"
 msgctxt "pull request status"
 msgid "Blocked"
 msgstr "Diblokir"
+
+msgctxt "team task"
+msgid "Blocked"
+msgstr "Terhambat"
 
 msgid "Blocked by Branch Rules"
 msgstr "Terblokir oleh Aturan Branch"
@@ -8601,6 +8621,10 @@ msgctxt "task status"
 msgid "Done"
 msgstr "Selesai"
 
+msgctxt "team task"
+msgid "Done"
+msgstr "Selesai"
+
 msgid "Done — the bordered chip style used by the presets bar is now the default for every tooltip, and the copy-pasted overrides are removed (net −90 lines)."
 msgstr "Selesai — gaya chip bergaris yang dipakai presets bar kini menjadi bawaan untuk tiap tooltip, dan penimpaan salin-tempelnya sudah dihapus (bersih −90 baris)."
 
@@ -9489,6 +9513,10 @@ msgctxt "cloud workspace status"
 msgid "Failed"
 msgstr "Gagal"
 
+msgctxt "team task"
+msgid "Failed"
+msgstr "Gagal"
+
 msgctxt "tool call status"
 msgid "Failed"
 msgstr "Gagal"
@@ -10207,6 +10235,10 @@ msgstr "Selesaikan login ke {account} di browser Anda. Agen akan melanjutkan sen
 msgid "Finish signing in to {agentLabel} in your browser"
 msgstr "Selesaikan masuk ke {agentLabel} di browser Anda"
 
+msgid "Finished"
+msgstr "Selesai"
+
+msgctxt "agent team"
 msgid "Finished"
 msgstr "Selesai"
 
@@ -11432,6 +11464,10 @@ msgstr "Idle"
 msgctxt "cloud workspace boot"
 msgid "Idle"
 msgstr "Menganggur"
+
+msgctxt "team task"
+msgid "Idle"
+msgstr "Idle"
 
 msgid "Idle · branch pushed"
 msgstr "Idle · branch sudah di-push"
@@ -14099,6 +14135,9 @@ msgctxt "agent status"
 msgid "Needs you"
 msgstr "Butuh Anda"
 
+msgid "Needs your permission"
+msgstr "Membutuhkan izin Anda"
+
 msgid "Nerd Fonts"
 msgstr "Nerd Fonts"
 
@@ -14405,6 +14444,9 @@ msgstr "Tidak ada agen yang tersedia untuk menyiapkan environment"
 
 msgid "No agent is configured on this host"
 msgstr "Tidak ada agen yang dikonfigurasi di host ini"
+
+msgid "No agent teams yet"
+msgstr "Belum ada tim agen"
 
 #. placeholder {0}: host.name
 msgid "No agents configured on {0}"
@@ -15185,6 +15227,9 @@ msgstr "Saat ini tidak terdeteksi di workspace"
 msgid "Not enough data yet"
 msgstr "Data belum cukup"
 
+msgid "Not enough disk space"
+msgstr "Ruang disk tidak cukup"
+
 msgid "Not enough history in this range to draw a chart."
 msgstr "Riwayat di rentang ini belum cukup untuk menggambar grafik."
 
@@ -15260,6 +15305,10 @@ msgstr "Belum masuk · diperlukan untuk repositori pribadi dan pull request"
 
 msgid "not sorted"
 msgstr "tidak diurutkan"
+
+msgctxt "team task"
+msgid "Not started"
+msgstr "Belum dimulai"
 
 msgid "Not synced yet"
 msgstr "Belum disinkronkan"
@@ -16170,6 +16219,9 @@ msgstr "Buka file untuk melihat seluruhnya atau mengeditnya."
 msgid "Open the global command palette"
 msgstr "Buka command palette global"
 
+msgid "Open the lead"
+msgstr "Buka agen utama"
+
 msgid "Open the new workspace modal"
 msgstr "Buka modal workspace baru"
 
@@ -16190,6 +16242,12 @@ msgstr "Buka halaman masuk dan masukkan kode ini. Codex lalu menggunakan akun in
 
 msgid "open the task in a workspace"
 msgstr "membuka tugas di workspace"
+
+msgid "Open the worker"
+msgstr "Buka pekerja"
+
+msgid "Open the worker of {title}"
+msgstr "Buka pekerja untuk {title}"
 
 msgid "Open the workspace in the app picked in the Open In menu (VS Code, Cursor, etc.)"
 msgstr "Buka workspace di aplikasi yang dipilih di menu \"Buka di\" (VS Code, Cursor, dll.)"
@@ -18255,6 +18313,9 @@ msgstr "Siap mencoba Paradev?"
 msgid "Reapply all commits"
 msgstr "Terapkan ulang semua commit"
 
+msgid "Reason"
+msgstr "Alasan"
+
 msgid "Reasoning"
 msgstr "Penalaran"
 
@@ -19499,6 +19560,10 @@ msgstr "Jalankan"
 
 msgid "Run \"gh auth login\" or set GITHUB_TOKEN"
 msgstr "Jalankan \"gh auth login\" atau atur GITHUB_TOKEN"
+
+#. placeholder {0}: formatNumber(index + 1)
+msgid "Run {0}"
+msgstr "Run {0}"
 
 #. placeholder {0}: automation.name
 msgid "Run {0} now"
@@ -21875,6 +21940,9 @@ msgstr "Mulai workspace baru dari {branch}"
 msgid "Start a session"
 msgstr "Mulai sesi"
 
+msgid "Start a team"
+msgstr "Mulai tim"
+
 msgid "Start again"
 msgstr "Mulai lagi"
 
@@ -21960,6 +22028,10 @@ msgstr "Sesi chat dimulai"
 msgid "starting"
 msgstr "memulai"
 
+msgid "Starting"
+msgstr "Memulai"
+
+msgctxt "team task"
 msgid "Starting"
 msgstr "Memulai"
 
@@ -22100,6 +22172,9 @@ msgstr "Hentikan {label}"
 msgid "Stop {name}"
 msgstr "Hentikan {name}"
 
+msgid "Stop {title}"
+msgstr "Hentikan {title}"
+
 msgid "Stop a silent run after (minutes)"
 msgstr "Hentikan proses yang diam setelah (menit)"
 
@@ -22119,11 +22194,17 @@ msgstr "Hentikan Paradev di sini untuk menghapus dari perangkat lain."
 msgid "Stop response"
 msgstr "Hentikan respons"
 
+msgid "Stop team"
+msgstr "Hentikan tim"
+
 msgid "Stop the agent and send this now"
 msgstr "Hentikan agen dan kirim sekarang"
 
 msgid "Stop the agent before you edit a message"
 msgstr "Hentikan agen sebelum mengedit pesan"
+
+msgid "Stop this team?"
+msgstr "Hentikan tim ini?"
 
 msgid "Stop watching"
 msgstr "Berhenti memantau"
@@ -22140,11 +22221,19 @@ msgstr "berhenti"
 msgid "Stopped"
 msgstr "Dihentikan"
 
+msgctxt "agent team"
+msgid "Stopped"
+msgstr "Dihentikan"
+
 msgctxt "cloud workspace boot"
 msgid "Stopped"
 msgstr "Dihentikan"
 
 msgctxt "experiment status"
+msgid "Stopped"
+msgstr "Dihentikan"
+
+msgctxt "team task"
 msgid "Stopped"
 msgstr "Dihentikan"
 
@@ -23937,6 +24026,9 @@ msgstr "Subagen ini dihentikan"
 msgid "This subscription is already linked to another organization."
 msgstr "Langganan ini sudah terhubung ke organisasi lain."
 
+msgid "This team is not on this machine."
+msgstr "Tim ini tidak ada di komputer ini."
+
 msgid "This terminal has no output to hand over yet."
 msgstr "Terminal ini belum punya keluaran untuk diserahkan."
 
@@ -25532,6 +25624,12 @@ msgstr "Menunggu masukan Anda"
 msgid "Waiting on background work"
 msgstr "Menunggu pekerjaan latar belakang"
 
+msgid "Waits for a free worker"
+msgstr "Menunggu pekerja yang bebas"
+
+msgid "Waits for other tasks"
+msgstr "Menunggu tugas lain"
+
 msgid "Waking up…"
 msgstr "Sedang bangun…"
 
@@ -25994,6 +26092,10 @@ msgid "Working"
 msgstr "Bekerja"
 
 msgctxt "agent status"
+msgid "Working"
+msgstr "Bekerja"
+
+msgctxt "team task"
 msgid "Working"
 msgstr "Bekerja"
 

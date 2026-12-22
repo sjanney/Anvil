@@ -149,3 +149,60 @@ test("an agent starts the built-in fine-tune with only a model and data", async 
 	]);
 	await client.close();
 });
+
+test("a lead starts a team with defaults, and a worker reports its task", async () => {
+	const calls: unknown[] = [];
+	const task = { id, key: "a", instructions: "Do a", status: "done" };
+	const host = {
+		project: {
+			list: {
+				query: async () => [{ id: "project", name: "Demo", repoPath: "/demo" }],
+			},
+		},
+		workspace: { list: { query: async () => [] } },
+		anvilTeams: {
+			start: {
+				mutate: async (input: unknown) => {
+					calls.push(input);
+					return { id, goal: "Goal", tasks: [task] };
+				},
+			},
+			reportDone: {
+				mutate: async (input: unknown) => {
+					calls.push(input);
+					return task;
+				},
+			},
+		},
+	} as unknown as ReturnType<typeof localRunClient>;
+	const [serverTransport, clientTransport] =
+		InMemoryTransport.createLinkedPair();
+	const client = new Client({ name: "test", version: "0" });
+	await createTrainingServer(() => host).connect(serverTransport);
+	await client.connect(clientTransport);
+	const started = await client.callTool({
+		name: "team_start",
+		arguments: {
+			name: "Team",
+			goal: "Goal",
+			project: "Demo",
+			tasks: [{ key: "a", title: "A", instructions: "Do a" }],
+		},
+	});
+	expect(started.structuredContent).toEqual({
+		team: { id, goal: "Goal", tasks: [{ id, key: "a", status: "done" }] },
+	});
+	await client.callTool({
+		name: "task_done",
+		arguments: { id, summary: "Finished" },
+	});
+	expect(calls).toEqual([
+		expect.objectContaining({
+			projectId: "project",
+			maxWorkers: 3,
+			tasks: [expect.objectContaining({ dependsOn: [], workspace: "own" })],
+		}),
+		{ id, summary: "Finished", files: [], runIds: [] },
+	]);
+	await client.close();
+});

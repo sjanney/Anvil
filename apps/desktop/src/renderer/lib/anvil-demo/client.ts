@@ -22,6 +22,7 @@ import {
 	makeDemoExperiment,
 } from "./fixtures";
 import { useAnvilDemoStore } from "./store";
+import { respondToTeams } from "./teams";
 
 /** Only what the list of a real host has, so the demo cannot hide a missing field. */
 function demoRunRow({
@@ -332,6 +333,11 @@ function respond(path: string, input: Record<string, unknown>) {
 					? "The benchmark holds prompts, output length, and concurrency fixed. After a warm-up, record p50 and p95 latency alongside tokens per second and peak VRAM."
 					: "Warm up the model, use an identical prompt set, and record median and 95th-percentile latency. Check output quality before interpreting a speedup.",
 			};
+		case "anvilTeams.list":
+		case "anvilTeams.get":
+		case "anvilTeams.stop":
+		case "anvilTeams.stopTask":
+			return respondToTeams(path, input, demo, update);
 		default:
 			throw new Error(`Unsupported demo operation: ${path}`);
 	}

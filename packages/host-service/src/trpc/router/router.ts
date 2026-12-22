@@ -4,6 +4,7 @@ import { agentRouterRouter } from "./agent-router";
 import { agentToolingRouter } from "./agent-tooling";
 import { agentsRouter } from "./agents";
 import { anvilRunsRouter } from "./anvil-runs";
+import { anvilTeamsRouter } from "./anvil-teams";
 import { attachmentsRouter } from "./attachments";
 import { browserRouter } from "./browser/browser";
 import { configRouter } from "./config";
@@ -39,6 +40,7 @@ export const appRouter = router({
 	agents: agentsRouter,
 	agentJobs: agentJobsRouter,
 	anvilRuns: anvilRunsRouter,
+	anvilTeams: anvilTeamsRouter,
 	agentRouter: agentRouterRouter,
 	sessions: sessionsRouter,
 	agentTooling: agentToolingRouter,

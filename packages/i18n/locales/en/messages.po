@@ -1164,6 +1164,9 @@ msgstr "{displayName} is turned off. Turn it on so the agent can use it."
 msgid "{distance} ago"
 msgstr "{distance} ago"
 
+msgid "{done} of {total} tasks done"
+msgstr "{done} of {total} tasks done"
+
 msgid "{duration, plural, one {Thought for # second} other {Thought for # seconds}}"
 msgstr "{duration, plural, one {Thought for # second} other {Thought for # seconds}}"
 
@@ -1642,6 +1645,9 @@ msgstr "{restarted, plural, one {Restarted # agent.} other {Restarted # agents.}
 
 msgid "{restoredCount, plural, one {Undid the changes to # file.} other {Undid the changes to # files.}}"
 msgstr "{restoredCount, plural, one {Undid the changes to # file.} other {Undid the changes to # files.}}"
+
+msgid "{running} of {limit} workers"
+msgstr "{running} of {limit} workers"
 
 msgid "{runningCount, plural, one {Restart # running agent} other {Restart # running agents}}"
 msgstr "{runningCount, plural, one {Restart # running agent} other {Restart # running agents}}"
@@ -2729,6 +2735,10 @@ msgstr "Adopt v1 workspaces under their imported v2 project."
 msgid "After"
 msgstr "After"
 
+msgctxt "team task that must be done first"
+msgid "After"
+msgstr "After"
+
 msgid "After 1 day"
 msgstr "After 1 day"
 
@@ -2990,6 +3000,9 @@ msgstr "All in current tab"
 
 msgid "All in current tab (split panes)"
 msgstr "All in current tab (split panes)"
+
+msgid "All its workers stop now. Their workspaces and branches stay."
+msgstr "All its workers stop now. Their workspaces and branches stay."
 
 msgid "All labels"
 msgstr "All labels"
@@ -3683,6 +3696,9 @@ msgstr "Ask an agent for a design doc or a report. It builds the page and publis
 msgid "Ask an agent to publish one from the desktop app."
 msgstr "Ask an agent to publish one from the desktop app."
 
+msgid "Ask an agent to split a large job. Each worker gets its own workspace, and you can follow all of them here."
+msgstr "Ask an agent to split a large job. Each worker gets its own workspace, and you can follow all of them here."
+
 msgid "Ask before you close a terminal, tab, or port that still has a process running in it"
 msgstr "Ask before you close a terminal, tab, or port that still has a process running in it"
 
@@ -4207,6 +4223,10 @@ msgid "blocked"
 msgstr "blocked"
 
 msgctxt "pull request status"
+msgid "Blocked"
+msgstr "Blocked"
+
+msgctxt "team task"
 msgid "Blocked"
 msgstr "Blocked"
 
@@ -8601,6 +8621,10 @@ msgctxt "task status"
 msgid "Done"
 msgstr "Done"
 
+msgctxt "team task"
+msgid "Done"
+msgstr "Done"
+
 msgid "Done — the bordered chip style used by the presets bar is now the default for every tooltip, and the copy-pasted overrides are removed (net −90 lines)."
 msgstr "Done — the bordered chip style used by the presets bar is now the default for every tooltip, and the copy-pasted overrides are removed (net −90 lines)."
 
@@ -9489,6 +9513,10 @@ msgctxt "cloud workspace status"
 msgid "Failed"
 msgstr "Failed"
 
+msgctxt "team task"
+msgid "Failed"
+msgstr "Failed"
+
 msgctxt "tool call status"
 msgid "Failed"
 msgstr "Failed"
@@ -10207,6 +10235,10 @@ msgstr "Finish signing in to {account} in your browser. The agent picks up by it
 msgid "Finish signing in to {agentLabel} in your browser"
 msgstr "Finish signing in to {agentLabel} in your browser"
 
+msgid "Finished"
+msgstr "Finished"
+
+msgctxt "agent team"
 msgid "Finished"
 msgstr "Finished"
 
@@ -11430,6 +11462,10 @@ msgid "Idle"
 msgstr "Idle"
 
 msgctxt "cloud workspace boot"
+msgid "Idle"
+msgstr "Idle"
+
+msgctxt "team task"
 msgid "Idle"
 msgstr "Idle"
 
@@ -14099,6 +14135,9 @@ msgctxt "agent status"
 msgid "Needs you"
 msgstr "Needs you"
 
+msgid "Needs your permission"
+msgstr "Needs your permission"
+
 msgid "Nerd Fonts"
 msgstr "Nerd Fonts"
 
@@ -14405,6 +14444,9 @@ msgstr "No agent is available to set up the environment"
 
 msgid "No agent is configured on this host"
 msgstr "No agent is configured on this host"
+
+msgid "No agent teams yet"
+msgstr "No agent teams yet"
 
 #. placeholder {0}: host.name
 msgid "No agents configured on {0}"
@@ -15185,6 +15227,9 @@ msgstr "Not detected in the workspace right now"
 msgid "Not enough data yet"
 msgstr "Not enough data yet"
 
+msgid "Not enough disk space"
+msgstr "Not enough disk space"
+
 msgid "Not enough history in this range to draw a chart."
 msgstr "Not enough history in this range to draw a chart."
 
@@ -15260,6 +15305,10 @@ msgstr "Not signed in · needed for private repos and pull requests"
 
 msgid "not sorted"
 msgstr "not sorted"
+
+msgctxt "team task"
+msgid "Not started"
+msgstr "Not started"
 
 msgid "Not synced yet"
 msgstr "Not synced yet"
@@ -16170,6 +16219,9 @@ msgstr "Open the file to see all of it or edit it."
 msgid "Open the global command palette"
 msgstr "Open the global command palette"
 
+msgid "Open the lead"
+msgstr "Open the lead"
+
 msgid "Open the new workspace modal"
 msgstr "Open the new workspace modal"
 
@@ -16190,6 +16242,12 @@ msgstr "Open the sign-in page and enter this code. Codex then uses this account 
 
 msgid "open the task in a workspace"
 msgstr "open the task in a workspace"
+
+msgid "Open the worker"
+msgstr "Open the worker"
+
+msgid "Open the worker of {title}"
+msgstr "Open the worker of {title}"
 
 msgid "Open the workspace in the app picked in the Open In menu (VS Code, Cursor, etc.)"
 msgstr "Open the workspace in the app picked in the Open In menu (VS Code, Cursor, etc.)"
@@ -18255,6 +18313,9 @@ msgstr "Ready to try Paradev?"
 msgid "Reapply all commits"
 msgstr "Reapply all commits"
 
+msgid "Reason"
+msgstr "Reason"
+
 msgid "Reasoning"
 msgstr "Reasoning"
 
@@ -19499,6 +19560,10 @@ msgstr "Run"
 
 msgid "Run \"gh auth login\" or set GITHUB_TOKEN"
 msgstr "Run \"gh auth login\" or set GITHUB_TOKEN"
+
+#. placeholder {0}: formatNumber(index + 1)
+msgid "Run {0}"
+msgstr "Run {0}"
 
 #. placeholder {0}: automation.name
 msgid "Run {0} now"
@@ -21875,6 +21940,9 @@ msgstr "Start a new workspace from {branch}"
 msgid "Start a session"
 msgstr "Start a session"
 
+msgid "Start a team"
+msgstr "Start a team"
+
 msgid "Start again"
 msgstr "Start again"
 
@@ -21960,6 +22028,10 @@ msgstr "Started chat session"
 msgid "starting"
 msgstr "starting"
 
+msgid "Starting"
+msgstr "Starting"
+
+msgctxt "team task"
 msgid "Starting"
 msgstr "Starting"
 
@@ -22100,6 +22172,9 @@ msgstr "Stop {label}"
 msgid "Stop {name}"
 msgstr "Stop {name}"
 
+msgid "Stop {title}"
+msgstr "Stop {title}"
+
 msgid "Stop a silent run after (minutes)"
 msgstr "Stop a silent run after (minutes)"
 
@@ -22119,11 +22194,17 @@ msgstr "Stop Paradev here to delete from another device."
 msgid "Stop response"
 msgstr "Stop response"
 
+msgid "Stop team"
+msgstr "Stop team"
+
 msgid "Stop the agent and send this now"
 msgstr "Stop the agent and send this now"
 
 msgid "Stop the agent before you edit a message"
 msgstr "Stop the agent before you edit a message"
+
+msgid "Stop this team?"
+msgstr "Stop this team?"
 
 msgid "Stop watching"
 msgstr "Stop watching"
@@ -22140,11 +22221,19 @@ msgstr "stopped"
 msgid "Stopped"
 msgstr "Stopped"
 
+msgctxt "agent team"
+msgid "Stopped"
+msgstr "Stopped"
+
 msgctxt "cloud workspace boot"
 msgid "Stopped"
 msgstr "Stopped"
 
 msgctxt "experiment status"
+msgid "Stopped"
+msgstr "Stopped"
+
+msgctxt "team task"
 msgid "Stopped"
 msgstr "Stopped"
 
@@ -23937,6 +24026,9 @@ msgstr "This subagent stopped"
 msgid "This subscription is already linked to another organization."
 msgstr "This subscription is already linked to another organization."
 
+msgid "This team is not on this machine."
+msgstr "This team is not on this machine."
+
 msgid "This terminal has no output to hand over yet."
 msgstr "This terminal has no output to hand over yet."
 
@@ -25532,6 +25624,12 @@ msgstr "Waiting for your input"
 msgid "Waiting on background work"
 msgstr "Waiting on background work"
 
+msgid "Waits for a free worker"
+msgstr "Waits for a free worker"
+
+msgid "Waits for other tasks"
+msgstr "Waits for other tasks"
+
 msgid "Waking up…"
 msgstr "Waking up…"
 
@@ -25994,6 +26092,10 @@ msgid "Working"
 msgstr "Working"
 
 msgctxt "agent status"
+msgid "Working"
+msgstr "Working"
+
+msgctxt "team task"
 msgid "Working"
 msgstr "Working"
 

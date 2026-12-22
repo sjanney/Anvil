@@ -1164,6 +1164,9 @@ msgstr "{displayName} está desativado. Ative-o para que o agente possa usá-lo.
 msgid "{distance} ago"
 msgstr "há {distance}"
 
+msgid "{done} of {total} tasks done"
+msgstr "{done} de {total} tarefas concluídas"
+
 msgid "{duration, plural, one {Thought for # second} other {Thought for # seconds}}"
 msgstr "{duration, plural, one {Pensou por # segundo} other {Pensou por # segundos}}"
 
@@ -1642,6 +1645,9 @@ msgstr "{restarted, plural, one {# agente reiniciado.} other {# agentes reinicia
 
 msgid "{restoredCount, plural, one {Undid the changes to # file.} other {Undid the changes to # files.}}"
 msgstr "{restoredCount, plural, one {As alterações em # arquivo foram desfeitas.} other {As alterações em # arquivos foram desfeitas.}}"
+
+msgid "{running} of {limit} workers"
+msgstr "{running} de {limit} trabalhadores"
 
 msgid "{runningCount, plural, one {Restart # running agent} other {Restart # running agents}}"
 msgstr "{runningCount, plural, one {Reiniciar # agente em execução} other {Reiniciar # agentes em execução}}"
@@ -2729,6 +2735,10 @@ msgstr "Vincule os espaços de trabalho v1 aos respectivos projetos v2 importado
 msgid "After"
 msgstr "Depois"
 
+msgctxt "team task that must be done first"
+msgid "After"
+msgstr "Depois de"
+
 msgid "After 1 day"
 msgstr "Após 1 dia"
 
@@ -2990,6 +3000,9 @@ msgstr "Todos na aba atual"
 
 msgid "All in current tab (split panes)"
 msgstr "Todos na aba atual (painéis divididos)"
+
+msgid "All its workers stop now. Their workspaces and branches stay."
+msgstr "Todos os trabalhadores param agora. As áreas de trabalho e as branches deles permanecem."
 
 msgid "All labels"
 msgstr "Todos os rótulos"
@@ -3683,6 +3696,9 @@ msgstr "Peça a um agente um documento de design ou um relatório. Ele cria a p�
 msgid "Ask an agent to publish one from the desktop app."
 msgstr "Peça a um agente para publicar uma no aplicativo para desktop."
 
+msgid "Ask an agent to split a large job. Each worker gets its own workspace, and you can follow all of them here."
+msgstr "Peça a um agente para dividir um trabalho grande. Cada trabalhador recebe sua própria área de trabalho, e você pode acompanhar todos aqui."
+
 msgid "Ask before you close a terminal, tab, or port that still has a process running in it"
 msgstr "Perguntar antes de fechar um terminal, aba ou porta que ainda tem um processo em execução"
 
@@ -4209,6 +4225,10 @@ msgstr "bloqueada"
 msgctxt "pull request status"
 msgid "Blocked"
 msgstr "Bloqueado"
+
+msgctxt "team task"
+msgid "Blocked"
+msgstr "Bloqueada"
 
 msgid "Blocked by Branch Rules"
 msgstr "Bloqueado por regras da branch"
@@ -8601,6 +8621,10 @@ msgctxt "task status"
 msgid "Done"
 msgstr "Concluída"
 
+msgctxt "team task"
+msgid "Done"
+msgstr "Concluída"
+
 msgid "Done — the bordered chip style used by the presets bar is now the default for every tooltip, and the copy-pasted overrides are removed (net −90 lines)."
 msgstr "Pronto — o estilo de chip com borda usado na barra de presets agora é o padrão de todo tooltip, e as sobrescritas copiadas foram removidas (líquido −90 linhas)."
 
@@ -9489,6 +9513,10 @@ msgctxt "cloud workspace status"
 msgid "Failed"
 msgstr "Falhou"
 
+msgctxt "team task"
+msgid "Failed"
+msgstr "Falhou"
+
 msgctxt "tool call status"
 msgid "Failed"
 msgstr "Falhou"
@@ -10209,6 +10237,10 @@ msgstr "Termine de entrar no {agentLabel} no navegador"
 
 msgid "Finished"
 msgstr "Concluído"
+
+msgctxt "agent team"
+msgid "Finished"
+msgstr "Finalizada"
 
 msgctxt "experiment status"
 msgid "Finished"
@@ -11432,6 +11464,10 @@ msgstr "Ocioso"
 msgctxt "cloud workspace boot"
 msgid "Idle"
 msgstr "Ociosa"
+
+msgctxt "team task"
+msgid "Idle"
+msgstr "Ocioso"
 
 msgid "Idle · branch pushed"
 msgstr "Ocioso · push da branch feito"
@@ -14099,6 +14135,9 @@ msgctxt "agent status"
 msgid "Needs you"
 msgstr "Precisa de você"
 
+msgid "Needs your permission"
+msgstr "Precisa da sua permissão"
+
 msgid "Nerd Fonts"
 msgstr "Nerd Fonts"
 
@@ -14405,6 +14444,9 @@ msgstr "Nenhum agente disponível para configurar o ambiente"
 
 msgid "No agent is configured on this host"
 msgstr "Nenhum agente está configurado neste host"
+
+msgid "No agent teams yet"
+msgstr "Ainda não há equipes de agentes"
 
 #. placeholder {0}: host.name
 msgid "No agents configured on {0}"
@@ -15185,6 +15227,9 @@ msgstr "Não detectada no workspace no momento"
 msgid "Not enough data yet"
 msgstr "Ainda não há dados suficientes"
 
+msgid "Not enough disk space"
+msgstr "Espaço em disco insuficiente"
+
 msgid "Not enough history in this range to draw a chart."
 msgstr "Não há histórico suficiente neste intervalo para desenhar um gráfico."
 
@@ -15260,6 +15305,10 @@ msgstr "Sem login · necessário para repositórios privados e pull requests"
 
 msgid "not sorted"
 msgstr "sem ordenação"
+
+msgctxt "team task"
+msgid "Not started"
+msgstr "Não iniciada"
 
 msgid "Not synced yet"
 msgstr "Ainda não sincronizado"
@@ -16170,6 +16219,9 @@ msgstr "Abra o arquivo para vê-lo inteiro ou editá-lo."
 msgid "Open the global command palette"
 msgstr "Abrir a paleta de comandos global"
 
+msgid "Open the lead"
+msgstr "Abrir o agente líder"
+
 msgid "Open the new workspace modal"
 msgstr "Abrir a janela de nova área de trabalho"
 
@@ -16190,6 +16242,12 @@ msgstr "Abra a página de login e digite este código. Depois, o Codex usará es
 
 msgid "open the task in a workspace"
 msgstr "abrir a tarefa em uma área de trabalho"
+
+msgid "Open the worker"
+msgstr "Abrir o trabalhador"
+
+msgid "Open the worker of {title}"
+msgstr "Abrir o trabalhador de {title}"
 
 msgid "Open the workspace in the app picked in the Open In menu (VS Code, Cursor, etc.)"
 msgstr "Abrir a área de trabalho no app escolhido no menu \"Abrir em\" (VS Code, Cursor etc.)"
@@ -18255,6 +18313,9 @@ msgstr "Pronto para experimentar o Paradev?"
 msgid "Reapply all commits"
 msgstr "Reaplica todos os commits"
 
+msgid "Reason"
+msgstr "Motivo"
+
 msgid "Reasoning"
 msgstr "Raciocínio"
 
@@ -19499,6 +19560,10 @@ msgstr "Executar"
 
 msgid "Run \"gh auth login\" or set GITHUB_TOKEN"
 msgstr "Execute \"gh auth login\" ou defina GITHUB_TOKEN"
+
+#. placeholder {0}: formatNumber(index + 1)
+msgid "Run {0}"
+msgstr "Execução {0}"
 
 #. placeholder {0}: automation.name
 msgid "Run {0} now"
@@ -21875,6 +21940,9 @@ msgstr "Iniciar uma nova área de trabalho a partir de {branch}"
 msgid "Start a session"
 msgstr "Iniciar uma sessão"
 
+msgid "Start a team"
+msgstr "Iniciar uma equipe"
+
 msgid "Start again"
 msgstr "Começar de novo"
 
@@ -21960,6 +22028,10 @@ msgstr "Sessão de chat iniciada"
 msgid "starting"
 msgstr "iniciando"
 
+msgid "Starting"
+msgstr "Iniciando"
+
+msgctxt "team task"
 msgid "Starting"
 msgstr "Iniciando"
 
@@ -22100,6 +22172,9 @@ msgstr "Parar {label}"
 msgid "Stop {name}"
 msgstr "Parar {name}"
 
+msgid "Stop {title}"
+msgstr "Parar {title}"
+
 msgid "Stop a silent run after (minutes)"
 msgstr "Parar uma execução silenciosa após (minutos)"
 
@@ -22119,11 +22194,17 @@ msgstr "Feche o Paradev aqui para excluir a partir de outro dispositivo."
 msgid "Stop response"
 msgstr "Parar resposta"
 
+msgid "Stop team"
+msgstr "Parar equipe"
+
 msgid "Stop the agent and send this now"
 msgstr "Parar o agente e enviar agora"
 
 msgid "Stop the agent before you edit a message"
 msgstr "Pare o agente antes de editar uma mensagem"
+
+msgid "Stop this team?"
+msgstr "Parar esta equipe?"
 
 msgid "Stop watching"
 msgstr "Parar de observar"
@@ -22140,6 +22221,10 @@ msgstr "parado"
 msgid "Stopped"
 msgstr "Parado"
 
+msgctxt "agent team"
+msgid "Stopped"
+msgstr "Parada"
+
 msgctxt "cloud workspace boot"
 msgid "Stopped"
 msgstr "Parada"
@@ -22147,6 +22232,10 @@ msgstr "Parada"
 msgctxt "experiment status"
 msgid "Stopped"
 msgstr "Interrompido"
+
+msgctxt "team task"
+msgid "Stopped"
+msgstr "Parada"
 
 msgctxt "training run status"
 msgid "Stopped"
@@ -23937,6 +24026,9 @@ msgstr "Este subagente foi interrompido"
 msgid "This subscription is already linked to another organization."
 msgstr "Esta assinatura já está vinculada a outra organização."
 
+msgid "This team is not on this machine."
+msgstr "Esta equipe não está neste computador."
+
 msgid "This terminal has no output to hand over yet."
 msgstr "Este terminal ainda não tem saída para repassar."
 
@@ -25532,6 +25624,12 @@ msgstr "Aguardando sua resposta"
 msgid "Waiting on background work"
 msgstr "Aguardando trabalho em segundo plano"
 
+msgid "Waits for a free worker"
+msgstr "Aguarda um trabalhador livre"
+
+msgid "Waits for other tasks"
+msgstr "Aguarda outras tarefas"
+
 msgid "Waking up…"
 msgstr "Acordando…"
 
@@ -25994,6 +26092,10 @@ msgid "Working"
 msgstr "Trabalhando"
 
 msgctxt "agent status"
+msgid "Working"
+msgstr "Trabalhando"
+
+msgctxt "team task"
 msgid "Working"
 msgstr "Trabalhando"
 

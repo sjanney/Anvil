@@ -1164,6 +1164,9 @@ msgstr "{displayName} đang tắt. Hãy bật để agent có thể dùng."
 msgid "{distance} ago"
 msgstr "{distance} trước"
 
+msgid "{done} of {total} tasks done"
+msgstr "Đã xong {done}/{total} tác vụ"
+
 msgid "{duration, plural, one {Thought for # second} other {Thought for # seconds}}"
 msgstr "{duration, plural, one {Đã suy nghĩ # giây} other {Đã suy nghĩ # giây}}"
 
@@ -1642,6 +1645,9 @@ msgstr "{restarted, plural, other {Đã khởi động lại # agent.}}"
 
 msgid "{restoredCount, plural, one {Undid the changes to # file.} other {Undid the changes to # files.}}"
 msgstr "{restoredCount, plural, one {Đã hoàn tác thay đổi ở # tệp.} other {Đã hoàn tác thay đổi ở # tệp.}}"
+
+msgid "{running} of {limit} workers"
+msgstr "{running}/{limit} worker"
 
 msgid "{runningCount, plural, one {Restart # running agent} other {Restart # running agents}}"
 msgstr "{runningCount, plural, other {Khởi động lại # agent đang chạy}}"
@@ -2729,6 +2735,10 @@ msgstr "Chuyển không gian làm việc v1 vào dự án v2 tương ứng đã 
 msgid "After"
 msgstr "Sau"
 
+msgctxt "team task that must be done first"
+msgid "After"
+msgstr "Sau"
+
 msgid "After 1 day"
 msgstr "Sau 1 ngày"
 
@@ -2990,6 +3000,9 @@ msgstr "Tất cả trong tab hiện tại"
 
 msgid "All in current tab (split panes)"
 msgstr "Tất cả trong tab hiện tại (chia khung)"
+
+msgid "All its workers stop now. Their workspaces and branches stay."
+msgstr "Tất cả worker của nhóm sẽ dừng ngay. Workspace và nhánh của chúng vẫn được giữ lại."
 
 msgid "All labels"
 msgstr "Tất cả nhãn"
@@ -3683,6 +3696,9 @@ msgstr "Nhờ agent viết tài liệu thiết kế hoặc báo cáo. Agent tạ
 msgid "Ask an agent to publish one from the desktop app."
 msgstr "Hãy nhờ một agent xuất bản một trang từ ứng dụng máy tính."
 
+msgid "Ask an agent to split a large job. Each worker gets its own workspace, and you can follow all of them here."
+msgstr "Yêu cầu một agent chia nhỏ công việc lớn. Mỗi worker có workspace riêng và bạn có thể theo dõi tất cả tại đây."
+
 msgid "Ask before you close a terminal, tab, or port that still has a process running in it"
 msgstr "Hỏi trước khi đóng terminal, tab hoặc cổng vẫn còn tiến trình đang chạy"
 
@@ -4207,6 +4223,10 @@ msgid "blocked"
 msgstr "bị chặn"
 
 msgctxt "pull request status"
+msgid "Blocked"
+msgstr "Bị chặn"
+
+msgctxt "team task"
 msgid "Blocked"
 msgstr "Bị chặn"
 
@@ -8601,6 +8621,10 @@ msgctxt "task status"
 msgid "Done"
 msgstr "Xong"
 
+msgctxt "team task"
+msgid "Done"
+msgstr "Xong"
+
 msgid "Done — the bordered chip style used by the presets bar is now the default for every tooltip, and the copy-pasted overrides are removed (net −90 lines)."
 msgstr "Xong — kiểu chip có viền mà thanh preset dùng giờ là mặc định cho mọi tooltip, và các chỗ ghi đè sao chép lặp đã được gỡ (giảm ròng 90 dòng)."
 
@@ -9489,6 +9513,10 @@ msgctxt "cloud workspace status"
 msgid "Failed"
 msgstr "Thất bại"
 
+msgctxt "team task"
+msgid "Failed"
+msgstr "Thất bại"
+
 msgctxt "tool call status"
 msgid "Failed"
 msgstr "Thất bại"
@@ -10209,6 +10237,10 @@ msgstr "Hoàn tất đăng nhập {agentLabel} trong trình duyệt"
 
 msgid "Finished"
 msgstr "Đã xong"
+
+msgctxt "agent team"
+msgid "Finished"
+msgstr "Đã hoàn tất"
 
 msgctxt "experiment status"
 msgid "Finished"
@@ -11432,6 +11464,10 @@ msgstr "Rảnh"
 msgctxt "cloud workspace boot"
 msgid "Idle"
 msgstr "Nhàn rỗi"
+
+msgctxt "team task"
+msgid "Idle"
+msgstr "Rảnh"
 
 msgid "Idle · branch pushed"
 msgstr "Rảnh · đã push nhánh"
@@ -14099,6 +14135,9 @@ msgctxt "agent status"
 msgid "Needs you"
 msgstr "Cần bạn"
 
+msgid "Needs your permission"
+msgstr "Cần bạn cấp quyền"
+
 msgid "Nerd Fonts"
 msgstr "Nerd Fonts"
 
@@ -14405,6 +14444,9 @@ msgstr "Không có agent nào để thiết lập environment"
 
 msgid "No agent is configured on this host"
 msgstr "Không có tác nhân nào được cấu hình trên máy chủ này"
+
+msgid "No agent teams yet"
+msgstr "Chưa có nhóm agent nào"
 
 #. placeholder {0}: host.name
 msgid "No agents configured on {0}"
@@ -15185,6 +15227,9 @@ msgstr "Hiện không phát hiện trong workspace"
 msgid "Not enough data yet"
 msgstr "Chưa đủ dữ liệu"
 
+msgid "Not enough disk space"
+msgstr "Không đủ dung lượng đĩa"
+
 msgid "Not enough history in this range to draw a chart."
 msgstr "Khoảng này chưa đủ lịch sử để vẽ biểu đồ."
 
@@ -15260,6 +15305,10 @@ msgstr "Chưa đăng nhập · cần cho kho mã riêng tư và pull request"
 
 msgid "not sorted"
 msgstr "chưa sắp xếp"
+
+msgctxt "team task"
+msgid "Not started"
+msgstr "Chưa bắt đầu"
 
 msgid "Not synced yet"
 msgstr "Chưa đồng bộ"
@@ -16170,6 +16219,9 @@ msgstr "Mở tệp để xem toàn bộ hoặc chỉnh sửa."
 msgid "Open the global command palette"
 msgstr "Mở bảng lệnh toàn cục"
 
+msgid "Open the lead"
+msgstr "Mở agent chính"
+
 msgid "Open the new workspace modal"
 msgstr "Mở hộp thoại tạo workspace mới"
 
@@ -16190,6 +16242,12 @@ msgstr "Mở trang đăng nhập và nhập mã này. Sau đó Codex dùng tài 
 
 msgid "open the task in a workspace"
 msgstr "mở tác vụ trong một workspace"
+
+msgid "Open the worker"
+msgstr "Mở worker"
+
+msgid "Open the worker of {title}"
+msgstr "Mở worker của {title}"
 
 msgid "Open the workspace in the app picked in the Open In menu (VS Code, Cursor, etc.)"
 msgstr "Mở workspace trong ứng dụng đã chọn ở menu \"Mở trong\" (VS Code, Cursor, v.v.)"
@@ -18255,6 +18313,9 @@ msgstr "Sẵn sàng thử Paradev?"
 msgid "Reapply all commits"
 msgstr "Áp dụng lại toàn bộ commit"
 
+msgid "Reason"
+msgstr "Lý do"
+
 msgid "Reasoning"
 msgstr "Suy luận"
 
@@ -19499,6 +19560,10 @@ msgstr "Chạy"
 
 msgid "Run \"gh auth login\" or set GITHUB_TOKEN"
 msgstr "Chạy \"gh auth login\" hoặc đặt GITHUB_TOKEN"
+
+#. placeholder {0}: formatNumber(index + 1)
+msgid "Run {0}"
+msgstr "Lần chạy {0}"
 
 #. placeholder {0}: automation.name
 msgid "Run {0} now"
@@ -21875,6 +21940,9 @@ msgstr "Bắt đầu workspace mới từ {branch}"
 msgid "Start a session"
 msgstr "Bắt đầu một phiên"
 
+msgid "Start a team"
+msgstr "Bắt đầu nhóm"
+
 msgid "Start again"
 msgstr "Bắt đầu lại"
 
@@ -21960,6 +22028,10 @@ msgstr "Đã bắt đầu phiên trò chuyện"
 msgid "starting"
 msgstr "đang khởi động"
 
+msgid "Starting"
+msgstr "Đang khởi động"
+
+msgctxt "team task"
 msgid "Starting"
 msgstr "Đang khởi động"
 
@@ -22100,6 +22172,9 @@ msgstr "Dừng {label}"
 msgid "Stop {name}"
 msgstr "Dừng {name}"
 
+msgid "Stop {title}"
+msgstr "Dừng {title}"
+
 msgid "Stop a silent run after (minutes)"
 msgstr "Dừng lượt chạy im lặng sau (phút)"
 
@@ -22119,11 +22194,17 @@ msgstr "Hãy dừng Paradev ở đây để xóa từ thiết bị khác."
 msgid "Stop response"
 msgstr "Dừng phản hồi"
 
+msgid "Stop team"
+msgstr "Dừng nhóm"
+
 msgid "Stop the agent and send this now"
 msgstr "Dừng tác tử và gửi ngay"
 
 msgid "Stop the agent before you edit a message"
 msgstr "Hãy dừng tác tử trước khi chỉnh sửa tin nhắn"
+
+msgid "Stop this team?"
+msgstr "Dừng nhóm này?"
 
 msgid "Stop watching"
 msgstr "Ngừng theo dõi"
@@ -22140,11 +22221,19 @@ msgstr "đã dừng"
 msgid "Stopped"
 msgstr "Đã dừng"
 
+msgctxt "agent team"
+msgid "Stopped"
+msgstr "Đã dừng"
+
 msgctxt "cloud workspace boot"
 msgid "Stopped"
 msgstr "Đã dừng"
 
 msgctxt "experiment status"
+msgid "Stopped"
+msgstr "Đã dừng"
+
+msgctxt "team task"
 msgid "Stopped"
 msgstr "Đã dừng"
 
@@ -23937,6 +24026,9 @@ msgstr "Agent con này đã dừng"
 msgid "This subscription is already linked to another organization."
 msgstr "Gói đăng ký này đã được liên kết với một tổ chức khác."
 
+msgid "This team is not on this machine."
+msgstr "Nhóm này không có trên máy này."
+
 msgid "This terminal has no output to hand over yet."
 msgstr "Terminal này chưa có kết quả nào để bàn giao."
 
@@ -25532,6 +25624,12 @@ msgstr "Đang chờ bạn phản hồi"
 msgid "Waiting on background work"
 msgstr "Đang chờ tác vụ nền"
 
+msgid "Waits for a free worker"
+msgstr "Đang chờ worker rảnh"
+
+msgid "Waits for other tasks"
+msgstr "Đang chờ tác vụ khác"
+
 msgid "Waking up…"
 msgstr "Đang thức dậy…"
 
@@ -25996,6 +26094,10 @@ msgstr "Đang làm"
 msgctxt "agent status"
 msgid "Working"
 msgstr "Đang chạy"
+
+msgctxt "team task"
+msgid "Working"
+msgstr "Đang làm"
 
 #. placeholder {0}: Math.floor(seconds / 60)
 #. placeholder {1}: seconds % 60

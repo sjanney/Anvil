@@ -8,6 +8,8 @@ import { McpServer } from "@modelcontextprotocol/sdk/server/mcp.js";
 import { z } from "zod";
 import { callingAgent, type localRunClient, runLinks } from "../local";
 import { resolveRunTarget } from "../target";
+import { structured } from "./structured";
+import { registerTeamTools } from "./team-tools";
 
 const runId = { id: z.uuid().describe("Run ID") };
 const project = z
@@ -395,6 +397,7 @@ export function createTrainingServer(
 		},
 		async () => structured({ compute: await host().anvilRuns.compute.query() }),
 	);
+	registerTeamTools(server, host);
 	return server;
 }
 
@@ -417,12 +420,5 @@ function summarize<
 				packageCount: Object.keys(packages).length,
 			},
 		},
-	};
-}
-
-function structured<T extends Record<string, unknown>>(data: T) {
-	return {
-		content: [{ type: "text" as const, text: JSON.stringify(data) }],
-		structuredContent: data,
 	};
 }
