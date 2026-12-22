@@ -62,7 +62,7 @@ import { HubDownloads } from "./hugging-face";
 import { LocalPlayground, type ModelSource } from "./local-model";
 import { STOP_GRACE_MS, startRunProcess } from "./local-process";
 import { LogMetrics } from "./log-metrics";
-import type { FinishedRun } from "./notify-agent";
+import type { AgentNotice, FinishedRun } from "./notify-agent";
 import {
 	deleteSnapshot,
 	diffSnapshots,
@@ -101,6 +101,7 @@ const { notify: _proposalNotify, ...proposalColumns } =
 
 type StoredRun = typeof anvilTrainingRuns.$inferSelect;
 type Run = Omit<StoredRun, "notify">;
+type AgentNoticeStatus = FinishedRun["status"];
 
 export interface RunLinks {
 	parentRunId?: string;
@@ -127,10 +128,7 @@ export interface AnvilRunsDependencies {
 	watchdogMs?: number;
 	discoverGpus?: typeof discoverGpus;
 	reserveGpus?: typeof reserveGpus;
-	notifyAgent?: (
-		agent: TerminalAgentBinding,
-		run: FinishedRun,
-	) => Promise<unknown>;
+	notifyAgent?: (agent: TerminalAgentBinding, notice: AgentNotice) => void;
 }
 type RunProcess = Pick<
 	ReturnType<typeof startRunProcess>,
@@ -190,8 +188,8 @@ export class AnvilRuns {
 		environmentReady?: Promise<unknown>,
 		private readonly dependencies: AnvilRunsDependencies = {},
 	) {
-		this.experiments = new AnvilExperiments(db, outputRoot, (id) =>
-			this.cancel(id),
+		this.experiments = new AnvilExperiments(db, outputRoot, (id, by) =>
+			this.cancel(id, by),
 		);
 		this.closeAbandonedRuns("running", "interrupted");
 		this.closeAbandonedRuns("canceling", "failed", true);
@@ -783,8 +781,9 @@ export class AnvilRuns {
 		projectId: string,
 		workspaceId: string | undefined,
 		spec: RunSpec,
-		notify?: TerminalAgentBinding,
+		{ notify, experimentId, hypothesis }: Omit<RunLinks, "parentRunId"> = {},
 	) {
+		if (experimentId) assertExperimentAccepts(this.db, experimentId, projectId);
 		return this.db
 			.insert(anvilRunProposals)
 			.values({
@@ -793,6 +792,8 @@ export class AnvilRuns {
 				workspaceId,
 				spec,
 				notify,
+				experimentId,
+				hypothesis,
 				status: "pending",
 				createdAt: Date.now(),
 			})
@@ -801,7 +802,7 @@ export class AnvilRuns {
 	}
 
 	decline(id: string) {
-		this.db
+		const declined = this.db
 			.update(anvilRunProposals)
 			.set({ status: "declined" })
 			.where(
@@ -810,14 +811,21 @@ export class AnvilRuns {
 					eq(anvilRunProposals.status, "pending"),
 				),
 			)
-			.run();
+			.returning()
+			.get();
+		if (declined?.notify)
+			this.dependencies.notifyAgent?.(declined.notify, {
+				id,
+				name: declined.spec.name,
+				status: "declined",
+			});
 		return this.proposal(id);
 	}
 
 	async approve(id: string, editedSpec?: RunSpec) {
 		const proposal = this.proposal(id);
 		if (!proposal || proposal.status !== "pending") return proposal;
-		this.assertAccepts(proposal.projectId, undefined);
+		this.assertAccepts(proposal.projectId, proposal.experimentId ?? undefined);
 		const spec = editedSpec ?? proposal.spec;
 		if (spec.resume) await this.assertResumable(spec.resume);
 		await this.assertHasGpus(spec);
@@ -840,6 +848,12 @@ export class AnvilRuns {
 				.returning()
 				.get();
 			if (updated) {
+				if (updated.experimentId)
+					assertExperimentAccepts(
+						this.db,
+						updated.experimentId,
+						updated.projectId,
+					);
 				transaction
 					.insert(anvilTrainingRuns)
 					.values({
@@ -848,6 +862,8 @@ export class AnvilRuns {
 						spec: updated.spec,
 						provenance,
 						notify: updated.notify,
+						experimentId: updated.experimentId,
+						hypothesis: updated.hypothesis,
 						status: "queued",
 						createdAt: Date.now(),
 					})
@@ -864,10 +880,23 @@ export class AnvilRuns {
 		return { path, ...(await readRunArtifacts(path)) };
 	}
 
-	cancel(id: string) {
+	/** An agent that cancels its own run, `by` its terminal, needs no message about it. */
+	cancel(id: string, by?: string) {
+		if (by)
+			this.db
+				.update(anvilTrainingRuns)
+				.set({ notify: null })
+				.where(
+					and(
+						eq(anvilTrainingRuns.id, id),
+						sql`json_extract(${anvilTrainingRuns.notify}, '$.terminalId') = ${by}`,
+					),
+				)
+				.run();
 		const run = this.find(id);
 		if (run?.status === "queued") {
 			this.update(id, { status: "canceled", finishedAt: Date.now() });
+			this.notify(id, "canceled");
 		}
 		const active = this.active.get(id);
 		if (active && !active.cancelStatus) {
@@ -879,6 +908,16 @@ export class AnvilRuns {
 	}
 
 	cancelProject(projectId: string) {
+		this.db
+			.update(anvilTrainingRuns)
+			.set({ notify: null })
+			.where(
+				and(
+					eq(anvilTrainingRuns.projectId, projectId),
+					isNull(anvilTrainingRuns.finishedAt),
+				),
+			)
+			.run();
 		this.experiments.stopProject(projectId);
 		const unfinished = this.db
 			.select({ id: anvilTrainingRuns.id })
@@ -919,10 +958,10 @@ export class AnvilRuns {
 
 	private closeAbandonedRuns(
 		from: RunStatus,
-		to: RunStatus,
+		to: AgentNoticeStatus,
 		stoppedByAnvil = false,
 	) {
-		this.db
+		const closed = this.db
 			.update(anvilTrainingRuns)
 			.set({ status: to, finishedAt: Date.now() })
 			.where(
@@ -931,7 +970,9 @@ export class AnvilRuns {
 					stoppedByAnvil ? isNotNull(anvilTrainingRuns.stopReason) : undefined,
 				),
 			)
-			.run();
+			.returning({ id: anvilTrainingRuns.id })
+			.all();
+		for (const { id } of closed) this.notify(id, to);
 	}
 
 	private get supervisorPidFile() {
@@ -1412,12 +1453,20 @@ export class AnvilRuns {
 		}
 		this.active.delete(active.id);
 		void active.lease?.release();
-		if (status === "succeeded" || status === "failed")
-			this.notify(active.id, status);
+		this.notify(active.id, status);
 		this.advance();
 	}
 
-	private notify(id: string, status: "succeeded" | "failed") {
+	/** A message that cannot be saved must not stop the queue. */
+	private notify(id: string, status: AgentNoticeStatus) {
+		try {
+			this.sendNotice(id, status);
+		} catch (error) {
+			console.warn("[anvil-runs] could not save the agent's message:", error);
+		}
+	}
+
+	private sendNotice(id: string, status: AgentNoticeStatus) {
 		const run = this.db
 			.select()
 			.from(anvilTrainingRuns)
@@ -1426,24 +1475,20 @@ export class AnvilRuns {
 		if (!run?.notify || !this.dependencies.notifyAgent) return;
 		const budget =
 			run.experimentId && experimentBudget(this.db, run.experimentId);
-		void this.dependencies
-			.notifyAgent(run.notify, {
-				id,
-				name: run.spec.name,
-				status,
-				stopReason: run.stopReason,
-				...(budget &&
-					run.experimentId && {
-						experiment: {
-							id: run.experimentId,
-							runsLeft: budget.runsLeft,
-							minutesLeft: Math.floor(budget.msLeft / MINUTE_MS),
-						},
-					}),
-			})
-			.catch((error) =>
-				console.warn("[anvil-runs] could not wake the agent:", error),
-			);
+		this.dependencies.notifyAgent(run.notify, {
+			id,
+			name: run.spec.name,
+			status,
+			stopReason: run.stopReason,
+			...(budget &&
+				run.experimentId && {
+					experiment: {
+						id: run.experimentId,
+						runsLeft: budget.runsLeft,
+						minutesLeft: Math.floor(budget.msLeft / MINUTE_MS),
+					},
+				}),
+		});
 	}
 
 	private update(id: string, values: Partial<StoredRun>) {

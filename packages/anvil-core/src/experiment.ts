@@ -1,5 +1,5 @@
 import { z } from "zod";
-import type { RunSpec, RunStatus } from "./run-spec";
+import type { DataFingerprint, RunSpec, RunStatus } from "./run-spec";
 
 export const experimentInputSchema = z.object({
 	goal: z.string().trim().min(1).max(2000),
@@ -31,6 +31,8 @@ export interface ExperimentRun {
 	spec: RunSpec;
 	/** Identifies the code that ran. Runs of different code are never repeats. */
 	code: string | null;
+	/** What the run read. Runs on different or unknown data are never repeats. */
+	data: DataFingerprint[] | null;
 	status: RunStatus;
 	metrics: Record<string, number> | null;
 }
@@ -63,22 +65,28 @@ export function experimentResults(
 		metric,
 		direction,
 		target,
-	}: { metric: string; direction: "min" | "max"; target: number | null },
+		baselineRunId = null,
+	}: {
+		metric: string;
+		direction: "min" | "max";
+		target: number | null;
+		/** Any run of the setup to compare with. Without it, the first setup that finished. */
+		baselineRunId?: string | null;
+	},
 ): ExperimentResults {
 	const sign = direction === "min" ? 1 : -1;
 	const groups = new Map<string, { run: ExperimentRun; value: number }[]>();
 	for (const run of runs) {
 		const value = run.metrics?.[metric];
 		if (run.status !== "succeeded" || value === undefined) continue;
-		const { name: _, seed: __, limits: ___, ...setup } = run.spec;
-		const key = JSON.stringify([run.code ?? run.id, setup]);
+		const key = setupKey(run);
 		groups.set(key, [...(groups.get(key) ?? []), { run, value }]);
 	}
-	const candidates = [...groups.values()].map((group) => {
+	const summaries = [...groups].map(([key, group]) => {
 		const values = group
 			.map(({ value }) => value)
 			.sort((a, b) => sign * (a - b));
-		return {
+		const candidate: ExperimentCandidate = {
 			runIds: group.map(({ run }) => run.id),
 			seeds: new Set(
 				group.flatMap(({ run }) => (run.spec.seed ?? []) as number | []),
@@ -87,8 +95,16 @@ export function experimentResults(
 			best: values[0] as number,
 			worst: values.at(-1) as number,
 		};
+		return { key, candidate };
 	});
-	const baseline = candidates[0] ?? null;
+	const candidates = summaries.map(({ candidate }) => candidate);
+	const chosen = runs.find(({ id }) => id === baselineRunId);
+	const baseline =
+		(baselineRunId === null
+			? candidates[0]
+			: chosen &&
+				summaries.find(({ key }) => key === setupKey(chosen))?.candidate) ??
+		null;
 	candidates.sort((a, b) => sign * (a.mean - b.mean));
 	const best = candidates[0] ?? null;
 	return {
@@ -103,6 +119,19 @@ export function experimentResults(
 			target !== null &&
 			candidates.some(({ worst }) => sign * (worst - target) <= 0),
 	};
+}
+
+function setupKey({ id, spec, code, data }: ExperimentRun) {
+	const { name: _, seed: __, limits: ___, ...setup } = spec;
+	const paths = spec.data ?? [];
+	const hashes = paths.map(
+		(path) => data?.find((entry) => entry.path === path)?.hash,
+	);
+	return JSON.stringify([
+		code ?? id,
+		hashes.every(Boolean) ? hashes : id,
+		setup,
+	]);
 }
 
 export function compareCandidates(

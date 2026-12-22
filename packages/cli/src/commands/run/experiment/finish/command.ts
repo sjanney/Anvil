@@ -1,6 +1,6 @@
 import { positional, string } from "@superset/cli-framework";
 import { command } from "../../../../lib/command";
-import { localRunClient, runOptions } from "../../local";
+import { callingAgent, localRunClient, runOptions } from "../../local";
 
 export default command({
 	description: "Close an experiment with a conclusion",
@@ -17,6 +17,7 @@ export default command({
 		).anvilRuns.experiments.finish.mutate({
 			id: args.id as string,
 			conclusion: options.conclusion,
+			...callingAgent(),
 		}),
 	}),
 });

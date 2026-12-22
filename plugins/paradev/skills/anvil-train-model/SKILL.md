@@ -10,6 +10,7 @@ Use the Anvil MCP tools when you have them. Otherwise use the CLI. Both control 
 | Task | Tool | CLI |
 | --- | --- | --- |
 | Check Python, GPUs, disk, queue, limits | `compute_status` | `anvil run limits` for limits only |
+| Fine-tune with LoRA | `run_fine_tune` | `anvil run fine-tune --model ID --dataset FILE` |
 | Start a run | `run_launch` | `anvil run launch -` with the spec on stdin |
 | Ask for approval first | `run_propose` | `anvil run propose -` |
 | Read a run | `run_get`, `run_logs` | `anvil run get ID`, `anvil run logs ID` |
@@ -27,7 +28,7 @@ If the user only wants to see training work, run `anvil run starter`. It trains 
 
 Anvil has a LoRA recipe for language models. It uses MLX on Apple chips, and PEFT on NVIDIA GPUs or the CPU, and it measures the validation loss before and after training. It fits when the data is a JSONL, CSV or Parquet file, or a Hugging Face dataset, with a prompt and an answer, messages, or text in each row.
 
-You cannot start this recipe yourself. Check the data, then tell the user to open **Runs → New run** and give the values for the model, dataset, steps, rank and learning rate. When the run ends, read it with `run_get`. You can repeat it with `run_again` and another seed. Write your own script if the user wants you to start the run, or if the task needs another method.
+Check the data first. Do a smoke run with 10 to 20 steps, then start the full run with `run_fine_tune`. It takes the model, dataset, steps, examples, rank, learning rate and seed. If Python packages are missing, the error gives the install command: ask the user before you run it. If the user wants to review the run first, show these values in the chat and wait for an answer. Write your own script only if the task needs another method.
 
 ## Custom training
 
@@ -68,7 +69,7 @@ Anvil runs one CPU job at a time. GPU jobs run side by side when their GPUs are 
 
 ## While it runs
 
-When a run ends, Anvil sends a message to your session if it knows which session launched the run. Finish your turn and tell the user what is running. Do not poll in a loop. If no message arrives, read the run when the user returns.
+When a run ends, Anvil sends a message to your session if it knows which session launched the run. This includes runs that are canceled or interrupted, and proposals that the user declines. Do not start a canceled run or a declined proposal again unless the user asks. Finish your turn and tell the user what is running. Do not poll in a loop. If no message arrives, read the run when the user returns.
 
 ## When it stops
 

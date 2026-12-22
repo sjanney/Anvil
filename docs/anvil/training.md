@@ -85,6 +85,13 @@ to propose a run if you want to review it first. The proposal appears in **Runs*
 and in the chat. You can edit it, and it starts only when you select **Start
 run**.
 
+Ask for a fine-tune and the agent starts the built-in LoRA recipe with
+`run_fine_tune`. It needs no script.
+
+Anvil messages the agent when its run ends, also if you cancel the run, decline
+the proposal, or quit Anvil during the run. A message waits up to 7 days for the
+agent to finish its turn or for you to open its chat again.
+
 For another agent, add a local stdio MCP server with the command `anvil` and the
 arguments `["run", "mcp"]`. `run_launch` starts a run and `run_propose` asks for
 approval first. Other tools cancel and read runs, search models and datasets, and
@@ -178,13 +185,17 @@ result too close if the difference can come from the seed.
 
 An experiment has a goal, a metric from `metrics.json`, and a budget of runs and
 minutes. Start one with `anvil run experiment start`, and launch runs with
-`--experiment <id>`. Anvil refuses runs over the budget, groups runs that differ
+`--experiment <id>`. A proposal can belong to an experiment too. Anvil refuses runs over the budget, groups runs that differ
 only by seed, and decides from the metrics if the target was met. When a run
 ends, Anvil wakes the agent that launched it, between its turns.
 
 **Runs → Experiments** shows the same in the app: the goal, the budget that is
 left, each setup with its seeds, and the verdict. A setup is better only if it
 and the baseline have two or more seeds and their results do not overlap.
+
+The baseline is the first setup that finished. To choose another one, use
+`anvil run experiment baseline <id> <run id>`. Runs are repeats only if the files
+in `data` did not change. Anvil does not group runs whose data it could not read.
 
 ## From the command line
 
@@ -194,6 +205,7 @@ to be running.
 | Command | Use |
 | --- | --- |
 | `anvil run starter` | Train the tiny starter model |
+| `anvil run fine-tune --model <id> --dataset <file or id>` | Fine-tune a model with the LoRA recipe |
 | `anvil run launch spec.json --project <name>` | Start a run from a spec. Use `-` to read it from stdin |
 | `anvil run propose spec.json` | Ask for approval first |
 | `anvil run list`, `get <id>`, `logs <id>`, `cancel <id>` | Read and stop runs |

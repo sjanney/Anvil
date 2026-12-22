@@ -177,6 +177,7 @@ Do the same from a shell, or give any agent the training tools over MCP. The `an
 
 ```bash
 anvil run starter
+anvil run fine-tune --model MODEL --dataset data.jsonl
 anvil run list
 anvil run logs RUN_ID
 anvil run again RUN_ID --seed 2

@@ -1,7 +1,7 @@
 import { runSpecSchema } from "@anvil/core";
 import { CLIError, positional, string } from "@superset/cli-framework";
 import { command } from "../../../lib/command";
-import { localRunClient, runLinks } from "../local";
+import { localRunClient, runLinkOptions, runLinks } from "../local";
 import { resolveRunTarget } from "../target";
 
 export default command({
@@ -13,6 +13,7 @@ export default command({
 			.desc("Inline run spec JSON, or '-' to read it from stdin"),
 	],
 	options: {
+		...runLinkOptions,
 		project: string().desc("Project name, path, or ID on this host"),
 		dataDir: string().desc(
 			"Anvil local data directory used by the desktop launcher",
@@ -37,7 +38,7 @@ export default command({
 		const data = await client.anvilRuns.propose.mutate({
 			...target,
 			spec: parsed.data,
-			terminalId: runLinks({}).terminalId,
+			...runLinks(options),
 		});
 		return { data, message: `anvilProposalId=${data.id}` };
 	},

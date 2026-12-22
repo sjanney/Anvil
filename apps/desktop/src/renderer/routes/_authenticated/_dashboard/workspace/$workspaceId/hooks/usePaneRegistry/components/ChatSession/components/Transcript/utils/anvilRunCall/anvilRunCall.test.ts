@@ -1,6 +1,10 @@
 import { describe, expect, test } from "bun:test";
 import type { ToolCall } from "@superset/chat/protocol";
-import { anvilProposalCall, anvilRunCall } from "./anvilRunCall";
+import {
+	anvilProposalCall,
+	anvilRunCall,
+	launchesAnvilRun,
+} from "./anvilRunCall";
 
 const RUN_ID = "0b6f2c1e-8a4d-4c3b-9e2f-7d1a5c9e3b40";
 
@@ -97,6 +101,20 @@ test("tells a tool launch from a tool proposal", () => {
 	expect(anvilRunCall(call("run_get", {}, { id: RUN_ID }))).toEqual({
 		runId: RUN_ID,
 	});
+});
+
+test("shows the run of a built-in fine-tune", () => {
+	const command = bashCall(
+		"anvil run fine-tune --model org/model --dataset data.jsonl",
+		JSON.stringify({ id: RUN_ID }),
+	);
+	const tool = bashCall("", JSON.stringify({ run: { id: RUN_ID } }), {
+		toolName: "mcp__anvil-training__run_fine_tune",
+	});
+	for (const item of [command, tool]) {
+		expect(anvilRunCall(item)).toEqual({ runId: RUN_ID });
+		expect(launchesAnvilRun(item)).toBe(true);
+	}
 });
 
 test("a repeat shows the new run, not the original in its arguments", () => {

@@ -2,8 +2,15 @@ import type { ToolCall } from "@superset/chat/protocol";
 import { toolCallCommand, unwrapShellCommand } from "../shellIntent";
 
 const RUN_COMMAND =
-	/(?:^|[\s;&|(])(?:\S*\/)?(?:anvil|paradev|superset)\s+run\s+(launch|starter|again|resume|get|logs|cancel|note)\b([^;&|\n]*)/;
-const STARTS_RUN = new Set(["launch", "starter", "again", "resume"]);
+	/(?:^|[\s;&|(])(?:\S*\/)?(?:anvil|paradev|superset)\s+run\s+(launch|starter|fine-tune|again|resume|get|logs|cancel|note)\b([^;&|\n]*)/;
+const STARTS_RUN = new Set([
+	"launch",
+	"starter",
+	"fine-tune",
+	"fine_tune",
+	"again",
+	"resume",
+]);
 const RUN_ID =
 	/\b[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}\b/i;
 
@@ -25,7 +32,7 @@ const PROPOSAL_ID = /anvilProposalId(?:"\s*:\s*"|=)([^"\s]+)/;
 
 function anvilTool(item: ToolCall): string | undefined {
 	const name = item.mcpServer?.tool ?? item.toolName.split("__").at(-1);
-	return /^run_(?:launch|again|resume|propose|get|logs|cancel|note)$/.exec(
+	return /^run_(?:launch|fine_tune|again|resume|propose|get|logs|cancel|note)$/.exec(
 		name ?? "",
 	)?.[0];
 }
@@ -75,8 +82,8 @@ export function anvilProposalCall(item: ToolCall): string | null {
 /** Whether the call started the run it shows, and did not only read it. */
 export function launchesAnvilRun(item: ToolCall): boolean {
 	const tool = anvilTool(item);
-	if (tool) return tool === "run_launch";
+	if (tool) return tool === "run_launch" || tool === "run_fine_tune";
 	const command = toolCallCommand(item);
 	const verb = command && RUN_COMMAND.exec(unwrapShellCommand(command))?.[1];
-	return verb === "launch" || verb === "starter";
+	return verb === "launch" || verb === "starter" || verb === "fine-tune";
 }
