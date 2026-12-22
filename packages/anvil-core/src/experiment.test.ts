@@ -19,6 +19,7 @@ function run(
 			seed,
 		}),
 		code: "tree",
+		data: null,
 		status: "succeeded",
 		metrics: { loss },
 		...overrides,
@@ -59,4 +60,40 @@ test("a higher metric wins for max, and failed runs are ignored", () => {
 	);
 	expect(results.best?.mean).toBe(0.9);
 	expect(results.targetMet).toBe(true);
+});
+
+test("runs are repeats only on data that is known to be the same", () => {
+	const onData = (seed: number, hash: string | null) => {
+		const base = run("a", seed, 1);
+		return {
+			...base,
+			spec: { ...base.spec, data: ["train.jsonl"] },
+			data: [{ path: "train.jsonl", kind: "content" as const, hash, bytes: 1 }],
+		};
+	};
+	const setups = (...runs: ExperimentRun[]) =>
+		experimentResults(runs, goal).candidates.length;
+	expect(setups(onData(1, "x"), onData(2, "x"))).toBe(1);
+	expect(setups(onData(1, "x"), onData(2, "y"))).toBe(2);
+	expect(setups(onData(1, null), onData(2, null))).toBe(2);
+});
+
+test("the chosen baseline is used, and nothing replaces it before it finishes", () => {
+	const runs = [run("fast", 1, 0.5), run("base", 1, 1)];
+	const chosen = { ...goal, baselineRunId: runs[1]?.id };
+	expect(experimentResults(runs, chosen)).toMatchObject({
+		baseline: { mean: 1 },
+		verdict: "unproven",
+	});
+	const waiting = runs.map((entry, index) =>
+		index === 1 ? { ...entry, status: "running" as const } : entry,
+	);
+	expect(experimentResults(waiting, chosen)).toMatchObject({
+		best: { mean: 0.5 },
+		baseline: null,
+		verdict: null,
+	});
+	expect(
+		experimentResults([...waiting, run("base", 2, 1.1)], chosen).baseline?.mean,
+	).toBe(1.1);
 });

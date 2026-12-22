@@ -47,6 +47,8 @@ const localRun = machineOnlyProcedure.use(async ({ ctx, next }) => {
 });
 
 const runId = z.object({ id: z.uuid() });
+/** Terminal of the agent that asks, so Anvil does not report its own action to it. */
+const byAgent = { terminalId: z.string().min(1).max(200).optional() };
 const note = z.string().trim().max(4000);
 const runLinks = z.object({
 	experimentId: z.uuid().optional(),
@@ -136,20 +138,20 @@ export const anvilRunsRouter = router({
 		.query(({ ctx, input }) => ctx.anvilRuns.proposal(input.id) ?? null),
 	propose: localRun
 		.input(
-			z.object({
+			runLinks.extend({
 				projectId: z.string().min(1),
 				workspaceId: z.string().min(1).optional(),
 				spec: runSpecSchema,
-				terminalId: runLinks.shape.terminalId,
 			}),
 		)
 		.mutation(({ ctx, input }) => {
+			const { projectId, workspaceId, spec, ...rest } = input;
 			assertTarget(ctx.anvilRuns, input);
 			const proposal = ctx.anvilRuns.propose(
-				input.projectId,
-				input.workspaceId,
-				input.spec,
-				links(input, ctx.terminalAgentStore).notify,
+				projectId,
+				workspaceId,
+				spec,
+				links(rest, ctx.terminalAgentStore),
 			);
 			return { ...proposal, anvilProposalId: proposal.id };
 		}),
@@ -375,30 +377,38 @@ export const anvilRunsRouter = router({
 		get: localRun
 			.input(runId)
 			.query(({ ctx, input }) => ctx.anvilRuns.experiments.get(input.id)),
-		finish: localRun
-			.input(runId.extend({ conclusion: note.min(1) }))
+		setBaseline: localRun
+			.input(runId.extend({ runId: z.uuid() }))
 			.mutation(({ ctx, input }) =>
-				ctx.anvilRuns.experiments.finish(input.id, input.conclusion),
+				ctx.anvilRuns.experiments.setBaseline(input.id, input.runId),
+			),
+		finish: localRun
+			.input(runId.extend({ conclusion: note.min(1), ...byAgent }))
+			.mutation(({ ctx, input }) =>
+				ctx.anvilRuns.experiments.finish(
+					input.id,
+					input.conclusion,
+					input.terminalId,
+				),
 			),
 		stop: localRun
-			.input(runId)
-			.mutation(({ ctx, input }) => ctx.anvilRuns.experiments.stop(input.id)),
+			.input(runId.extend(byAgent))
+			.mutation(({ ctx, input }) =>
+				ctx.anvilRuns.experiments.stop(input.id, input.terminalId),
+			),
 	}),
 	launchGuided: localRun
 		.input(
-			z.object({
-				id: z.uuid(),
+			runLinks.extend({
+				id: z.uuid().optional(),
 				projectId: z.string().min(1),
+				workspaceId: z.string().min(1).optional(),
 				run: guidedRunSchema,
 			}),
 		)
 		.mutation(async ({ ctx, input }) => {
-			if (!ctx.anvilRuns.hasProject(input.projectId)) {
-				throw new TRPCError({
-					code: "NOT_FOUND",
-					message: "The project is unavailable on this host.",
-				});
-			}
+			const { id, projectId, workspaceId, run: _, ...rest } = input;
+			assertTarget(ctx.anvilRuns, input);
 			const interpreter = ctx.anvilRuns.pythonPath() ?? undefined;
 			if (
 				input.run.recipe === "linear-regression" &&
@@ -415,11 +425,12 @@ export const anvilRunsRouter = router({
 					input.run.gpuCount = 1;
 			}
 			return ctx.anvilRuns.launch(
-				input.projectId,
-				undefined,
+				projectId,
+				workspaceId,
 				guidedRunSpec(input.run, interpreter),
 				{
-					id: input.id,
+					...links(rest, ctx.terminalAgentStore),
+					id,
 					configuration:
 						input.run.recipe === "linear-regression"
 							? { recipe: input.run.recipe }
@@ -432,8 +443,8 @@ export const anvilRunsRouter = router({
 			);
 		}),
 
-	cancel: localRun.input(runId).mutation(({ ctx, input }) => {
-		const run = ctx.anvilRuns.cancel(input.id);
+	cancel: localRun.input(runId.extend(byAgent)).mutation(({ ctx, input }) => {
+		const run = ctx.anvilRuns.cancel(input.id, input.terminalId);
 		if (!run)
 			throw new TRPCError({
 				code: "NOT_FOUND",

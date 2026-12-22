@@ -18,7 +18,7 @@ export function TrainingTemplates({
 			description: t`Teach an open model your style or task from examples.`,
 			icon: LuLayers,
 			prompt:
-				"Help me fine-tune a small open model with LoRA. Use the base model I chose, or help me choose one. Ask for my dataset and desired behavior, check the training hardware, and prepare a short run with validation metrics and a checkpoint. Launch it when the data is ready, then report the results.",
+				"Help me fine-tune a small open model with LoRA. Use the base model I chose, or help me choose one. Ask for my dataset and desired behavior, and check the training hardware and the data. Use the built-in LoRA recipe (`run_fine_tune` or `anvil run fine-tune`) unless the task needs another method. Launch a short run when the data is ready, then compare the validation loss before and after and report the results.",
 		},
 		{
 			title: t`Align with preference data`,

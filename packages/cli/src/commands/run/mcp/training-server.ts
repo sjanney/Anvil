@@ -1,7 +1,12 @@
-import { experimentInputSchema, runSpecSchema } from "@anvil/core";
+import {
+	experimentInputSchema,
+	loraRunSchema,
+	runSpecSchema,
+	suggestRunName,
+} from "@anvil/core";
 import { McpServer } from "@modelcontextprotocol/sdk/server/mcp.js";
 import { z } from "zod";
-import { type localRunClient, runLinks } from "../local";
+import { callingAgent, type localRunClient, runLinks } from "../local";
 import { resolveRunTarget } from "../target";
 
 const runId = { id: z.uuid().describe("Run ID") };
@@ -23,6 +28,7 @@ const linkInput = {
 		.optional()
 		.describe("What you expect this run to show, written before it starts"),
 };
+const { recipe: _, gpuCount: __, ...loraInput } = loraRunSchema.shape;
 const starts = {
 	readOnlyHint: false,
 	destructiveHint: true,
@@ -51,7 +57,7 @@ export function createTrainingServer(
 		"run_launch",
 		{
 			description:
-				"Start a training run on this machine. The command runs from the project root without a shell. CPU runs start one at a time, in order. GPU runs start side by side when their GPUs are free. Without gpuCount or gpuIds the run uses the CPU. Returns the run ID. When the run ends, Anvil sends a message to the agent session that launched it, if it can identify that session. If the user asks to review the run first, use run_propose.",
+				"Start a training run on this machine. The command runs from the project root without a shell. CPU runs start one at a time, in order. GPU runs start side by side when their GPUs are free. Without gpuCount or gpuIds the run uses the CPU. Returns the run ID. When the run ends, also when it is canceled or interrupted, Anvil sends a message to the agent session that launched it, if it can identify that session. If the user asks to review the run first, use run_propose.",
 			inputSchema: { ...launchInput, ...linkInput },
 			annotations: starts,
 		},
@@ -63,6 +69,41 @@ export function createTrainingServer(
 					...target,
 					spec,
 					...runLinks(links),
+				}),
+			});
+		},
+	);
+	server.registerTool(
+		"run_fine_tune",
+		{
+			description:
+				"Fine-tune a language model with Anvil's built-in LoRA recipe. No script is needed. It holds back 10% of the examples and measures the validation loss before and after training. It uses MLX on Apple chips, and PEFT on one NVIDIA GPU or the CPU. If Python packages are missing, the error gives the command that installs them. The run can download the model and dataset. Returns the run, and Anvil sends a message when it ends.",
+			inputSchema: {
+				...loraInput,
+				model: loraInput.model.describe(
+					"Hugging Face model ID, for example HuggingFaceTB/SmolLM2-135M-Instruct",
+				),
+				dataset: loraInput.dataset.describe(
+					"A JSONL, JSON, CSV or Parquet file, relative to the project, or a Hugging Face dataset ID",
+				),
+				examples: loraInput.examples.describe("Most examples to read"),
+				name: loraInput.name.optional(),
+				project,
+				...linkInput,
+			},
+			annotations: starts,
+		},
+		async ({ project, name, experiment, hypothesis, ...input }) => {
+			const client = host();
+			return structured({
+				run: await client.anvilRuns.launchGuided.mutate({
+					...(await resolveRunTarget(client, project)),
+					run: {
+						...input,
+						recipe: "lora",
+						name: name ?? suggestRunName(input.model, input.dataset),
+					},
+					...runLinks({ experiment, hypothesis }),
 				}),
 			});
 		},
@@ -181,13 +222,32 @@ export function createTrainingServer(
 		"experiment_get",
 		{
 			description:
-				"Get the runs, the remaining budget and the results of an experiment. Results group runs that differ only by seed. The verdict compares the best candidate with the first one, and is unproven unless both have two or more seeds and their results do not overlap.",
+				"Get the runs, the remaining budget and the results of an experiment. Results group runs that differ only by seed. Runs whose data changed or is unknown are not repeats. The verdict compares the best candidate with the baseline, and is unproven unless both have two or more seeds and their results do not overlap.",
 			inputSchema: { id: z.uuid().describe("Experiment ID") },
 			annotations: reads,
 		},
 		async ({ id }) =>
 			structured({
 				experiment: await host().anvilRuns.experiments.get.query({ id }),
+			}),
+	);
+	server.registerTool(
+		"experiment_baseline",
+		{
+			description:
+				"Choose the baseline of an experiment: the setup that others must beat. Pass any run of that setup. Without this, the baseline is the first setup that finished. Choose it before you look at other results.",
+			inputSchema: {
+				id: z.uuid().describe("Experiment ID"),
+				run: z.uuid().describe("Run ID"),
+			},
+			annotations: writes,
+		},
+		async ({ id, run }) =>
+			structured({
+				experiment: await host().anvilRuns.experiments.setBaseline.mutate({
+					id,
+					runId: run,
+				}),
 			}),
 	);
 	server.registerTool(
@@ -203,25 +263,28 @@ export function createTrainingServer(
 		},
 		async (input) =>
 			structured({
-				experiment: await host().anvilRuns.experiments.finish.mutate(input),
+				experiment: await host().anvilRuns.experiments.finish.mutate({
+					...input,
+					...callingAgent(),
+				}),
 			}),
 	);
 	server.registerTool(
 		"run_propose",
 		{
 			description:
-				"Show a training run to the user for approval in Anvil. It starts only after the user approves it. Use this when the user asks to review a run before it starts.",
-			inputSchema: launchInput,
+				"Show a training run to the user for approval in Anvil. It starts only after the user approves it. If the user declines it, Anvil sends you a message. Use this when the user asks to review a run before it starts.",
+			inputSchema: { ...launchInput, ...linkInput },
 			annotations: writes,
 		},
-		async ({ spec, project }) => {
+		async ({ spec, project, ...links }) => {
 			const client = host();
 			const target = await resolveRunTarget(client, project);
 			return structured(
 				await client.anvilRuns.propose.mutate({
 					...target,
 					spec,
-					terminalId: runLinks({}).terminalId,
+					...runLinks(links),
 				}),
 			);
 		},
@@ -240,7 +303,10 @@ export function createTrainingServer(
 			},
 		},
 		async ({ id }) => {
-			const run = await host().anvilRuns.cancel.mutate({ id });
+			const run = await host().anvilRuns.cancel.mutate({
+				id,
+				...callingAgent(),
+			});
 			return structured({ run: summarize(run) });
 		},
 	);

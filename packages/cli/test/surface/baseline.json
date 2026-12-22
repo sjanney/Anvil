@@ -3360,6 +3360,28 @@
 			"options": [],
 			"args": []
 		},
+		"run experiment baseline": {
+			"runnable": true,
+			"sandbox": false,
+			"options": [
+				{
+					"name": "data-dir",
+					"aliases": [],
+					"type": "string",
+					"required": false
+				}
+			],
+			"args": [
+				{
+					"name": "id",
+					"required": true
+				},
+				{
+					"name": "run",
+					"required": true
+				}
+			]
+		},
 		"run experiment finish": {
 			"runnable": true,
 			"sandbox": false,
@@ -3492,6 +3514,95 @@
 					"required": true
 				}
 			]
+		},
+		"run fine-tune": {
+			"runnable": true,
+			"sandbox": false,
+			"options": [
+				{
+					"name": "data-dir",
+					"aliases": [],
+					"type": "string",
+					"required": false
+				},
+				{
+					"name": "dataset",
+					"aliases": [],
+					"type": "string",
+					"required": true
+				},
+				{
+					"name": "examples",
+					"aliases": [],
+					"type": "number",
+					"required": false,
+					"int": true
+				},
+				{
+					"name": "experiment",
+					"aliases": [],
+					"type": "string",
+					"required": false
+				},
+				{
+					"name": "hypothesis",
+					"aliases": [],
+					"type": "string",
+					"required": false
+				},
+				{
+					"name": "learning-rate",
+					"aliases": [],
+					"type": "number",
+					"required": false
+				},
+				{
+					"name": "model",
+					"aliases": [],
+					"type": "string",
+					"required": true
+				},
+				{
+					"name": "name",
+					"aliases": [],
+					"type": "string",
+					"required": false
+				},
+				{
+					"name": "project",
+					"aliases": [],
+					"type": "string",
+					"required": false
+				},
+				{
+					"name": "rank",
+					"aliases": [],
+					"type": "number",
+					"required": false,
+					"int": true
+				},
+				{
+					"name": "seed",
+					"aliases": [],
+					"type": "number",
+					"required": false,
+					"int": true
+				},
+				{
+					"name": "ssh",
+					"aliases": [],
+					"type": "string",
+					"required": false
+				},
+				{
+					"name": "steps",
+					"aliases": [],
+					"type": "number",
+					"required": false,
+					"int": true
+				}
+			],
+			"args": []
 		},
 		"run get": {
 			"runnable": true,
@@ -3703,6 +3814,18 @@
 			"options": [
 				{
 					"name": "data-dir",
+					"aliases": [],
+					"type": "string",
+					"required": false
+				},
+				{
+					"name": "experiment",
+					"aliases": [],
+					"type": "string",
+					"required": false
+				},
+				{
+					"name": "hypothesis",
 					"aliases": [],
 					"type": "string",
 					"required": false

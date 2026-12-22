@@ -502,7 +502,17 @@ export const anvilRunProposals = sqliteTable("anvil_run_proposals", {
 	spec: text({ mode: "json" }).$type<RunSpec>().notNull(),
 	createdAt: integer("created_at").notNull(),
 	status: text({ enum: ["pending", "approved", "declined"] }).notNull(),
+	experimentId: text("experiment_id"),
+	hypothesis: text(),
 	notify: text({ mode: "json" }).$type<TerminalAgentBinding>(),
+});
+
+// ANVIL: messages to agents that Anvil could not deliver yet. They survive a restart.
+export const anvilAgentMessages = sqliteTable("anvil_agent_messages", {
+	id: integer().primaryKey({ autoIncrement: true }),
+	recipient: text({ mode: "json" }).$type<TerminalAgentBinding>().notNull(),
+	text: text().notNull(),
+	createdAt: integer("created_at").notNull(),
 });
 
 // ANVIL: a goal with a budget. Its runs point at it through experimentId.
@@ -517,6 +527,7 @@ export const anvilExperiments = sqliteTable("anvil_experiments", {
 	maxRuns: integer("max_runs").notNull(),
 	maxMinutes: integer("max_minutes").notNull(),
 	status: text({ enum: experimentStatuses }).notNull(),
+	baselineRunId: text("baseline_run_id"),
 	conclusion: text(),
 	createdAt: integer("created_at").notNull(),
 	finishedAt: integer("finished_at"),

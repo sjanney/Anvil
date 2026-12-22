@@ -1,6 +1,6 @@
 import { positional } from "@superset/cli-framework";
 import { command } from "../../../../lib/command";
-import { localRunClient, runOptions } from "../../local";
+import { callingAgent, localRunClient, runOptions } from "../../local";
 
 export default command({
 	description: "Stop an experiment and cancel its unfinished runs",
@@ -13,6 +13,7 @@ export default command({
 			options.dataDir,
 		).anvilRuns.experiments.stop.mutate({
 			id: args.id as string,
+			...callingAgent(),
 		}),
 	}),
 });
