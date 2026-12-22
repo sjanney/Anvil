@@ -268,11 +268,6 @@ msgstr "{0, plural, one {#件の結果} other {#件の結果}}"
 msgid "{0, plural, one {# run ended} other {# runs ended}}"
 msgstr "{0, plural, other {# 件の実行が終了}}"
 
-#. placeholder {0}: group.runs.length
-#. placeholder {0}: runs.length
-msgid "{0, plural, one {# run} other {# runs}}"
-msgstr "{0, plural, other {# 件の実行}}"
-
 #. placeholder {0}: agents.length
 msgid "{0, plural, one {# running agent: hide details} other {# running agents: hide details}}"
 msgstr "{0, plural, one {実行中のエージェント#件：詳細を隠す} other {実行中のエージェント#件：詳細を隠す}}"
@@ -333,6 +328,10 @@ msgstr "{0, plural, other {# 件の質問をしました}}"
 #. placeholder {0}: Math.max(watchers.length, 1)
 msgid "{0, plural, one {Comments go to this agent} other {Comments go to these agents}}"
 msgstr "{0, plural, one {コメントはこのエージェントに送られます} other {コメントはこれらのエージェントに送られます}}"
+
+#. placeholder {0}: runs.length
+msgid "{0, plural, one {Compare # run} other {Compare # runs}}"
+msgstr "{0, plural, other {# 件の実行を比較}}"
 
 #. placeholder {0}: failures.length
 #. placeholder {0}: nextFailures.length
@@ -588,6 +587,11 @@ msgstr "{0} が作業中です"
 msgid "{0} more. Refine your search"
 msgstr "他{0}件。検索条件を絞ってください"
 
+#. placeholder {0}: formatNumber(group.runs.length)
+#. placeholder {1}: formatNumber(group.experiment.maxRuns)
+msgid "{0} of {1}"
+msgstr "{0} / {1}"
+
 #. placeholder {0}: index + 1
 #. placeholder {1}: pages.length
 msgctxt "question progress"
@@ -631,7 +635,7 @@ msgstr "{0}件のプロジェクト"
 msgid "{0} Running"
 msgstr "{0}件実行中"
 
-#. placeholder {0}: selected.length
+#. placeholder {0}: comparedIds.length
 msgid "{0} runs selected"
 msgstr "選択した実行: {0} 件"
 
@@ -1172,6 +1176,9 @@ msgstr "{total}件中{failing}件のチェックが失敗"
 msgid "{fileCount, plural, one {# file changed in this workspace} other {# files changed in this workspace}}"
 msgstr "{fileCount, plural, one {このワークスペースで変更されたファイル: #件} other {このワークスペースで変更されたファイル: #件}}"
 
+msgid "{fileCount, plural, one {# file changed} other {# files changed}}"
+msgstr "{fileCount, plural, other {# 個のファイルを変更}}"
+
 msgid "{fileCount, plural, one {Edited # file} other {Edited # files}}"
 msgstr "{fileCount, plural, one {#件のファイルを編集} other {#件のファイルを編集}}"
 
@@ -1327,11 +1334,21 @@ msgstr "{messageCount, plural, one {会話をコピーしています（#件の�
 msgid "{met} of {0} objectives carrying for {nextLabel} — {laggingLabels} furthest behind."
 msgstr "{nextLabel} に向けて {0} 個中 {met} 個の目標が働いています — {laggingLabels} が最も遅れています。"
 
+#. placeholder {0}: formatNumber(last.step)
+msgid "{metric} is {to} at step {0}"
+msgstr "ステップ {0} で{metric} は {to}"
+
+msgid "{metric} is {value}, and the best before was {before}."
+msgstr "{metric} は {value} で、これまでの最良は {before} でした。"
+
 msgid "{metric} of {target} or less"
 msgstr "{metric} が {target} 以下"
 
 msgid "{metric} of {target} or more"
 msgstr "{metric} が {target} 以上"
+
+msgid "{metric}: {value}"
+msgstr "{metric}: {value}"
 
 msgid "{minimumContrast}:1 contrast"
 msgstr "コントラスト {minimumContrast}:1"
@@ -2089,6 +2106,9 @@ msgstr "アプリ全体のクラッシュ、ハング、再接続の失敗を集
 msgid "A friend or colleague"
 msgstr "友人・同僚"
 
+msgid "A gap this small can be luck."
+msgstr "これほど小さな差は偶然の可能性があります。"
+
 msgid "A gateway is signed in with an API key."
 msgstr "ゲートウェイは API キーでサインインします。"
 
@@ -2193,6 +2213,9 @@ msgstr "{displayName}について"
 
 msgid "About Paradev"
 msgstr "Paradevについて"
+
+msgid "About the same as the best earlier run"
+msgstr "これまでの最良の実行とほぼ同じ"
 
 msgid "About three weeks from first call to offer, ending with a paid work trial. Every step is with a founder, and you hear back within 48 hours."
 msgstr "最初の面談からオファーまで約3週間で、最後は有給のワークトライアルです。すべてのステップを創業者が担当し、48時間以内にご連絡します。"
@@ -2709,6 +2732,10 @@ msgstr "ベースとの差分"
 msgid "Against Main"
 msgstr "mainとの比較"
 
+msgid "Agent"
+msgstr "エージェント"
+
+msgctxt "training run chat"
 msgid "Agent"
 msgstr "エージェント"
 
@@ -3233,6 +3260,9 @@ msgstr "AnthropicがこのAPIキーを拒否しました。"
 msgid "Anthropic rejected this token."
 msgstr "Anthropicがこのトークンを拒否しました。"
 
+msgid "Anvil has no saved code for this run. It saves the code of each run in a Git project."
+msgstr "この実行の保存済みコードはありません。Anvil は Git プロジェクトで各実行のコードを保存します。"
+
 msgid "Anvil reads Hugging Face Trainer logs, and lines such as \"step 10 loss 0.5\". For any other script, write one line for each step:"
 msgstr "Anvil は Hugging Face Trainer のログと \"step 10 loss 0.5\" のような行を読み取ります。その他のスクリプトでは、ステップごとに 1 行を書き出してください:"
 
@@ -3640,6 +3670,9 @@ msgstr "承認を求める"
 
 msgid "Ask for this to be removed"
 msgstr "削除を依頼"
+
+msgid "Ask the agent"
+msgstr "エージェントに質問"
 
 msgid "Ask the agent instead"
 msgstr "代わりにエージェントに依頼"
@@ -4061,7 +4094,8 @@ msgstr "PR #{0} をベースに"
 msgid "Based on {0} tokens in the last 30 days, counting {1}."
 msgstr "過去30日間の{0}トークンに基づく({1}を集計)。"
 
-msgid "Baseline"
+msgctxt "starting point of an experiment"
+msgid "baseline"
 msgstr "ベースライン"
 
 msgid "Before"
@@ -4085,14 +4119,17 @@ msgstr "いま作っています。"
 msgid "Best"
 msgstr "最良"
 
-msgid "Best of {script}"
-msgstr "{script} の最良"
-
-msgid "Best to worst"
-msgstr "最良から最低"
+msgid "Best before"
+msgstr "これまでの最良"
 
 msgid "Better is"
 msgstr "良い方向"
+
+msgid "Better than every earlier run"
+msgstr "これまでのすべての実行より良い結果"
+
+msgid "Better than every earlier run, but not proven yet"
+msgstr "これまでのすべての実行より良い結果ですが、まだ証明されていません"
 
 msgid "Beyond: F5 is not a near-term claim"
 msgstr "その先:F5は近い将来の主張ではない"
@@ -4347,6 +4384,9 @@ msgstr "閲覧データを消去しました"
 
 msgid "Browsing history"
 msgstr "閲覧履歴"
+
+msgid "Budget"
+msgstr "予算"
 
 msgid "Bug"
 msgstr "バグ"
@@ -4687,6 +4727,9 @@ msgstr "証明書エラー"
 
 msgid "Chain of Thought"
 msgstr "思考プロセス"
+
+msgid "Change"
+msgstr "変化"
 
 msgid "Change avatar"
 msgstr "アバターを変更"
@@ -5572,6 +5615,10 @@ msgstr "共同創業者兼CTO、TrainLoop (YC W25)"
 msgid "Code"
 msgstr "コード"
 
+msgctxt "tab with the source code of a run"
+msgid "Code"
+msgstr "コード"
+
 msgid "Code block"
 msgstr "コードブロック"
 
@@ -5758,8 +5805,15 @@ msgstr "{productName} の会社概要、最新ニュース、ブランドアセ�
 msgid "Company email"
 msgstr "会社のメールアドレス"
 
+msgctxt "keyboard hint"
+msgid "compare"
+msgstr "比較"
+
 msgid "Compare"
 msgstr "比較"
+
+msgid "Compare {fullName}"
+msgstr "{fullName} を比較"
 
 msgid "Compare my last two runs…"
 msgstr "直近の 2 つの実行を比較する…"
@@ -5773,17 +5827,20 @@ msgstr "ParadevをCursor、Claude Code、Codex、Windsurf、Devin、GitHub Copil
 msgid "Compare plans"
 msgstr "プランを比較"
 
-msgid "Compare runs"
-msgstr "実行を比較"
-
 msgid "Compare these {count} runs"
 msgstr "これら {count} 件の実行を比較"
+
+msgid "Compare up to {MAX_COMPARED} runs at a time"
+msgstr "一度に比較できる実行は {MAX_COMPARED} 件までです"
 
 msgid "Compare with"
 msgstr "比較対象"
 
 msgid "Compared against the default style"
 msgstr "デフォルトスタイルと比較"
+
+msgid "Comparing the code"
+msgstr "コードを比較中"
 
 msgctxt "compare page type"
 msgid "Comparison"
@@ -5821,9 +5878,6 @@ msgstr "組み合わせ可能なフォームレイアウト — react-hook-form�
 
 msgid "Compute"
 msgstr "コンピューティング"
-
-msgid "Conclusion"
-msgstr "結論"
 
 msgid "Conductor chat history. Export it in Conductor under Settings → Account"
 msgstr "Conductor のチャット履歴。Conductor の Settings → Account からエクスポートしてください"
@@ -6185,6 +6239,9 @@ msgstr "別のログインでこのチャットを続ける"
 
 msgid "Continue this chat once the limit resets"
 msgstr "上限がリセットされたらこのチャットを続ける"
+
+msgid "Continue this experiment"
+msgstr "この実験を続ける"
 
 #. placeholder {0}: connector.displayName
 msgid "Continue to {0}"
@@ -7691,11 +7748,17 @@ msgstr "ダークテーマ"
 msgid "Dashboard"
 msgstr "ダッシュボード"
 
+msgid "Data"
+msgstr "データ"
+
 msgid "Data & APIs"
 msgstr "データとAPI"
 
 msgid "Data display"
 msgstr "データ表示"
+
+msgid "Data version"
+msgstr "データのバージョン"
 
 msgid "Dataset"
 msgstr "データセット"
@@ -8757,6 +8820,9 @@ msgstr "実行ごとにエージェントとの新しい会話を開始します
 msgid "Each seat adds its plan's hours to one pool your team shares:"
 msgstr "各席はプランの時間をチーム全体で共有する 1 つのプールに追加します:"
 
+msgid "Each seed"
+msgstr "シードごと"
+
 msgid "Each session resumes where it left off."
 msgstr "各セッションは中断したところから再開します。"
 
@@ -8771,6 +8837,10 @@ msgstr "サーフェスごとに独自のタイポグラフィがあります。
 
 msgid "Each workspace gets its own cloud machine and keeps working when your laptop is closed. Check in from your desktop or phone."
 msgstr "ワークスペースごとに専用のクラウドマシンが割り当てられ、ノートパソコンを閉じても動き続けます。デスクトップやスマートフォンから様子を確認できます。"
+
+msgctxt "training runs"
+msgid "Earlier"
+msgstr "以前"
 
 msgid "Early 2024"
 msgstr "2024年前半"
@@ -10010,6 +10080,9 @@ msgstr "プロジェクトを絞り込み..."
 msgid "Filter projects…"
 msgstr "プロジェクトを絞り込み…"
 
+msgid "Filter runs"
+msgstr "実行を絞り込む"
+
 msgid "Filter workspaces…"
 msgstr "ワークスペースを絞り込み…"
 
@@ -10063,6 +10136,9 @@ msgstr "前回の実行が失敗した原因を調べる"
 
 msgid "Find out why my last run failed…"
 msgstr "前回の実行が失敗した原因を調べる…"
+
+msgid "Find the cause, fix it and rerun"
+msgstr "原因を見つけて修正し、再実行して"
 
 msgid "Finder"
 msgstr "Finder"
@@ -11019,6 +11095,9 @@ msgstr "ターミナルを隠す"
 msgid "Hide text"
 msgstr "テキストを隠す"
 
+msgid "Hide the agent"
+msgstr "エージェントを非表示"
+
 msgid "Hide workspace activity"
 msgstr "ワークスペースのアクティビティを隠す"
 
@@ -11171,6 +11250,9 @@ msgstr "並列エージェントの仕組みはどうなっていますか?"
 
 msgid "How grouped commands open."
 msgstr "グループ化されたコマンドの開き方。"
+
+msgid "How is it going?"
+msgstr "調子はどう？"
 
 msgid "How is Paradev different from just running Claude Code in a terminal?"
 msgstr "ターミナルでClaude Codeを動かすのと何が違いますか?"
@@ -12001,6 +12083,10 @@ msgstr "数分で完了します。試している間、T3 Code はインスト�
 msgid "It takes a few minutes. On Conductor Cloud? Start with the <0>cloud guide</0>."
 msgstr "数分で完了します。Conductor Cloud をお使いの場合は、まず<0>クラウドガイド</0>をご覧ください。"
 
+#. placeholder {0}: formatNumber(first.step)
+msgid "It was {from} at step {0}."
+msgstr "ステップ {0} では {from} でした。"
+
 msgid "It will open once the connection is back."
 msgstr "接続が戻ると開きます。"
 
@@ -12316,9 +12402,6 @@ msgstr "最新(v{latestVersion})"
 msgid "Latest news"
 msgstr "最新ニュース"
 
-msgid "Latest results"
-msgstr "最新の結果"
-
 msgid "Launch"
 msgstr "起動"
 
@@ -12362,6 +12445,10 @@ msgstr "学ぶ"
 
 msgid "Learn more"
 msgstr "詳しく見る"
+
+msgctxt "result of a training run"
+msgid "Learned"
+msgstr "わかったこと"
 
 msgid "Learning rate"
 msgstr "学習率"
@@ -13680,6 +13767,10 @@ msgstr "実行回数の上限"
 msgid "Most training time (hours)"
 msgstr "トレーニング時間の上限 (時間)"
 
+msgctxt "keyboard hint"
+msgid "move"
+msgstr "移動"
+
 msgid "Move"
 msgstr "移動"
 
@@ -14045,6 +14136,9 @@ msgstr "新しいセクション"
 
 msgid "New section…"
 msgstr "新しいセクション…"
+
+msgid "New seed"
+msgstr "新しいシード"
 
 msgid "New session"
 msgstr "新規セッション"
@@ -14931,6 +15025,10 @@ msgstr "チームで共有されたオートメーションはまだありませ
 msgid "Nobody reviews differently because of it."
 msgstr "それによってレビューのやり方が変わることはない。"
 
+msgctxt "value of a setting"
+msgid "none"
+msgstr "なし"
+
 msgid "None"
 msgstr "なし"
 
@@ -14966,6 +15064,9 @@ msgstr "認証されていません。ベアラーJWT、x-api-key、またはセ
 
 msgid "Not available on this server"
 msgstr "このサーバーでは利用できません"
+
+msgid "Not better than the best earlier run"
+msgstr "これまでの最良の実行を上回っていません"
 
 msgid "Not bound · configure in Settings → Links"
 msgstr "未割り当て · 設定 → リンクで設定"
@@ -15086,6 +15187,9 @@ msgstr "メモ"
 msgid "Notes"
 msgstr "ノート"
 
+msgid "Nothing changed"
+msgstr "変更はありません"
+
 msgid "Nothing finished yet."
 msgstr "完了したものはまだありません。"
 
@@ -15149,6 +15253,10 @@ msgstr "この環境ではNotionが設定されていません。"
 msgid "now"
 msgstr "今"
 
+msgid "Now"
+msgstr "現在"
+
+msgctxt "training runs"
 msgid "Now"
 msgstr "現在"
 
@@ -16272,6 +16380,9 @@ msgid "Owns every PTY session and survives app restarts."
 msgstr "すべてのPTYセッションを保持し、アプリの再起動後も動き続けます。"
 
 msgid "Package"
+msgstr "パッケージ"
+
+msgid "Packages"
 msgstr "パッケージ"
 
 msgid "packages/ui · component registry"
@@ -18571,6 +18682,9 @@ msgstr "再オープン中…"
 msgid "reorder agents"
 msgstr "エージェントを並べ替える"
 
+msgid "Repeat exactly"
+msgstr "完全に同じ条件で再実行"
+
 msgid "Replace"
 msgstr "置き換える"
 
@@ -19001,6 +19115,9 @@ msgctxt "what a tool returned"
 msgid "Result"
 msgstr "結果"
 
+msgid "Result of each seed: {list}"
+msgstr "各シードの結果: {list}"
+
 msgid "Results"
 msgstr "結果"
 
@@ -19021,6 +19138,9 @@ msgstr "リセット時に再開"
 
 msgid "Resume automation"
 msgstr "オートメーションを再開"
+
+msgid "Resume from here"
+msgstr "ここから再開"
 
 msgctxt "Paradev tool"
 msgid "Resumed automation"
@@ -19346,6 +19466,9 @@ msgstr "ワークスペースで実行"
 msgid "run issues in workspaces"
 msgstr "issueをワークスペースで実行する"
 
+msgid "Run more seeds"
+msgstr "シードを追加して実行"
+
 msgid "Run now"
 msgstr "今すぐ実行"
 
@@ -19399,6 +19522,9 @@ msgstr "これをターミナルで実行し、表示されたトークンを貼
 
 msgid "Run time"
 msgstr "稼働時間"
+
+msgid "Run to compare the code with"
+msgstr "コードの比較対象にする実行"
 
 msgid "Run workspace command"
 msgstr "ワークスペースのコマンドを実行"
@@ -19498,8 +19624,14 @@ msgstr "寝ている間も動く"
 msgid "Same as Switch Workspace"
 msgstr "「ワークスペースを切り替え」と同じ"
 
+msgid "Same as the best earlier run"
+msgstr "これまでの最良の実行と同じ"
+
 msgid "Same as the previous best"
 msgstr "これまでの最高と同じ"
+
+msgid "Same code, different setup"
+msgstr "コードは同じ、設定が異なる"
 
 msgid "Same session"
 msgstr "同じセッション"
@@ -20062,6 +20194,10 @@ msgstr "シード"
 
 #. placeholder {0}: formatNumber(run.seed)
 #. placeholder {0}: formatNumber(run.spec.seed)
+msgid "seed {0}"
+msgstr "シード {0}"
+
+#. placeholder {0}: formatNumber(run.seed)
 msgid "Seed {0}"
 msgstr "シード {0}"
 
@@ -20072,7 +20208,6 @@ msgid "Select"
 msgstr "Select"
 
 #. placeholder {0}: automation.name
-#. placeholder {0}: run.spec.name
 msgid "Select {0}"
 msgstr "{0} を選択"
 
@@ -20850,6 +20985,9 @@ msgstr "このエージェントのステータス表示と通知を有効にし
 msgid "Show text"
 msgstr "テキストを表示"
 
+msgid "Show the agent"
+msgstr "エージェントを表示"
+
 msgid "Show the next tab in the right sidebar without moving focus"
 msgstr "フォーカスを移動せずに右サイドバーの次のタブを表示"
 
@@ -21120,6 +21258,10 @@ msgstr "シミュレータ"
 
 msgid "Simulator starts when the workspace wakes up"
 msgstr "ワークスペースが起動するとシミュレータを開始します"
+
+msgctxt "compared with an earlier run"
+msgid "since"
+msgstr "比較元"
 
 msgid "Since 2025"
 msgstr "2025年から"
@@ -21636,9 +21778,6 @@ msgstr "新しく始める"
 msgid "Start from a template"
 msgstr "テンプレートから開始"
 
-msgid "Start from an open model"
-msgstr "オープンモデルから始める"
-
 msgid "Start new session"
 msgstr "新しいセッションを開始"
 
@@ -21706,6 +21845,9 @@ msgstr "チャットセッションを開始中"
 
 msgid "Starting cloud workspace"
 msgstr "クラウドワークスペースを開始中"
+
+msgid "Starting the agent"
+msgstr "エージェントを起動中"
 
 msgid "Starting the agent…"
 msgstr "エージェントを起動しています…"
@@ -22582,6 +22724,9 @@ msgstr "エージェントは {displayName} でこれを行えます。インス
 msgid "The agent can do this with {displayName}. Install it to continue."
 msgstr "エージェントは {displayName} でこれを行えます。続けるにはインストールしてください。"
 
+msgid "The agent can read the results, the output and the checkpoints here."
+msgstr "エージェントはここで結果、出力、チェックポイントを読み取れます。"
+
 msgid "The agent can use {displayName} now."
 msgstr "エージェントが {displayName} を使えるようになりました。"
 
@@ -22677,6 +22822,12 @@ msgstr "クラウドワークスペースが起動していません。起動し
 
 msgid "The cloud workspace should have started but didn't answer in time. The next run tries again."
 msgstr "クラウドワークスペースは起動しているはずですが、時間内に応答がありませんでした。次回の実行で再試行します。"
+
+msgid "The code cannot be compared"
+msgstr "コードを比較できません"
+
+msgid "The code changed too much to show here"
+msgstr "コードの変更が多すぎるため、ここには表示できません"
 
 msgid "The commands Paradev runs to set up, run and archive this project's workspaces, from the repository's config.toml."
 msgstr "このプロジェクトのワークスペースをセットアップ、実行、アーカイブするときに Paradev が実行するコマンド（リポジトリの config.toml）。"
@@ -23416,6 +23567,12 @@ msgstr "通常より時間がかかっています。セッションはすでに
 msgid "This is taking longer than usual. The workspace may already be ready. Reloading can pick it up."
 msgstr "通常より時間がかかっています。ワークスペースはすでに準備できているかもしれません。再読み込みで表示される場合があります。"
 
+msgid "This is the first result with this script, model and data."
+msgstr "このスクリプト、モデル、データでの最初の結果です。"
+
+msgid "This is the first run with saved code in this project. Later runs show what changed since an earlier run."
+msgstr "このプロジェクトでコードが保存された最初の実行です。以降の実行では、以前の実行からの変更点が表示されます。"
+
 msgid "This issue link is invalid."
 msgstr "このissueリンクは無効です。"
 
@@ -23568,6 +23725,9 @@ msgstr "ラベル、コマンド、引数、プロンプトと再開設定、環
 
 msgid "This repository does not allow merging from here."
 msgstr "このリポジトリはここからのマージを許可していません。"
+
+msgid "This run"
+msgstr "この実行"
 
 msgid "This schedule has no runs left."
 msgstr "このスケジュールには残りの実行がありません。"
@@ -23767,6 +23927,10 @@ msgstr "ヒント"
 
 msgid "Title"
 msgstr "タイトル"
+
+msgctxt "changed from A to B"
+msgid "to"
+msgstr "→"
 
 msgid "To"
 msgstr "移動先"
@@ -24020,11 +24184,11 @@ msgstr "ごく小さなモデルをゼロから学習"
 msgid "Train from scratch on sample text for 60 steps. Saves validation loss and a checkpoint."
 msgstr "サンプルテキストを使い、60 ステップでゼロから学習します。検証損失とチェックポイントを保存します。"
 
+msgid "Training loss"
+msgstr "トレーニング損失"
+
 msgid "Training minutes"
 msgstr "トレーニング時間 (分)"
-
-msgid "Training now"
-msgstr "学習中"
 
 msgid "Training settings"
 msgstr "トレーニング設定"
@@ -24899,6 +25063,21 @@ msgstr "プランの上限を使用します。"
 msgid "v2ProjectId does not match the workspace's project"
 msgstr "v2ProjectIdがワークスペースのプロジェクトと一致しません"
 
+msgid "Validation loss"
+msgstr "検証損失"
+
+#. placeholder {0}: formatNumber(loss, metricFormat("loss", loss))
+msgid "Validation loss {0}"
+msgstr "検証損失 {0}"
+
+msgid "Validation loss is at or near its best, so there is no sign of overfitting."
+msgstr "検証損失は最良値かその付近にあるため、過学習の兆候はありません。"
+
+#. placeholder {0}: formatNumber(signal.bestStep)
+#. placeholder {1}: formatNumber( signal.bestValue, metricFormat("loss", signal.bestValue), )
+msgid "Validation loss was best at step {0} ({1}), while training loss kept falling. That is a sign of overfitting."
+msgstr "検証損失はステップ {0} ({1}) で最良でしたが、トレーニング損失はその後も下がり続けました。これは過学習の兆候です。"
+
 msgid "Value"
 msgstr "値"
 
@@ -25142,6 +25321,9 @@ msgctxt "Paradev tool"
 msgid "Waiting for terminal output"
 msgstr "ターミナル出力を待っています"
 
+msgid "Waiting for the first metrics"
+msgstr "最初のメトリクスを待っています"
+
 msgid "Waiting for the subagent's first message…"
 msgstr "サブエージェントの最初のメッセージを待っています…"
 
@@ -25338,8 +25520,14 @@ msgstr "変更点"
 msgid "What comes with you"
 msgstr "引き継げるもの"
 
+msgid "What did this run show?"
+msgstr "この実行から何がわかりましたか？"
+
 msgid "What did you see on the page?"
 msgstr "ページで何を見ましたか？"
+
+msgid "What do you expect this run to show?"
+msgstr "この実行で何を確かめたいですか？"
 
 msgid "What do you want to do?"
 msgstr "何をしますか?"
@@ -25403,6 +25591,9 @@ msgstr "解決したい課題は何ですか?"
 
 msgid "What shipped"
 msgstr "リリースした内容"
+
+msgid "What should I try next?"
+msgstr "次に何を試せばいい？"
 
 msgid "What should run automatically?"
 msgstr "何を自動で実行しますか？"
@@ -25509,6 +25700,9 @@ msgstr "どのエージェントでオートメーションを実行できます
 msgid "Which AI coding agents are supported?"
 msgstr "どのAIコーディングエージェントに対応していますか?"
 
+msgid "Which one should I keep?"
+msgstr "どれを残せばいい？"
+
 msgid "Which plans include automations?"
 msgstr "オートメーションはどのプランに含まれますか？"
 
@@ -25523,6 +25717,10 @@ msgstr "誰が Claude Code、Codex、pdev を誰のアカウントで使って�
 
 msgid "Whole Task"
 msgstr "タスク完遂"
+
+msgctxt "reason for a training run"
+msgid "Why"
+msgstr "目的"
 
 msgid "Width"
 msgstr "幅"
@@ -25552,11 +25750,17 @@ msgstr "アイコンあり"
 msgid "With label"
 msgstr "ラベルあり"
 
+msgid "With one seed, this gap can be luck. Run another seed."
+msgstr "シードが 1 つだけでは、この差は偶然の可能性があります。別のシードで実行してください。"
+
 msgid "with or without attachments"
 msgstr "添付の有無を問わず"
 
 msgid "With the Paradev mobile app, I can address production issues from anywhere."
 msgstr "Paradevのモバイルアプリがあれば、どこからでも本番環境の問題に対応できます。"
+
+msgid "with uncommitted changes"
+msgstr "未コミットの変更あり"
 
 msgid "Wordmark, black"
 msgstr "ワードマーク（黒）"

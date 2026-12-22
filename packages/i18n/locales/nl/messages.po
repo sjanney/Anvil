@@ -268,11 +268,6 @@ msgstr "{0, plural, one {# resultaat} other {# resultaten}}"
 msgid "{0, plural, one {# run ended} other {# runs ended}}"
 msgstr "{0, plural, one {# run beëindigd} other {# runs beëindigd}}"
 
-#. placeholder {0}: group.runs.length
-#. placeholder {0}: runs.length
-msgid "{0, plural, one {# run} other {# runs}}"
-msgstr "{0, plural, one {# run} other {# runs}}"
-
 #. placeholder {0}: agents.length
 msgid "{0, plural, one {# running agent: hide details} other {# running agents: hide details}}"
 msgstr "{0, plural, one {# actieve agent: details verbergen} other {# actieve agents: details verbergen}}"
@@ -333,6 +328,10 @@ msgstr "{0, plural, one {# vraag gesteld} other {# vragen gesteld}}"
 #. placeholder {0}: Math.max(watchers.length, 1)
 msgid "{0, plural, one {Comments go to this agent} other {Comments go to these agents}}"
 msgstr "{0, plural, one {Reacties gaan naar deze agent} other {Reacties gaan naar deze agents}}"
+
+#. placeholder {0}: runs.length
+msgid "{0, plural, one {Compare # run} other {Compare # runs}}"
+msgstr "{0, plural, one {# run vergelijken} other {# runs vergelijken}}"
 
 #. placeholder {0}: failures.length
 #. placeholder {0}: nextFailures.length
@@ -588,6 +587,11 @@ msgstr "{0} werkt eraan"
 msgid "{0} more. Refine your search"
 msgstr "Nog {0}. Verfijn je zoekopdracht"
 
+#. placeholder {0}: formatNumber(group.runs.length)
+#. placeholder {1}: formatNumber(group.experiment.maxRuns)
+msgid "{0} of {1}"
+msgstr "{0} van {1}"
+
 #. placeholder {0}: index + 1
 #. placeholder {1}: pages.length
 msgctxt "question progress"
@@ -631,7 +635,7 @@ msgstr "{0} projecten"
 msgid "{0} Running"
 msgstr "{0} bezig"
 
-#. placeholder {0}: selected.length
+#. placeholder {0}: comparedIds.length
 msgid "{0} runs selected"
 msgstr "Geselecteerde runs: {0}"
 
@@ -1172,6 +1176,9 @@ msgstr "{failing} van {total} checks mislukt"
 msgid "{fileCount, plural, one {# file changed in this workspace} other {# files changed in this workspace}}"
 msgstr "{fileCount, plural, one {# bestand gewijzigd in deze werkruimte} other {# bestanden gewijzigd in deze werkruimte}}"
 
+msgid "{fileCount, plural, one {# file changed} other {# files changed}}"
+msgstr "{fileCount, plural, one {# bestand gewijzigd} other {# bestanden gewijzigd}}"
+
 msgid "{fileCount, plural, one {Edited # file} other {Edited # files}}"
 msgstr "{fileCount, plural, one {# bestand bewerkt} other {# bestanden bewerkt}}"
 
@@ -1327,11 +1334,21 @@ msgstr "{messageCount, plural, one {Gesprek kopiëren (# bericht)} other {Gespre
 msgid "{met} of {0} objectives carrying for {nextLabel} — {laggingLabels} furthest behind."
 msgstr "{met} van {0} doelen dragen bij voor {nextLabel} — {laggingLabels} lopen het verst achter."
 
+#. placeholder {0}: formatNumber(last.step)
+msgid "{metric} is {to} at step {0}"
+msgstr "{metric} is {to} bij stap {0}"
+
+msgid "{metric} is {value}, and the best before was {before}."
+msgstr "{metric} is {value}, en de beste tot nu toe was {before}."
+
 msgid "{metric} of {target} or less"
 msgstr "{metric} van {target} of minder"
 
 msgid "{metric} of {target} or more"
 msgstr "{metric} van {target} of meer"
+
+msgid "{metric}: {value}"
+msgstr "{metric}: {value}"
 
 msgid "{minimumContrast}:1 contrast"
 msgstr "{minimumContrast}:1 contrast"
@@ -2089,6 +2106,9 @@ msgstr "Een gerichte opruiming van crashes, vastlopers en mislukte herverbinding
 msgid "A friend or colleague"
 msgstr "Een vriend of collega"
 
+msgid "A gap this small can be luck."
+msgstr "Zo’n klein verschil kan toeval zijn."
+
 msgid "A gateway is signed in with an API key."
 msgstr "Een gateway meldt zich aan met een API-sleutel."
 
@@ -2193,6 +2213,9 @@ msgstr "Over {displayName}"
 
 msgid "About Paradev"
 msgstr "Over Paradev"
+
+msgid "About the same as the best earlier run"
+msgstr "Ongeveer gelijk aan de beste eerdere run"
 
 msgid "About three weeks from first call to offer, ending with a paid work trial. Every step is with a founder, and you hear back within 48 hours."
 msgstr "Ongeveer drie weken van eerste gesprek tot aanbod, afgesloten met een betaalde proefweek. Elke stap is met een oprichter, en je hoort binnen 48 uur van ons."
@@ -2709,6 +2732,10 @@ msgstr "Ten opzichte van basis"
 msgid "Against Main"
 msgstr "Ten opzichte van main"
 
+msgid "Agent"
+msgstr "Agent"
+
+msgctxt "training run chat"
 msgid "Agent"
 msgstr "Agent"
 
@@ -3233,6 +3260,9 @@ msgstr "Anthropic heeft deze API-sleutel geweigerd."
 msgid "Anthropic rejected this token."
 msgstr "Anthropic heeft dit token geweigerd."
 
+msgid "Anvil has no saved code for this run. It saves the code of each run in a Git project."
+msgstr "Anvil heeft geen opgeslagen code voor deze run. Het slaat de code van elke run op in een Git-project."
+
 msgid "Anvil reads Hugging Face Trainer logs, and lines such as \"step 10 loss 0.5\". For any other script, write one line for each step:"
 msgstr "Anvil leest logs van Hugging Face Trainer en regels zoals \"step 10 loss 0.5\". Schrijf bij elk ander script één regel per stap:"
 
@@ -3640,6 +3670,9 @@ msgstr "Om goedkeuring vragen"
 
 msgid "Ask for this to be removed"
 msgstr "Vraag om verwijdering"
+
+msgid "Ask the agent"
+msgstr "Vraag het de agent"
 
 msgid "Ask the agent instead"
 msgstr "In plaats daarvan de agent vragen"
@@ -4061,8 +4094,9 @@ msgstr "gebaseerd op PR #{0}"
 msgid "Based on {0} tokens in the last 30 days, counting {1}."
 msgstr "Op basis van {0} tokens in de laatste 30 dagen, gerekend over {1}."
 
-msgid "Baseline"
-msgstr "Baseline"
+msgctxt "starting point of an experiment"
+msgid "baseline"
+msgstr "baseline"
 
 msgid "Before"
 msgstr "Voor"
@@ -4085,14 +4119,17 @@ msgstr "Wordt nu gebouwd."
 msgid "Best"
 msgstr "Beste"
 
-msgid "Best of {script}"
-msgstr "Beste van {script}"
-
-msgid "Best to worst"
-msgstr "Beste tot slechtste"
+msgid "Best before"
+msgstr "Beste eerdere"
 
 msgid "Better is"
 msgstr "Beter is"
+
+msgid "Better than every earlier run"
+msgstr "Beter dan elke eerdere run"
+
+msgid "Better than every earlier run, but not proven yet"
+msgstr "Beter dan elke eerdere run, maar nog niet bewezen"
 
 msgid "Beyond: F5 is not a near-term claim"
 msgstr "Verder: F5 is geen claim voor de korte termijn"
@@ -4347,6 +4384,9 @@ msgstr "Browsegegevens gewist"
 
 msgid "Browsing history"
 msgstr "Browsegeschiedenis"
+
+msgid "Budget"
+msgstr "Budget"
 
 msgid "Bug"
 msgstr "Bug"
@@ -4687,6 +4727,9 @@ msgstr "Certificaatfout"
 
 msgid "Chain of Thought"
 msgstr "Gedachtegang"
+
+msgid "Change"
+msgstr "Verschil"
 
 msgid "Change avatar"
 msgstr "Avatar wijzigen"
@@ -5572,6 +5615,10 @@ msgstr "Medeoprichter en CTO, TrainLoop (YC W25)"
 msgid "Code"
 msgstr "Code"
 
+msgctxt "tab with the source code of a run"
+msgid "Code"
+msgstr "Code"
+
 msgid "Code block"
 msgstr "Codeblok"
 
@@ -5758,8 +5805,15 @@ msgstr "Bedrijfsbeschrijving, laatste nieuws, merkmateriaal en perscontact van {
 msgid "Company email"
 msgstr "Zakelijk e-mailadres"
 
+msgctxt "keyboard hint"
+msgid "compare"
+msgstr "vergelijken"
+
 msgid "Compare"
 msgstr "Vergelijken"
+
+msgid "Compare {fullName}"
+msgstr "{fullName} vergelijken"
 
 msgid "Compare my last two runs…"
 msgstr "Mijn laatste twee runs vergelijken…"
@@ -5773,17 +5827,20 @@ msgstr "Vergelijk Paradev met Cursor, Claude Code, Codex, Windsurf, Devin, GitHu
 msgid "Compare plans"
 msgstr "Plannen vergelijken"
 
-msgid "Compare runs"
-msgstr "Runs vergelijken"
-
 msgid "Compare these {count} runs"
 msgstr "Deze {count} runs vergelijken"
+
+msgid "Compare up to {MAX_COMPARED} runs at a time"
+msgstr "Vergelijk maximaal {MAX_COMPARED} runs tegelijk"
 
 msgid "Compare with"
 msgstr "Vergelijken met"
 
 msgid "Compared against the default style"
 msgstr "Vergeleken met de standaardstijl"
+
+msgid "Comparing the code"
+msgstr "Code vergelijken"
 
 msgctxt "compare page type"
 msgid "Comparison"
@@ -5821,9 +5878,6 @@ msgstr "Samenstelbare formulierlay-out — combineert met @superset/ui/form voor
 
 msgid "Compute"
 msgstr "Rekenkracht"
-
-msgid "Conclusion"
-msgstr "Conclusie"
 
 msgid "Conductor chat history. Export it in Conductor under Settings → Account"
 msgstr "Conductor-chatgeschiedenis. Exporteer die in Conductor onder Settings → Account"
@@ -6185,6 +6239,9 @@ msgstr "Deze chat voortzetten met een andere login"
 
 msgid "Continue this chat once the limit resets"
 msgstr "Deze chat voortzetten zodra de limiet is gereset"
+
+msgid "Continue this experiment"
+msgstr "Ga verder met dit experiment"
 
 #. placeholder {0}: connector.displayName
 msgid "Continue to {0}"
@@ -7691,11 +7748,17 @@ msgstr "Donker thema"
 msgid "Dashboard"
 msgstr "Dashboard"
 
+msgid "Data"
+msgstr "Data"
+
 msgid "Data & APIs"
 msgstr "Data en API's"
 
 msgid "Data display"
 msgstr "Gegevensweergave"
+
+msgid "Data version"
+msgstr "Dataversie"
 
 msgid "Dataset"
 msgstr "Dataset"
@@ -8757,6 +8820,9 @@ msgstr "Elke run start een nieuw gesprek met de agent"
 msgid "Each seat adds its plan's hours to one pool your team shares:"
 msgstr "Elke gebruiker voegt de uren van zijn abonnement toe aan één pool die je hele team deelt:"
 
+msgid "Each seed"
+msgstr "Elke seed"
+
 msgid "Each session resumes where it left off."
 msgstr "Elke sessie gaat verder waar die gebleven was."
 
@@ -8771,6 +8837,10 @@ msgstr "Elk oppervlak heeft zijn eigen typografie. Wijzigingen zie je meteen in 
 
 msgid "Each workspace gets its own cloud machine and keeps working when your laptop is closed. Check in from your desktop or phone."
 msgstr "Elke werkruimte krijgt een eigen cloudmachine en werkt door als je laptop dicht is. Kijk mee op je desktop of telefoon."
+
+msgctxt "training runs"
+msgid "Earlier"
+msgstr "Eerder"
 
 msgid "Early 2024"
 msgstr "Begin 2024"
@@ -10010,6 +10080,9 @@ msgstr "Projecten filteren..."
 msgid "Filter projects…"
 msgstr "Projecten filteren…"
 
+msgid "Filter runs"
+msgstr "Runs filteren"
+
 msgid "Filter workspaces…"
 msgstr "Werkruimtes filteren…"
 
@@ -10063,6 +10136,9 @@ msgstr "Uitzoeken waarom mijn laatste run mislukte"
 
 msgid "Find out why my last run failed…"
 msgstr "Uitzoeken waarom mijn laatste run mislukte…"
+
+msgid "Find the cause, fix it and rerun"
+msgstr "Zoek de oorzaak, los die op en voer opnieuw uit"
 
 msgid "Finder"
 msgstr "Finder"
@@ -11019,6 +11095,9 @@ msgstr "Terminal verbergen"
 msgid "Hide text"
 msgstr "Tekst verbergen"
 
+msgid "Hide the agent"
+msgstr "Agent verbergen"
+
 msgid "Hide workspace activity"
 msgstr "Werkruimteactiviteit verbergen"
 
@@ -11171,6 +11250,9 @@ msgstr "Hoe werkt het systeem met parallelle agents?"
 
 msgid "How grouped commands open."
 msgstr "Hoe gegroepeerde commando's openen."
+
+msgid "How is it going?"
+msgstr "Hoe gaat het?"
 
 msgid "How is Paradev different from just running Claude Code in a terminal?"
 msgstr "Hoe verschilt Paradev van Claude Code gewoon in een terminal draaien?"
@@ -12001,6 +12083,10 @@ msgstr "Het duurt een paar minuten, en je kunt T3 Code geïnstalleerd laten terw
 msgid "It takes a few minutes. On Conductor Cloud? Start with the <0>cloud guide</0>."
 msgstr "Het duurt een paar minuten. Gebruik je Conductor Cloud? Begin met de <0>cloudgids</0>."
 
+#. placeholder {0}: formatNumber(first.step)
+msgid "It was {from} at step {0}."
+msgstr "Bij stap {0} was het {from}."
+
 msgid "It will open once the connection is back."
 msgstr "De pagina opent zodra de verbinding terug is."
 
@@ -12316,9 +12402,6 @@ msgstr "Nieuwste (v{latestVersion})"
 msgid "Latest news"
 msgstr "Laatste nieuws"
 
-msgid "Latest results"
-msgstr "Laatste resultaten"
-
 msgid "Launch"
 msgstr "Starten"
 
@@ -12362,6 +12445,10 @@ msgstr "Leren"
 
 msgid "Learn more"
 msgstr "Meer informatie"
+
+msgctxt "result of a training run"
+msgid "Learned"
+msgstr "Geleerd"
 
 msgid "Learning rate"
 msgstr "Leersnelheid"
@@ -13680,6 +13767,10 @@ msgstr "Maximumaantal runs"
 msgid "Most training time (hours)"
 msgstr "Maximale trainingstijd (uren)"
 
+msgctxt "keyboard hint"
+msgid "move"
+msgstr "verplaatsen"
+
 msgid "Move"
 msgstr "Verplaatsen"
 
@@ -14045,6 +14136,9 @@ msgstr "Nieuwe sectie"
 
 msgid "New section…"
 msgstr "Nieuwe sectie…"
+
+msgid "New seed"
+msgstr "Nieuwe seed"
 
 msgid "New session"
 msgstr "Nieuwe sessie"
@@ -14931,6 +15025,10 @@ msgstr "Nog niemand in je team heeft automatiseringen gedeeld."
 msgid "Nobody reviews differently because of it."
 msgstr "Niemand reviewt er anders door."
 
+msgctxt "value of a setting"
+msgid "none"
+msgstr "geen"
+
 msgid "None"
 msgstr "Geen"
 
@@ -14966,6 +15064,9 @@ msgstr "Niet geauthenticeerd. Geef een bearer-JWT, x-api-key of sessie mee."
 
 msgid "Not available on this server"
 msgstr "Niet beschikbaar op deze server"
+
+msgid "Not better than the best earlier run"
+msgstr "Niet beter dan de beste eerdere run"
 
 msgid "Not bound · configure in Settings → Links"
 msgstr "Niet gekoppeld · in te stellen bij Instellingen → Links"
@@ -15086,6 +15187,9 @@ msgstr "Opmerking"
 msgid "Notes"
 msgstr "Notities"
 
+msgid "Nothing changed"
+msgstr "Niets gewijzigd"
+
 msgid "Nothing finished yet."
 msgstr "Nog niets afgerond."
 
@@ -15149,6 +15253,10 @@ msgstr "Notion is niet geconfigureerd voor deze omgeving."
 msgid "now"
 msgstr "nu"
 
+msgid "Now"
+msgstr "Nu"
+
+msgctxt "training runs"
 msgid "Now"
 msgstr "Nu"
 
@@ -16273,6 +16381,9 @@ msgstr "Bezit elke PTY-sessie en overleeft herstarts van de app."
 
 msgid "Package"
 msgstr "Pakket"
+
+msgid "Packages"
+msgstr "Pakketten"
 
 msgid "packages/ui · component registry"
 msgstr "packages/ui · componentregister"
@@ -18571,6 +18682,9 @@ msgstr "Bezig met heropenen…"
 msgid "reorder agents"
 msgstr "agents herordenen"
 
+msgid "Repeat exactly"
+msgstr "Exact herhalen"
+
 msgid "Replace"
 msgstr "Vervangen"
 
@@ -19001,6 +19115,9 @@ msgctxt "what a tool returned"
 msgid "Result"
 msgstr "Resultaat"
 
+msgid "Result of each seed: {list}"
+msgstr "Resultaat van elke seed: {list}"
+
 msgid "Results"
 msgstr "Resultaten"
 
@@ -19021,6 +19138,9 @@ msgstr "Hervatten bij reset"
 
 msgid "Resume automation"
 msgstr "Automatisering hervatten"
+
+msgid "Resume from here"
+msgstr "Vanaf hier hervatten"
 
 msgctxt "Paradev tool"
 msgid "Resumed automation"
@@ -19346,6 +19466,9 @@ msgstr "Uitvoeren in werkruimte"
 msgid "run issues in workspaces"
 msgstr "issues in werkruimtes uitvoeren"
 
+msgid "Run more seeds"
+msgstr "Meer seeds uitvoeren"
+
 msgid "Run now"
 msgstr "Nu uitvoeren"
 
@@ -19399,6 +19522,9 @@ msgstr "Voer dit uit in een terminal en plak daarna het token dat het toont:"
 
 msgid "Run time"
 msgstr "Looptijd"
+
+msgid "Run to compare the code with"
+msgstr "Run om de code mee te vergelijken"
 
 msgid "Run workspace command"
 msgstr "Werkruimtecommando uitvoeren"
@@ -19498,8 +19624,14 @@ msgstr "Draait terwijl je slaapt"
 msgid "Same as Switch Workspace"
 msgstr "Hetzelfde als ‘Van werkruimte wisselen’"
 
+msgid "Same as the best earlier run"
+msgstr "Gelijk aan de beste eerdere run"
+
 msgid "Same as the previous best"
 msgstr "Gelijk aan het vorige beste resultaat"
+
+msgid "Same code, different setup"
+msgstr "Zelfde code, andere configuratie"
 
 msgid "Same session"
 msgstr "Dezelfde sessie"
@@ -20062,6 +20194,10 @@ msgstr "Seed"
 
 #. placeholder {0}: formatNumber(run.seed)
 #. placeholder {0}: formatNumber(run.spec.seed)
+msgid "seed {0}"
+msgstr "seed {0}"
+
+#. placeholder {0}: formatNumber(run.seed)
 msgid "Seed {0}"
 msgstr "Seed {0}"
 
@@ -20072,7 +20208,6 @@ msgid "Select"
 msgstr "Select"
 
 #. placeholder {0}: automation.name
-#. placeholder {0}: run.spec.name
 msgid "Select {0}"
 msgstr "{0} selecteren"
 
@@ -20850,6 +20985,9 @@ msgstr "Status tonen en meldingen sturen voor deze agent."
 msgid "Show text"
 msgstr "Tekst tonen"
 
+msgid "Show the agent"
+msgstr "Agent tonen"
+
 msgid "Show the next tab in the right sidebar without moving focus"
 msgstr "Het volgende tabblad in de rechterzijbalk tonen zonder de focus te verplaatsen"
 
@@ -21120,6 +21258,10 @@ msgstr "Simulator"
 
 msgid "Simulator starts when the workspace wakes up"
 msgstr "Simulator start zodra de werkruimte gewekt is"
+
+msgctxt "compared with an earlier run"
+msgid "since"
+msgstr "sinds"
 
 msgid "Since 2025"
 msgstr "Sinds 2025"
@@ -21636,9 +21778,6 @@ msgstr "Opnieuw beginnen"
 msgid "Start from a template"
 msgstr "Beginnen met een sjabloon"
 
-msgid "Start from an open model"
-msgstr "Begin met een open model"
-
 msgid "Start new session"
 msgstr "Nieuwe sessie starten"
 
@@ -21706,6 +21845,9 @@ msgstr "Chatsessie starten"
 
 msgid "Starting cloud workspace"
 msgstr "Cloudwerkruimte starten"
+
+msgid "Starting the agent"
+msgstr "De agent wordt gestart"
 
 msgid "Starting the agent…"
 msgstr "Agent starten…"
@@ -22582,6 +22724,9 @@ msgstr "De agent kan dit doen met {displayName}. Installeer het en verbind je {a
 msgid "The agent can do this with {displayName}. Install it to continue."
 msgstr "De agent kan dit doen met {displayName}. Installeer het om door te gaan."
 
+msgid "The agent can read the results, the output and the checkpoints here."
+msgstr "De agent kan hier de resultaten, de output en de checkpoints lezen."
+
 msgid "The agent can use {displayName} now."
 msgstr "De agent kan {displayName} nu gebruiken."
 
@@ -22677,6 +22822,12 @@ msgstr "De cloudwerkruimte draait niet. Start hem en probeer het opnieuw."
 
 msgid "The cloud workspace should have started but didn't answer in time. The next run tries again."
 msgstr "De cloudwerkruimte had gestart moeten zijn, maar reageerde niet op tijd. De volgende run probeert het opnieuw."
+
+msgid "The code cannot be compared"
+msgstr "De code kan niet worden vergeleken"
+
+msgid "The code changed too much to show here"
+msgstr "De code is te veel gewijzigd om hier te tonen"
 
 msgid "The commands Paradev runs to set up, run and archive this project's workspaces, from the repository's config.toml."
 msgstr "De opdrachten die Paradev uitvoert om de werkruimtes van dit project in te richten, te starten en te archiveren, uit de config.toml van de repository."
@@ -23416,6 +23567,12 @@ msgstr "Dit duurt langer dan gewoonlijk. De sessie is mogelijk al klaar. Herlade
 msgid "This is taking longer than usual. The workspace may already be ready. Reloading can pick it up."
 msgstr "Dit duurt langer dan gewoonlijk. De werkruimte is mogelijk al klaar. Herladen kan hem oppikken."
 
+msgid "This is the first result with this script, model and data."
+msgstr "Dit is het eerste resultaat met dit script, dit model en deze data."
+
+msgid "This is the first run with saved code in this project. Later runs show what changed since an earlier run."
+msgstr "Dit is de eerste run met opgeslagen code in dit project. Latere runs tonen wat er sinds een eerdere run is gewijzigd."
+
 msgid "This issue link is invalid."
 msgstr "Deze link naar een issue is ongeldig."
 
@@ -23568,6 +23725,9 @@ msgstr "Dit vervangt het label, het commando, de argumenten, de prompt- en resum
 
 msgid "This repository does not allow merging from here."
 msgstr "Deze repository staat mergen vanaf hier niet toe."
+
+msgid "This run"
+msgstr "Deze run"
 
 msgid "This schedule has no runs left."
 msgstr "Dit schema heeft geen uitvoeringen meer."
@@ -23767,6 +23927,10 @@ msgstr "Tip"
 
 msgid "Title"
 msgstr "Titel"
+
+msgctxt "changed from A to B"
+msgid "to"
+msgstr "naar"
 
 msgid "To"
 msgstr "Naar"
@@ -24020,11 +24184,11 @@ msgstr "Een piepklein model vanaf nul trainen"
 msgid "Train from scratch on sample text for 60 steps. Saves validation loss and a checkpoint."
 msgstr "Train vanaf nul in 60 stappen op voorbeeldtekst. Slaat het validatieverlies en een checkpoint op."
 
+msgid "Training loss"
+msgstr "Trainingsloss"
+
 msgid "Training minutes"
 msgstr "Trainingsminuten"
-
-msgid "Training now"
-msgstr "Nu aan het trainen"
 
 msgid "Training settings"
 msgstr "Trainingsinstellingen"
@@ -24899,6 +25063,21 @@ msgstr "Gebruikt de limieten van je abonnement."
 msgid "v2ProjectId does not match the workspace's project"
 msgstr "v2ProjectId komt niet overeen met het project van de werkruimte"
 
+msgid "Validation loss"
+msgstr "Validatieloss"
+
+#. placeholder {0}: formatNumber(loss, metricFormat("loss", loss))
+msgid "Validation loss {0}"
+msgstr "Validatieloss {0}"
+
+msgid "Validation loss is at or near its best, so there is no sign of overfitting."
+msgstr "De validatieloss is op of bij zijn beste waarde, dus er is geen teken van overfitting."
+
+#. placeholder {0}: formatNumber(signal.bestStep)
+#. placeholder {1}: formatNumber( signal.bestValue, metricFormat("loss", signal.bestValue), )
+msgid "Validation loss was best at step {0} ({1}), while training loss kept falling. That is a sign of overfitting."
+msgstr "De validatieloss was het best bij stap {0} ({1}), terwijl de trainingsloss bleef dalen. Dat is een teken van overfitting."
+
 msgid "Value"
 msgstr "Waarde"
 
@@ -25142,6 +25321,9 @@ msgctxt "Paradev tool"
 msgid "Waiting for terminal output"
 msgstr "Wachten op terminaluitvoer"
 
+msgid "Waiting for the first metrics"
+msgstr "Wachten op de eerste meetwaarden"
+
 msgid "Waiting for the subagent's first message…"
 msgstr "Wachten op het eerste bericht van de subagent…"
 
@@ -25338,8 +25520,14 @@ msgstr "Wat er is veranderd"
 msgid "What comes with you"
 msgstr "Wat meegaat"
 
+msgid "What did this run show?"
+msgstr "Wat liet deze run zien?"
+
 msgid "What did you see on the page?"
 msgstr "Wat heb je op de pagina gezien?"
+
+msgid "What do you expect this run to show?"
+msgstr "Wat verwacht je dat deze run laat zien?"
 
 msgid "What do you want to do?"
 msgstr "Wat wil je doen?"
@@ -25403,6 +25591,9 @@ msgstr "Welk probleem wil je oplossen?"
 
 msgid "What shipped"
 msgstr "Wat er is uitgebracht"
+
+msgid "What should I try next?"
+msgstr "Wat moet ik hierna proberen?"
 
 msgid "What should run automatically?"
 msgstr "Wat moet automatisch draaien?"
@@ -25509,6 +25700,9 @@ msgstr "Welke agents kunnen een automatisering draaien?"
 msgid "Which AI coding agents are supported?"
 msgstr "Welke AI-coding agents worden ondersteund?"
 
+msgid "Which one should I keep?"
+msgstr "Welke moet ik houden?"
+
 msgid "Which plans include automations?"
 msgstr "Welke abonnementen bevatten automatiseringen?"
 
@@ -25523,6 +25717,10 @@ msgstr "Wie Claude Code, Codex en pdev gebruikt, op wiens account, en wie geblok
 
 msgid "Whole Task"
 msgstr "Hele taak"
+
+msgctxt "reason for a training run"
+msgid "Why"
+msgstr "Waarom"
 
 msgid "Width"
 msgstr "Breedte"
@@ -25552,11 +25750,17 @@ msgstr "Met icoon"
 msgid "With label"
 msgstr "Met label"
 
+msgid "With one seed, this gap can be luck. Run another seed."
+msgstr "Met één seed kan dit verschil toeval zijn. Voer nog een seed uit."
+
 msgid "with or without attachments"
 msgstr "met of zonder bijlagen"
 
 msgid "With the Paradev mobile app, I can address production issues from anywhere."
 msgstr "Met de mobiele app van Paradev kan ik overal productieproblemen aanpakken."
+
+msgid "with uncommitted changes"
+msgstr "met niet-gecommitte wijzigingen"
 
 msgid "Wordmark, black"
 msgstr "Woordmerk, zwart"
