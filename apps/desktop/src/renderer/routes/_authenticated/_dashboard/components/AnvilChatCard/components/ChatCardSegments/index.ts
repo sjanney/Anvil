@@ -1,0 +1,1 @@
+export { ChatCardSegments } from "./ChatCardSegments";

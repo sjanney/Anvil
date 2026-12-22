@@ -1,5 +1,6 @@
 import type { AgentMessage } from "@superset/chat/protocol";
 import { isImageAttachment } from "@superset/chat/protocol";
+import { MessageScopeProvider } from "../../../../providers/MessageScopeProvider";
 import type { ChatForkTarget } from "../../../../types";
 import { MarkdownView } from "../../../MarkdownView";
 import { AttachmentRail } from "../AttachmentRail";
@@ -38,15 +39,17 @@ export function AgentMessageRow({
 		// reachable by keyboard regardless.
 		<div className="group/message flex flex-col gap-1">
 			<div className="w-full min-w-0 max-w-[82ch]" data-reply-id={item.id}>
-				<MarkdownView
-					className="text-foreground"
-					fading={fading}
-					final={!streaming && !paced.revealing}
-					findItemId={item.id}
-					pageCards
-					pagesShownEarlier={pagesShownEarlier}
-					text={paced.text}
-				/>
+				<MessageScopeProvider value={item.id}>
+					<MarkdownView
+						className="text-foreground"
+						fading={fading}
+						final={!streaming && !paced.revealing}
+						findItemId={item.id}
+						pageCards
+						pagesShownEarlier={pagesShownEarlier}
+						text={paced.text}
+					/>
+				</MessageScopeProvider>
 			</div>
 			{images.length > 0 && <AttachmentRail className="mt-1" images={images} />}
 			{lastReply && !streaming && (

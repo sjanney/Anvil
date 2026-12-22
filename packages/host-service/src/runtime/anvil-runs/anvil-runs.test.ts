@@ -462,6 +462,23 @@ test("an exact rerun uses the saved code, and a normal rerun reports the change"
 	}
 });
 
+test("a rerun can change arguments, and the same new ID starts one run", async () => {
+	using host = setup();
+	const runs = host.open();
+	runs.enqueue("project", { ...spec("base"), args: ["--steps", "10"] }, "base");
+	const newId = "00000000-0000-8000-8000-000000000001";
+	const options = { newId, seed: 4, args: ["--steps", "20"] };
+	const { run } = await runs.rerun("base", options);
+	expect(run).toMatchObject({
+		id: newId,
+		parentRunId: "base",
+		spec: { seed: 4, args: ["--steps", "20"] },
+	});
+	expect((await runs.rerun("base", options)).run?.id).toBe(newId);
+	expect(runs.list()).toHaveLength(2);
+	await runs.stop();
+});
+
 const twoGpus = async () => [
 	{ index: 0, uuid: "GPU-a", name: "First" },
 	{ index: 1, uuid: "GPU-b", name: "Second" },

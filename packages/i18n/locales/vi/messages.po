@@ -322,6 +322,10 @@ msgstr "{0, plural, one {Đã lưu trữ # workspace} other {Đã lưu trữ # w
 msgid "{0, plural, one {# workspace} other {# workspaces}}"
 msgstr "{0, plural, one {# workspace} other {# workspace}}"
 
+#. placeholder {0}: row.tokens
+msgid "{0, plural, one {About # token} other {About # tokens}}"
+msgstr "{0, plural, other {Khoảng # token}}"
+
 #. placeholder {0}: targets.length
 msgid "{0, plural, one {Archived # automation} other {Archived # automations}}"
 msgstr "{0, plural, one {Đã lưu trữ # tự động hóa} other {Đã lưu trữ # tự động hóa}}"
@@ -376,6 +380,10 @@ msgstr "{0, plural, one {Diff bị cắt bớt — còn # dòng trên host} othe
 msgid "{0, plural, one {Failed to close # port} other {Failed to close # ports}}"
 msgstr "{0, plural, one {Không thể đóng # cổng} other {Không thể đóng # cổng}}"
 
+#. placeholder {0}: runs.length
+msgid "{0, plural, one {From # recorded run} other {From # recorded runs}}"
+msgstr "{0, plural, other {Từ # lượt chạy đã ghi}}"
+
 #. placeholder {0}: pendingGroupDelete?.ids.length ?? 0
 msgid "{0, plural, one {Its # automation moves to No group. The automation itself is kept.} other {Its # automations move to No group. The automations themselves are kept.}}"
 msgstr "{0, plural, one {# tự động hóa trong nhóm sẽ chuyển sang Không có nhóm. Bản thân tự động hóa vẫn được giữ.} other {# tự động hóa trong nhóm sẽ chuyển sang Không có nhóm. Bản thân tự động hóa vẫn được giữ.}}"
@@ -421,6 +429,10 @@ msgstr "{0, plural, one {Chạy # workspace} other {Chạy # workspace}}"
 #. placeholder {0}: lines.length - MAX_VISIBLE_LINES
 msgid "{0, plural, one {Show # more line} other {Show # more lines}}"
 msgstr "{0, plural, one {Hiện thêm # dòng} other {Hiện thêm # dòng}}"
+
+#. placeholder {0}: planned.length
+msgid "{0, plural, one {Start # run} other {Start # runs}}"
+msgstr "{0, plural, other {Bắt đầu # lượt chạy}}"
 
 #. placeholder {0}: move.chats.total - move.chats.ready
 msgid "{0, plural, one {This workspace moved. Its # chat stayed here.} other {This workspace moved. Its # chats stayed here.}}"
@@ -492,6 +504,10 @@ msgstr "{0} phía sau bạn"
 #. placeholder {0}: workspace.name
 msgid "{0} branch"
 msgstr "nhánh {0}"
+
+#. placeholder {0}: metricLabel(metric)
+msgid "{0} by seed"
+msgstr "{0} theo seed"
 
 #. placeholder {0}: formatCompactNumber(member.usage.byAgent[key] ?? 0)
 msgid "{0} calls"
@@ -604,10 +620,21 @@ msgstr "{0} trong {1} check thất bại"
 msgid "{0} of {1} checks running"
 msgstr "{0} trong {1} check đang chạy"
 
+#. placeholder {0}: formatNumber(long)
+#. placeholder {1}: formatNumber(total)
+#. placeholder {2}: formatNumber(cutoff)
+msgid "{0} of {1} examples are longer than {2} tokens."
+msgstr "{0} trong {1} ví dụ dài hơn {2} token."
+
 #. placeholder {0}: gb(resources.memoryUsedMb)
 #. placeholder {1}: gb(resources.memoryLimitMb)
 msgid "{0} of {1} GB"
 msgstr "{0} / {1} GB"
+
+#. placeholder {0}: formatNumber(done)
+#. placeholder {1}: formatNumber(runs.length)
+msgid "{0} of {1} runs completed"
+msgstr "Đã xong {0} trong {1} lượt chạy"
 
 #. placeholder {0}: issues.length
 msgid "{0} of {totalCount}"
@@ -692,6 +719,17 @@ msgstr "{0} thắng sau {1} lượt"
 #. placeholder {1}: result.events.length
 msgid "{0} wins on damage after {1} turns"
 msgstr "{0} thắng nhờ sát thương sau {1} lượt"
+
+#. placeholder {0}: formatNumber(first + 1)
+#. placeholder {1}: formatNumber(first + rows.length)
+#. placeholder {2}: formatNumber(matched)
+msgid "{0}–{1} of {2}"
+msgstr "{0}–{1} trong {2}"
+
+#. placeholder {0}: formatNumber(bin.from)
+#. placeholder {1}: formatNumber(bin.to)
+msgid "{0}–{1} tokens"
+msgstr "{0}–{1} token"
 
 #. placeholder {0}: check.name
 #. placeholder {1}: took ? `, ${took}` : ""
@@ -1619,6 +1657,9 @@ msgstr "{restarted, plural, other {Đã khởi động lại # agent.}}"
 msgid "{restoredCount, plural, one {Undid the changes to # file.} other {Undid the changes to # files.}}"
 msgstr "{restoredCount, plural, one {Đã hoàn tác thay đổi ở # tệp.} other {Đã hoàn tác thay đổi ở # tệp.}}"
 
+msgid "{runCount, plural, one {From # recorded run} other {From # recorded runs}}"
+msgstr "{runCount, plural, other {Từ # lượt chạy đã ghi}}"
+
 msgid "{runningCount, plural, one {Restart # running agent} other {Restart # running agents}}"
 msgstr "{runningCount, plural, other {Khởi động lại # agent đang chạy}}"
 
@@ -1700,6 +1741,9 @@ msgstr "{toolName} bị gián đoạn"
 
 msgid "{tools} aren't set up yet. You can set them up later in Settings."
 msgstr "{tools} chưa được thiết lập. Bạn có thể thiết lập sau trong Cài đặt."
+
+msgid "{total, plural, one {# example} other {# examples}}"
+msgstr "{total, plural, other {# ví dụ}}"
 
 msgid "{total, plural, one {The check passed} other {All # checks passed}}"
 msgstr "{total, plural, one {Cả # check đều đạt} other {Cả # check đều đạt}}"
@@ -2187,6 +2231,11 @@ msgstr "Aa"
 
 msgid "About"
 msgstr "Giới thiệu"
+
+#. placeholder {0}: formatNumber(row.tokens)
+#. placeholder {1}: formatNumber(row.tokens - query.maxTokens)
+msgid "About {0} tokens. The last {1} are cut off."
+msgstr "Khoảng {0} token. {1} token cuối bị cắt."
 
 msgid "About {displayName}"
 msgstr "Giới thiệu về {displayName}"
@@ -3009,6 +3058,9 @@ msgstr "Mọi phiên đều được giữ nguyên qua lần nâng cấp."
 msgid "All sessions were closed and a fresh daemon is running."
 msgstr "Đã đóng mọi phiên và một daemon mới đang chạy."
 
+msgid "All steps"
+msgstr "Tất cả các bước"
+
 msgid "All tasks"
 msgstr "Tất cả tác vụ"
 
@@ -3620,6 +3672,17 @@ msgstr "Hãy nhờ một thành viên thêm bạn vào kênh này"
 msgid "Ask a model something, and compare your checkpoint with the model it came from."
 msgstr "Hỏi mô hình một điều gì đó và so sánh điểm kiểm tra của bạn với mô hình gốc của nó."
 
+#. placeholder {0}: formatNumber(selected.size)
+msgid "Ask about {0} selected"
+msgstr "Hỏi về {0} mục đã chọn"
+
+#. placeholder {0}: formatNumber(step)
+msgid "Ask about step {0}"
+msgstr "Hỏi về bước {0}"
+
+msgid "Ask about this"
+msgstr "Hỏi về điều này"
+
 msgid "Ask agent"
 msgstr "Hỏi tác nhân"
 
@@ -4091,8 +4154,17 @@ msgstr "Tốt nhất của {script}"
 msgid "Best to worst"
 msgstr "Từ tốt nhất đến kém nhất"
 
+msgctxt "answer compared with before"
+msgid "Better"
+msgstr "Tốt hơn"
+
 msgid "Better is"
 msgstr "Tốt hơn khi"
+
+#. placeholder {0}: best.name
+#. placeholder {1}: other.name
+msgid "Better. Every {0} seed beat every {1} seed."
+msgstr "Tốt hơn. Mọi seed của {0} đều thắng mọi seed của {1}."
 
 msgid "Beyond: F5 is not a near-term claim"
 msgstr "Xa hơn: F5 không phải tuyên bố cho tương lai gần"
@@ -4586,6 +4658,9 @@ msgstr "Không thể hoàn tác: thiếu ảnh chụp của lượt này."
 msgid "Cancel"
 msgstr "Hủy"
 
+msgid "Cancel all"
+msgstr "Hủy tất cả"
+
 msgid "Cancel download"
 msgstr "Hủy tải xuống"
 
@@ -4761,6 +4836,9 @@ msgstr "Thay đổi các tùy chọn cài đặt liên quan đến quyền riên
 
 msgid "Change-failure rate at or below the human-era baseline for two consecutive quarters."
 msgstr "Tỷ lệ thay đổi gây lỗi bằng hoặc thấp hơn mức nền của thời con người trong hai quý liên tiếp."
+
+msgid "Changed answers"
+msgstr "Câu trả lời đã thay đổi"
 
 msgctxt "Paradev tool"
 msgid "Changed environment config"
@@ -5760,6 +5838,10 @@ msgstr "Email công ty"
 
 msgid "Compare"
 msgstr "So sánh"
+
+#. placeholder {0}: best.name
+msgid "Compare {0} with"
+msgstr "So sánh {0} với"
 
 msgid "Compare my last two runs…"
 msgstr "So sánh hai lượt chạy gần nhất của tôi…"
@@ -8523,6 +8605,9 @@ msgstr "Xong — kiểu chip có viền mà thanh preset dùng giờ là mặc �
 msgid "Done (isShimmering=false)"
 msgstr "Xong (isShimmering=false)"
 
+msgid "Done in about"
+msgstr "Xong sau khoảng"
+
 msgid "Download"
 msgstr "Tải xuống"
 
@@ -8935,6 +9020,9 @@ msgstr "Biểu tượng cảm xúc"
 msgid "Empty"
 msgstr "Rỗng"
 
+msgid "Empty answer"
+msgstr "Câu trả lời trống"
+
 msgid "Empty command"
 msgstr "Lệnh trống"
 
@@ -9277,6 +9365,7 @@ msgstr "Mở rộng workspace"
 msgid "Expected answer"
 msgstr "Câu trả lời mong đợi"
 
+#. placeholder {0}: answer.expected
 #. placeholder {0}: entry.expected
 msgid "Expected: {0}"
 msgstr "Mong đợi: {0}"
@@ -10064,6 +10153,9 @@ msgstr "Tìm lý do lượt chạy gần nhất của tôi thất bại"
 msgid "Find out why my last run failed…"
 msgstr "Tìm lý do lượt chạy gần nhất của tôi thất bại…"
 
+msgid "Find similar training examples"
+msgstr "Tìm ví dụ huấn luyện tương tự"
+
 msgid "Finder"
 msgstr "Finder"
 
@@ -10464,6 +10556,10 @@ msgstr "Lấy từ ảnh chụp worktree trước và sau lượt này. Một ch
 
 msgid "From snapshots of the worktree before and after this turn. Another chat worked here at the same time, so this list has only the files this chat edited with its file tools. Other changes are listed apart."
 msgstr "Lấy từ ảnh chụp worktree trước và sau lượt này. Một chat khác đã làm việc ở đây cùng lúc, nên danh sách này chỉ có các tệp mà chat này đã sửa bằng công cụ tệp của nó. Các thay đổi khác được liệt kê riêng."
+
+#. placeholder {0}: formatNumber(card.from_step)
+msgid "From step {0}"
+msgstr "Từ bước {0}"
 
 msgid "Front matter hidden. Switch to Markdown to edit it"
 msgstr "Front matter đang ẩn. Chuyển sang Markdown để sửa"
@@ -11034,6 +11130,9 @@ msgstr "Mức sử dụng rất cao"
 msgid "Higher"
 msgstr "Cao hơn"
 
+msgid "Higher is better."
+msgstr "Càng cao càng tốt."
+
 msgid "history"
 msgstr "lịch sử"
 
@@ -11534,6 +11633,9 @@ msgstr "trong kỳ này"
 
 msgid "In under a year, more than 145,000 developers across 180 countries have run {productName} and created over 1.85 million agent workspaces."
 msgstr "Chưa đầy một năm, hơn 145.000 nhà phát triển tại 180 quốc gia đã chạy {productName} và tạo hơn 1,85 triệu workspace agent."
+
+msgid "In validation set"
+msgstr "Có trong tập kiểm định"
 
 msgid "In your next chat"
 msgstr "Trong cuộc trò chuyện sau"
@@ -12435,6 +12537,12 @@ msgstr "Đã rời tổ chức"
 msgid "Left team"
 msgstr "Đã rời nhóm"
 
+msgid "Length"
+msgstr "Độ dài"
+
+msgid "Lengths are estimates. The tokenizer of your model can count differently."
+msgstr "Độ dài là ước tính. Tokenizer của mô hình có thể đếm khác."
+
 msgid "Less"
 msgstr "Ít"
 
@@ -13028,6 +13136,9 @@ msgstr "Tooltip chỉ hiện phím tắt khi di chuột lâu; kiểu chip của 
 msgid "Long-running commands, such as a dev server. Each workspace opens the default one when it starts."
 msgstr "Các lệnh chạy lâu dài, như dev server. Mỗi workspace mở terminal mặc định khi khởi động."
 
+msgid "Longest example in tokens"
+msgstr "Độ dài tối đa của ví dụ tính bằng token"
+
 msgid "Longest run (hours)"
 msgstr "Lượt chạy dài nhất (giờ)"
 
@@ -13067,6 +13178,9 @@ msgstr "Thấp hơn"
 
 msgid "Lower {metric}"
 msgstr "Giảm {metric}"
+
+msgid "Lower is better."
+msgstr "Càng thấp càng tốt."
 
 msgid "Machine resources"
 msgstr "Tài nguyên máy"
@@ -13268,6 +13382,9 @@ msgstr "Lệnh server MCP"
 
 msgid "MCP servers"
 msgstr "Server MCP"
+
+msgid "Mean"
+msgstr "Trung bình"
 
 msgid "Measured over the trailing 30 days"
 msgstr "Đo trong 30 ngày gần nhất"
@@ -14046,6 +14163,9 @@ msgstr "Mục mới"
 msgid "New section…"
 msgstr "Mục mới…"
 
+msgid "New seeds each"
+msgstr "Seed mới cho mỗi lượt"
+
 msgid "New session"
 msgstr "Phiên mới"
 
@@ -14146,6 +14266,9 @@ msgstr "Tab kế tiếp của thanh bên phải"
 msgid "Next run {0}"
 msgstr "Lần chạy tiếp theo {0}"
 
+msgid "Next runs"
+msgstr "Các lượt chạy tiếp theo"
+
 msgid "Next slide"
 msgstr "Slide kế tiếp"
 
@@ -14237,6 +14360,9 @@ msgstr "Chưa có agent nào"
 
 msgid "No agents yet."
 msgstr "Chưa có agent nào."
+
+msgid "No answers here."
+msgstr "Không có câu trả lời nào ở đây."
 
 msgid "No API keys yet."
 msgstr "Chưa có khóa API nào."
@@ -14408,6 +14534,9 @@ msgstr "Chưa có sự kiện nào"
 msgid "No examples found. Use JSON lines with a prompt and an expected answer."
 msgstr "Không tìm thấy ví dụ nào. Hãy dùng các dòng JSON có prompt và câu trả lời mong đợi."
 
+msgid "No examples match."
+msgstr "Không có ví dụ nào khớp."
+
 msgid "No experiments yet"
 msgstr "Chưa có thử nghiệm nào"
 
@@ -14428,6 +14557,9 @@ msgstr "Không có tệp nào thuộc loại được chấp nhận."
 
 msgid "No files match your search"
 msgstr "Không có tệp nào khớp với tìm kiếm của bạn"
+
+msgid "No finished run has a result to compare yet."
+msgstr "Chưa có lượt chạy nào đã xong có kết quả để so sánh."
 
 msgid "No fonts found."
 msgstr "Không tìm thấy font nào."
@@ -14669,6 +14801,9 @@ msgstr "Không có tiền tố"
 
 msgid "No priority"
 msgstr "Không ưu tiên"
+
+msgid "No progress was recorded for these steps."
+msgstr "Không có tiến độ nào được ghi cho các bước này."
 
 msgid "No project"
 msgstr "Không có dự án"
@@ -15035,6 +15170,9 @@ msgstr "Không có trong phiên bản này"
 
 msgid "Not passed to workspaces"
 msgstr "Không được truyền vào workspace"
+
+msgid "Not readable"
+msgstr "Không đọc được"
 
 msgid "Not receiving events yet: Microsoft Graph refused the notification subscriptions. Check the app's admin consent and protected API approval, then reconnect."
 msgstr "Chưa nhận được sự kiện: Microsoft Graph đã từ chối các đăng ký thông báo. Hãy kiểm tra phần cấp quyền quản trị và phê duyệt API bảo vệ của ứng dụng, rồi kết nối lại."
@@ -15587,6 +15725,9 @@ msgstr "Mở dạng khung bình luận"
 msgid "Open automation"
 msgstr "Mở tự động hóa"
 
+msgid "Open beside the chat"
+msgstr "Mở bên cạnh cuộc trò chuyện"
+
 msgid "Open billing"
 msgstr "Mở thanh toán"
 
@@ -15622,6 +15763,9 @@ msgstr "Mở bảng lệnh"
 
 msgid "Open comment on GitHub"
 msgstr "Mở bình luận trên GitHub"
+
+msgid "Open comparison"
+msgstr "Mở so sánh"
 
 msgid "Open DevTools"
 msgstr "Mở DevTools"
@@ -15977,6 +16121,9 @@ msgstr "mở tác vụ trong một workspace"
 
 msgid "Open the workspace in the app picked in the Open In menu (VS Code, Cursor, etc.)"
 msgstr "Mở workspace trong ứng dụng đã chọn ở menu \"Mở trong\" (VS Code, Cursor, v.v.)"
+
+msgid "Open this chat in a project to see its data."
+msgstr "Mở cuộc trò chuyện này trong một dự án để xem dữ liệu."
 
 msgid "Open this link?"
 msgstr "Mở liên kết này?"
@@ -18571,6 +18718,9 @@ msgstr "Đang mở lại…"
 msgid "reorder agents"
 msgstr "sắp xếp lại agent"
 
+msgid "Repeat"
+msgstr "Lặp lại"
+
 msgid "Replace"
 msgstr "Thay thế"
 
@@ -18734,6 +18884,9 @@ msgstr "Đặt lại về mặc định"
 
 msgid "Reset to defaults"
 msgstr "Đặt lại về mặc định"
+
+msgid "Reset to suggestion"
+msgstr "Đặt lại theo gợi ý"
 
 msgid "Reset worktree location"
 msgstr "Đặt lại vị trí worktree"
@@ -19003,6 +19156,9 @@ msgstr "Kết quả"
 
 msgid "Results"
 msgstr "Kết quả"
+
+msgid "Results by seed"
+msgstr "Kết quả theo seed"
 
 msgid "Results by setup"
 msgstr "Kết quả theo cấu hình"
@@ -19495,6 +19651,10 @@ msgstr "Các lượt chạy chờ đến khi có đủ dung lượng trống nà
 msgid "Runs while you sleep"
 msgstr "Chạy cả khi bạn ngủ"
 
+msgctxt "answer compared with before"
+msgid "Same"
+msgstr "Như cũ"
+
 msgid "Same as Switch Workspace"
 msgstr "Giống “Chuyển workspace”"
 
@@ -19790,6 +19950,9 @@ msgstr "Tìm trong tài liệu..."
 msgid "Search environments..."
 msgstr "Tìm environment..."
 
+msgid "Search examples"
+msgstr "Tìm ví dụ"
+
 msgid "Search failed"
 msgstr "Tìm kiếm không thành công"
 
@@ -20065,6 +20228,11 @@ msgstr "Seed"
 msgid "Seed {0}"
 msgstr "Seed {0}"
 
+#. placeholder {0}: formatNumber(seed)
+#. placeholder {1}: number(value)
+msgid "Seed {0}: {1}"
+msgstr "Seed {0}: {1}"
+
 msgid "Seeds"
 msgstr "Seed"
 
@@ -20190,6 +20358,9 @@ msgstr "Chọn khoảng..."
 msgid "Select repositories"
 msgstr "Chọn repository"
 
+msgid "Select rows to ask"
+msgstr "Chọn hàng để hỏi"
+
 msgid "Select run"
 msgstr "Chọn lần chạy"
 
@@ -20210,6 +20381,9 @@ msgstr "Chọn ít nhất hai lượt chạy trên máy này để so sánh."
 
 msgid "Select worktree location"
 msgstr "Chọn vị trí worktree"
+
+msgid "Select: {label}"
+msgstr "Chọn: {label}"
 
 msgid "Selected agent is not available on this host"
 msgstr "Agent đã chọn không khả dụng trên host này"
@@ -20558,6 +20732,10 @@ msgstr "Đã xong"
 msgid "Setup"
 msgstr "Thiết lập"
 
+msgctxt "training configuration"
+msgid "Setup"
+msgstr "Cấu hình"
+
 msgid "Setup scripts, once you convert conductor.json"
 msgstr "Script thiết lập, sau khi bạn chuyển đổi conductor.json"
 
@@ -20724,6 +20902,9 @@ msgstr "Hiện trình cài đặt của Apple"
 msgid "Show archived"
 msgstr "Hiện mục đã lưu trữ"
 
+msgid "Show as table"
+msgstr "Hiện dạng bảng"
+
 msgid "Show Borders"
 msgstr "Hiển thị đường viền"
 
@@ -20802,6 +20983,9 @@ msgstr "Hiện các dòng trước thay đổi bên dưới"
 msgid "Show link menu"
 msgstr "Hiện menu liên kết"
 
+msgid "Show long examples"
+msgstr "Hiện ví dụ dài"
+
 msgid "Show me the last 10 runs of my Linear triage automation"
 msgstr "Cho tôi xem 10 lần chạy gần nhất của tự động hóa phân loại Linear"
 
@@ -20864,6 +21048,9 @@ msgstr "Hiển thị payload kích hoạt"
 
 msgid "Show translation"
 msgstr "Xem bản dịch"
+
+msgid "Show what the agent wrote"
+msgstr "Hiện nội dung agent đã viết"
 
 msgid "Show workspace activity"
 msgstr "Hiện hoạt động của workspace"
@@ -21784,9 +21971,20 @@ msgstr "\"Điều hướng\" đưa tin nhắn vào lượt đang chạy. \"Vào 
 msgid "Steer the running turn; ⌘↩ to queue"
 msgstr "Điều hướng lượt đang chạy; ⌘↩ để vào hàng đợi"
 
+msgid "Step"
+msgstr "Bước"
+
+#. placeholder {0}: formatNumber(step)
+msgid "step {0}"
+msgstr "bước {0}"
+
 #. placeholder {0}: formatNumber(Number(payload[0]?.payload.step))
+#. placeholder {0}: formatNumber(step)
 msgid "Step {0}"
 msgstr "Bước {0}"
+
+msgid "Steps"
+msgstr "Các bước"
 
 msgid "Steps 3 and 4 repeat until the page is right."
 msgstr "Bước 3 và 4 lặp lại cho đến khi trang ổn."
@@ -22678,6 +22876,9 @@ msgstr "Không gian làm việc trên cloud chưa chạy. Hãy khởi động n�
 msgid "The cloud workspace should have started but didn't answer in time. The next run tries again."
 msgstr "Workspace cloud lẽ ra đã khởi động nhưng không phản hồi kịp. Lần chạy tiếp theo sẽ thử lại."
 
+msgid "The code changed after the earlier runs, so these results may not compare fairly."
+msgstr "Mã đã thay đổi sau các lượt chạy trước nên các kết quả này có thể không so sánh công bằng được."
+
 msgid "The commands Paradev runs to set up, run and archive this project's workspaces, from the repository's config.toml."
 msgstr "Các lệnh Paradev chạy để thiết lập, chạy và lưu trữ các workspace của dự án này, từ config.toml của repository."
 
@@ -23180,8 +23381,14 @@ msgstr "Các thư mục này vẫn còn tệp của bạn, nhưng chưa tự chu
 msgid "These ports are still in use"
 msgstr "Các cổng này vẫn đang được dùng"
 
+msgid "These runs are not on this machine."
+msgstr "Các lượt chạy này không có trên máy này."
+
 msgid "These runs used different data, so their results may not compare fairly."
 msgstr "Các lần chạy này dùng dữ liệu khác nhau nên kết quả có thể không so sánh công bằng được."
+
+msgid "These two runs have no answers to the same questions."
+msgstr "Hai lượt chạy này không có câu trả lời cho cùng câu hỏi."
 
 msgid "They run on the subscriptions and keys you already have."
 msgstr "Chúng chạy bằng gói đăng ký và khóa bạn đã có."
@@ -23756,6 +23963,9 @@ msgstr "Thời gian"
 msgid "Time to first workspace"
 msgstr "Thời gian đến workspace đầu tiên"
 
+msgid "Times come from the earlier runs"
+msgstr "Thời gian dựa trên các lượt chạy trước"
+
 msgid "Tinted"
 msgstr "Phủ màu"
 
@@ -23874,6 +24084,9 @@ msgstr "Mức dùng token"
 msgid "Tokens"
 msgstr "Token"
 
+msgid "Tokens (estimated)"
+msgstr "Token (ước tính)"
+
 msgid "Tokens are held by Paradev and attached to requests there. They are never written into your local agent config."
 msgstr "Paradev giữ các token và đính kèm chúng vào yêu cầu tại máy chủ. Chúng không bao giờ được ghi vào cấu hình tác nhân cục bộ của bạn."
 
@@ -23899,6 +24112,9 @@ msgstr "Quá sát để kết luận. <0>{0}</0> nhỉnh hơn một chút ({metr
 
 msgid "Too large to expand"
 msgstr "Quá lớn để mở rộng"
+
+msgid "Too long"
+msgstr "Quá dài"
 
 msgid "Too many dictations. Try again later."
 msgstr "Quá nhiều lượt đọc chính tả. Hãy thử lại sau."
@@ -23978,6 +24194,9 @@ msgstr "Tổng số phiên agent"
 msgid "Total automations"
 msgstr "Tổng số tự động hóa"
 
+msgid "Total compute time"
+msgstr "Tổng thời gian tính toán"
+
 msgid "Total cost"
 msgstr "Tổng chi phí"
 
@@ -24025,6 +24244,9 @@ msgstr "Số phút huấn luyện"
 
 msgid "Training now"
 msgstr "Đang huấn luyện"
+
+msgid "Training runs"
+msgstr "Các lượt huấn luyện"
 
 msgid "Training settings"
 msgstr "Cài đặt huấn luyện"
@@ -24423,6 +24645,14 @@ msgstr "Chưa thanh toán"
 
 msgid "Unpin"
 msgstr "Bỏ ghim"
+
+msgid "Unproven. Each setup needs 2 or more seeds to be sure."
+msgstr "Chưa chứng minh được. Mỗi cấu hình cần 2 seed trở lên để chắc chắn."
+
+#. placeholder {0}: best.name
+#. placeholder {1}: other.name
+msgid "Unproven. The results of {0} and {1} overlap."
+msgstr "Chưa chứng minh được. Kết quả của {0} và {1} chồng lấn."
 
 msgctxt "github release action"
 msgid "Unpublished"
@@ -25742,6 +25972,10 @@ msgstr "Worktree"
 
 msgid "Worktrees are removed from disk; workspaces on the project's checkout only close. Files in the checkout stay as they are."
 msgstr "Các worktree bị xóa khỏi ổ đĩa; các workspace trên checkout của dự án chỉ được đóng. Tệp trong checkout vẫn giữ nguyên."
+
+msgctxt "answer compared with before"
+msgid "Worse"
+msgstr "Kém hơn"
 
 msgid "Would you like to reassign it?"
 msgstr "Bạn có muốn gán lại không?"

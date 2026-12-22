@@ -19,9 +19,11 @@ import { chatDraftKey } from "../../utils/chatDraftKey";
 import { openChatHistory } from "../../utils/chatHistoryOpen";
 import { forkedChatPaneData } from "../../utils/forkedChatPaneData";
 import { hasComposerDraft } from "../ChatSession/components/Composer/hooks/useComposerDraft";
+import { AnvilCardPaneProvider } from "../ChatSession/providers/AnvilCardPaneProvider";
 import type { OpenDiff } from "../ChatSession/providers/ChatPaneActionsProvider";
 import { AcpChatPane } from "./components/AcpChatPane";
 import { AgentChatPane } from "./components/AgentChatPane";
+import { useOpenAnvilCard } from "./hooks/useOpenAnvilCard";
 import { useOpenChatLink } from "./hooks/useOpenChatLink";
 import { useOpenChatPage } from "./hooks/useOpenChatPage";
 import {
@@ -46,6 +48,8 @@ export function ChatPane({
 }) {
 	const data = ctx.pane.data as ChatPaneData;
 	const openPage = useOpenChatPage(ctx.store);
+	// ANVIL: cards open beside the chat
+	const openAnvilCard = useOpenAnvilCard(ctx.store);
 	const { hint, showHint } = useLinkClickHint();
 	const openLink = useOpenChatLink({
 		store: ctx.store,
@@ -144,7 +148,7 @@ export function ChatPane({
 	}
 
 	return (
-		<>
+		<AnvilCardPaneProvider value={openAnvilCard}>
 			<AcpChatPane
 				key={`${data.draftId ?? data.terminalId}:${data.agent?.id}`}
 				agent={data.agent}
@@ -295,6 +299,6 @@ export function ChatPane({
 				workspaceId={workspaceId}
 			/>
 			<LinkHoverHint hoverLabel={null} hoverPosition={null} clickHint={hint} />
-		</>
+		</AnvilCardPaneProvider>
 	);
 }

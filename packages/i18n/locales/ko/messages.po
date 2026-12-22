@@ -322,6 +322,10 @@ msgstr "{0, plural, one {워크스페이스 #개를 보관했습니다} other {�
 msgid "{0, plural, one {# workspace} other {# workspaces}}"
 msgstr "{0, plural, one {워크스페이스 #개} other {워크스페이스 #개}}"
 
+#. placeholder {0}: row.tokens
+msgid "{0, plural, one {About # token} other {About # tokens}}"
+msgstr "{0, plural, other {약 #토큰}}"
+
 #. placeholder {0}: targets.length
 msgid "{0, plural, one {Archived # automation} other {Archived # automations}}"
 msgstr "{0, plural, one {자동화 #개를 보관했습니다} other {자동화 #개를 보관했습니다}}"
@@ -376,6 +380,10 @@ msgstr "{0, plural, one {차이가 잘렸습니다 — 호스트에 #줄 더 있
 msgid "{0, plural, one {Failed to close # port} other {Failed to close # ports}}"
 msgstr "{0, plural, one {포트 #개를 닫지 못했습니다} other {포트 #개를 닫지 못했습니다}}"
 
+#. placeholder {0}: runs.length
+msgid "{0, plural, one {From # recorded run} other {From # recorded runs}}"
+msgstr "{0, plural, other {기록된 실행 #개 기준}}"
+
 #. placeholder {0}: pendingGroupDelete?.ids.length ?? 0
 msgid "{0, plural, one {Its # automation moves to No group. The automation itself is kept.} other {Its # automations move to No group. The automations themselves are kept.}}"
 msgstr "{0, plural, one {자동화 #개가 \"그룹 없음\"으로 이동합니다. 자동화 자체는 유지됩니다.} other {자동화 #개가 \"그룹 없음\"으로 이동합니다. 자동화 자체는 유지됩니다.}}"
@@ -421,6 +429,10 @@ msgstr "{0, plural, one {워크스페이스 #개 실행} other {워크스페이�
 #. placeholder {0}: lines.length - MAX_VISIBLE_LINES
 msgid "{0, plural, one {Show # more line} other {Show # more lines}}"
 msgstr "{0, plural, one {#줄 더 보기} other {#줄 더 보기}}"
+
+#. placeholder {0}: planned.length
+msgid "{0, plural, one {Start # run} other {Start # runs}}"
+msgstr "{0, plural, other {실행 #개 시작}}"
 
 #. placeholder {0}: move.chats.total - move.chats.ready
 msgid "{0, plural, one {This workspace moved. Its # chat stayed here.} other {This workspace moved. Its # chats stayed here.}}"
@@ -492,6 +504,10 @@ msgstr "{0} 차이로 뒤"
 #. placeholder {0}: workspace.name
 msgid "{0} branch"
 msgstr "{0} 분기"
+
+#. placeholder {0}: metricLabel(metric)
+msgid "{0} by seed"
+msgstr "시드별 {0}"
 
 #. placeholder {0}: formatCompactNumber(member.usage.byAgent[key] ?? 0)
 msgid "{0} calls"
@@ -604,10 +620,21 @@ msgstr "검사 {1}개 중 {0}개 실패"
 msgid "{0} of {1} checks running"
 msgstr "검사 {1}개 중 {0}개 실행 중"
 
+#. placeholder {0}: formatNumber(long)
+#. placeholder {1}: formatNumber(total)
+#. placeholder {2}: formatNumber(cutoff)
+msgid "{0} of {1} examples are longer than {2} tokens."
+msgstr "예시 {1}개 중 {0}개가 {2}토큰보다 깁니다."
+
 #. placeholder {0}: gb(resources.memoryUsedMb)
 #. placeholder {1}: gb(resources.memoryLimitMb)
 msgid "{0} of {1} GB"
 msgstr "{0} / {1} GB"
+
+#. placeholder {0}: formatNumber(done)
+#. placeholder {1}: formatNumber(runs.length)
+msgid "{0} of {1} runs completed"
+msgstr "실행 {1}개 중 {0}개 완료"
 
 #. placeholder {0}: issues.length
 msgid "{0} of {totalCount}"
@@ -692,6 +719,17 @@ msgstr "{0} 승리, {1}턴 만에"
 #. placeholder {1}: result.events.length
 msgid "{0} wins on damage after {1} turns"
 msgstr "{1}턴 종료, {0}이(가) 누적 데미지로 승리"
+
+#. placeholder {0}: formatNumber(first + 1)
+#. placeholder {1}: formatNumber(first + rows.length)
+#. placeholder {2}: formatNumber(matched)
+msgid "{0}–{1} of {2}"
+msgstr "{2}개 중 {0}–{1}"
+
+#. placeholder {0}: formatNumber(bin.from)
+#. placeholder {1}: formatNumber(bin.to)
+msgid "{0}–{1} tokens"
+msgstr "{0}–{1}토큰"
 
 #. placeholder {0}: check.name
 #. placeholder {1}: took ? `, ${took}` : ""
@@ -1619,6 +1657,9 @@ msgstr "{restarted, plural, other {에이전트 #개를 다시 시작했습니�
 msgid "{restoredCount, plural, one {Undid the changes to # file.} other {Undid the changes to # files.}}"
 msgstr "{restoredCount, plural, one {파일 #개의 변경을 취소했습니다.} other {파일 #개의 변경을 취소했습니다.}}"
 
+msgid "{runCount, plural, one {From # recorded run} other {From # recorded runs}}"
+msgstr "{runCount, plural, other {기록된 실행 #개 기준}}"
+
 msgid "{runningCount, plural, one {Restart # running agent} other {Restart # running agents}}"
 msgstr "{runningCount, plural, other {실행 중인 에이전트 #개 다시 시작}}"
 
@@ -1700,6 +1741,9 @@ msgstr "{toolName} 중단됨"
 
 msgid "{tools} aren't set up yet. You can set them up later in Settings."
 msgstr "{tools}이(가) 아직 설정되지 않았습니다. 나중에 설정에서 설정할 수 있습니다."
+
+msgid "{total, plural, one {# example} other {# examples}}"
+msgstr "{total, plural, other {예시 #개}}"
 
 msgid "{total, plural, one {The check passed} other {All # checks passed}}"
 msgstr "{total, plural, one {#개 검사를 모두 통과했습니다} other {#개 검사를 모두 통과했습니다}}"
@@ -2187,6 +2231,11 @@ msgstr "Aa"
 
 msgid "About"
 msgstr "회사 소개"
+
+#. placeholder {0}: formatNumber(row.tokens)
+#. placeholder {1}: formatNumber(row.tokens - query.maxTokens)
+msgid "About {0} tokens. The last {1} are cut off."
+msgstr "약 {0}토큰입니다. 마지막 {1}토큰은 잘립니다."
 
 msgid "About {displayName}"
 msgstr "{displayName}에 관하여"
@@ -3009,6 +3058,9 @@ msgstr "업그레이드 과정에서 모든 세션이 유지되었습니다."
 msgid "All sessions were closed and a fresh daemon is running."
 msgstr "모든 세션이 닫히고 새 데몬이 실행 중입니다."
 
+msgid "All steps"
+msgstr "모든 단계"
+
 msgid "All tasks"
 msgstr "모든 작업"
 
@@ -3620,6 +3672,17 @@ msgstr "멤버에게 이 채널에 추가해 달라고 요청하세요"
 msgid "Ask a model something, and compare your checkpoint with the model it came from."
 msgstr "모델에 질문하고 체크포인트를 원래 모델과 비교해 보세요."
 
+#. placeholder {0}: formatNumber(selected.size)
+msgid "Ask about {0} selected"
+msgstr "선택한 {0}개에 대해 질문"
+
+#. placeholder {0}: formatNumber(step)
+msgid "Ask about step {0}"
+msgstr "{0}단계에 대해 질문"
+
+msgid "Ask about this"
+msgstr "이 내용에 대해 질문"
+
 msgid "Ask agent"
 msgstr "에이전트에게 질문"
 
@@ -4091,8 +4154,17 @@ msgstr "{script} 중 최고"
 msgid "Best to worst"
 msgstr "최고에서 최저"
 
+msgctxt "answer compared with before"
+msgid "Better"
+msgstr "개선"
+
 msgid "Better is"
 msgstr "좋은 방향"
+
+#. placeholder {0}: best.name
+#. placeholder {1}: other.name
+msgid "Better. Every {0} seed beat every {1} seed."
+msgstr "더 좋습니다. {0}의 모든 시드가 {1}의 모든 시드를 이겼습니다."
 
 msgid "Beyond: F5 is not a near-term claim"
 msgstr "그 너머: F5는 단기 전망이 아닙니다"
@@ -4586,6 +4658,9 @@ msgstr "실행 취소할 수 없습니다: 이 턴의 스냅샷이 없습니다.
 msgid "Cancel"
 msgstr "취소"
 
+msgid "Cancel all"
+msgstr "모두 취소"
+
 msgid "Cancel download"
 msgstr "다운로드 취소"
 
@@ -4761,6 +4836,9 @@ msgstr "개인정보 보호 관련 설정 변경"
 
 msgid "Change-failure rate at or below the human-era baseline for two consecutive quarters."
 msgstr "변경 실패율이 두 분기 연속으로 사람이 하던 시절의 기준치 이하를 유지합니다."
+
+msgid "Changed answers"
+msgstr "달라진 답변"
 
 msgctxt "Paradev tool"
 msgid "Changed environment config"
@@ -5760,6 +5838,10 @@ msgstr "회사 이메일"
 
 msgid "Compare"
 msgstr "비교"
+
+#. placeholder {0}: best.name
+msgid "Compare {0} with"
+msgstr "{0}의 비교 대상"
 
 msgid "Compare my last two runs…"
 msgstr "최근 두 실행 비교…"
@@ -8523,6 +8605,9 @@ msgstr "완료 — 프리셋 바에서 쓰던 테두리 칩 스타일이 이제 
 msgid "Done (isShimmering=false)"
 msgstr "완료 (isShimmering=false)"
 
+msgid "Done in about"
+msgstr "예상 완료 시간"
+
 msgid "Download"
 msgstr "다운로드"
 
@@ -8935,6 +9020,9 @@ msgstr "이모지"
 msgid "Empty"
 msgstr "비어 있음"
 
+msgid "Empty answer"
+msgstr "빈 답변"
+
 msgid "Empty command"
 msgstr "빈 명령"
 
@@ -9277,6 +9365,7 @@ msgstr "워크스페이스 펼치기"
 msgid "Expected answer"
 msgstr "기대 답변"
 
+#. placeholder {0}: answer.expected
 #. placeholder {0}: entry.expected
 msgid "Expected: {0}"
 msgstr "예상: {0}"
@@ -10064,6 +10153,9 @@ msgstr "마지막 실행이 실패한 이유 알아보기"
 msgid "Find out why my last run failed…"
 msgstr "마지막 실행이 실패한 이유 알아보기…"
 
+msgid "Find similar training examples"
+msgstr "비슷한 학습 예시 찾기"
+
 msgid "Finder"
 msgstr "Finder"
 
@@ -10464,6 +10556,10 @@ msgstr "이 턴 전후의 worktree 스냅샷을 기준으로 합니다. 같은 �
 
 msgid "From snapshots of the worktree before and after this turn. Another chat worked here at the same time, so this list has only the files this chat edited with its file tools. Other changes are listed apart."
 msgstr "이 턴 전후의 worktree 스냅샷을 기준으로 합니다. 같은 시간에 다른 채팅이 여기서 작업했으므로, 이 목록에는 이 채팅이 파일 도구로 편집한 파일만 표시됩니다. 다른 변경은 따로 표시됩니다."
+
+#. placeholder {0}: formatNumber(card.from_step)
+msgid "From step {0}"
+msgstr "{0}단계부터"
 
 msgid "Front matter hidden. Switch to Markdown to edit it"
 msgstr "프런트매터 숨김. 편집하려면 Markdown으로 전환하세요"
@@ -11034,6 +11130,9 @@ msgstr "사용량 높음"
 msgid "Higher"
 msgstr "높을수록"
 
+msgid "Higher is better."
+msgstr "높을수록 좋습니다."
+
 msgid "history"
 msgstr "기록"
 
@@ -11534,6 +11633,9 @@ msgstr "이번 기간"
 
 msgid "In under a year, more than 145,000 developers across 180 countries have run {productName} and created over 1.85 million agent workspaces."
 msgstr "1년이 채 되지 않아 180개국의 145,000명 이상의 개발자가 {productName}에서 185만 개 이상의 에이전트 워크스페이스를 만들었습니다."
+
+msgid "In validation set"
+msgstr "검증 세트에 있음"
 
 msgid "In your next chat"
 msgstr "다음 채팅부터"
@@ -12435,6 +12537,12 @@ msgstr "조직에서 나갔습니다"
 msgid "Left team"
 msgstr "팀에서 나갔습니다"
 
+msgid "Length"
+msgstr "길이"
+
+msgid "Lengths are estimates. The tokenizer of your model can count differently."
+msgstr "길이는 추정값입니다. 모델의 토크나이저는 다르게 셀 수 있습니다."
+
 msgid "Less"
 msgstr "적음"
 
@@ -13028,6 +13136,9 @@ msgstr "오래 호버하면 단축키만 보여 주는 툴팁이며, 그 칩 스
 msgid "Long-running commands, such as a dev server. Each workspace opens the default one when it starts."
 msgstr "개발 서버처럼 계속 실행되는 명령입니다. 각 워크스페이스는 시작할 때 기본 터미널을 엽니다."
 
+msgid "Longest example in tokens"
+msgstr "예시의 최대 길이(토큰)"
+
 msgid "Longest run (hours)"
 msgstr "최대 실행 시간(시간)"
 
@@ -13067,6 +13178,9 @@ msgstr "낮을수록"
 
 msgid "Lower {metric}"
 msgstr "{metric} 낮추기"
+
+msgid "Lower is better."
+msgstr "낮을수록 좋습니다."
 
 msgid "Machine resources"
 msgstr "머신 리소스"
@@ -13268,6 +13382,9 @@ msgstr "MCP 서버 명령"
 
 msgid "MCP servers"
 msgstr "MCP 서버"
+
+msgid "Mean"
+msgstr "평균"
 
 msgid "Measured over the trailing 30 days"
 msgstr "최근 30일 기준"
@@ -14046,6 +14163,9 @@ msgstr "새 섹션"
 msgid "New section…"
 msgstr "새 섹션…"
 
+msgid "New seeds each"
+msgstr "각각의 새 시드 수"
+
 msgid "New session"
 msgstr "새 세션"
 
@@ -14146,6 +14266,9 @@ msgstr "오른쪽 사이드바 다음 탭"
 msgid "Next run {0}"
 msgstr "다음 실행 {0}"
 
+msgid "Next runs"
+msgstr "다음 실행"
+
 msgid "Next slide"
 msgstr "다음 슬라이드"
 
@@ -14237,6 +14360,9 @@ msgstr "아직 에이전트가 없습니다"
 
 msgid "No agents yet."
 msgstr "아직 에이전트가 없습니다."
+
+msgid "No answers here."
+msgstr "여기에는 답변이 없습니다."
 
 msgid "No API keys yet."
 msgstr "아직 API 키가 없습니다."
@@ -14408,6 +14534,9 @@ msgstr "아직 이벤트가 없습니다"
 msgid "No examples found. Use JSON lines with a prompt and an expected answer."
 msgstr "예시를 찾지 못했습니다. 프롬프트와 예상 답변이 있는 JSON 줄을 사용하세요."
 
+msgid "No examples match."
+msgstr "일치하는 예시가 없습니다."
+
 msgid "No experiments yet"
 msgstr "아직 실험이 없습니다"
 
@@ -14428,6 +14557,9 @@ msgstr "허용된 형식과 일치하는 파일이 없습니다."
 
 msgid "No files match your search"
 msgstr "검색과 일치하는 파일이 없습니다"
+
+msgid "No finished run has a result to compare yet."
+msgstr "비교할 결과가 있는 완료된 실행이 아직 없습니다."
 
 msgid "No fonts found."
 msgstr "글꼴을 찾을 수 없습니다."
@@ -14669,6 +14801,9 @@ msgstr "접두사 없음"
 
 msgid "No priority"
 msgstr "우선순위 없음"
+
+msgid "No progress was recorded for these steps."
+msgstr "이 단계에 기록된 진행 상황이 없습니다."
 
 msgid "No project"
 msgstr "프로젝트 없음"
@@ -15035,6 +15170,9 @@ msgstr "이 버전에는 없음"
 
 msgid "Not passed to workspaces"
 msgstr "워크스페이스에 전달되지 않음"
+
+msgid "Not readable"
+msgstr "읽을 수 없음"
 
 msgid "Not receiving events yet: Microsoft Graph refused the notification subscriptions. Check the app's admin consent and protected API approval, then reconnect."
 msgstr "아직 이벤트를 받지 못하고 있습니다. Microsoft Graph가 알림 구독을 거부했습니다. 앱의 관리자 동의와 보호된 API 승인을 확인한 뒤 다시 연결하세요."
@@ -15587,6 +15725,9 @@ msgstr "코멘트 패널으로 열기"
 msgid "Open automation"
 msgstr "자동화 열기"
 
+msgid "Open beside the chat"
+msgstr "채팅 옆에 열기"
+
 msgid "Open billing"
 msgstr "결제 열기"
 
@@ -15622,6 +15763,9 @@ msgstr "명령 팔레트 열기"
 
 msgid "Open comment on GitHub"
 msgstr "GitHub에서 코멘트 열기"
+
+msgid "Open comparison"
+msgstr "비교 열기"
 
 msgid "Open DevTools"
 msgstr "DevTools 열기"
@@ -15977,6 +16121,9 @@ msgstr "워크스페이스에서 작업을 열"
 
 msgid "Open the workspace in the app picked in the Open In menu (VS Code, Cursor, etc.)"
 msgstr "'다음에서 열기' 메뉴에서 선택한 앱(VS Code, Cursor 등)에서 워크스페이스를 엽니다"
+
+msgid "Open this chat in a project to see its data."
+msgstr "데이터를 보려면 프로젝트에서 이 채팅을 여세요."
 
 msgid "Open this link?"
 msgstr "이 링크를 열까요?"
@@ -18571,6 +18718,9 @@ msgstr "다시 여는 중…"
 msgid "reorder agents"
 msgstr "에이전트 순서를 변경할"
 
+msgid "Repeat"
+msgstr "반복할 실행"
+
 msgid "Replace"
 msgstr "바꾸기"
 
@@ -18734,6 +18884,9 @@ msgstr "기본값으로 재설정"
 
 msgid "Reset to defaults"
 msgstr "기본값으로 초기화"
+
+msgid "Reset to suggestion"
+msgstr "제안대로 되돌리기"
 
 msgid "Reset worktree location"
 msgstr "worktree 위치 초기화"
@@ -19003,6 +19156,9 @@ msgstr "결과"
 
 msgid "Results"
 msgstr "결과"
+
+msgid "Results by seed"
+msgstr "시드별 결과"
 
 msgid "Results by setup"
 msgstr "설정별 결과"
@@ -19495,6 +19651,10 @@ msgstr "체크포인트가 디스크를 가득 채우지 않도록 이만큼 공
 msgid "Runs while you sleep"
 msgstr "잠든 사이에도 실행"
 
+msgctxt "answer compared with before"
+msgid "Same"
+msgstr "동일"
+
 msgid "Same as Switch Workspace"
 msgstr "‘워크스페이스 전환’과(와) 동일"
 
@@ -19790,6 +19950,9 @@ msgstr "문서 검색..."
 msgid "Search environments..."
 msgstr "환경 검색..."
 
+msgid "Search examples"
+msgstr "예시 검색"
+
 msgid "Search failed"
 msgstr "검색하지 못했습니다"
 
@@ -20065,6 +20228,11 @@ msgstr "시드"
 msgid "Seed {0}"
 msgstr "시드 {0}"
 
+#. placeholder {0}: formatNumber(seed)
+#. placeholder {1}: number(value)
+msgid "Seed {0}: {1}"
+msgstr "시드 {0}: {1}"
+
 msgid "Seeds"
 msgstr "시드"
 
@@ -20190,6 +20358,9 @@ msgstr "범위 선택..."
 msgid "Select repositories"
 msgstr "리포지토리 선택"
 
+msgid "Select rows to ask"
+msgstr "질문할 행 선택"
+
 msgid "Select run"
 msgstr "실행 선택"
 
@@ -20210,6 +20381,9 @@ msgstr "비교하려면 이 컴퓨터의 실행을 두 개 이상 선택하세�
 
 msgid "Select worktree location"
 msgstr "worktree 위치 선택"
+
+msgid "Select: {label}"
+msgstr "선택: {label}"
 
 msgid "Selected agent is not available on this host"
 msgstr "선택한 에이전트를 이 호스트에서 사용할 수 없습니다"
@@ -20558,6 +20732,10 @@ msgstr "완료됨"
 msgid "Setup"
 msgstr "설정"
 
+msgctxt "training configuration"
+msgid "Setup"
+msgstr "설정"
+
 msgid "Setup scripts, once you convert conductor.json"
 msgstr "설정 스크립트 (conductor.json 변환 후)"
 
@@ -20724,6 +20902,9 @@ msgstr "Apple 설치 프로그램 보기"
 msgid "Show archived"
 msgstr "보관된 항목 표시"
 
+msgid "Show as table"
+msgstr "표로 보기"
+
 msgid "Show Borders"
 msgstr "테두리 표시"
 
@@ -20802,6 +20983,9 @@ msgstr "변경 앞부분의 줄을 아래에 표시"
 msgid "Show link menu"
 msgstr "링크 메뉴 표시"
 
+msgid "Show long examples"
+msgstr "긴 예시 보기"
+
 msgid "Show me the last 10 runs of my Linear triage automation"
 msgstr "내 Linear 분류 자동화의 최근 실행 10건을 보여 줘"
 
@@ -20864,6 +21048,9 @@ msgstr "트리거 페이로드 표시"
 
 msgid "Show translation"
 msgstr "번역 보기"
+
+msgid "Show what the agent wrote"
+msgstr "에이전트가 쓴 내용 보기"
 
 msgid "Show workspace activity"
 msgstr "워크스페이스 활동 표시"
@@ -21784,9 +21971,20 @@ msgstr "'방향 전환'은 후속 메시지를 진행 중인 턴에 보냅니다
 msgid "Steer the running turn; ⌘↩ to queue"
 msgstr "진행 중인 턴 방향 전환; ⌘↩로 대기열에 추가"
 
+msgid "Step"
+msgstr "단계"
+
+#. placeholder {0}: formatNumber(step)
+msgid "step {0}"
+msgstr "{0}단계"
+
 #. placeholder {0}: formatNumber(Number(payload[0]?.payload.step))
+#. placeholder {0}: formatNumber(step)
 msgid "Step {0}"
 msgstr "{0}단계"
+
+msgid "Steps"
+msgstr "단계"
 
 msgid "Steps 3 and 4 repeat until the page is right."
 msgstr "페이지가 완성될 때까지 3단계와 4단계를 반복합니다."
@@ -22678,6 +22876,9 @@ msgstr "클라우드 워크스페이스가 실행 중이 아닙니다. 시작한
 msgid "The cloud workspace should have started but didn't answer in time. The next run tries again."
 msgstr "클라우드 워크스페이스가 시작되었어야 하지만 제시간에 응답하지 않았습니다. 다음 실행에서 다시 시도합니다."
 
+msgid "The code changed after the earlier runs, so these results may not compare fairly."
+msgstr "이전 실행 이후 코드가 바뀌었으므로 이 결과를 공정하게 비교하기 어려울 수 있습니다."
+
 msgid "The commands Paradev runs to set up, run and archive this project's workspaces, from the repository's config.toml."
 msgstr "Paradev가 이 프로젝트의 워크스페이스를 설정, 실행, 보관할 때 실행하는 명령어(리포지토리의 config.toml)."
 
@@ -23180,8 +23381,14 @@ msgstr "이 폴더들에는 아직 파일이 있지만 새 Paradev로 자동으�
 msgid "These ports are still in use"
 msgstr "이 포트들은 아직 사용 중입니다"
 
+msgid "These runs are not on this machine."
+msgstr "이 실행들은 이 컴퓨터에 없습니다."
+
 msgid "These runs used different data, so their results may not compare fairly."
 msgstr "이 실행들은 서로 다른 데이터를 사용했으므로 결과를 공정하게 비교하기 어려울 수 있습니다."
+
+msgid "These two runs have no answers to the same questions."
+msgstr "두 실행에는 같은 질문에 대한 답변이 없습니다."
 
 msgid "They run on the subscriptions and keys you already have."
 msgstr "이미 가지고 있는 구독과 키로 실행됩니다."
@@ -23756,6 +23963,9 @@ msgstr "시간"
 msgid "Time to first workspace"
 msgstr "첫 워크스페이스까지 걸린 시간"
 
+msgid "Times come from the earlier runs"
+msgstr "시간은 이전 실행을 기준으로 합니다"
+
 msgid "Tinted"
 msgstr "색조"
 
@@ -23874,6 +24084,9 @@ msgstr "토큰 사용량"
 msgid "Tokens"
 msgstr "토큰"
 
+msgid "Tokens (estimated)"
+msgstr "토큰(추정)"
+
 msgid "Tokens are held by Paradev and attached to requests there. They are never written into your local agent config."
 msgstr "토큰은 Paradev가 보관하며 서버에서 요청에 첨부됩니다. 로컬 에이전트 설정에는 기록되지 않습니다."
 
@@ -23899,6 +24112,9 @@ msgstr "차이가 작아 판단할 수 없습니다. <0>{0}</0>이(가) 조금 �
 
 msgid "Too large to expand"
 msgstr "너무 커서 펼칠 수 없음"
+
+msgid "Too long"
+msgstr "너무 김"
 
 msgid "Too many dictations. Try again later."
 msgstr "받아쓰기 요청이 너무 많습니다. 나중에 다시 시도하세요."
@@ -23978,6 +24194,9 @@ msgstr "전체 에이전트 세션"
 msgid "Total automations"
 msgstr "전체 자동화"
 
+msgid "Total compute time"
+msgstr "총 연산 시간"
+
 msgid "Total cost"
 msgstr "총 비용"
 
@@ -24025,6 +24244,9 @@ msgstr "학습 시간(분)"
 
 msgid "Training now"
 msgstr "학습 중"
+
+msgid "Training runs"
+msgstr "학습 실행"
 
 msgid "Training settings"
 msgstr "학습 설정"
@@ -24423,6 +24645,14 @@ msgstr "미결제"
 
 msgid "Unpin"
 msgstr "고정 해제"
+
+msgid "Unproven. Each setup needs 2 or more seeds to be sure."
+msgstr "입증되지 않았습니다. 확실히 하려면 각 설정에 시드가 2개 이상 필요합니다."
+
+#. placeholder {0}: best.name
+#. placeholder {1}: other.name
+msgid "Unproven. The results of {0} and {1} overlap."
+msgstr "입증되지 않았습니다. {0} 및 {1}의 결과가 겹칩니다."
 
 msgctxt "github release action"
 msgid "Unpublished"
@@ -25742,6 +25972,10 @@ msgstr "worktree"
 
 msgid "Worktrees are removed from disk; workspaces on the project's checkout only close. Files in the checkout stay as they are."
 msgstr "worktree는 디스크에서 제거되며, 프로젝트 체크아웃에 있는 워크스페이스는 닫히기만 합니다. 체크아웃의 파일은 그대로 유지됩니다."
+
+msgctxt "answer compared with before"
+msgid "Worse"
+msgstr "악화"
 
 msgid "Would you like to reassign it?"
 msgstr "다시 지정할까요?"

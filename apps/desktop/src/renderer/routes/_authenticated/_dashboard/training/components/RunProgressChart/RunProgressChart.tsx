@@ -32,6 +32,7 @@ import {
 	metricLabel,
 } from "../../utils/runMetrics";
 import { CurveEndPoint } from "./components/CurveEndPoint";
+import { RUN_COLORS as COLORS } from "./constants";
 
 interface RunProgressChartProps {
 	series: { name: string; samples: RunMetricSample[] }[];
@@ -41,14 +42,6 @@ interface RunProgressChartProps {
 }
 
 const REDRAW_MS = 400;
-
-const COLORS = [
-	"var(--link)",
-	"var(--chart-2)",
-	"var(--chart-3)",
-	"var(--chart-4)",
-	"var(--chart-5)",
-];
 
 export function RunProgressChart({
 	series,

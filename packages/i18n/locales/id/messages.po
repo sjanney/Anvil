@@ -322,6 +322,10 @@ msgstr "{0, plural, one {# workspace diarsipkan} other {# workspace diarsipkan}}
 msgid "{0, plural, one {# workspace} other {# workspaces}}"
 msgstr "{0, plural, one {# workspace} other {# workspace}}"
 
+#. placeholder {0}: row.tokens
+msgid "{0, plural, one {About # token} other {About # tokens}}"
+msgstr "{0, plural, other {Sekitar # token}}"
+
 #. placeholder {0}: targets.length
 msgid "{0, plural, one {Archived # automation} other {Archived # automations}}"
 msgstr "{0, plural, one {# otomatisasi diarsipkan} other {# otomatisasi diarsipkan}}"
@@ -376,6 +380,10 @@ msgstr "{0, plural, one {Diff dipotong — # baris lagi ada di host} other {Diff
 msgid "{0, plural, one {Failed to close # port} other {Failed to close # ports}}"
 msgstr "{0, plural, one {Gagal menutup # port} other {Gagal menutup # port}}"
 
+#. placeholder {0}: runs.length
+msgid "{0, plural, one {From # recorded run} other {From # recorded runs}}"
+msgstr "{0, plural, other {Dari # proses yang tercatat}}"
+
 #. placeholder {0}: pendingGroupDelete?.ids.length ?? 0
 msgid "{0, plural, one {Its # automation moves to No group. The automation itself is kept.} other {Its # automations move to No group. The automations themselves are kept.}}"
 msgstr "{0, plural, one {# otomatisasinya pindah ke Tanpa grup. Otomatisasinya tetap ada.} other {# otomatisasinya pindah ke Tanpa grup. Otomatisasinya tetap ada.}}"
@@ -421,6 +429,10 @@ msgstr "{0, plural, one {Jalankan # Workspace} other {Jalankan # Workspace}}"
 #. placeholder {0}: lines.length - MAX_VISIBLE_LINES
 msgid "{0, plural, one {Show # more line} other {Show # more lines}}"
 msgstr "{0, plural, one {Tampilkan # baris lagi} other {Tampilkan # baris lagi}}"
+
+#. placeholder {0}: planned.length
+msgid "{0, plural, one {Start # run} other {Start # runs}}"
+msgstr "{0, plural, other {Mulai # proses}}"
 
 #. placeholder {0}: move.chats.total - move.chats.ready
 msgid "{0, plural, one {This workspace moved. Its # chat stayed here.} other {This workspace moved. Its # chats stayed here.}}"
@@ -492,6 +504,10 @@ msgstr "{0} di belakang Anda"
 #. placeholder {0}: workspace.name
 msgid "{0} branch"
 msgstr "cabang {0}"
+
+#. placeholder {0}: metricLabel(metric)
+msgid "{0} by seed"
+msgstr "{0} per seed"
 
 #. placeholder {0}: formatCompactNumber(member.usage.byAgent[key] ?? 0)
 msgid "{0} calls"
@@ -604,10 +620,21 @@ msgstr "{0} dari {1} check gagal"
 msgid "{0} of {1} checks running"
 msgstr "{0} dari {1} check berjalan"
 
+#. placeholder {0}: formatNumber(long)
+#. placeholder {1}: formatNumber(total)
+#. placeholder {2}: formatNumber(cutoff)
+msgid "{0} of {1} examples are longer than {2} tokens."
+msgstr "{0} dari {1} contoh lebih panjang dari {2} token."
+
 #. placeholder {0}: gb(resources.memoryUsedMb)
 #. placeholder {1}: gb(resources.memoryLimitMb)
 msgid "{0} of {1} GB"
 msgstr "{0} dari {1} GB"
+
+#. placeholder {0}: formatNumber(done)
+#. placeholder {1}: formatNumber(runs.length)
+msgid "{0} of {1} runs completed"
+msgstr "{0} dari {1} proses selesai"
 
 #. placeholder {0}: issues.length
 msgid "{0} of {totalCount}"
@@ -692,6 +719,17 @@ msgstr "{0} menang dalam {1} giliran"
 #. placeholder {1}: result.events.length
 msgid "{0} wins on damage after {1} turns"
 msgstr "{0} menang berdasarkan kerusakan setelah {1} giliran"
+
+#. placeholder {0}: formatNumber(first + 1)
+#. placeholder {1}: formatNumber(first + rows.length)
+#. placeholder {2}: formatNumber(matched)
+msgid "{0}–{1} of {2}"
+msgstr "{0}–{1} dari {2}"
+
+#. placeholder {0}: formatNumber(bin.from)
+#. placeholder {1}: formatNumber(bin.to)
+msgid "{0}–{1} tokens"
+msgstr "{0}–{1} token"
 
 #. placeholder {0}: check.name
 #. placeholder {1}: took ? `, ${took}` : ""
@@ -1619,6 +1657,9 @@ msgstr "{restarted, plural, other {# agen dimulai ulang.}}"
 msgid "{restoredCount, plural, one {Undid the changes to # file.} other {Undid the changes to # files.}}"
 msgstr "{restoredCount, plural, one {Perubahan pada # file dibatalkan.} other {Perubahan pada # file dibatalkan.}}"
 
+msgid "{runCount, plural, one {From # recorded run} other {From # recorded runs}}"
+msgstr "{runCount, plural, other {Dari # proses yang tercatat}}"
+
 msgid "{runningCount, plural, one {Restart # running agent} other {Restart # running agents}}"
 msgstr "{runningCount, plural, other {Mulai ulang # agen yang berjalan}}"
 
@@ -1700,6 +1741,9 @@ msgstr "{toolName} dihentikan"
 
 msgid "{tools} aren't set up yet. You can set them up later in Settings."
 msgstr "{tools} belum diatur. Anda bisa mengaturnya nanti di Pengaturan."
+
+msgid "{total, plural, one {# example} other {# examples}}"
+msgstr "{total, plural, other {# contoh}}"
 
 msgid "{total, plural, one {The check passed} other {All # checks passed}}"
 msgstr "{total, plural, one {Semua # check lulus} other {Semua # check lulus}}"
@@ -2187,6 +2231,11 @@ msgstr "Aa"
 
 msgid "About"
 msgstr "Tentang"
+
+#. placeholder {0}: formatNumber(row.tokens)
+#. placeholder {1}: formatNumber(row.tokens - query.maxTokens)
+msgid "About {0} tokens. The last {1} are cut off."
+msgstr "Sekitar {0} token. {1} token terakhir dipotong."
 
 msgid "About {displayName}"
 msgstr "Tentang {displayName}"
@@ -3009,6 +3058,9 @@ msgstr "Semua sesi dipertahankan sepanjang upgrade."
 msgid "All sessions were closed and a fresh daemon is running."
 msgstr "Semua sesi ditutup dan daemon baru sedang berjalan."
 
+msgid "All steps"
+msgstr "Semua langkah"
+
 msgid "All tasks"
 msgstr "Semua tugas"
 
@@ -3620,6 +3672,17 @@ msgstr "Minta anggota untuk menambahkan Anda ke kanal ini"
 msgid "Ask a model something, and compare your checkpoint with the model it came from."
 msgstr "Tanyakan sesuatu kepada model, lalu bandingkan titik pemeriksaan Anda dengan model asalnya."
 
+#. placeholder {0}: formatNumber(selected.size)
+msgid "Ask about {0} selected"
+msgstr "Tanyakan {0} yang dipilih"
+
+#. placeholder {0}: formatNumber(step)
+msgid "Ask about step {0}"
+msgstr "Tanyakan langkah {0}"
+
+msgid "Ask about this"
+msgstr "Tanyakan ini"
+
 msgid "Ask agent"
 msgstr "Tanya agen"
 
@@ -4091,8 +4154,17 @@ msgstr "Terbaik dari {script}"
 msgid "Best to worst"
 msgstr "Terbaik hingga terburuk"
 
+msgctxt "answer compared with before"
+msgid "Better"
+msgstr "Lebih baik"
+
 msgid "Better is"
 msgstr "Lebih baik jika"
+
+#. placeholder {0}: best.name
+#. placeholder {1}: other.name
+msgid "Better. Every {0} seed beat every {1} seed."
+msgstr "Lebih baik. Setiap seed {0} mengalahkan setiap seed {1}."
 
 msgid "Beyond: F5 is not a near-term claim"
 msgstr "Di luar itu: F5 bukan klaim jangka dekat"
@@ -4586,6 +4658,9 @@ msgstr "Tidak bisa dibatalkan: snapshot giliran ini hilang."
 msgid "Cancel"
 msgstr "Batal"
 
+msgid "Cancel all"
+msgstr "Batalkan semua"
+
 msgid "Cancel download"
 msgstr "Batalkan unduhan"
 
@@ -4761,6 +4836,9 @@ msgstr "Mengubah setelan terkait privasi"
 
 msgid "Change-failure rate at or below the human-era baseline for two consecutive quarters."
 msgstr "Tingkat kegagalan perubahan sama atau di bawah baseline era manusia selama dua kuartal berturut-turut."
+
+msgid "Changed answers"
+msgstr "Jawaban yang berubah"
 
 msgctxt "Paradev tool"
 msgid "Changed environment config"
@@ -5760,6 +5838,10 @@ msgstr "Email perusahaan"
 
 msgid "Compare"
 msgstr "Bandingkan"
+
+#. placeholder {0}: best.name
+msgid "Compare {0} with"
+msgstr "Bandingkan {0} dengan"
 
 msgid "Compare my last two runs…"
 msgstr "Bandingkan dua proses terakhir saya…"
@@ -8523,6 +8605,9 @@ msgstr "Selesai — gaya chip bergaris yang dipakai presets bar kini menjadi baw
 msgid "Done (isShimmering=false)"
 msgstr "Selesai (isShimmering=false)"
 
+msgid "Done in about"
+msgstr "Selesai dalam sekitar"
+
 msgid "Download"
 msgstr "Unduh"
 
@@ -8935,6 +9020,9 @@ msgstr "Emoji"
 msgid "Empty"
 msgstr "Kosong"
 
+msgid "Empty answer"
+msgstr "Jawaban kosong"
+
 msgid "Empty command"
 msgstr "Perintah kosong"
 
@@ -9277,6 +9365,7 @@ msgstr "Bentangkan workspace"
 msgid "Expected answer"
 msgstr "Jawaban yang diharapkan"
 
+#. placeholder {0}: answer.expected
 #. placeholder {0}: entry.expected
 msgid "Expected: {0}"
 msgstr "Diharapkan: {0}"
@@ -10064,6 +10153,9 @@ msgstr "Cari tahu mengapa proses terakhir saya gagal"
 msgid "Find out why my last run failed…"
 msgstr "Cari tahu mengapa proses terakhir saya gagal…"
 
+msgid "Find similar training examples"
+msgstr "Cari contoh pelatihan yang mirip"
+
 msgid "Finder"
 msgstr "Finder"
 
@@ -10464,6 +10556,10 @@ msgstr "Dari snapshot worktree sebelum dan sesudah giliran ini. Chat lain bekerj
 
 msgid "From snapshots of the worktree before and after this turn. Another chat worked here at the same time, so this list has only the files this chat edited with its file tools. Other changes are listed apart."
 msgstr "Dari snapshot worktree sebelum dan sesudah giliran ini. Chat lain bekerja di sini pada saat yang sama, jadi daftar ini hanya berisi file yang diedit chat ini dengan alat filenya. Perubahan lain dicantumkan terpisah."
+
+#. placeholder {0}: formatNumber(card.from_step)
+msgid "From step {0}"
+msgstr "Dari langkah {0}"
 
 msgid "Front matter hidden. Switch to Markdown to edit it"
 msgstr "Front matter disembunyikan. Beralih ke Markdown untuk mengeditnya"
@@ -11034,6 +11130,9 @@ msgstr "Penggunaan tinggi"
 msgid "Higher"
 msgstr "Lebih tinggi"
 
+msgid "Higher is better."
+msgstr "Makin tinggi makin baik."
+
 msgid "history"
 msgstr "riwayat"
 
@@ -11534,6 +11633,9 @@ msgstr "pada periode ini"
 
 msgid "In under a year, more than 145,000 developers across 180 countries have run {productName} and created over 1.85 million agent workspaces."
 msgstr "Dalam waktu kurang dari setahun, lebih dari 145.000 developer di 180 negara telah menjalankan {productName} dan membuat lebih dari 1,85 juta workspace agen."
+
+msgid "In validation set"
+msgstr "Ada di set validasi"
 
 msgid "In your next chat"
 msgstr "Di chat berikutnya"
@@ -12435,6 +12537,12 @@ msgstr "Sudah keluar dari organisasi"
 msgid "Left team"
 msgstr "Sudah keluar dari tim"
 
+msgid "Length"
+msgstr "Panjang"
+
+msgid "Lengths are estimates. The tokenizer of your model can count differently."
+msgstr "Panjang ini perkiraan. Tokenizer model Anda bisa menghitung secara berbeda."
+
 msgid "Less"
 msgstr "Lebih sedikit"
 
@@ -13028,6 +13136,9 @@ msgstr "Tooltip khusus pintasan saat hover lama; gaya chip-nya kini menjadi bawa
 msgid "Long-running commands, such as a dev server. Each workspace opens the default one when it starts."
 msgstr "Perintah yang berjalan lama, seperti dev server. Setiap workspace membuka terminal bawaan saat dimulai."
 
+msgid "Longest example in tokens"
+msgstr "Panjang maksimum contoh dalam token"
+
 msgid "Longest run (hours)"
 msgstr "Proses terlama (jam)"
 
@@ -13067,6 +13178,9 @@ msgstr "Lebih rendah"
 
 msgid "Lower {metric}"
 msgstr "Turunkan {metric}"
+
+msgid "Lower is better."
+msgstr "Makin rendah makin baik."
 
 msgid "Machine resources"
 msgstr "Sumber daya mesin"
@@ -13268,6 +13382,9 @@ msgstr "Perintah server MCP"
 
 msgid "MCP servers"
 msgstr "Server MCP"
+
+msgid "Mean"
+msgstr "Rata-rata"
 
 msgid "Measured over the trailing 30 days"
 msgstr "Diukur selama 30 hari terakhir"
@@ -14046,6 +14163,9 @@ msgstr "Bagian baru"
 msgid "New section…"
 msgstr "Bagian baru…"
 
+msgid "New seeds each"
+msgstr "Seed baru untuk tiap proses"
+
 msgid "New session"
 msgstr "Sesi baru"
 
@@ -14146,6 +14266,9 @@ msgstr "Tab Sidebar Kanan Berikutnya"
 msgid "Next run {0}"
 msgstr "Run berikutnya {0}"
 
+msgid "Next runs"
+msgstr "Proses berikutnya"
+
 msgid "Next slide"
 msgstr "Slide berikutnya"
 
@@ -14237,6 +14360,9 @@ msgstr "Belum ada agen"
 
 msgid "No agents yet."
 msgstr "Belum ada agen."
+
+msgid "No answers here."
+msgstr "Tidak ada jawaban di sini."
 
 msgid "No API keys yet."
 msgstr "Belum ada kunci API."
@@ -14408,6 +14534,9 @@ msgstr "Belum ada peristiwa"
 msgid "No examples found. Use JSON lines with a prompt and an expected answer."
 msgstr "Tidak ada contoh yang ditemukan. Gunakan baris JSON dengan prompt dan jawaban yang diharapkan."
 
+msgid "No examples match."
+msgstr "Tidak ada contoh yang cocok."
+
 msgid "No experiments yet"
 msgstr "Belum ada eksperimen"
 
@@ -14428,6 +14557,9 @@ msgstr "Tidak ada file yang cocok dengan tipe yang diterima."
 
 msgid "No files match your search"
 msgstr "Tidak ada file yang cocok dengan pencarian Anda"
+
+msgid "No finished run has a result to compare yet."
+msgstr "Belum ada proses selesai dengan hasil untuk dibandingkan."
 
 msgid "No fonts found."
 msgstr "Font tidak ditemukan."
@@ -14669,6 +14801,9 @@ msgstr "Tanpa prefix"
 
 msgid "No priority"
 msgstr "Tanpa prioritas"
+
+msgid "No progress was recorded for these steps."
+msgstr "Tidak ada progres yang tercatat untuk langkah ini."
 
 msgid "No project"
 msgstr "Tanpa proyek"
@@ -15035,6 +15170,9 @@ msgstr "Tidak ada di versi ini"
 
 msgid "Not passed to workspaces"
 msgstr "Tidak diteruskan ke workspace"
+
+msgid "Not readable"
+msgstr "Tidak terbaca"
 
 msgid "Not receiving events yet: Microsoft Graph refused the notification subscriptions. Check the app's admin consent and protected API approval, then reconnect."
 msgstr "Belum menerima event: Microsoft Graph menolak langganan notifikasi. Periksa persetujuan admin aplikasi dan persetujuan protected API, lalu hubungkan ulang."
@@ -15587,6 +15725,9 @@ msgstr "Buka sebagai panel komentar"
 msgid "Open automation"
 msgstr "Buka otomatisasi"
 
+msgid "Open beside the chat"
+msgstr "Buka di samping chat"
+
 msgid "Open billing"
 msgstr "Buka penagihan"
 
@@ -15622,6 +15763,9 @@ msgstr "Buka Command Palette"
 
 msgid "Open comment on GitHub"
 msgstr "Buka komentar di GitHub"
+
+msgid "Open comparison"
+msgstr "Buka perbandingan"
 
 msgid "Open DevTools"
 msgstr "Buka DevTools"
@@ -15977,6 +16121,9 @@ msgstr "membuka tugas di workspace"
 
 msgid "Open the workspace in the app picked in the Open In menu (VS Code, Cursor, etc.)"
 msgstr "Buka workspace di aplikasi yang dipilih di menu \"Buka di\" (VS Code, Cursor, dll.)"
+
+msgid "Open this chat in a project to see its data."
+msgstr "Buka chat ini di sebuah proyek untuk melihat datanya."
 
 msgid "Open this link?"
 msgstr "Buka tautan ini?"
@@ -18571,6 +18718,9 @@ msgstr "Membuka kembali…"
 msgid "reorder agents"
 msgstr "mengurutkan ulang agen"
 
+msgid "Repeat"
+msgstr "Ulangi"
+
 msgid "Replace"
 msgstr "Ganti"
 
@@ -18734,6 +18884,9 @@ msgstr "Reset ke bawaan"
 
 msgid "Reset to defaults"
 msgstr "Reset ke setelan bawaan"
+
+msgid "Reset to suggestion"
+msgstr "Kembalikan ke saran"
 
 msgid "Reset worktree location"
 msgstr "Reset lokasi worktree"
@@ -19003,6 +19156,9 @@ msgstr "Hasil"
 
 msgid "Results"
 msgstr "Hasil"
+
+msgid "Results by seed"
+msgstr "Hasil per seed"
 
 msgid "Results by setup"
 msgstr "Hasil per konfigurasi"
@@ -19495,6 +19651,10 @@ msgstr "Proses menunggu hingga ruang ini kosong, agar titik pemeriksaan tidak me
 msgid "Runs while you sleep"
 msgstr "Berjalan saat Anda tidur"
 
+msgctxt "answer compared with before"
+msgid "Same"
+msgstr "Sama"
+
 msgid "Same as Switch Workspace"
 msgstr "Sama seperti “Ganti workspace”"
 
@@ -19790,6 +19950,9 @@ msgstr "Cari dokumentasi..."
 msgid "Search environments..."
 msgstr "Cari environment..."
 
+msgid "Search examples"
+msgstr "Cari contoh"
+
 msgid "Search failed"
 msgstr "Pencarian gagal"
 
@@ -20065,6 +20228,11 @@ msgstr "Seed"
 msgid "Seed {0}"
 msgstr "Seed {0}"
 
+#. placeholder {0}: formatNumber(seed)
+#. placeholder {1}: number(value)
+msgid "Seed {0}: {1}"
+msgstr "Seed {0}: {1}"
+
 msgid "Seeds"
 msgstr "Seed"
 
@@ -20190,6 +20358,9 @@ msgstr "Pilih rentang..."
 msgid "Select repositories"
 msgstr "Pilih repositori"
 
+msgid "Select rows to ask"
+msgstr "Pilih baris untuk ditanyakan"
+
 msgid "Select run"
 msgstr "Pilih run"
 
@@ -20210,6 +20381,9 @@ msgstr "Pilih minimal dua proses di komputer ini untuk dibandingkan."
 
 msgid "Select worktree location"
 msgstr "Pilih lokasi worktree"
+
+msgid "Select: {label}"
+msgstr "Pilih: {label}"
 
 msgid "Selected agent is not available on this host"
 msgstr "Agen yang dipilih tidak tersedia di host ini"
@@ -20558,6 +20732,10 @@ msgstr "Selesai"
 msgid "Setup"
 msgstr "Setup"
 
+msgctxt "training configuration"
+msgid "Setup"
+msgstr "Konfigurasi"
+
 msgid "Setup scripts, once you convert conductor.json"
 msgstr "Skrip setup, setelah Anda mengonversi conductor.json"
 
@@ -20724,6 +20902,9 @@ msgstr "Tampilkan penginstal Apple"
 msgid "Show archived"
 msgstr "Tampilkan yang diarsipkan"
 
+msgid "Show as table"
+msgstr "Tampilkan sebagai tabel"
+
 msgid "Show Borders"
 msgstr "Tampilkan Batas"
 
@@ -20802,6 +20983,9 @@ msgstr "Tampilkan baris sebelum perubahan di bawah"
 msgid "Show link menu"
 msgstr "Tampilkan menu tautan"
 
+msgid "Show long examples"
+msgstr "Tampilkan contoh panjang"
+
 msgid "Show me the last 10 runs of my Linear triage automation"
 msgstr "Tunjukkan 10 run terakhir otomatisasi triase Linear saya"
 
@@ -20864,6 +21048,9 @@ msgstr "Tampilkan payload pemicu"
 
 msgid "Show translation"
 msgstr "Tampilkan terjemahan"
+
+msgid "Show what the agent wrote"
+msgstr "Tampilkan yang ditulis agen"
 
 msgid "Show workspace activity"
 msgstr "Tampilkan aktivitas workspace"
@@ -21784,9 +21971,20 @@ msgstr "\"Arahkan\" mengirim pesan lanjutan ke giliran yang sedang berjalan. \"A
 msgid "Steer the running turn; ⌘↩ to queue"
 msgstr "Arahkan giliran yang berjalan; ⌘↩ untuk mengantrekan"
 
+msgid "Step"
+msgstr "Langkah"
+
+#. placeholder {0}: formatNumber(step)
+msgid "step {0}"
+msgstr "langkah {0}"
+
 #. placeholder {0}: formatNumber(Number(payload[0]?.payload.step))
+#. placeholder {0}: formatNumber(step)
 msgid "Step {0}"
 msgstr "Langkah {0}"
+
+msgid "Steps"
+msgstr "Langkah"
 
 msgid "Steps 3 and 4 repeat until the page is right."
 msgstr "Langkah 3 dan 4 diulang sampai halamannya pas."
@@ -22678,6 +22876,9 @@ msgstr "Workspace cloud tidak berjalan. Jalankan, lalu coba lagi."
 msgid "The cloud workspace should have started but didn't answer in time. The next run tries again."
 msgstr "Workspace cloud seharusnya sudah berjalan, tetapi tidak merespons tepat waktu. Run berikutnya akan mencoba lagi."
 
+msgid "The code changed after the earlier runs, so these results may not compare fairly."
+msgstr "Kode berubah setelah proses sebelumnya, jadi hasil ini mungkin tidak sebanding."
+
 msgid "The commands Paradev runs to set up, run and archive this project's workspaces, from the repository's config.toml."
 msgstr "Perintah yang dijalankan Paradev untuk menyiapkan, menjalankan, dan mengarsipkan workspace proyek ini, dari config.toml repositori."
 
@@ -23180,8 +23381,14 @@ msgstr "Folder ini masih berisi file Anda, tetapi tidak otomatis dipindahkan ke 
 msgid "These ports are still in use"
 msgstr "Port ini masih dipakai"
 
+msgid "These runs are not on this machine."
+msgstr "Proses ini tidak ada di mesin ini."
+
 msgid "These runs used different data, so their results may not compare fairly."
 msgstr "Proses ini memakai data yang berbeda, jadi hasilnya mungkin tidak sebanding."
+
+msgid "These two runs have no answers to the same questions."
+msgstr "Kedua proses ini tidak punya jawaban untuk pertanyaan yang sama."
 
 msgid "They run on the subscriptions and keys you already have."
 msgstr "Agen berjalan dengan langganan dan kunci yang sudah Anda miliki."
@@ -23756,6 +23963,9 @@ msgstr "Waktu"
 msgid "Time to first workspace"
 msgstr "Waktu ke workspace pertama"
 
+msgid "Times come from the earlier runs"
+msgstr "Waktu berasal dari proses sebelumnya"
+
 msgid "Tinted"
 msgstr "Berwarna"
 
@@ -23874,6 +24084,9 @@ msgstr "Penggunaan token"
 msgid "Tokens"
 msgstr "Token"
 
+msgid "Tokens (estimated)"
+msgstr "Token (perkiraan)"
+
 msgid "Tokens are held by Paradev and attached to requests there. They are never written into your local agent config."
 msgstr "Token disimpan oleh Paradev dan dilampirkan ke permintaan di sana. Token tidak pernah ditulis ke konfigurasi agen lokal Anda."
 
@@ -23899,6 +24112,9 @@ msgstr "Terlalu tipis untuk diputuskan. <0>{0}</0> sedikit unggul ({metric} {1})
 
 msgid "Too large to expand"
 msgstr "Terlalu besar untuk diperluas"
+
+msgid "Too long"
+msgstr "Terlalu panjang"
 
 msgid "Too many dictations. Try again later."
 msgstr "Terlalu banyak dikte. Coba lagi nanti."
@@ -23978,6 +24194,9 @@ msgstr "Total sesi agen"
 msgid "Total automations"
 msgstr "Total otomatisasi"
 
+msgid "Total compute time"
+msgstr "Total waktu komputasi"
+
 msgid "Total cost"
 msgstr "Total biaya"
 
@@ -24025,6 +24244,9 @@ msgstr "Menit pelatihan"
 
 msgid "Training now"
 msgstr "Sedang dilatih"
+
+msgid "Training runs"
+msgstr "Proses pelatihan"
 
 msgid "Training settings"
 msgstr "Pengaturan pelatihan"
@@ -24423,6 +24645,14 @@ msgstr "Belum dibayar"
 
 msgid "Unpin"
 msgstr "Lepas sematan"
+
+msgid "Unproven. Each setup needs 2 or more seeds to be sure."
+msgstr "Belum terbukti. Setiap konfigurasi butuh 2 seed atau lebih agar pasti."
+
+#. placeholder {0}: best.name
+#. placeholder {1}: other.name
+msgid "Unproven. The results of {0} and {1} overlap."
+msgstr "Belum terbukti. Hasil {0} dan {1} tumpang tindih."
 
 msgctxt "github release action"
 msgid "Unpublished"
@@ -25742,6 +25972,10 @@ msgstr "Worktree"
 
 msgid "Worktrees are removed from disk; workspaces on the project's checkout only close. Files in the checkout stay as they are."
 msgstr "Worktree dihapus dari disk; workspace di checkout proyek hanya ditutup. File di checkout tetap seperti semula."
+
+msgctxt "answer compared with before"
+msgid "Worse"
+msgstr "Lebih buruk"
 
 msgid "Would you like to reassign it?"
 msgstr "Ingin menetapkannya ulang?"

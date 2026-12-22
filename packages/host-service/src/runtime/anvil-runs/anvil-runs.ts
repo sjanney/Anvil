@@ -31,6 +31,7 @@ import {
 	isNull,
 	sql,
 } from "drizzle-orm";
+import type { z } from "zod";
 import {
 	anvilRunProposals,
 	anvilTrainingRuns,
@@ -47,6 +48,7 @@ import {
 	readRunProgress,
 } from "./artifacts";
 import { pythonVersion, readTrainingCompute } from "./compute";
+import { type datasetFileInput, readDatasetFile } from "./dataset-file";
 import {
 	AnvilExperiments,
 	assertExperimentAccepts,
@@ -327,16 +329,32 @@ export class AnvilRuns {
 		{
 			seed,
 			name,
+			args,
 			exact = false,
+			newId = randomUUID(),
 			...links
-		}: RunLinks & { seed?: number; name?: string; exact?: boolean } = {},
+		}: RunLinks & {
+			seed?: number;
+			name?: string;
+			args?: string[];
+			exact?: boolean;
+			/** A second call with the same ID returns the run of the first call. */
+			newId?: string;
+		} = {},
 	) {
+		const started = this.find(newId);
+		if (started)
+			return {
+				run: started,
+				differences: { code: null, packages: null, data: null },
+			};
 		await this.recording.get(id);
 		const original = this.require(id);
 		const spec: RunSpec = {
 			...original.spec,
 			...(seed !== undefined && { seed }),
 			...(name && { name }),
+			...(args && { args }),
 		};
 		const { cwd, workspaceId } = this.checkout(original);
 		const options = this.inherit(original, links);
@@ -346,12 +364,10 @@ export class AnvilRuns {
 		const recorded = original.provenance;
 		const differences = await findDifferences(spec, recorded ?? {}, cwd);
 		if (!exact) {
-			const run = await this.launch(
-				original.projectId,
-				workspaceId,
-				spec,
-				options,
-			);
+			const run = await this.launch(original.projectId, workspaceId, spec, {
+				...options,
+				id: newId,
+			});
 			return { run, differences };
 		}
 		if (!recorded?.snapshot)
@@ -359,7 +375,6 @@ export class AnvilRuns {
 				"PRECONDITION_FAILED",
 				"Anvil has no code snapshot for this run. Run it again with the current code.",
 			);
-		const newId = randomUUID();
 		await extractSnapshot(cwd, recorded.snapshot, join(this.outputRoot, newId));
 		const run = this.enqueue(original.projectId, spec, newId, {
 			...options,
@@ -941,6 +956,28 @@ export class AnvilRuns {
 				),
 			)
 			.get()?.path;
+	}
+
+	datasetFile({ workspaceId, ...query }: z.output<typeof datasetFileInput>) {
+		const workspace = this.db
+			.select({
+				path: workspaces.worktreePath,
+				projectId: workspaces.projectId,
+			})
+			.from(workspaces)
+			.where(and(eq(workspaces.id, workspaceId), isNull(workspaces.archivedAt)))
+			.get();
+		if (!workspace)
+			throw new TrainingError(
+				"NOT_FOUND",
+				"The workspace is unavailable on this host.",
+			);
+		const project =
+			workspace.projectId && this.projectPath(workspace.projectId);
+		return readDatasetFile(
+			[workspace.path, ...(project ? [project] : [])],
+			query,
+		);
 	}
 
 	async provenance(

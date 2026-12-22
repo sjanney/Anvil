@@ -48,4 +48,4 @@ For speed, keep the hardware, input length, output length, and concurrency the s
 
 ## Report
 
-Lead with the recommendation: keep, reject, or not proven. Then give a small table with the setup, seeds, mean, range, and baseline. Name the checkpoint, the mistakes it still makes, and the next test that would change your mind. Save the result with `run_note`.
+Lead with the recommendation: keep, reject, or not proven. In an Anvil chat, show the evidence with a `compare`, `seeds` or `answers` card from the `anvil-show-cards` skill. Elsewhere, give a small table with the setup, seeds, mean, range, and baseline. Name the checkpoint, the mistakes it still makes, and the next test that would change your mind. Save the result with `run_note`.

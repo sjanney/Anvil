@@ -1,0 +1,1 @@
+export { CompareCardView } from "./CompareCardView";

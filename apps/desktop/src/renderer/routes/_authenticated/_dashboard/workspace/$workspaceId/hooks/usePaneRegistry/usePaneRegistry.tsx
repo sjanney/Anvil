@@ -1,3 +1,4 @@
+import { parseChatCard } from "@anvil/core";
 import { Trans, useLingui } from "@lingui/react/macro";
 import { errorMessage } from "@superset/i18n/errors";
 import type {
@@ -12,6 +13,7 @@ import { cn } from "@superset/ui/utils";
 import { workspaceTrpc } from "@superset/workspace-client";
 import { useQueryClient } from "@tanstack/react-query";
 import {
+	ChartLine,
 	Circle,
 	Files,
 	FileText,
@@ -61,6 +63,8 @@ import {
 	useSharedFileDocument,
 } from "../../state/fileDocumentStore";
 import {
+	ANVIL_CARD_PANE_KIND,
+	type AnvilCardPaneData,
 	type BrowserPaneData,
 	type ChatPaneData,
 	type CommentPaneData,
@@ -91,6 +95,7 @@ import { useAgentSessionLauncher } from "../useAgentSessionLauncher";
 import type { OpenReviewDiff } from "../useReviewCommentNavigation";
 import type { TerminalLauncher } from "../useTerminalLauncher";
 import { AgentTerminalPane } from "./components/AgentTerminalPane";
+import { AnvilCardPane } from "./components/AnvilCardPane";
 import { BrowserPane, BrowserPaneToolbar } from "./components/BrowserPane";
 import { ChangesListPane } from "./components/ChangesListPane";
 import { ChatPane } from "./components/ChatPane";
@@ -1097,6 +1102,20 @@ export function usePaneRegistry({
 								);
 								if (!focused) focusOrAddTerminalPane(store, terminalId);
 							}}
+						/>
+					),
+				},
+				// ANVIL: a card from a chat
+				[ANVIL_CARD_PANE_KIND]: {
+					getIcon: () => <ChartLine className="size-3.5" />,
+					getTitle: (pane) =>
+						parseChatCard((pane.data as AnvilCardPaneData).source)?.title ??
+						t({ message: "Card" }),
+					renderPane: (ctx: RendererContext<PaneViewerData>) => (
+						<AnvilCardPane
+							data={ctx.pane.data as AnvilCardPaneData}
+							store={ctx.store}
+							workspaceId={workspaceId}
 						/>
 					),
 				},

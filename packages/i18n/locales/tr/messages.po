@@ -322,6 +322,10 @@ msgstr "{0, plural, one {# çalışma alanı arşivlendi} other {# çalışma al
 msgid "{0, plural, one {# workspace} other {# workspaces}}"
 msgstr "{0, plural, one {# çalışma alanı} other {# çalışma alanı}}"
 
+#. placeholder {0}: row.tokens
+msgid "{0, plural, one {About # token} other {About # tokens}}"
+msgstr "{0, plural, one {Yaklaşık # token} other {Yaklaşık # token}}"
+
 #. placeholder {0}: targets.length
 msgid "{0, plural, one {Archived # automation} other {Archived # automations}}"
 msgstr "{0, plural, one {# otomasyon arşivlendi} other {# otomasyon arşivlendi}}"
@@ -376,6 +380,10 @@ msgstr "{0, plural, one {Fark kısaltıldı — host'ta # satır daha var} other
 msgid "{0, plural, one {Failed to close # port} other {Failed to close # ports}}"
 msgstr "{0, plural, one {# port kapatılamadı} other {# port kapatılamadı}}"
 
+#. placeholder {0}: runs.length
+msgid "{0, plural, one {From # recorded run} other {From # recorded runs}}"
+msgstr "{0, plural, one {Kaydedilen # çalıştırmadan} other {Kaydedilen # çalıştırmadan}}"
+
 #. placeholder {0}: pendingGroupDelete?.ids.length ?? 0
 msgid "{0, plural, one {Its # automation moves to No group. The automation itself is kept.} other {Its # automations move to No group. The automations themselves are kept.}}"
 msgstr "{0, plural, one {İçindeki # otomasyon \"Grup yok\" bölümüne taşınır. Otomasyonun kendisi korunur.} other {İçindeki # otomasyon \"Grup yok\" bölümüne taşınır. Otomasyonların kendisi korunur.}}"
@@ -421,6 +429,10 @@ msgstr "{0, plural, one {# çalışma alanı çalıştır} other {# çalışma a
 #. placeholder {0}: lines.length - MAX_VISIBLE_LINES
 msgid "{0, plural, one {Show # more line} other {Show # more lines}}"
 msgstr "{0, plural, one {# satır daha göster} other {# satır daha göster}}"
+
+#. placeholder {0}: planned.length
+msgid "{0, plural, one {Start # run} other {Start # runs}}"
+msgstr "{0, plural, one {# çalıştırmayı başlat} other {# çalıştırmayı başlat}}"
 
 #. placeholder {0}: move.chats.total - move.chats.ready
 msgid "{0, plural, one {This workspace moved. Its # chat stayed here.} other {This workspace moved. Its # chats stayed here.}}"
@@ -492,6 +504,10 @@ msgstr "{0} arkanızda"
 #. placeholder {0}: workspace.name
 msgid "{0} branch"
 msgstr "{0} dalı"
+
+#. placeholder {0}: metricLabel(metric)
+msgid "{0} by seed"
+msgstr "Tohuma göre {0}"
 
 #. placeholder {0}: formatCompactNumber(member.usage.byAgent[key] ?? 0)
 msgid "{0} calls"
@@ -604,10 +620,21 @@ msgstr "{1} kontrolden {0} tanesi başarısız oldu"
 msgid "{0} of {1} checks running"
 msgstr "{1} kontrolden {0} tanesi çalışıyor"
 
+#. placeholder {0}: formatNumber(long)
+#. placeholder {1}: formatNumber(total)
+#. placeholder {2}: formatNumber(cutoff)
+msgid "{0} of {1} examples are longer than {2} tokens."
+msgstr "{1} örnekten {0} tanesi {2} tokenden uzun."
+
 #. placeholder {0}: gb(resources.memoryUsedMb)
 #. placeholder {1}: gb(resources.memoryLimitMb)
 msgid "{0} of {1} GB"
 msgstr "{0} / {1} GB"
+
+#. placeholder {0}: formatNumber(done)
+#. placeholder {1}: formatNumber(runs.length)
+msgid "{0} of {1} runs completed"
+msgstr "{1} çalıştırmadan {0} tanesi tamamlandı"
 
 #. placeholder {0}: issues.length
 msgid "{0} of {totalCount}"
@@ -692,6 +719,17 @@ msgstr "{0}, {1} turda kazanıyor"
 #. placeholder {1}: result.events.length
 msgid "{0} wins on damage after {1} turns"
 msgstr "{1} turun ardından {0} hasar üstünlüğüyle kazanıyor"
+
+#. placeholder {0}: formatNumber(first + 1)
+#. placeholder {1}: formatNumber(first + rows.length)
+#. placeholder {2}: formatNumber(matched)
+msgid "{0}–{1} of {2}"
+msgstr "{0}–{1} / {2}"
+
+#. placeholder {0}: formatNumber(bin.from)
+#. placeholder {1}: formatNumber(bin.to)
+msgid "{0}–{1} tokens"
+msgstr "{0}–{1} token"
 
 #. placeholder {0}: check.name
 #. placeholder {1}: took ? `, ${took}` : ""
@@ -1619,6 +1657,9 @@ msgstr "{restarted, plural, one {# ajan yeniden başlatıldı.} other {# ajan ye
 msgid "{restoredCount, plural, one {Undid the changes to # file.} other {Undid the changes to # files.}}"
 msgstr "{restoredCount, plural, one {# dosyadaki değişiklikler geri alındı.} other {# dosyadaki değişiklikler geri alındı.}}"
 
+msgid "{runCount, plural, one {From # recorded run} other {From # recorded runs}}"
+msgstr "{runCount, plural, one {Kaydedilen # çalıştırmadan} other {Kaydedilen # çalıştırmadan}}"
+
 msgid "{runningCount, plural, one {Restart # running agent} other {Restart # running agents}}"
 msgstr "{runningCount, plural, one {Çalışan # ajanı yeniden başlat} other {Çalışan # ajanı yeniden başlat}}"
 
@@ -1700,6 +1741,9 @@ msgstr "{toolName} kesildi"
 
 msgid "{tools} aren't set up yet. You can set them up later in Settings."
 msgstr "{tools} henüz ayarlanmadı. Bunları daha sonra Ayarlar'dan ayarlayabilirsiniz."
+
+msgid "{total, plural, one {# example} other {# examples}}"
+msgstr "{total, plural, one {# örnek} other {# örnek}}"
 
 msgid "{total, plural, one {The check passed} other {All # checks passed}}"
 msgstr "{total, plural, one {# kontrolün tümü geçti} other {# kontrolün tümü geçti}}"
@@ -2187,6 +2231,11 @@ msgstr "Aa"
 
 msgid "About"
 msgstr "Hakkımızda"
+
+#. placeholder {0}: formatNumber(row.tokens)
+#. placeholder {1}: formatNumber(row.tokens - query.maxTokens)
+msgid "About {0} tokens. The last {1} are cut off."
+msgstr "Yaklaşık {0} token. Son {1} token kesilir."
 
 msgid "About {displayName}"
 msgstr "{displayName} Hakkında"
@@ -3009,6 +3058,9 @@ msgstr "Yükseltme boyunca tüm oturumlar korundu."
 msgid "All sessions were closed and a fresh daemon is running."
 msgstr "Tüm oturumlar kapatıldı ve yeni bir daemon çalışıyor."
 
+msgid "All steps"
+msgstr "Tüm adımlar"
+
 msgid "All tasks"
 msgstr "Tüm görevler"
 
@@ -3620,6 +3672,17 @@ msgstr "Bir üyeden sizi bu kanala eklemesini isteyin"
 msgid "Ask a model something, and compare your checkpoint with the model it came from."
 msgstr "Bir modele soru sor ve kontrol noktanı türetildiği modelle karşılaştır."
 
+#. placeholder {0}: formatNumber(selected.size)
+msgid "Ask about {0} selected"
+msgstr "Seçilen {0} öğeyi sor"
+
+#. placeholder {0}: formatNumber(step)
+msgid "Ask about step {0}"
+msgstr "Adım {0} hakkında sor"
+
+msgid "Ask about this"
+msgstr "Bunun hakkında sor"
+
 msgid "Ask agent"
 msgstr "Ajana sor"
 
@@ -4091,8 +4154,17 @@ msgstr "{script} için en iyi"
 msgid "Best to worst"
 msgstr "En iyiden en kötüye"
 
+msgctxt "answer compared with before"
+msgid "Better"
+msgstr "Daha iyi"
+
 msgid "Better is"
 msgstr "Daha iyi olan"
+
+#. placeholder {0}: best.name
+#. placeholder {1}: other.name
+msgid "Better. Every {0} seed beat every {1} seed."
+msgstr "Daha iyi. {0} için her tohum, {1} için her tohumu geçti."
 
 msgid "Beyond: F5 is not a near-term claim"
 msgstr "Ötesi: F5 yakın vadeli bir iddia değil"
@@ -4586,6 +4658,9 @@ msgstr "Geri alınamıyor: bu turun anlık görüntüleri eksik."
 msgid "Cancel"
 msgstr "İptal"
 
+msgid "Cancel all"
+msgstr "Tümünü iptal et"
+
 msgid "Cancel download"
 msgstr "İndirmeyi iptal et"
 
@@ -4761,6 +4836,9 @@ msgstr "Gizlilikle ilgili ayarlarınızı değiştirme"
 
 msgid "Change-failure rate at or below the human-era baseline for two consecutive quarters."
 msgstr "Değişiklik hata oranı, iki ardışık çeyrek boyunca insan dönemi taban çizgisinde veya altında kalır."
+
+msgid "Changed answers"
+msgstr "Değişen yanıtlar"
 
 msgctxt "Paradev tool"
 msgid "Changed environment config"
@@ -5760,6 +5838,10 @@ msgstr "Şirket e-postası"
 
 msgid "Compare"
 msgstr "Karşılaştır"
+
+#. placeholder {0}: best.name
+msgid "Compare {0} with"
+msgstr "{0} ile karşılaştır"
 
 msgid "Compare my last two runs…"
 msgstr "Son iki çalıştırmamı karşılaştır…"
@@ -8523,6 +8605,9 @@ msgstr "Tamam — hazır ayarlar çubuğunun kullandığı çerçeveli çip stil
 msgid "Done (isShimmering=false)"
 msgstr "Bitti (isShimmering=false)"
 
+msgid "Done in about"
+msgstr "Tahmini bitiş süresi"
+
 msgid "Download"
 msgstr "İndir"
 
@@ -8935,6 +9020,9 @@ msgstr "Emoji"
 msgid "Empty"
 msgstr "Boş"
 
+msgid "Empty answer"
+msgstr "Boş yanıt"
+
 msgid "Empty command"
 msgstr "Boş komut"
 
@@ -9277,6 +9365,7 @@ msgstr "Çalışma alanını genişlet"
 msgid "Expected answer"
 msgstr "Beklenen yanıt"
 
+#. placeholder {0}: answer.expected
 #. placeholder {0}: entry.expected
 msgid "Expected: {0}"
 msgstr "Beklenen: {0}"
@@ -10064,6 +10153,9 @@ msgstr "Son çalıştırmamın neden başarısız olduğunu bul"
 msgid "Find out why my last run failed…"
 msgstr "Son çalıştırmamın neden başarısız olduğunu bul…"
 
+msgid "Find similar training examples"
+msgstr "Benzer eğitim örneklerini bul"
+
 msgid "Finder"
 msgstr "Finder"
 
@@ -10464,6 +10556,10 @@ msgstr "Bu turdan önceki ve sonraki worktree anlık görüntülerinden alındı
 
 msgid "From snapshots of the worktree before and after this turn. Another chat worked here at the same time, so this list has only the files this chat edited with its file tools. Other changes are listed apart."
 msgstr "Bu turdan önceki ve sonraki worktree anlık görüntülerinden alındı. Aynı anda burada başka bir sohbet çalıştı, bu yüzden bu liste yalnızca bu sohbetin dosya araçlarıyla düzenlediği dosyaları içerir. Diğer değişiklikler ayrı listelenir."
+
+#. placeholder {0}: formatNumber(card.from_step)
+msgid "From step {0}"
+msgstr "Adım {0} ve sonrası"
 
 msgid "Front matter hidden. Switch to Markdown to edit it"
 msgstr "Front matter gizli. Düzenlemek için Markdown'a geçin"
@@ -11034,6 +11130,9 @@ msgstr "Yüksek kullanım"
 msgid "Higher"
 msgstr "Daha yüksek"
 
+msgid "Higher is better."
+msgstr "Yüksek olması daha iyidir."
+
 msgid "history"
 msgstr "geçmiş"
 
@@ -11534,6 +11633,9 @@ msgstr "bu dönemde"
 
 msgid "In under a year, more than 145,000 developers across 180 countries have run {productName} and created over 1.85 million agent workspaces."
 msgstr "Bir yıldan kısa sürede 180 ülkeden 145.000'den fazla geliştirici {productName}'i çalıştırdı ve 1,85 milyondan fazla ajan çalışma alanı oluşturdu."
+
+msgid "In validation set"
+msgstr "Doğrulama kümesinde"
 
 msgid "In your next chat"
 msgstr "Sonraki sohbetinizde"
@@ -12435,6 +12537,12 @@ msgstr "Kuruluştan ayrılındı"
 msgid "Left team"
 msgstr "Takımdan ayrılındı"
 
+msgid "Length"
+msgstr "Uzunluk"
+
+msgid "Lengths are estimates. The tokenizer of your model can count differently."
+msgstr "Uzunluklar tahminidir. Modelinin tokenizer’ı farklı sayabilir."
+
 msgid "Less"
 msgstr "Az"
 
@@ -13028,6 +13136,9 @@ msgstr "Uzun bekletmede yalnızca kısayol gösteren tooltip; çip stili artık 
 msgid "Long-running commands, such as a dev server. Each workspace opens the default one when it starts."
 msgstr "Geliştirme sunucusu gibi uzun süre çalışan komutlar. Her çalışma alanı başlarken varsayılan terminali açar."
 
+msgid "Longest example in tokens"
+msgstr "Token cinsinden en uzun örnek"
+
 msgid "Longest run (hours)"
 msgstr "En uzun çalıştırma (saat)"
 
@@ -13067,6 +13178,9 @@ msgstr "Daha düşük"
 
 msgid "Lower {metric}"
 msgstr "{metric} değerini düşür"
+
+msgid "Lower is better."
+msgstr "Düşük olması daha iyidir."
 
 msgid "Machine resources"
 msgstr "Makine kaynakları"
@@ -13268,6 +13382,9 @@ msgstr "MCP sunucusu komutları"
 
 msgid "MCP servers"
 msgstr "MCP sunucuları"
+
+msgid "Mean"
+msgstr "Ortalama"
 
 msgid "Measured over the trailing 30 days"
 msgstr "Son 30 gün üzerinden ölçülür"
@@ -14046,6 +14163,9 @@ msgstr "Yeni bölüm"
 msgid "New section…"
 msgstr "Yeni bölüm…"
 
+msgid "New seeds each"
+msgstr "Her biri için yeni tohum"
+
 msgid "New session"
 msgstr "Yeni oturum"
 
@@ -14146,6 +14266,9 @@ msgstr "Sağ kenar çubuğunda sonraki sekme"
 msgid "Next run {0}"
 msgstr "Sonraki çalıştırma {0}"
 
+msgid "Next runs"
+msgstr "Sonraki çalıştırmalar"
+
 msgid "Next slide"
 msgstr "Sonraki slayt"
 
@@ -14237,6 +14360,9 @@ msgstr "Henüz ajan yok"
 
 msgid "No agents yet."
 msgstr "Henüz ajan yok."
+
+msgid "No answers here."
+msgstr "Burada yanıt yok."
 
 msgid "No API keys yet."
 msgstr "Henüz API anahtarı yok."
@@ -14408,6 +14534,9 @@ msgstr "Henüz olay yok"
 msgid "No examples found. Use JSON lines with a prompt and an expected answer."
 msgstr "Örnek bulunamadı. İstem ve beklenen yanıt içeren JSON satırları kullan."
 
+msgid "No examples match."
+msgstr "Eşleşen örnek yok."
+
 msgid "No experiments yet"
 msgstr "Henüz deney yok"
 
@@ -14428,6 +14557,9 @@ msgstr "Hiçbir dosya kabul edilen türlerle eşleşmiyor."
 
 msgid "No files match your search"
 msgstr "Aramanızla eşleşen dosya yok"
+
+msgid "No finished run has a result to compare yet."
+msgstr "Henüz karşılaştırılacak sonucu olan tamamlanmış çalıştırma yok."
 
 msgid "No fonts found."
 msgstr "Yazı tipi bulunamadı."
@@ -14669,6 +14801,9 @@ msgstr "Ön ek yok"
 
 msgid "No priority"
 msgstr "Öncelik yok"
+
+msgid "No progress was recorded for these steps."
+msgstr "Bu adımlar için ilerleme kaydedilmedi."
 
 msgid "No project"
 msgstr "Proje yok"
@@ -15035,6 +15170,9 @@ msgstr "Bu sürümde yok"
 
 msgid "Not passed to workspaces"
 msgstr "Çalışma alanlarına aktarılmaz"
+
+msgid "Not readable"
+msgstr "Okunamıyor"
 
 msgid "Not receiving events yet: Microsoft Graph refused the notification subscriptions. Check the app's admin consent and protected API approval, then reconnect."
 msgstr "Henüz olay alınmıyor: Microsoft Graph bildirim aboneliklerini reddetti. Uygulamanın yönetici onayını ve korumalı API onayını kontrol edip yeniden bağlanın."
@@ -15587,6 +15725,9 @@ msgstr "Yorum bölmesi olarak aç"
 msgid "Open automation"
 msgstr "Otomasyonu aç"
 
+msgid "Open beside the chat"
+msgstr "Sohbetin yanında aç"
+
 msgid "Open billing"
 msgstr "Faturalandırmayı aç"
 
@@ -15622,6 +15763,9 @@ msgstr "Komut paletini aç"
 
 msgid "Open comment on GitHub"
 msgstr "Yorumu GitHub'da aç"
+
+msgid "Open comparison"
+msgstr "Karşılaştırmayı aç"
 
 msgid "Open DevTools"
 msgstr "DevTools'u aç"
@@ -15977,6 +16121,9 @@ msgstr "görevi çalışma alanında açma"
 
 msgid "Open the workspace in the app picked in the Open In menu (VS Code, Cursor, etc.)"
 msgstr "Çalışma alanını \"Şununla aç\" menüsünde seçilen uygulamada aç (VS Code, Cursor vb.)"
+
+msgid "Open this chat in a project to see its data."
+msgstr "Verileri görmek için bu sohbeti bir projede aç."
 
 msgid "Open this link?"
 msgstr "Bu bağlantı açılsın mı?"
@@ -18571,6 +18718,9 @@ msgstr "Yeniden açılıyor…"
 msgid "reorder agents"
 msgstr "ajanları yeniden sıralama"
 
+msgid "Repeat"
+msgstr "Tekrarla"
+
 msgid "Replace"
 msgstr "Değiştir"
 
@@ -18734,6 +18884,9 @@ msgstr "Varsayılana sıfırla"
 
 msgid "Reset to defaults"
 msgstr "Varsayılanlara sıfırla"
+
+msgid "Reset to suggestion"
+msgstr "Öneriye geri dön"
 
 msgid "Reset worktree location"
 msgstr "Worktree konumunu sıfırla"
@@ -19003,6 +19156,9 @@ msgstr "Sonuç"
 
 msgid "Results"
 msgstr "Sonuçlar"
+
+msgid "Results by seed"
+msgstr "Tohuma göre sonuçlar"
 
 msgid "Results by setup"
 msgstr "Kuruluma göre sonuçlar"
@@ -19495,6 +19651,10 @@ msgstr "Bir kontrol noktası diskini doldurmasın diye çalıştırmalar bu kada
 msgid "Runs while you sleep"
 msgstr "Siz uyurken çalışır"
 
+msgctxt "answer compared with before"
+msgid "Same"
+msgstr "Aynı"
+
 msgid "Same as Switch Workspace"
 msgstr "“Çalışma alanı değiştir” ile aynı"
 
@@ -19790,6 +19950,9 @@ msgstr "Belgelerde ara..."
 msgid "Search environments..."
 msgstr "Ortamlarda ara..."
 
+msgid "Search examples"
+msgstr "Örneklerde ara"
+
 msgid "Search failed"
 msgstr "Arama başarısız oldu"
 
@@ -20065,6 +20228,11 @@ msgstr "Tohum"
 msgid "Seed {0}"
 msgstr "Tohum {0}"
 
+#. placeholder {0}: formatNumber(seed)
+#. placeholder {1}: number(value)
+msgid "Seed {0}: {1}"
+msgstr "Tohum {0}: {1}"
+
 msgid "Seeds"
 msgstr "Tohumlar"
 
@@ -20190,6 +20358,9 @@ msgstr "Aralık seçin..."
 msgid "Select repositories"
 msgstr "Depoları seç"
 
+msgid "Select rows to ask"
+msgstr "Sormak için satır seç"
+
 msgid "Select run"
 msgstr "Çalıştırmayı seç"
 
@@ -20210,6 +20381,9 @@ msgstr "Karşılaştırmak için bu makinede en az iki çalıştırma seçin."
 
 msgid "Select worktree location"
 msgstr "Worktree konumunu seçin"
+
+msgid "Select: {label}"
+msgstr "Seç: {label}"
 
 msgid "Selected agent is not available on this host"
 msgstr "Seçili ajan bu host'ta kullanılamıyor"
@@ -20558,6 +20732,10 @@ msgstr "Tamamlananlar"
 msgid "Setup"
 msgstr "Kurulum"
 
+msgctxt "training configuration"
+msgid "Setup"
+msgstr "Yapılandırma"
+
 msgid "Setup scripts, once you convert conductor.json"
 msgstr "Kurulum betikleri, conductor.json'u dönüştürdükten sonra"
 
@@ -20724,6 +20902,9 @@ msgstr "Apple'ın yükleyicisini göster"
 msgid "Show archived"
 msgstr "Arşivlenenleri göster"
 
+msgid "Show as table"
+msgstr "Tablo olarak göster"
+
 msgid "Show Borders"
 msgstr "Kenarlıkları Göster"
 
@@ -20802,6 +20983,9 @@ msgstr "Aşağıdaki değişiklikten önceki satırları göster"
 msgid "Show link menu"
 msgstr "Bağlantı menüsünü göster"
 
+msgid "Show long examples"
+msgstr "Uzun örnekleri göster"
+
 msgid "Show me the last 10 runs of my Linear triage automation"
 msgstr "Linear sınıflandırma otomasyonumun son 10 çalıştırmasını göster"
 
@@ -20864,6 +21048,9 @@ msgstr "Tetikleyen yükü göster"
 
 msgid "Show translation"
 msgstr "Çeviriyi göster"
+
+msgid "Show what the agent wrote"
+msgstr "Ajanın yazdığını göster"
 
 msgid "Show workspace activity"
 msgstr "Çalışma alanı etkinliğini göster"
@@ -21784,9 +21971,20 @@ msgstr "\"Yönlendir\" takip mesajını süren tura gönderir. \"Kuyruğa al\" t
 msgid "Steer the running turn; ⌘↩ to queue"
 msgstr "Çalışan turu yönlendir; kuyruğa almak için ⌘↩"
 
+msgid "Step"
+msgstr "Adım"
+
+#. placeholder {0}: formatNumber(step)
+msgid "step {0}"
+msgstr "adım {0}"
+
 #. placeholder {0}: formatNumber(Number(payload[0]?.payload.step))
+#. placeholder {0}: formatNumber(step)
 msgid "Step {0}"
 msgstr "Adım {0}"
+
+msgid "Steps"
+msgstr "Adımlar"
 
 msgid "Steps 3 and 4 repeat until the page is right."
 msgstr "Sayfa doğru olana kadar 3. ve 4. adımlar tekrarlanır."
@@ -22678,6 +22876,9 @@ msgstr "Bulut çalışma alanı çalışmıyor. Başlatın, ardından tekrar den
 msgid "The cloud workspace should have started but didn't answer in time. The next run tries again."
 msgstr "Bulut çalışma alanının başlamış olması gerekiyordu ancak zamanında yanıt vermedi. Bir sonraki çalıştırma yeniden deneyecek."
 
+msgid "The code changed after the earlier runs, so these results may not compare fairly."
+msgstr "Kod önceki çalıştırmalardan sonra değişti, bu yüzden bu sonuçlar adil biçimde karşılaştırılamayabilir."
+
 msgid "The commands Paradev runs to set up, run and archive this project's workspaces, from the repository's config.toml."
 msgstr "Paradev'in bu projenin çalışma alanlarını hazırlamak, çalıştırmak ve arşivlemek için çalıştırdığı komutlar (deponun config.toml dosyası)."
 
@@ -23180,8 +23381,14 @@ msgstr "Bu klasörlerde hâlâ dosyalarınız var, ancak yeni Paradev'e kendili�
 msgid "These ports are still in use"
 msgstr "Bu portlar hâlâ kullanımda"
 
+msgid "These runs are not on this machine."
+msgstr "Bu çalıştırmalar bu makinede değil."
+
 msgid "These runs used different data, so their results may not compare fairly."
 msgstr "Bu çalıştırmalar farklı veriler kullandı, bu yüzden sonuçları adil biçimde karşılaştırılamayabilir."
+
+msgid "These two runs have no answers to the same questions."
+msgstr "Bu iki çalıştırmada aynı sorulara verilmiş yanıt yok."
 
 msgid "They run on the subscriptions and keys you already have."
 msgstr "Zaten sahip olduğunuz abonelikler ve anahtarlarla çalışırlar."
@@ -23756,6 +23963,9 @@ msgstr "Zaman"
 msgid "Time to first workspace"
 msgstr "İlk çalışma alanına kadar geçen süre"
 
+msgid "Times come from the earlier runs"
+msgstr "Süreler önceki çalıştırmalara dayanır"
+
 msgid "Tinted"
 msgstr "Renkli"
 
@@ -23874,6 +24084,9 @@ msgstr "Token kullanımı"
 msgid "Tokens"
 msgstr "Token"
 
+msgid "Tokens (estimated)"
+msgstr "Token (tahmini)"
+
 msgid "Tokens are held by Paradev and attached to requests there. They are never written into your local agent config."
 msgstr "Anahtarlar Paradev tarafından tutulur ve isteklere orada eklenir. Yerel aracı yapılandırmanıza asla yazılmaz."
 
@@ -23899,6 +24112,9 @@ msgstr "Karar vermek için çok yakın. <0>{0}</0> az farkla önde ({metric} {1}
 
 msgid "Too large to expand"
 msgstr "Genişletmek için çok büyük"
+
+msgid "Too long"
+msgstr "Çok uzun"
 
 msgid "Too many dictations. Try again later."
 msgstr "Çok fazla sesle yazma isteği. Daha sonra yeniden deneyin."
@@ -23978,6 +24194,9 @@ msgstr "Toplam ajan oturumu"
 msgid "Total automations"
 msgstr "Toplam otomasyon"
 
+msgid "Total compute time"
+msgstr "Toplam hesaplama süresi"
+
 msgid "Total cost"
 msgstr "Toplam maliyet"
 
@@ -24025,6 +24244,9 @@ msgstr "Eğitim dakikaları"
 
 msgid "Training now"
 msgstr "Şu anda eğitiliyor"
+
+msgid "Training runs"
+msgstr "Eğitim çalıştırmaları"
 
 msgid "Training settings"
 msgstr "Eğitim ayarları"
@@ -24423,6 +24645,14 @@ msgstr "Ödenmemiş"
 
 msgid "Unpin"
 msgstr "Sabitlemeyi kaldır"
+
+msgid "Unproven. Each setup needs 2 or more seeds to be sure."
+msgstr "Kanıtlanmadı. Emin olmak için her yapılandırmada 2 veya daha fazla tohum gerekir."
+
+#. placeholder {0}: best.name
+#. placeholder {1}: other.name
+msgid "Unproven. The results of {0} and {1} overlap."
+msgstr "Kanıtlanmadı. {0} ve {1} sonuçları örtüşüyor."
 
 msgctxt "github release action"
 msgid "Unpublished"
@@ -25742,6 +25972,10 @@ msgstr "Worktree'ler"
 
 msgid "Worktrees are removed from disk; workspaces on the project's checkout only close. Files in the checkout stay as they are."
 msgstr "Worktree'ler diskten kaldırılır; projenin checkout'undaki çalışma alanları yalnızca kapanır. Checkout'taki dosyalar olduğu gibi kalır."
+
+msgctxt "answer compared with before"
+msgid "Worse"
+msgstr "Daha kötü"
 
 msgid "Would you like to reassign it?"
 msgstr "Yeniden atamak ister misiniz?"

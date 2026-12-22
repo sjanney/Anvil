@@ -1,0 +1,1 @@
+export { ChatCardTable } from "./ChatCardTable";

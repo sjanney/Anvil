@@ -322,6 +322,10 @@ msgstr "{0, plural, one {已归档 # 个工作区} other {已归档 # 个工作�
 msgid "{0, plural, one {# workspace} other {# workspaces}}"
 msgstr "{0, plural, one {#个工作区} other {#个工作区}}"
 
+#. placeholder {0}: row.tokens
+msgid "{0, plural, one {About # token} other {About # tokens}}"
+msgstr "{0, plural, other {约 # 个 token}}"
+
 #. placeholder {0}: targets.length
 msgid "{0, plural, one {Archived # automation} other {Archived # automations}}"
 msgstr "{0, plural, one {已归档 # 个自动化} other {已归档 # 个自动化}}"
@@ -376,6 +380,10 @@ msgstr "{0, plural, one {差异已截断 — 主机上还有#行} other {差异�
 msgid "{0, plural, one {Failed to close # port} other {Failed to close # ports}}"
 msgstr "{0, plural, one {关闭#个端口失败} other {关闭#个端口失败}}"
 
+#. placeholder {0}: runs.length
+msgid "{0, plural, one {From # recorded run} other {From # recorded runs}}"
+msgstr "{0, plural, other {来自 # 次已记录的运行}}"
+
 #. placeholder {0}: pendingGroupDelete?.ids.length ?? 0
 msgid "{0, plural, one {Its # automation moves to No group. The automation itself is kept.} other {Its # automations move to No group. The automations themselves are kept.}}"
 msgstr "{0, plural, one {其中 # 个自动化将移到“无分组”。自动化本身会保留。} other {其中 # 个自动化将移到“无分组”。自动化本身会保留。}}"
@@ -421,6 +429,10 @@ msgstr "{0, plural, one {运行#个工作区} other {运行#个工作区}}"
 #. placeholder {0}: lines.length - MAX_VISIBLE_LINES
 msgid "{0, plural, one {Show # more line} other {Show # more lines}}"
 msgstr "{0, plural, one {再显示#行} other {再显示#行}}"
+
+#. placeholder {0}: planned.length
+msgid "{0, plural, one {Start # run} other {Start # runs}}"
+msgstr "{0, plural, other {启动 # 次运行}}"
 
 #. placeholder {0}: move.chats.total - move.chats.ready
 msgid "{0, plural, one {This workspace moved. Its # chat stayed here.} other {This workspace moved. Its # chats stayed here.}}"
@@ -492,6 +504,10 @@ msgstr "落后你{0}"
 #. placeholder {0}: workspace.name
 msgid "{0} branch"
 msgstr "{0} 分支"
+
+#. placeholder {0}: metricLabel(metric)
+msgid "{0} by seed"
+msgstr "各种子的 {0}"
 
 #. placeholder {0}: formatCompactNumber(member.usage.byAgent[key] ?? 0)
 msgid "{0} calls"
@@ -604,10 +620,21 @@ msgstr "{1}项检查中有{0}项失败"
 msgid "{0} of {1} checks running"
 msgstr "{1}项检查中有{0}项在运行"
 
+#. placeholder {0}: formatNumber(long)
+#. placeholder {1}: formatNumber(total)
+#. placeholder {2}: formatNumber(cutoff)
+msgid "{0} of {1} examples are longer than {2} tokens."
+msgstr "{1} 个示例中有 {0} 个超过 {2} 个 token。"
+
 #. placeholder {0}: gb(resources.memoryUsedMb)
 #. placeholder {1}: gb(resources.memoryLimitMb)
 msgid "{0} of {1} GB"
 msgstr "{0} / {1} GB"
+
+#. placeholder {0}: formatNumber(done)
+#. placeholder {1}: formatNumber(runs.length)
+msgid "{0} of {1} runs completed"
+msgstr "已完成 {0}/{1} 次运行"
 
 #. placeholder {0}: issues.length
 msgid "{0} of {totalCount}"
@@ -692,6 +719,17 @@ msgstr "{0} 在第 {1} 回合获胜"
 #. placeholder {1}: result.events.length
 msgid "{0} wins on damage after {1} turns"
 msgstr "{1} 回合结束，{0} 以伤害判定获胜"
+
+#. placeholder {0}: formatNumber(first + 1)
+#. placeholder {1}: formatNumber(first + rows.length)
+#. placeholder {2}: formatNumber(matched)
+msgid "{0}–{1} of {2}"
+msgstr "第 {0}–{1} 个，共 {2} 个"
+
+#. placeholder {0}: formatNumber(bin.from)
+#. placeholder {1}: formatNumber(bin.to)
+msgid "{0}–{1} tokens"
+msgstr "{0}–{1} 个 token"
 
 #. placeholder {0}: check.name
 #. placeholder {1}: took ? `, ${took}` : ""
@@ -1619,6 +1657,9 @@ msgstr "{restarted, plural, other {已重启 # 个智能体。}}"
 msgid "{restoredCount, plural, one {Undid the changes to # file.} other {Undid the changes to # files.}}"
 msgstr "{restoredCount, plural, one {已撤销 # 个文件的更改。} other {已撤销 # 个文件的更改。}}"
 
+msgid "{runCount, plural, one {From # recorded run} other {From # recorded runs}}"
+msgstr "{runCount, plural, other {来自 # 次已记录的运行}}"
+
 msgid "{runningCount, plural, one {Restart # running agent} other {Restart # running agents}}"
 msgstr "{runningCount, plural, other {重启 # 个正在运行的智能体}}"
 
@@ -1700,6 +1741,9 @@ msgstr "{toolName}已中断"
 
 msgid "{tools} aren't set up yet. You can set them up later in Settings."
 msgstr "{tools} 尚未设置。你可以稍后在设置中设置。"
+
+msgid "{total, plural, one {# example} other {# examples}}"
+msgstr "{total, plural, other {# 个示例}}"
 
 msgid "{total, plural, one {The check passed} other {All # checks passed}}"
 msgstr "{total, plural, one {#项检查全部通过} other {#项检查全部通过}}"
@@ -2187,6 +2231,11 @@ msgstr "Aa"
 
 msgid "About"
 msgstr "关于"
+
+#. placeholder {0}: formatNumber(row.tokens)
+#. placeholder {1}: formatNumber(row.tokens - query.maxTokens)
+msgid "About {0} tokens. The last {1} are cut off."
+msgstr "约 {0} 个 token。最后 {1} 个会被截断。"
 
 msgid "About {displayName}"
 msgstr "关于 {displayName}"
@@ -3009,6 +3058,9 @@ msgstr "升级过程中所有会话都已保留。"
 msgid "All sessions were closed and a fresh daemon is running."
 msgstr "所有会话已关闭，全新的守护进程正在运行。"
 
+msgid "All steps"
+msgstr "所有步数"
+
 msgid "All tasks"
 msgstr "全部任务"
 
@@ -3620,6 +3672,17 @@ msgstr "请让成员将你加入此频道"
 msgid "Ask a model something, and compare your checkpoint with the model it came from."
 msgstr "向模型提问，并将你的检查点与它的来源模型进行比较。"
 
+#. placeholder {0}: formatNumber(selected.size)
+msgid "Ask about {0} selected"
+msgstr "询问所选的 {0} 项"
+
+#. placeholder {0}: formatNumber(step)
+msgid "Ask about step {0}"
+msgstr "询问第 {0} 步"
+
+msgid "Ask about this"
+msgstr "询问此内容"
+
 msgid "Ask agent"
 msgstr "询问智能体"
 
@@ -4091,8 +4154,17 @@ msgstr "{script} 的最佳结果"
 msgid "Best to worst"
 msgstr "最好到最差"
 
+msgctxt "answer compared with before"
+msgid "Better"
+msgstr "变好"
+
 msgid "Better is"
 msgstr "更好的方向"
+
+#. placeholder {0}: best.name
+#. placeholder {1}: other.name
+msgid "Better. Every {0} seed beat every {1} seed."
+msgstr "更好。{0} 的每个种子都胜过 {1} 的每个种子。"
 
 msgid "Beyond: F5 is not a near-term claim"
 msgstr "再往后：F5不是近期的主张"
@@ -4586,6 +4658,9 @@ msgstr "无法撤销：本轮的快照缺失。"
 msgid "Cancel"
 msgstr "取消"
 
+msgid "Cancel all"
+msgstr "全部取消"
+
 msgid "Cancel download"
 msgstr "取消下载"
 
@@ -4761,6 +4836,9 @@ msgstr "更改您的隐私相关设置"
 
 msgid "Change-failure rate at or below the human-era baseline for two consecutive quarters."
 msgstr "变更失败率连续两个季度不高于人类时代的基线。"
+
+msgid "Changed answers"
+msgstr "有变化的回答"
 
 msgctxt "Paradev tool"
 msgid "Changed environment config"
@@ -5760,6 +5838,10 @@ msgstr "公司邮箱"
 
 msgid "Compare"
 msgstr "对比"
+
+#. placeholder {0}: best.name
+msgid "Compare {0} with"
+msgstr "将 {0} 对比"
 
 msgid "Compare my last two runs…"
 msgstr "比较最近两次运行…"
@@ -8523,6 +8605,9 @@ msgstr "完成——预设栏使用的带边框chip样式现在是所有tooltip�
 msgid "Done (isShimmering=false)"
 msgstr "完成（isShimmering=false）"
 
+msgid "Done in about"
+msgstr "预计完成时间"
+
 msgid "Download"
 msgstr "下载"
 
@@ -8935,6 +9020,9 @@ msgstr "表情符号"
 msgid "Empty"
 msgstr "空状态"
 
+msgid "Empty answer"
+msgstr "空回答"
+
 msgid "Empty command"
 msgstr "空命令"
 
@@ -9277,6 +9365,7 @@ msgstr "展开工作区"
 msgid "Expected answer"
 msgstr "预期回答"
 
+#. placeholder {0}: answer.expected
 #. placeholder {0}: entry.expected
 msgid "Expected: {0}"
 msgstr "预期：{0}"
@@ -10064,6 +10153,9 @@ msgstr "找出上次运行失败的原因"
 msgid "Find out why my last run failed…"
 msgstr "找出上次运行失败的原因…"
 
+msgid "Find similar training examples"
+msgstr "查找相似的训练示例"
+
 msgid "Finder"
 msgstr "Finder"
 
@@ -10464,6 +10556,10 @@ msgstr "根据本轮前后的 worktree 快照统计。另一个聊天同时在�
 
 msgid "From snapshots of the worktree before and after this turn. Another chat worked here at the same time, so this list has only the files this chat edited with its file tools. Other changes are listed apart."
 msgstr "根据本轮前后的 worktree 快照统计。另一个聊天同时在此工作，因此此列表只包含本聊天用文件工具编辑过的文件，其他更改单独列出。"
+
+#. placeholder {0}: formatNumber(card.from_step)
+msgid "From step {0}"
+msgstr "从第 {0} 步起"
 
 msgid "Front matter hidden. Switch to Markdown to edit it"
 msgstr "已隐藏front matter，切换到Markdown可编辑"
@@ -11034,6 +11130,9 @@ msgstr "用量高"
 msgid "Higher"
 msgstr "越高越好"
 
+msgid "Higher is better."
+msgstr "越高越好。"
+
 msgid "history"
 msgstr "历史"
 
@@ -11534,6 +11633,9 @@ msgstr "本期"
 
 msgid "In under a year, more than 145,000 developers across 180 countries have run {productName} and created over 1.85 million agent workspaces."
 msgstr "不到一年时间，来自 180 个国家的超过 145,000 名开发者运行过 {productName}，并创建了超过 185 万个智能体工作区。"
+
+msgid "In validation set"
+msgstr "也在验证集中"
 
 msgid "In your next chat"
 msgstr "下一次聊天中"
@@ -12435,6 +12537,12 @@ msgstr "已退出组织"
 msgid "Left team"
 msgstr "已退出团队"
 
+msgid "Length"
+msgstr "长度"
+
+msgid "Lengths are estimates. The tokenizer of your model can count differently."
+msgstr "长度为估算值。您模型的分词器可能会算出不同的结果。"
+
 msgid "Less"
 msgstr "少"
 
@@ -13028,6 +13136,9 @@ msgstr "长时间悬停才出现、只显示快捷键的tooltip；它的chip样�
 msgid "Long-running commands, such as a dev server. Each workspace opens the default one when it starts."
 msgstr "长时间运行的命令，例如开发服务器。每个工作区启动时会打开默认终端。"
 
+msgid "Longest example in tokens"
+msgstr "示例的最大长度（token）"
+
 msgid "Longest run (hours)"
 msgstr "最长运行时间（小时）"
 
@@ -13067,6 +13178,9 @@ msgstr "越低越好"
 
 msgid "Lower {metric}"
 msgstr "降低 {metric}"
+
+msgid "Lower is better."
+msgstr "越低越好。"
 
 msgid "Machine resources"
 msgstr "机器资源"
@@ -13268,6 +13382,9 @@ msgstr "MCP服务器命令"
 
 msgid "MCP servers"
 msgstr "MCP服务器"
+
+msgid "Mean"
+msgstr "平均值"
 
 msgid "Measured over the trailing 30 days"
 msgstr "按最近 30 天计算"
@@ -14046,6 +14163,9 @@ msgstr "新建分区"
 msgid "New section…"
 msgstr "新建分区…"
 
+msgid "New seeds each"
+msgstr "各新增种子数"
+
 msgid "New session"
 msgstr "新建会话"
 
@@ -14146,6 +14266,9 @@ msgstr "右侧边栏下一个标签页"
 msgid "Next run {0}"
 msgstr "下次运行{0}"
 
+msgid "Next runs"
+msgstr "接下来的运行"
+
 msgid "Next slide"
 msgstr "下一张"
 
@@ -14237,6 +14360,9 @@ msgstr "暂无智能体"
 
 msgid "No agents yet."
 msgstr "暂无智能体。"
+
+msgid "No answers here."
+msgstr "这里没有回答。"
 
 msgid "No API keys yet."
 msgstr "暂无API密钥。"
@@ -14408,6 +14534,9 @@ msgstr "暂无事件"
 msgid "No examples found. Use JSON lines with a prompt and an expected answer."
 msgstr "未找到示例。请使用包含提示词和预期答案的 JSON 行。"
 
+msgid "No examples match."
+msgstr "没有匹配的示例。"
+
 msgid "No experiments yet"
 msgstr "还没有实验"
 
@@ -14428,6 +14557,9 @@ msgstr "没有文件符合允许的类型。"
 
 msgid "No files match your search"
 msgstr "没有与搜索匹配的文件"
+
+msgid "No finished run has a result to compare yet."
+msgstr "还没有已完成且可对比结果的运行。"
 
 msgid "No fonts found."
 msgstr "未找到字体。"
@@ -14669,6 +14801,9 @@ msgstr "无前缀"
 
 msgid "No priority"
 msgstr "无优先级"
+
+msgid "No progress was recorded for these steps."
+msgstr "这些步数没有记录进度。"
 
 msgid "No project"
 msgstr "无项目"
@@ -15035,6 +15170,9 @@ msgstr "不在此版本中"
 
 msgid "Not passed to workspaces"
 msgstr "不会传给工作区"
+
+msgid "Not readable"
+msgstr "无法读取"
 
 msgid "Not receiving events yet: Microsoft Graph refused the notification subscriptions. Check the app's admin consent and protected API approval, then reconnect."
 msgstr "尚未接收到事件：Microsoft Graph拒绝了通知订阅。请检查应用的管理员同意和受保护API的审批，然后重新连接。"
@@ -15587,6 +15725,9 @@ msgstr "作为评论面板打开"
 msgid "Open automation"
 msgstr "打开自动化"
 
+msgid "Open beside the chat"
+msgstr "在聊天旁打开"
+
 msgid "Open billing"
 msgstr "打开账单"
 
@@ -15622,6 +15763,9 @@ msgstr "打开命令面板"
 
 msgid "Open comment on GitHub"
 msgstr "在GitHub上打开评论"
+
+msgid "Open comparison"
+msgstr "打开对比"
 
 msgid "Open DevTools"
 msgstr "打开DevTools"
@@ -15977,6 +16121,9 @@ msgstr "在工作区中打开任务"
 
 msgid "Open the workspace in the app picked in the Open In menu (VS Code, Cursor, etc.)"
 msgstr "在“打开方式”菜单中选定的应用（VS Code、Cursor等）中打开工作区"
+
+msgid "Open this chat in a project to see its data."
+msgstr "在项目中打开此聊天以查看其数据。"
 
 msgid "Open this link?"
 msgstr "打开此链接？"
@@ -18571,6 +18718,9 @@ msgstr "正在重新打开…"
 msgid "reorder agents"
 msgstr "重新排序智能体"
 
+msgid "Repeat"
+msgstr "重复运行"
+
 msgid "Replace"
 msgstr "替换"
 
@@ -18734,6 +18884,9 @@ msgstr "恢复默认"
 
 msgid "Reset to defaults"
 msgstr "重置为默认值"
+
+msgid "Reset to suggestion"
+msgstr "恢复为建议值"
 
 msgid "Reset worktree location"
 msgstr "重置worktree位置"
@@ -19003,6 +19156,9 @@ msgstr "结果"
 
 msgid "Results"
 msgstr "结果"
+
+msgid "Results by seed"
+msgstr "各种子的结果"
 
 msgid "Results by setup"
 msgstr "各配置的结果"
@@ -19495,6 +19651,10 @@ msgstr "运行会等到有这么多可用空间后再开始，以免检查点占
 msgid "Runs while you sleep"
 msgstr "你睡觉时也在运行"
 
+msgctxt "answer compared with before"
+msgid "Same"
+msgstr "不变"
+
 msgid "Same as Switch Workspace"
 msgstr "与“切换工作区”相同"
 
@@ -19790,6 +19950,9 @@ msgstr "搜索文档..."
 msgid "Search environments..."
 msgstr "搜索环境..."
 
+msgid "Search examples"
+msgstr "搜索示例"
+
 msgid "Search failed"
 msgstr "搜索失败"
 
@@ -20065,6 +20228,11 @@ msgstr "种子"
 msgid "Seed {0}"
 msgstr "种子 {0}"
 
+#. placeholder {0}: formatNumber(seed)
+#. placeholder {1}: number(value)
+msgid "Seed {0}: {1}"
+msgstr "种子 {0}：{1}"
+
 msgid "Seeds"
 msgstr "种子"
 
@@ -20190,6 +20358,9 @@ msgstr "选择范围..."
 msgid "Select repositories"
 msgstr "选择仓库"
 
+msgid "Select rows to ask"
+msgstr "选择要询问的行"
+
 msgid "Select run"
 msgstr "选择运行"
 
@@ -20210,6 +20381,9 @@ msgstr "请选择此计算机上的至少两次运行进行比较。"
 
 msgid "Select worktree location"
 msgstr "选择worktree位置"
+
+msgid "Select: {label}"
+msgstr "选择：{label}"
 
 msgid "Selected agent is not available on this host"
 msgstr "所选智能体在此主机上不可用"
@@ -20558,6 +20732,10 @@ msgstr "已完结"
 msgid "Setup"
 msgstr "初始化"
 
+msgctxt "training configuration"
+msgid "Setup"
+msgstr "配置"
+
 msgid "Setup scripts, once you convert conductor.json"
 msgstr "设置脚本（转换 conductor.json 之后）"
 
@@ -20724,6 +20902,9 @@ msgstr "显示 Apple 安装器"
 msgid "Show archived"
 msgstr "显示已归档"
 
+msgid "Show as table"
+msgstr "以表格显示"
+
 msgid "Show Borders"
 msgstr "显示边框"
 
@@ -20802,6 +20983,9 @@ msgstr "显示下方改动之前的行"
 msgid "Show link menu"
 msgstr "显示链接菜单"
 
+msgid "Show long examples"
+msgstr "显示过长的示例"
+
 msgid "Show me the last 10 runs of my Linear triage automation"
 msgstr "给我看看Linear分类自动化最近10次运行"
 
@@ -20864,6 +21048,9 @@ msgstr "显示触发负载"
 
 msgid "Show translation"
 msgstr "显示译文"
+
+msgid "Show what the agent wrote"
+msgstr "显示智能体写的内容"
 
 msgid "Show workspace activity"
 msgstr "显示工作区动态"
@@ -21784,9 +21971,20 @@ msgstr "“引导”会把后续消息送入正在进行的回合。“加入队
 msgid "Steer the running turn; ⌘↩ to queue"
 msgstr "引导当前轮次；按⌘↩加入队列"
 
+msgid "Step"
+msgstr "步数"
+
+#. placeholder {0}: formatNumber(step)
+msgid "step {0}"
+msgstr "第 {0} 步"
+
 #. placeholder {0}: formatNumber(Number(payload[0]?.payload.step))
+#. placeholder {0}: formatNumber(step)
 msgid "Step {0}"
 msgstr "第 {0} 步"
+
+msgid "Steps"
+msgstr "步数"
 
 msgid "Steps 3 and 4 repeat until the page is right."
 msgstr "第 3 步和第 4 步会重复，直到页面满意为止。"
@@ -22678,6 +22876,9 @@ msgstr "云端工作区未运行。请先启动它，然后重试。"
 msgid "The cloud workspace should have started but didn't answer in time. The next run tries again."
 msgstr "云端工作区本应已启动，但没有及时响应。下次运行时会重试。"
 
+msgid "The code changed after the earlier runs, so these results may not compare fairly."
+msgstr "之前的运行之后代码有改动，因此这些结果可能无法公平比较。"
+
 msgid "The commands Paradev runs to set up, run and archive this project's workspaces, from the repository's config.toml."
 msgstr "Paradev 在设置、运行和归档此项目的工作区时执行的命令，来自仓库的 config.toml。"
 
@@ -23180,8 +23381,14 @@ msgstr "这些文件夹中仍有你的文件，但没有自动迁移到新版 Pa
 msgid "These ports are still in use"
 msgstr "这些端口仍在使用中"
 
+msgid "These runs are not on this machine."
+msgstr "这些运行不在此机器上。"
+
 msgid "These runs used different data, so their results may not compare fairly."
 msgstr "这些运行使用了不同的数据，因此结果可能无法公平比较。"
+
+msgid "These two runs have no answers to the same questions."
+msgstr "这两次运行没有针对相同问题的回答。"
 
 msgid "They run on the subscriptions and keys you already have."
 msgstr "它们使用你已有的订阅和密钥运行。"
@@ -23756,6 +23963,9 @@ msgstr "时间"
 msgid "Time to first workspace"
 msgstr "到首个工作区的时间"
 
+msgid "Times come from the earlier runs"
+msgstr "时间根据之前的运行估算"
+
 msgid "Tinted"
 msgstr "色调"
 
@@ -23874,6 +24084,9 @@ msgstr "Token用量"
 msgid "Tokens"
 msgstr "Token"
 
+msgid "Tokens (estimated)"
+msgstr "Token（估算）"
+
 msgid "Tokens are held by Paradev and attached to requests there. They are never written into your local agent config."
 msgstr "令牌由 Paradev 保管，并在服务端附加到请求中，绝不会写入你本地的智能体配置。"
 
@@ -23899,6 +24112,9 @@ msgstr "差距太小，无法判定。<0>{0}</0> 略微领先（{metric} {1}）�
 
 msgid "Too large to expand"
 msgstr "文件过大，无法展开"
+
+msgid "Too long"
+msgstr "过长"
 
 msgid "Too many dictations. Try again later."
 msgstr "语音输入次数过多，请稍后再试。"
@@ -23978,6 +24194,9 @@ msgstr "智能体会话总数"
 msgid "Total automations"
 msgstr "自动化总数"
 
+msgid "Total compute time"
+msgstr "总计算时间"
+
 msgid "Total cost"
 msgstr "总费用"
 
@@ -24025,6 +24244,9 @@ msgstr "训练分钟数"
 
 msgid "Training now"
 msgstr "正在训练"
+
+msgid "Training runs"
+msgstr "训练运行"
 
 msgid "Training settings"
 msgstr "训练设置"
@@ -24423,6 +24645,14 @@ msgstr "未支付"
 
 msgid "Unpin"
 msgstr "取消置顶"
+
+msgid "Unproven. Each setup needs 2 or more seeds to be sure."
+msgstr "尚未证实。每个配置需要 2 个或更多种子才能确定。"
+
+#. placeholder {0}: best.name
+#. placeholder {1}: other.name
+msgid "Unproven. The results of {0} and {1} overlap."
+msgstr "尚未证实。{0} 和 {1} 的结果有重叠。"
 
 msgctxt "github release action"
 msgid "Unpublished"
@@ -25742,6 +25972,10 @@ msgstr "Worktree"
 
 msgid "Worktrees are removed from disk; workspaces on the project's checkout only close. Files in the checkout stay as they are."
 msgstr "worktree 会从磁盘中删除；位于项目检出上的工作区仅会关闭。检出中的文件保持不变。"
+
+msgctxt "answer compared with before"
+msgid "Worse"
+msgstr "变差"
 
 msgid "Would you like to reassign it?"
 msgstr "要重新分配吗？"
