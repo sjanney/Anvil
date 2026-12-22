@@ -1,1 +1,1 @@
-export { useRelaunchRun } from "./useRelaunchRun";
+export { type Relaunch, useRelaunchRun } from "./useRelaunchRun";

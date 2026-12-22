@@ -1,0 +1,1 @@
+export { SeedStrip } from "./SeedStrip";

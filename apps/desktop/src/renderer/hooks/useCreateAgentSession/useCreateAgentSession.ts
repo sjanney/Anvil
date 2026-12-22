@@ -32,6 +32,8 @@ export function useCreateAgentSession() {
 			/** Open in the chat surface when the agent and this device support it. */
 			preferChat?: boolean;
 			name?: string;
+			/** Shows the new workspace in place. Without it, the app navigates there. */
+			onStarted?: (workspaceId: string) => void;
 		} = {},
 	): Promise<boolean> => {
 		if (busy.current) return false;
@@ -41,10 +43,12 @@ export function useCreateAgentSession() {
 				clientId: crypto.randomUUID(),
 				content: [{ type: "text", text: prompt }],
 			});
-			await navigate({
-				to: "/workspace/$workspaceId",
-				params: { workspaceId: DEMO_WORKSPACE_ID },
-			});
+			if (options.onStarted) options.onStarted(DEMO_WORKSPACE_ID);
+			else
+				await navigate({
+					to: "/workspace/$workspaceId",
+					params: { workspaceId: DEMO_WORKSPACE_ID },
+				});
 			return true;
 		}
 		if (!machineId) {
@@ -85,10 +89,12 @@ export function useCreateAgentSession() {
 					],
 				},
 			});
-			void navigate({
-				to: "/workspace/$workspaceId",
-				params: { workspaceId },
-			}).catch((error) => toast.error(errorMessage(error)));
+			if (options.onStarted) options.onStarted(workspaceId);
+			else
+				void navigate({
+					to: "/workspace/$workspaceId",
+					params: { workspaceId },
+				}).catch((error) => toast.error(errorMessage(error)));
 			const result = await completed;
 			return result.ok;
 		} catch (error) {

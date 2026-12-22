@@ -30,8 +30,13 @@ export function runLinks(options: {
 	return {
 		experimentId: options.experiment,
 		hypothesis: options.hypothesis,
-		terminalId: readPublicEnv("TERMINAL_ID"),
+		...callingAgent(),
 	};
+}
+
+/** The host does not report an action to the agent that asked for it. */
+export function callingAgent() {
+	return { terminalId: readPublicEnv("TERMINAL_ID") };
 }
 
 export function toFlags(

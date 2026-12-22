@@ -268,11 +268,6 @@ msgstr "{0, plural, one {#件の結果} other {#件の結果}}"
 msgid "{0, plural, one {# run ended} other {# runs ended}}"
 msgstr "{0, plural, other {# 件の実行が終了}}"
 
-#. placeholder {0}: group.runs.length
-#. placeholder {0}: runs.length
-msgid "{0, plural, one {# run} other {# runs}}"
-msgstr "{0, plural, other {# 件の実行}}"
-
 #. placeholder {0}: agents.length
 msgid "{0, plural, one {# running agent: hide details} other {# running agents: hide details}}"
 msgstr "{0, plural, one {実行中のエージェント#件：詳細を隠す} other {実行中のエージェント#件：詳細を隠す}}"
@@ -337,6 +332,10 @@ msgstr "{0, plural, other {# 件の質問をしました}}"
 #. placeholder {0}: Math.max(watchers.length, 1)
 msgid "{0, plural, one {Comments go to this agent} other {Comments go to these agents}}"
 msgstr "{0, plural, one {コメントはこのエージェントに送られます} other {コメントはこれらのエージェントに送られます}}"
+
+#. placeholder {0}: runs.length
+msgid "{0, plural, one {Compare # run} other {Compare # runs}}"
+msgstr "{0, plural, other {# 件の実行を比較}}"
 
 #. placeholder {0}: failures.length
 #. placeholder {0}: nextFailures.length
@@ -544,9 +543,9 @@ msgstr "{0}(末尾{1})"
 msgid "{0} files already exist in {where}. Do you want to replace them?"
 msgstr "{where}には{0}件のファイルがすでに存在します。置き換えますか?"
 
-#. placeholder {0}: formatBytes(total)
-msgid "{0} in the Hugging Face cache"
-msgstr "Hugging Face キャッシュに {0}"
+#. placeholder {0}: formatBytes(free)
+msgid "{0} free"
+msgstr "空き {0}"
 
 #. placeholder {0}: displayName(variables.name)
 msgid "{0} installed"
@@ -604,6 +603,11 @@ msgstr "{0} が作業中です"
 msgid "{0} more. Refine your search"
 msgstr "他{0}件。検索条件を絞ってください"
 
+#. placeholder {0}: formatNumber(group.runs.length)
+#. placeholder {1}: formatNumber(group.experiment.maxRuns)
+msgid "{0} of {1}"
+msgstr "{0} / {1}"
+
 #. placeholder {0}: index + 1
 #. placeholder {1}: pages.length
 msgctxt "question progress"
@@ -654,11 +658,15 @@ msgstr "{0}のオプション"
 msgid "{0} projects"
 msgstr "{0}件のプロジェクト"
 
+#. placeholder {0}: formatNumber(totalRows)
+msgid "{0} rows."
+msgstr "{0} 行。"
+
 #. placeholder {0}: tally.running
 msgid "{0} Running"
 msgstr "{0}件実行中"
 
-#. placeholder {0}: selected.length
+#. placeholder {0}: comparedIds.length
 msgid "{0} runs selected"
 msgstr "選択した実行: {0} 件"
 
@@ -1005,6 +1013,9 @@ msgstr "{count, plural, one {#件のチェックが失敗} other {#件のチェ�
 msgid "{count, plural, one {# Check Needs Action} other {# Checks Need Action}}"
 msgstr "{count, plural, one {#件のチェックが対応待ち} other {#件のチェックが対応待ち}}"
 
+msgid "{count, plural, one {# checkpoint} other {# checkpoints}}"
+msgstr "{count, plural, other {チェックポイント # 個}}"
+
 msgid "{count, plural, one {# comment, new replies} other {# comments, new replies}}"
 msgstr "{count, plural, one {#件のコメント、新しい返信あり} other {#件のコメント、新しい返信あり}}"
 
@@ -1210,6 +1221,9 @@ msgstr "{total}件中{failing}件のチェックが失敗"
 msgid "{fileCount, plural, one {# file changed in this workspace} other {# files changed in this workspace}}"
 msgstr "{fileCount, plural, one {このワークスペースで変更されたファイル: #件} other {このワークスペースで変更されたファイル: #件}}"
 
+msgid "{fileCount, plural, one {# file changed} other {# files changed}}"
+msgstr "{fileCount, plural, other {# 個のファイルを変更}}"
+
 msgid "{fileCount, plural, one {Edited # file} other {Edited # files}}"
 msgstr "{fileCount, plural, one {#件のファイルを編集} other {#件のファイルを編集}}"
 
@@ -1290,7 +1304,7 @@ msgstr "{id} は大きなモデルです。"
 msgid "{id} is a large model. {0} is free on this disk."
 msgstr "{id} は大きなモデルです。このディスクの空き容量は {0} です。"
 
-#. placeholder {0}: formatBytes(sizeBytes)
+#. placeholder {0}: formatBytes(size)
 msgid "{id} will be removed from the Hugging Face cache on this machine, which frees {0}. Other tools that use it must download it again."
 msgstr "{id} がこのマシンの Hugging Face キャッシュから削除され、{0} が解放されます。これを使う他のツールは再度ダウンロードする必要があります。"
 
@@ -1365,11 +1379,21 @@ msgstr "{messageCount, plural, one {会話をコピーしています（#件の�
 msgid "{met} of {0} objectives carrying for {nextLabel} — {laggingLabels} furthest behind."
 msgstr "{nextLabel} に向けて {0} 個中 {met} 個の目標が働いています — {laggingLabels} が最も遅れています。"
 
+#. placeholder {0}: formatNumber(last.step)
+msgid "{metric} is {to} at step {0}"
+msgstr "ステップ {0} で{metric} は {to}"
+
+msgid "{metric} is {value}, and the best before was {before}."
+msgstr "{metric} は {value} で、これまでの最良は {before} でした。"
+
 msgid "{metric} of {target} or less"
 msgstr "{metric} が {target} 以下"
 
 msgid "{metric} of {target} or more"
 msgstr "{metric} が {target} 以上"
+
+msgid "{metric}: {value}"
+msgstr "{metric}: {value}"
 
 msgid "{minimumContrast}:1 contrast"
 msgstr "コントラスト {minimumContrast}:1"
@@ -1802,6 +1826,9 @@ msgstr "{vendor} が現在ダウンロードを制限しています。少し待
 msgid "{waiting} Waiting"
 msgstr "{waiting}件待機中"
 
+msgid "{weights} plus your batch"
+msgstr "{weights} とバッチの分"
+
 msgid "{windowLabel} limit {percent} used"
 msgstr "{windowLabel} の上限: {percent} 使用済み"
 
@@ -2133,6 +2160,9 @@ msgstr "アプリ全体のクラッシュ、ハング、再接続の失敗を集
 msgid "A friend or colleague"
 msgstr "友人・同僚"
 
+msgid "A gap this small can be luck."
+msgstr "これほど小さな差は偶然の可能性があります。"
+
 msgid "A gateway is signed in with an API key."
 msgstr "ゲートウェイは API キーでサインインします。"
 
@@ -2232,6 +2262,10 @@ msgstr "Aa"
 msgid "About"
 msgstr "会社概要"
 
+#. placeholder {0}: formatBytes(fit.fullTrainingBytes)
+msgid "about {0}"
+msgstr "約 {0}"
+
 #. placeholder {0}: formatNumber(row.tokens)
 #. placeholder {1}: formatNumber(row.tokens - query.maxTokens)
 msgid "About {0} tokens. The last {1} are cut off."
@@ -2242,6 +2276,9 @@ msgstr "{displayName}について"
 
 msgid "About Paradev"
 msgstr "Paradevについて"
+
+msgid "About the same as the best earlier run"
+msgstr "これまでの最良の実行とほぼ同じ"
 
 msgid "About three weeks from first call to offer, ending with a paid work trial. Every step is with a founder, and you hear back within 48 hours."
 msgstr "最初の面談からオファーまで約3週間で、最後は有給のワークトライアルです。すべてのステップを創業者が担当し、48時間以内にご連絡します。"
@@ -2263,6 +2300,10 @@ msgstr "招待を承諾"
 
 msgid "Accept terms"
 msgstr "利用規約に同意する"
+
+msgctxt "who can download a model"
+msgid "Access"
+msgstr "アクセス"
 
 msgid "Access denied"
 msgstr "アクセスが拒否されました"
@@ -2758,6 +2799,10 @@ msgstr "ベースとの差分"
 msgid "Against Main"
 msgstr "mainとの比較"
 
+msgid "Agent"
+msgstr "エージェント"
+
+msgctxt "training run chat"
 msgid "Agent"
 msgstr "エージェント"
 
@@ -3285,6 +3330,12 @@ msgstr "AnthropicがこのAPIキーを拒否しました。"
 msgid "Anthropic rejected this token."
 msgstr "Anthropicがこのトークンを拒否しました。"
 
+msgid "Anvil has no saved code for this run. It saves the code of each run in a Git project."
+msgstr "この実行の保存済みコードはありません。Anvil は Git プロジェクトで各実行のコードを保存します。"
+
+msgid "Anvil holds some rows back to measure the validation loss."
+msgstr "Anvil は検証損失を測るために一部の行を取り分けます。"
+
 msgid "Anvil reads Hugging Face Trainer logs, and lines such as \"step 10 loss 0.5\". For any other script, write one line for each step:"
 msgstr "Anvil は Hugging Face Trainer のログと \"step 10 loss 0.5\" のような行を読み取ります。その他のスクリプトでは、ステップごとに 1 行を書き出してください:"
 
@@ -3703,6 +3754,9 @@ msgstr "承認を求める"
 
 msgid "Ask for this to be removed"
 msgstr "削除を依頼"
+
+msgid "Ask the agent"
+msgstr "エージェントに質問"
 
 msgid "Ask the agent instead"
 msgstr "代わりにエージェントに依頼"
@@ -4124,7 +4178,8 @@ msgstr "PR #{0} をベースに"
 msgid "Based on {0} tokens in the last 30 days, counting {1}."
 msgstr "過去30日間の{0}トークンに基づく({1}を集計)。"
 
-msgid "Baseline"
+msgctxt "starting point of an experiment"
+msgid "baseline"
 msgstr "ベースライン"
 
 msgid "Before"
@@ -4148,11 +4203,8 @@ msgstr "いま作っています。"
 msgid "Best"
 msgstr "最良"
 
-msgid "Best of {script}"
-msgstr "{script} の最良"
-
-msgid "Best to worst"
-msgstr "最良から最低"
+msgid "Best before"
+msgstr "これまでの最良"
 
 msgctxt "answer compared with before"
 msgid "Better"
@@ -4160,6 +4212,12 @@ msgstr "改善"
 
 msgid "Better is"
 msgstr "良い方向"
+
+msgid "Better than every earlier run"
+msgstr "これまでのすべての実行より良い結果"
+
+msgid "Better than every earlier run, but not proven yet"
+msgstr "これまでのすべての実行より良い結果ですが、まだ証明されていません"
 
 #. placeholder {0}: best.name
 #. placeholder {1}: other.name
@@ -4419,6 +4477,9 @@ msgstr "閲覧データを消去しました"
 
 msgid "Browsing history"
 msgstr "閲覧履歴"
+
+msgid "Budget"
+msgstr "予算"
 
 msgid "Bug"
 msgstr "バグ"
@@ -4762,6 +4823,9 @@ msgstr "証明書エラー"
 
 msgid "Chain of Thought"
 msgstr "思考プロセス"
+
+msgid "Change"
+msgstr "変化"
 
 msgid "Change avatar"
 msgstr "アバターを変更"
@@ -5650,6 +5714,10 @@ msgstr "共同創業者兼CTO、TrainLoop (YC W25)"
 msgid "Code"
 msgstr "コード"
 
+msgctxt "tab with the source code of a run"
+msgid "Code"
+msgstr "コード"
+
 msgid "Code block"
 msgstr "コードブロック"
 
@@ -5836,12 +5904,19 @@ msgstr "{productName} の会社概要、最新ニュース、ブランドアセ�
 msgid "Company email"
 msgstr "会社のメールアドレス"
 
+msgctxt "keyboard hint"
+msgid "compare"
+msgstr "比較"
+
 msgid "Compare"
 msgstr "比較"
 
 #. placeholder {0}: best.name
 msgid "Compare {0} with"
 msgstr "{0} の比較対象"
+
+msgid "Compare {fullName}"
+msgstr "{fullName} を比較"
 
 msgid "Compare my last two runs…"
 msgstr "直近の 2 つの実行を比較する…"
@@ -5855,17 +5930,20 @@ msgstr "ParadevをCursor、Claude Code、Codex、Windsurf、Devin、GitHub Copil
 msgid "Compare plans"
 msgstr "プランを比較"
 
-msgid "Compare runs"
-msgstr "実行を比較"
-
 msgid "Compare these {count} runs"
 msgstr "これら {count} 件の実行を比較"
+
+msgid "Compare up to {MAX_COMPARED} runs at a time"
+msgstr "一度に比較できる実行は {MAX_COMPARED} 件までです"
 
 msgid "Compare with"
 msgstr "比較対象"
 
 msgid "Compared against the default style"
 msgstr "デフォルトスタイルと比較"
+
+msgid "Comparing the code"
+msgstr "コードを比較中"
 
 msgctxt "compare page type"
 msgid "Comparison"
@@ -5903,9 +5981,6 @@ msgstr "組み合わせ可能なフォームレイアウト — react-hook-form�
 
 msgid "Compute"
 msgstr "コンピューティング"
-
-msgid "Conclusion"
-msgstr "結論"
 
 msgid "Conductor chat history. Export it in Conductor under Settings → Account"
 msgstr "Conductor のチャット履歴。Conductor の Settings → Account からエクスポートしてください"
@@ -6267,6 +6342,9 @@ msgstr "別のログインでこのチャットを続ける"
 
 msgid "Continue this chat once the limit resets"
 msgstr "上限がリセットされたらこのチャットを続ける"
+
+msgid "Continue this experiment"
+msgstr "この実験を続ける"
 
 #. placeholder {0}: connector.displayName
 msgid "Continue to {0}"
@@ -7773,11 +7851,17 @@ msgstr "ダークテーマ"
 msgid "Dashboard"
 msgstr "ダッシュボード"
 
+msgid "Data"
+msgstr "データ"
+
 msgid "Data & APIs"
 msgstr "データとAPI"
 
 msgid "Data display"
 msgstr "データ表示"
+
+msgid "Data version"
+msgstr "データのバージョン"
 
 msgid "Dataset"
 msgstr "データセット"
@@ -8698,6 +8782,10 @@ msgstr "ページをダウンロードしました"
 msgid "Downloading"
 msgstr "ダウンロード中"
 
+#. placeholder {0}: shortName(models.active.id)
+msgid "Downloading {0}"
+msgstr "{0} をダウンロード中"
+
 msgid "Downloading {name}…"
 msgstr "{name} をダウンロード中…"
 
@@ -8833,6 +8921,15 @@ msgstr "それぞれ新しいタブで"
 msgid "Each morning at 8am, look at yesterday's failed CI runs, diagnose the most common failure, and open a fix PR."
 msgstr "毎朝午前8時に、前日の失敗したCI実行を確認し、最も多い失敗原因を診断して修正PRを作成する。"
 
+msgid "Each row has a prompt and an answer."
+msgstr "各行にプロンプトと回答があります。"
+
+msgid "Each row is a conversation."
+msgstr "各行は 1 つの会話です。"
+
+msgid "Each row is a piece of text."
+msgstr "各行は 1 つのテキストです。"
+
 msgid "Each run makes its own"
 msgstr "実行ごとに新しく作成します"
 
@@ -8841,6 +8938,9 @@ msgstr "実行ごとにエージェントとの新しい会話を開始します
 
 msgid "Each seat adds its plan's hours to one pool your team shares:"
 msgstr "各席はプランの時間をチーム全体で共有する 1 つのプールに追加します:"
+
+msgid "Each seed"
+msgstr "シードごと"
 
 msgid "Each session resumes where it left off."
 msgstr "各セッションは中断したところから再開します。"
@@ -8856,6 +8956,10 @@ msgstr "サーフェスごとに独自のタイポグラフィがあります。
 
 msgid "Each workspace gets its own cloud machine and keeps working when your laptop is closed. Check in from your desktop or phone."
 msgstr "ワークスペースごとに専用のクラウドマシンが割り当てられ、ノートパソコンを閉じても動き続けます。デスクトップやスマートフォンから様子を確認できます。"
+
+msgctxt "training runs"
+msgid "Earlier"
+msgstr "以前"
 
 msgid "Early 2024"
 msgstr "2024年前半"
@@ -10099,6 +10203,9 @@ msgstr "プロジェクトを絞り込み..."
 msgid "Filter projects…"
 msgstr "プロジェクトを絞り込み…"
 
+msgid "Filter runs"
+msgstr "実行を絞り込む"
+
 msgid "Filter workspaces…"
 msgstr "ワークスペースを絞り込み…"
 
@@ -10156,8 +10263,14 @@ msgstr "前回の実行が失敗した原因を調べる…"
 msgid "Find similar training examples"
 msgstr "似た学習データの例を探す"
 
+msgid "Find the cause, fix it and rerun"
+msgstr "原因を見つけて修正し、再実行して"
+
 msgid "Finder"
 msgstr "Finder"
+
+msgid "Fine-tune"
+msgstr "ファインチューニング"
 
 msgid "Fine-tune a language model"
 msgstr "言語モデルをファインチューニング"
@@ -10167,6 +10280,9 @@ msgstr "自分のデータで小規模モデルをファインチューニング
 
 msgid "Fine-tune a small model with LoRA"
 msgstr "LoRA で小規模モデルをファインチューニングする"
+
+msgid "Fine-tune an adapter (LoRA)"
+msgstr "アダプターをファインチューニング (LoRA)"
 
 msgid "Fine-tune an open model on your data, or run your own training script on this machine."
 msgstr "オープンモデルを自分のデータでファインチューニングするか、このマシンで自分のトレーニングスクリプトを実行します。"
@@ -10199,11 +10315,20 @@ msgstr "移動を完了しています…"
 msgid "First page"
 msgstr "最初のページ"
 
+msgid "First rows"
+msgstr "最初の行"
+
 msgid "First time? Turn on device code sign-in in <0>ChatGPT settings</0>."
 msgstr "初めてですか？<0>ChatGPTの設定</0>でデバイスコードによるサインインを有効にしてください。"
 
 msgid "Fit"
 msgstr "全体表示"
+
+msgid "Fits on one GPU with {room} of room to train"
+msgstr "1 台の GPU に収まり、学習用に {room} 残ります"
+
+msgid "Fits on this machine with {room} of room to train"
+msgstr "このマシンに収まり、学習用に {room} 残ります"
 
 msgid "Fits this machine"
 msgstr "このマシンに収まる"
@@ -10560,6 +10685,9 @@ msgstr "このターンの前後のワークツリーのスナップショット
 #. placeholder {0}: formatNumber(card.from_step)
 msgid "From step {0}"
 msgstr "ステップ {0} 以降"
+
+msgid "From your runs"
+msgstr "自分の実行から"
 
 msgid "Front matter hidden. Switch to Markdown to edit it"
 msgstr "フロントマターは非表示です。編集するにはMarkdownに切り替えてください"
@@ -11115,6 +11243,9 @@ msgstr "ターミナルを隠す"
 msgid "Hide text"
 msgstr "テキストを隠す"
 
+msgid "Hide the agent"
+msgstr "エージェントを非表示"
+
 msgid "Hide workspace activity"
 msgstr "ワークスペースのアクティビティを隠す"
 
@@ -11271,6 +11402,9 @@ msgstr "並列エージェントの仕組みはどうなっていますか?"
 msgid "How grouped commands open."
 msgstr "グループ化されたコマンドの開き方。"
 
+msgid "How is it going?"
+msgstr "調子はどう？"
+
 msgid "How is Paradev different from just running Claude Code in a terminal?"
 msgstr "ターミナルでClaude Codeを動かすのと何が違いますか?"
 
@@ -11336,6 +11470,9 @@ msgstr "https://"
 
 msgid "https://github.com/owner/repo.git or /path/to/repo"
 msgstr "https://github.com/owner/repo.git または /path/to/repo"
+
+msgid "Hugging Face lists no size for its weights."
+msgstr "Hugging Face に重みのサイズの記載がありません。"
 
 msgid "Human"
 msgstr "人間"
@@ -12079,6 +12216,16 @@ msgstr "このサブスクリプションは、あなたがメンバーではな
 msgid "It is linked to {organization}."
 msgstr "{organization} にリンクされています。"
 
+msgid "It is not on this machine yet."
+msgstr "まだこのマシンにありません。"
+
+#. placeholder {0}: formatBytes(freeDiskBytes)
+msgid "It is not on this machine yet. You have {0} of free disk space."
+msgstr "まだこのマシンにありません。ディスクの空き容量は {0} です。"
+
+msgid "It is on this machine and ready to use."
+msgstr "このマシンにあり、すぐに使えます。"
+
 msgid "It is yours alone. Talk to it here, and add it to groups when you want its help there."
 msgstr "あなた専用です。ここで話しかけ、手伝ってほしいときはグループに追加してください。"
 
@@ -12102,6 +12249,10 @@ msgstr "数分で完了します。試している間、T3 Code はインスト�
 
 msgid "It takes a few minutes. On Conductor Cloud? Start with the <0>cloud guide</0>."
 msgstr "数分で完了します。Conductor Cloud をお使いの場合は、まず<0>クラウドガイド</0>をご覧ください。"
+
+#. placeholder {0}: formatNumber(first.step)
+msgid "It was {from} at step {0}."
+msgstr "ステップ {0} では {from} でした。"
 
 msgid "It will open once the connection is back."
 msgstr "接続が戻ると開きます。"
@@ -12258,6 +12409,9 @@ msgstr "待ち続ける"
 
 msgid "Keep working"
 msgstr "作業を続ける"
+
+msgid "Kept for the system"
+msgstr "システム用に確保"
 
 msgid "Kept the new file because it changed after it was created"
 msgstr "新しいファイルを保持しました、作成後に変更されています"
@@ -12418,9 +12572,6 @@ msgstr "最新(v{latestVersion})"
 msgid "Latest news"
 msgstr "最新ニュース"
 
-msgid "Latest results"
-msgstr "最新の結果"
-
 msgid "Launch"
 msgstr "起動"
 
@@ -12464,6 +12615,10 @@ msgstr "学ぶ"
 
 msgid "Learn more"
 msgstr "詳しく見る"
+
+msgctxt "result of a training run"
+msgid "Learned"
+msgstr "わかったこと"
 
 msgid "Learning rate"
 msgstr "学習率"
@@ -12531,6 +12686,10 @@ msgstr "退出中..."
 msgid "Left alone, changed since this turn: {skippedNames}"
 msgstr "このターンの後に変更されたため、そのままにしました: {skippedNames}"
 
+msgctxt "memory that the model does not use"
+msgid "Left free"
+msgstr "空きの残り"
+
 msgid "Left organization"
 msgstr "組織から退出しました"
 
@@ -12590,6 +12749,9 @@ msgstr "ライトテーマ"
 
 msgid "Like building with Paradev?"
 msgstr "Paradevでの開発は気に入りましたか?"
+
+msgid "Likes"
+msgstr "いいね"
 
 msgid "Lime"
 msgstr "ライム"
@@ -13053,6 +13215,9 @@ msgstr "読み込み中..."
 msgid "Loading…"
 msgstr "読み込み中…"
 
+msgid "Loads, but leaves too little room to train"
+msgstr "読み込めますが、学習用の余裕が足りません"
+
 msgctxt "MCP server scope"
 msgid "local"
 msgstr "ローカル"
@@ -13448,6 +13613,9 @@ msgstr "メモリシェア"
 msgid "Memory to load"
 msgstr "読み込みに必要なメモリ"
 
+msgid "Memory to load the weights"
+msgstr "重みの読み込みに必要なメモリ"
+
 msgctxt "machine pressure"
 msgid "Memory-bound"
 msgstr "メモリ不足気味"
@@ -13797,6 +13965,10 @@ msgstr "実行回数の上限"
 msgid "Most training time (hours)"
 msgstr "トレーニング時間の上限 (時間)"
 
+msgctxt "keyboard hint"
+msgid "move"
+msgstr "移動"
+
 msgid "Move"
 msgstr "移動"
 
@@ -14001,11 +14173,17 @@ msgstr "{0} の空きディスク容量が必要です"
 msgid "Needs {0} of free disk space. {1} is free."
 msgstr "{0} の空きディスク容量が必要です。現在の空きは {1} です。"
 
+msgid "Needs {weights} to load"
+msgstr "読み込みに {weights} 必要です"
+
 msgid "Needs Action"
 msgstr "対応が必要"
 
 msgid "Needs approval"
 msgstr "承認が必要"
+
+msgid "Needs approval on Hugging Face"
+msgstr "Hugging Face での承認が必要"
 
 msgid "Needs attention"
 msgstr "要対応"
@@ -14018,6 +14196,9 @@ msgstr "自分の対応が必要"
 
 msgid "Needs retry"
 msgstr "再実行が必要"
+
+msgid "Needs some work before fine-tuning"
+msgstr "ファインチューニングの前に準備が必要です"
 
 msgid "Needs tests"
 msgstr "テストが必要"
@@ -14162,6 +14343,9 @@ msgstr "新しいセクション"
 
 msgid "New section…"
 msgstr "新しいセクション…"
+
+msgid "New seed"
+msgstr "新しいシード"
 
 msgid "New seeds each"
 msgstr "それぞれの新しいシード数"
@@ -15066,6 +15250,10 @@ msgstr "チームで共有されたオートメーションはまだありませ
 msgid "Nobody reviews differently because of it."
 msgstr "それによってレビューのやり方が変わることはない。"
 
+msgctxt "value of a setting"
+msgid "none"
+msgstr "なし"
+
 msgid "None"
 msgstr "なし"
 
@@ -15101,6 +15289,9 @@ msgstr "認証されていません。ベアラーJWT、x-api-key、またはセ
 
 msgid "Not available on this server"
 msgstr "このサーバーでは利用できません"
+
+msgid "Not better than the best earlier run"
+msgstr "これまでの最良の実行を上回っていません"
 
 msgid "Not bound · configure in Settings → Links"
 msgstr "未割り当て · 設定 → リンクで設定"
@@ -15224,6 +15415,9 @@ msgstr "メモ"
 msgid "Notes"
 msgstr "ノート"
 
+msgid "Nothing changed"
+msgstr "変更はありません"
+
 msgid "Nothing finished yet."
 msgstr "完了したものはまだありません。"
 
@@ -15287,6 +15481,10 @@ msgstr "この環境ではNotionが設定されていません。"
 msgid "now"
 msgstr "今"
 
+msgid "Now"
+msgstr "現在"
+
+msgctxt "training runs"
 msgid "Now"
 msgstr "現在"
 
@@ -15385,8 +15583,16 @@ msgstr "フォーカス変更時"
 msgid "On GitHub, it has 15k+ stars, 1,000+ forks, and 100+ contributors. It also hit #1 on Product Hunt."
 msgstr "GitHub ではスター 1.5 万以上、フォーク 1,000 以上、コントリビューター 100 人以上を数えます。Product Hunt でも 1 位を獲得しました。"
 
+msgid "On Hugging Face"
+msgstr "Hugging Face 上"
+
 msgid "On iPhone and iPad, requires iOS 26 or iPadOS 26 or later. Included with Paradev Pro."
 msgstr "iPhone と iPad では iOS 26 または iPadOS 26 以降が必要です。Paradev Pro に含まれています。"
+
+#. placeholder {0}: memory.name
+msgctxt "on one GPU of this model"
+msgid "On one {0}"
+msgstr "{0} 1 台で"
 
 msgid "On our radar. Order and scope may change."
 msgstr "視野には入っています。順序や範囲は変わる可能性があります。"
@@ -15435,6 +15641,9 @@ msgstr "エンジニア1人が10以上の並行ワークストリームを維持
 
 msgid "One engineer sustains 3 or more agent workstreams through a workday."
 msgstr "エンジニア1人が1日を通して3つ以上のエージェントのワークストリームを維持する。"
+
+msgid "One GPU has"
+msgstr "GPU 1 台の容量"
 
 msgid "One human drives at most one agent at a time."
 msgstr "人間1人が同時に動かすエージェントは最大1体。"
@@ -15642,6 +15851,10 @@ msgstr "開く"
 
 msgid "Open"
 msgstr "開く"
+
+msgctxt "anyone can download the model"
+msgid "Open"
+msgstr "公開"
 
 msgctxt "pull request or issue state"
 msgid "Open"
@@ -15967,6 +16180,9 @@ msgstr "ナビゲーションを開く"
 
 msgid "Open on GitHub"
 msgstr "GitHubで開く"
+
+msgid "Open on Hugging Face"
+msgstr "Hugging Face で開く"
 
 msgid "Open page"
 msgstr "ページを開く"
@@ -16418,7 +16634,13 @@ msgstr "オーナー権限が必要"
 msgid "Owns every PTY session and survives app restarts."
 msgstr "すべてのPTYセッションを保持し、アプリの再起動後も動き続けます。"
 
+msgid "p95 latency"
+msgstr "p95 レイテンシ"
+
 msgid "Package"
+msgstr "パッケージ"
+
+msgid "Packages"
 msgstr "パッケージ"
 
 msgid "packages/ui · component registry"
@@ -16865,6 +17087,12 @@ msgstr "支払いが完了しました"
 msgid "PDF"
 msgstr "PDF"
 
+msgid "Peak in your runs"
+msgstr "自分の実行での最大"
+
+msgid "Peak memory"
+msgstr "最大メモリ"
+
 msgid "Peak pace"
 msgstr "最速ペース"
 
@@ -16997,9 +17225,6 @@ msgstr "環境を選択"
 
 msgid "Pick an icon and a color, or upload a custom image. Defaults to the linked GitHub owner's avatar."
 msgstr "アイコンと色を選ぶか、独自の画像をアップロードします。既定ではリンクされたGitHubオーナーのアバターになります。"
-
-msgid "Pick an open model as your base, then train it on your data in a chat."
-msgstr "オープンモデルをベースに選び、チャットで自分のデータを使って学習させます。"
 
 msgid "Pick any"
 msgstr "いくつでも選択"
@@ -17289,6 +17514,9 @@ msgstr "プレフィックス"
 
 msgid "Prefix of this team's task IDs. Changing it renames every task in the team."
 msgstr "このチームのタスク ID の接頭辞です。変更すると、チーム内のすべてのタスクの ID が変わります。"
+
+msgid "Prepare with an agent"
+msgstr "エージェントと準備する"
 
 msgid "Preparing"
 msgstr "準備中"
@@ -17616,6 +17844,9 @@ msgstr "プロパティ"
 
 msgid "Provide either id or slug"
 msgstr "idまたはslugのいずれかを指定してください"
+
+msgid "Provider"
+msgstr "プロバイダー"
 
 msgid "Providers"
 msgstr "プロバイダー"
@@ -18138,6 +18369,9 @@ msgstr "準備完了"
 msgctxt "cloud workspace status"
 msgid "Ready"
 msgstr "準備完了"
+
+msgid "Ready for fine-tuning as it is"
+msgstr "このままファインチューニングに使えます"
 
 msgid "Ready for review"
 msgstr "レビュー可能"
@@ -18721,6 +18955,9 @@ msgstr "エージェントを並べ替える"
 msgid "Repeat"
 msgstr "繰り返す実行"
 
+msgid "Repeat exactly"
+msgstr "完全に同じ条件で再実行"
+
 msgid "Replace"
 msgstr "置き換える"
 
@@ -19154,6 +19391,9 @@ msgctxt "what a tool returned"
 msgid "Result"
 msgstr "結果"
 
+msgid "Result of each seed: {list}"
+msgstr "各シードの結果: {list}"
+
 msgid "Results"
 msgstr "結果"
 
@@ -19177,6 +19417,9 @@ msgstr "リセット時に再開"
 
 msgid "Resume automation"
 msgstr "オートメーションを再開"
+
+msgid "Resume from here"
+msgstr "ここから再開"
 
 msgctxt "Paradev tool"
 msgid "Resumed automation"
@@ -19373,6 +19616,9 @@ msgstr "ロールを更新しました"
 msgid "Roll back an agent session to any checkpoint, conversation and file changes together."
 msgstr "エージェントのセッションを任意のチェックポイントまで巻き戻せます。会話とファイルの変更をまとめて。"
 
+msgid "Room to train"
+msgstr "学習用の余裕"
+
 msgid "Rotate"
 msgstr "回転"
 
@@ -19502,6 +19748,12 @@ msgstr "ワークスペースで実行"
 msgid "run issues in workspaces"
 msgstr "issueをワークスペースで実行する"
 
+msgid "Run it"
+msgstr "実行する"
+
+msgid "Run more seeds"
+msgstr "シードを追加して実行"
+
 msgid "Run now"
 msgstr "今すぐ実行"
 
@@ -19555,6 +19807,9 @@ msgstr "これをターミナルで実行し、表示されたトークンを貼
 
 msgid "Run time"
 msgstr "稼働時間"
+
+msgid "Run to compare the code with"
+msgstr "コードの比較対象にする実行"
 
 msgid "Run workspace command"
 msgstr "ワークスペースのコマンドを実行"
@@ -19642,6 +19897,9 @@ msgstr "オンラインのホストが見つからなかった実行"
 msgid "Runs that started their workspace in the last 7 days"
 msgstr "過去 7 日間にワークスペースを開始した実行"
 
+msgid "Runs that used it"
+msgstr "これを使った実行"
+
 msgid "Runs the tests and reviews each pull request you're asked to review."
 msgstr "テストを実行し、レビューを依頼されたプルリクエストをすべてレビューします。"
 
@@ -19658,8 +19916,14 @@ msgstr "変化なし"
 msgid "Same as Switch Workspace"
 msgstr "「ワークスペースを切り替え」と同じ"
 
+msgid "Same as the best earlier run"
+msgstr "これまでの最良の実行と同じ"
+
 msgid "Same as the previous best"
 msgstr "これまでの最高と同じ"
+
+msgid "Same code, different setup"
+msgstr "コードは同じ、設定が異なる"
 
 msgid "Same session"
 msgstr "同じセッション"
@@ -19935,6 +20199,9 @@ msgstr "変更されたファイルを検索"
 msgid "Search chats..."
 msgstr "チャットを検索..."
 
+msgid "Search datasets"
+msgstr "データセットを検索"
+
 msgid "Search developers"
 msgstr "開発者を検索"
 
@@ -20075,6 +20342,9 @@ msgstr "ランキングで対戦相手を検索"
 
 msgid "Search the web"
 msgstr "Webを検索"
+
+msgid "Search this machine"
+msgstr "このマシンを検索"
 
 msgid "Search triggers..."
 msgstr "トリガーを検索..."
@@ -20223,6 +20493,12 @@ msgstr "直近30日の実績が公開リーダーボードでどの位置にな�
 msgid "Seed"
 msgstr "シード"
 
+#. placeholder {0}: formatNumber(result.seed)
+#. placeholder {0}: formatNumber(run.seed)
+#. placeholder {0}: formatNumber(run.spec.seed)
+msgid "seed {0}"
+msgstr "シード {0}"
+
 #. placeholder {0}: formatNumber(run.seed)
 #. placeholder {0}: formatNumber(run.spec.seed)
 msgid "Seed {0}"
@@ -20240,7 +20516,6 @@ msgid "Select"
 msgstr "Select"
 
 #. placeholder {0}: automation.name
-#. placeholder {0}: run.spec.name
 msgid "Select {0}"
 msgstr "{0} を選択"
 
@@ -21034,6 +21309,9 @@ msgstr "このエージェントのステータス表示と通知を有効にし
 msgid "Show text"
 msgstr "テキストを表示"
 
+msgid "Show the agent"
+msgstr "エージェントを表示"
+
 msgid "Show the next tab in the right sidebar without moving focus"
 msgstr "フォーカスを移動せずに右サイドバーの次のタブを表示"
 
@@ -21307,6 +21585,10 @@ msgstr "シミュレータ"
 
 msgid "Simulator starts when the workspace wakes up"
 msgstr "ワークスペースが起動するとシミュレータを開始します"
+
+msgctxt "compared with an earlier run"
+msgid "since"
+msgstr "比較元"
 
 msgid "Since 2025"
 msgstr "2025年から"
@@ -21823,9 +22105,6 @@ msgstr "新しく始める"
 msgid "Start from a template"
 msgstr "テンプレートから開始"
 
-msgid "Start from an open model"
-msgstr "オープンモデルから始める"
-
 msgid "Start new session"
 msgstr "新しいセッションを開始"
 
@@ -21893,6 +22172,9 @@ msgstr "チャットセッションを開始中"
 
 msgid "Starting cloud workspace"
 msgstr "クラウドワークスペースを開始中"
+
+msgid "Starting the agent"
+msgstr "エージェントを起動中"
 
 msgid "Starting the agent…"
 msgstr "エージェントを起動しています…"
@@ -21988,6 +22270,9 @@ msgstr "ステップ"
 
 msgid "Steps 3 and 4 repeat until the page is right."
 msgstr "ページが仕上がるまでステップ3と4を繰り返します。"
+
+msgid "Steps/min"
+msgstr "ステップ/分"
 
 msgid "Still asks in Full access mode"
 msgstr "フルアクセスでも確認が必要です"
@@ -22780,6 +23065,9 @@ msgstr "エージェントは {displayName} でこれを行えます。インス
 msgid "The agent can do this with {displayName}. Install it to continue."
 msgstr "エージェントは {displayName} でこれを行えます。続けるにはインストールしてください。"
 
+msgid "The agent can read the results, the output and the checkpoints here."
+msgstr "エージェントはここで結果、出力、チェックポイントを読み取れます。"
+
 msgid "The agent can use {displayName} now."
 msgstr "エージェントが {displayName} を使えるようになりました。"
 
@@ -22852,6 +23140,12 @@ msgstr "ビルドが {BUILD_LIMIT_MINUTES} 分を超えたため停止しまし�
 msgid "The build stopped unexpectedly"
 msgstr "ビルドが予期せず停止しました"
 
+msgid "The built-in fine-tuning cannot read these columns, or there is no split named train."
+msgstr "組み込みのファインチューニングではこれらの列を読み取れないか、train という名前の分割がありません。"
+
+msgid "The built-in fine-tuning trains text models. An agent can write a script for this one."
+msgstr "組み込みのファインチューニングはテキストモデル用です。このモデルにはエージェントがスクリプトを書けます。"
+
 msgid "The button now stands out. I checked it in your pane."
 msgstr "ボタンが目立つようになりました。ペインで確認済みです。"
 
@@ -22876,8 +23170,14 @@ msgstr "クラウドワークスペースが起動していません。起動し
 msgid "The cloud workspace should have started but didn't answer in time. The next run tries again."
 msgstr "クラウドワークスペースは起動しているはずですが、時間内に応答がありませんでした。次回の実行で再試行します。"
 
+msgid "The code cannot be compared"
+msgstr "コードを比較できません"
+
 msgid "The code changed after the earlier runs, so these results may not compare fairly."
 msgstr "以前の実行の後にコードが変わったため、これらの結果を公平に比較できない可能性があります。"
+
+msgid "The code changed too much to show here"
+msgstr "コードの変更が多すぎるため、ここには表示できません"
 
 msgid "The commands Paradev runs to set up, run and archive this project's workspaces, from the repository's config.toml."
 msgstr "このプロジェクトのワークスペースをセットアップ、実行、アーカイブするときに Paradev が実行するコマンド（リポジトリの config.toml）。"
@@ -23273,6 +23573,9 @@ msgstr "サイトの証明書の有効期限が切れています"
 msgid "The site's certificate is invalid"
 msgstr "サイトの証明書が無効です"
 
+msgid "The size of this model is not known"
+msgstr "このモデルのサイズは不明です"
+
 msgid "The stack changed while this was open. Check it and try again."
 msgstr "開いている間にスタックが変わりました。確認してからもう一度お試しください。"
 
@@ -23320,6 +23623,18 @@ msgstr "ユーザーはツールチップにショートカットだけを表示
 "1. ツールチップの呼び出し箇所を探す。\n"
 "2. ラベルを削除し、`HotkeyLabel` のキーキャップは残す。\n"
 "3. Kbd のスタイルがチップの背景上でも見えることを確認する。"
+
+msgid "The weights are downloading to this machine."
+msgstr "重みをこのマシンにダウンロードしています。"
+
+#. placeholder {0}: formatBytes(memory.totalBytes)
+#. placeholder {1}: formatBytes(fit.reservedBytes)
+msgid "The weights need {weights} of {0}. Anvil keeps {1} free for the system."
+msgstr "重みには {0} のうち {weights} が必要です。Anvil はシステム用に {1} を空けておきます。"
+
+#. placeholder {0}: formatBytes(memory.totalBytes)
+msgid "The weights need {weights}, and the most that one run gets here is {0}."
+msgstr "重みには {weights} 必要ですが、ここで 1 つの実行が使えるのは最大 {0} です。"
 
 msgid "The workspace could not be created."
 msgstr "ワークスペースを作成できませんでした。"
@@ -23535,6 +23850,9 @@ msgstr "この設定は無効です: {0}"
 msgid "This conversation is too long for the model"
 msgstr "この会話はモデルには長すぎます"
 
+msgid "This data is not on Hugging Face, so Anvil cannot show its rows here. Open a run to see the project that has it."
+msgstr "このデータは Hugging Face にないため、Anvil はここに行を表示できません。実行を開くと、データのあるプロジェクトを確認できます。"
+
 msgid "This deletes the Dev and your chat with it, and takes it out of every group. It cannot be undone."
 msgstr "Dev とそのチャットが削除され、すべてのグループから外されます。この操作は元に戻せません。"
 
@@ -23623,6 +23941,12 @@ msgstr "通常より時間がかかっています。セッションはすでに
 msgid "This is taking longer than usual. The workspace may already be ready. Reloading can pick it up."
 msgstr "通常より時間がかかっています。ワークスペースはすでに準備できているかもしれません。再読み込みで表示される場合があります。"
 
+msgid "This is the first result with this script, model and data."
+msgstr "このスクリプト、モデル、データでの最初の結果です。"
+
+msgid "This is the first run with saved code in this project. Later runs show what changed since an earlier run."
+msgstr "このプロジェクトでコードが保存された最初の実行です。以降の実行では、以前の実行からの変更点が表示されます。"
+
 msgid "This issue link is invalid."
 msgstr "このissueリンクは無効です。"
 
@@ -23646,6 +23970,9 @@ msgstr "このMac"
 
 msgid "This machine"
 msgstr "このマシン"
+
+msgid "This machine has"
+msgstr "このマシンの容量"
 
 msgid "This machine size is not available for your organization. Pick another size"
 msgstr "このマシンサイズは組織で利用できません。別のサイズを選んでください"
@@ -23775,6 +24102,9 @@ msgstr "ラベル、コマンド、引数、プロンプトと再開設定、環
 
 msgid "This repository does not allow merging from here."
 msgstr "このリポジトリはここからのマージを許可していません。"
+
+msgid "This run"
+msgstr "この実行"
 
 msgid "This schedule has no runs left."
 msgstr "このスケジュールには残りの実行がありません。"
@@ -23957,6 +24287,10 @@ msgstr "チケットから本番まで中央値1日未満"
 msgid "Tier"
 msgstr "ティア"
 
+msgctxt "the model barely fits in memory"
+msgid "Tight"
+msgstr "ぎりぎり"
+
 msgid "Time"
 msgstr "時間"
 
@@ -23977,6 +24311,10 @@ msgstr "ヒント"
 
 msgid "Title"
 msgstr "タイトル"
+
+msgctxt "changed from A to B"
+msgid "to"
+msgstr "→"
 
 msgid "To"
 msgstr "移動先"
@@ -24099,6 +24437,9 @@ msgstr "直近30日のセッションあたりトークン"
 msgid "Tokens stay off your machine"
 msgstr "トークンはマシンに残らない"
 
+msgid "Tokens/s"
+msgstr "トークン/秒"
+
 msgid "Tomorrow"
 msgstr "明日"
 
@@ -24109,6 +24450,16 @@ msgstr "僅差で判定できません: {name} とベースラインの結果が
 #. placeholder {1}: number(best.mean)
 msgid "Too close to call. <0>{0}</0> is slightly ahead ({metric} {1}), but the difference can come from the seed."
 msgstr "僅差で判定できません。<0>{0}</0> がわずかに上回っていますが ({metric} {1})、差はシードによる可能性があります。"
+
+msgctxt "the model does not fit in memory"
+msgid "Too large"
+msgstr "大きすぎます"
+
+msgid "Too large for one of your GPUs"
+msgstr "お使いの GPU 1 台には大きすぎます"
+
+msgid "Too large for this machine"
+msgstr "このマシンには大きすぎます"
 
 msgid "Too large to expand"
 msgstr "大きすぎて展開できません"
@@ -24236,14 +24587,17 @@ msgstr "Python 3 を使ってサンプルテキストで文字単位のモデル
 msgid "Train a tiny model from scratch"
 msgstr "ごく小さなモデルをゼロから学習"
 
+msgid "Train every weight"
+msgstr "すべての重みを学習"
+
 msgid "Train from scratch on sample text for 60 steps. Saves validation loss and a checkpoint."
 msgstr "サンプルテキストを使い、60 ステップでゼロから学習します。検証損失とチェックポイントを保存します。"
 
+msgid "Training loss"
+msgstr "トレーニング損失"
+
 msgid "Training minutes"
 msgstr "トレーニング時間 (分)"
-
-msgid "Training now"
-msgstr "学習中"
 
 msgid "Training runs"
 msgstr "トレーニングの実行"
@@ -24404,6 +24758,10 @@ msgstr "両手"
 
 msgid "Type"
 msgstr "型"
+
+msgctxt "kind of model"
+msgid "Type"
+msgstr "種類"
 
 msgctxt "sort order"
 msgid "Type"
@@ -24993,9 +25351,6 @@ msgstr "別のポートを使用"
 msgid "Use Any Agents"
 msgstr "好きなエージェントを使う"
 
-msgid "Use as base"
-msgstr "ベースとして使用"
-
 msgid "Use as workspace run"
 msgstr "ワークスペースの実行に使用"
 
@@ -25007,6 +25362,9 @@ msgstr "Claude Code、Codex、その他どのコーディングエージェン�
 
 msgid "Use example"
 msgstr "例を使用"
+
+msgid "Use for a new run"
+msgstr "新しい実行で使う"
 
 msgid "Use global default"
 msgstr "グローバルのデフォルトを使用"
@@ -25058,9 +25416,6 @@ msgstr "刷新されたウィンドウレイアウトを使用します：アイ
 
 msgid "Use this account"
 msgstr "このアカウントを使用"
-
-msgid "Use this dataset"
-msgstr "このデータセットを使う"
 
 msgid "Use this folder"
 msgstr "このフォルダを使用"
@@ -25128,6 +25483,21 @@ msgstr "プランの上限を使用します。"
 
 msgid "v2ProjectId does not match the workspace's project"
 msgstr "v2ProjectIdがワークスペースのプロジェクトと一致しません"
+
+msgid "Validation loss"
+msgstr "検証損失"
+
+#. placeholder {0}: formatNumber(loss, metricFormat("loss", loss))
+msgid "Validation loss {0}"
+msgstr "検証損失 {0}"
+
+msgid "Validation loss is at or near its best, so there is no sign of overfitting."
+msgstr "検証損失は最良値かその付近にあるため、過学習の兆候はありません。"
+
+#. placeholder {0}: formatNumber(signal.bestStep)
+#. placeholder {1}: formatNumber( signal.bestValue, metricFormat("loss", signal.bestValue), )
+msgid "Validation loss was best at step {0} ({1}), while training loss kept falling. That is a sign of overfitting."
+msgstr "検証損失はステップ {0} ({1}) で最良でしたが、トレーニング損失はその後も下がり続けました。これは過学習の兆候です。"
 
 msgid "Value"
 msgstr "値"
@@ -25372,6 +25742,9 @@ msgctxt "Paradev tool"
 msgid "Waiting for terminal output"
 msgstr "ターミナル出力を待っています"
 
+msgid "Waiting for the first metrics"
+msgstr "最初のメトリクスを待っています"
+
 msgid "Waiting for the subagent's first message…"
 msgstr "サブエージェントの最初のメッセージを待っています…"
 
@@ -25531,6 +25904,9 @@ msgstr "週ごとの登録完了率"
 msgid "Weekly Sonnet limit reached"
 msgstr "Sonnet の週間上限に達しました"
 
+msgid "Weights"
+msgstr "重み"
+
 msgid "Welcome back"
 msgstr "おかえりなさい"
 
@@ -25568,8 +25944,14 @@ msgstr "変更点"
 msgid "What comes with you"
 msgstr "引き継げるもの"
 
+msgid "What did this run show?"
+msgstr "この実行から何がわかりましたか？"
+
 msgid "What did you see on the page?"
 msgstr "ページで何を見ましたか？"
+
+msgid "What do you expect this run to show?"
+msgstr "この実行で何を確かめたいですか？"
 
 msgid "What do you want to do?"
 msgstr "何をしますか?"
@@ -25634,6 +26016,9 @@ msgstr "解決したい課題は何ですか?"
 msgid "What shipped"
 msgstr "リリースした内容"
 
+msgid "What should I try next?"
+msgstr "次に何を試せばいい？"
+
 msgid "What should run automatically?"
 msgstr "何を自動で実行しますか？"
 
@@ -25669,6 +26054,9 @@ msgstr "これまでのリリース"
 
 msgid "What would you like to know?"
 msgstr "何を知りたいですか?"
+
+msgid "What you can do with it"
+msgstr "このモデルでできること"
 
 msgid "What you get"
 msgstr "得られるもの"
@@ -25739,6 +26127,9 @@ msgstr "どのエージェントでオートメーションを実行できます
 msgid "Which AI coding agents are supported?"
 msgstr "どのAIコーディングエージェントに対応していますか?"
 
+msgid "Which one should I keep?"
+msgstr "どれを残せばいい？"
+
 msgid "Which plans include automations?"
 msgstr "オートメーションはどのプランに含まれますか？"
 
@@ -25753,6 +26144,10 @@ msgstr "誰が Claude Code、Codex、pdev を誰のアカウントで使って�
 
 msgid "Whole Task"
 msgstr "タスク完遂"
+
+msgctxt "reason for a training run"
+msgid "Why"
+msgstr "目的"
 
 msgid "Width"
 msgstr "幅"
@@ -25782,11 +26177,17 @@ msgstr "アイコンあり"
 msgid "With label"
 msgstr "ラベルあり"
 
+msgid "With one seed, this gap can be luck. Run another seed."
+msgstr "シードが 1 つだけでは、この差は偶然の可能性があります。別のシードで実行してください。"
+
 msgid "with or without attachments"
 msgstr "添付の有無を問わず"
 
 msgid "With the Paradev mobile app, I can address production issues from anywhere."
 msgstr "Paradevのモバイルアプリがあれば、どこからでも本番環境の問題に対応できます。"
+
+msgid "with uncommitted changes"
+msgstr "未コミットの変更あり"
 
 msgid "Wordmark, black"
 msgstr "ワードマーク（黒）"
@@ -26056,6 +26457,10 @@ msgstr "黄"
 msgid "Yes"
 msgstr "はい"
 
+msgctxt "the model fits in memory"
+msgid "Yes"
+msgstr "はい"
+
 msgid "Yes, demote me"
 msgstr "はい、降格します"
 
@@ -26224,6 +26629,9 @@ msgstr "保存していない環境変数があります。閉じてもよろし
 
 msgid "You install and connect once per account."
 msgstr "インストールと接続は、アカウントごとに一度だけです。"
+
+msgid "You need to accept its license on Hugging Face before you download it."
+msgstr "ダウンロードの前に Hugging Face でライセンスに同意する必要があります。"
 
 msgid "You need to be part of an organization to connect accounts."
 msgstr "アカウントを接続するには、組織に所属している必要があります。"
@@ -26429,6 +26837,9 @@ msgstr "入力したプロンプト"
 
 msgid "Your rank"
 msgstr "あなたのランク"
+
+msgid "Your results with this model"
+msgstr "このモデルでの自分の結果"
 
 #. placeholder {0}: String(gaps.length)
 msgid "Your rung is a weighted score across the {0} objectives measured for you, so a strong one offsets a weak one. Measured over the trailing 30 days."

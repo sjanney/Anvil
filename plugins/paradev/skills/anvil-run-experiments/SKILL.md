@@ -22,7 +22,7 @@ Take these from the request when you can. Ask one short question if the metric o
 
 ## 2. Measure the baseline
 
-The first setup in the experiment is the baseline. Launch the current setup two times with two seeds, before you change anything. Do smoke runs without the experiment ID, because the first finished setup becomes the baseline. The gap between the two seeds is the noise. An idea that wins by less than the noise has not won.
+Launch the current setup two times with two seeds, before you change anything. Then call `experiment_baseline` with one of these runs, before you see other results. Without it, the first setup that finishes becomes the baseline. Do smoke runs without the experiment ID. The gap between the two seeds is the noise. An idea that wins by less than the noise has not won.
 
 Reserve budget now: two runs for the baseline and one or two at the end to confirm the winner.
 
@@ -47,7 +47,7 @@ A single good run is not a win. Repeat the best setup with a new seed by using `
 - `unproven`: add a seed, or report that the gain is not proven.
 - `worse`: return to the best earlier setup.
 
-If you edit any file between the seeds, they are not repeats, because the code is different.
+If you edit any file between the seeds, they are not repeats, because the code is different. The same is true if a file in `data` changed.
 
 ## 5. Finish
 
@@ -63,6 +63,7 @@ Call `experiment_finish` with a conclusion. Then report the points below. In an 
 
 ## Rules
 
+- Never change the baseline after you see results, unless the user asks.
 - Never change the validation data, the metric, or the target to get a better score. If they are wrong, stop and tell the user. The old results are then not comparable.
 - Never train on validation or test rows.
 - Do not change the host limits and do not start a second experiment to get more budget. Ask the user.

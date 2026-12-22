@@ -1,9 +1,11 @@
 import { Trans } from "@lingui/react/macro";
 import { createFileRoute, useNavigate } from "@tanstack/react-router";
-import { useCreateAgentSession } from "renderer/hooks/useCreateAgentSession";
 import { StateScreenShell } from "renderer/routes/_authenticated/_dashboard/components/StateScreenShell";
+import { RunAgentToggle } from "../../components/RunAgentToggle";
 import { useExperiment } from "../../hooks/useExperiment";
-import { runExperimentPrompt } from "../../utils/runPrompts";
+import { useRunCurves } from "../../hooks/useRunCurves";
+import { useRunAgent } from "../../providers/RunAgentProvider";
+import { repeatSeedsPrompt, runExperimentPrompt } from "../../utils/runPrompts";
 import { ExperimentRecordView } from "./components/ExperimentRecordView";
 
 export const Route = createFileRoute(
@@ -16,7 +18,12 @@ function ExperimentPage() {
 	const { experimentId } = Route.useParams();
 	const navigate = useNavigate();
 	const { experiment, stop } = useExperiment(experimentId);
-	const { createSession, isPending } = useCreateAgentSession();
+	const agent = useRunAgent();
+	const curves = useRunCurves(
+		experiment.data?.results.candidates.flatMap(({ runIds }) =>
+			runIds.slice(0, 1),
+		) ?? [],
+	);
 	const { data } = experiment;
 
 	if (!data) {
@@ -33,13 +40,14 @@ function ExperimentPage() {
 	return (
 		<ExperimentRecordView
 			experiment={data}
+			curves={curves}
 			isStopping={stop.isPending}
-			isAskingAgent={isPending}
+			isAskingAgent={agent.isStarting}
+			agentToggle={<RunAgentToggle />}
 			onBack={() => navigate({ to: "/training/experiments" })}
 			onStop={() => stop.mutate()}
-			onAskAgent={() =>
-				void createSession(runExperimentPrompt(data), { preferChat: true })
-			}
+			onAskAgent={() => agent.ask(runExperimentPrompt(data))}
+			onRepeatSeeds={() => agent.ask(repeatSeedsPrompt(data))}
 			onOpenRun={(runId) =>
 				navigate({ to: "/training/$runId", params: { runId } })
 			}

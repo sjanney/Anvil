@@ -20,6 +20,7 @@ test("groups seeds by setup, best first, and tells setups with one name apart", 
 		name: run.spec.name,
 		seed: run.spec.seed ?? null,
 		code: "same",
+		data: null,
 		status: "succeeded" as const,
 		metrics: { loss: run.value },
 	}));

@@ -22,6 +22,7 @@ const meta = {
 		onBack: fn(),
 		onStop: fn(),
 		onAskAgent: fn(),
+		onRepeatSeeds: fn(),
 		onOpenRun: fn(),
 		onCompare: fn(),
 	},
@@ -52,11 +53,19 @@ export const NeedsMoreSeeds: Story = {
 				baseline: baseline && { ...baseline, seeds: 1 },
 				verdict: "unproven",
 				targetMet: false,
+				candidates: EXPERIMENT.results.candidates.map((candidate) => ({
+					...candidate,
+					seeds: 1,
+				})),
 			},
 		},
 	},
-	play: async ({ canvas }) => {
+	play: async ({ canvas, args }) => {
 		await expect(canvas.getByText(/Repeat both with 2/)).toBeVisible();
+		await userEvent.click(
+			canvas.getByRole("button", { name: "Run more seeds" }),
+		);
+		await expect(args.onRepeatSeeds).toHaveBeenCalledOnce();
 	},
 };
 

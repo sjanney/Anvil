@@ -26,13 +26,13 @@ import {
 	YAxis,
 } from "recharts";
 import { AnvilMetricNumber } from "../../../components/AnvilMetricNumber";
+import { RUN_COLORS } from "../../constants";
 import {
 	defaultMetric,
 	metricFormat,
 	metricLabel,
 } from "../../utils/runMetrics";
 import { CurveEndPoint } from "./components/CurveEndPoint";
-import { RUN_COLORS as COLORS } from "./constants";
 
 interface RunProgressChartProps {
 	series: { name: string; samples: RunMetricSample[] }[];
@@ -69,10 +69,15 @@ export function RunProgressChart({
 	const config = Object.fromEntries(
 		series.map(({ name }, index) => [
 			`run${index}`,
-			{ label: name, color: COLORS[index % COLORS.length] },
+			{ label: name, color: RUN_COLORS[index % RUN_COLORS.length] },
 		]),
 	);
-	for (const [index, { samples }] of series.entries()) {
+	const shown = series
+		.map((entry, index) => ({ ...entry, index }))
+		.filter(({ samples }) =>
+			samples.some(({ values }) => typeof values[metric] === "number"),
+		);
+	for (const { index, samples } of shown) {
 		for (const { step, values } of samples) {
 			const value = values[metric];
 			if (typeof value !== "number") continue;
@@ -85,19 +90,15 @@ export function RunProgressChart({
 		(a, b) => (a.step ?? 0) - (b.step ?? 0),
 	);
 	if (!points.length) return null;
-	const last = series.length === 1 ? points.at(-1) : undefined;
+	const last =
+		shown.length === 1 && shown[0]?.index === 0 ? points.at(-1) : undefined;
 	const shortStep = (step: number) =>
 		formatNumber(step, { maximumSignificantDigits: 4 });
 	const shortValue = (value: number) =>
 		formatNumber(value, metricFormat(metric, value));
 
 	return (
-		<section
-			className={cn(
-				"min-w-0",
-				!compact && "space-y-2 rounded-xl border border-border bg-card p-3",
-			)}
-		>
+		<section className={cn("min-w-0", !compact && "space-y-2")}>
 			<div
 				className={cn(
 					"flex flex-wrap items-center justify-between gap-2",
@@ -140,7 +141,7 @@ export function RunProgressChart({
 				<ChartContainer
 					config={config}
 					className={
-						compact ? "aspect-auto h-16 w-full" : "aspect-auto h-56 w-full"
+						compact ? "aspect-auto h-16 w-full" : "aspect-auto h-64 w-full"
 					}
 				>
 					<LineChart
@@ -184,12 +185,12 @@ export function RunProgressChart({
 								/>
 							}
 						/>
-						{series.map((entry, index) => (
+						{shown.map(({ index, ...entry }) => (
 							<Line
 								key={`${entry.name}-${index}`}
 								type="linear"
 								dataKey={`run${index}`}
-								stroke={COLORS[index % COLORS.length]}
+								stroke={RUN_COLORS[index % RUN_COLORS.length]}
 								strokeWidth={2}
 								strokeLinecap="round"
 								isAnimationActive={!reducedMotion}
@@ -210,7 +211,7 @@ export function RunProgressChart({
 												<CurveEndPoint
 													x={cx}
 													y={cy}
-													color={COLORS[0]}
+													color={RUN_COLORS[0]}
 													live={live}
 												/>,
 												overlay,
@@ -226,9 +227,9 @@ export function RunProgressChart({
 					className="pointer-events-none absolute inset-0"
 				/>
 			</div>
-			{series.length > 1 && (
+			{!compact && shown.length > 1 && (
 				<ul className="flex flex-wrap gap-x-4 gap-y-1 text-muted-foreground text-xs">
-					{series.map((entry, index) => (
+					{shown.map(({ index, ...entry }) => (
 						<li
 							key={`${entry.name}-${index}`}
 							className="inline-flex items-center gap-1.5"
@@ -236,7 +237,9 @@ export function RunProgressChart({
 							<span
 								aria-hidden
 								className="size-2 rounded-full"
-								style={{ backgroundColor: COLORS[index % COLORS.length] }}
+								style={{
+									backgroundColor: RUN_COLORS[index % RUN_COLORS.length],
+								}}
 							/>
 							{entry.name}
 						</li>

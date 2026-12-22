@@ -1,3 +1,9 @@
+import {
+	ANSWER_COLUMNS,
+	CHAT_COLUMNS,
+	QUESTION_COLUMNS,
+} from "./dataset-format";
+
 /**
  * Trains a LoRA adapter with MLX on Apple chips, or with PEFT on CUDA and CPU.
  * It holds out examples and measures the model before the first step, so the
@@ -14,6 +20,7 @@ import random
 import shutil
 import signal
 import sys
+import time
 import types
 from itertools import islice
 from pathlib import Path
@@ -65,11 +72,11 @@ def read_rows():
         rows = load_dataset(name, config, split="train", streaming=True)
     return list(islice(rows, args.examples))
 
-QUESTIONS = ["prompt", "instruction", "question", "query", "input"]
-ANSWERS = ["completion", "response", "output", "answer", "chosen"]
+QUESTIONS = ${JSON.stringify(QUESTION_COLUMNS)}
+ANSWERS = ${JSON.stringify(ANSWER_COLUMNS)}
 
 def to_messages(row):
-    for name in ("messages", "conversations"):
+    for name in ${JSON.stringify(CHAT_COLUMNS)}:
         turns = row.get(name)
         if turns:
             roles = {"human": "user", "gpt": "assistant"}
@@ -112,6 +119,12 @@ def prepare(tokenizer):
 eval_every = max(1, min(50, args.steps // 4))
 report_every = max(1, min(5, args.steps // 20))
 losses = []
+usage = {}
+
+def record_speed(steps, started):
+    seconds = time.monotonic() - started
+    if steps and seconds:
+        usage["steps_per_minute"] = 60 * steps / seconds
 
 def finish_checkpoint(step, save):
     # A folder appears under its final name only when it is complete.
@@ -128,11 +141,17 @@ def record_validation(step, loss):
 
 def train_with_mlx():
     import mlx.core as mx
+    from mlx import nn
     from mlx.utils import tree_flatten
     from mlx_lm import load
     from mlx_lm.lora import CONFIG_DEFAULTS, train_model
     from mlx_lm.tuner.callbacks import TrainingCallback
     from mlx_lm.tuner.datasets import create_dataset
+
+    # mlx_lm computes the loss in the precision of the model. Half precision
+    # rounds small losses to steps of about 0.06, which hides real differences.
+    cross_entropy = nn.losses.cross_entropy
+    nn.losses.cross_entropy = lambda logits, *rest, **options: cross_entropy(logits.astype(mx.float32), *rest, **options)
 
     model, tokenizer = load(args.model)
     train, validation, kind = prepare(tokenizer)
@@ -159,6 +178,8 @@ def train_with_mlx():
         def on_train_loss_report(self, info):
             self.step = info["iteration"]
             log(self.step, loss=info["train_loss"])
+            if info.get("peak_memory"):
+                usage["peak_memory_gb"] = info["peak_memory"]
             if stopping:
                 raise Stop
         def on_val_loss_report(self, info):
@@ -167,6 +188,7 @@ def train_with_mlx():
                 finish_checkpoint(info["iteration"], save)
 
     record = Record()
+    started = time.monotonic()
     try:
         train_model(
             types.SimpleNamespace(**options), model,
@@ -174,6 +196,7 @@ def train_with_mlx():
         )
     except Stop:
         print("Stopping: saving the adapter first.")
+    record_speed(record.step, started)
     finish_checkpoint(record.step, save)
     shutil.rmtree(scratch, ignore_errors=True)
 
@@ -235,6 +258,7 @@ def train_with_peft():
     optimizer = torch.optim.AdamW([p for p in model.parameters() if p.requires_grad], lr=args.learning_rate)
     validate(0)
     recent, step = [], 0
+    started = time.monotonic()
     for step in range(1, args.steps + 1):
         at = (step - 1) * args.batch_size
         loss = loss_of([train[(at + offset) % len(train)] for offset in range(args.batch_size)])
@@ -253,6 +277,9 @@ def train_with_peft():
         if step % eval_every == 0 or step == args.steps:
             validate(step)
             finish_checkpoint(step, model.save_pretrained)
+    record_speed(step, started)
+    if device == "cuda":
+        usage["peak_memory_gb"] = torch.cuda.max_memory_allocated() / 1e9
     if stopping:
         finish_checkpoint(step, model.save_pretrained)
 
@@ -265,8 +292,8 @@ else:
 history.close()
 if stopping:
     sys.exit(143)
-result = {}
+result = dict(usage)
 if losses:
-    result = {"validation_loss": losses[-1], "validation_loss_before": losses[0]}
+    result.update(validation_loss=losses[-1], validation_loss_before=losses[0])
 (output / "metrics.json").write_text(json.dumps({name: value for name, value in result.items() if math.isfinite(value)}))
 `.trim();

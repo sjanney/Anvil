@@ -26,16 +26,16 @@ export function ExperimentVerdict({
 	const number = (value: number) =>
 		formatNumber(value, metricFormat(metricKey, value));
 	const metric = metricLabel(metricKey);
-	const name = <span className="font-medium">{bestName}</span>;
+	const name = <span>{bestName}</span>;
 	const needsSeeds =
 		verdict === "unproven" &&
 		((best?.seeds ?? 0) < MIN_SEEDS || (baseline?.seeds ?? 0) < MIN_SEEDS);
 	return (
-		<section className="space-y-1 rounded-xl border border-border bg-card px-4 py-3.5 text-sm">
-			<p>
-				{!best || !baseline ? (
+		<section className="space-y-0.5 text-[13px]">
+			<p className="font-semibold text-[15px] leading-snug">
+				{!best ? (
 					<Trans>No run has finished with a result yet.</Trans>
-				) : verdict === null ? (
+				) : !baseline || verdict === null ? (
 					<Trans>
 						{name} is the best setup so far: {metric} {number(best.mean)}
 					</Trans>

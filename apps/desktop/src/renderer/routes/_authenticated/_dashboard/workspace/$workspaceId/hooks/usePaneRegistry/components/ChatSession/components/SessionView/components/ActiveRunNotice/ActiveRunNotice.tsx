@@ -6,6 +6,7 @@ import { useNavigate } from "@tanstack/react-router";
 import { useNow } from "renderer/hooks/useNow";
 import { AnvilRunStatusBadge } from "renderer/routes/_authenticated/_dashboard/components/AnvilRunStatusBadge";
 import { useAnvilRun } from "renderer/routes/_authenticated/_dashboard/hooks/useAnvilRun";
+import { RunStatusGlyph } from "renderer/routes/_authenticated/_dashboard/training/components/RunStatusGlyph";
 import {
 	latestSample,
 	metricLabel,
@@ -21,12 +22,26 @@ export function ActiveRunNotice({ runId }: { runId: string }) {
 	const now = useNow(CLOCK_TICK_MS, run?.status !== "queued");
 	if (!run) return null;
 	const live = latestSample(run.progress?.samples);
+	const openRun = () =>
+		void navigate({ to: "/training/$runId", params: { runId } });
 	return (
 		<div className="@container flex min-w-0 items-center gap-3 py-1.5 pr-2 pl-3 font-sans text-[13px] motion-safe:animate-in motion-safe:fade-in-0 motion-safe:slide-in-from-bottom-1 motion-safe:duration-200">
-			<AnvilRunStatusBadge status={run.status} className="shrink-0" />
-			<span className="min-w-0 flex-1 truncate font-medium">
+			<RunStatusGlyph
+				status={run.status}
+				className="shrink-0 @min-[420px]:hidden"
+			/>
+			<AnvilRunStatusBadge
+				status={run.status}
+				className="hidden shrink-0 @min-[420px]:inline-flex"
+			/>
+			<button
+				type="button"
+				title={run.spec.name}
+				onClick={openRun}
+				className="min-w-0 flex-1 truncate rounded-sm text-left font-medium outline-none hover:underline focus-visible:ring-2 focus-visible:ring-ring/60"
+			>
 				{run.spec.name}
-			</span>
+			</button>
 			{live && (
 				<span className="hidden shrink-0 text-muted-foreground tabular-nums @min-[520px]:inline">
 					<Trans>
@@ -55,9 +70,8 @@ export function ActiveRunNotice({ runId }: { runId: string }) {
 				<Button
 					size="sm"
 					variant="ghost"
-					onClick={() =>
-						void navigate({ to: "/training/$runId", params: { runId } })
-					}
+					className="hidden @min-[420px]:inline-flex"
+					onClick={openRun}
 				>
 					<Trans>Open run</Trans>
 				</Button>

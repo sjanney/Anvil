@@ -1,10 +1,10 @@
 import type { RunStatus } from "@anvil/core";
-import { useLingui } from "@lingui/react/macro";
 import { SpinningIcon } from "@superset/ui/atoms/SpinningIcon";
 import { Badge } from "@superset/ui/badge";
 import { cn } from "@superset/ui/utils";
 import { Loader2 } from "lucide-react";
 import { useState } from "react";
+import { useRunStatusLabel } from "../../training/hooks/useRunStatusLabel";
 import { CompletedMark } from "./components/CompletedMark";
 
 export function AnvilRunStatusBadge({
@@ -14,18 +14,9 @@ export function AnvilRunStatusBadge({
 	status: RunStatus;
 	className?: string;
 }) {
-	const { t } = useLingui();
+	const label = useRunStatusLabel()(status);
 	const [firstStatus] = useState(status);
 	const changed = status !== firstStatus;
-	const labels: Record<RunStatus, string> = {
-		queued: t({ message: "Queued", context: "training run status" }),
-		running: t({ message: "Running", context: "training run status" }),
-		canceling: t({ message: "Stopping", context: "training run status" }),
-		succeeded: t({ message: "Completed", context: "training run status" }),
-		failed: t({ message: "Failed", context: "training run status" }),
-		canceled: t({ message: "Canceled", context: "training run status" }),
-		interrupted: t({ message: "Stopped", context: "training run status" }),
-	};
 	const spinning = status === "running" || status === "canceling";
 	return (
 		<Badge
@@ -51,7 +42,7 @@ export function AnvilRunStatusBadge({
 			>
 				{spinning && <SpinningIcon className="size-3" icon={Loader2} />}
 				{status === "succeeded" && <CompletedMark draw={changed} />}
-				{labels[status]}
+				{label}
 			</span>
 		</Badge>
 	);

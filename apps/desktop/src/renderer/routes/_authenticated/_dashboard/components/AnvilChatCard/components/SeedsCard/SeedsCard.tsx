@@ -74,6 +74,7 @@ function useSeedResults(card: SeedsCardData): {
 						status,
 						metrics: artifacts.metrics,
 						code: provenance?.code ?? provenance?.tree ?? null,
+						data: provenance?.data ?? null,
 					})),
 					{ metric, direction, target: null },
 				),

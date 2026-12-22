@@ -4,7 +4,6 @@ import { alert } from "@superset/ui/atoms/Alert";
 import { toast } from "@superset/ui/sonner";
 import { useQuery } from "@tanstack/react-query";
 import { createFileRoute, useNavigate } from "@tanstack/react-router";
-import { useCreateAgentSession } from "renderer/hooks/useCreateAgentSession";
 import { useNow } from "renderer/hooks/useNow";
 import { useAnvilHost } from "renderer/lib/anvil-demo/useAnvilHost";
 import { electronTrpc } from "renderer/lib/electron-trpc";
@@ -12,13 +11,17 @@ import { DiskLimitButton } from "renderer/routes/_authenticated/_dashboard/compo
 import { StateScreenShell } from "renderer/routes/_authenticated/_dashboard/components/StateScreenShell";
 import { useAnvilRun } from "renderer/routes/_authenticated/_dashboard/hooks/useAnvilRun";
 import { useRunWaits } from "renderer/routes/_authenticated/_dashboard/hooks/useRunWaits";
+import { RunAgentToggle } from "../components/RunAgentToggle";
 import { useDeleteRun } from "../hooks/useDeleteRun";
 import { useRunHistory } from "../hooks/useRunHistory";
-import { previousBest } from "../utils/runMetrics";
+import { useRunAgent } from "../providers/RunAgentProvider";
+import { hasRepeat, previousBest } from "../utils/runMetrics";
 import { fixRunPrompt, reviewRunPrompt } from "../utils/runPrompts";
 import { EvalAnswers } from "./components/EvalAnswers";
+import { RunCode } from "./components/RunCode";
 import { RunRecordView } from "./components/RunRecordView";
 import { useRelaunchRun } from "./hooks/useRelaunchRun";
+import { useRunNotes } from "./hooks/useRunNotes";
 
 const CLOCK_TICK_MS = 1000;
 
@@ -41,7 +44,8 @@ function RunPage() {
 	const openFolder = electronTrpc.external.openFolderInFinder.useMutation({
 		onError: (error) => toast.error(errorMessage(error)),
 	});
-	const { createSession, isPending: isAskingAgent } = useCreateAgentSession();
+	const notes = useRunNotes(runId);
+	const agent = useRunAgent();
 	const projects = useQuery({
 		queryKey: ["anvil-training", activeHostUrl, "projects"],
 		queryFn: () => client?.project.list.query() ?? [],
@@ -73,6 +77,7 @@ function RunPage() {
 		);
 	}
 
+	const comparable = { ...run, metrics: run.artifacts.metrics };
 	const confirmDelete = (checkpoint?: string) =>
 		alert({
 			title: checkpoint ? t`Delete this checkpoint?` : t`Delete this run?`,
@@ -122,22 +127,27 @@ function RunPage() {
 				projects.data?.find((project) => project.id === run.projectId)?.name ??
 				null
 			}
-			previousBest={previousBest(
-				{ ...run, metrics: run.artifacts.metrics },
-				history,
+			previousBests={Object.fromEntries(
+				Object.keys(run.artifacts.metrics ?? {}).map((key) => [
+					key,
+					previousBest(comparable, history, key),
+				]),
 			)}
+			isRepeated={hasRepeat(comparable, history)}
 			now={now.getTime()}
 			isCanceling={cancel.isPending}
 			isRelaunching={relaunch.isPending}
-			isAskingAgent={isAskingAgent}
+			isAskingAgent={agent.isStarting}
+			isSavingNote={notes.isPending}
+			onSaveNote={(key, text) => notes.mutateAsync({ [key]: text })}
+			code={<RunCode key={run.id} run={run} />}
+			agentToggle={<RunAgentToggle />}
 			onBack={() => navigate({ to: "/training" })}
 			onCancel={() => cancel.mutate()}
-			onResume={() => relaunch.mutate("checkpoint")}
-			onRunAgain={() => relaunch.mutate("start")}
+			onRelaunch={(request) => relaunch.mutate(request)}
 			onAskAgent={() =>
-				void createSession(
+				agent.ask(
 					run.status === "failed" ? fixRunPrompt(run) : reviewRunPrompt(run),
-					{ preferChat: true },
 				)
 			}
 		>

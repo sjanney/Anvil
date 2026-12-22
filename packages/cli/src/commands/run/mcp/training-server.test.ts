@@ -61,7 +61,7 @@ test("an agent launches, reads and cancels a run", async () => {
 			projectId: "project",
 			spec: { ...spec, args: [], gpuIds: [] },
 		}),
-		{ id },
+		expect.objectContaining({ id }),
 	]);
 	await client.close();
 });
@@ -95,6 +95,57 @@ test("every tool has a description and the experiment ID reaches the host", asyn
 	});
 	expect(calls).toEqual([
 		expect.objectContaining({ id, seed: 2, experimentId: id }),
+	]);
+	await client.close();
+});
+
+test("an agent starts the built-in fine-tune with only a model and data", async () => {
+	const calls: unknown[] = [];
+	const host = {
+		project: {
+			list: {
+				query: async () => [{ id: "project", name: "Demo", repoPath: "/demo" }],
+			},
+		},
+		workspace: { list: { query: async () => [] } },
+		anvilRuns: {
+			launchGuided: {
+				mutate: async (input: unknown) => {
+					calls.push(input);
+					return { id };
+				},
+			},
+		},
+	} as unknown as ReturnType<typeof localRunClient>;
+	const [serverTransport, clientTransport] =
+		InMemoryTransport.createLinkedPair();
+	const client = new Client({ name: "test", version: "0" });
+	await createTrainingServer(() => host).connect(serverTransport);
+	await client.connect(clientTransport);
+	await client.callTool({
+		name: "run_fine_tune",
+		arguments: {
+			model: "org/tiny",
+			dataset: "data/tickets.jsonl",
+			experiment: id,
+			project: "Demo",
+		},
+	});
+	expect(calls).toEqual([
+		expect.objectContaining({
+			projectId: "project",
+			experimentId: id,
+			run: {
+				recipe: "lora",
+				name: "tiny · tickets",
+				model: "org/tiny",
+				dataset: "data/tickets.jsonl",
+				steps: 200,
+				examples: 1000,
+				rank: 16,
+				learningRate: 0.0002,
+			},
+		}),
 	]);
 	await client.close();
 });

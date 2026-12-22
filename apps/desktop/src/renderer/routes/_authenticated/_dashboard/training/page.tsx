@@ -1,25 +1,20 @@
-import { useLingui } from "@lingui/react/macro";
+import { Trans } from "@lingui/react/macro";
 import { errorMessage } from "@superset/i18n/errors";
-import { toast } from "@superset/ui/sonner";
-import { createFileRoute, useNavigate } from "@tanstack/react-router";
-import { useState } from "react";
-import { useNow } from "renderer/hooks/useNow";
-import { useOpenNewSession } from "renderer/hooks/useOpenNewWorkspace";
-import { useFolderFirstImport } from "renderer/routes/_authenticated/_dashboard/components/AddRepositoryModals/hooks/useFolderFirstImport";
-import { useNewWorkspaceDraftStore } from "renderer/stores/new-workspace-draft";
+import { Button } from "@superset/ui/button";
+import {
+	Empty,
+	EmptyDescription,
+	EmptyHeader,
+	EmptyMedia,
+	EmptyTitle,
+} from "@superset/ui/empty";
+import { createFileRoute } from "@tanstack/react-router";
+import { LuRotateCw, LuTriangleAlert } from "react-icons/lu";
 import { AnvilRunProposalCard } from "../components/AnvilRunProposalCard";
-import { DiskLimitButton } from "../components/DiskLimitButton";
-import { useRunWaits } from "../hooks/useRunWaits";
-import { NewRunDialog } from "./components/NewRunDialog";
-import { RunsNavigation } from "./components/RunsNavigation";
-import { TrainingRunsView } from "./components/TrainingRunsView";
-import { TrainingWorkspace } from "./components/TrainingWorkspace";
-import { TRAINING_AGENT_PROMPT } from "./constants";
-import { useExperiments } from "./hooks/useExperiments";
-import { useTestModels } from "./hooks/useTestModels";
-import { RUNS_PAGE, useTrainingRuns } from "./hooks/useTrainingRuns";
-
-const CLOCK_TICK_MS = 30_000;
+import { PageHeader } from "../components/PageHeader";
+import { TrainingEmptyState } from "./components/TrainingEmptyState";
+import { useStartTrainingChat } from "./hooks/useStartTrainingChat";
+import { useTrainingRuns } from "./hooks/useTrainingRuns";
 
 export const Route = createFileRoute("/_authenticated/_dashboard/training/")({
 	validateSearch: (
@@ -39,62 +34,36 @@ export const Route = createFileRoute("/_authenticated/_dashboard/training/")({
 	component: TrainingPage,
 });
 
+/** What fills the workbench before a run is open: proposals to approve, a first run to start, or an error. */
 function TrainingPage() {
-	const navigate = useNavigate();
-	const { t } = useLingui();
-	const { newRun, dataset, status, projectId } = Route.useSearch();
-	const [manualNewRun, setNewRunOpen] = useState(false);
-	const [limit, setLimit] = useState(RUNS_PAGE);
-	const isNewRunOpen = manualNewRun || newRun === true;
-	const closeNewRun = () => {
-		setNewRunOpen(false);
-		if (newRun)
-			void navigate({
-				to: "/training",
-				search: { status, projectId },
-				replace: true,
-			});
-	};
-	const {
-		runs,
-		proposals,
-		projects,
-		refreshProjects,
-		isLoading,
-		error,
-		refetch,
-		launch,
-		compute,
-		computeUnavailable,
-	} = useTrainingRuns(isNewRunOpen, true, limit);
-	const waits = useRunWaits(runs.some(({ status }) => status === "queued"));
-	const experiments = useExperiments();
-	const { models } = useTestModels();
-	const folderImport = useFolderFirstImport({
-		onError: (message) => toast.error(t`Import failed: ${message}`),
-	});
-	const openNewSession = useOpenNewSession();
-	const now = useNow(CLOCK_TICK_MS);
+	const { runs, proposals, projects, isLoading, error, refetch } =
+		useTrainingRuns(false, true);
+	const startChat = useStartTrainingChat();
 	const projectNames = new Map(projects.map(({ id, name }) => [id, name]));
-
-	const openRun = (runId: string) =>
-		navigate({ to: "/training/$runId", params: { runId } });
-	const askAgent = (prompt: string = TRAINING_AGENT_PROMPT) => {
-		closeNewRun();
-		const draft = useNewWorkspaceDraftStore.getState();
-		draft.resetDraft();
-		draft.updateDraft({ promptDraft: [{ type: "text", text: prompt }] });
-		openNewSession();
-	};
-
 	return (
-		<TrainingWorkspace tabs={<RunsNavigation />}>
-			<TrainingRunsView
-				key={`${status ?? "all"}:${projectId ?? ""}`}
-				initialFilter={status}
-				initialProjectId={projectId}
-				proposals={
-					proposals.length > 0 && (
+		<div className="@container flex min-h-0 flex-1 flex-col">
+			<PageHeader />
+			<main className="min-h-0 flex-1 overflow-y-auto">
+				<div className="anvil-page max-w-5xl pb-8">
+					{error ? (
+						<Empty className="py-16">
+							<EmptyHeader>
+								<EmptyMedia variant="icon">
+									<LuTriangleAlert />
+								</EmptyMedia>
+								<EmptyTitle>
+									<Trans>Couldn't load runs</Trans>
+								</EmptyTitle>
+								<EmptyDescription className="cursor-text select-text">
+									{errorMessage(error)}
+								</EmptyDescription>
+							</EmptyHeader>
+							<Button variant="outline" size="sm" onClick={refetch}>
+								<LuRotateCw aria-hidden className="size-4" />
+								<Trans>Try again</Trans>
+							</Button>
+						</Empty>
+					) : proposals.length > 0 ? (
 						<section className="grid min-w-0 gap-3 @min-[860px]:grid-cols-2">
 							{proposals.map((proposal) => (
 								<AnvilRunProposalCard
@@ -105,72 +74,14 @@ function TrainingPage() {
 								/>
 							))}
 						</section>
-					)
-				}
-				runs={runs}
-				waits={waits}
-				waitAction={<DiskLimitButton />}
-				experiments={
-					new Map((experiments.data ?? []).map(({ id, goal }) => [id, goal]))
-				}
-				onOpenExperiment={(experimentId) =>
-					navigate({
-						to: "/training/experiments/$experimentId",
-						params: { experimentId },
-					})
-				}
-				onLoadMore={
-					runs.length >= limit ? () => setLimit(limit + RUNS_PAGE) : undefined
-				}
-				projectNames={projectNames}
-				now={now.getTime()}
-				isLoading={isLoading}
-				errorMessage={error ? errorMessage(error) : null}
-				onRetry={refetch}
-				onOpenRun={openRun}
-				onNewRun={() => {
-					launch.reset();
-					setNewRunOpen(true);
-				}}
-				onAskAgent={askAgent}
-				onCompare={(runIds) =>
-					navigate({
-						to: "/training/compare",
-						search: { runs: runIds.join(",") },
-					})
-				}
-			/>
-			{isNewRunOpen && (
-				<NewRunDialog
-					open={isNewRunOpen}
-					onOpenChange={(open) => {
-						if (open) setNewRunOpen(true);
-						else closeNewRun();
-					}}
-					projects={projects}
-					defaultProjectId={projectId ?? runs[0]?.projectId}
-					initialFineTune={{ dataset: dataset ?? "" }}
-					downloadedModels={models
-						.filter(({ kind }) => kind === "model")
-						.map(({ name }) => name)}
-					compute={compute}
-					guidedAvailable={!computeUnavailable}
-					isLaunching={launch.isPending}
-					launchError={launch.error ? errorMessage(launch.error) : null}
-					onLaunch={(input) =>
-						launch.mutate(input, {
-							onSuccess: (run) => {
-								setNewRunOpen(false);
-								if (run) openRun(run.id);
-							},
-						})
-					}
-					onAskAgent={() => askAgent()}
-					onAddProject={async () => {
-						if (await folderImport.start()) refreshProjects();
-					}}
-				/>
-			)}
-		</TrainingWorkspace>
+					) : (
+						!isLoading &&
+						runs.length === 0 && (
+							<TrainingEmptyState onAskAgent={(prompt) => startChat(prompt)} />
+						)
+					)}
+				</div>
+			</main>
+		</div>
 	);
 }

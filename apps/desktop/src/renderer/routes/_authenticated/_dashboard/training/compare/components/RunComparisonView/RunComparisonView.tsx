@@ -1,17 +1,21 @@
-import { Trans, useLingui } from "@lingui/react/macro";
+import { Plural, Trans, useLingui } from "@lingui/react/macro";
 import { formatElapsed } from "@superset/i18n/format";
 import { useFormat } from "@superset/i18n/use-format";
 import { Button } from "@superset/ui/button";
 import { cn } from "@superset/ui/utils";
 import type { ReactNode } from "react";
-import { LuBot, LuCheck, LuChevronRight } from "react-icons/lu";
+import { LuBot, LuCheck } from "react-icons/lu";
 import { AnvilDisclosure } from "renderer/routes/_authenticated/_dashboard/components/AnvilDisclosure";
-import { AnvilRunStatusBadge } from "renderer/routes/_authenticated/_dashboard/components/AnvilRunStatusBadge";
-import { PageHeader } from "renderer/routes/_authenticated/_dashboard/components/PageHeader";
+import { useWindowChromeEnabled } from "renderer/routes/_authenticated/_dashboard/components/WindowChromeScope";
 import { useGpuLabel } from "renderer/routes/_authenticated/_dashboard/hooks/useGpuLabel";
 import { RunProgressChart } from "../../../components/RunProgressChart";
+import { RunStatusGlyph } from "../../../components/RunStatusGlyph";
+import { TrainingPaneHeader } from "../../../components/TrainingPaneHeader";
+import { RUN_COLORS } from "../../../constants";
+import { useRunStatusLabel } from "../../../hooks/useRunStatusLabel";
 import type { RunRecord } from "../../../types";
 import { bestRunByMetric } from "../../../utils/bestRunByMetric";
+import { distinctNames } from "../../../utils/distinctNames";
 import { runArguments } from "../../../utils/runArguments";
 import { metricFormat, metricLabel } from "../../../utils/runMetrics";
 import { ComparisonSummary } from "./components/ComparisonSummary";
@@ -24,18 +28,20 @@ export interface RunComparisonViewProps {
 	onBack: () => void;
 	onOpenRun: (runId: string) => void;
 	onAskAgent: () => void;
+	/** Opens the agent pane. */
+	agentToggle?: ReactNode;
 }
 
 const LABEL_CELL =
-	"sticky left-0 w-44 bg-background px-4 py-2.5 text-left align-top font-normal text-muted-foreground text-xs";
+	"sticky left-0 w-40 bg-background py-2 pr-4 text-left align-top font-normal text-muted-foreground";
 
 function SectionRow({ span, children }: { span: number; children: ReactNode }) {
 	return (
-		<tr className="border-border/50 border-t bg-muted/40">
+		<tr>
 			<th
 				colSpan={span}
 				scope="colgroup"
-				className="px-4 py-1.5 text-left font-semibold text-[10px] text-muted-foreground/80 uppercase tracking-wider"
+				className="pt-5 pb-1.5 text-left font-normal text-muted-foreground text-xs"
 			>
 				{children}
 			</th>
@@ -53,7 +59,7 @@ function ValueRow({
 	mono: boolean;
 }) {
 	return (
-		<tr className="border-border/50 border-t">
+		<tr className="border-border border-t">
 			<th scope="row" className={LABEL_CELL}>
 				<span className={cn("break-words", mono && "font-mono")}>{label}</span>
 			</th>
@@ -61,8 +67,8 @@ function ValueRow({
 				<td
 					key={value.key}
 					className={cn(
-						"break-words px-4 py-2.5 align-top",
-						mono ? "font-mono text-xs" : "text-sm",
+						"break-words px-3 py-2 align-top",
+						mono && "font-mono text-xs",
 					)}
 				>
 					{value.text}
@@ -80,10 +86,14 @@ export function RunComparisonView({
 	onBack,
 	onOpenRun,
 	onAskAgent,
+	agentToggle,
 }: RunComparisonViewProps) {
 	const { t } = useLingui();
 	const gpuLabel = useGpuLabel();
 	const { formatNumber } = useFormat();
+	const statusLabel = useRunStatusLabel();
+	const isAlone = useWindowChromeEnabled();
+	const names = distinctNames(runs.map(({ spec }) => spec.name));
 	const span = runs.length + 1;
 	const metricKeys = [
 		...new Set(runs.flatMap((run) => Object.keys(run.artifacts.metrics ?? {}))),
@@ -175,53 +185,54 @@ export function RunComparisonView({
 
 	return (
 		<div className="relative flex h-full w-full flex-1 flex-col overflow-hidden">
-			<PageHeader
-				start={
-					<span className="flex min-w-0 items-center gap-2 text-[13px]">
+			<TrainingPaneHeader
+				parent={
+					isAlone && (
 						<button
 							type="button"
 							onClick={onBack}
-							className="text-muted-foreground hover:text-foreground"
+							className="hover:text-foreground"
 						>
 							<Trans context="training section">Runs</Trans>
 						</button>
-						<LuChevronRight className="size-3 text-muted-foreground" />
-						<span className="truncate">
-							<Trans>Compare</Trans>
-						</span>
-					</span>
+					)
 				}
-			/>
-			<div className="min-h-0 flex-1 overflow-y-auto">
-				<div className="mx-auto w-full max-w-[1440px] px-4 pt-6 pb-10 md:px-8">
-					<div className="flex flex-wrap items-center justify-between gap-3">
-						<h1 className="font-medium text-[1.875rem] leading-tight tracking-tight">
-							<Trans>Compare runs</Trans>
-						</h1>
+				title={
+					<Plural
+						value={runs.length}
+						one="Compare # run"
+						other="Compare # runs"
+					/>
+				}
+				actions={
+					<>
 						<Button
-							size="sm"
+							size="xs"
 							variant="outline"
 							onClick={onAskAgent}
 							disabled={isAskingAgent}
 						>
-							<LuBot className="size-3.5" />
+							<LuBot aria-hidden />
 							<Trans>Ask agent which is better</Trans>
 						</Button>
-					</div>
-
-					<div className="mt-4 space-y-4">
+						{agentToggle}
+					</>
+				}
+			/>
+			<div className="min-h-0 flex-1 overflow-y-auto">
+				<div className="max-w-5xl px-4 pt-4 pb-10">
+					<div className="space-y-5">
 						<ComparisonSummary runs={runs} />
 						<RunProgressChart
-							series={runs.flatMap((run) =>
-								run.progress?.samples.length
-									? [{ name: run.spec.name, samples: run.progress.samples }]
-									: [],
-							)}
+							series={runs.map((run, index) => ({
+								name: names[index] ?? run.spec.name,
+								samples: run.progress?.samples ?? [],
+							}))}
 						/>
 					</div>
 
-					<div className="mt-5 overflow-x-auto rounded-xl border border-border">
-						<table className="w-full table-fixed border-collapse text-sm">
+					<div className="mt-5 overflow-x-auto">
+						<table className="w-full table-fixed border-collapse text-[13px]">
 							<thead>
 								<tr>
 									<th className={LABEL_CELL}>
@@ -229,24 +240,32 @@ export function RunComparisonView({
 											<Trans>Run</Trans>
 										</span>
 									</th>
-									{runs.map((run) => (
+									{runs.map((run, index) => (
 										<th
 											key={run.id}
 											scope="col"
-											className="px-4 py-3 text-left align-top font-normal"
+											className="px-3 pb-2 text-left align-top font-normal"
 										>
 											<button
 												type="button"
 												onClick={() => onOpenRun(run.id)}
-												className="block max-w-full truncate text-left font-medium text-sm hover:underline"
+												className="flex max-w-full items-center gap-2 text-left font-medium hover:underline"
 												title={run.spec.name}
 											>
-												{run.spec.name}
+												<span
+													aria-hidden
+													className="size-2 shrink-0 rounded-[2px]"
+													style={{
+														backgroundColor:
+															RUN_COLORS[index % RUN_COLORS.length],
+													}}
+												/>
+												<span className="truncate">{names[index]}</span>
 											</button>
-											<AnvilRunStatusBadge
-												status={run.status}
-												className="mt-1.5"
-											/>
+											<span className="mt-1 flex items-center gap-1.5 text-muted-foreground text-xs">
+												<RunStatusGlyph status={run.status} />
+												{statusLabel(run.status)}
+											</span>
 										</th>
 									))}
 								</tr>
@@ -256,11 +275,8 @@ export function RunComparisonView({
 									<Trans>Results</Trans>
 								</SectionRow>
 								{metricKeys.length === 0 ? (
-									<tr className="border-border/50 border-t">
-										<td
-											colSpan={span}
-											className="px-4 py-3 text-muted-foreground text-sm"
-										>
+									<tr className="border-border border-t">
+										<td colSpan={span} className="py-2 text-muted-foreground">
 											<Trans>None of these runs wrote metrics.json yet.</Trans>
 										</td>
 									</tr>
@@ -274,7 +290,7 @@ export function RunComparisonView({
 											})),
 										);
 										return (
-											<tr key={key} className="border-border/50 border-t">
+											<tr key={key} className="border-border border-t">
 												<th scope="row" className={LABEL_CELL}>
 													<span className="block truncate" title={key}>
 														{metricLabel(key)}
@@ -287,7 +303,7 @@ export function RunComparisonView({
 														<td
 															key={run.id}
 															className={cn(
-																"px-4 py-2.5 align-top tabular-nums",
+																"px-3 py-2 align-top tabular-nums",
 																isBest &&
 																	"font-medium text-emerald-700 dark:text-emerald-400",
 															)}
@@ -321,11 +337,8 @@ export function RunComparisonView({
 								{changed.length > 0 ? (
 									changed.map(row)
 								) : (
-									<tr className="border-border/50 border-t">
-										<td
-											colSpan={span}
-											className="px-4 py-3 text-muted-foreground text-sm"
-										>
+									<tr className="border-border border-t">
+										<td colSpan={span} className="py-2 text-muted-foreground">
 											<Trans>
 												The recorded settings are the same. The difference may
 												be in the code.

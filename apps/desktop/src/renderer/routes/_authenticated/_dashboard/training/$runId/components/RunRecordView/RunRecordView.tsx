@@ -1,232 +1,295 @@
-import { Trans } from "@lingui/react/macro";
+import { Trans, useLingui } from "@lingui/react/macro";
+import { formatElapsed } from "@superset/i18n/format";
 import { useFormat } from "@superset/i18n/use-format";
 import { Button } from "@superset/ui/button";
+import { Tabs, TabsContent, TabsList, TabsTrigger } from "@superset/ui/tabs";
 import type { ReactNode } from "react";
-import { LuBot, LuChevronRight } from "react-icons/lu";
-import { AnvilDisclosure } from "renderer/routes/_authenticated/_dashboard/components/AnvilDisclosure";
-import { RecordLayout } from "renderer/routes/_authenticated/_dashboard/components/RecordLayout";
-import { RecordSection } from "renderer/routes/_authenticated/_dashboard/components/RecordSection";
-import { AnvilRunDelta } from "../../../../components/AnvilRunDelta";
+import { LuWrench } from "react-icons/lu";
+import { useWindowChromeEnabled } from "renderer/routes/_authenticated/_dashboard/components/WindowChromeScope";
 import type { RunWait } from "../../../../hooks/useRunWaits";
 import { RunProgressChart } from "../../../components/RunProgressChart";
+import { TrainingPaneHeader } from "../../../components/TrainingPaneHeader";
+import { PANE_TAB } from "../../../constants";
+import { useRunStatusLabel } from "../../../hooks/useRunStatusLabel";
 import type { RunRecord } from "../../../types";
-import {
-	headlineMetric,
-	metricFormat,
-	metricLabel,
-} from "../../../utils/runMetrics";
+import { lossCurves } from "../../../utils/lossCurves";
+import { headlineMetric } from "../../../utils/runMetrics";
+import type { Relaunch } from "../../hooks/useRelaunchRun";
 import { MissingMetrics } from "./components/MissingMetrics";
 import { RunCheckpoints } from "./components/RunCheckpoints";
+import { RunFitNote } from "./components/RunFitNote";
 import { RunMenu } from "./components/RunMenu";
+import { type RunNoteKey, RunNotes } from "./components/RunNotes";
 import { RunOutput } from "./components/RunOutput";
-import { RunRecordSide } from "./components/RunRecordSide";
+import { RunResults } from "./components/RunResults";
+import { RunSetup } from "./components/RunSetup";
 import { RunStatusNote } from "./components/RunStatusNote";
+import { RunVerdict } from "./components/RunVerdict";
 
 export interface RunRecordViewProps {
 	run: RunRecord;
 	projectName: string | null;
-	previousBest?: number | null;
+	/** The best earlier value of each metric. */
+	previousBests?: Readonly<Record<string, number | null>>;
+	isRepeated?: boolean;
 	wait?: RunWait;
 	waitAction?: ReactNode;
 	now: number;
 	isCanceling: boolean;
 	isRelaunching: boolean;
 	isAskingAgent: boolean;
+	isSavingNote: boolean;
 	onBack: () => void;
 	onCancel: () => void;
-	onResume: () => void;
-	onRunAgain: () => void;
+	onRelaunch: (request: Relaunch) => void;
 	onAskAgent: () => void;
+	onSaveNote: (key: RunNoteKey, text: string) => Promise<unknown>;
 	/** Without a name, opens the folder of the run. */
 	onOpenFolder: (checkpoint?: string) => void;
 	onDelete: (checkpoint?: string) => void;
+	/** What changed since an earlier run. Without it, there is no Code tab. */
+	code?: ReactNode;
+	/** Opens the agent pane. */
+	agentToggle?: ReactNode;
 	children?: ReactNode;
 }
 
 export function RunRecordView({
 	run,
 	projectName,
-	previousBest = null,
+	previousBests = {},
+	isRepeated = false,
 	wait,
 	waitAction,
 	now,
 	isCanceling,
 	isRelaunching,
 	isAskingAgent,
+	isSavingNote,
 	onBack,
 	onCancel,
-	onResume,
-	onRunAgain,
+	onRelaunch,
 	onAskAgent,
+	onSaveNote,
 	onOpenFolder,
 	onDelete,
+	code,
+	agentToggle,
 	children,
 }: RunRecordViewProps) {
-	const { formatNumber } = useFormat();
-	const command = [run.spec.command, ...run.spec.args].join(" ");
-	const headline = headlineMetric(run.artifacts.metrics);
-	const metrics = Object.entries(run.artifacts.metrics ?? {}).toSorted(
-		([a], [b]) => Number(b === headline?.key) - Number(a === headline?.key),
-	);
+	const { t } = useLingui();
+	const { formatRelativeTime } = useFormat();
+	const statusLabel = useRunStatusLabel();
+	const isAlone = useWindowChromeEnabled();
+	const { metrics, checkpoints } = run.artifacts;
+	const samples = run.progress?.samples ?? [];
+	const curves = lossCurves(samples);
+	const headline = headlineMetric(metrics);
 	const canCancel = run.status === "queued" || run.status === "running";
 	const isActive = canCancel || run.status === "canceling";
 	const canResume =
 		!isActive &&
 		run.status !== "succeeded" &&
 		run.stopReason !== "diverged" &&
-		run.artifacts.checkpoints.length > 0;
+		checkpoints.length > 0;
+	const showsOutputFirst =
+		run.status === "failed" || (isActive && samples.length === 0);
+	const facts = [
+		statusLabel(run.status),
+		run.finishedAt && formatRelativeTime(run.finishedAt, now),
+		run.startedAt && formatElapsed(run.startedAt, run.finishedAt ?? now),
+	].filter(Boolean);
+	const output = (
+		<RunOutput logTail={run.logTail} logTruncated={run.logTruncated} />
+	);
 
 	return (
-		<RecordLayout
-			header={
-				<>
-					<button
-						type="button"
-						onClick={onBack}
-						className="text-muted-foreground hover:text-foreground"
-					>
-						<Trans context="training section">Runs</Trans>
-					</button>
-					<LuChevronRight className="size-3 text-muted-foreground" />
-					<span className="min-w-0 truncate">{run.spec.name}</span>
-				</>
-			}
-			sideActions={
-				<>
-					<Button
-						size="sm"
-						variant={run.status === "failed" ? "default" : "outline"}
-						onClick={onAskAgent}
-						disabled={isAskingAgent}
-					>
-						<LuBot className="size-3.5" />
-						{run.status === "failed" ? (
-							<Trans>Fix and rerun</Trans>
-						) : (
-							<Trans>Ask agent</Trans>
-						)}
-					</Button>
-					{canCancel && (
-						<Button
-							size="sm"
-							variant="outline"
-							onClick={onCancel}
-							disabled={isCanceling}
+		<div className="@container flex min-h-0 min-w-0 flex-1 flex-col">
+			<TrainingPaneHeader
+				parent={
+					isAlone ? (
+						<button
+							type="button"
+							onClick={onBack}
+							className="hover:text-foreground"
 						>
-							<Trans>Cancel run</Trans>
-						</Button>
-					)}
-					{canResume && (
-						<Button
-							size="sm"
-							variant={run.status === "failed" ? "outline" : "default"}
-							onClick={onResume}
-							disabled={isRelaunching}
-						>
-							<Trans>Resume</Trans>
-						</Button>
-					)}
-					{!isActive && (
-						<Button
-							size="sm"
-							variant="outline"
-							onClick={onRunAgain}
-							disabled={isRelaunching}
-						>
-							<Trans>Run again</Trans>
-						</Button>
-					)}
-					<RunMenu
-						canDelete={!isActive}
-						onOpenFolder={() => onOpenFolder()}
-						onDelete={() => onDelete()}
-					/>
-				</>
-			}
-			sideTitle={<Trans>Properties</Trans>}
-			side={<RunRecordSide run={run} projectName={projectName} now={now} />}
-		>
-			<h1 className="m-0 break-words font-medium text-[1.875rem] leading-tight tracking-tight">
-				{run.spec.name}
-			</h1>
-
-			<RunStatusNote run={run} wait={wait} waitAction={waitAction} />
-			{run.progress?.samples.length ? (
-				<div className="mt-4">
-					<RunProgressChart
-						live={isActive}
-						series={[{ name: run.spec.name, samples: run.progress.samples }]}
-					/>
-				</div>
-			) : null}
-			{metrics.length > 0 && (
-				<RecordSection
-					title={<Trans>Results</Trans>}
-					className="mt-6 max-w-none"
-				>
-					<dl className="grid grid-cols-[repeat(auto-fit,minmax(min(100%,9rem),1fr))] gap-3">
-						{metrics.map(([key, value], index) => (
-							<div
-								key={key}
-								className="flex min-w-0 flex-col rounded-lg border border-border bg-card px-4 py-3.5 motion-safe:animate-in motion-safe:fade-in-0 motion-safe:slide-in-from-bottom-1 motion-safe:fill-mode-both motion-safe:duration-300"
-								style={{
-									animationDelay: `${Math.min(index, 7) * 40}ms`,
-								}}
+							<Trans context="training section">Runs</Trans>
+						</button>
+					) : (
+						projectName
+					)
+				}
+				title={run.spec.name}
+				actions={
+					<>
+						{canCancel && (
+							<Button
+								size="xs"
+								variant="outline"
+								onClick={onCancel}
+								disabled={isCanceling}
 							>
-								<dt
-									className="truncate text-muted-foreground text-xs"
-									title={key}
-								>
-									{metricLabel(key)}
-								</dt>
-								<dd
-									className="mt-1 truncate font-medium text-2xl tabular-nums leading-tight"
-									title={formatNumber(value)}
-								>
-									{formatNumber(value, metricFormat(key, value))}
-								</dd>
-								{key === headline?.key && (
-									<dd>
-										<AnvilRunDelta
-											metric={headline}
-											previousBest={previousBest}
-										/>
-									</dd>
-								)}
-							</div>
-						))}
-					</dl>
-				</RecordSection>
-			)}
-
-			{run.status === "succeeded" &&
-				metrics.length === 0 &&
-				!run.progress?.samples.length && <MissingMetrics />}
-			{children}
-			<RunCheckpoints
-				run={run}
-				isActive={isActive}
-				onOpenFolder={onOpenFolder}
-				onDelete={onDelete}
+								<Trans>Cancel run</Trans>
+							</Button>
+						)}
+						{canResume && (
+							<Button
+								size="xs"
+								variant={run.status === "failed" ? "outline" : "default"}
+								onClick={() => onRelaunch({ from: "checkpoint" })}
+								disabled={isRelaunching}
+							>
+								<Trans>Resume</Trans>
+							</Button>
+						)}
+						{!isActive && (
+							<Button
+								size="xs"
+								variant="outline"
+								onClick={() => onRelaunch({ from: "start" })}
+								disabled={isRelaunching}
+							>
+								<Trans>Run again</Trans>
+							</Button>
+						)}
+						{run.status === "failed" && (
+							<Button size="xs" onClick={onAskAgent} disabled={isAskingAgent}>
+								<LuWrench aria-hidden />
+								<Trans>Fix and rerun</Trans>
+							</Button>
+						)}
+						<RunMenu
+							canDelete={!isActive}
+							onOpenFolder={() => onOpenFolder()}
+							onDelete={() => onDelete()}
+						/>
+						{agentToggle}
+					</>
+				}
 			/>
-			<AnvilDisclosure
-				label={<Trans>Output</Trans>}
-				defaultOpen={run.status === "failed" || isActive}
-				className="mt-5 rounded-xl border border-border bg-card px-4 py-3"
-				triggerClassName="w-full font-medium text-sm"
+			<Tabs
+				key={run.id}
+				defaultValue="overview"
+				className="min-h-0 flex-1 gap-0"
 			>
-				<div className="pt-3">
-					<AnvilDisclosure
-						label={<Trans>Command</Trans>}
-						className="mb-3 text-muted-foreground text-xs"
-					>
-						<p className="mt-2 select-text whitespace-pre-wrap break-words font-mono">
-							{command}
-						</p>
-					</AnvilDisclosure>
-					<RunOutput logTail={run.logTail} logTruncated={run.logTruncated} />
+				<div className="flex h-10 shrink-0 items-center gap-3 pr-4 pl-3">
+					<TabsList className="h-auto gap-0.5 bg-transparent p-0">
+						<TabsTrigger value="overview" className={PANE_TAB}>
+							<Trans>Overview</Trans>
+						</TabsTrigger>
+						{checkpoints.length > 0 && (
+							<TabsTrigger value="checkpoints" className={PANE_TAB}>
+								<Trans>Checkpoints</Trans>
+							</TabsTrigger>
+						)}
+						{code && (
+							<TabsTrigger value="code" className={PANE_TAB}>
+								<Trans context="tab with the source code of a run">Code</Trans>
+							</TabsTrigger>
+						)}
+						<TabsTrigger value="output" className={PANE_TAB}>
+							<Trans>Output</Trans>
+						</TabsTrigger>
+					</TabsList>
+					<p className="ml-auto truncate text-muted-foreground text-xs tabular-nums">
+						{facts.join(" · ")}
+					</p>
 				</div>
-			</AnvilDisclosure>
-		</RecordLayout>
+				<TabsContent
+					value="overview"
+					className="min-h-0 overflow-y-auto px-4 pt-2 pb-10"
+				>
+					<div className="max-w-4xl space-y-6">
+						<div className="space-y-4">
+							<RunVerdict
+								run={run}
+								previousBest={
+									headline ? (previousBests[headline.key] ?? null) : null
+								}
+								isRepeated={isRepeated}
+							/>
+							<RunStatusNote run={run} wait={wait} waitAction={waitAction} />
+							<RunNotes
+								key={run.id}
+								hypothesis={run.hypothesis ?? null}
+								conclusion={run.conclusion ?? null}
+								isEnded={!isActive}
+								isSaving={isSavingNote}
+								onSave={onSaveNote}
+							/>
+						</div>
+						{samples.length > 0 && (
+							<div className="space-y-2">
+								<RunProgressChart
+									live={isActive}
+									series={
+										curves
+											? [
+													{ name: t`Training loss`, samples: curves.training },
+													{
+														name: t`Validation loss`,
+														samples: curves.validation,
+													},
+												]
+											: [{ name: run.spec.name, samples }]
+									}
+								/>
+								<RunFitNote samples={samples} />
+							</div>
+						)}
+						{showsOutputFirst && output}
+						{metrics && Object.keys(metrics).length > 0 && (
+							<RunResults metrics={metrics} previousBests={previousBests} />
+						)}
+						{run.status === "succeeded" &&
+							!Object.keys(metrics ?? {}).length &&
+							!samples.length && <MissingMetrics />}
+						{children}
+						<RunSetup
+							run={run}
+							projectName={projectName}
+							isRelaunching={isRelaunching}
+							onRepeatExactly={
+								!isActive && run.provenance?.snapshot
+									? () => onRelaunch({ from: "start", exact: true })
+									: undefined
+							}
+							onNewSeed={
+								isActive
+									? undefined
+									: () =>
+											onRelaunch({
+												from: "start",
+												seed: (run.spec.seed ?? 0) + 1,
+											})
+							}
+						/>
+					</div>
+				</TabsContent>
+				<TabsContent
+					value="checkpoints"
+					className="min-h-0 overflow-y-auto px-4 pb-10"
+				>
+					<RunCheckpoints
+						run={run}
+						isActive={isActive}
+						onOpenFolder={onOpenFolder}
+						onResume={(checkpoint) =>
+							onRelaunch({ from: "checkpoint", checkpoint })
+						}
+						onDelete={onDelete}
+					/>
+				</TabsContent>
+				<TabsContent value="code" className="flex min-h-0 flex-col">
+					{code}
+				</TabsContent>
+				<TabsContent
+					value="output"
+					className="min-h-0 overflow-y-auto px-4 pt-2 pb-10"
+				>
+					{output}
+				</TabsContent>
+			</Tabs>
+		</div>
 	);
 }

@@ -2,7 +2,12 @@ import { expect, spyOn, test } from "bun:test";
 import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
-import { hubSearchInput, listCachedModels, searchHub } from "./hugging-face";
+import {
+	hubSearchInput,
+	listCachedModels,
+	previewDataset,
+	searchHub,
+} from "./hugging-face";
 
 test("searches one provider by size and reads each model's size and license", async () => {
 	const fetched = spyOn(globalThis, "fetch").mockResolvedValue(
@@ -31,6 +36,93 @@ test("searches one provider by size and reads each model's size and license", as
 			["Qwen/Qwen3-0.6B", 751_632_384, "apache-2.0"],
 			["Qwen/old", null, null],
 		]);
+	} finally {
+		fetched.mockRestore();
+	}
+});
+
+test("a preview says if the recipe can read the dataset, even without a row count", async () => {
+	const answers: Record<string, unknown> = {
+		"/splits": {
+			splits: [
+				{ config: "main", split: "test" },
+				{ config: "main", split: "train" },
+			],
+		},
+		"/first-rows": {
+			features: [{ name: "question" }, { name: "answer" }],
+			rows: [{ row: { question: "1 + 1", answer: "2" } }],
+		},
+	};
+	const fetched = spyOn(globalThis, "fetch").mockImplementation((async (
+		url: URL,
+	) => {
+		const answer = answers[url.pathname];
+		return answer ? Response.json(answer) : new Response("", { status: 500 });
+	}) as typeof fetch);
+	try {
+		expect(await previewDataset("openai/gsm8k")).toMatchObject({
+			split: "train",
+			format: "pairs",
+			totalRows: null,
+			rows: [["1 + 1", "2"]],
+		});
+	} finally {
+		fetched.mockRestore();
+	}
+});
+
+test("a preview shows a conversation as text", async () => {
+	const answers: Record<string, unknown> = {
+		"/splits": { splits: [{ config: "all", split: "train" }] },
+		"/first-rows": {
+			features: [{ name: "messages" }],
+			rows: [
+				{
+					row: {
+						messages: [
+							{ role: "user", content: "Hi" },
+							{ role: "assistant", content: "Hello" },
+						],
+					},
+				},
+			],
+		},
+	};
+	const fetched = spyOn(globalThis, "fetch").mockImplementation((async (
+		url: URL,
+	) => Response.json(answers[url.pathname] ?? {})) as typeof fetch);
+	try {
+		expect(await previewDataset("org/chat")).toMatchObject({
+			format: "chat",
+			rows: [["user: Hi\n\nassistant: Hello"]],
+		});
+	} finally {
+		fetched.mockRestore();
+	}
+});
+
+test("a model whose total misses most weights does not pass the size limit", async () => {
+	const model = (id: string, total: number, counted: number) => ({
+		id,
+		safetensors: {
+			total,
+			parameters: { BF16: counted },
+			totalFileSize: 2 * counted,
+		},
+	});
+	const fetched = spyOn(globalThis, "fetch").mockImplementation((async () =>
+		Response.json([
+			model("org/large", 600_000, 35e9),
+			model("org/small", 1e9, 1e9),
+		])) as unknown as typeof fetch);
+	try {
+		const found = await searchHub("models", {
+			query: "",
+			sort: "downloads",
+			maxParameters: 5e9,
+		});
+		expect(found).toMatchObject([{ id: "org/small", fileBytes: 2e9 }]);
 	} finally {
 		fetched.mockRestore();
 	}

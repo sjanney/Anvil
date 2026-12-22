@@ -1,0 +1,232 @@
+import { useNavigate } from "@tanstack/react-router";
+import { type ReactNode, useState } from "react";
+import { Redirect } from "renderer/components/Redirect";
+import { useNow } from "renderer/hooks/useNow";
+import { WindowChromeScope } from "renderer/routes/_authenticated/_dashboard/components/WindowChromeScope";
+import { useAnvilRun } from "renderer/routes/_authenticated/_dashboard/hooks/useAnvilRun";
+import { ResizablePanel } from "renderer/screens/main/components/ResizablePanel";
+import { useElementWidth } from "../../hooks/useElementWidth";
+import { useExperiments } from "../../hooks/useExperiments";
+import { useRunCompare } from "../../hooks/useRunCompare";
+import { RUNS_PAGE, useTrainingRuns } from "../../hooks/useTrainingRuns";
+import { useWorkbenchLocation } from "../../hooks/useWorkbenchLocation";
+import { RunAgentProvider } from "../../providers/RunAgentProvider";
+import {
+	AGENT_PANE_WIDTH,
+	RUN_LIST_WIDTH,
+	useWorkbenchStore,
+} from "../../stores/workbenchStore";
+import { filterRuns, type RunFilter } from "../../utils/filterRuns";
+import { groupRuns } from "../../utils/groupRuns";
+import { paneWidths } from "../../utils/paneWidths";
+import { RunAgentPane } from "../RunAgentPane";
+import { RunList } from "../RunList";
+import { RunListHeader } from "../RunListHeader";
+import { NewRunHost } from "./components/NewRunHost";
+import { useWorkbenchAgent } from "./hooks/useWorkbenchAgent";
+
+const CLOCK_TICK_MS = 30_000;
+
+/** The runs list, the page of the open run, and the agent beside it. */
+export function RunsWorkbench({ children }: { children: ReactNode }) {
+	const navigate = useNavigate();
+	const location = useWorkbenchLocation();
+	const { ref, width } = useElementWidth<HTMLDivElement>();
+	const store = useWorkbenchStore();
+	const now = useNow(CLOCK_TICK_MS).getTime();
+	const [limit, setLimit] = useState(RUNS_PAGE);
+	const [isNewRunOpen, setNewRunOpen] = useState(false);
+
+	const requested = `${location.status ?? ""}:${location.projectId ?? ""}`;
+	const [appliedRequest, setAppliedRequest] = useState(":");
+	const [filter, setFilter] = useState<RunFilter>({
+		text: "",
+		status: "all",
+		projectId: null,
+	});
+	if (requested !== ":" && requested !== appliedRequest) {
+		setAppliedRequest(requested);
+		setFilter({
+			text: "",
+			status: location.status ?? "all",
+			projectId: location.projectId ?? null,
+		});
+	}
+
+	const { runs, projects, proposals, isLoading, error } = useTrainingRuns(
+		false,
+		true,
+		limit,
+	);
+	const experiments = useExperiments();
+	const { run } = useAnvilRun(location.runId);
+	const projectNames = new Map(projects.map(({ id, name }) => [id, name]));
+	const isFiltered =
+		filter.text.trim() !== "" ||
+		filter.status !== "all" ||
+		filter.projectId !== null;
+	const groups = groupRuns(
+		filterRuns(runs, filter, projectNames),
+		(experiments.data ?? []).filter(
+			({ projectId }) =>
+				filter.projectId === null || filter.projectId === projectId,
+		),
+		now,
+	).filter(({ runs: members }) => !isFiltered || members.length > 0);
+
+	const compare = useRunCompare({
+		comparedIds: location.comparedIds,
+		openRunId: location.runId,
+	});
+	const openExperiment = experiments.data?.find(
+		({ id }) => id === location.experimentId,
+	);
+	const widths = paneWidths({
+		available: width,
+		list: store.listWidth,
+		agent: store.agentWidth,
+		isAgentOpen: store.isAgentOpen,
+	});
+	const agent = useWorkbenchAgent({
+		pageKey: location.pathname + location.comparedIds.join(","),
+		workspaceId:
+			run?.provenance?.workspaceId ?? openExperiment?.workspaceId ?? null,
+		run,
+		experiment: openExperiment ?? null,
+		comparedRuns: runs.filter(({ id }) => location.comparedIds.includes(id)),
+		hasRoom: widths.hasAgentRoom,
+	});
+
+	const openRun = (runId: string) =>
+		void navigate({
+			to: "/training/$runId",
+			params: { runId },
+			replace: location.runId !== null,
+		});
+	const isEmpty = !isLoading && runs.length === 0 && groups.length === 0;
+	const showsList =
+		!isEmpty && !error && (!widths.isNarrow || location.isIndex);
+	const showsPage = !widths.isNarrow || !location.isIndex || !showsList;
+	const landing =
+		location.isIndex &&
+		width !== null &&
+		!widths.isNarrow &&
+		!isFiltered &&
+		proposals.length === 0 &&
+		!location.newRun &&
+		!isNewRunOpen
+			? groups[0]
+			: undefined;
+	const landingRunId =
+		landing && landing.kind !== "experiment" ? landing.runs[0]?.id : undefined;
+
+	return (
+		<RunAgentProvider agent={agent.context}>
+			{landing?.kind === "experiment" ? (
+				<Redirect
+					replace
+					to="/training/experiments/$experimentId"
+					params={{ experimentId: landing.experiment.id }}
+				/>
+			) : (
+				landingRunId && (
+					<Redirect
+						replace
+						to="/training/$runId"
+						params={{ runId: landingRunId }}
+					/>
+				)
+			)}
+			<div ref={ref} className="flex h-full min-h-0 w-full min-w-0 flex-1">
+				{showsList && (
+					<ResizablePanel
+						disabled={widths.isNarrow}
+						width={widths.list}
+						onWidthChange={store.setListWidth}
+						minWidth={RUN_LIST_WIDTH.min}
+						maxWidth={RUN_LIST_WIDTH.max}
+						handleSide="right"
+						onDoubleClickHandle={() =>
+							store.setListWidth(RUN_LIST_WIDTH.initial)
+						}
+						className="flex min-h-0 flex-col bg-background"
+					>
+						<RunListHeader
+							filter={filter}
+							projects={projects}
+							onFilter={setFilter}
+							onNewRun={() => setNewRunOpen(true)}
+							onNewExperiment={() =>
+								void navigate({
+									to: "/training/experiments",
+									search: { new: true },
+								})
+							}
+							onAskAgent={agent.startTraining}
+						/>
+						<RunList
+							groups={groups}
+							isLoading={isLoading}
+							now={now}
+							openRunId={location.runId}
+							openExperimentId={location.experimentId}
+							comparedIds={compare.picked}
+							onOpenRun={openRun}
+							onOpenExperiment={(experimentId) =>
+								void navigate({
+									to: "/training/experiments/$experimentId",
+									params: { experimentId },
+									replace: location.experimentId !== null,
+								})
+							}
+							onToggleCompare={compare.toggle}
+							onClearCompare={compare.clear}
+							onLoadMore={
+								runs.length >= limit
+									? () => setLimit(limit + RUNS_PAGE)
+									: undefined
+							}
+						/>
+					</ResizablePanel>
+				)}
+				{showsPage && (
+					<WindowChromeScope enabled={!showsList}>
+						<div className="flex min-w-0 flex-1 flex-col overflow-hidden bg-background">
+							{children}
+						</div>
+					</WindowChromeScope>
+				)}
+				{widths.showsAgent && !isEmpty && !error && (
+					<WindowChromeScope enabled={false}>
+						<ResizablePanel
+							width={widths.agent}
+							onWidthChange={store.setAgentWidth}
+							minWidth={AGENT_PANE_WIDTH.min}
+							maxWidth={AGENT_PANE_WIDTH.max}
+							handleSide="left"
+							onDoubleClickHandle={() =>
+								store.setAgentWidth(AGENT_PANE_WIDTH.initial)
+							}
+						>
+							<RunAgentPane {...agent.pane} />
+						</ResizablePanel>
+					</WindowChromeScope>
+				)}
+			</div>
+			<NewRunHost
+				isOpen={isNewRunOpen || location.newRun}
+				dataset={location.dataset}
+				defaultProjectId={
+					filter.projectId ?? run?.projectId ?? runs[0]?.projectId
+				}
+				onOpenChange={(isOpen) => {
+					setNewRunOpen(isOpen);
+					if (!isOpen && location.newRun)
+						void navigate({ to: "/training", replace: true });
+				}}
+				onStarted={openRun}
+				onAskAgent={agent.startTraining}
+			/>
+		</RunAgentProvider>
+	);
+}

@@ -1,11 +1,12 @@
 import { Trans } from "@lingui/react/macro";
 import { useQuery } from "@tanstack/react-query";
 import { createFileRoute, useNavigate } from "@tanstack/react-router";
-import { useCreateAgentSession } from "renderer/hooks/useCreateAgentSession";
 import { useNow } from "renderer/hooks/useNow";
 import { useAnvilHost } from "renderer/lib/anvil-demo/useAnvilHost";
 import { StateScreenShell } from "renderer/routes/_authenticated/_dashboard/components/StateScreenShell";
 import { useAnvilRuns } from "../../hooks/useAnvilRuns";
+import { RunAgentToggle } from "../components/RunAgentToggle";
+import { useRunAgent } from "../providers/RunAgentProvider";
 import { compareRunsPrompt } from "../utils/runPrompts";
 import { RunComparisonView } from "./components/RunComparisonView";
 
@@ -25,7 +26,7 @@ function ComparePage() {
 	const { runs: runsParam } = Route.useSearch();
 	const runIds = [...new Set(runsParam.split(",").filter(Boolean))];
 	const { activeHostUrl, client } = useAnvilHost();
-	const { createSession, isPending: isAskingAgent } = useCreateAgentSession();
+	const agent = useRunAgent();
 	const now = useNow(CLOCK_TICK_MS);
 	const { runs, isLoading } = useAnvilRuns(runIds);
 	const projects = useQuery({
@@ -53,14 +54,13 @@ function ComparePage() {
 				new Map((projects.data ?? []).map(({ id, name }) => [id, name]))
 			}
 			now={now.getTime()}
-			isAskingAgent={isAskingAgent}
+			isAskingAgent={agent.isStarting}
+			agentToggle={<RunAgentToggle />}
 			onBack={() => navigate({ to: "/training" })}
 			onOpenRun={(runId) =>
 				navigate({ to: "/training/$runId", params: { runId } })
 			}
-			onAskAgent={() =>
-				void createSession(compareRunsPrompt(runs), { preferChat: true })
-			}
+			onAskAgent={() => agent.ask(compareRunsPrompt(runs))}
 		/>
 	);
 }

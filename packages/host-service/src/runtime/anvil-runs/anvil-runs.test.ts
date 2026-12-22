@@ -14,11 +14,13 @@ import { join, resolve } from "node:path";
 import { PassThrough } from "node:stream";
 import { runSpecSchema } from "@anvil/core";
 import { runMigrations } from "@superset/shared/sqlite-migrations";
+import { eq } from "drizzle-orm";
 import { drizzle } from "drizzle-orm/bun-sqlite";
 import type { HostDb } from "../../db";
 import * as schema from "../../db/schema";
 import { AnvilRuns, type AnvilRunsDependencies } from "./anvil-runs";
 import { reserveGpus } from "./gpu";
+import type { AgentNotice } from "./notify-agent";
 
 const roomyDisk = { freeDiskBytes: () => null };
 
@@ -326,7 +328,7 @@ test("a diverged run stops, keeps the reason, and wakes its agent", async () => 
 	const woken: unknown[] = [];
 	const runs = host.open(undefined, {
 		watchdogMs: 5,
-		notifyAgent: async (...message) => woken.push(message),
+		notifyAgent: (...message) => woken.push(message),
 	});
 	runs.enqueue("project", spec("run"), "run", { notify: agent });
 	writeFileSync(
@@ -420,6 +422,35 @@ test("an experiment enforces its budget and decides itself if the goal is met", 
 	expect(() => runs.enqueue("project", spec("late"), "late", options)).toThrow(
 		"has ended",
 	);
+});
+
+test("the list marks the runs whose saved code can be compared", async () => {
+	const repo = mkdtempSync(join(tmpdir(), "anvil-repo-"));
+	try {
+		using host = setup(repo);
+		await Bun.$`git init -q && echo old > train.py`.cwd(repo).quiet();
+		const runs = host.open();
+		const first = await runs.launch("project", undefined, spec("first"));
+		writeFileSync(join(repo, "train.py"), "new\n");
+		const second = await runs.launch("project", undefined, spec("second"));
+		runs.enqueue("project", spec("no code"), "bare");
+		if (!first || !second) throw new Error("Could not launch the runs");
+		expect(
+			new Map(runs.list().map((run) => [run.id, run.hasSavedCode])),
+		).toEqual(
+			new Map([
+				["bare", false],
+				[second.id, true],
+				[first.id, true],
+			]),
+		);
+		const diff = await runs.codeDiff(second.id, first.id);
+		expect(diff.patch).toContain("-old\n+new");
+		expect(diff.baseline).toEqual(first.provenance);
+		await runs.stop();
+	} finally {
+		rmSync(repo, { recursive: true, force: true });
+	}
 });
 
 test("an exact rerun uses the saved code, and a normal rerun reports the change", async () => {
@@ -658,4 +689,93 @@ test("keeps the checkpoints and history that Trainer saved in the project", asyn
 	} finally {
 		rmSync(repo, { recursive: true, force: true });
 	}
+});
+
+const agent = {
+	terminalId: "terminal",
+	workspaceId: "workspace",
+	agentId: "claude" as const,
+	startedAt: 1,
+	lastEventAt: 1,
+	lastEventType: "Stop",
+};
+
+test("an agent hears about canceled, interrupted and declined work", async () => {
+	using host = setup();
+	const heard: string[] = [];
+	const notifyAgent = (_: unknown, { id, status }: AgentNotice) =>
+		heard.push(`${id} ${status}`);
+	const runs = host.open(undefined, { notifyAgent });
+	const options = { notify: agent };
+	runs.enqueue("project", spec("active"), "active", options);
+	runs.enqueue("project", spec("queued"), "queued", options);
+	runs.enqueue("project", spec("own"), "own", options);
+	runs.cancel("queued");
+	runs.cancel("own", agent.terminalId);
+	const { id } = runs.propose("project", undefined, spec("idea"), options);
+	runs.decline(id);
+	runs.decline(id);
+	await runs.stop();
+	expect(heard).toEqual([
+		"queued canceled",
+		`${id} declined`,
+		"active interrupted",
+	]);
+
+	host.db
+		.update(schema.anvilTrainingRuns)
+		.set({ status: "running" })
+		.where(eq(schema.anvilTrainingRuns.id, "active"))
+		.run();
+	host.open(undefined, { notifyAgent });
+	expect(heard.at(-1)).toBe("active interrupted");
+	expect(heard).toHaveLength(4);
+});
+
+test("a proposal keeps its experiment, and the budget applies when it is approved", async () => {
+	using host = setup();
+	const runs = host.open();
+	const { id: experimentId } = runs.experiments.start("project", undefined, {
+		goal: "Lower the loss",
+		metric: "loss",
+		direction: "min",
+		maxRuns: 1,
+		maxMinutes: 60,
+	});
+	const links = { experimentId, hypothesis: "It helps" };
+	const first = runs.propose("project", undefined, spec("first"), links);
+	const second = runs.propose("project", undefined, spec("second"), links);
+	const ids = [first.id, second.id];
+	const results = await Promise.allSettled(ids.map((id) => runs.approve(id)));
+	expect(results.filter(({ status }) => status === "rejected")).toHaveLength(1);
+	const started = ids.filter((id) => runs.find(id));
+	expect(started).toHaveLength(1);
+	expect(runs.find(started[0] ?? "")).toMatchObject(links);
+	expect(ids.map((id) => runs.proposal(id)?.status).sort()).toEqual([
+		"approved",
+		"pending",
+	]);
+	expect(() =>
+		runs.propose("project", undefined, spec("third"), links),
+	).toThrow("used all of its runs");
+});
+
+test("only a run of the experiment can be its baseline", async () => {
+	using host = setup();
+	const runs = host.open();
+	const { id } = runs.experiments.start("project", undefined, {
+		goal: "Lower the loss",
+		metric: "loss",
+		direction: "min",
+		maxRuns: 5,
+		maxMinutes: 60,
+	});
+	runs.enqueue("project", spec("outside"), "outside");
+	runs.enqueue("project", spec("inside"), "inside", { experimentId: id });
+	expect(() => runs.experiments.setBaseline(id, "outside")).toThrow(
+		"not in the experiment",
+	);
+	expect(await runs.experiments.setBaseline(id, "inside")).toMatchObject({
+		baselineRunId: "inside",
+	});
 });

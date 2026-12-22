@@ -132,22 +132,22 @@ function comparisonGroup(run: ComparableRun, key: string): string {
 	]);
 }
 
-/** The best earlier value of the run's headline metric, from finished runs with the same script, model and data. */
+/** The best earlier value of a metric, from finished runs with the same script, model and data. The headline metric is the default. */
 export function previousBest(
 	run: ComparableRun,
 	runs: readonly ComparableRun[],
+	key = headlineMetric(run.metrics)?.key,
 ): number | null {
-	const headline = headlineMetric(run.metrics);
-	const direction = headline && metricDirection(headline.key);
-	if (!headline || !direction) return null;
-	const group = comparisonGroup(run, headline.key);
+	const direction = key ? metricDirection(key) : null;
+	if (!key || !direction) return null;
+	const group = comparisonGroup(run, key);
 	const values = runs.flatMap((other) => {
-		const value = other.metrics?.[headline.key];
+		const value = other.metrics?.[key];
 		return other.id !== run.id &&
 			other.status === "succeeded" &&
 			other.createdAt < run.createdAt &&
 			value !== undefined &&
-			comparisonGroup(other, headline.key) === group
+			comparisonGroup(other, key) === group
 			? [value]
 			: [];
 	});
@@ -180,5 +180,21 @@ export function bestRuns(
 			const best = bestRunByMetric(key, values);
 			return best ? [[best, scripts.get(best) ?? null] as const] : [];
 		}),
+	);
+}
+
+/** True when a finished run used the same command with another seed. */
+export function hasRepeat(
+	run: ComparableRun & { spec: Pick<RunSpec, "seed"> },
+	runs: readonly (ComparableRun & { spec: Pick<RunSpec, "seed"> })[],
+): boolean {
+	const command = JSON.stringify([run.spec.command, run.spec.args]);
+	return runs.some(
+		(other) =>
+			other.id !== run.id &&
+			other.projectId === run.projectId &&
+			other.status === "succeeded" &&
+			(other.spec.seed ?? 0) !== (run.spec.seed ?? 0) &&
+			JSON.stringify([other.spec.command, other.spec.args]) === command,
 	);
 }

@@ -1,0 +1,226 @@
+import { Trans, useLingui } from "@lingui/react/macro";
+import { useFormat } from "@superset/i18n/use-format";
+import { Button } from "@superset/ui/button";
+import { Kbd } from "@superset/ui/kbd";
+import { Skeleton } from "@superset/ui/skeleton";
+import { cn } from "@superset/ui/utils";
+import type { KeyboardEvent } from "react";
+import { LuFlaskConical } from "react-icons/lu";
+import { RUN_COLORS } from "../../constants";
+import type { TrainingRunRow } from "../../types";
+import { distinctNames } from "../../utils/distinctNames";
+import type { RunListGroup } from "../../utils/groupRuns";
+import { RunListRow } from "../RunListRow";
+
+const STEP: Record<string, number> = {
+	ArrowDown: 1,
+	j: 1,
+	ArrowUp: -1,
+	k: -1,
+};
+
+export interface RunListProps {
+	groups: RunListGroup<TrainingRunRow>[];
+	isLoading: boolean;
+	now: number;
+	openRunId: string | null;
+	openExperimentId: string | null;
+	/** Runs of the comparison, in the order of the selection. */
+	comparedIds: readonly string[];
+	onOpenRun: (runId: string) => void;
+	onOpenExperiment: (experimentId: string) => void;
+	onToggleCompare: (runId: string) => void;
+	onClearCompare: () => void;
+	/** Set when this machine has older runs than the ones shown. */
+	onLoadMore?: () => void;
+}
+
+export function RunList({
+	groups,
+	isLoading,
+	now,
+	openRunId,
+	openExperimentId,
+	comparedIds,
+	onOpenRun,
+	onOpenExperiment,
+	onToggleCompare,
+	onClearCompare,
+	onLoadMore,
+}: RunListProps) {
+	const { t } = useLingui();
+	const { formatNumber } = useFormat();
+
+	const handleKeyDown = (event: KeyboardEvent<HTMLDivElement>) => {
+		if (event.metaKey || event.ctrlKey || event.altKey) return;
+		const current = (event.target as HTMLElement).closest<HTMLElement>(
+			"[data-run-id], [data-experiment-id]",
+		);
+		if (!current) return;
+		const step = STEP[event.key];
+		if (step !== undefined) {
+			const entries = [
+				...event.currentTarget.querySelectorAll<HTMLElement>(
+					"[data-run-id], [data-experiment-id]",
+				),
+			];
+			const next = entries[entries.indexOf(current) + step];
+			if (!next) return;
+			event.preventDefault();
+			next.focus();
+			next.click();
+		} else if (event.key === "x" && current.dataset.runId) {
+			event.preventDefault();
+			onToggleCompare(current.dataset.runId);
+		} else if (event.key === "Escape" && comparedIds.length > 0) {
+			event.preventDefault();
+			onClearCompare();
+		}
+	};
+
+	return (
+		<>
+			{/* biome-ignore lint/a11y/noStaticElementInteractions: the arrow keys move between the buttons inside */}
+			<div
+				onKeyDown={handleKeyDown}
+				className="@container min-h-0 flex-1 space-y-2 overflow-y-auto py-2"
+			>
+				{isLoading && (
+					<div className="space-y-1.5 px-3.5 py-1">
+						{["a", "b", "c", "d"].map((key) => (
+							<Skeleton key={key} className="h-6 w-full" />
+						))}
+					</div>
+				)}
+				{!isLoading && groups.length === 0 && (
+					<p className="px-3.5 py-6 text-center text-[13px] text-muted-foreground">
+						<Trans>No matching runs</Trans>
+					</p>
+				)}
+				{groups.map((group) => {
+					const isExperiment = group.kind === "experiment";
+					const names = distinctNames(group.runs.map(({ spec }) => spec.name));
+					return (
+						<section
+							key={isExperiment ? group.experiment.id : group.kind}
+							aria-label={
+								isExperiment
+									? group.experiment.goal
+									: {
+											"needs-you": t`Needs you`,
+											now: t({ message: "Now", context: "training runs" }),
+											earlier: t({
+												message: "Earlier",
+												context: "training runs",
+											}),
+										}[group.kind]
+							}
+						>
+							{isExperiment ? (
+								<button
+									type="button"
+									data-experiment-id={group.experiment.id}
+									aria-current={
+										openExperimentId === group.experiment.id
+											? "page"
+											: undefined
+									}
+									title={group.experiment.goal}
+									onClick={() => onOpenExperiment(group.experiment.id)}
+									className={cn(
+										"mx-1.5 flex h-7 w-[calc(100%-0.75rem)] items-center gap-2 rounded-md px-2 text-left text-muted-foreground text-xs outline-none hover:bg-fill-hover focus-visible:ring-2 focus-visible:ring-ring/60 focus-visible:ring-inset",
+										openExperimentId === group.experiment.id &&
+											"bg-fill-selected text-foreground hover:bg-fill-selected",
+									)}
+								>
+									<span className="grid size-4 shrink-0 place-items-center">
+										<LuFlaskConical aria-hidden className="size-3.5" />
+									</span>
+									<span className="min-w-0 flex-1 truncate">
+										{group.experiment.goal}
+									</span>
+									<span className="shrink-0 tabular-nums">
+										<Trans>
+											{formatNumber(group.runs.length)} of{" "}
+											{formatNumber(group.experiment.maxRuns)}
+										</Trans>
+									</span>
+								</button>
+							) : (
+								<h3 className="flex h-7 items-center px-3.5 text-muted-foreground text-xs">
+									{group.kind === "needs-you" ? (
+										<Trans>Needs you</Trans>
+									) : group.kind === "now" ? (
+										<Trans context="training runs">Now</Trans>
+									) : (
+										<Trans context="training runs">Earlier</Trans>
+									)}
+								</h3>
+							)}
+							<ul>
+								{group.runs.map((run, index) => {
+									const slot = comparedIds.indexOf(run.id);
+									return (
+										<RunListRow
+											key={run.id}
+											run={run}
+											name={names[index] ?? run.spec.name}
+											now={now}
+											isOpen={openRunId === run.id}
+											compareColor={
+												slot < 0
+													? undefined
+													: RUN_COLORS[slot % RUN_COLORS.length]
+											}
+											onOpen={() => onOpenRun(run.id)}
+											onToggleCompare={() => onToggleCompare(run.id)}
+										/>
+									);
+								})}
+							</ul>
+						</section>
+					);
+				})}
+				{onLoadMore && (
+					<div className="px-3.5 pt-1">
+						<Button variant="ghost" size="xs" onClick={onLoadMore}>
+							<Trans>Load older runs</Trans>
+						</Button>
+					</div>
+				)}
+			</div>
+			<div className="flex h-9 shrink-0 items-center gap-3 border-border border-t px-3.5 text-muted-foreground text-xs">
+				{comparedIds.length === 1 ? (
+					<span className="flex-1">
+						<Trans>Select another run to compare</Trans>
+					</span>
+				) : comparedIds.length > 1 ? (
+					<span className="flex-1">
+						<Trans>{comparedIds.length} runs selected</Trans>
+					</span>
+				) : (
+					<>
+						<span className="flex items-center gap-1">
+							<Kbd>↑</Kbd>
+							<Kbd>↓</Kbd>
+							<Trans context="keyboard hint">move</Trans>
+						</span>
+						<span className="flex items-center gap-1">
+							<Kbd>X</Kbd>
+							<Trans context="keyboard hint">compare</Trans>
+						</span>
+					</>
+				)}
+				{comparedIds.length > 0 && (
+					<button
+						type="button"
+						onClick={onClearCompare}
+						className="hover:text-foreground"
+					>
+						<Trans>Clear</Trans>
+					</button>
+				)}
+			</div>
+		</>
+	);
+}

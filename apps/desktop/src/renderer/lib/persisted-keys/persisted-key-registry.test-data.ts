@@ -177,6 +177,10 @@ export const PERSISTED_KEY_REGISTRY: ReadonlyArray<
 		["pull-requests-filter-state"],
 	],
 	[
+		"src/renderer/routes/_authenticated/_dashboard/training/stores/workbenchStore/workbenchStore.ts",
+		["anvil-workbench"],
+	],
+	[
 		"src/renderer/routes/_authenticated/_dashboard/pull-requests/stores/pullRequestsSplitViewStore/pullRequestsSplitViewStore.ts",
 		["pull-requests-split-view-state"],
 	],

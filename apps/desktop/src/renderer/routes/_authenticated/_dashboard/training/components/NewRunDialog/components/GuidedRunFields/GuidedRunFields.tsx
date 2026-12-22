@@ -1,4 +1,8 @@
-import type { GuidedRun, TrainingCompute } from "@anvil/core";
+import {
+	type GuidedRun,
+	suggestRunName,
+	type TrainingCompute,
+} from "@anvil/core";
 import { Trans, useLingui } from "@lingui/react/macro";
 import { Button } from "@superset/ui/button";
 import { Input } from "@superset/ui/input";
@@ -12,7 +16,6 @@ import {
 } from "@superset/ui/select";
 import { Textarea } from "@superset/ui/textarea";
 import { useState } from "react";
-import { suggestRunName } from "../../utils/suggestRunName";
 import { type FineTuneDraft, FineTuneFields } from "../FineTuneFields";
 import { HubDialog } from "../HubDialog";
 import { RecipeName } from "../RecipeName";
