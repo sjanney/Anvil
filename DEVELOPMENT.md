@@ -1,8 +1,44 @@
-# Developing Paradev
+# Developing Anvil
 
-This guide is for contributors building Paradev from source. If you just want to use Paradev, [download the macOS app](https://github.com/paradevai/paradev/releases/latest) instead.
+There are two ways to run the app from source. Most changes need only the first.
 
-## Prerequisites
+| Command | What it starts | Needs |
+|:--------|:---------------|:------|
+| `bun run dev:anvil` | The desktop app with a local API, database and account | Bun, Git, Python 3 |
+| `bun run dev` | Paradev's full stack: API, web app, relay and desktop | Docker, and the setup below |
+
+## Run Anvil
+
+```bash
+git clone https://github.com/sjanney/Furlong.git anvil
+cd anvil
+bun install --frozen-lockfile
+bun run dev:anvil
+```
+
+You need [Bun](https://bun.sh/) 1.4.3 or later (pinned in `.bun-version`), Git 2.20 or later, and Python 3. macOS is the primary platform.
+
+The API listens on `127.0.0.1:4791`, and the data is in `~/.anvil/local`. To run a second copy, or to test with empty data, give it its own folder and ports:
+
+```bash
+ANVIL_LOCAL_DATA_DIR=/tmp/anvil-test ANVIL_LOCAL_PORT=4991 DESKTOP_VITE_PORT=5491 bun run dev:anvil
+```
+
+Where to look:
+
+| Path | Content |
+|:-----|:--------|
+| `packages/anvil-core` | Run specs, recipes, limits and experiment rules |
+| `packages/host-service/src/runtime/anvil-runs` | The queue, the process supervisor, metrics, checkpoints and evals |
+| `apps/desktop/src/renderer/routes/_authenticated/_dashboard/training` | The training pages |
+| `packages/cli/src/commands/run` | `anvil run` and the MCP server |
+| `plugins/paradev/skills/anvil-*` | The skills that agents read |
+
+`bun run storybook` shows the components with sample data. **Demo mode** in **Settings → General** fills the training pages.
+
+The rest of this guide is Paradev's setup for its full stack.
+
+## The full Paradev stack
 
 | Tool | Install |
 |:-----|:--------|
@@ -81,6 +117,7 @@ open apps/desktop/release
 ## Common commands
 
 ```bash
+bun run dev:anvil      # Start Anvil with a local account
 bun dev                # Start the api, web, and desktop dev servers
 bun run dev:all        # Start every dev server in the monorepo
 bun test               # Run tests

@@ -1,68 +1,52 @@
-<!-- ANVIL: fork notice -->
-> **Anvil** is an open-source agentic IDE for training, fine-tuning and pretraining open models.
-> It is a fork of [Paradev](https://github.com/paradevai/paradev) (MIT) and keeps everything Paradev does.
-> Anvil docs: [`docs/anvil/`](docs/anvil/). The Paradev README follows.
-
-To run Anvil locally from a checkout, install the workspace dependencies with
-`bun install --frozen-lockfile`, then run `bun run dev:anvil`. The desktop opens
-a local Pro organization automatically. The API listens on `127.0.0.1:4791`
-and stores its embedded database and desktop data in `~/.anvil/local`.
-Set `ANVIL_LOCAL_PORT` or `ANVIL_LOCAL_DATA_DIR` to use a different port or data
-directory. The launcher supports source builds. Hosted features such as cloud
-workspaces, managed agent accounts, and mobile access require a hosted backend.
-See the [training quickstart](docs/anvil/training.md) to run the example model.
-
 <div align="center">
 
-<a href="https://paradev.com"><img width="100%" alt="Paradev: run many coding agents in parallel. The Paradev desktop app with a sidebar of agent sessions grouped by project, and Claude Code finishing one task while other agents work." src="apps/marketing/public/images/readme/banner.gif" /></a>
+<a href="docs/anvil/training.md"><img width="100%" alt="Anvil: train open models with coding agents. The Home page shows a failed run to fix, a model that is training with its loss curve, a queued run, and the latest results." src="docs/anvil/assets/readme/home.png" /></a>
 
-### Paradev
+### Anvil
 
-The open-source workspace for Claude Code, Codex, and any coding agent.
+The open-source workspace for training open models with Claude Code, Codex, and any coding agent.
 
-**Download:** [**macOS**](https://github.com/paradevai/paradev/releases/latest) &nbsp;&bull;&nbsp; [**Linux**](https://paradev.com/download) &nbsp;&bull;&nbsp; [**iOS**](https://apps.apple.com/us/app/id6788926383) &nbsp;&bull;&nbsp; [**Android**](https://play.google.com/store/apps/details?id=com.paradev.mobile)
+[**Get started**](#get-started) &nbsp;&bull;&nbsp; [Documentation](docs/anvil/training.md) &nbsp;&bull;&nbsp; [Contributing](CONTRIBUTING.md) &nbsp;&bull;&nbsp; [Issues](https://github.com/sjanney/Furlong/issues)
 
-[Documentation](https://docs.paradev.com) &nbsp;&bull;&nbsp; [Changelog](https://paradev.com/changelog) &nbsp;&bull;&nbsp; [Discord](https://discord.gg/cZeD9WYcV7)
-
-[![GitHub stars](https://img.shields.io/github/stars/paradevai/paradev?style=flat&logo=github)](https://github.com/paradevai/paradev/stargazers)
+[![GitHub stars](https://img.shields.io/github/stars/sjanney/Furlong?style=flat&logo=github)](https://github.com/sjanney/Furlong/stargazers)
 [![License](https://img.shields.io/badge/license-MIT-blue?style=flat)](LICENSE.md)
 
 </div>
 
-## Why Paradev
+## Why Anvil
 
-Paradev is the workspace for running parallel coding agents. You can run any coding agent, like Claude Code or Codex.
+Anvil is the workspace for training open models. You say what you want to improve, and you or your agent does the runs.
 
-- **Agents run in parallel and never touch each other's files.** Every task gets its own worktree, branch, and terminal.
-- **Run on your laptop, in the cloud, or on a remote machine.** Closing your laptop doesn't kill your agents.
-- **Agents can drive it too.** Our CLI, MCP server, and skills let agents drive the entire app and orchestrate other agents.
-- **Check in from anywhere** with our mobile and web apps.
-- **View Git changes right in the app.** Read the diff, check the pull request, and merge without leaving.
-- **Use the agents you already have.** Paradev runs Claude Code, Codex, OpenCode, Gemini, Cursor Agent, and any other CLI agent on the plans and API keys you already have, in a terminal or as a chat.
+- **From idea to a tested model in one app.** Pick a model and data, train, then try the result next to the model it came from.
+- **Agents can do the work.** They launch runs, read the metrics, and repeat what worked, inside limits that you set.
+- **Results you can trust.** Anvil records the code, data and packages of each run, and does not call a lucky seed a win.
+- **Your machine, your data.** Train on a Mac or your own NVIDIA GPUs. Runs and checkpoints stay on your disk.
+- **Bring your own script.** Anvil runs any command, and reads the logs of Hugging Face Trainer and ordinary training loops.
+- **Use the agents you already have.** Claude Code, Codex, OpenCode, Gemini and any other CLI agent, on your own plans and API keys.
 
 ## Get started
 
-1. **Download the app.**
-   - macOS: [Apple Silicon (.dmg)](https://github.com/paradevai/paradev/releases/latest/download/Paradev-arm64.dmg) · [Intel (.dmg)](https://github.com/paradevai/paradev/releases/latest/download/Paradev-x64.dmg)
-   - Linux: [x64 AppImage](https://github.com/paradevai/paradev/releases/latest/download/Paradev-x86_64.AppImage) (experimental)
-   - Windows: not yet available
-2. **Add a repository** from your computer, or clone one.
-3. **Create a workspace**, choose your CLI agent, and describe a small change.
-4. **Review the result** in **Changes**, run the tests, and preview your app in the browser pane before you commit.
+There is no packaged download yet, so you run Anvil from source.
 
-You need [Git](https://git-scm.com/) and at least one coding agent you already use. [gh](https://cli.github.com/) is optional and enables the pull request workflows; Paradev offers to install it for you. For a full walkthrough, see [Your First Parallel Session](https://docs.paradev.com/first-workspace).
+1. **Install the tools.** You need [Bun](https://bun.sh/) 1.4.3 or later, [Git](https://git-scm.com/), and Python 3.
+2. **Start the app.**
+   ```bash
+   git clone https://github.com/sjanney/Furlong.git anvil
+   cd anvil
+   bun install --frozen-lockfile
+   bun run dev:anvil
+   ```
+   It opens with a local account, and needs no sign-in, Docker or cloud service.
+3. **Train your first model.** Choose **Train a tiny model from scratch** and send the prompt. It needs only Python and takes a few seconds.
+4. **Fine-tune a real one.** Install the training packages, then open **Runs → New run**.
+   ```bash
+   python3 -m pip install mlx-lm datasets torch transformers    # Apple chips
+   python3 -m pip install torch transformers peft datasets      # NVIDIA GPU or processor
+   ```
+   Using a virtual environment? Select its Python in **Compute**.
+5. **Test it.** Click **Try it** or **Evaluate** on any checkpoint.
 
-The `paradev` CLI comes with the desktop app. You can also install it on its own:
-
-```bash
-curl -fsSL https://paradev.com/cli/install.sh | sh
-# or
-brew install paradevai/tap/paradev
-```
-
-Installed earlier with `brew install paradevai/tap/superset`? It keeps upgrading as before; see [Homebrew](https://docs.paradev.com/cli/getting-started#homebrew) to switch to the new name.
-
-The command is `paradev`. Paradev was previously named Superset, so `superset` still works as an alias. It is unrelated to Apache Superset, the business intelligence tool.
+The [training guide](docs/anvil/training.md) has the details. Anvil keeps its data in `~/.anvil/local`.
 
 ## Features
 
@@ -70,122 +54,147 @@ The command is `paradev`. Paradev was previously named Superset, so `superset` s
 <tr>
 <td width="50%" valign="middle">
 
-### Parallel workspaces
+### Fine-tune with LoRA
 
-Every agent runs in its own Git worktree and branch, keeping working files separate. Try two approaches to one problem and keep the better one. Changes can still conflict when merged, and worktrees do not sandbox processes.
+Pick an open model and a dataset, check the settings, and start. Anvil holds back part of your data and measures the model before and after, so you can see what the training changed. It uses MLX on Apple chips, and PEFT on NVIDIA GPUs or the processor.
 
-[Docs →](https://docs.paradev.com/workspaces)
+[Docs →](docs/anvil/training.md#fine-tune-a-model)
 
 </td>
 <td width="50%">
-<a href="https://docs.paradev.com/workspaces"><img src="apps/marketing/public/images/readme/agents-working.gif" alt="The Paradev sidebar with six agents in two projects, and Claude Code fixing flaky tests in the open workspace" width="100%" /></a>
+<a href="docs/anvil/training.md#fine-tune-a-model"><img src="docs/anvil/assets/readme/fine-tune.gif" alt="A LoRA fine-tune of SmolLM2-135M starts from a dialog, its loss falls live, and the new checkpoint answers a support ticket next to its base model" width="100%" /></a>
 </td>
 </tr>
 <tr>
 <td width="50%" valign="middle">
 
-### Agent status
+### Agents that run training
 
-Track every agent from the sidebar. You get working indicators, a chime when an agent finishes, and a dock badge when one needs your attention.
+Ask Claude Code or Codex in a chat. It can start runs, read their logs and metrics, and tell you what to try next. Anvil messages the agent when a run ends. Prefer to look first? Ask it to propose the run, and nothing starts until you approve it.
 
-[Docs →](https://docs.paradev.com/agent-integration)
+[Docs →](docs/anvil/training.md#let-an-agent-run-it)
 
 </td>
 <td width="50%">
-<a href="https://docs.paradev.com/agent-integration"><img src="apps/marketing/public/images/readme/agent-monitoring.gif" alt="Sessions in the sidebar changing from working to waiting on you" width="100%" /></a>
+<a href="docs/anvil/training.md#let-an-agent-run-it"><img src="docs/anvil/assets/readme/agent-chat.gif" alt="Asking an agent how to benchmark a model; it reads two training runs and answers" width="100%" /></a>
 </td>
 </tr>
 <tr>
 <td width="50%" valign="middle">
 
-### Review and pull requests
+### Live runs
 
-Inspect, comment on, and edit agent changes in the diff viewer. Select diff lines to send feedback to an agent. Then watch the PR checks and merge without leaving the app.
+Follow every run while it trains: loss curves, results, checkpoints and logs. Anvil stops a run that diverges, hangs or fills your disk, and says why. Cancel a run and it can save a checkpoint first, then resume it later.
 
-[Diff viewer →](https://docs.paradev.com/diff-viewer) · [Pull requests →](https://docs.paradev.com/pull-requests)
+[Docs →](docs/anvil/training.md#limits)
 
 </td>
 <td width="50%">
-<a href="https://docs.paradev.com/diff-viewer"><img src="apps/marketing/public/images/readme/diff-viewer.png" alt="A diff of an agent's change with a review comment on one line and an Ask Claude Code action" width="100%" /></a>
+<a href="docs/anvil/training.md#limits"><img src="docs/anvil/assets/readme/runs.png" alt="The Runs page with queued, running, failed and completed runs, grouped by experiment" width="100%" /></a>
 </td>
 </tr>
 <tr>
 <td width="50%" valign="middle">
 
-### In-app browser
+### Experiments with a budget
 
-Preview your dev server next to your terminals, on the ports Paradev detects for each workspace. Turn on Design, click the part of the page you want to change, and describe the change to an agent. Your agent can click through the page and check its own work.
+Set a goal, a metric, and a limit on runs and minutes. Anvil groups runs that differ only by seed, and calls a setup better only when every seed agrees.
 
-[Docs →](https://docs.paradev.com/browser)
+[Docs →](docs/anvil/training.md#experiments)
 
 </td>
 <td width="50%">
-<a href="https://docs.paradev.com/browser"><img src="apps/marketing/public/images/readme/browser-ports.png" alt="The in-app browser in Design mode with one element selected and a change request for Claude Code" width="100%" /></a>
+<a href="docs/anvil/training.md#experiments"><img src="docs/anvil/assets/readme/experiment.png" alt="An experiment that compares three LoRA ranks with two seeds each and names the best one" width="100%" /></a>
 </td>
 </tr>
 <tr>
 <td width="50%" valign="middle">
 
-### Automations
+### Compare runs
 
-Run agents on a schedule or when something happens: a review request, a Slack message, a Linear issue, a Sentry issue, or a webhook. Each run opens a workspace you can review and continue. Automations need the Pro plan.
+Put the curves, results and settings of several runs side by side, with only the settings that changed. Anvil tells you when the difference is too close to call.
 
-[Docs →](https://docs.paradev.com/automations)
+[Docs →](docs/anvil/training.md#compare-runs)
 
 </td>
 <td width="50%">
-<a href="https://docs.paradev.com/automations"><img src="apps/marketing/public/images/readme/automations.png" alt="The Automations list with event and schedule triggers and the last run of each" width="100%" /></a>
+<a href="docs/anvil/training.md#compare-runs"><img src="docs/anvil/assets/readme/compare.png" alt="Two LoRA runs compared, with overlaid loss curves and a note to repeat them with more seeds" width="100%" /></a>
 </td>
 </tr>
 <tr>
 <td width="50%" valign="middle">
 
-### Cloud workspaces
+### Playground and evals
 
-Each workspace gets its own cloud machine and keeps working when your laptop is closed. Check in from desktop, iOS, or Android. Cloud workspaces are included with every paid plan.
+Ask your checkpoint and its base model the same question. Then score both on up to 1,000 of your own examples, and read every answer they got wrong.
 
-[Docs →](https://docs.paradev.com/cloud-workspaces) · [Learn more →](https://paradev.com/cloud)
+[Docs →](docs/anvil/training.md#test-a-model)
 
 </td>
 <td width="50%">
-<a href="https://paradev.com/cloud"><img src="apps/marketing/public/images/readme/cloud-workspaces.png" alt="The new workspace prompt with Cloud selected as the place to run" width="100%" /></a>
+<a href="docs/anvil/training.md#test-a-model"><img src="docs/anvil/assets/readme/playground.gif" alt="A fine-tuned model answers a support ticket in the trained format, next to its base model" width="100%" /></a>
 </td>
 </tr>
 <tr>
 <td width="50%" valign="middle">
 
-### iOS and Android
+### Models and datasets
 
-Start agents, follow them live, and review the diff on iOS or Android. You can also merge the pull request there. The app is included with Paradev Pro. The iOS app requires iOS 26 or iPadOS 26 or later.
+Browse Hugging Face from the app. Filter to models that fit your machine, preview a dataset before you use it, and see what the models on your disk take up.
 
-[App Store →](https://apps.apple.com/us/app/id6788926383) · [Google Play →](https://play.google.com/store/apps/details?id=com.paradev.mobile) · [Learn more →](https://paradev.com/mobile)
+[Docs →](docs/anvil/training.md#models-and-datasets)
 
 </td>
 <td width="50%">
-<a href="https://paradev.com/mobile"><img src="apps/marketing/public/images/readme/mobile-desktop.png" alt="Paradev on iPhone showing a Claude Code session that fixed a test" width="100%" /></a>
+<a href="docs/anvil/training.md#models-and-datasets"><img src="docs/anvil/assets/readme/models.png" alt="The Models page with providers and a list of open models that fit this machine" width="100%" /></a>
 </td>
 </tr>
 <tr>
 <td width="50%" valign="middle">
 
-### CLI, SDK, and MCP server
+### Your own compute
 
-Drive the entire app and cloud from the CLI, the SDK, or over MCP. Create workspaces, start agents, and read their terminals from a shell, a TypeScript program, or another agent.
+See your GPUs, memory, disk and queue in one place. GPU runs start side by side when their GPUs are free. Reach another machine over SSH.
 
-[CLI →](https://docs.paradev.com/cli/getting-started) · [SDK →](https://docs.paradev.com/sdk/getting-started) · [MCP →](https://docs.paradev.com/mcp-server)
+[Docs →](docs/anvil/training.md#other-machines)
 
 </td>
 <td width="50%">
-<a href="https://docs.paradev.com/cli/getting-started"><img src="apps/marketing/public/images/readme/cli-demo.gif" alt="Creating a workspace with an agent from the paradev CLI, then listing workspaces" width="100%" /></a>
+<a href="docs/anvil/training.md#other-machines"><img src="docs/anvil/assets/readme/compute.png" alt="The Compute page with two GPUs, the run queue, training settings and storage" width="100%" /></a>
+</td>
+</tr>
+<tr>
+<td width="50%" valign="middle">
+
+### CLI and MCP server
+
+Do the same from a shell, or give any agent the training tools over MCP. The `anvil` command is ready in the app's terminals.
+
+[Docs →](docs/anvil/training.md#from-the-command-line)
+
+</td>
+<td width="50%">
+
+```bash
+anvil run starter
+anvil run list
+anvil run logs RUN_ID
+anvil run again RUN_ID --seed 2
+anvil run compare RUN_ID RUN_ID
+anvil run mcp
+```
+
 </td>
 </tr>
 </table>
 
-More in the docs: [remote access](https://docs.paradev.com/remote-access) (Pro plan) · [Pages](https://docs.paradev.com/pages) · [plugins](https://docs.paradev.com/plugins/overview) · [terminal](https://docs.paradev.com/terminal-integration) · [terminal scripts](https://docs.paradev.com/terminal-scripts) · [setup scripts](https://docs.paradev.com/setup-teardown-scripts) · [skills](https://docs.paradev.com/skills) · [Linear](https://docs.paradev.com/use-with-linear) and [Slack](https://docs.paradev.com/use-with-slack) (Pro plan) · [open in your IDE](https://docs.paradev.com/use-with-ide) · [model providers](https://docs.paradev.com/providers) · [themes](https://docs.paradev.com/custom-themes) · [shortcuts](https://docs.paradev.com/keyboard-shortcuts) · compare with [Cursor](https://paradev.com/compare/cursor-alternative), the [Codex app](https://paradev.com/compare/codex-app-alternative), and [Conductor](https://paradev.com/compare/conductor-alternative)
+The fine-tuning, Playground and experiment pictures show real runs of a small model on an M4 Pro, sped up. The others use the demo data that comes with the app. To see it, turn on **Demo mode** in **Settings → General**.
+
+Anvil also has what Paradev offers on your own machine: a Git worktree for each task, agents in parallel as a chat or in a terminal, a diff viewer, an in-app browser, themes, and 18 languages.
 
 ## Supported agents
 
-Use the agent plans and API keys you already have. These agents are built in, and you can add any other CLI agent with its own icon. Integration depth varies: some agents report status, resume after a restart, and appear on the Usage page. See [supported agents](https://docs.paradev.com/supported-agents) for the full table.
+Use the agent plans and API keys you already have. These agents are built in, and you can add any other CLI agent. The training skills come with the app.
 
 <img height="16" valign="middle" alt="" src="packages/ui/src/assets/icons/preset-icons/amp.svg" />&nbsp;[Amp Code](https://ampcode.com/) &nbsp;·&nbsp; <img height="16" valign="middle" alt="" src="packages/ui/src/assets/icons/preset-icons/antigravity.svg" />&nbsp;[Antigravity CLI](https://antigravity.google/) &nbsp;·&nbsp; <img height="16" valign="middle" alt="" src="packages/ui/src/assets/icons/preset-icons/claude.svg" />&nbsp;[Claude Code](https://github.com/anthropics/claude-code) &nbsp;·&nbsp; <picture><source media="(prefers-color-scheme: dark)" srcset="packages/ui/src/assets/icons/preset-icons/codex-white.svg" /><img height="16" valign="middle" alt="" src="packages/ui/src/assets/icons/preset-icons/codex.svg" /></picture>&nbsp;[OpenAI Codex CLI](https://github.com/openai/codex) &nbsp;·&nbsp; <img height="16" valign="middle" alt="" src="packages/ui/src/assets/icons/preset-icons/cursor.svg" />&nbsp;[Cursor Agent](https://docs.cursor.com/agent) &nbsp;·&nbsp; <picture><source media="(prefers-color-scheme: dark)" srcset="packages/ui/src/assets/icons/preset-icons/droid-white.svg" /><img height="16" valign="middle" alt="" src="packages/ui/src/assets/icons/preset-icons/droid.svg" /></picture>&nbsp;[Droid](https://www.factory.ai/) &nbsp;·&nbsp; <picture><source media="(prefers-color-scheme: dark)" srcset="packages/ui/src/assets/icons/preset-icons/fx-white.svg" /><img height="16" valign="middle" alt="" src="packages/ui/src/assets/icons/preset-icons/fx.svg" /></picture>&nbsp;[fx](https://fx.sh/) &nbsp;·&nbsp; <img height="16" valign="middle" alt="" src="packages/ui/src/assets/icons/preset-icons/gemini.svg" />&nbsp;[Gemini CLI](https://github.com/google-gemini/gemini-cli) &nbsp;·&nbsp; <picture><source media="(prefers-color-scheme: dark)" srcset="packages/ui/src/assets/icons/preset-icons/copilot-white.svg" /><img height="16" valign="middle" alt="" src="packages/ui/src/assets/icons/preset-icons/copilot.svg" /></picture>&nbsp;[GitHub Copilot](https://github.com/features/copilot) &nbsp;·&nbsp; <picture><source media="(prefers-color-scheme: dark)" srcset="packages/ui/src/assets/icons/preset-icons/grok-white.svg" /><img height="16" valign="middle" alt="" src="packages/ui/src/assets/icons/preset-icons/grok.svg" /></picture>&nbsp;[Grok](https://x.ai/) &nbsp;·&nbsp; <picture><source media="(prefers-color-scheme: dark)" srcset="packages/ui/src/assets/icons/preset-icons/hermes-white.svg" /><img height="16" valign="middle" alt="" src="packages/ui/src/assets/icons/preset-icons/hermes.svg" /></picture>&nbsp;[Hermes](https://github.com/NousResearch/hermes-agent) &nbsp;·&nbsp; <picture><source media="(prefers-color-scheme: dark)" srcset="packages/ui/src/assets/icons/preset-icons/muse-white.svg" /><img height="16" valign="middle" alt="" src="packages/ui/src/assets/icons/preset-icons/muse.svg" /></picture>&nbsp;[Muse Code](https://developer.meta.com/ai/products/muse-code/) &nbsp;·&nbsp; <picture><source media="(prefers-color-scheme: dark)" srcset="packages/ui/src/assets/icons/preset-icons/devin-white.svg" /><img height="16" valign="middle" alt="" src="packages/ui/src/assets/icons/preset-icons/devin.svg" /></picture>&nbsp;[Devin](https://devin.ai/cli) &nbsp;·&nbsp; <picture><source media="(prefers-color-scheme: dark)" srcset="packages/ui/src/assets/icons/preset-icons/kimi-white.svg" /><img height="16" valign="middle" alt="" src="packages/ui/src/assets/icons/preset-icons/kimi.svg" /></picture>&nbsp;[Kimi Code](https://www.kimi.com/) &nbsp;·&nbsp; <img height="16" valign="middle" alt="" src="packages/ui/src/assets/icons/preset-icons/kiro.svg" />&nbsp;[Kiro](https://kiro.dev/cli/) &nbsp;·&nbsp; <picture><source media="(prefers-color-scheme: dark)" srcset="packages/ui/src/assets/icons/preset-icons/mastracode-white.svg" /><img height="16" valign="middle" alt="" src="packages/ui/src/assets/icons/preset-icons/mastracode.svg" /></picture>&nbsp;[Mastra Code](https://mastra.ai/) &nbsp;·&nbsp; <img height="16" valign="middle" alt="" src="packages/ui/src/assets/icons/preset-icons/vibe.svg" />&nbsp;[Mistral Vibe](https://mistral.ai/) &nbsp;·&nbsp; <picture><source media="(prefers-color-scheme: dark)" srcset="packages/ui/src/assets/icons/preset-icons/pi-white.svg" /><img height="16" valign="middle" alt="" src="packages/ui/src/assets/icons/preset-icons/pi.svg" /></picture>&nbsp;[Oh My Pi](https://github.com/can1357/oh-my-pi) &nbsp;·&nbsp; <picture><source media="(prefers-color-scheme: dark)" srcset="packages/ui/src/assets/icons/preset-icons/opencode-white.svg" /><img height="16" valign="middle" alt="" src="packages/ui/src/assets/icons/preset-icons/opencode.svg" /></picture>&nbsp;[OpenCode](https://github.com/opencode-ai/opencode) &nbsp;·&nbsp; <picture><source media="(prefers-color-scheme: dark)" srcset="packages/ui/src/assets/icons/preset-icons/pi-white.svg" /><img height="16" valign="middle" alt="" src="packages/ui/src/assets/icons/preset-icons/pi.svg" /></picture>&nbsp;[Pi](https://github.com/badlogic/pi-mono/tree/main/packages/coding-agent) &nbsp;·&nbsp; <picture><source media="(prefers-color-scheme: dark)" srcset="packages/ui/src/assets/icons/preset-icons/polygraph-white.svg" /><img height="16" valign="middle" alt="" src="packages/ui/src/assets/icons/preset-icons/polygraph.svg" /></picture>&nbsp;[Polygraph](https://trypolygraph.com/)
 
@@ -194,178 +203,82 @@ Use the agent plans and API keys you already have. These agents are built in, an
 <br />
 
 <details>
-<summary>Is Paradev a terminal app or a desktop app?</summary>
+<summary>What is Anvil?</summary>
 <br />
 
-Paradev is a desktop app, not a terminal app. Agents run inside it as a chat or in a terminal. Next to them you get a diff viewer, pull requests, an in-app browser, and a file editor. [FAQ docs](https://docs.paradev.com/faq)
+Anvil is a desktop app for training, fine-tuning and testing open models with coding agents. Training runs on your own machine, and your data, runs and checkpoints stay there.
 
 </details>
 
 <details>
-<summary>Do I have to use a terminal, or can I chat with the coding agent?</summary>
+<summary>How is Anvil related to Paradev?</summary>
 <br />
 
-No, Paradev can show an agent session as a chat instead of a terminal, and you approve or decline the agent's actions with a click. Chat works with Claude Code, Codex, OpenCode, and Pi; Paradev runs the CLI you already installed, so it keeps your login and settings. The **CLI** / **Chat** toggle switches a running session without losing context, and other agents run in a Paradev terminal. [Chat docs](https://docs.paradev.com/chat)
+Anvil is a fork of [Paradev](https://github.com/paradevai/paradev), the open-source workspace for coding agents (MIT). Anvil adds the training side and keeps the rest: parallel workspaces, chats, terminals, diffs, and the browser. It is a separate project and is not made or supported by the Paradev team.
 
 </details>
 
 <details>
-<summary>What is the Paradev license, what does it cost, and which platforms does it run on?</summary>
+<summary>Do I need a GPU?</summary>
 <br />
 
-Paradev is open source under the MIT License. The Free plan covers local workspaces with the desktop app and the CLI. Paid plans add features such as automations and cloud workspaces. The desktop app runs on macOS, with an experimental Linux AppImage; Windows is not available yet. [Pricing](https://paradev.com/pricing) · [FAQ docs](https://docs.paradev.com/faq)
+No. The starter model trains on any processor in a few seconds, and small LoRA runs work on an Apple chip. For larger models you need an NVIDIA GPU on Linux or a Mac with enough memory. The Models page can show only what fits your machine.
 
 </details>
 
 <details>
-<summary>Is Paradev the same as Superset? Is it related to Apache Superset?</summary>
+<summary>Which platforms does it run on?</summary>
 <br />
 
-Paradev was previously named Superset, which is why `superset` still works as an alias for the `paradev` command. It is not related to Apache Superset, the business intelligence tool. [Install docs](https://docs.paradev.com/install)
+macOS is the main platform. Training runs also work on a Linux host, and NVIDIA GPUs need Linux. Windows is not supported.
 
 </details>
 
 <details>
-<summary>Which coding agents does Paradev support, and do I keep my own subscriptions?</summary>
+<summary>What data can I fine-tune on?</summary>
 <br />
 
-Paradev has built-in support for Claude Code, Codex, OpenCode, Cursor Agent, Gemini CLI, Amp, and more, and you can add any other CLI agent. Claude Code, Codex, OpenCode, and Pi can also run as a chat. Agents use your own subscriptions and API keys, and Paradev does not proxy model calls. [Supported agents docs](https://docs.paradev.com/supported-agents)
+A JSONL, CSV or Parquet file in your project, or a dataset on Hugging Face. Each row needs a prompt and an answer, a list of messages, or plain text.
 
 </details>
 
 <details>
-<summary>How do I keep multiple coding agents from overwriting each other in one repository?</summary>
+<summary>Can I use my own training script?</summary>
 <br />
 
-Paradev gives each agent its own workspace: a Git worktree on its own branch, with its own terminal. Agents edit separate copies of the working files, so one agent does not overwrite another agent's changes. Worktrees do not sandbox processes, and branches can still conflict when you merge them. [Workspaces docs](https://docs.paradev.com/workspaces)
+Yes. Anvil runs any command from your project and reads `metrics.json`, `metrics.jsonl` and `checkpoints/` from the run folder. It also picks up Hugging Face Trainer logs and lines such as `step 10 loss 0.5`. See [custom scripts](docs/anvil/training.md#your-own-script).
 
 </details>
 
 <details>
-<summary>I have too many Claude Code terminal sessions. How do I keep track of them?</summary>
+<summary>Does an agent need my approval to start training?</summary>
 <br />
 
-Paradev shows every agent session in one sidebar, grouped by project, with a status for each, whether the session runs as a chat or in a terminal. Claude Code reports when it finishes and when it waits for your input, and the sidebar flags workspaces that need you. [Agent status docs](https://docs.paradev.com/agent-status)
+No, an agent starts a run directly when you ask for one. If you want to check it first, ask the agent to propose the run. Limits on time, disk space and queued runs apply to every run.
 
 </details>
 
 <details>
-<summary>Can I run two coding agents on the same task and compare the results?</summary>
+<summary>What happens to a run when I quit?</summary>
 <br />
 
-Yes, in Paradev you give the same prompt to two or more workspaces, each on its own branch, with the same agent or different agents. You then compare the diffs and keep the best result. [Race agents recipe](https://docs.paradev.com/recipes/race-agents)
+Training stops, and Anvil warns you before you quit. The script gets 30 seconds to save a checkpoint, and you can resume the run from it later.
 
 </details>
 
 <details>
-<summary>Can I use Claude Code and Codex together, with one writing code and the other reviewing it?</summary>
+<summary>Can I reproduce an old run?</summary>
 <br />
 
-Yes, Paradev runs Claude Code and Codex side by side, each as a chat or in a terminal. To get a review, select lines in a pull request's **Code** tab and send them to the other agent, or use **Continue with another agent** to start a session of a different agent with the recent context. [Agent sessions docs](https://docs.paradev.com/agent-sessions)
+Anvil saves the code of a Git project at launch, with uncommitted changes, and records the packages and a fingerprint of the data. **Run again** reports what changed since then. Packages and data are recorded, not copied.
 
 </details>
 
 <details>
-<summary>How do I review a coding agent's diff and send follow-ups before I merge?</summary>
+<summary>Does Anvil send my data anywhere?</summary>
 <br />
 
-Paradev shows each workspace's changes in a diff viewer, where you commit, push, and open a pull request. In the pull request's **Code** tab, select lines and send a comment to a running agent or a new session; posting it to GitHub is optional. You can watch the checks and merge from the same view. [Pull requests docs](https://docs.paradev.com/pull-requests)
-
-</details>
-
-<details>
-<summary>How do I keep each branch's dev server, ports, and preview apart?</summary>
-<br />
-
-Paradev keeps each branch in its own worktree and shows the ports that each workspace's processes listen on, grouped by workspace. Select a port to open that branch's dev server in the in-app browser. Paradev does not assign port ranges, so set per-workspace config in a setup script, which runs in each new workspace with variables such as `SUPERSET_WORKSPACE_PATH`. [Ports docs](https://docs.paradev.com/ports)
-
-</details>
-
-<details>
-<summary>Can I click an element in my running web app and have a coding agent change it?</summary>
-<br />
-
-Yes, Paradev has a Design mode in its in-app browser: open your dev server, turn on **Design**, and click the element. You then describe the change, and the agent gets the element's details and a screenshot with your note. [Browser docs](https://docs.paradev.com/browser)
-
-</details>
-
-<details>
-<summary>Can I get notified when a coding agent needs my input?</summary>
-<br />
-
-Yes, the Paradev desktop app notifies you when an agent finishes or stops to wait for your input, and the macOS dock icon shows a badge. Support varies by agent: Claude Code reports both states, and some agents report only when they finish. On the mobile app, a dot on the workspace shows that an agent needs your permission; push notifications are not available yet. [Agent status docs](https://docs.paradev.com/agent-status)
-
-</details>
-
-<details>
-<summary>Can I check on my coding agents and answer them from my phone?</summary>
-<br />
-
-Yes, Paradev for iOS and Android lets you start agents, follow their sessions live, answer them, and review their changes. It needs Paradev Pro. Get it on the [App Store](https://apps.apple.com/us/app/id6788926383) (iOS 26 or iPadOS 26 or later) or [Google Play](https://play.google.com/store/apps/details?id=com.paradev.mobile). For workspaces on your computer, turn on Remote Access and keep the computer awake and online. [Mobile app docs](https://docs.paradev.com/mobile)
-
-</details>
-
-<details>
-<summary>Can a coding agent run on a schedule, like nightly maintenance or a weekly flaky-test check?</summary>
-<br />
-
-Yes, Paradev automations run an agent on an hourly, daily, weekly, or custom schedule. Each run creates a workspace where you review the changes and continue the work. Automations need the Pro plan. [Automations docs](https://docs.paradev.com/automations)
-
-</details>
-
-<details>
-<summary>Can I start a coding agent from Slack, Linear, Sentry, or a GitHub pull request?</summary>
-<br />
-
-Yes, Paradev automations start an agent when a GitHub pull request event, a Slack message, a Linear issue, a Sentry issue, or a webhook arrives, and the agent gets the event details with your prompt. You can also mention the Paradev bot in Slack to start a cloud workspace and agent. Automations and the Slack integration need the Pro plan. [Automations docs](https://docs.paradev.com/automations)
-
-</details>
-
-<details>
-<summary>Can I start coding agents from the command line or from another agent?</summary>
-<br />
-
-Yes, the Paradev CLI creates workspaces and starts agents in them from a shell script or from another agent. Agents can also use the Paradev MCP server to work with workspaces and terminals. The desktop app includes an orchestrate skill that lets one agent coordinate workers in separate workspaces. [CLI docs](https://docs.paradev.com/cli/getting-started)
-
-</details>
-
-<details>
-<summary>Can I run coding agents on a remote machine or in the cloud and review the changes from my laptop?</summary>
-<br />
-
-Yes, with Paradev remote access (Pro plan) you open workspaces hosted on another machine, such as a Mac mini or a server, from your laptop. Cloud workspaces (paid plans) run each workspace on its own cloud machine, so agents keep working when your laptop is closed. [Remote access docs](https://docs.paradev.com/remote-access)
-
-</details>
-
-<details>
-<summary>Can I come back to a task later with its agent session and branch still there?</summary>
-<br />
-
-Yes, a Paradev workspace stays on disk as a Git worktree on its branch until you delete it. Terminals belong to a background process, so they keep running and keep their scrollback when you close or update the app. If a terminal stops after a crash or restart, Paradev can resume the agent session for agents that support resume, such as Claude Code and Codex. [Keep agents running docs](https://docs.paradev.com/keep-agents-running)
-
-</details>
-
-<details>
-<summary>Can a small team share one machine for coding agents?</summary>
-<br />
-
-Yes, a Paradev host can be a shared machine, such as a Mac mini, that teammates reach through remote access (Pro plan). When the host first comes online, only the person who started it has access. That person adds teammates under **Settings → Hosts**. [Remote access docs](https://docs.paradev.com/remote-access)
-
-</details>
-
-<details>
-<summary>How is Paradev different from Conductor, Orca, and Cursor?</summary>
-<br />
-
-Paradev, Conductor, and Orca all run coding agents in parallel Git worktrees, and Cursor is an AI editor built around its own agent. Paradev runs any CLI agent on your own subscriptions, and it opens a workspace in Cursor when you want to edit there. Orca is also open source and runs on Windows, which Paradev does not support yet. Conductor is joining Meta and is closed to new users, and Paradev has a guide to move Conductor workspaces over. [Migrate from Conductor](https://docs.paradev.com/migrate-from-conductor)
-
-</details>
-
-<details>
-<summary>Is Paradev a replacement for tmux?</summary>
-<br />
-
-Yes, for running coding agents Paradev can replace tmux: its terminal sessions keep running when you close, quit, or update the app. Each workspace also gets its own worktree and status in the sidebar. You can still run tmux inside a Paradev terminal. [Keep agents running docs](https://docs.paradev.com/keep-agents-running)
+Training, evals and the Playground run on your machine. Anvil contacts Hugging Face when you search or download, and your coding agent sends what it reads to its own provider.
 
 </details>
 
@@ -373,41 +286,20 @@ Yes, for running coding agents Paradev can replace tmux: its terminal sessions k
 
 ## Contributing
 
-Clone the repository, add it to the installed Paradev app, and create a workspace for your change. Then run the setup script once in that workspace terminal:
+Bug reports, ideas and pull requests are welcome. Start the app with `bun run dev:anvil`, and read [CONTRIBUTING.md](CONTRIBUTING.md) for the checks to run and how to open a pull request. The [codebase map](docs/anvil/CODEBASE_MAP.md) shows where things live, and the [fork strategy](docs/anvil/FORK_STRATEGY.md) explains how Anvil keeps up with Paradev.
 
-```bash
-./.paradev/setup.local.sh
-bun run dev
-```
-
-The script starts local Postgres and Redis with Docker and seeds a dev account. You do not need third-party credentials. See [DEVELOPMENT.md](./DEVELOPMENT.md) for the prerequisites and the full guide, and [CONTRIBUTING.md](CONTRIBUTING.md) for how to open a pull request.
-
-<a href="https://github.com/paradevai/paradev/graphs/contributors">
-  <img src="https://contrib.rocks/image?repo=paradevai/paradev&max=48" alt="Paradev contributors" />
+<a href="https://github.com/sjanney/Furlong/graphs/contributors">
+  <img src="https://contrib.rocks/image?repo=sjanney/Furlong&max=48" alt="Contributors to Anvil and Paradev" />
 </a>
 
 ## Community
 
-- **[Star this repo](https://github.com/paradevai/paradev)**: we ship every day, and a star lets you follow along
-- **[Discord](https://discord.gg/cZeD9WYcV7)**: chat with the team and community
-- **[X](https://x.com/paradevai)**: follow for updates and announcements
-- **[GitHub Issues](https://github.com/paradevai/paradev/issues)**: report bugs and request features
-- **Docs for agents**: [a Markdown index](https://docs.paradev.com/llms.txt) or [one full-text file](https://docs.paradev.com/llms-full.txt)
+- **[Star this repo](https://github.com/sjanney/Furlong)** to follow along
+- **[GitHub Issues](https://github.com/sjanney/Furlong/issues)**: report bugs, request features, and ask questions
+- **[Security policy](SECURITY.md)**: report a vulnerability privately
 
-[![Avi on X](https://img.shields.io/badge/Avi-@avimakesrobots-555?logo=x)](https://x.com/avimakesrobots)
-[![Kiet on X](https://img.shields.io/badge/Kiet-@flyakiet-555?logo=x)](https://x.com/flyakiet)
-[![Satya on X](https://img.shields.io/badge/Satya-@saddle__paddle-555?logo=x)](https://x.com/saddle_paddle)
+## License
 
-<details>
-<summary>Read this in other languages</summary>
-<br />
+Anvil is open source under the [MIT License](LICENSE.md). You can use, modify and share it.
 
-[English](README.md) | [日本語](readme/README.ja.md) | [简体中文](readme/README.zh-CN.md) | [繁體中文](readme/README.zh-TW.md) | [한국어](readme/README.ko.md) | [Français](readme/README.fr.md) | [Español](readme/README.es.md) | [Deutsch](readme/README.de.md) | [Português](readme/README.pt-BR.md) | [Italiano](readme/README.it.md) | [Русский](readme/README.ru.md) | [Türkçe](readme/README.tr.md) | [Polski](readme/README.pl.md) | [Nederlands](readme/README.nl.md) | [Bahasa Indonesia](readme/README.id.md) | [Čeština](readme/README.cs.md) | [Tiếng Việt](readme/README.vi.md)
-
-</details>
-
-## License and pricing
-
-The Free plan covers local workspaces, the desktop app, and the CLI, with no credit card required. Paid plans are optional: the [Pro plan](https://paradev.com/pricing) adds remote access, cloud workspaces, automations, the iOS and Android apps, and the Linear and Slack integrations.
-
-Paradev is open source under the [MIT License](LICENSE.md). You can inspect, modify, and self-host it, and anyone can file issues, open pull requests, or fork it.
+It is built on [Paradev](https://github.com/paradevai/paradev), © Superset Inc., also under the MIT License. Thank you to everyone who made it. "Paradev" and the names of the agents and models above belong to their owners.

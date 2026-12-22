@@ -1,86 +1,136 @@
-# Local training runs
+# Training with Anvil
 
-Start the desktop with `bun run dev:anvil`.
+Start the desktop with `bun run dev:anvil`. Training needs macOS or Linux and
+Python 3.
 
-For a first run, open **New chat** and expand **Training setup**. Sign in to
-Claude Code or Codex through its own sign-in flow and select the agent. Anvil
-checks for Python 3 and shows whether the local host reports CUDA devices.
-Choose **Train a tiny model from scratch** and send the prepared prompt. The
-bundled Anvil training and evaluation skills are available to supported local
-agents automatically. The training skill uses `anvil run starter` to start a
-60-step CPU run on sample text. It reuses or creates a local starter project if
-no project is selected. Add `--review` to approve the run before it starts.
-Open the completed run's checkpoint in **Playground** or select **Run eval**
-to score its outputs on your examples. This starter uses only Python 3.
+## Train a first model
 
-For a run with your own code or data, add a project.
+Open **New chat**. **Training setup** shows if an agent is signed in, and which
+Python and GPU Anvil found. Sign in to Claude Code or Codex through its own flow
+and select the agent. Choose **Train a tiny model from scratch** and send the
+prompt. The agent starts a 60-step run on sample text with `anvil run starter`,
+in a local starter project if you selected none. It uses only Python 3. Add
+`--review` to approve the run first.
 
-- Open **Training runs → New run**. Choose **Linear regression** for a built-in
-  CPU smoke run that needs Python 3. Choose **Project script** to run an
-  executable in your project. Enter one argument per line and review the run
-  before starting it. Scripts receive the optional model and dataset references
-  as `ANVIL_MODEL` and `ANVIL_DATASET`.
-- Open **Models** to search Hugging Face models and datasets. **Download**
-  pulls a model into the host user's Hugging Face cache using Python 3 and
-  `huggingface_hub`. For gated models, accept access on the Hub and sign in on the
-  host with `hf auth login`. Selecting a model supplies its repository ID to the
-  recipe. Project scripts decide how to load it.
-- Open **Compute** to check Python, disk space, the queue, and CUDA devices
-  reported by `nvidia-smi`. Enter a virtual environment's absolute Python
-  executable path to use it for the built-in recipe, model downloads, and
-  inference. Clear the field to return to `python3`.
-- **Playground** compares one or two downloaded Safetensors text models with the
-  same prompt. **Evals** queues an exact-match evaluation of a downloaded model
-  against up to 16 prompt and answer examples. Both run locally on CPU with
-  PyTorch and Transformers and load from the Hugging Face cache. Use a Python
-  environment with compatible versions of the libraries.
-- **Write a run spec** opens the JSON editor. For the
-  [example](starter/linear-regression.json), use the Anvil checkout as your
-  project. The CLI also accepts it via
-  `anvil run launch docs/anvil/starter/linear-regression.json --project <name>`.
-  Use `anvil run list`, `anvil run get <id>`, `anvil run logs <id>`, and
-  `anvil run cancel <id>` to manage runs. If you launched with
-  `ANVIL_LOCAL_DATA_DIR`, set it in the terminal too or pass `--data-dir`.
+## Fine-tune a model
 
-To review a run before it starts, ask the agent to propose it. It can send an inline spec to `anvil run propose`, or pipe JSON into
-`anvil run propose -`. Review the proposal in Training runs or chat. Editing
-the spec and selecting **Start run** queues the approved version. A declined
-proposal never starts.
+**Runs → New run** starts with the LoRA recipe. It trains a small adapter on top
+of an open model.
 
-The host runs the executable and argument list from the project checkout or originating workspace. The host records the
-checkout's Git commit and dirty state at submission when available. A run spec
-uses `version: 1`, `name`, `command`, and optionally `args`, `gpuCount`, and `gpuIds`. Only
-run specs and scripts you trust. Put secrets in your training environment instead
-of the spec, which is saved in run history.
+1. Enter a base model from Hugging Face, or choose one with **Browse**.
+2. Enter a dataset: a JSONL, CSV or Parquet file in the project, or a dataset on
+   Hugging Face. Add `:config` to the name to choose a configuration.
+3. Change the steps, the number of examples, the adapter size (rank) or the
+   learning rate if you want to.
+4. Review the run and start it.
 
-Anvil starts one CPU run at a time per local host service. For a CUDA script,
-set `"gpuCount": 1` to use any free GPU, or `"gpuIds": [0]` to choose one. GPU
-runs start side by side when their GPUs are free, and wait in order when they
-are not. Anvil reserves GPUs for all Anvil hosts of the same user on the machine,
-but it does not see programs that start outside Anvil. GPU runs need Linux and
-`nvidia-smi`. The host records final status, exit code, and up to 65,536
-log characters. A run active during host shutdown is marked interrupted. Queued
-runs can start again when the host restarts, after the interrupted process ends.
-A run that exits because of a signal has exit code 128 plus the signal number.
+Each row of the data needs one of these:
+
+| Columns | Example |
+| --- | --- |
+| A question and an answer | `prompt` or `instruction` or `question`, with `completion` or `response` or `output` or `answer` |
+| A conversation | `messages` or `conversations` |
+| Plain text | `text` |
+
+Anvil keeps 10% of the rows, from 2 to 100, to measure the validation loss before
+and after training. The split is the same for each seed.
+
+The recipe uses MLX on Apple chips, and PEFT on NVIDIA GPUs or the processor.
+Install the packages in the Python that Anvil uses:
+
+```bash
+python3 -m pip install mlx-lm datasets                       # Apple chips
+python3 -m pip install torch transformers peft datasets      # NVIDIA GPU or processor
+```
+
+If a package is missing, Anvil gives you the command before the run starts. To
+use a virtual environment, enter the absolute path of its Python in **Compute**.
+Clear the field to return to `python3`.
+
+## Test a model
+
+A checkpoint has **Try it** and **Evaluate** on the page of its run.
+
+- **Playground** asks one or two models the same question. It selects the base
+  model of your checkpoint for you.
+- **Evals** scores a model on up to 1,000 prompts with an expected answer. An
+  answer is correct if it is exactly the expected answer, or if it contains it.
+  Open a JSONL file, or paste JSON lines into a prompt. Anvil can score the base
+  model in the same step. The page of the eval shows each answer.
+
+Use examples that the model did not see in training. Both pages open LoRA
+adapters, downloaded Safetensors text models, and the starter model. They load
+adapters from the MLX recipe with `mlx-lm`, and other models with `torch` and
+`transformers`.
+
+## Models and datasets
+
+**Models** searches Hugging Face. It shows models that fit your machine first.
+The memory figure is only for loading the weights, and training needs more.
+Anvil asks before a large download. For a gated model, accept access on the Hub
+and sign in on the host with `hf auth login`.
+
+**Datasets** starts with a short list that works with the LoRA recipe. Preview
+the first rows, or choose **Use this dataset** to open a new run with it.
+**On this machine** lists the models in your Hugging Face cache and removes them.
+
+**Compute** shows the disk space that each run uses. You can delete a run there,
+or one checkpoint on the page of its run.
+
+## Let an agent run it
+
+The Anvil training, experiment and evaluation skills are available to supported
+local agents. An agent can start and cancel runs without an approval step. Ask it
+to propose a run if you want to review it first. The proposal appears in **Runs**
+and in the chat. You can edit it, and it starts only when you select **Start
+run**.
+
+For another agent, add a local stdio MCP server with the command `anvil` and the
+arguments `["run", "mcp"]`. `run_launch` starts a run and `run_propose` asks for
+approval first. Other tools cancel and read runs, search models and datasets, and
+report compute status. They reach only the host on the same machine.
+
+## Your own script
+
+Choose **Run a project script** in **New run**, and enter one argument per line.
+The script receives the optional model and dataset as `ANVIL_MODEL` and
+`ANVIL_DATASET`. **Write a run spec** opens the JSON editor. A run spec uses
+`version: 1`, `name`, `command`, and optionally `args`, `gpuCount`, `gpuIds`,
+`seed`, `data` and `limits`. See the
+[example](starter/linear-regression.json).
+
+Anvil runs the command from the project checkout or the originating workspace.
+Only run specs and scripts you trust. Put secrets in your training environment
+instead of the spec, which is saved in the run history.
+
+Write results to the folder in `ANVIL_RUN_DIR`:
+
+| File | Content |
+| --- | --- |
+| `metrics.json` | One JSON object with the final numbers |
+| `metrics.jsonl` | One JSON object for each step, for example `{"step":20,"loss":0.42}`. Anvil draws the live chart from it |
+| `checkpoints/` | One file or folder for each checkpoint |
+
+If the script writes no metrics files, Anvil reads its output instead. It knows
+the logs of Hugging Face Trainer, and lines such as `step 10 loss 0.5`. It also
+finds checkpoints that Trainer saves in the project.
+
+Without `gpuCount` or `gpuIds`, CUDA devices are hidden and the script runs on
+the CPU. A script can always use the GPU of a Mac.
+
+## The queue
+
+Anvil starts one CPU run at a time per local host service. For a CUDA script, set
+`"gpuCount": 1` to use any free GPU, or `"gpuIds": [0]` to choose one. GPU runs
+start side by side when their GPUs are free, and wait in order when they are not.
+Anvil refuses a run that asks for a GPU that the machine does not have. It
+reserves GPUs for all Anvil hosts of the same user on the machine, but it does
+not see programs that start outside Anvil. GPU runs need Linux and `nvidia-smi`.
 
 When you cancel a run, Anvil sends SIGTERM to its process group. The script has
-30 seconds to save a checkpoint before Anvil sends SIGKILL. Removing a project
-cancels its runs.
-
-Without `gpuCount` or `gpuIds`, CUDA devices are hidden and the script runs on the CPU.
-
-Anvil supplies `ANVIL_RUN_DIR` to each training process. The example writes a
-model checkpoint in `checkpoints/` and a JSON object of numeric validation
-metrics in `metrics.json` under that directory. Both appear in the run details.
-For live charts, append newline-terminated JSON objects to `metrics.jsonl`.
-Each row needs a nonnegative integer `step` and can include numeric metrics,
-for example `{"step":20,"loss":0.42}`. Anvil reads a bounded tail of that file
-and keeps the last complete row for each step.
-
-Agents can start and cancel runs without an approval step. Add a local stdio
-MCP server to the agent with command `anvil` and arguments `["run", "mcp"]`.
-`run_launch` starts a run and `run_propose` asks for approval first. Other tools
-cancel and read runs, search models and datasets, and report compute status. They reach only the host on the same machine.
+30 seconds to save a checkpoint before Anvil sends SIGKILL. A run that exits
+because of a signal has exit code 128 plus the signal number. The host keeps up
+to 65,536 log characters. Removing a project cancels its runs.
 
 ## Limits
 
@@ -93,8 +143,10 @@ checkpoint. Time while the machine sleeps does not count.
 each run, 20 queued runs, 10 GiB of free disk to start a run, and 30 minutes
 without progress. Change one with, for example,
 `anvil run limits --max-run-minutes 600`. A spec can set `limits.maxMinutes`,
-which only shortens the host limit, `limits.stallMinutes`, and
-`limits.stopOnDivergence`.
+`limits.minFreeDiskGiB`, `limits.stallMinutes`, and `limits.stopOnDivergence`.
+The first two can only lower the host limit. The built-in recipes ask for less
+disk space, so a small run does not wait for 10 GiB. You can also change the
+limits in **Compute**, or with **Change limit** on a run that waits for space.
 
 ## Repeat and resume
 
@@ -109,8 +161,18 @@ starts, Anvil also records the Python packages and a fingerprint of each path in
 `anvil run again <id>` repeats a run and reports what changed. `--seed 2` uses
 another seed, and `--exact` uses the saved code. `anvil run resume <id>`
 continues from the newest checkpoint. The script receives `ANVIL_SEED`,
-`ANVIL_PROJECT_DIR`, and `ANVIL_RESUME_FROM`. `anvil run compare <id> <id>` shows
-how the final metrics of two runs differ.
+`ANVIL_PROJECT_DIR`, and `ANVIL_RESUME_FROM`.
+
+Training stops when you quit Anvil. Anvil asks first if a run is active. The run
+then shows that it stopped because Anvil closed, and you can resume it if it
+saved a checkpoint.
+
+## Compare runs
+
+Select two or more runs in **Runs** and choose **Compare**. The page shows the
+curves together, the results, and only the settings that changed. It calls the
+result too close if the difference can come from the seed.
+`anvil run compare <id> <id>` shows how the final metrics of two runs differ.
 
 ## Experiments
 
@@ -119,6 +181,27 @@ minutes. Start one with `anvil run experiment start`, and launch runs with
 `--experiment <id>`. Anvil refuses runs over the budget, groups runs that differ
 only by seed, and decides from the metrics if the target was met. When a run
 ends, Anvil wakes the agent that launched it, between its turns.
+
+**Runs → Experiments** shows the same in the app: the goal, the budget that is
+left, each setup with its seeds, and the verdict. A setup is better only if it
+and the baseline have two or more seeds and their results do not overlap.
+
+## From the command line
+
+The `anvil` command is on the path in the terminals of the app. It needs the app
+to be running.
+
+| Command | Use |
+| --- | --- |
+| `anvil run starter` | Train the tiny starter model |
+| `anvil run launch spec.json --project <name>` | Start a run from a spec. Use `-` to read it from stdin |
+| `anvil run propose spec.json` | Ask for approval first |
+| `anvil run list`, `get <id>`, `logs <id>`, `cancel <id>` | Read and stop runs |
+| `anvil run again <id>`, `resume <id>`, `compare <id> <id>` | Repeat, continue and compare runs |
+| `anvil run limits` | Show or change the limits |
+
+If you started the app with `ANVIL_LOCAL_DATA_DIR`, set it in the terminal too,
+or pass `--data-dir`.
 
 ## Other machines
 

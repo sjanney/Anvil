@@ -46,8 +46,10 @@ with small, predictable merges.
 | Hardcoded names outside the catalogs | "Paradev" changed to "Anvil" in string literals: CLI output, host service errors, agent wrappers, prompts, checkpoint commit author. One-word swaps, not marked line by line | `packages/cli`, `packages/host-service`, `packages/agent-setup`, `packages/shared`, `apps/desktop` |
 | Updates | Turned off until Anvil has a release feed; upstream's feed would replace Anvil with Paradev | `auto-updater.ts`, `electron-builder*.ts` |
 | Help links, release notes card, "Submit a prompt" | Removed: they led to Paradev's team | `menu.ts`, `HelpSubMenu.tsx`, `SettingsSidebar.tsx`, `OnboardingHelpLinks.tsx`, `DashboardSidebar.tsx` |
+| Repository files | README, contributing, security, issue and PR templates written for Anvil. On a merge, keep Anvil's version | `README.md`, `CONTRIBUTING.md`, `SECURITY.md`, `DEVELOPMENT.md`, `CODE_OF_CONDUCT.md`, `.github/` |
+| Paradev's deploy, publish, preview and CLA workflows | Each job runs only in `paradevai/paradev` | `.github/workflows` |
 
-Kept as "Paradev" on purpose: `LICENSE` and the README fork notice, the terminal
+Kept as "Paradev" on purpose: `LICENSE`, the translated READMEs in `readme/`, the terminal
 version reply `Paradev (xterm.js)` (agents detect it), `anvil feedback` (it sends
 to the Paradev team), hosted service URLs, and old app names used to find
 existing data.
