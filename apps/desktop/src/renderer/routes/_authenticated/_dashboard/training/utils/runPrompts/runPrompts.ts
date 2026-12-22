@@ -54,3 +54,6 @@ export const aboutExperimentPrompt = (
 
 export const repeatSeedsPrompt = ({ id, goal }: { id: string; goal: string }) =>
 	`Anvil experiment ${id} ("${goal}") needs more seeds before its result is proven. Read it with \`anvil run experiment get ${id}\`. Repeat the best setup and the baseline with \`anvil run again <run id> --seed <n> --experiment ${id}\` until each has 2 or more seeds, and stay inside the budget. Then tell me if the result holds.`;
+
+export const prepareDatasetPrompt = (dataset: string) =>
+	`Prepare the Hugging Face dataset ${dataset} for fine-tuning in Anvil. Look at its splits and columns, ask me what the model should learn, then write a JSONL file in this project with \`prompt\` and \`completion\` columns, or with \`messages\` for conversations. Show me a few rows before you start a run.`;

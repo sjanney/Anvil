@@ -123,9 +123,15 @@ function respond(path: string, input: Record<string, unknown>) {
 					(!input.author || id.startsWith(`${input.author}/`)) &&
 					parameters <= Number(input.maxParameters ?? Infinity),
 			);
-			return input.sort === "downloads"
-				? sorted.toSorted((a, b) => b.downloads - a.downloads)
+			const { sort } = input;
+			return sort === "downloads" || sort === "likes"
+				? sorted.toSorted((a, b) => b[sort] - a[sort])
 				: sorted;
+		}
+		case "anvilRuns.model": {
+			const model = DEMO_MODELS.find(({ id }) => id === input.id);
+			if (!model) throw new Error("Hugging Face has no such model.");
+			return model;
 		}
 		case "anvilRuns.datasets":
 			return [
@@ -182,6 +188,8 @@ function respond(path: string, input: Record<string, unknown>) {
 				split: "train",
 				columns: ["prompt", "completion"],
 				rows: DEMO_ANSWERS.map(({ prompt, expected }) => [prompt, expected]),
+				format: "pairs",
+				totalRows: 2400,
 			};
 		case "anvilRuns.setLimits": {
 			const limits = {

@@ -5,6 +5,7 @@ export {
 	compareRunsPrompt,
 	fixRunPrompt,
 	nextRunPrompt,
+	prepareDatasetPrompt,
 	repeatSeedsPrompt,
 	reviewRunPrompt,
 	runExperimentPrompt,

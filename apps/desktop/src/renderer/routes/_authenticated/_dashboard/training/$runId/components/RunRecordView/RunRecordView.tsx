@@ -9,6 +9,7 @@ import { useWindowChromeEnabled } from "renderer/routes/_authenticated/_dashboar
 import type { RunWait } from "../../../../hooks/useRunWaits";
 import { RunProgressChart } from "../../../components/RunProgressChart";
 import { TrainingPaneHeader } from "../../../components/TrainingPaneHeader";
+import { PANE_TAB } from "../../../constants";
 import { useRunStatusLabel } from "../../../hooks/useRunStatusLabel";
 import type { RunRecord } from "../../../types";
 import { lossCurves } from "../../../utils/lossCurves";
@@ -24,9 +25,6 @@ import { RunResults } from "./components/RunResults";
 import { RunSetup } from "./components/RunSetup";
 import { RunStatusNote } from "./components/RunStatusNote";
 import { RunVerdict } from "./components/RunVerdict";
-
-const TAB =
-	"h-7 flex-none rounded-md border-0 px-2.5 font-normal text-[13px] text-muted-foreground hover:bg-fill-hover data-[state=active]:bg-fill-selected data-[state=active]:text-foreground data-[state=active]:shadow-none dark:data-[state=active]:bg-fill-selected";
 
 export interface RunRecordViewProps {
 	run: RunRecord;
@@ -176,20 +174,20 @@ export function RunRecordView({
 			>
 				<div className="flex h-10 shrink-0 items-center gap-3 pr-4 pl-3">
 					<TabsList className="h-auto gap-0.5 bg-transparent p-0">
-						<TabsTrigger value="overview" className={TAB}>
+						<TabsTrigger value="overview" className={PANE_TAB}>
 							<Trans>Overview</Trans>
 						</TabsTrigger>
 						{checkpoints.length > 0 && (
-							<TabsTrigger value="checkpoints" className={TAB}>
+							<TabsTrigger value="checkpoints" className={PANE_TAB}>
 								<Trans>Checkpoints</Trans>
 							</TabsTrigger>
 						)}
 						{code && (
-							<TabsTrigger value="code" className={TAB}>
+							<TabsTrigger value="code" className={PANE_TAB}>
 								<Trans context="tab with the source code of a run">Code</Trans>
 							</TabsTrigger>
 						)}
-						<TabsTrigger value="output" className={TAB}>
+						<TabsTrigger value="output" className={PANE_TAB}>
 							<Trans>Output</Trans>
 						</TabsTrigger>
 					</TabsList>

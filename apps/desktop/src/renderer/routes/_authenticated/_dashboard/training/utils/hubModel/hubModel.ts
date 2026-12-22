@@ -20,3 +20,21 @@ export function licenseLabel(
 export function loadedBytes(parameters: number): number {
 	return parameters * 2;
 }
+
+/** What the weights take in memory: 16-bit, or less when the files are quantized. */
+export function weightBytes({
+	parameters,
+	fileBytes,
+}: {
+	parameters?: number | null;
+	fileBytes?: number | null;
+}): number | null {
+	if (!parameters) return null;
+	return Math.min(
+		loadedBytes(parameters),
+		fileBytes ?? Number.POSITIVE_INFINITY,
+	);
+}
+
+/** The name without its owner. */
+export const shortName = (id: string) => id.slice(id.indexOf("/") + 1);
