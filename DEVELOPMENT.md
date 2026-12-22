@@ -11,7 +11,7 @@ There are two ways to run the app from source. Most changes need only the first.
 
 ```bash
 git clone https://github.com/sjanney/Furlong.git anvil
-cd anvil
+cd Anvil
 bun install --frozen-lockfile
 bun run dev:anvil
 ```

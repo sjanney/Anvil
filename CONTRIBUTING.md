@@ -13,7 +13,7 @@ Thanks for contributing! Please follow our [code of conduct](./CODE_OF_CONDUCT.m
 
 ```bash
 git clone https://github.com/sjanney/Furlong.git anvil
-cd anvil
+cd Anvil
 bun install --frozen-lockfile
 bun run dev:anvil
 ```

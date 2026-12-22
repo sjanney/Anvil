@@ -32,7 +32,7 @@ There is no packaged download yet, so you run Anvil from source.
 2. **Start the app.**
    ```bash
    git clone https://github.com/sjanney/Furlong.git anvil
-   cd anvil
+   cd Anvil
    bun install --frozen-lockfile
    bun run dev:anvil
    ```
