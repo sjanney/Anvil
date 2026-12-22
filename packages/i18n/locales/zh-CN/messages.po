@@ -21317,7 +21317,7 @@ msgstr "在 {waitingFor} 之后开始"
 msgid "Starts at {label} when it next wakes"
 msgstr "下次唤醒时将以 {label} 启动"
 
-#. placeholder {0}: formatNumber(neededDiskSpace, { style: "unit", unit: "gigabyte", })
+#. placeholder {0}: formatNumber(neededDiskSpace, { style: "unit", unit: "gigabyte", maximumFractionDigits: 1, })
 msgid "Starts when {0} of disk space is free"
 msgstr "磁盘可用空间达到 {0} 后开始"
 

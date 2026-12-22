@@ -151,6 +151,7 @@ export function AnvilRunCardView({
 							{formatNumber(neededDiskSpace, {
 								style: "unit",
 								unit: "gigabyte",
+								maximumFractionDigits: 1,
 							})}{" "}
 							of disk space is free
 						</Trans>
