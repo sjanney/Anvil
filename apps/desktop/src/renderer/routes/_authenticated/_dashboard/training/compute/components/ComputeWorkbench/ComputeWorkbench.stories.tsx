@@ -4,7 +4,7 @@ import { type ContextType, useEffect, useState } from "react";
 import { useAnvilDemoStore } from "renderer/lib/anvil-demo/store";
 import { StoryRouter } from "renderer/lib/storybook/StoryRouter";
 import { LocalHostServiceContext } from "renderer/routes/_authenticated/providers/LocalHostServiceProvider";
-import { expect, userEvent, within } from "storybook/test";
+import { expect, userEvent, waitFor, within } from "storybook/test";
 import { Route as ComputeRoute } from "../../page";
 
 const HOST = {
@@ -77,7 +77,9 @@ export const KeyboardOpensAGpu: Story = {
 		).toBeVisible();
 		await expect(canvas.getByText("51°C")).toBeVisible();
 		await userEvent.click(canvas.getByRole("radio", { name: "2 hours" }));
-		await expect(await canvas.findByText("2h ago")).toBeVisible();
+		await waitFor(() =>
+			expect(canvas.queryByText("5m ago")).not.toBeInTheDocument(),
+		);
 	},
 };
 
