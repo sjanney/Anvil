@@ -1,0 +1,104 @@
+import { useLingui } from "@lingui/react/macro";
+import { useFormat } from "@superset/i18n/use-format";
+import { cn } from "@superset/ui/utils";
+import { LuCheck } from "react-icons/lu";
+import { useRunStatusLabel } from "../../../../hooks/useRunStatusLabel";
+import type { TrainingRunRow } from "../../../../types";
+import { headlineMetric, metricFormat } from "../../../../utils/runMetrics";
+import { RunStatusGlyph } from "../../../RunStatusGlyph";
+
+export function RunListRow({
+	run,
+	name,
+	now,
+	isOpen,
+	compareColor,
+	onOpen,
+	onToggleCompare,
+}: {
+	run: TrainingRunRow;
+	/** The part of the name that tells this run from the others of its group. */
+	name: string;
+	now: number;
+	isOpen: boolean;
+	/** Set while the run is part of a comparison. */
+	compareColor: string | undefined;
+	onOpen: () => void;
+	onToggleCompare: () => void;
+}) {
+	const { t } = useLingui();
+	const { formatCompactRelativeTime, formatNumber } = useFormat();
+	const statusLabel = useRunStatusLabel();
+	const result = headlineMetric(run.metrics);
+	const isCompared = compareColor !== undefined;
+	const fullName = run.spec.name;
+	const showsStatus = !result && run.status !== "succeeded";
+	return (
+		<li
+			className={cn(
+				"group/row relative mx-1.5 grid h-[30px] grid-cols-[1rem_minmax(0,1fr)_auto_auto] items-center gap-2 rounded-md px-2 text-[13px] hover:bg-fill-hover",
+				(isOpen || isCompared) && "bg-fill-selected hover:bg-fill-selected",
+			)}
+		>
+			<span className="relative grid size-4 place-items-center">
+				<RunStatusGlyph
+					status={run.status}
+					className={cn(
+						"group-focus-within/row:opacity-0 group-hover/row:opacity-0",
+						isCompared && "opacity-0",
+					)}
+				/>
+				<button
+					type="button"
+					aria-pressed={isCompared}
+					aria-label={t`Compare ${fullName}`}
+					tabIndex={-1}
+					onClick={onToggleCompare}
+					style={isCompared ? { backgroundColor: compareColor } : undefined}
+					className={cn(
+						"absolute inset-px z-10 grid place-items-center rounded-[4px] border-[1.5px] border-muted-foreground text-white opacity-0 group-focus-within/row:opacity-100 group-hover/row:opacity-100",
+						isCompared && "border-transparent opacity-100",
+					)}
+				>
+					{isCompared && (
+						<LuCheck aria-hidden strokeWidth={3} className="size-2.5" />
+					)}
+				</button>
+			</span>
+			<button
+				type="button"
+				data-run-id={run.id}
+				aria-current={isOpen ? "page" : undefined}
+				title={fullName}
+				onClick={onOpen}
+				className="flex min-w-0 items-baseline gap-1.5 text-left outline-none after:absolute after:inset-0 after:rounded-md focus-visible:after:ring-2 focus-visible:after:ring-ring/60 focus-visible:after:ring-inset"
+			>
+				<span className="truncate">{name}</span>
+				{run.spec.seed !== undefined && (
+					<span className="shrink-0 text-muted-foreground tabular-nums">
+						{t`seed ${formatNumber(run.spec.seed)}`}
+					</span>
+				)}
+			</button>
+			<span
+				className={cn(
+					"tabular-nums",
+					isOpen && result ? "text-foreground" : "text-muted-foreground",
+					run.status === "failed" && "text-destructive",
+				)}
+			>
+				{result
+					? formatNumber(result.value, metricFormat(result.key, result.value))
+					: showsStatus && run.status !== "running"
+						? statusLabel(run.status)
+						: null}
+			</span>
+			<span className="hidden min-w-12 whitespace-nowrap text-right text-muted-foreground text-xs tabular-nums @min-[270px]:inline">
+				{formatCompactRelativeTime(
+					run.finishedAt ?? run.startedAt ?? run.createdAt,
+					now,
+				)}
+			</span>
+		</li>
+	);
+}

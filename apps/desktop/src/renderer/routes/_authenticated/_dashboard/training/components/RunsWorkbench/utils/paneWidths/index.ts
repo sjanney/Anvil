@@ -1,0 +1,1 @@
+export { paneWidths } from "./paneWidths";

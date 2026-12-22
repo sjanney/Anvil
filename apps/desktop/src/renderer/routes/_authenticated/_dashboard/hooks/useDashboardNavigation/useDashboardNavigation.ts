@@ -51,9 +51,7 @@ export function useDashboardNavigation() {
 	};
 
 	return {
-		isHomeOpen: pathname === "/home",
 		isNewChatOpen: pathname === "/new-workspace",
-		openHome: () => navigate({ to: "/home" }),
 
 		isChannelsOpen: isChatSection,
 		openChannels: () => navigate({ to: "/chats" }),

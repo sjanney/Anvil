@@ -257,6 +257,9 @@ export const anvilRunsRouter = router({
 	answers: localRun
 		.input(runId)
 		.query(({ ctx, input }) => ctx.anvilRuns.answers(input.id)),
+	codeDiff: localRun
+		.input(runId.extend({ from: z.uuid() }))
+		.query(({ ctx, input }) => ctx.anvilRuns.codeDiff(input.id, input.from)),
 	remove: localRun
 		.input(runId)
 		.mutation(({ ctx, input }) => ctx.anvilRuns.remove(input.id)),

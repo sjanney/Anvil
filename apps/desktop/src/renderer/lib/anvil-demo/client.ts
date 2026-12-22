@@ -10,6 +10,7 @@ import { observable } from "@trpc/server/observable";
 import type { RunRecord } from "renderer/routes/_authenticated/_dashboard/training/types";
 import {
 	DEMO_ANSWERS,
+	DEMO_CODE_PATCH,
 	DEMO_MODELS,
 	DEMO_PROJECTS,
 	DEMO_WORKSPACE_ID,
@@ -42,6 +43,16 @@ function respond(path: string, input: Record<string, unknown>) {
 			}));
 		case "anvilRuns.get":
 			return demo.runs.find(({ id }) => id === input.id) ?? null;
+		case "anvilRuns.note": {
+			const { id, ...notes } = input;
+			update((state) => ({
+				...state,
+				runs: state.runs.map((run) =>
+					run.id === id ? { ...run, ...notes } : run,
+				),
+			}));
+			return demo.runs.find((run) => run.id === id) ?? null;
+		}
 		case "anvilRuns.proposals":
 			return [];
 		case "anvilRuns.proposal":
@@ -193,6 +204,12 @@ function respond(path: string, input: Record<string, unknown>) {
 			);
 		case "anvilRuns.answers":
 			return DEMO_ANSWERS;
+		case "anvilRuns.codeDiff": {
+			const [before, after] = [input.from, input.id].map(
+				(id) => demo.runs.find((run) => run.id === id)?.provenance?.snapshot,
+			);
+			return { patch: before === after ? "" : DEMO_CODE_PATCH };
+		}
 		case "anvilRuns.remove":
 			update((state) => ({
 				...state,

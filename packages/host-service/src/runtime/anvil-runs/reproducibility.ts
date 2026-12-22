@@ -18,6 +18,7 @@ import type { DataFingerprint, RunEnvironment, RunSpec } from "@anvil/core";
 const execute = promisify(execFile);
 const MAX_SNAPSHOT_BYTES = 100 * 1024 * 1024;
 const MAX_SNAPSHOT_FILES = 5000;
+const MAX_PATCH_LENGTH = 1024 * 1024;
 const MAX_HASHED_BYTES = 1024 ** 3;
 const MAX_DATA_FILES = 20_000;
 // Secrets, and files that tools write during a run, are not code.
@@ -177,6 +178,34 @@ export async function deleteSnapshot(cwd: string, runId: string) {
 	await git(cwd, ["update-ref", "-d", `refs/anvil/runs/${runId}`]).catch(
 		() => {},
 	);
+}
+
+/** The patch from one snapshot to another. Null when it is too large to show. */
+export async function diffSnapshots(
+	repoPath: string,
+	before: string,
+	after: string,
+): Promise<string | null> {
+	const patch = await git(repoPath, [
+		"-c",
+		"core.quotePath=false",
+		"diff-tree",
+		"-r",
+		"-p",
+		"-M",
+		"--no-color",
+		"--no-ext-diff",
+		"--no-textconv",
+		"--src-prefix=a/",
+		"--dst-prefix=b/",
+		"--end-of-options",
+		before,
+		after,
+	]).catch((error: NodeJS.ErrnoException) => {
+		if (error.code === "ERR_CHILD_PROCESS_STDIO_MAXBUFFER") return null;
+		throw error;
+	});
+	return patch !== null && patch.length > MAX_PATCH_LENGTH ? null : patch;
 }
 
 export async function extractSnapshot(

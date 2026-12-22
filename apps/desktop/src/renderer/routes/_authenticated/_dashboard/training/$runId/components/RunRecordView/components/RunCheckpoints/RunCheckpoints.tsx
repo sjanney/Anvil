@@ -12,18 +12,19 @@ import {
 	LuEllipsis,
 	LuFolderOpen,
 	LuListChecks,
-	LuMessageSquare,
-	LuPackage,
+	LuPlay,
 	LuTrash2,
 } from "react-icons/lu";
-import { RecordSection } from "renderer/routes/_authenticated/_dashboard/components/RecordSection";
 import { useFormatBytes } from "../../../../../../hooks/useFormatBytes";
 import type { RunRecord } from "../../../../../types";
+import { validationAt } from "../../../../../utils/lossCurves";
+import { metricFormat } from "../../../../../utils/runMetrics";
 
 interface RunCheckpointsProps {
 	run: RunRecord;
 	isActive: boolean;
 	onOpenFolder: (checkpoint: string) => void;
+	onResume: (checkpoint: string) => void;
 	onDelete: (checkpoint: string) => void;
 }
 
@@ -31,110 +32,123 @@ export function RunCheckpoints({
 	run,
 	isActive,
 	onOpenFolder,
+	onResume,
 	onDelete,
 }: RunCheckpointsProps) {
 	const { t } = useLingui();
-	const { formatRelativeTime } = useFormat();
+	const { formatNumber, formatRelativeTime } = useFormat();
 	const formatBytes = useFormatBytes();
 	const details = new Map(
 		run.progress?.checkpoints.map((entry) => [entry.name, entry]),
 	);
-	const names = run.artifacts.checkpoints.toSorted(
-		(a, b) =>
-			(details.get(b)?.updatedAt ?? 0) - (details.get(a)?.updatedAt ?? 0),
+	const checkpoints = run.artifacts.checkpoints
+		.map((name) => ({
+			name,
+			entry: details.get(name),
+			loss: validationAt(run.progress?.samples ?? [], name),
+		}))
+		.toSorted((a, b) => (b.entry?.updatedAt ?? 0) - (a.entry?.updatedAt ?? 0));
+	const losses = checkpoints.flatMap(({ loss }) =>
+		loss === null ? [] : [loss],
 	);
-	if (names.length === 0) return null;
+	const best = losses.length > 1 ? Math.min(...losses) : null;
 	return (
-		<RecordSection
-			title={<Trans>Checkpoints</Trans>}
-			className="mt-6 max-w-none"
-		>
-			<ul className="divide-y divide-border rounded-lg border border-border bg-card">
-				{names.map((name) => {
-					const entry = details.get(name);
-					const facts = [
-						entry?.format === "adapter" && entry.baseModel
-							? t`Adapter for ${entry.baseModel}`
-							: null,
-						entry?.sizeBytes == null ? null : formatBytes(entry.sizeBytes),
-						entry && formatRelativeTime(entry.updatedAt),
-					].filter(Boolean);
-					return (
-						<li
-							key={name}
-							className="flex min-w-0 flex-wrap items-center gap-x-3 gap-y-2 px-3.5 py-2.5 text-sm motion-safe:animate-in motion-safe:fade-in-0 motion-safe:duration-300"
-						>
-							<LuPackage
-								aria-hidden
-								className="size-4 shrink-0 text-muted-foreground"
-							/>
-							<div className="min-w-40 flex-1">
-								<p className="cursor-text select-text truncate font-medium">
+		<ul className="divide-y divide-border text-[13px]">
+			{checkpoints.map(({ name, entry, loss }) => {
+				const facts = [
+					loss === null
+						? null
+						: t`Validation loss ${formatNumber(loss, metricFormat("loss", loss))}`,
+					entry?.format === "adapter" && entry.baseModel
+						? t`Adapter for ${entry.baseModel}`
+						: null,
+					entry?.sizeBytes == null ? null : formatBytes(entry.sizeBytes),
+					entry && formatRelativeTime(entry.updatedAt),
+				].filter(Boolean);
+				return (
+					<li
+						key={name}
+						className="flex min-w-0 flex-wrap items-center gap-x-3 gap-y-1.5 py-2"
+					>
+						<div className="min-w-40 flex-1">
+							<p className="flex min-w-0 items-center gap-2">
+								<span className="cursor-text select-text truncate font-mono text-xs">
 									{name}
-								</p>
-								<p className="truncate text-muted-foreground text-xs">
-									{facts.join(" · ")}
-								</p>
-							</div>
-							<div className="flex items-center gap-1">
-								{entry?.format && !isActive && (
-									<>
-										<Button asChild variant="outline" size="sm">
-											<Link
-												to="/training/playground"
-												search={{ run: run.id, checkpoint: name }}
-											>
-												<LuMessageSquare aria-hidden className="size-3.5" />
-												<Trans>Try it</Trans>
-											</Link>
-										</Button>
-										<Button asChild variant="outline" size="sm">
-											<Link
-												to="/training/evals"
-												search={{
-													run: run.id,
-													checkpoint: name,
-													projectId: run.projectId,
-												}}
-											>
-												<LuListChecks aria-hidden className="size-3.5" />
-												<Trans>Evaluate</Trans>
-											</Link>
-										</Button>
-									</>
+								</span>
+								{loss !== null && loss === best && (
+									<span className="shrink-0 rounded bg-fill-selected px-1.5 text-xs">
+										<Trans>Best</Trans>
+									</span>
 								)}
-								<DropdownMenu>
-									<DropdownMenuTrigger asChild>
-										<Button
-											type="button"
-											size="icon-sm"
-											variant="ghost"
-											aria-label={t`More actions for ${name}`}
+							</p>
+							<p className="truncate text-muted-foreground text-xs">
+								{facts.join(" · ")}
+							</p>
+						</div>
+						<div className="flex items-center gap-1">
+							{entry?.format && !isActive && (
+								<>
+									<Button asChild variant="outline" size="xs">
+										<Link
+											to="/training/playground"
+											search={{ run: run.id, checkpoint: name }}
 										>
-											<LuEllipsis aria-hidden />
-										</Button>
-									</DropdownMenuTrigger>
-									<DropdownMenuContent align="end">
-										<DropdownMenuItem onSelect={() => onOpenFolder(name)}>
-											<LuFolderOpen aria-hidden />
-											<Trans>Open folder</Trans>
+											<LuPlay aria-hidden />
+											<Trans>Try it</Trans>
+										</Link>
+									</Button>
+									<Button asChild variant="outline" size="xs">
+										<Link
+											to="/training/evals"
+											search={{
+												run: run.id,
+												checkpoint: name,
+												projectId: run.projectId,
+											}}
+										>
+											<LuListChecks aria-hidden />
+											<Trans>Evaluate</Trans>
+										</Link>
+									</Button>
+								</>
+							)}
+							<DropdownMenu>
+								<DropdownMenuTrigger asChild>
+									<Button
+										type="button"
+										size="icon-xs"
+										variant="ghost"
+										aria-label={t`More actions for ${name}`}
+									>
+										<LuEllipsis aria-hidden />
+									</Button>
+								</DropdownMenuTrigger>
+								<DropdownMenuContent align="end">
+									{!isActive && (
+										<DropdownMenuItem onSelect={() => onResume(name)}>
+											<LuPlay aria-hidden />
+											<Trans>Resume from here</Trans>
 										</DropdownMenuItem>
-										{!isActive && (
-											<DropdownMenuItem
-												variant="destructive"
-												onSelect={() => onDelete(name)}
-											>
-												<LuTrash2 aria-hidden />
-												<Trans>Delete checkpoint</Trans>
-											</DropdownMenuItem>
-										)}
-									</DropdownMenuContent>
-								</DropdownMenu>
-							</div>
-						</li>
-					);
-				})}
-			</ul>
-		</RecordSection>
+									)}
+									<DropdownMenuItem onSelect={() => onOpenFolder(name)}>
+										<LuFolderOpen aria-hidden />
+										<Trans>Open folder</Trans>
+									</DropdownMenuItem>
+									{!isActive && (
+										<DropdownMenuItem
+											variant="destructive"
+											onSelect={() => onDelete(name)}
+										>
+											<LuTrash2 aria-hidden />
+											<Trans>Delete checkpoint</Trans>
+										</DropdownMenuItem>
+									)}
+								</DropdownMenuContent>
+							</DropdownMenu>
+						</div>
+					</li>
+				);
+			})}
+		</ul>
 	);
 }

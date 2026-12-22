@@ -1,0 +1,146 @@
+import { Trans, useLingui } from "@lingui/react/macro";
+import { Button } from "@superset/ui/button";
+import {
+	DropdownMenu,
+	DropdownMenuContent,
+	DropdownMenuItem,
+	DropdownMenuLabel,
+	DropdownMenuRadioGroup,
+	DropdownMenuRadioItem,
+	DropdownMenuSeparator,
+	DropdownMenuTrigger,
+} from "@superset/ui/dropdown-menu";
+import { cn } from "@superset/ui/utils";
+import {
+	LuActivity,
+	LuFlaskConical,
+	LuListFilter,
+	LuPlus,
+	LuSearch,
+	LuSparkles,
+} from "react-icons/lu";
+import { PageHeader } from "../../../components/PageHeader";
+import type { TrainingRunsFilter } from "../../types";
+import type { RunFilter } from "../../utils/filterRuns";
+
+const ALL = "all";
+
+export function RunListHeader({
+	filter,
+	projects,
+	onFilter,
+	onNewRun,
+	onNewExperiment,
+	onAskAgent,
+}: {
+	filter: RunFilter;
+	projects: { id: string; name: string }[];
+	onFilter: (filter: RunFilter) => void;
+	onNewRun: () => void;
+	onNewExperiment: () => void;
+	onAskAgent: () => void;
+}) {
+	const { t } = useLingui();
+	const isFiltered = filter.status !== ALL || filter.projectId !== null;
+	return (
+		<PageHeader
+			reservesWindowControls={false}
+			className="border-border border-b"
+			contentClassName="gap-1 pr-2 pl-3.5"
+		>
+			<LuSearch
+				aria-hidden
+				className="size-3.5 shrink-0 text-muted-foreground"
+			/>
+			<input
+				type="search"
+				value={filter.text}
+				onChange={(event) => onFilter({ ...filter, text: event.target.value })}
+				placeholder={t`Search runs`}
+				aria-label={t`Search runs`}
+				className="no-drag h-8 min-w-0 flex-1 bg-transparent px-1.5 text-[13px] outline-none placeholder:text-muted-foreground"
+			/>
+			<DropdownMenu>
+				<DropdownMenuTrigger asChild>
+					<Button
+						variant="ghost"
+						size="icon-xs"
+						aria-label={t`Filter runs`}
+						className={cn(
+							"text-muted-foreground",
+							isFiltered && "bg-fill-selected text-foreground",
+						)}
+					>
+						<LuListFilter aria-hidden className="size-3.5" />
+					</Button>
+				</DropdownMenuTrigger>
+				<DropdownMenuContent align="end" className="w-52">
+					<DropdownMenuRadioGroup
+						value={filter.status}
+						onValueChange={(status) =>
+							onFilter({ ...filter, status: status as TrainingRunsFilter })
+						}
+					>
+						<DropdownMenuRadioItem value="all">
+							<Trans context="training runs">All</Trans>
+						</DropdownMenuRadioItem>
+						<DropdownMenuRadioItem value="active">
+							<Trans context="training runs">Active</Trans>
+						</DropdownMenuRadioItem>
+						<DropdownMenuRadioItem value="finished">
+							<Trans context="training runs">Completed</Trans>
+						</DropdownMenuRadioItem>
+						<DropdownMenuRadioItem value="failed">
+							<Trans context="training runs">Failed or stopped</Trans>
+						</DropdownMenuRadioItem>
+					</DropdownMenuRadioGroup>
+					<DropdownMenuSeparator />
+					<DropdownMenuLabel className="font-normal text-muted-foreground text-xs">
+						<Trans>Project</Trans>
+					</DropdownMenuLabel>
+					<DropdownMenuRadioGroup
+						value={filter.projectId ?? ALL}
+						onValueChange={(id) =>
+							onFilter({ ...filter, projectId: id === ALL ? null : id })
+						}
+					>
+						<DropdownMenuRadioItem value={ALL}>
+							<Trans>All projects</Trans>
+						</DropdownMenuRadioItem>
+						{projects.map(({ id, name }) => (
+							<DropdownMenuRadioItem key={id} value={id}>
+								<span className="truncate">{name}</span>
+							</DropdownMenuRadioItem>
+						))}
+					</DropdownMenuRadioGroup>
+				</DropdownMenuContent>
+			</DropdownMenu>
+			<DropdownMenu>
+				<DropdownMenuTrigger asChild>
+					<Button
+						variant="ghost"
+						size="icon-xs"
+						aria-label={t`New`}
+						className="text-muted-foreground"
+					>
+						<LuPlus aria-hidden className="size-4" />
+					</Button>
+				</DropdownMenuTrigger>
+				<DropdownMenuContent align="end">
+					<DropdownMenuItem onSelect={onNewRun}>
+						<LuActivity aria-hidden />
+						<Trans>New run</Trans>
+					</DropdownMenuItem>
+					<DropdownMenuItem onSelect={onNewExperiment}>
+						<LuFlaskConical aria-hidden />
+						<Trans>New experiment</Trans>
+					</DropdownMenuItem>
+					<DropdownMenuItem onSelect={onAskAgent}>
+						<LuSparkles aria-hidden />
+						<Trans>Create with AI</Trans>
+					</DropdownMenuItem>
+				</DropdownMenuContent>
+			</DropdownMenu>
+		</PageHeader>
+	);
+}

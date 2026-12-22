@@ -1,0 +1,168 @@
+import type { Meta, StoryObj } from "@storybook/react-vite";
+import { createRootRoute } from "@tanstack/react-router";
+import { type ContextType, useEffect, useState } from "react";
+import { demoRunId } from "renderer/lib/anvil-demo/fixtures";
+import { useAnvilDemoStore } from "renderer/lib/anvil-demo/store";
+import { StoryRouter } from "renderer/lib/storybook/StoryRouter";
+import { withPierreWorkerPool } from "renderer/lib/storybook/withPierreWorkerPool";
+import { HostWorkspacesContext } from "renderer/routes/_authenticated/providers/HostWorkspacesProvider";
+import { LocalHostServiceContext } from "renderer/routes/_authenticated/providers/LocalHostServiceProvider";
+import { expect, userEvent, waitFor } from "storybook/test";
+import { Route as RunRoute } from "../../$runId/page";
+import { Route as CompareRoute } from "../../compare/page";
+import { Route as ExperimentRoute } from "../../experiments/$experimentId/page";
+import { Route as TrainingRoute } from "../../layout";
+import { Route as IndexRoute } from "../../page";
+import { useWorkbenchStore } from "../../stores/workbenchStore";
+
+const HOST = {
+	machineId: "story-machine",
+	activeHostUrl: null,
+} as NonNullable<ContextType<typeof LocalHostServiceContext>>;
+const WORKSPACES = {
+	workspaces: [],
+	archivedWorkspaces: [],
+	findWorkspace: () => undefined,
+	isReady: true,
+	hostsSettled: true,
+} as unknown as NonNullable<ContextType<typeof HostWorkspacesContext>>;
+
+function workbenchRoutes() {
+	const rootRoute = createRootRoute();
+	const training = TrainingRoute.update({
+		id: "/training",
+		path: "/training",
+		getParentRoute: () => rootRoute,
+	} as never);
+	const child = (route: typeof RunRoute, path: string) =>
+		route.update({ id: path, path, getParentRoute: () => training } as never);
+	return rootRoute.addChildren([
+		training.addChildren([
+			child(IndexRoute as never, "/"),
+			child(RunRoute, "/$runId/"),
+			child(CompareRoute as never, "/compare/"),
+			child(ExperimentRoute as never, "/experiments/$experimentId/"),
+		]),
+	]);
+}
+
+function DemoWorkbench({
+	path,
+	isAgentOpen,
+}: {
+	path: string;
+	isAgentOpen: boolean;
+}) {
+	const [routeTree] = useState(() => {
+		useAnvilDemoStore.getState().enable();
+		useWorkbenchStore.getState().setAgentOpen(isAgentOpen);
+		return workbenchRoutes();
+	});
+	useEffect(() => () => useAnvilDemoStore.getState().disable(), []);
+	return (
+		<LocalHostServiceContext.Provider value={HOST}>
+			<HostWorkspacesContext.Provider value={WORKSPACES}>
+				<div className="fixed inset-0 bg-background" data-story-frame>
+					<StoryRouter routeTree={routeTree} initialPath={path} />
+				</div>
+			</HostWorkspacesContext.Provider>
+		</LocalHostServiceContext.Provider>
+	);
+}
+
+const meta = {
+	component: DemoWorkbench,
+	parameters: { layout: "fullscreen" },
+	decorators: [withPierreWorkerPool],
+	args: { path: "/training", isAgentOpen: false },
+} satisfies Meta<typeof DemoWorkbench>;
+export default meta;
+
+type Story = StoryObj<typeof meta>;
+
+const title = (name: string | RegExp) => ({ name, level: 1 });
+
+export const OpensWhatNeedsYou: Story = {
+	play: async ({ canvas }) => {
+		await expect(
+			await canvas.findByRole("heading", title("Rank 32 · support eval")),
+		).toBeVisible();
+		await expect(
+			canvas.getByText("The run could not find a file it needs."),
+		).toBeVisible();
+	},
+};
+
+export const KeyboardToCompare: Story = {
+	args: { path: `/training/${demoRunId("rank-16")}` },
+	play: async ({ canvas }) => {
+		const rank16 = await canvas.findByRole("button", { name: "LoRA rank 16" });
+		await canvas.findByRole("heading", title("Qwen 4B · LoRA rank 16"));
+		rank16.focus();
+		await userEvent.keyboard("{ArrowDown}");
+		await canvas.findByRole("heading", title("Qwen 4B · LoRA rank 32"));
+		await expect(
+			canvas.getByRole("button", { name: "LoRA rank 32" }),
+		).toHaveFocus();
+		await userEvent.keyboard("x{ArrowDown}");
+		await canvas.findByRole("heading", title("Qwen 4B · LoRA rank 8"));
+		await userEvent.keyboard("x");
+		await canvas.findByRole("heading", title("Compare 2 runs"));
+		await userEvent.keyboard("{Escape}");
+		await canvas.findByRole("heading", title("Qwen 4B · LoRA rank 32"));
+	},
+};
+
+export const Filter: Story = {
+	args: { path: `/training/${demoRunId("rank-16")}` },
+	play: async ({ canvas }) => {
+		await userEvent.type(
+			await canvas.findByRole("searchbox", { name: "Search runs" }),
+			"bigram",
+		);
+		await waitFor(() =>
+			expect(
+				canvas.queryByRole("button", { name: "LoRA rank 16" }),
+			).not.toBeInTheDocument(),
+		);
+		await expect(
+			canvas.getByRole("button", { name: "Character bigram · CPU" }),
+		).toBeVisible();
+	},
+};
+
+export const Experiment: Story = {
+	args: { path: "/training/experiments/00000000-0000-4000-a000-000000000001" },
+	play: async ({ canvas }) => {
+		await expect(
+			await canvas.findByRole("img", { name: "Result of each seed: 0.64" }),
+		).toBeVisible();
+	},
+};
+
+export const CodeOfARetry: Story = {
+	args: { path: `/training/${demoRunId("retry")}` },
+	play: async ({ canvas }) => {
+		await userEvent.click(await canvas.findByRole("tab", { name: "Code" }));
+		await expect(await canvas.findByText("1 file changed")).toBeVisible();
+		await expect(
+			canvas.getByRole("combobox", { name: "Run to compare the code with" }),
+		).toHaveTextContent("Qwen 4B · long context");
+	},
+};
+
+export const WithAgent: Story = {
+	args: { path: `/training/${demoRunId("rank-32")}`, isAgentOpen: true },
+	play: async ({ canvas }) => {
+		await expect(
+			await canvas.findByRole("complementary", { name: "Agent" }),
+		).toHaveTextContent(/canary/);
+		await userEvent.click(
+			canvas.getByRole("button", { name: "Hide the agent" }),
+		);
+		await userEvent.click(
+			await canvas.findByRole("button", { name: "Show the agent" }),
+		);
+		await canvas.findByRole("complementary", { name: "Agent" });
+	},
+};

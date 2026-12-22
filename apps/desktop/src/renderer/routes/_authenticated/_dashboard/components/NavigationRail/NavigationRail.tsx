@@ -2,7 +2,6 @@ import { useLingui } from "@lingui/react/macro";
 import { cn } from "@superset/ui/utils";
 import { useNavigate } from "@tanstack/react-router";
 import { LuMessageSquarePlus, LuSettings } from "react-icons/lu";
-import { TbSmartHome } from "react-icons/tb";
 import { AnvilMark } from "renderer/components/AnvilMark";
 import { SupersetLogo } from "renderer/components/SupersetLogo";
 import { useOpenNewSession } from "renderer/hooks/useOpenNewWorkspace";
@@ -61,13 +60,6 @@ export function NavigationRail({ expanded = false }: { expanded?: boolean }) {
 						useNewWorkspaceDraftStore.getState().resetDraft();
 					openNewSession();
 				}}
-			/>
-			<RailButton
-				label={t`Home`}
-				expanded={expanded}
-				icon={TbSmartHome}
-				isActive={navigation.isHomeOpen}
-				onClick={navigation.openHome}
 			/>
 			{destinations
 				.filter((destination) => destination.isPinned || destination.isActive)

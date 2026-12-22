@@ -18,7 +18,6 @@ import { useCreateAgentSession } from "renderer/hooks/useCreateAgentSession";
 import { useNow } from "renderer/hooks/useNow";
 import { useAnvilHost } from "renderer/lib/anvil-demo/useAnvilHost";
 import { AnvilSectionIntro } from "../../components/AnvilSectionIntro";
-import { RunsNavigation } from "../components/RunsNavigation";
 import { TrainingWorkspace } from "../components/TrainingWorkspace";
 import { useExperiments } from "../hooks/useExperiments";
 import { useTrainingRuns } from "../hooks/useTrainingRuns";
@@ -31,6 +30,9 @@ const CLOCK_TICK_MS = 30_000;
 export const Route = createFileRoute(
 	"/_authenticated/_dashboard/training/experiments/",
 )({
+	validateSearch: (search: Record<string, unknown>): { new?: true } => ({
+		new: search.new === true ? true : undefined,
+	}),
 	component: ExperimentsPage,
 });
 
@@ -39,7 +41,8 @@ function ExperimentsPage() {
 	const cache = useQueryClient();
 	const now = useNow(CLOCK_TICK_MS);
 	const { activeHostUrl, client } = useAnvilHost();
-	const [isOpen, setIsOpen] = useState(false);
+	const { new: startsOpen } = Route.useSearch();
+	const [isOpen, setIsOpen] = useState(startsOpen === true);
 	const experiments = useExperiments();
 	const { projects, runs } = useTrainingRuns();
 	const { createSession } = useCreateAgentSession();
@@ -68,7 +71,7 @@ function ExperimentsPage() {
 	};
 
 	return (
-		<TrainingWorkspace tabs={<RunsNavigation />}>
+		<TrainingWorkspace>
 			<AnvilSectionIntro
 				title={<Trans>Experiments</Trans>}
 				description={

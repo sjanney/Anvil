@@ -65,6 +65,7 @@ import { LogMetrics } from "./log-metrics";
 import type { FinishedRun } from "./notify-agent";
 import {
 	deleteSnapshot,
+	diffSnapshots,
 	extractSnapshot,
 	findDifferences,
 	fingerprintData,
@@ -509,6 +510,35 @@ export class AnvilRuns {
 				"The project of this run is unavailable on this host.",
 			);
 		return { cwd, workspaceId: undefined };
+	}
+
+	/** What changed in the code from the run `from` to the run `id`. */
+	async codeDiff(id: string, from: string) {
+		const run = this.require(id);
+		const baseline = this.require(from);
+		if (baseline.projectId !== run.projectId)
+			throw new TrainingError(
+				"PRECONDITION_FAILED",
+				"Choose two runs of the same project.",
+			);
+		const before = baseline.provenance?.snapshot;
+		const after = run.provenance?.snapshot;
+		if (!before || !after)
+			throw new TrainingError(
+				"PRECONDITION_FAILED",
+				"Anvil has no saved code for one of these runs.",
+			);
+		const patch = await diffSnapshots(
+			this.checkout(run).cwd,
+			before,
+			after,
+		).catch(() => {
+			throw new TrainingError(
+				"PRECONDITION_FAILED",
+				"The saved code of one of these runs is not in this repository.",
+			);
+		});
+		return { patch };
 	}
 
 	/** Repeats and resumed runs stay in the experiment while it is active. */

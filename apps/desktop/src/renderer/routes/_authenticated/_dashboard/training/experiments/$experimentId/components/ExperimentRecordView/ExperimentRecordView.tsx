@@ -1,27 +1,25 @@
 import type {
 	ExperimentResults,
 	ExperimentStatus,
+	RunMetricSample,
 	RunStatus,
 } from "@anvil/core";
-import { Plural, Trans } from "@lingui/react/macro";
+import { Trans, useLingui } from "@lingui/react/macro";
 import { useFormat } from "@superset/i18n/use-format";
 import { Button } from "@superset/ui/button";
 import { Progress } from "@superset/ui/progress";
-import {
-	Table,
-	TableBody,
-	TableCell,
-	TableHead,
-	TableHeader,
-	TableRow,
-} from "@superset/ui/table";
-import { LuBot, LuChevronRight } from "react-icons/lu";
-import { AnvilRunStatusBadge } from "../../../../../components/AnvilRunStatusBadge";
-import { DATA_TABLE_HEAD_CELL } from "../../../../../components/DataTableHeader";
-import { PageHeader } from "../../../../../components/PageHeader";
+import { cn } from "@superset/ui/utils";
+import type { ReactNode } from "react";
+import { LuBot, LuPlay } from "react-icons/lu";
 import { ExperimentStatusBadge } from "../../../../components/ExperimentStatusBadge";
+import { RunProgressChart } from "../../../../components/RunProgressChart";
+import { RunStatusGlyph } from "../../../../components/RunStatusGlyph";
+import { TrainingPaneHeader } from "../../../../components/TrainingPaneHeader";
+import { RUN_COLORS } from "../../../../constants";
+import { distinctNames } from "../../../../utils/distinctNames";
 import { metricFormat } from "../../../../utils/runMetrics";
 import { ExperimentVerdict } from "./components/ExperimentVerdict";
+import { SeedStrip } from "./components/SeedStrip";
 
 const MINUTE_MS = 60_000;
 
@@ -50,23 +48,32 @@ export interface ExperimentRecord {
 
 export function ExperimentRecordView({
 	experiment,
+	curves,
 	isStopping,
 	isAskingAgent,
 	onBack,
 	onStop,
 	onAskAgent,
+	onRepeatSeeds,
 	onOpenRun,
 	onCompare,
+	agentToggle,
 }: {
 	experiment: ExperimentRecord;
+	/** The metrics of each run while it trained, by run id. */
+	curves?: ReadonlyMap<string, RunMetricSample[]>;
 	isStopping: boolean;
 	isAskingAgent: boolean;
 	onBack: () => void;
 	onStop: () => void;
 	onAskAgent: () => void;
+	onRepeatSeeds: () => void;
 	onOpenRun: (runId: string) => void;
 	onCompare: (runIds: string[]) => void;
+	/** Opens the agent pane. */
+	agentToggle?: ReactNode;
 }) {
+	const { t } = useLingui();
 	const { formatNumber } = useFormat();
 	const { budget, results, runs } = experiment;
 	const isActive = experiment.status === "active";
@@ -77,6 +84,27 @@ export function ExperimentRecordView({
 	const usedMinutes = Math.ceil(
 		experiment.maxMinutes - budget.msLeft / MINUTE_MS,
 	);
+	const values = new Map(runs.map(({ id, value }) => [id, value]));
+	const setups = results.candidates.map((candidate, index) => ({
+		...candidate,
+		id: candidate.runIds[0] ?? "",
+		color: RUN_COLORS[index % RUN_COLORS.length] ?? "currentColor",
+		values: candidate.runIds.flatMap((id) => values.get(id) ?? []),
+	}));
+	const setupNames = distinctNames(setups.map(({ id }) => names.get(id) ?? ""));
+	const scale = [
+		...setups.flatMap((setup) => setup.values),
+		...(experiment.target === null ? [] : [experiment.target]),
+	];
+	const domain: [number, number] = [Math.min(...scale), Math.max(...scale)];
+	const series = setups.map(({ id }, index) => ({
+		name: setupNames[index] ?? "",
+		samples: curves?.get(id) ?? [],
+	}));
+	const needsSeeds =
+		isActive &&
+		results.verdict === "unproven" &&
+		setups.some(({ seeds }) => seeds < 2);
 	const bars = [
 		{
 			key: "runs",
@@ -95,175 +123,201 @@ export function ExperimentRecordView({
 	];
 
 	return (
-		<div className="flex h-full w-full flex-1 flex-col overflow-hidden">
-			<PageHeader
-				start={
-					<span className="flex min-w-0 items-center gap-2 text-[13px]">
-						<button
-							type="button"
-							onClick={onBack}
-							className="text-muted-foreground hover:text-foreground"
-						>
-							<Trans>Experiments</Trans>
-						</button>
-						<LuChevronRight className="size-3 text-muted-foreground" />
-						<span className="truncate">{experiment.goal}</span>
-					</span>
+		<div className="@container flex min-h-0 min-w-0 flex-1 flex-col">
+			<TrainingPaneHeader
+				parent={
+					<button
+						type="button"
+						onClick={onBack}
+						className="hover:text-foreground"
+					>
+						<Trans>Experiments</Trans>
+					</button>
 				}
-			/>
-			<main className="@container min-h-0 flex-1 overflow-y-auto">
-				<div className="anvil-page max-w-5xl space-y-6 pt-6 pb-10">
-					<header className="flex flex-wrap items-start justify-between gap-4">
-						<div className="min-w-0 flex-1 basis-80 space-y-2">
-							<ExperimentStatusBadge status={experiment.status} />
-							<h1 className="break-words font-medium text-2xl leading-tight tracking-tight">
-								{experiment.goal}
-							</h1>
-						</div>
-						<div className="flex flex-wrap gap-2">
-							{isActive && (
-								<Button
-									size="sm"
-									variant="outline"
-									onClick={onStop}
-									disabled={isStopping}
-								>
-									<Trans>Stop experiment</Trans>
-								</Button>
-							)}
-							<Button size="sm" onClick={onAskAgent} disabled={isAskingAgent}>
-								<LuBot aria-hidden className="size-3.5" />
+				title={experiment.goal}
+				actions={
+					<>
+						{isActive && (
+							<Button
+								size="xs"
+								variant="outline"
+								onClick={onStop}
+								disabled={isStopping}
+							>
+								<Trans>Stop experiment</Trans>
+							</Button>
+						)}
+						{!needsSeeds && (
+							<Button size="xs" onClick={onAskAgent} disabled={isAskingAgent}>
+								<LuBot aria-hidden />
 								{isActive ? (
 									<Trans>Continue with an agent</Trans>
 								) : (
 									<Trans>Ask agent</Trans>
 								)}
 							</Button>
+						)}
+						{agentToggle}
+					</>
+				}
+			/>
+			<main className="min-h-0 flex-1 overflow-y-auto">
+				<div className="max-w-4xl space-y-6 px-4 pt-4 pb-10 text-[13px]">
+					<div className="flex flex-wrap items-start gap-3">
+						<div className="min-w-0 flex-1 basis-72">
+							<ExperimentVerdict
+								metricKey={experiment.metric}
+								results={results}
+								bestName={setupNames[0]}
+								target={experiment.target}
+								direction={experiment.direction}
+							/>
 						</div>
-					</header>
-					<ExperimentVerdict
-						metricKey={experiment.metric}
-						results={results}
-						bestName={names.get(results.best?.runIds[0] ?? "")}
-						target={experiment.target}
-						direction={experiment.direction}
-					/>
-					{experiment.conclusion && (
-						<section className="space-y-1">
-							<h2 className="font-medium text-base">
-								<Trans>Conclusion</Trans>
-							</h2>
-							<p className="max-w-prose select-text whitespace-pre-wrap text-sm">
-								{experiment.conclusion}
-							</p>
-						</section>
-					)}
-					<dl className="grid gap-3 @min-[520px]:grid-cols-2">
-						{bars.map(({ key, label, used, total, text }) => (
-							<div
-								key={key}
-								className="rounded-xl border border-border bg-card px-4 py-3"
+						{needsSeeds ? (
+							<Button
+								size="xs"
+								onClick={onRepeatSeeds}
+								disabled={isAskingAgent}
 							>
-								<dt className="flex justify-between gap-2 text-sm">
-									<span className="text-muted-foreground">{label}</span>
-									<span className="tabular-nums">{text}</span>
-								</dt>
-								<dd>
-									<Progress
-										aria-hidden
-										value={Math.min(100, (used / total) * 100)}
-										className="mt-2.5 h-1.5"
-									/>
-								</dd>
-							</div>
-						))}
-					</dl>
-					{results.candidates.length > 0 && (
-						<section className="space-y-2.5">
-							<h2 className="font-medium text-base">
-								<Trans>Results by setup</Trans>
-							</h2>
-							<div className="overflow-hidden rounded-xl border border-border bg-card">
-								<Table>
-									<TableHeader>
-										<TableRow className="bg-muted/35 hover:bg-muted/35">
-											<TableHead className={`${DATA_TABLE_HEAD_CELL} pl-4`}>
-												<Trans>Setup</Trans>
-											</TableHead>
-											<TableHead className={DATA_TABLE_HEAD_CELL}>
-												<Trans>Average</Trans>
-											</TableHead>
-											<TableHead className={DATA_TABLE_HEAD_CELL}>
-												<Trans>Best to worst</Trans>
-											</TableHead>
-											<TableHead className={`${DATA_TABLE_HEAD_CELL} pr-4`}>
-												<Trans>Seeds</Trans>
-											</TableHead>
-										</TableRow>
-									</TableHeader>
-									<TableBody>
-										{results.candidates.map((candidate) => (
-											<TableRow
-												key={candidate.runIds[0]}
-												className="border-border/50"
-											>
-												<TableCell className="max-w-72 py-2.5 pl-4">
-													<button
-														type="button"
-														className="block max-w-full truncate text-left font-medium hover:underline"
-														onClick={() =>
-															candidate.runIds.length > 1
-																? onCompare(candidate.runIds)
-																: onOpenRun(candidate.runIds[0] ?? "")
-														}
-													>
-														{names.get(candidate.runIds[0] ?? "")}
-													</button>
-													{candidate.runIds[0] ===
-														results.baseline?.runIds[0] && (
-														<span className="text-muted-foreground text-xs">
-															<Trans>Baseline</Trans>
-														</span>
-													)}
-												</TableCell>
-												<TableCell className="py-2.5 tabular-nums">
-													{number(candidate.mean)}
-												</TableCell>
-												<TableCell className="py-2.5 text-muted-foreground tabular-nums">
-													{candidate.best === candidate.worst
-														? "—"
-														: `${number(candidate.best)} – ${number(candidate.worst)}`}
-												</TableCell>
-												<TableCell className="py-2.5 pr-4 tabular-nums">
-													{formatNumber(candidate.seeds)}
-												</TableCell>
-											</TableRow>
-										))}
-									</TableBody>
-								</Table>
-							</div>
-						</section>
+								<LuPlay aria-hidden />
+								<Trans>Run more seeds</Trans>
+							</Button>
+						) : (
+							!isActive && <ExperimentStatusBadge status={experiment.status} />
+						)}
+					</div>
+					{experiment.conclusion && (
+						<p className="max-w-prose select-text whitespace-pre-wrap rounded-lg bg-fill-hover px-3.5 py-2.5">
+							{experiment.conclusion}
+						</p>
 					)}
-					<section className="space-y-2.5">
-						<h2 className="font-medium text-base">
+					{series.some(({ samples }) => samples.length > 0) && (
+						<RunProgressChart series={series} />
+					)}
+					{setups.length > 0 && (
+						<table className="w-full table-fixed">
+							<caption className="sr-only">
+								<Trans>Results by setup</Trans>
+							</caption>
+							<thead className="text-muted-foreground text-xs">
+								<tr>
+									<th scope="col" className="h-7 w-2/5 text-left font-normal">
+										<Trans>Setup</Trans>
+									</th>
+									<th scope="col" className="text-right font-normal">
+										<Trans>Average</Trans>
+									</th>
+									<th scope="col" className="w-1/3 pl-6 text-left font-normal">
+										<Trans>Each seed</Trans>
+									</th>
+									<th scope="col" className="text-right font-normal">
+										<Trans>Seeds</Trans>
+									</th>
+								</tr>
+							</thead>
+							<tbody>
+								{setups.map((setup, index) => (
+									<tr key={setup.id} className="border-border border-t">
+										<td className="h-9">
+											<button
+												type="button"
+												title={names.get(setup.id)}
+												className="flex max-w-full items-center gap-2 text-left hover:underline"
+												onClick={() =>
+													setup.runIds.length > 1
+														? onCompare(setup.runIds)
+														: onOpenRun(setup.id)
+												}
+											>
+												<span
+													aria-hidden
+													className="size-2 shrink-0 rounded-[2px]"
+													style={{ backgroundColor: setup.color }}
+												/>
+												<span className="truncate">{setupNames[index]}</span>
+												{setup.id === results.baseline?.runIds[0] && (
+													<span className="shrink-0 text-muted-foreground">
+														<Trans context="starting point of an experiment">
+															baseline
+														</Trans>
+													</span>
+												)}
+											</button>
+										</td>
+										<td
+											className={cn(
+												"text-right tabular-nums",
+												index === 0 && "font-medium",
+											)}
+										>
+											{number(setup.mean)}
+										</td>
+										<td className="pl-6">
+											<SeedStrip
+												metricKey={experiment.metric}
+												values={setup.values}
+												target={experiment.target}
+												domain={domain}
+												color={setup.color}
+											/>
+										</td>
+										<td className="text-right tabular-nums">
+											{formatNumber(setup.seeds)}
+										</td>
+									</tr>
+								))}
+							</tbody>
+						</table>
+					)}
+					<section>
+						<h2 className="mb-1.5 text-muted-foreground text-xs">
+							<Trans>Budget</Trans>
+						</h2>
+						<dl className="space-y-1.5">
+							{bars.map(({ key, label, used, total, text }) => (
+								<div
+									key={key}
+									className="grid grid-cols-[8rem_minmax(0,1fr)_5rem] items-center gap-3"
+								>
+									<dt className="truncate text-muted-foreground">{label}</dt>
+									<dd className="contents">
+										<Progress
+											aria-hidden
+											value={Math.min(100, (used / total) * 100)}
+											className="h-1"
+										/>
+										<span className="text-right tabular-nums">{text}</span>
+									</dd>
+								</div>
+							))}
+						</dl>
+					</section>
+					<section>
+						<h2 className="mb-1 text-muted-foreground text-xs">
 							<Trans context="training section">Runs</Trans>
 						</h2>
 						{runs.length === 0 ? (
-							<p className="rounded-xl border border-border bg-card px-4 py-3 text-muted-foreground text-sm">
+							<p className="text-muted-foreground">
 								<Trans>No runs yet</Trans>
 							</p>
 						) : (
-							<ul className="divide-y divide-border overflow-hidden rounded-xl border border-border bg-card">
+							<ul className="divide-y divide-border">
 								{runs.map((run) => (
 									<li key={run.id}>
 										<button
 											type="button"
 											onClick={() => onOpenRun(run.id)}
-											className="flex w-full min-w-0 items-baseline gap-4 px-4 py-3 text-left hover:bg-fill-hover focus-visible:outline focus-visible:-outline-offset-2"
+											className="flex w-full min-w-0 items-start gap-2.5 py-2 text-left hover:bg-fill-hover focus-visible:outline focus-visible:-outline-offset-2"
 										>
-											<span className="min-w-0 flex-1 space-y-0.5">
-												<span className="block truncate font-medium text-sm">
+											<RunStatusGlyph status={run.status} className="mt-0.5" />
+											<span className="min-w-0 flex-1">
+												<span className="block truncate">
 													{run.name}
+													{run.seed !== null && (
+														<span className="ml-1.5 text-muted-foreground tabular-nums">
+															{t`seed ${formatNumber(run.seed)}`}
+														</span>
+													)}
 												</span>
 												{run.hypothesis && (
 													<span className="block text-muted-foreground text-xs">
@@ -276,29 +330,15 @@ export function ExperimentRecordView({
 													</span>
 												)}
 											</span>
-											{run.seed !== null && (
-												<span className="shrink-0 text-muted-foreground text-xs tabular-nums">
-													<Trans>Seed {formatNumber(run.seed)}</Trans>
-												</span>
-											)}
 											{run.value !== null && (
-												<span className="shrink-0 font-medium text-sm tabular-nums">
+												<span className="shrink-0 tabular-nums">
 													{number(run.value)}
 												</span>
 											)}
-											<AnvilRunStatusBadge
-												status={run.status}
-												className="shrink-0"
-											/>
 										</button>
 									</li>
 								))}
 							</ul>
-						)}
-						{runs.length > 0 && (
-							<p className="text-muted-foreground text-xs">
-								<Plural value={runs.length} one="# run" other="# runs" />
-							</p>
 						)}
 					</section>
 				</div>
