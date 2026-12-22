@@ -1,0 +1,1 @@
+export { useGpuHistory } from "./useGpuHistory";

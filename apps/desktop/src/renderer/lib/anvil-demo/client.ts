@@ -18,6 +18,8 @@ import {
 	DEMO_PROJECTS,
 	DEMO_WORKSPACE_ID,
 	DEMO_WORKSPACE_NAME,
+	demoGpuHistory,
+	demoGpuReading,
 	demoRunId,
 	makeDemoExperiment,
 } from "./fixtures";
@@ -89,15 +91,19 @@ function respond(path: string, input: Record<string, unknown>) {
 						id: 0,
 						name: "NVIDIA RTX 4090",
 						memoryMiB: 24564,
-						usedMiB: 10854,
-						utilization: 34,
+						...demoGpuReading(0, Date.now()),
+						temperatureC: 51,
+						powerW: 181,
+						powerLimitW: 450,
 					},
 					{
 						id: 1,
 						name: "NVIDIA RTX 4090",
 						memoryMiB: 24564,
-						usedMiB: 18332,
-						utilization: 87,
+						...demoGpuReading(1, Date.now()),
+						temperatureC: 71,
+						powerW: 377,
+						powerLimitW: 450,
 					},
 				],
 				queue: {
@@ -108,6 +114,8 @@ function respond(path: string, input: Record<string, unknown>) {
 						.map(({ id }) => ({ id, reason: "run", neededBytes: null })),
 				},
 			};
+		case "anvilRuns.gpuHistory":
+			return demoGpuHistory(Number(input.minutes), Date.now());
 		case "anvilRuns.setTrainingPython": {
 			const interpreter =
 				typeof input.interpreter === "string" ? input.interpreter : null;

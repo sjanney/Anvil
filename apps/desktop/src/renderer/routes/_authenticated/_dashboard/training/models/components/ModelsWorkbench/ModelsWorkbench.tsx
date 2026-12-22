@@ -6,6 +6,10 @@ import { LuArrowLeft } from "react-icons/lu";
 import { PageHeader } from "renderer/routes/_authenticated/_dashboard/components/PageHeader";
 import { WindowChromeScope } from "renderer/routes/_authenticated/_dashboard/components/WindowChromeScope";
 import { ResizablePanel } from "renderer/screens/main/components/ResizablePanel";
+import {
+	type CatalogEntry,
+	CatalogList,
+} from "../../../components/CatalogList";
 import { PANE_TAB } from "../../../constants";
 import { useElementWidth } from "../../../hooks/useElementWidth";
 import { useHubSearch } from "../../../hooks/useHubSearch";
@@ -16,7 +20,6 @@ import {
 } from "../../../stores/workbenchStore";
 import { shortName } from "../../../utils/hubModel";
 import { paneWidths } from "../../../utils/paneWidths";
-import { type CatalogEntry, CatalogList } from "../CatalogList";
 import { DatasetPane } from "../DatasetPane";
 import { ModelPane } from "../ModelPane";
 import { useDatasetList } from "./hooks/useDatasetList";

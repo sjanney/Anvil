@@ -188,7 +188,11 @@ export interface TrainingCompute {
 	python: string | null;
 	processor: { name: string; cores: number } | null;
 	/** The GPU of an Apple chip. It shares the system memory. */
-	appleGpu: { name: string } | null;
+	appleGpu: {
+		name: string;
+		utilization?: number | null;
+		usedMiB?: number | null;
+	} | null;
 	memoryBytes: number;
 	gpus: {
 		id: number;
@@ -196,6 +200,10 @@ export interface TrainingCompute {
 		memoryMiB: number | null;
 		usedMiB: number | null;
 		utilization: number | null;
+		/** Absent from a host older than these fields. */
+		temperatureC?: number | null;
+		powerW?: number | null;
+		powerLimitW?: number | null;
 	}[];
 	freeDiskBytes: number | null;
 }

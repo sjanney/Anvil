@@ -47,6 +47,8 @@ export interface TrainingRunRow {
 	exitCode: number | null;
 	stopReason?: RunStopReason | null;
 	experimentId?: string | null;
+	/** The GPUs that the run got. Empty on the CPU or an Apple chip. */
+	assignedGpuIds?: number[] | null;
 	configuration?: RunConfiguration | null;
 	/** Absent from a host older than this field. */
 	hasSavedCode?: boolean;

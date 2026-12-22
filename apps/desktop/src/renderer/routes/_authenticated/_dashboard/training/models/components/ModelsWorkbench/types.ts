@@ -1,5 +1,5 @@
 import type { ReactNode } from "react";
-import type { CatalogSection } from "../CatalogList";
+import type { CatalogSection } from "../../../components/CatalogList";
 
 export const MODEL_TABS = ["models", "datasets", "downloaded"] as const;
 export type ModelTab = (typeof MODEL_TABS)[number];

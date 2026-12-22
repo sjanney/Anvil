@@ -209,10 +209,6 @@ msgstr "{0, plural, other {# 個のラベル}}"
 msgid "{0, plural, one {# login} other {# logins}}"
 msgstr "{0, plural, one {#件のログイン情報} other {#件のログイン情報}}"
 
-#. placeholder {0}: gpus.length
-msgid "{0, plural, one {# NVIDIA GPU} other {# NVIDIA GPUs}}"
-msgstr "{0, plural, other {NVIDIA GPU # 基}}"
-
 #. placeholder {0}: summary.passed
 msgid "{0, plural, one {# passed} other {# passed}}"
 msgstr "{0, plural, one {#件成功} other {#件成功}}"
@@ -267,6 +263,10 @@ msgstr "{0, plural, one {#件の結果} other {#件の結果}}"
 #. placeholder {0}: ended.length
 msgid "{0, plural, one {# run ended} other {# runs ended}}"
 msgstr "{0, plural, other {# 件の実行が終了}}"
+
+#. placeholder {0}: queue.length
+msgid "{0, plural, one {# run is waiting.} other {# runs are waiting.}}"
+msgstr "{0, plural, other {# 件の実行が待機中です。}}"
 
 #. placeholder {0}: agents.length
 msgid "{0, plural, one {# running agent: hide details} other {# running agents: hide details}}"
@@ -421,6 +421,14 @@ msgstr "{0, plural, one {#件のワークスペースで実行} other {#件の�
 msgid "{0, plural, one {Show # more line} other {Show # more lines}}"
 msgstr "{0, plural, one {さらに#行を表示} other {さらに#行を表示}}"
 
+#. placeholder {0}: gpus.length
+msgid "{0, plural, one {The GPU can take a run} other {All # GPUs can take a run}}"
+msgstr "{0, plural, other {# 台の GPU がすべて実行を受け付けられます}}"
+
+#. placeholder {0}: gpus.length
+msgid "{0, plural, one {The GPU is training} other {All # GPUs are training}}"
+msgstr "{0, plural, other {# 台の GPU がすべて学習中です}}"
+
 #. placeholder {0}: move.chats.total - move.chats.ready
 msgid "{0, plural, one {This workspace moved. Its # chat stayed here.} other {This workspace moved. Its # chats stayed here.}}"
 msgstr "{0, plural, one {このワークスペースは移動しました。#件のチャットはここに残りました。} other {このワークスペースは移動しました。#件のチャットはここに残りました。}}"
@@ -446,10 +454,6 @@ msgstr "{0} · {1} 使用済み"
 #. placeholder {0}: host.version
 msgid "{0} · behind"
 msgstr "{0} · 古い"
-
-#. placeholder {0}: appleGpu.name
-msgid "{0} (shares the main memory)"
-msgstr "{0}（メインメモリを共有）"
 
 #. placeholder {0}: creator.name
 #. placeholder {0}: option.name
@@ -496,6 +500,10 @@ msgstr "{0} の分岐"
 msgid "{0} calls"
 msgstr "{0} 回の呼び出し"
 
+#. placeholder {0}: formatList(free.map(nameOf), { type: "conjunction" })
+msgid "{0} can take a run"
+msgstr "{0} で実行を開始できます"
+
 #. placeholder {0}: params?.agent
 msgid "{0} cannot be signed in this way yet."
 msgstr "{0}はまだこの方法ではサインインできません。"
@@ -527,9 +535,15 @@ msgstr "{0}(末尾{1})"
 msgid "{0} files already exist in {where}. Do you want to replace them?"
 msgstr "{where}には{0}件のファイルがすでに存在します。置き換えますか?"
 
+#. placeholder {0}: formatBytes(data.freeDiskBytes)
 #. placeholder {0}: formatBytes(free)
 msgid "{0} free"
 msgstr "空き {0}"
+
+#. placeholder {0}: nameOf(gpu)
+#. placeholder {1}: formatBytes(gpu.totalBytes - gpu.usedBytes)
+msgid "{0} has {1} of free memory."
+msgstr "{0} の空きメモリは {1} です。"
 
 #. placeholder {0}: displayName(variables.name)
 msgid "{0} installed"
@@ -587,7 +601,9 @@ msgstr "{0} が作業中です"
 msgid "{0} more. Refine your search"
 msgstr "他{0}件。検索条件を絞ってください"
 
+#. placeholder {0}: formatBytes(usedBytes)
 #. placeholder {0}: formatNumber(group.runs.length)
+#. placeholder {1}: formatBytes(totalBytes)
 #. placeholder {1}: formatNumber(group.experiment.maxRuns)
 msgid "{0} of {1}"
 msgstr "{0} / {1}"
@@ -613,9 +629,19 @@ msgstr "{1}件中{0}件のチェックが実行中です"
 msgid "{0} of {1} GB"
 msgstr "{0} / {1} GB"
 
+#. placeholder {0}: watts(processor.powerW)
+#. placeholder {1}: watts(processor.powerLimitW)
+msgctxt "watts"
+msgid "{0} of {1} W"
+msgstr "{0} / {1} W"
+
 #. placeholder {0}: issues.length
 msgid "{0} of {totalCount}"
 msgstr "{totalCount}件中{0}件目"
+
+#. placeholder {0}: formatBytes(freeBytes)
+msgid "{0} of memory is free."
+msgstr "空きメモリは {0} です。"
 
 #. placeholder {0}: formatCompactNumber(payers.own)
 #. placeholder {1}: formatCompactNumber(payers.company)
@@ -683,6 +709,11 @@ msgstr "{0} を更新しました"
 msgid "{0} vs {1}"
 msgstr "{0} 対 {1}"
 
+#. placeholder {0}: watts(processor.powerW)
+msgctxt "watts"
+msgid "{0} W"
+msgstr "{0} W"
+
 #. placeholder {0}: file.path
 msgid "{0} was deleted in this change."
 msgstr "{0}はこの変更で削除されました。"
@@ -706,7 +737,6 @@ msgstr "{1}ターン終了、{0}がダメージ判定で勝利"
 msgid "{0}, {outcome}{1}"
 msgstr "{0}、{outcome}{1}"
 
-#. placeholder {0}: run.name
 #. placeholder {0}: run.spec.name
 msgid "{0}, its metrics, logs and checkpoints will be removed from this machine. You cannot undo this."
 msgstr "{0} と、その指標、ログ、チェックポイントがこのマシンから削除されます。この操作は取り消せません。"
@@ -1007,6 +1037,9 @@ msgstr "{count, plural, one {#件のターミナルが停止し、再起動で�
 
 msgid "{count, plural, one {# training run is active} other {# training runs are active}}"
 msgstr "{count, plural, other {# 件のトレーニングが実行中です}}"
+
+msgid "{count, plural, one {# waiting} other {# waiting}}"
+msgstr "{count, plural, other {# 件待機中}}"
 
 msgid "{count, plural, one {# workspace} other {# workspaces}}"
 msgstr "{count, plural, one {#件のワークスペース} other {#件のワークスペース}}"
@@ -1471,6 +1504,9 @@ msgstr "{name} を元の位置に戻しました。"
 msgid "{name} writes these notes itself, from what it is told. To change one, tell it in the chat."
 msgstr "{name} は伝えられた内容からこれらのメモを自分で書きます。変更するには、チャットで伝えてください。"
 
+msgid "{name}, its metrics, logs and checkpoints will be removed from this machine. You cannot undo this."
+msgstr "{name} と、その指標、ログ、チェックポイントがこのマシンから削除されます。この操作は取り消せません。"
+
 msgid "{name}: {hours} hours ({gbHours} GB-hours) per seat"
 msgstr "{name}: 1席あたり {hours} 時間（{gbHours} GB 時間）"
 
@@ -1663,6 +1699,9 @@ msgstr "{seconds}秒"
 
 msgid "{selectedCount} selected"
 msgstr "{selectedCount}件選択中"
+
+msgid "{share} busy"
+msgstr "稼働 {share}"
 
 msgid "{share}% human"
 msgstr "人間{share}%"
@@ -2146,6 +2185,10 @@ msgstr "本番への変更の過半数が、人間が差分を読まないまま
 msgid "A manifest and a few skill files. Paradev puts it where every agent looks."
 msgstr "マニフェストと数個のスキルファイルだけ。Paradevが各エージェントの参照する場所に置きます。"
 
+#. placeholder {0}: formatNumber(fits, { notation: "compact", maximumFractionDigits: 1, })
+msgid "A model of up to {0} parameters, with room to fine-tune it."
+msgstr "ファインチューニングの余裕を残して、最大 {0} パラメータのモデルが入ります。"
+
 msgid "A new version of Paradev is out. Reload to continue."
 msgstr "Paradev の新しいバージョンがあります。続けるには再読み込みしてください。"
 
@@ -2197,6 +2240,11 @@ msgstr "ルーティンにはスケジュールか監視対象が必要です。
 msgid "A run for this automation is already in progress."
 msgstr "このオートメーションの実行はすでに進行中です。"
 
+#. placeholder {0}: formatBytes(minFreeDiskBytes)
+#. placeholder {1}: formatBytes(freeDiskBytes)
+msgid "A run starts when {0} is free, and {1} is free now."
+msgstr "空きが {0} になると実行が始まります。現在の空きは {1} です。"
+
 msgid "A running box restarts. Files and uncommitted changes are kept. The project's start services and agent sessions start again; anything else running in a terminal stops."
 msgstr "実行中のマシンは再起動します。ファイルと未コミットの変更は保持されます。プロジェクトの起動サービスとエージェントセッションは再開しますが、それ以外にターミナルで実行中のものは停止します。"
 
@@ -2219,6 +2267,7 @@ msgid "About"
 msgstr "会社概要"
 
 #. placeholder {0}: formatBytes(fit.fullTrainingBytes)
+#. placeholder {0}: formatElapsed(0, expectedMs)
 msgid "about {0}"
 msgstr "約 {0}"
 
@@ -3277,6 +3326,12 @@ msgstr "AnthropicがこのAPIキーを拒否しました。"
 
 msgid "Anthropic rejected this token."
 msgstr "Anthropicがこのトークンを拒否しました。"
+
+msgid "Anvil also stops a run when its loss explodes or is not a number."
+msgstr "損失が発散した場合や数値でない場合も、Anvil は実行を停止します。"
+
+msgid "Anvil found no GPU, so runs use the CPU, one at a time."
+msgstr "GPU が見つからないため、実行は CPU で 1 件ずつ行われます。"
 
 msgid "Anvil has no saved code for this run. It saves the code of each run in a Git project."
 msgstr "この実行の保存済みコードはありません。Anvil は Git プロジェクトで各実行のコードを保存します。"
@@ -7059,9 +7114,6 @@ msgstr "この Dev を読み込めませんでした。"
 msgid "Couldn't load this run's payload."
 msgstr "この実行のペイロードを読み込めませんでした。"
 
-msgid "Couldn't load training runs"
-msgstr "学習の実行履歴を読み込めませんでした"
-
 msgid "Couldn't load your chats. Trying again…"
 msgstr "チャットを読み込めませんでした。再試行しています…"
 
@@ -7891,7 +7943,7 @@ msgstr "「{title}」を削除しますか？"
 msgid "Delete “{title}”?"
 msgstr "「{title}」を削除しますか?"
 
-#. placeholder {0}: run.name
+#. placeholder {0}: row.name
 msgid "Delete {0}"
 msgstr "{0} を削除"
 
@@ -8690,6 +8742,10 @@ msgstr "ダウンロード済み"
 msgid "Downloaded models"
 msgstr "ダウンロード済みのモデル"
 
+#. placeholder {0}: formatNumber(storage.modelsBytes / usedBytes, { style: "percent", maximumFractionDigits: 0, })
+msgid "Downloaded models take {0} of it."
+msgstr "そのうち {0} はダウンロード済みモデルです。"
+
 msgctxt "Paradev tool"
 msgid "Downloaded page"
 msgstr "ページをダウンロードしました"
@@ -9380,6 +9436,9 @@ msgstr "ワークスペースを展開"
 
 msgid "Expected answer"
 msgstr "期待する回答"
+
+msgid "Expected time"
+msgstr "予想時間"
 
 #. placeholder {0}: entry.expected
 msgid "Expected: {0}"
@@ -10132,6 +10191,9 @@ msgstr "フィルター、{activeFilterCount}件適用中"
 msgid "Find"
 msgstr "検索"
 
+msgid "Find a model"
+msgstr "モデルを探す"
+
 msgid "Find a person…"
 msgstr "メンバーを検索…"
 
@@ -10529,9 +10591,6 @@ msgstr "Free"
 
 msgid "Free credits"
 msgstr "無料クレジット"
-
-msgid "Free disk space"
-msgstr "ディスクの空き容量"
 
 msgid "Free disk space to keep (GiB)"
 msgstr "確保しておくディスクの空き容量 (GiB)"
@@ -10931,7 +10990,7 @@ msgstr "ワークスペースのリンクを取得しました"
 msgid "GPU"
 msgstr "GPU"
 
-#. placeholder {0}: String(gpu.id)
+#. placeholder {0}: String(index)
 #. placeholder {0}: formatList(ids.map(String))
 msgctxt "which GPUs a training run uses"
 msgid "GPU {0}"
@@ -12338,6 +12397,10 @@ msgstr "YC でプレゼンする Kiet Ho、Satya Patel、Avi Peltz"
 msgid "Kill Terminal Session"
 msgstr "ターミナルセッションを終了"
 
+msgctxt "model or run"
+msgid "Kind"
+msgstr "種類"
+
 msgid "Knock out some TODOs"
 msgstr "TODOを片付ける"
 
@@ -12378,9 +12441,6 @@ msgstr "大"
 
 msgid "Largest machine"
 msgstr "最大マシン"
-
-msgid "Largest runs"
-msgstr "サイズの大きい実行"
 
 msgid "Last 3 months"
 msgstr "直近3か月"
@@ -12659,6 +12719,9 @@ msgstr "{organizationName}に制限しますか？"
 
 msgid "Limit to people invited?"
 msgstr "招待したユーザーのみに制限しますか？"
+
+msgid "Limits"
+msgstr "制限"
 
 #. placeholder {0}: m.startLine
 #. placeholder {0}: metadata.startLine
@@ -13728,6 +13791,13 @@ msgstr "モデルが提案したコードが新規ファイルの過半数に現
 msgid "Models"
 msgstr "モデル"
 
+msgid "Models and runs use {used}"
+msgstr "モデルと実行が {used} を使用しています"
+
+#. placeholder {0}: formatBytes(storage.freeBytes)
+msgid "Models and runs use {used}, and {0} is free"
+msgstr "モデルと実行が {used} を使用し、空きは {0} です"
+
 msgid "Models used"
 msgstr "使用モデル"
 
@@ -14220,6 +14290,9 @@ msgstr "ブランチへの新規プッシュ"
 
 msgid "New run"
 msgstr "新しい実行"
+
+msgid "New runs wait for disk space"
+msgstr "新しい実行はディスクの空きを待っています"
 
 msgid "New section"
 msgstr "新しいセクション"
@@ -14911,6 +14984,9 @@ msgstr "公開されているエージェント設定はまだありません。
 msgid "No pull requests found."
 msgstr "プルリクエストが見つかりません。"
 
+msgid "No readings in this time."
+msgstr "この期間の計測値はありません。"
+
 msgid "No release notes at {url}"
 msgstr "{url} にリリースノートがありません"
 
@@ -14952,6 +15028,9 @@ msgstr "結果が出た実行はまだありません。"
 
 msgid "No run is clearly best on the results so far."
 msgstr "これまでの結果では、明らかに最良と言える実行はありません。"
+
+msgid "No runs here yet."
+msgstr "ここでの実行はまだありません。"
 
 msgid "No runs yet"
 msgstr "実行はまだありません"
@@ -15121,9 +15200,6 @@ msgstr "なし"
 
 msgid "None"
 msgstr "なし"
-
-msgid "None found. Runs use the processor."
-msgstr "見つかりません。実行にはプロセッサを使います。"
 
 msgid "None of these runs wrote metrics.json yet."
 msgstr "これらの実行はまだ metrics.json を出力していません。"
@@ -15295,8 +15371,8 @@ msgstr "まだ何もインストールされていません。あとでエージ
 msgid "Nothing is running. Archive it and create a new one."
 msgstr "何も実行されていません。アーカイブして新しく作成してください。"
 
-msgid "Nothing is running. This machine is free."
-msgstr "実行中のものはありません。このマシンは空いています。"
+msgid "Nothing is waiting."
+msgstr "待機中のものはありません。"
 
 msgid "Nothing lives at {pathname}."
 msgstr "{pathname}には何もありません。"
@@ -17308,6 +17384,10 @@ msgstr "コメントを投稿"
 msgid "Post reply"
 msgstr "返信を投稿"
 
+msgctxt "electric power of a GPU"
+msgid "Power"
+msgstr "電力"
+
 msgid "PR"
 msgstr "PR"
 
@@ -17550,6 +17630,9 @@ msgid "Processing..."
 msgstr "処理中..."
 
 msgid "Processor"
+msgstr "プロセッサ"
+
+msgid "Processors"
 msgstr "プロセッサ"
 
 msgid "Product"
@@ -18223,6 +18306,13 @@ msgctxt "cloud workspace status"
 msgid "Ready"
 msgstr "準備完了"
 
+msgid "Ready for a run"
+msgstr "実行を開始できます"
+
+#. placeholder {0}: formatBytes(freeBytes ?? 0)
+msgid "Ready for a run, with {0} of memory"
+msgstr "実行を開始できます。使えるメモリは {0} です"
+
 msgid "Ready for fine-tuning as it is"
 msgstr "このままファインチューニングに使えます"
 
@@ -18301,6 +18391,9 @@ msgstr "最近の請求書"
 
 msgid "Recent prompts"
 msgstr "最近のプロンプト"
+
+msgid "Recent runs"
+msgstr "最近の実行"
 
 msgid "Recently deleted"
 msgstr "最近削除した項目"
@@ -19436,6 +19529,9 @@ msgstr "取り消し済み"
 msgid "Rewrote it and published version 2."
 msgstr "書き直してバージョン2を公開しました。"
 
+msgid "Right now"
+msgstr "現在"
+
 msgid "right pane"
 msgstr "右ペイン"
 
@@ -19494,6 +19590,10 @@ msgstr "行の変更"
 msgid "Rows per page"
 msgstr "1 ページの行数"
 
+msgid "Run"
+msgstr "実行"
+
+msgctxt "a training run"
 msgid "Run"
 msgstr "実行"
 
@@ -19694,9 +19794,6 @@ msgstr "「{name}」を今すぐ実行します"
 msgid "Running agents on this profile lose access."
 msgstr "このプロファイルで実行中のエージェントはアクセスを失います。"
 
-msgid "Running and queued"
-msgstr "実行中と待機中"
-
 msgctxt "Paradev tool"
 msgid "Running automation"
 msgstr "オートメーションを実行中"
@@ -19752,6 +19849,9 @@ msgstr "チェックポイントでディスクがいっぱいにならないよ
 
 msgid "Runs while you sleep"
 msgstr "寝ている間も動く"
+
+msgid "Runs without a GPU go one at a time. GPU runs do not wait for them."
+msgstr "GPU を使わない実行は 1 件ずつ進みます。GPU の実行はそれを待ちません。"
 
 msgid "Same as Switch Workspace"
 msgstr "「ワークスペースを切り替え」と同じ"
@@ -20331,13 +20431,9 @@ msgid "Seed"
 msgstr "シード"
 
 #. placeholder {0}: formatNumber(result.seed)
+#. placeholder {0}: formatNumber(row.seed)
 #. placeholder {0}: formatNumber(run.seed)
-#. placeholder {0}: formatNumber(run.spec.seed)
 msgid "seed {0}"
-msgstr "シード {0}"
-
-#. placeholder {0}: formatNumber(run.seed)
-msgid "Seed {0}"
 msgstr "シード {0}"
 
 msgid "Seeds"
@@ -21611,6 +21707,10 @@ msgstr "ほかにありますか？ここに追加"
 msgid "Something else? Type your own answer"
 msgstr "ほかの回答がありますか？自由に入力"
 
+#. placeholder {0}: formatBytes(usedBytes)
+msgid "Something other than a run uses {0} here. A run can be slower until it stops."
+msgstr "実行以外の何かがここで {0} を使っています。それが終わるまで実行が遅くなることがあります。"
+
 msgid "Something went wrong"
 msgstr "問題が発生しました"
 
@@ -22068,6 +22168,12 @@ msgstr "実行中のターンを軌道修正。⌘↩でキューに追加"
 #. placeholder {0}: formatNumber(Number(payload[0]?.payload.step))
 msgid "Step {0}"
 msgstr "ステップ {0}"
+
+#. placeholder {0}: formatNumber(latest.step)
+#. placeholder {1}: metricLabel(latest.key)
+#. placeholder {2}: formatNumber( latest.value, metricFormat(latest.key, latest.value), )
+msgid "Step {0}. {1} {2}."
+msgstr "ステップ {0}。{1} {2}。"
 
 msgid "Steps 3 and 4 repeat until the page is right."
 msgstr "ページが仕上がるまでステップ3と4を繰り返します。"
@@ -22684,6 +22790,9 @@ msgstr "任意のエージェントに<0>superset</0> CLIを使わせて、ワ�
 msgid "Tell us what is wrong with it. Reporting does not remove the page on its own."
 msgstr "どこに問題があるか教えてください。報告しただけでページが削除されることはありません。"
 
+msgid "Temperature"
+msgstr "温度"
+
 msgid "Ten parallel workstreams running, each landing merged work"
 msgstr "10本の並列作業がそれぞれ成果をマージします"
 
@@ -23109,6 +23218,9 @@ msgstr "私たちのチームを支援するファンドとエンジェル投資
 msgid "The GPU ran out of memory."
 msgstr "GPU のメモリが不足しました。"
 
+msgid "The GPU shares its memory with the rest of this Mac. Runs go one at a time."
+msgstr "GPU はこの Mac のほかの部分とメモリを共有します。実行は 1 件ずつ進みます。"
+
 #. placeholder {0}: info.version
 msgid "The host came back on {0}, not {targetVersion}."
 msgstr "ホストは{targetVersion}ではなく{0}で復帰しました。"
@@ -23491,6 +23603,9 @@ msgstr "これらはベースブランチでつながっているため、それ
 msgid "These folders still have your files, but they did not come over to the new Paradev on their own."
 msgstr "これらのフォルダにはファイルが残っていますが、新しい Paradev に自動では移行されませんでした。"
 
+msgid "These limits apply to every run on this machine"
+msgstr "これらの制限はこのマシンのすべての実行に適用されます"
+
 msgid "These ports are still in use"
 msgstr "これらのポートはまだ使用中です"
 
@@ -23762,6 +23877,9 @@ msgstr "このMac"
 
 msgid "This machine"
 msgstr "このマシン"
+
+msgid "This machine can take a run"
+msgstr "このマシンで実行を開始できます"
 
 msgid "This machine has"
 msgstr "このマシンの容量"
@@ -24086,6 +24204,13 @@ msgstr "ぎりぎり"
 msgid "Time"
 msgstr "時間"
 
+msgctxt "how long a run took"
+msgid "Time"
+msgstr "所要時間"
+
+msgid "Time shown in the charts"
+msgstr "グラフに表示する期間"
+
 msgid "Time to first workspace"
 msgstr "最初のワークスペースまでの時間"
 
@@ -24372,6 +24497,12 @@ msgstr "すべての重みを学習"
 
 msgid "Train from scratch on sample text for 60 steps. Saves validation loss and a checkpoint."
 msgstr "サンプルテキストを使い、60 ステップでゼロから学習します。検証損失とチェックポイントを保存します。"
+
+msgid "Training"
+msgstr "学習中"
+
+msgid "Training {activeName}"
+msgstr "{activeName} を学習中"
 
 msgid "Training loss"
 msgstr "トレーニング損失"
@@ -25074,6 +25205,9 @@ msgstr "組織内で一意のURLフレンドリーな識別子。"
 msgid "Usage"
 msgstr "使用量"
 
+msgid "Usage and memory of {name}"
+msgstr "{name} の使用量とメモリ"
+
 msgid "Usage is out of date"
 msgstr "使用状況が古くなっています"
 
@@ -25464,9 +25598,15 @@ msgctxt "Paradev tool"
 msgid "Waited for terminal output"
 msgstr "ターミナル出力を待ちました"
 
+msgid "Waiting"
+msgstr "待機中"
+
 #. placeholder {0}: formatNumber(Math.round(resources.cpuWaitingPercent))
 msgid "Waiting {0}% of the last minute"
 msgstr "直近 1 分間の {0}% は CPU 待ち"
+
+msgid "Waiting for"
+msgstr "待っているもの"
 
 #. placeholder {0}: names.a
 #. placeholder {1}: names.b
@@ -25731,6 +25871,12 @@ msgstr "何を学習させますか？"
 msgid "What early users say"
 msgstr "初期ユーザーの声"
 
+msgid "What fits in the free memory"
+msgstr "空きメモリに入るもの"
+
+msgid "What fits in the memory"
+msgstr "メモリに入るもの"
+
 msgid "What general access allows"
 msgstr "一般的なアクセスで許可される操作"
 
@@ -25805,9 +25951,6 @@ msgstr "これらが書かれた対象はページ上に存在しないため、
 
 msgid "What this environment's builds and cloud workspaces run. Without one, the cloud reads the primary repository's .paradev/config.toml."
 msgstr "この環境のビルドとクラウドワークスペースで実行される内容です。設定がない場合、クラウドはメインのリポジトリの .paradev/config.toml を読み込みます。"
-
-msgid "What this machine has for training, and what uses it now."
-msgstr "このマシンでトレーニングに使えるものと、現在の使用状況です。"
 
 msgid "What we believe"
 msgstr "私たちが大切にしていること"
@@ -25907,6 +26050,9 @@ msgstr "この環境でクラウドエージェントが使えるプラグイン
 
 msgid "Who can open it"
 msgstr "開ける人"
+
+msgid "Who used what, last 2 hours"
+msgstr "何がどこを使ったか（過去 2 時間）"
 
 msgid "Who uses Claude Code, Codex and pdev, on whose account, and who is blocked."
 msgstr "誰が Claude Code、Codex、pdev を誰のアカウントで使っているか、誰がブロックされているか。"
