@@ -1,14 +1,14 @@
 <div align="center">
 
-<a href="docs/anvil/training.md"><img width="100%" alt="Anvil: train open models with coding agents. The Home page shows a failed run to fix, a model that is training with its loss curve, a queued run, and the latest results." src="docs/anvil/assets/readme/home.png" /></a>
+<a href="docs/anvil/training.md"><img width="100%" alt="Train your own AI model with Anvil: pick an open model and your data, watch the loss fall, and try the result. After 13 seconds of training, the model routes a support ticket to billing with high priority, while the model it came from cannot answer." src="docs/anvil/assets/readme/hero.gif" /></a>
 
 ### Anvil
 
 The open-source workspace for training open models with Claude Code, Codex, and any coding agent.
 
-[**Get started**](#get-started) &nbsp;&bull;&nbsp; [Documentation](docs/anvil/training.md) &nbsp;&bull;&nbsp; [Contributing](CONTRIBUTING.md) &nbsp;&bull;&nbsp; [Issues](https://github.com/sjanney/Anvil/issues)
+[**Get started**](#get-started) &nbsp;&bull;&nbsp; [Documentation](docs/anvil/training.md) &nbsp;&bull;&nbsp; [Contributing](CONTRIBUTING.md) &nbsp;&bull;&nbsp; [Issues](https://github.com/sjanney/Furlong/issues)
 
-[![GitHub stars](https://img.shields.io/github/stars/sjanney/Anvil?style=flat&logo=github)](https://github.com/sjanney/Anvil/stargazers)
+[![GitHub stars](https://img.shields.io/github/stars/sjanney/Furlong?style=flat&logo=github)](https://github.com/sjanney/Furlong/stargazers)
 [![License](https://img.shields.io/badge/license-MIT-blue?style=flat)](LICENSE.md)
 
 </div>
@@ -31,7 +31,7 @@ There is no packaged download yet, so you run Anvil from source.
 1. **Install the tools.** You need [Bun](https://bun.sh/) 1.4.3 or later, [Git](https://git-scm.com/), and Python 3.
 2. **Start the app.**
    ```bash
-   git clone https://github.com/sjanney/Anvil.git
+   git clone https://github.com/sjanney/Furlong.git anvil
    cd Anvil
    bun install --frozen-lockfile
    bun run dev:anvil
@@ -90,7 +90,7 @@ Follow every run while it trains: loss curves, results, checkpoints and logs. An
 
 </td>
 <td width="50%">
-<a href="docs/anvil/training.md#limits"><img src="docs/anvil/assets/readme/runs.png" alt="The Runs page with queued, running, failed and completed runs, grouped by experiment" width="100%" /></a>
+<a href="docs/anvil/training.md#limits"><img src="docs/anvil/assets/readme/home.png" alt="Anvil's Home page with a failed run to fix, a model that is training with its loss curve, a queued run, and the latest results" width="100%" /></a>
 </td>
 </tr>
 <tr>
@@ -188,7 +188,7 @@ anvil run mcp
 </tr>
 </table>
 
-The fine-tuning, Playground and experiment pictures show real runs of a small model on an M4 Pro, sped up. The others use the demo data that comes with the app. To see it, turn on **Demo mode** in **Settings → General**.
+The videos of fine-tuning and the Playground, and the experiment, show real runs of a small model (SmolLM2-135M) on an M4 Pro. The videos are sped up. The others use the demo data that comes with the app. To see it, turn on **Demo mode** in **Settings → General**.
 
 Anvil also has what Paradev offers on your own machine: a Git worktree for each task, agents in parallel as a chat or in a terminal, a diff viewer, an in-app browser, themes, and 18 languages.
 
@@ -288,14 +288,14 @@ Training, evals and the Playground run on your machine. Anvil contacts Hugging F
 
 Bug reports, ideas and pull requests are welcome. Start the app with `bun run dev:anvil`, and read [CONTRIBUTING.md](CONTRIBUTING.md) for the checks to run and how to open a pull request. The [codebase map](docs/anvil/CODEBASE_MAP.md) shows where things live, and the [fork strategy](docs/anvil/FORK_STRATEGY.md) explains how Anvil keeps up with Paradev.
 
-<a href="https://github.com/sjanney/Anvil/graphs/contributors">
-  <img src="https://contrib.rocks/image?repo=sjanney/Anvil&max=48" alt="Contributors to Anvil and Paradev" />
+<a href="https://github.com/sjanney/Furlong/graphs/contributors">
+  <img src="https://contrib.rocks/image?repo=sjanney/Furlong&max=48" alt="Contributors to Anvil and Paradev" />
 </a>
 
 ## Community
 
-- **[Star this repo](https://github.com/sjanney/Anvil)** to follow along
-- **[GitHub Issues](https://github.com/sjanney/Anvil/issues)**: report bugs, request features, and ask questions
+- **[Star this repo](https://github.com/sjanney/Furlong)** to follow along
+- **[GitHub Issues](https://github.com/sjanney/Furlong/issues)**: report bugs, request features, and ask questions
 - **[Security policy](SECURITY.md)**: report a vulnerability privately
 
 ## License
