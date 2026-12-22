@@ -2,23 +2,25 @@ import { z } from "zod";
 import { loraRecipe } from "./lora-recipe";
 import { runSpecSchema, SMALL_RUN_DISK_GIB } from "./run-spec";
 
+export const loraRunSchema = z.object({
+	recipe: z.literal("lora"),
+	name: runSpecSchema.shape.name,
+	model: z.string().trim().min(1).max(512),
+	dataset: z.string().trim().min(1).max(512),
+	steps: z.number().int().min(1).max(100_000).default(200),
+	examples: z.number().int().min(4).max(1_000_000).default(1000),
+	rank: z.number().int().min(1).max(256).default(16),
+	learningRate: z.number().positive().max(1).default(0.0002),
+	seed: runSpecSchema.shape.seed,
+	gpuCount: z.literal(1).optional(),
+});
+
 export const guidedRunSchema = z.discriminatedUnion("recipe", [
 	z.object({
 		recipe: z.literal("linear-regression"),
 		name: runSpecSchema.shape.name,
 	}),
-	z.object({
-		recipe: z.literal("lora"),
-		name: runSpecSchema.shape.name,
-		model: z.string().trim().min(1).max(512),
-		dataset: z.string().trim().min(1).max(512),
-		steps: z.number().int().min(1).max(100_000).default(200),
-		examples: z.number().int().min(4).max(1_000_000).default(1000),
-		rank: z.number().int().min(1).max(256).default(16),
-		learningRate: z.number().positive().max(1).default(0.0002),
-		seed: runSpecSchema.shape.seed,
-		gpuCount: z.literal(1).optional(),
-	}),
+	loraRunSchema,
 	z.object({
 		recipe: z.literal("project-script"),
 		name: runSpecSchema.shape.name,
@@ -65,6 +67,17 @@ const LORA_DISK_GIB = 2;
 /** A path in the project. Anything else names a dataset on Hugging Face. */
 export function isDatasetFile(dataset: string) {
 	return /\.(jsonl?|csv|parquet)$/i.test(dataset);
+}
+
+const shortName = (id: string) =>
+	id
+		.trim()
+		.split("/")
+		.at(-1)
+		?.replace(/\.(jsonl?|csv|parquet)$/i, "") ?? "";
+
+export function suggestRunName(model: string, dataset: string) {
+	return [shortName(model), shortName(dataset)].filter(Boolean).join(" · ");
 }
 
 export function guidedRunSpec(input: GuidedRun, interpreter = "python3") {

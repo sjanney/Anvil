@@ -4,6 +4,8 @@ export {
 	guidedRunSchema,
 	guidedRunSpec,
 	isDatasetFile,
+	loraRunSchema,
+	suggestRunName,
 } from "./recipes";
 export * from "./run-spec";
 export { isTinyTextModelSpec, tinyTextModelSpec } from "./tiny-text-model";

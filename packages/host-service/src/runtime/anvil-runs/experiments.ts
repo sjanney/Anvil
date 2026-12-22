@@ -65,7 +65,7 @@ export class AnvilExperiments {
 	constructor(
 		private readonly db: HostDb,
 		private readonly outputRoot: string,
-		private readonly cancelRun: (id: string) => unknown,
+		private readonly cancelRun: (id: string, by?: string) => unknown,
 	) {}
 
 	start(
@@ -120,6 +120,7 @@ export class AnvilExperiments {
 					id: row.id,
 					spec: row.spec,
 					code: row.provenance?.code ?? row.provenance?.tree ?? null,
+					data: row.provenance?.data ?? null,
 					status: row.status,
 					metrics,
 				})),
@@ -139,20 +140,54 @@ export class AnvilExperiments {
 		};
 	}
 
+	/** Sets the setup that others must beat. Any of its runs identifies it. */
+	setBaseline(id: string, runId: string) {
+		if (find(this.db, id).status !== "active")
+			throw new TrainingError(
+				"PRECONDITION_FAILED",
+				"The experiment has ended.",
+			);
+		const run = this.db
+			.select({ id: anvilTrainingRuns.id })
+			.from(anvilTrainingRuns)
+			.where(
+				and(
+					eq(anvilTrainingRuns.id, runId),
+					eq(anvilTrainingRuns.experimentId, id),
+				),
+			)
+			.get();
+		if (!run)
+			throw new TrainingError(
+				"NOT_FOUND",
+				"This run is not in the experiment.",
+			);
+		this.db
+			.update(anvilExperiments)
+			.set({ baselineRunId: runId })
+			.where(eq(anvilExperiments.id, id))
+			.run();
+		return this.get(id);
+	}
+
 	/** The recorded results decide `achieved`, not the caller. */
-	async finish(id: string, conclusion: string) {
+	async finish(id: string, conclusion: string, by?: string) {
 		const { status, results } = await this.get(id);
 		if (status !== "active")
 			throw new TrainingError(
 				"PRECONDITION_FAILED",
 				"The experiment has ended.",
 			);
-		this.close(id, results.targetMet ? "achieved" : "finished", conclusion);
+		this.close(id, results.targetMet ? "achieved" : "finished", {
+			conclusion,
+			by,
+		});
 		return this.get(id);
 	}
 
-	stop(id: string) {
-		if (find(this.db, id).status === "active") this.close(id, "stopped");
+	stop(id: string, by?: string) {
+		if (find(this.db, id).status === "active")
+			this.close(id, "stopped", { by });
 		return find(this.db, id);
 	}
 
@@ -173,7 +208,7 @@ export class AnvilExperiments {
 	private close(
 		id: string,
 		status: "achieved" | "finished" | "stopped",
-		conclusion?: string,
+		{ conclusion, by }: { conclusion?: string; by?: string } = {},
 	) {
 		this.db
 			.update(anvilExperiments)
@@ -190,6 +225,6 @@ export class AnvilExperiments {
 				),
 			)
 			.all();
-		for (const run of unfinished) this.cancelRun(run.id);
+		for (const run of unfinished) this.cancelRun(run.id, by);
 	}
 }

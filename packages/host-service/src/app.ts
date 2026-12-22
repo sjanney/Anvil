@@ -40,7 +40,11 @@ import type { ApiAuthProvider } from "./providers/auth";
 import type { HostAuthProvider } from "./providers/host-auth";
 import { AgentJobRunner } from "./runtime/agent-jobs";
 import { AnvilRuns } from "./runtime/anvil-runs";
-import { deliverToAgent, runMessage } from "./runtime/anvil-runs/notify-agent";
+import {
+	AgentOutbox,
+	findRecipient,
+	noticeText,
+} from "./runtime/anvil-runs/notify-agent";
 import {
 	ARCHIVED_WORKSPACE_CLEANUP_TICK_MS,
 	getArchivedWorkspaceRetentionHours,
@@ -349,40 +353,41 @@ export function createApp(options: CreateAppOptions): CreateAppResult {
 		runtime: () => chatV3.existingRuntime(),
 		api,
 	});
-	const anvilRuns =
+	const agentOutbox =
 		process.env.SUPERSET_HOST_RUN_MODE === "sandbox" ||
 		process.platform === "win32"
 			? undefined
-			: new AnvilRuns(
-					db,
-					join(dirname(config.dbPath), "anvil-runs"),
-					undefined,
-					waitForTerminalBaseEnv(),
-					{
-						notifyAgent: (expected, run) =>
-							deliverToAgent({
-								expected,
-								getAgent: () =>
-									terminalAgentStore.getChatOrTerminalAgent(
-										expected.terminalId,
-									),
-								send: async () => {
-									const result = await sendToAgent({
-										terminalId: expected.terminalId,
-										workspaceId: expected.workspaceId,
-										text: runMessage(run),
-										submit: true,
-										expectedAgent: expected,
-										terminalAgentStore,
-										chatRuntime: () => chatV3.runtime(),
-										db,
-										eventBus,
-									});
-									if ("error" in result) throw new Error(result.error);
-								},
-							}),
+			: new AgentOutbox(db, {
+					getAgent: (recipient) => findRecipient(terminalAgentStore, recipient),
+					send: async (agent, text) => {
+						const result = await sendToAgent({
+							terminalId: agent.terminalId,
+							workspaceId: agent.workspaceId,
+							text,
+							submit: true,
+							expectedAgent: agent,
+							terminalAgentStore,
+							chatRuntime: () => chatV3.runtime(),
+							db,
+							eventBus,
+						});
+						// A staged message is already in the agent's input. A second try would repeat it.
+						if ("error" in result && !result.inputStaged)
+							throw new Error(result.error);
 					},
-				);
+				});
+	const anvilRuns =
+		agentOutbox &&
+		new AnvilRuns(
+			db,
+			join(dirname(config.dbPath), "anvil-runs"),
+			undefined,
+			waitForTerminalBaseEnv(),
+			{
+				notifyAgent: (agent, notice) =>
+					agentOutbox.add(agent, noticeText(notice)),
+			},
+		);
 	const runtime = {
 		agentJobs,
 		anvilRuns,
@@ -707,6 +712,7 @@ export function createApp(options: CreateAppOptions): CreateAppResult {
 
 	const ownsDb = options.db === undefined;
 	const dispose = async (): Promise<void> => {
+		agentOutbox?.stop();
 		await anvilRuns?.stop();
 		stopChatSync?.();
 		agentJobs.stopAll();
