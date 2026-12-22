@@ -3126,8 +3126,8 @@ msgstr "此次运行没有进展，Anvil 已将其停止。"
 msgid "Anvil stopped this run because its experiment ran out of time."
 msgstr "实验时间已用完，Anvil 停止了此次运行。"
 
-msgid "Anvil stopped this run because its loss was no longer a number."
-msgstr "损失不再是有效数字，Anvil 停止了此次运行。"
+msgid "Anvil stopped this run because its loss grew too much or was no longer a number."
+msgstr "损失增长过大或不再是有效数字，Anvil 停止了此次运行。"
 
 msgid "Anvil stopped this run because the disk was almost full."
 msgstr "磁盘即将写满，Anvil 停止了此次运行。"
@@ -21321,6 +21321,10 @@ msgstr "在 {waitingFor} 之后开始"
 
 msgid "Starts at {label} when it next wakes"
 msgstr "下次唤醒时将以 {label} 启动"
+
+#. placeholder {0}: formatNumber(neededDiskSpace, { style: "unit", unit: "gigabyte", maximumFractionDigits: 1, })
+msgid "Starts when {0} of disk space is free"
+msgstr "磁盘可用空间达到 {0} 后开始"
 
 msgid "Starts when this machine is free"
 msgstr "此计算机空闲后开始"

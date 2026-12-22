@@ -84,7 +84,11 @@ async function readMetricHistory(file: string): Promise<RunMetricSample[]> {
 			const byStep = new Map<number, RunMetricSample>();
 			for (const line of lines) {
 				const sample = parseMetricSample(line);
-				if (sample) byStep.set(sample.step, sample);
+				if (!sample) continue;
+				byStep.set(sample.step, {
+					step: sample.step,
+					values: { ...byStep.get(sample.step)?.values, ...sample.values },
+				});
 			}
 			return [...byStep.values()]
 				.sort((a, b) => a.step - b.step)

@@ -3126,8 +3126,8 @@ msgstr "Anvil a arrêté cette exécution car elle ne progressait plus."
 msgid "Anvil stopped this run because its experiment ran out of time."
 msgstr "Anvil a arrêté cette exécution car le temps de son expérience était écoulé."
 
-msgid "Anvil stopped this run because its loss was no longer a number."
-msgstr "Anvil a arrêté cette exécution car sa perte n’était plus un nombre."
+msgid "Anvil stopped this run because its loss grew too much or was no longer a number."
+msgstr "Anvil a arrêté cette exécution car sa perte a trop augmenté ou n’était plus un nombre."
 
 msgid "Anvil stopped this run because the disk was almost full."
 msgstr "Anvil a arrêté cette exécution car le disque était presque plein."
@@ -21321,6 +21321,10 @@ msgstr "Démarre après {waitingFor}"
 
 msgid "Starts at {label} when it next wakes"
 msgstr "Démarrera en {label} à son prochain réveil"
+
+#. placeholder {0}: formatNumber(neededDiskSpace, { style: "unit", unit: "gigabyte", maximumFractionDigits: 1, })
+msgid "Starts when {0} of disk space is free"
+msgstr "Démarre quand {0} d’espace disque sont libres"
 
 msgid "Starts when this machine is free"
 msgstr "Démarre dès que cette machine est libre"

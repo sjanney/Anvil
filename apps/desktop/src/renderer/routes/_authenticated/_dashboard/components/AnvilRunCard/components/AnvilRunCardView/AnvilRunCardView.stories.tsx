@@ -1,5 +1,7 @@
 import type { Meta, StoryObj } from "@storybook/react-vite";
-import { expect, fn, userEvent, within } from "storybook/test";
+import { Button } from "@superset/ui/button";
+import { useState } from "react";
+import { expect, fn, userEvent, waitFor, within } from "storybook/test";
 import { AnvilRunCardView } from "./AnvilRunCardView";
 import {
 	FAILED_RUN,
@@ -49,6 +51,15 @@ export const Queued: Story = {
 	},
 };
 
+export const WaitsForDiskSpace: Story = {
+	args: { run: QUEUED_RUN, neededDiskSpace: 10 },
+	play: async ({ canvas }) => {
+		await expect(
+			canvas.getByText("Starts when 10 GB of disk space is free"),
+		).toBeVisible();
+	},
+};
+
 export const Completed: Story = {
 	args: {
 		run: SUCCEEDED_RUN,
@@ -72,6 +83,36 @@ export const Completed: Story = {
 };
 
 export const Live: Story = { args: { samples: SAMPLES } };
+
+export const FinishesWhileShown: Story = {
+	args: { onSuggestNext: fn() },
+	render: function Render(args) {
+		const [step, setStep] = useState(3);
+		const done = step > SAMPLES.length;
+		return (
+			<div className="space-y-3">
+				<AnvilRunCardView
+					{...args}
+					run={done ? SUCCEEDED_RUN : RUNNING_RUN}
+					metrics={done ? SUCCEEDED_METRICS : null}
+					samples={SAMPLES.slice(0, step)}
+					previousBest={1.2}
+				/>
+				<Button size="sm" onClick={() => setStep(step + 1)}>
+					Next step
+				</Button>
+			</div>
+		);
+	},
+	play: async ({ canvas }) => {
+		const next = canvas.getByRole("button", { name: "Next step" });
+		for (let step = 3; step <= SAMPLES.length; step++) {
+			await userEvent.click(next);
+		}
+		await waitFor(() => expect(canvas.getByText("Completed")).toBeVisible());
+		await expect(canvas.getByText("0.8731")).toBeVisible();
+	},
+};
 
 export const Stopping: Story = {
 	args: { run: { ...RUNNING_RUN, status: "canceling" }, samples: SAMPLES },

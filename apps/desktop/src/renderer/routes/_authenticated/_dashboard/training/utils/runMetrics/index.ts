@@ -4,6 +4,7 @@ export {
 	defaultMetric,
 	headlineMetric,
 	latestSample,
+	metricFormat,
 	metricLabel,
 	previousBest,
 } from "./runMetrics";

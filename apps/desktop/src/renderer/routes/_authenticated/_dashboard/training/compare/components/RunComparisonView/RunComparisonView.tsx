@@ -5,6 +5,7 @@ import { Button } from "@superset/ui/button";
 import { cn } from "@superset/ui/utils";
 import type { ReactNode } from "react";
 import { LuBot, LuCheck, LuChevronRight } from "react-icons/lu";
+import { AnvilDisclosure } from "renderer/routes/_authenticated/_dashboard/components/AnvilDisclosure";
 import { AnvilRunStatusBadge } from "renderer/routes/_authenticated/_dashboard/components/AnvilRunStatusBadge";
 import { PageHeader } from "renderer/routes/_authenticated/_dashboard/components/PageHeader";
 import { useGpuLabel } from "renderer/routes/_authenticated/_dashboard/hooks/useGpuLabel";
@@ -12,7 +13,7 @@ import { RunProgressChart } from "../../../components/RunProgressChart";
 import type { RunRecord } from "../../../types";
 import { bestRunByMetric } from "../../../utils/bestRunByMetric";
 import { runArguments } from "../../../utils/runArguments";
-import { metricLabel } from "../../../utils/runMetrics";
+import { metricFormat, metricLabel } from "../../../utils/runMetrics";
 import { ComparisonSummary } from "./components/ComparisonSummary";
 
 export interface RunComparisonViewProps {
@@ -288,9 +289,7 @@ export function RunComparisonView({
 															<span className="inline-flex items-center gap-1">
 																{value === undefined
 																	? none
-																	: formatNumber(value, {
-																			maximumSignificantDigits: 4,
-																		})}
+																	: formatNumber(value, metricFormat(value))}
 																{isBest && (
 																	<LuCheck
 																		role="img"
@@ -329,10 +328,11 @@ export function RunComparisonView({
 						</table>
 					</div>
 					{same.length > 0 && runs[0] && (
-						<details className="mt-3 text-sm">
-							<summary className="w-fit cursor-pointer rounded-sm text-muted-foreground hover:text-foreground">
-								<Trans>Settings that stayed the same</Trans>
-							</summary>
+						<AnvilDisclosure
+							label={<Trans>Settings that stayed the same</Trans>}
+							className="mt-3 text-sm"
+							triggerClassName="text-muted-foreground"
+						>
 							<dl className="mt-2 grid grid-cols-[auto_minmax(0,1fr)] gap-x-6 gap-y-1.5 px-4">
 								{same.map(({ key, label, value, mono }) => (
 									<div key={key} className="contents">
@@ -352,7 +352,7 @@ export function RunComparisonView({
 									</div>
 								))}
 							</dl>
-						</details>
+						</AnvilDisclosure>
 					)}
 				</div>
 			</div>

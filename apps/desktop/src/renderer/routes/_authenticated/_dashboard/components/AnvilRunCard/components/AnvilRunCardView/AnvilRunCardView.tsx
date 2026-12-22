@@ -11,6 +11,9 @@ import { useFormat } from "@superset/i18n/use-format";
 import { Button } from "@superset/ui/button";
 import type { ReactNode } from "react";
 import { LuArrowRight, LuSparkles, LuWrench } from "react-icons/lu";
+import { AnvilCollapse } from "renderer/routes/_authenticated/_dashboard/components/AnvilCollapse";
+import { AnvilDisclosure } from "renderer/routes/_authenticated/_dashboard/components/AnvilDisclosure";
+import { AnvilMetricNumber } from "renderer/routes/_authenticated/_dashboard/components/AnvilMetricNumber";
 import { AnvilRunDelta } from "renderer/routes/_authenticated/_dashboard/components/AnvilRunDelta";
 import { AnvilRunFailure } from "renderer/routes/_authenticated/_dashboard/components/AnvilRunFailure";
 import { AnvilRunStatusBadge } from "renderer/routes/_authenticated/_dashboard/components/AnvilRunStatusBadge";
@@ -44,6 +47,8 @@ export interface AnvilRunCardViewProps {
 	previousBest?: number | null;
 	/** The run that holds the machine while this one is queued. */
 	waitingFor?: string;
+	/** The free disk space in GB this queued run waits for. */
+	neededDiskSpace?: number | null;
 	now: number;
 	onCancel?: () => void;
 	onOpen?: () => void;
@@ -68,6 +73,7 @@ export function AnvilRunCardView({
 	samples,
 	previousBest = null,
 	waitingFor,
+	neededDiskSpace = null,
 	now,
 	onCancel,
 	onOpen,
@@ -131,29 +137,41 @@ export function AnvilRunCardView({
 				<AnvilRunStatusBadge status={status} className="shrink-0" />
 			</header>
 
-			{status === "queued" && (
-				<p className="text-muted-foreground text-sm">
+			<AnvilCollapse open={status === "queued"} className="-mt-3">
+				<p className="pt-3 text-muted-foreground text-sm">
 					{waitingFor ? (
 						<Trans>Starts after {waitingFor}</Trans>
+					) : neededDiskSpace !== null ? (
+						<Trans>
+							Starts when{" "}
+							{formatNumber(neededDiskSpace, {
+								style: "unit",
+								unit: "gigabyte",
+								maximumFractionDigits: 1,
+							})}{" "}
+							of disk space is free
+						</Trans>
 					) : (
 						<Trans>Starts when this machine is free</Trans>
 					)}
 				</p>
-			)}
-			{status === "canceling" && (
-				<p className="text-muted-foreground text-sm">
+			</AnvilCollapse>
+			<AnvilCollapse open={status === "canceling"} className="-mt-3">
+				<p className="pt-3 text-muted-foreground text-sm">
 					<Trans>
 						Saving a checkpoint, then stopping. This can take 30 seconds.
 					</Trans>
 				</p>
-			)}
-			{status === "failed" && (
-				<AnvilRunFailure
-					logTail={run.logTail}
-					exitCode={run.exitCode}
-					stopReason={run.stopReason}
-				/>
-			)}
+			</AnvilCollapse>
+			<AnvilCollapse open={status === "failed"} className="-mt-3">
+				<div className="pt-3">
+					<AnvilRunFailure
+						logTail={run.logTail}
+						exitCode={run.exitCode}
+						stopReason={run.stopReason}
+					/>
+				</div>
+			</AnvilCollapse>
 
 			{(figure || !!samples?.length) && (
 				<div className="flex min-w-0 flex-col gap-x-6 gap-y-2 @min-[420px]:flex-row @min-[420px]:items-end">
@@ -169,7 +187,10 @@ export function AnvilRunCardView({
 								)}
 							</p>
 							<p className="font-medium text-2xl tabular-nums leading-tight">
-								{number(figure.value)}
+								<AnvilMetricNumber
+									key={`${figure === live}:${figure.key}`}
+									value={figure.value}
+								/>
 							</p>
 							{headline && (
 								<AnvilRunDelta metric={headline} previousBest={previousBest} />
@@ -180,6 +201,7 @@ export function AnvilRunCardView({
 						<div className="min-w-0 flex-1">
 							<RunProgressChart
 								compact
+								live={isLive}
 								series={[{ name: run.spec.name, samples }]}
 							/>
 						</div>
@@ -206,14 +228,14 @@ export function AnvilRunCardView({
 			)}
 
 			{log && status !== "succeeded" && (
-				<details className="text-muted-foreground text-xs">
-					<summary className="w-fit cursor-pointer rounded-sm hover:text-foreground">
-						<Trans>Logs</Trans>
-					</summary>
+				<AnvilDisclosure
+					label={<Trans>Logs</Trans>}
+					className="text-muted-foreground text-xs"
+				>
 					<pre className="mt-1.5 cursor-text select-text whitespace-pre-wrap break-words font-mono text-xs leading-5">
 						{log}
 					</pre>
-				</details>
+				</AnvilDisclosure>
 			)}
 
 			<footer className="flex flex-wrap items-center justify-between gap-2">

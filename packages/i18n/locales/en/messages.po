@@ -3126,8 +3126,8 @@ msgstr "Anvil stopped this run because it made no progress."
 msgid "Anvil stopped this run because its experiment ran out of time."
 msgstr "Anvil stopped this run because its experiment ran out of time."
 
-msgid "Anvil stopped this run because its loss was no longer a number."
-msgstr "Anvil stopped this run because its loss was no longer a number."
+msgid "Anvil stopped this run because its loss grew too much or was no longer a number."
+msgstr "Anvil stopped this run because its loss grew too much or was no longer a number."
 
 msgid "Anvil stopped this run because the disk was almost full."
 msgstr "Anvil stopped this run because the disk was almost full."
@@ -21321,6 +21321,10 @@ msgstr "Starts after {waitingFor}"
 
 msgid "Starts at {label} when it next wakes"
 msgstr "Starts at {label} when it next wakes"
+
+#. placeholder {0}: formatNumber(neededDiskSpace, { style: "unit", unit: "gigabyte", maximumFractionDigits: 1, })
+msgid "Starts when {0} of disk space is free"
+msgstr "Starts when {0} of disk space is free"
 
 msgid "Starts when this machine is free"
 msgstr "Starts when this machine is free"

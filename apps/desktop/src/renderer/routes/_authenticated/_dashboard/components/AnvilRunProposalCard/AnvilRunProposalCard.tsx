@@ -9,6 +9,7 @@ import { useNavigate } from "@tanstack/react-router";
 import { useId, useState } from "react";
 import { useAnvilHost } from "renderer/lib/anvil-demo/useAnvilHost";
 import { useGpuLabel } from "../../hooks/useGpuLabel";
+import { AnvilDisclosure } from "renderer/routes/_authenticated/_dashboard/components/AnvilDisclosure";
 import { AnvilRunCard } from "../AnvilRunCard";
 
 export function AnvilRunProposalCard({
@@ -100,14 +101,14 @@ export function AnvilRunProposalCard({
 			)}
 			{plan.status === "pending" && (
 				<>
-					<details className="text-muted-foreground text-sm">
-						<summary className="cursor-pointer">
-							<Trans>Command</Trans>
-						</summary>
+					<AnvilDisclosure
+						label={<Trans>Command</Trans>}
+						className="text-muted-foreground text-sm"
+					>
 						<pre className="mt-2 select-text whitespace-pre-wrap break-words font-mono text-xs">
 							{[plan.spec.command, ...plan.spec.args].join("\n")}
 						</pre>
-					</details>
+					</AnvilDisclosure>
 					{edit !== null && (
 						<label htmlFor={editId} className="block space-y-2 text-sm">
 							<Trans>Run spec</Trans>

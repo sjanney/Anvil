@@ -1,5 +1,5 @@
 import type { Meta, StoryObj } from "@storybook/react-vite";
-import { expect, fn, userEvent, within } from "storybook/test";
+import { expect, fn, userEvent, waitFor, within } from "storybook/test";
 import {
 	COMPLETED_RECORD,
 	FAILED_RECORD,
@@ -23,9 +23,12 @@ const meta = {
 		projectName: "support-bot",
 		now: NOW,
 		isCanceling: false,
+		isRelaunching: false,
 		isAskingAgent: false,
 		onBack: fn(),
 		onCancel: fn(),
+		onResume: fn(),
+		onRunAgain: fn(),
 		onAskAgent: fn(),
 	},
 } satisfies Meta<typeof RunRecordView>;
@@ -44,12 +47,22 @@ export const Running: Story = {
 
 export const Completed: Story = {
 	args: { run: COMPLETED_RECORD, projectName: "tiny-stories" },
-	play: async ({ canvasElement }) => {
+	play: async ({ canvasElement, args }) => {
 		const canvas = within(canvasElement);
-		await expect(canvas.getByText("412,000,000")).toBeVisible();
+		await waitFor(() => expect(canvas.getByText("412M")).toBeVisible());
+		await userEvent.click(canvas.getByRole("button", { name: "Run again" }));
+		await expect(args.onRunAgain).toHaveBeenCalledOnce();
 		await expect(
 			canvas.queryByRole("button", { name: "Cancel run" }),
 		).not.toBeInTheDocument();
+	},
+};
+
+export const StoppedWithCheckpoint: Story = {
+	args: { run: { ...RUNNING_RECORD, status: "interrupted" } },
+	play: async ({ canvas, args }) => {
+		await userEvent.click(canvas.getByRole("button", { name: "Resume" }));
+		await expect(args.onResume).toHaveBeenCalledOnce();
 	},
 };
 

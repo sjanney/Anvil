@@ -19,14 +19,15 @@ const meta = {
 export default meta;
 type Story = StoryObj<typeof meta>;
 
-export const Live: Story = {
+export const Finished: Story = {
 	play: async ({ canvasElement }) => {
 		await expect(
 			within(canvasElement).getByRole("heading", { name: "Progress" }),
 		).toBeVisible();
 	},
 };
-export const Compact: Story = { args: { compact: true } };
+export const Live: Story = { args: { live: true } };
+export const Compact: Story = { args: { compact: true, live: true } };
 export const Compare: Story = {
 	args: {
 		series: [

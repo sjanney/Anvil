@@ -14,14 +14,29 @@ import {
 	SelectValue,
 } from "@superset/ui/select";
 import { cn } from "@superset/ui/utils";
+import { useReducedMotion } from "framer-motion";
 import { useState } from "react";
-import { CartesianGrid, Line, LineChart, XAxis, YAxis } from "recharts";
+import { createPortal } from "react-dom";
+import {
+	CartesianGrid,
+	Line,
+	LineChart,
+	ReferenceDot,
+	XAxis,
+	YAxis,
+} from "recharts";
+import { AnvilMetricNumber } from "../../../components/AnvilMetricNumber";
 import { defaultMetric, metricLabel } from "../../utils/runMetrics";
+import { CurveEndPoint } from "./components/CurveEndPoint";
 
 interface RunProgressChartProps {
 	series: { name: string; samples: RunMetricSample[] }[];
 	compact?: boolean;
+	/** The run still trains, so its last point is not its result. */
+	live?: boolean;
 }
+
+const REDRAW_MS = 400;
 
 const COLORS = [
 	"var(--link)",
@@ -34,8 +49,11 @@ const COLORS = [
 export function RunProgressChart({
 	series,
 	compact = false,
+	live = false,
 }: RunProgressChartProps) {
 	const { formatNumber } = useFormat();
+	const reducedMotion = useReducedMotion();
+	const [overlay, setOverlay] = useState<HTMLDivElement | null>(null);
 	const [selectedMetric, setSelectedMetric] = useState<string | undefined>();
 	const metrics = Array.from(
 		new Set(
@@ -70,6 +88,7 @@ export function RunProgressChart({
 		(a, b) => (a.step ?? 0) - (b.step ?? 0),
 	);
 	if (!points.length) return null;
+	const last = series.length === 1 ? points.at(-1) : undefined;
 	const shortNumber = (value: number) =>
 		formatNumber(value, { maximumSignificantDigits: 4 });
 
@@ -86,9 +105,18 @@ export function RunProgressChart({
 					compact && "sr-only",
 				)}
 			>
-				<h3 className="font-medium text-sm">
-					<Trans>Progress</Trans>
-				</h3>
+				<div className="flex items-baseline gap-2">
+					<h3 className="font-medium text-sm">
+						<Trans>Progress</Trans>
+					</h3>
+					{!compact && last?.run0 !== undefined && (
+						<AnvilMetricNumber
+							key={metric}
+							value={last.run0}
+							className="text-muted-foreground text-sm tabular-nums"
+						/>
+					)}
+				</div>
 				{!compact && metrics.length > 1 ? (
 					<Select value={metric} onValueChange={setSelectedMetric}>
 						<SelectTrigger className="h-8 min-w-32">
@@ -108,60 +136,96 @@ export function RunProgressChart({
 					</span>
 				)}
 			</div>
-			<ChartContainer
-				config={config}
-				className={
-					compact ? "aspect-auto h-16 w-full" : "aspect-auto h-52 w-full"
-				}
-			>
-				<LineChart
-					data={points}
-					accessibilityLayer
-					margin={
-						compact
-							? { left: 2, right: 2, top: 4, bottom: 4 }
-							: { left: 4, right: 12, top: 8 }
+			<div className="relative">
+				<ChartContainer
+					config={config}
+					className={
+						compact ? "aspect-auto h-16 w-full" : "aspect-auto h-56 w-full"
 					}
 				>
-					{!compact && <CartesianGrid vertical={false} />}
-					<XAxis
-						dataKey="step"
-						type="number"
-						domain={["dataMin", "dataMax"]}
-						hide={compact}
-						tickFormatter={shortNumber}
-					/>
-					<YAxis
-						hide={compact}
-						width={60}
-						domain={["auto", "auto"]}
-						tickFormatter={shortNumber}
-					/>
-					<ChartTooltip
-						content={
-							<ChartTooltipContent
-								labelFormatter={(_, payload) => (
-									<Trans>
-										Step {formatNumber(Number(payload[0]?.payload.step))}
-									</Trans>
+					<LineChart
+						data={points}
+						accessibilityLayer
+						margin={
+							compact
+								? { left: 4, right: 8, top: 8, bottom: 8 }
+								: { left: 0, right: 12, top: 8, bottom: 0 }
+						}
+					>
+						{!compact && <CartesianGrid vertical={false} />}
+						<XAxis
+							dataKey="step"
+							type="number"
+							allowDecimals={false}
+							domain={["dataMin", "dataMax"]}
+							hide={compact}
+							tickFormatter={shortNumber}
+							tickLine={false}
+							axisLine={false}
+							tickMargin={8}
+						/>
+						<YAxis
+							hide={compact}
+							width={52}
+							domain={["auto", "auto"]}
+							tickFormatter={shortNumber}
+							tickLine={false}
+							axisLine={false}
+							tickMargin={8}
+						/>
+						<ChartTooltip
+							content={
+								<ChartTooltipContent
+									labelFormatter={(_, payload) => (
+										<Trans>
+											Step {formatNumber(Number(payload[0]?.payload.step))}
+										</Trans>
+									)}
+								/>
+							}
+						/>
+						{series.map((entry, index) => (
+							<Line
+								key={`${entry.name}-${index}`}
+								type="linear"
+								dataKey={`run${index}`}
+								stroke={COLORS[index % COLORS.length]}
+								strokeWidth={2}
+								strokeLinecap="round"
+								isAnimationActive={!reducedMotion}
+								animationDuration={REDRAW_MS}
+								animationEasing="ease-out"
+								dot={entry.samples.length <= 1}
+								connectNulls
+							/>
+						))}
+						{last && (
+							<ReferenceDot
+								x={last.step}
+								y={last.run0}
+								shape={({ cx, cy }: { cx: number; cy: number }) => (
+									<g>
+										{overlay &&
+											createPortal(
+												<CurveEndPoint
+													x={cx}
+													y={cy}
+													color={COLORS[0]}
+													live={live}
+												/>,
+												overlay,
+											)}
+									</g>
 								)}
 							/>
-						}
-					/>
-					{series.map((entry, index) => (
-						<Line
-							key={`${entry.name}-${index}`}
-							type="linear"
-							dataKey={`run${index}`}
-							stroke={COLORS[index % COLORS.length]}
-							strokeWidth={2}
-							isAnimationActive={false}
-							dot={entry.samples.length <= 1}
-							connectNulls
-						/>
-					))}
-				</LineChart>
-			</ChartContainer>
+						)}
+					</LineChart>
+				</ChartContainer>
+				<div
+					ref={setOverlay}
+					className="pointer-events-none absolute inset-0"
+				/>
+			</div>
 			{series.length > 1 && (
 				<ul className="flex flex-wrap gap-x-4 gap-y-1 text-muted-foreground text-xs">
 					{series.map((entry, index) => (

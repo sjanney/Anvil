@@ -3,15 +3,21 @@ import { useFormat } from "@superset/i18n/use-format";
 import { Button } from "@superset/ui/button";
 import { Link } from "@tanstack/react-router";
 import { LuBot, LuChevronRight, LuPackage } from "react-icons/lu";
+import { AnvilDisclosure } from "renderer/routes/_authenticated/_dashboard/components/AnvilDisclosure";
 import { RecordLayout } from "renderer/routes/_authenticated/_dashboard/components/RecordLayout";
 import { RecordSection } from "renderer/routes/_authenticated/_dashboard/components/RecordSection";
 import { AnvilRunDelta } from "../../../../components/AnvilRunDelta";
 import { AnvilRunFailure } from "../../../../components/AnvilRunFailure";
 import { RunProgressChart } from "../../../components/RunProgressChart";
 import type { RunRecord } from "../../../types";
-import { headlineMetric, metricLabel } from "../../../utils/runMetrics";
+import {
+	headlineMetric,
+	metricFormat,
+	metricLabel,
+} from "../../../utils/runMetrics";
 import { RunOutput } from "./components/RunOutput";
 import { RunRecordSide } from "./components/RunRecordSide";
+import { scaleBytes } from "./utils/scaleBytes";
 
 export interface RunRecordViewProps {
 	run: RunRecord;
@@ -19,9 +25,12 @@ export interface RunRecordViewProps {
 	previousBest?: number | null;
 	now: number;
 	isCanceling: boolean;
+	isRelaunching: boolean;
 	isAskingAgent: boolean;
 	onBack: () => void;
 	onCancel: () => void;
+	onResume: () => void;
+	onRunAgain: () => void;
 	onAskAgent: () => void;
 }
 
@@ -31,12 +40,24 @@ export function RunRecordView({
 	previousBest = null,
 	now,
 	isCanceling,
+	isRelaunching,
 	isAskingAgent,
 	onBack,
 	onCancel,
+	onResume,
+	onRunAgain,
 	onAskAgent,
 }: RunRecordViewProps) {
 	const { formatNumber } = useFormat();
+	const formatSize = (bytes: number | null | undefined) => {
+		if (bytes == null) return null;
+		const { value, unit } = scaleBytes(bytes);
+		return formatNumber(value, {
+			style: "unit",
+			unit,
+			maximumSignificantDigits: 3,
+		});
+	};
 	const command = [run.spec.command, ...run.spec.args].join(" ");
 	const headline = headlineMetric(run.artifacts.metrics);
 	const metrics = Object.entries(run.artifacts.metrics ?? {}).toSorted(
@@ -46,6 +67,12 @@ export function RunRecordView({
 		run.progress?.checkpoints.map((entry) => [entry.name, entry]),
 	);
 	const canCancel = run.status === "queued" || run.status === "running";
+	const isActive = canCancel || run.status === "canceling";
+	const canResume =
+		!isActive &&
+		run.status !== "succeeded" &&
+		run.stopReason !== "diverged" &&
+		run.artifacts.checkpoints.length > 0;
 
 	return (
 		<RecordLayout
@@ -87,6 +114,18 @@ export function RunRecordView({
 							<Trans>Cancel run</Trans>
 						</Button>
 					)}
+					{!isActive && (
+						<Button
+							size="sm"
+							variant={
+								canResume && run.status !== "failed" ? "default" : "outline"
+							}
+							onClick={canResume ? onResume : onRunAgain}
+							disabled={isRelaunching}
+						>
+							{canResume ? <Trans>Resume</Trans> : <Trans>Run again</Trans>}
+						</Button>
+					)}
 				</>
 			}
 			sideTitle={<Trans>Properties</Trans>}
@@ -108,6 +147,7 @@ export function RunRecordView({
 			{run.progress?.samples.length ? (
 				<div className="mt-4">
 					<RunProgressChart
+						live={isActive}
 						series={[{ name: run.spec.name, samples: run.progress.samples }]}
 					/>
 				</div>
@@ -118,10 +158,13 @@ export function RunRecordView({
 					className="mt-6 max-w-none"
 				>
 					<dl className="grid grid-cols-[repeat(auto-fit,minmax(min(100%,9rem),1fr))] gap-3">
-						{metrics.map(([key, value]) => (
+						{metrics.map(([key, value], index) => (
 							<div
 								key={key}
-								className="flex min-w-0 flex-col rounded-lg border border-border bg-card px-4 py-3.5"
+								className="flex min-w-0 flex-col rounded-lg border border-border bg-card px-4 py-3.5 motion-safe:animate-in motion-safe:fade-in-0 motion-safe:slide-in-from-bottom-1 motion-safe:fill-mode-both motion-safe:duration-300"
+								style={{
+									animationDelay: `${Math.min(index, 7) * 40}ms`,
+								}}
 							>
 								<dt
 									className="truncate text-muted-foreground text-xs"
@@ -129,8 +172,11 @@ export function RunRecordView({
 								>
 									{metricLabel(key)}
 								</dt>
-								<dd className="mt-1 font-medium text-2xl tabular-nums leading-tight">
-									{formatNumber(value, { maximumSignificantDigits: 4 })}
+								<dd
+									className="mt-1 truncate font-medium text-2xl tabular-nums leading-tight"
+									title={formatNumber(value)}
+								>
+									{formatNumber(value, metricFormat(value))}
 								</dd>
 								{key === headline?.key && (
 									<dd>
@@ -155,7 +201,7 @@ export function RunRecordView({
 						{run.artifacts.checkpoints.map((name) => (
 							<li
 								key={name}
-								className="flex min-w-0 flex-wrap items-center gap-2.5 px-3.5 py-2 text-sm"
+								className="flex min-w-0 flex-wrap items-center gap-2.5 px-3.5 py-2 text-sm motion-safe:animate-in motion-safe:fade-in-0 motion-safe:duration-300"
 							>
 								<LuPackage className="size-3.5 shrink-0 text-muted-foreground" />
 								<span className="min-w-0 flex-1 cursor-text select-text truncate text-sm">
@@ -189,38 +235,31 @@ export function RunRecordView({
 									</div>
 								)}
 								<span className="ml-auto shrink-0 text-muted-foreground text-xs">
-									{checkpoints.get(name)?.sizeBytes != null
-										? formatNumber(checkpoints.get(name)?.sizeBytes ?? 0, {
-												style: "unit",
-												unit: "byte",
-												unitDisplay: "short",
-											})
-										: null}
+									{formatSize(checkpoints.get(name)?.sizeBytes)}
 								</span>
 							</li>
 						))}
 					</ul>
 				</RecordSection>
 			)}
-			<details
+			<AnvilDisclosure
+				label={<Trans>Output</Trans>}
+				defaultOpen={run.status === "failed" || isActive}
 				className="mt-5 rounded-xl border border-border bg-card px-4 py-3"
-				open={run.status === "failed" || canCancel}
+				triggerClassName="w-full font-medium text-sm"
 			>
-				<summary className="cursor-pointer font-medium text-sm">
-					<Trans>Output</Trans>
-				</summary>
 				<div className="pt-3">
-					<details className="mb-3 text-muted-foreground text-xs">
-						<summary className="w-fit cursor-pointer rounded-sm hover:text-foreground">
-							<Trans>Command</Trans>
-						</summary>
+					<AnvilDisclosure
+						label={<Trans>Command</Trans>}
+						className="mb-3 text-muted-foreground text-xs"
+					>
 						<p className="mt-2 select-text whitespace-pre-wrap break-words font-mono">
 							{command}
 						</p>
-					</details>
+					</AnvilDisclosure>
 					<RunOutput logTail={run.logTail} logTruncated={run.logTruncated} />
 				</div>
-			</details>
+			</AnvilDisclosure>
 		</RecordLayout>
 	);
 }

@@ -28,7 +28,7 @@ export function AnvilRunRowView({
 			type="button"
 			onClick={onExpand}
 			aria-expanded={false}
-			className="@container w-full min-w-0 rounded-lg border border-border bg-card px-3.5 py-2.5 text-left hover:bg-fill-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/50"
+			className="@container w-full min-w-0 rounded-lg border border-border bg-card px-3.5 py-2.5 text-left transition-colors hover:bg-fill-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/50"
 		>
 			<span className="flex min-w-0 items-center gap-3 text-sm">
 				<span className="min-w-0 flex-1 truncate font-medium">

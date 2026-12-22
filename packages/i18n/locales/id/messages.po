@@ -3126,8 +3126,8 @@ msgstr "Anvil menghentikan proses ini karena tidak ada kemajuan."
 msgid "Anvil stopped this run because its experiment ran out of time."
 msgstr "Anvil menghentikan proses ini karena waktu eksperimennya habis."
 
-msgid "Anvil stopped this run because its loss was no longer a number."
-msgstr "Anvil menghentikan proses ini karena nilai loss bukan lagi angka."
+msgid "Anvil stopped this run because its loss grew too much or was no longer a number."
+msgstr "Anvil menghentikan proses ini karena nilai loss naik terlalu tinggi atau bukan lagi angka."
 
 msgid "Anvil stopped this run because the disk was almost full."
 msgstr "Anvil menghentikan proses ini karena disk hampir penuh."
@@ -21321,6 +21321,10 @@ msgstr "Dimulai setelah {waitingFor}"
 
 msgid "Starts at {label} when it next wakes"
 msgstr "Akan dimulai sebagai {label} saat aktif kembali"
+
+#. placeholder {0}: formatNumber(neededDiskSpace, { style: "unit", unit: "gigabyte", maximumFractionDigits: 1, })
+msgid "Starts when {0} of disk space is free"
+msgstr "Dimulai saat ruang disk kosong mencapai {0}"
 
 msgid "Starts when this machine is free"
 msgstr "Dimulai saat mesin ini kosong"

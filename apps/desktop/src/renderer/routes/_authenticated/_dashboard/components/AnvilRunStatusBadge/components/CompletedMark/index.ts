@@ -1,0 +1,1 @@
+export { CompletedMark } from "./CompletedMark";

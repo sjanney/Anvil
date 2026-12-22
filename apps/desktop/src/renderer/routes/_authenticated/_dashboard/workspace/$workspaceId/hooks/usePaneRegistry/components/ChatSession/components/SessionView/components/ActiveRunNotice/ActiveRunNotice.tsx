@@ -22,7 +22,7 @@ export function ActiveRunNotice({ runId }: { runId: string }) {
 	if (!run) return null;
 	const live = latestSample(run.progress?.samples);
 	return (
-		<div className="@container flex min-w-0 items-center gap-3 py-1.5 pr-2 pl-3 font-sans text-[13px]">
+		<div className="@container flex min-w-0 items-center gap-3 py-1.5 pr-2 pl-3 font-sans text-[13px] motion-safe:animate-in motion-safe:fade-in-0 motion-safe:slide-in-from-bottom-1 motion-safe:duration-200">
 			<AnvilRunStatusBadge status={run.status} className="shrink-0" />
 			<span className="min-w-0 flex-1 truncate font-medium">
 				{run.spec.name}

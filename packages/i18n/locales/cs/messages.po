@@ -3126,8 +3126,8 @@ msgstr "Anvil zastavil tento běh, protože nepostupoval."
 msgid "Anvil stopped this run because its experiment ran out of time."
 msgstr "Anvil zastavil tento běh, protože vypršel čas experimentu."
 
-msgid "Anvil stopped this run because its loss was no longer a number."
-msgstr "Anvil zastavil tento běh, protože ztráta přestala být číslem."
+msgid "Anvil stopped this run because its loss grew too much or was no longer a number."
+msgstr "Anvil zastavil tento běh, protože ztráta příliš vzrostla nebo přestala být číslem."
 
 msgid "Anvil stopped this run because the disk was almost full."
 msgstr "Anvil zastavil tento běh, protože disk byl téměř plný."
@@ -21321,6 +21321,10 @@ msgstr "Spustí se po {waitingFor}"
 
 msgid "Starts at {label} when it next wakes"
 msgstr "Při příštím probuzení se spustí ve velikosti {label}"
+
+#. placeholder {0}: formatNumber(neededDiskSpace, { style: "unit", unit: "gigabyte", maximumFractionDigits: 1, })
+msgid "Starts when {0} of disk space is free"
+msgstr "Spustí se, až bude na disku {0} volného místa"
 
 msgid "Starts when this machine is free"
 msgstr "Spustí se, až bude tento počítač volný"

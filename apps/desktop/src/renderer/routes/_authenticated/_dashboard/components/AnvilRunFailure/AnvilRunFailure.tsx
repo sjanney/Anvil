@@ -22,7 +22,8 @@ export function AnvilRunFailure({
 					<Trans>Anvil stopped this run because it made no progress.</Trans>
 				) : stopReason === "diverged" ? (
 					<Trans>
-						Anvil stopped this run because its loss was no longer a number.
+						Anvil stopped this run because its loss grew too much or was no
+						longer a number.
 					</Trans>
 				) : stopReason === "disk_low" ? (
 					<Trans>
