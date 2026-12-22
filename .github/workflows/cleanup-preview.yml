@@ -6,6 +6,8 @@ on:
 
 jobs:
   cleanup:
+    # ANVIL: Paradev only
+    if: github.repository == 'paradevai/paradev'
     name: Cleanup Preview Resources
     runs-on: ubuntu-latest
     timeout-minutes: 10

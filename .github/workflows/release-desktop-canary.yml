@@ -17,6 +17,8 @@ permissions:
 
 jobs:
   check-changes:
+    # ANVIL: Paradev only
+    if: github.repository == 'paradevai/paradev'
     name: Check for changes
     runs-on: ubuntu-latest
     timeout-minutes: 10
@@ -70,7 +72,8 @@ jobs:
 
   build:
     needs: check-changes
-    if: needs.check-changes.outputs.should_build == 'true'
+    # ANVIL: Paradev only
+    if: github.repository == 'paradevai/paradev' && (needs.check-changes.outputs.should_build == 'true')
     uses: ./.github/workflows/build-desktop.yml
     with:
       channel: canary
@@ -84,7 +87,8 @@ jobs:
   release:
     name: Update Canary Release
     needs: [check-changes, build]
-    if: needs.check-changes.outputs.should_build == 'true'
+    # ANVIL: Paradev only
+    if: github.repository == 'paradevai/paradev' && (needs.check-changes.outputs.should_build == 'true')
     runs-on: ubuntu-latest
     timeout-minutes: 10
 

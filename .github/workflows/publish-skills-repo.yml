@@ -23,6 +23,8 @@ permissions:
 
 jobs:
   publish:
+    # ANVIL: Paradev only
+    if: github.repository == 'paradevai/paradev'
     runs-on: ubuntu-latest
     timeout-minutes: 10
     steps:

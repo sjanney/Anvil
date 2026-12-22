@@ -21,6 +21,8 @@ env:
 
 jobs:
   create-database:
+    # ANVIL: Paradev only
+    if: github.repository == 'paradevai/paradev'
     name: Create Database (Neon)
     runs-on: ubuntu-latest
     timeout-minutes: 10
@@ -70,6 +72,8 @@ jobs:
           path: database-status.env
 
   deploy-database:
+    # ANVIL: Paradev only
+    if: github.repository == 'paradevai/paradev'
     name: Deploy Database (Neon)
     runs-on: ubuntu-latest
     timeout-minutes: 10
@@ -112,6 +116,8 @@ jobs:
           bun run src/verify-migrations-applied.ts
 
   deploy-api:
+    # ANVIL: Paradev only
+    if: github.repository == 'paradevai/paradev'
     name: Deploy API
     runs-on: blacksmith-4vcpu-ubuntu-2404
     timeout-minutes: 10
@@ -367,6 +373,8 @@ jobs:
           path: api-status.env
 
   deploy-web:
+    # ANVIL: Paradev only
+    if: github.repository == 'paradevai/paradev'
     name: Deploy Web
     runs-on: blacksmith-4vcpu-ubuntu-2404
     timeout-minutes: 10
@@ -512,6 +520,8 @@ jobs:
           path: web-status.env
 
   deploy-agents:
+    # ANVIL: Paradev only
+    if: github.repository == 'paradevai/paradev'
     name: Deploy Agents Web
     runs-on: blacksmith-4vcpu-ubuntu-2404
     timeout-minutes: 15
@@ -591,6 +601,8 @@ jobs:
           path: agents-status.env
 
   deploy-marketing:
+    # ANVIL: Paradev only
+    if: github.repository == 'paradevai/paradev'
     name: Deploy Marketing
     runs-on: blacksmith-4vcpu-ubuntu-2404
     timeout-minutes: 10
@@ -732,6 +744,8 @@ jobs:
           path: marketing-status.env
 
   deploy-docs:
+    # ANVIL: Paradev only
+    if: github.repository == 'paradevai/paradev'
     name: Deploy Docs
     runs-on: blacksmith-4vcpu-ubuntu-2404
     timeout-minutes: 10
@@ -829,7 +843,8 @@ jobs:
     name: Post Deployment Comment
     runs-on: ubuntu-latest
     timeout-minutes: 10
-    if: always()
+    # ANVIL: Paradev only
+    if: github.repository == 'paradevai/paradev' && (always())
     needs: [create-database, deploy-database, deploy-api, deploy-web, deploy-agents, deploy-marketing, deploy-docs]
     permissions:
       contents: read

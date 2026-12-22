@@ -15,7 +15,8 @@ jobs:
     name: Triage Issue
     # Auto-runs on new issues; re-run by applying the `triage` label or via
     # manual dispatch.
-    if: github.event_name == 'workflow_dispatch' || github.event.action == 'opened' || github.event.label.name == 'triage'
+    # ANVIL: Paradev only
+    if: github.repository == 'paradevai/paradev' && (github.event_name == 'workflow_dispatch' || github.event.action == 'opened' || github.event.label.name == 'triage')
     runs-on: ubuntu-latest
     timeout-minutes: 25
     concurrency:
