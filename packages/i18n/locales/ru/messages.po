@@ -317,6 +317,10 @@ msgstr "{0, plural, one {# рабочая область в архиве} few {#
 msgid "{0, plural, one {# workspace} other {# workspaces}}"
 msgstr "{0, plural, one {# рабочая область} few {# рабочие области} many {# рабочих областей} other {# рабочей области}}"
 
+#. placeholder {0}: row.tokens
+msgid "{0, plural, one {About # token} other {About # tokens}}"
+msgstr "{0, plural, one {Около # токена} few {Около # токенов} many {Около # токенов} other {Около # токена}}"
+
 #. placeholder {0}: targets.length
 msgid "{0, plural, one {Archived # automation} other {Archived # automations}}"
 msgstr "{0, plural, one {# автоматизация архивирована} few {# автоматизации архивированы} many {# автоматизаций архивировано} other {# автоматизации архивировано}}"
@@ -375,6 +379,10 @@ msgstr "{0, plural, one {Diff обрезан — ещё # строка на хо
 msgid "{0, plural, one {Failed to close # port} other {Failed to close # ports}}"
 msgstr "{0, plural, one {Не удалось закрыть # порт} few {Не удалось закрыть # порта} many {Не удалось закрыть # портов} other {Не удалось закрыть # порта}}"
 
+#. placeholder {0}: runs.length
+msgid "{0, plural, one {From # recorded run} other {From # recorded runs}}"
+msgstr "{0, plural, one {По # записанному запуску} few {По # записанным запускам} many {По # записанным запускам} other {По # записанного запуска}}"
+
 #. placeholder {0}: pendingGroupDelete?.ids.length ?? 0
 msgid "{0, plural, one {Its # automation moves to No group. The automation itself is kept.} other {Its # automations move to No group. The automations themselves are kept.}}"
 msgstr "{0, plural, one {Её # автоматизация перейдёт в «Без группы». Сама автоматизация сохранится.} few {Её # автоматизации перейдут в «Без группы». Сами автоматизации сохранятся.} many {Её # автоматизаций перейдут в «Без группы». Сами автоматизации сохранятся.} other {Её # автоматизации перейдут в «Без группы». Сами автоматизации сохранятся.}}"
@@ -420,6 +428,10 @@ msgstr "{0, plural, one {Запустить # рабочую область} few
 #. placeholder {0}: lines.length - MAX_VISIBLE_LINES
 msgid "{0, plural, one {Show # more line} other {Show # more lines}}"
 msgstr "{0, plural, one {Показать ещё # строку} few {Показать ещё # строки} many {Показать ещё # строк} other {Показать ещё # строки}}"
+
+#. placeholder {0}: planned.length
+msgid "{0, plural, one {Start # run} other {Start # runs}}"
+msgstr "{0, plural, one {Начать # запуск} few {Начать # запуска} many {Начать # запусков} other {Начать # запуска}}"
 
 #. placeholder {0}: move.chats.total - move.chats.ready
 msgid "{0, plural, one {This workspace moved. Its # chat stayed here.} other {This workspace moved. Its # chats stayed here.}}"
@@ -491,6 +503,10 @@ msgstr "{0} позади вас"
 #. placeholder {0}: workspace.name
 msgid "{0} branch"
 msgstr "ветвь {0}"
+
+#. placeholder {0}: metricLabel(metric)
+msgid "{0} by seed"
+msgstr "{0} по сидам"
 
 #. placeholder {0}: formatCompactNumber(member.usage.byAgent[key] ?? 0)
 msgid "{0} calls"
@@ -608,10 +624,21 @@ msgstr "{0} из {1} проверок с ошибкой"
 msgid "{0} of {1} checks running"
 msgstr "{0} из {1} проверок выполняется"
 
+#. placeholder {0}: formatNumber(long)
+#. placeholder {1}: formatNumber(total)
+#. placeholder {2}: formatNumber(cutoff)
+msgid "{0} of {1} examples are longer than {2} tokens."
+msgstr "Длиннее {2} токенов: {0} из {1} примеров."
+
 #. placeholder {0}: gb(resources.memoryUsedMb)
 #. placeholder {1}: gb(resources.memoryLimitMb)
 msgid "{0} of {1} GB"
 msgstr "{0} из {1} ГБ"
+
+#. placeholder {0}: formatNumber(done)
+#. placeholder {1}: formatNumber(runs.length)
+msgid "{0} of {1} runs completed"
+msgstr "Завершено запусков: {0} из {1}"
 
 #. placeholder {0}: issues.length
 msgid "{0} of {totalCount}"
@@ -700,6 +727,17 @@ msgstr "{0} побеждает за {1} ходов"
 #. placeholder {1}: result.events.length
 msgid "{0} wins on damage after {1} turns"
 msgstr "{0} побеждает по урону после {1} ходов"
+
+#. placeholder {0}: formatNumber(first + 1)
+#. placeholder {1}: formatNumber(first + rows.length)
+#. placeholder {2}: formatNumber(matched)
+msgid "{0}–{1} of {2}"
+msgstr "{0}–{1} из {2}"
+
+#. placeholder {0}: formatNumber(bin.from)
+#. placeholder {1}: formatNumber(bin.to)
+msgid "{0}–{1} tokens"
+msgstr "{0}–{1} токенов"
 
 #. placeholder {0}: check.name
 #. placeholder {1}: took ? `, ${took}` : ""
@@ -1643,6 +1681,9 @@ msgstr "{restarted, plural, one {Перезапущен # агент.} few {Пе
 msgid "{restoredCount, plural, one {Undid the changes to # file.} other {Undid the changes to # files.}}"
 msgstr "{restoredCount, plural, one {Изменения в # файле отменены.} few {Изменения в # файлах отменены.} many {Изменения в # файлах отменены.} other {Изменения в # файла отменены.}}"
 
+msgid "{runCount, plural, one {From # recorded run} other {From # recorded runs}}"
+msgstr "{runCount, plural, one {По # записанному запуску} few {По # записанным запускам} many {По # записанным запускам} other {По # записанного запуска}}"
+
 msgid "{runningCount, plural, one {Restart # running agent} other {Restart # running agents}}"
 msgstr "{runningCount, plural, one {Перезапустить # работающего агента} few {Перезапустить # работающих агента} many {Перезапустить # работающих агентов} other {Перезапустить # работающего агента}}"
 
@@ -1724,6 +1765,9 @@ msgstr "{toolName} прерван"
 
 msgid "{tools} aren't set up yet. You can set them up later in Settings."
 msgstr "{tools} ещё не настроены. Их можно настроить позже в Настройках."
+
+msgid "{total, plural, one {# example} other {# examples}}"
+msgstr "{total, plural, one {# пример} few {# примера} many {# примеров} other {# примера}}"
 
 msgid "{total, plural, one {The check passed} other {All # checks passed}}"
 msgstr "{total, plural, one {Проверка пройдена} few {Все # проверки пройдены} many {Все # проверок пройдены} other {Все # проверки пройдены}}"
@@ -2221,6 +2265,11 @@ msgstr "О нас"
 #. placeholder {0}: formatBytes(fit.fullTrainingBytes)
 msgid "about {0}"
 msgstr "около {0}"
+
+#. placeholder {0}: formatNumber(row.tokens)
+#. placeholder {1}: formatNumber(row.tokens - query.maxTokens)
+msgid "About {0} tokens. The last {1} are cut off."
+msgstr "Около {0} токенов. Последние {1} будут отрезаны."
 
 msgid "About {displayName}"
 msgstr "О программе {displayName}"
@@ -3054,6 +3103,9 @@ msgstr "Все сессии сохранены при обновлении."
 msgid "All sessions were closed and a fresh daemon is running."
 msgstr "Все сессии закрыты, работает новый демон."
 
+msgid "All steps"
+msgstr "Все шаги"
+
 msgid "All tasks"
 msgstr "Все задачи"
 
@@ -3671,6 +3723,17 @@ msgstr "Попросите участника добавить вас в это�
 msgid "Ask a model something, and compare your checkpoint with the model it came from."
 msgstr "Спросите модель о чём-нибудь и сравните свою контрольную точку с исходной моделью."
 
+#. placeholder {0}: formatNumber(selected.size)
+msgid "Ask about {0} selected"
+msgstr "Спросить о выбранных ({0})"
+
+#. placeholder {0}: formatNumber(step)
+msgid "Ask about step {0}"
+msgstr "Спросить о шаге {0}"
+
+msgid "Ask about this"
+msgstr "Спросить об этом"
+
 msgid "Ask agent"
 msgstr "Спросить агента"
 
@@ -4143,6 +4206,10 @@ msgstr "Лучший"
 msgid "Best before"
 msgstr "Лучший прежний"
 
+msgctxt "answer compared with before"
+msgid "Better"
+msgstr "Лучше"
+
 msgid "Better is"
 msgstr "Лучше, когда"
 
@@ -4151,6 +4218,11 @@ msgstr "Лучше всех прежних запусков"
 
 msgid "Better than every earlier run, but not proven yet"
 msgstr "Лучше всех прежних запусков, но пока не доказано"
+
+#. placeholder {0}: best.name
+#. placeholder {1}: other.name
+msgid "Better. Every {0} seed beat every {1} seed."
+msgstr "Лучше. Все сиды {0} превзошли все сиды {1}."
 
 msgid "Beyond: F5 is not a near-term claim"
 msgstr "Дальше: F5 — не заявка на ближайшее будущее"
@@ -4647,6 +4719,9 @@ msgstr "Нельзя отменить: снимки этого хода отсу
 msgid "Cancel"
 msgstr "Отмена"
 
+msgid "Cancel all"
+msgstr "Отменить все"
+
 msgid "Cancel download"
 msgstr "Отменить загрузку"
 
@@ -4825,6 +4900,9 @@ msgstr "Изменять настройки конфиденциальности
 
 msgid "Change-failure rate at or below the human-era baseline for two consecutive quarters."
 msgstr "Доля неудачных изменений на уровне человеческой эпохи или ниже два квартала подряд."
+
+msgid "Changed answers"
+msgstr "Изменившиеся ответы"
 
 msgctxt "Paradev tool"
 msgid "Changed environment config"
@@ -5832,6 +5910,10 @@ msgstr "сравнить"
 
 msgid "Compare"
 msgstr "Сравнение"
+
+#. placeholder {0}: best.name
+msgid "Compare {0} with"
+msgstr "Сравнить {0} с"
 
 msgid "Compare {fullName}"
 msgstr "Сравнить {fullName}"
@@ -8607,6 +8689,9 @@ msgstr "Готово — стиль чипа с рамкой, который и�
 msgid "Done (isShimmering=false)"
 msgstr "Готово (isShimmering=false)"
 
+msgid "Done in about"
+msgstr "Готово примерно через"
+
 msgid "Download"
 msgstr "Скачать"
 
@@ -9039,6 +9124,9 @@ msgstr "Эмодзи"
 msgid "Empty"
 msgstr "Пусто"
 
+msgid "Empty answer"
+msgstr "Пустой ответ"
+
 msgid "Empty command"
 msgstr "Пустая команда"
 
@@ -9381,6 +9469,7 @@ msgstr "Развернуть рабочую область"
 msgid "Expected answer"
 msgstr "Ожидаемый ответ"
 
+#. placeholder {0}: answer.expected
 #. placeholder {0}: entry.expected
 msgid "Expected: {0}"
 msgstr "Ожидалось: {0}"
@@ -10171,6 +10260,9 @@ msgstr "Выяснить, почему завершился ошибкой мо�
 msgid "Find out why my last run failed…"
 msgstr "Выяснить, почему завершился ошибкой мой последний запуск…"
 
+msgid "Find similar training examples"
+msgstr "Найти похожие обучающие примеры"
+
 msgid "Find the cause, fix it and rerun"
 msgstr "Найди причину, исправь её и запусти снова"
 
@@ -10589,6 +10681,10 @@ msgstr "По снимкам worktree до и после этого хода. О�
 
 msgid "From snapshots of the worktree before and after this turn. Another chat worked here at the same time, so this list has only the files this chat edited with its file tools. Other changes are listed apart."
 msgstr "По снимкам worktree до и после этого хода. Одновременно здесь работал другой чат, поэтому в этом списке только файлы, которые этот чат изменил своими инструментами для файлов. Остальные изменения показаны отдельно."
+
+#. placeholder {0}: formatNumber(card.from_step)
+msgid "From step {0}"
+msgstr "С шага {0}"
 
 msgid "From your runs"
 msgstr "Из ваших запусков"
@@ -11165,6 +11261,9 @@ msgstr "Высокое потребление"
 msgid "Higher"
 msgstr "Выше"
 
+msgid "Higher is better."
+msgstr "Чем выше, тем лучше."
+
 msgid "history"
 msgstr "история"
 
@@ -11671,6 +11770,9 @@ msgstr "за этот период"
 
 msgid "In under a year, more than 145,000 developers across 180 countries have run {productName} and created over 1.85 million agent workspaces."
 msgstr "Меньше чем за год более 145 000 разработчиков из 180 стран запускали {productName} и создали более 1,85 млн рабочих областей агентов."
+
+msgid "In validation set"
+msgstr "Есть в валидационной выборке"
 
 msgid "In your next chat"
 msgstr "В следующем чате"
@@ -12594,6 +12696,12 @@ msgstr "Организация покинута"
 msgid "Left team"
 msgstr "Команда покинута"
 
+msgid "Length"
+msgstr "Длина"
+
+msgid "Lengths are estimates. The tokenizer of your model can count differently."
+msgstr "Длина указана приблизительно. Токенизатор вашей модели может считать иначе."
+
 msgid "Less"
 msgstr "Меньше"
 
@@ -13193,6 +13301,9 @@ msgstr "Подсказка только с сочетанием клавиш п�
 msgid "Long-running commands, such as a dev server. Each workspace opens the default one when it starts."
 msgstr "Долго работающие команды, например dev-сервер. Каждая рабочая область при запуске открывает терминал по умолчанию."
 
+msgid "Longest example in tokens"
+msgstr "Максимальная длина примера в токенах"
+
 msgid "Longest run (hours)"
 msgstr "Самый долгий запуск (часы)"
 
@@ -13232,6 +13343,9 @@ msgstr "Ниже"
 
 msgid "Lower {metric}"
 msgstr "Снизить {metric}"
+
+msgid "Lower is better."
+msgstr "Чем ниже, тем лучше."
 
 msgid "Machine resources"
 msgstr "Ресурсы машины"
@@ -13433,6 +13547,9 @@ msgstr "Команды сервера MCP"
 
 msgid "MCP servers"
 msgstr "Серверы MCP"
+
+msgid "Mean"
+msgstr "Среднее"
 
 msgid "Measured over the trailing 30 days"
 msgstr "Измерено за последние 30 дней"
@@ -14230,6 +14347,9 @@ msgstr "Новый раздел…"
 msgid "New seed"
 msgstr "Новый сид"
 
+msgid "New seeds each"
+msgstr "Новых сидов на каждый"
+
 msgid "New session"
 msgstr "Новая сессия"
 
@@ -14330,6 +14450,9 @@ msgstr "Следующая вкладка правой боковой панел
 msgid "Next run {0}"
 msgstr "Следующий запуск {0}"
 
+msgid "Next runs"
+msgstr "Следующие запуски"
+
 msgid "Next slide"
 msgstr "Следующий слайд"
 
@@ -14421,6 +14544,9 @@ msgstr "Агентов пока нет"
 
 msgid "No agents yet."
 msgstr "Агентов пока нет."
+
+msgid "No answers here."
+msgstr "Здесь нет ответов."
 
 msgid "No API keys yet."
 msgstr "Ключей API пока нет."
@@ -14592,6 +14718,9 @@ msgstr "Событий пока нет"
 msgid "No examples found. Use JSON lines with a prompt and an expected answer."
 msgstr "Примеры не найдены. Используйте строки JSON с промптом и ожидаемым ответом."
 
+msgid "No examples match."
+msgstr "Нет подходящих примеров."
+
 msgid "No experiments yet"
 msgstr "Экспериментов пока нет"
 
@@ -14612,6 +14741,9 @@ msgstr "Ни один файл не подходит по типу."
 
 msgid "No files match your search"
 msgstr "Нет файлов, соответствующих поиску"
+
+msgid "No finished run has a result to compare yet."
+msgstr "Пока нет завершённых запусков с результатами для сравнения."
 
 msgid "No fonts found."
 msgstr "Шрифты не найдены."
@@ -14853,6 +14985,9 @@ msgstr "Без префикса"
 
 msgid "No priority"
 msgstr "Без приоритета"
+
+msgid "No progress was recorded for these steps."
+msgstr "Для этих шагов прогресс не записан."
 
 msgid "No project"
 msgstr "Без проекта"
@@ -15226,6 +15361,9 @@ msgstr "Нет в этой версии"
 
 msgid "Not passed to workspaces"
 msgstr "Не передаётся в рабочие пространства"
+
+msgid "Not readable"
+msgstr "Не читается"
 
 msgid "Not receiving events yet: Microsoft Graph refused the notification subscriptions. Check the app's admin consent and protected API approval, then reconnect."
 msgstr "События пока не приходят: Microsoft Graph отклонил подписки на уведомления. Проверьте согласие администратора и одобрение защищённого API, затем переподключитесь."
@@ -15800,6 +15938,9 @@ msgstr "Открыть как панель комментариев"
 msgid "Open automation"
 msgstr "Открыть автоматизацию"
 
+msgid "Open beside the chat"
+msgstr "Открыть рядом с чатом"
+
 msgid "Open billing"
 msgstr "Открыть оплату"
 
@@ -15835,6 +15976,9 @@ msgstr "Открыть палитру команд"
 
 msgid "Open comment on GitHub"
 msgstr "Открыть комментарий на GitHub"
+
+msgid "Open comparison"
+msgstr "Открыть сравнение"
 
 msgid "Open DevTools"
 msgstr "Открыть DevTools"
@@ -16193,6 +16337,9 @@ msgstr "открыть задачу в рабочей области"
 
 msgid "Open the workspace in the app picked in the Open In menu (VS Code, Cursor, etc.)"
 msgstr "Открыть рабочую область в приложении, выбранном в меню «Открыть в» (VS Code, Cursor и др.)"
+
+msgid "Open this chat in a project to see its data."
+msgstr "Откройте этот чат в проекте, чтобы увидеть данные."
 
 msgid "Open this link?"
 msgstr "Открыть эту ссылку?"
@@ -18805,6 +18952,9 @@ msgstr "Повторное открытие…"
 msgid "reorder agents"
 msgstr "изменить порядок агентов"
 
+msgid "Repeat"
+msgstr "Повторить"
+
 msgid "Repeat exactly"
 msgstr "Повторить в точности"
 
@@ -18971,6 +19121,9 @@ msgstr "Сбросить к значению по умолчанию"
 
 msgid "Reset to defaults"
 msgstr "Сбросить к значениям по умолчанию"
+
+msgid "Reset to suggestion"
+msgstr "Вернуть предложенное"
 
 msgid "Reset worktree location"
 msgstr "Сбросить расположение worktree"
@@ -19243,6 +19396,9 @@ msgstr "Результат каждого сида: {list}"
 
 msgid "Results"
 msgstr "Результаты"
+
+msgid "Results by seed"
+msgstr "Результаты по сидам"
 
 msgid "Results by setup"
 msgstr "Результаты по конфигурациям"
@@ -19753,6 +19909,10 @@ msgstr "Запуски ждут, пока не освободится столь
 msgid "Runs while you sleep"
 msgstr "Работает, пока вы спите"
 
+msgctxt "answer compared with before"
+msgid "Same"
+msgstr "Без изменений"
+
 msgid "Same as Switch Workspace"
 msgstr "То же, что «Сменить рабочую область»"
 
@@ -20057,6 +20217,9 @@ msgstr "Поиск по документации..."
 msgid "Search environments..."
 msgstr "Поиск окружений..."
 
+msgid "Search examples"
+msgstr "Поиск примеров"
+
 msgid "Search failed"
 msgstr "Не удалось выполнить поиск"
 
@@ -20337,8 +20500,14 @@ msgid "seed {0}"
 msgstr "сид {0}"
 
 #. placeholder {0}: formatNumber(run.seed)
+#. placeholder {0}: formatNumber(run.spec.seed)
 msgid "Seed {0}"
 msgstr "Сид {0}"
+
+#. placeholder {0}: formatNumber(seed)
+#. placeholder {1}: number(value)
+msgid "Seed {0}: {1}"
+msgstr "Сид {0}: {1}"
 
 msgid "Seeds"
 msgstr "Сиды"
@@ -20464,6 +20633,9 @@ msgstr "Выберите диапазон..."
 msgid "Select repositories"
 msgstr "Выбрать репозитории"
 
+msgid "Select rows to ask"
+msgstr "Выберите строки для вопроса"
+
 msgid "Select run"
 msgstr "Выбрать запуск"
 
@@ -20484,6 +20656,9 @@ msgstr "Выберите не менее двух запусков на этом
 
 msgid "Select worktree location"
 msgstr "Выберите расположение worktree"
+
+msgid "Select: {label}"
+msgstr "Выбрать: {label}"
 
 msgid "Selected agent is not available on this host"
 msgstr "Выбранный агент недоступен на этом хосте"
@@ -20832,6 +21007,10 @@ msgstr "Завершённые"
 msgid "Setup"
 msgstr "Установка"
 
+msgctxt "training configuration"
+msgid "Setup"
+msgstr "Конфигурация"
+
 msgid "Setup scripts, once you convert conductor.json"
 msgstr "Скрипты установки, после конвертации conductor.json"
 
@@ -20998,6 +21177,9 @@ msgstr "Показать установщик Apple"
 msgid "Show archived"
 msgstr "Показать архивные"
 
+msgid "Show as table"
+msgstr "Показать таблицей"
+
 msgid "Show Borders"
 msgstr "Показывать границы"
 
@@ -21076,6 +21258,9 @@ msgstr "Показать строки перед изменением ниже"
 msgid "Show link menu"
 msgstr "Показать меню ссылки"
 
+msgid "Show long examples"
+msgstr "Показать длинные примеры"
+
 msgid "Show me the last 10 runs of my Linear triage automation"
 msgstr "Покажи последние 10 запусков моей автоматизации разбора Linear"
 
@@ -21141,6 +21326,9 @@ msgstr "Показать полезную нагрузку триггера"
 
 msgid "Show translation"
 msgstr "Показать перевод"
+
+msgid "Show what the agent wrote"
+msgstr "Показать, что написал агент"
 
 msgid "Show workspace activity"
 msgstr "Показать активность рабочего пространства"
@@ -22065,9 +22253,20 @@ msgstr "«Направить» отправляет сообщение в тек
 msgid "Steer the running turn; ⌘↩ to queue"
 msgstr "Направить текущий ход; ⌘↩ — в очередь"
 
+msgid "Step"
+msgstr "Шаг"
+
+#. placeholder {0}: formatNumber(step)
+msgid "step {0}"
+msgstr "шаг {0}"
+
 #. placeholder {0}: formatNumber(Number(payload[0]?.payload.step))
+#. placeholder {0}: formatNumber(step)
 msgid "Step {0}"
 msgstr "Шаг {0}"
+
+msgid "Steps"
+msgstr "Шаги"
 
 msgid "Steps 3 and 4 repeat until the page is right."
 msgstr "Шаги 3 и 4 повторяются, пока страница не станет как надо."
@@ -22974,6 +23173,9 @@ msgstr "Облачная рабочая область должна была з�
 msgid "The code cannot be compared"
 msgstr "Не удаётся сравнить код"
 
+msgid "The code changed after the earlier runs, so these results may not compare fairly."
+msgstr "Код изменился после предыдущих запусков, поэтому сравнение результатов может быть некорректным."
+
 msgid "The code changed too much to show here"
 msgstr "Код изменился слишком сильно, чтобы показать его здесь"
 
@@ -23494,8 +23696,14 @@ msgstr "В этих папках всё ещё есть ваши файлы, н�
 msgid "These ports are still in use"
 msgstr "Эти порты ещё используются"
 
+msgid "These runs are not on this machine."
+msgstr "Этих запусков нет на этом компьютере."
+
 msgid "These runs used different data, so their results may not compare fairly."
 msgstr "Эти запуски использовали разные данные, поэтому сравнение результатов может быть некорректным."
+
+msgid "These two runs have no answers to the same questions."
+msgstr "В этих двух запусках нет ответов на одинаковые вопросы."
 
 msgid "They run on the subscriptions and keys you already have."
 msgstr "Они работают на подписках и ключах, которые у вас уже есть."
@@ -24089,6 +24297,9 @@ msgstr "Время"
 msgid "Time to first workspace"
 msgstr "Время до первой рабочей области"
 
+msgid "Times come from the earlier runs"
+msgstr "Время рассчитано по предыдущим запускам"
+
 msgid "Tinted"
 msgstr "Тонированный"
 
@@ -24211,6 +24422,9 @@ msgstr "Использование токенов"
 msgid "Tokens"
 msgstr "Токены"
 
+msgid "Tokens (estimated)"
+msgstr "Токены (оценка)"
+
 msgid "Tokens are held by Paradev and attached to requests there. They are never written into your local agent config."
 msgstr "Токены хранятся в Paradev и добавляются к запросам на его стороне. Они никогда не записываются в локальную конфигурацию агента."
 
@@ -24249,6 +24463,9 @@ msgstr "Слишком большая для этой машины"
 
 msgid "Too large to expand"
 msgstr "Слишком большой, чтобы развернуть"
+
+msgid "Too long"
+msgstr "Слишком длинный"
 
 msgid "Too many dictations. Try again later."
 msgstr "Слишком много диктовок. Повторите попытку позже."
@@ -24328,6 +24545,9 @@ msgstr "Всего сессий агентов"
 msgid "Total automations"
 msgstr "Всего автоматизаций"
 
+msgid "Total compute time"
+msgstr "Общее время вычислений"
+
 msgid "Total cost"
 msgstr "Общая стоимость"
 
@@ -24378,6 +24598,9 @@ msgstr "Потери при обучении"
 
 msgid "Training minutes"
 msgstr "Минуты обучения"
+
+msgid "Training runs"
+msgstr "Запуски обучения"
 
 msgid "Training settings"
 msgstr "Настройки обучения"
@@ -24780,6 +25003,14 @@ msgstr "Не оплачен"
 
 msgid "Unpin"
 msgstr "Открепить"
+
+msgid "Unproven. Each setup needs 2 or more seeds to be sure."
+msgstr "Не доказано. Для уверенности каждой конфигурации нужно 2 или более сидов."
+
+#. placeholder {0}: best.name
+#. placeholder {1}: other.name
+msgid "Unproven. The results of {0} and {1} overlap."
+msgstr "Не доказано. Результаты {0} и {1} пересекаются."
 
 msgctxt "github release action"
 msgid "Unpublished"
@@ -26142,6 +26373,10 @@ msgstr "Worktree"
 
 msgid "Worktrees are removed from disk; workspaces on the project's checkout only close. Files in the checkout stay as they are."
 msgstr "Worktree удаляются с диска; рабочие области на checkout проекта только закрываются. Файлы в checkout останутся без изменений."
+
+msgctxt "answer compared with before"
+msgid "Worse"
+msgstr "Хуже"
 
 msgid "Would you like to reassign it?"
 msgstr "Переназначить?"

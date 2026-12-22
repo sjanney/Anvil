@@ -317,6 +317,10 @@ msgstr "{0, plural, one {# workspace archiviato} other {# workspace archiviati}}
 msgid "{0, plural, one {# workspace} other {# workspaces}}"
 msgstr "{0, plural, one {# workspace} other {# workspace}}"
 
+#. placeholder {0}: row.tokens
+msgid "{0, plural, one {About # token} other {About # tokens}}"
+msgstr "{0, plural, one {Circa # token} many {Circa # di token} other {Circa # token}}"
+
 #. placeholder {0}: targets.length
 msgid "{0, plural, one {Archived # automation} other {Archived # automations}}"
 msgstr "{0, plural, one {# automazione archiviata} other {# automazioni archiviate}}"
@@ -375,6 +379,10 @@ msgstr "{0, plural, one {Diff troncato — # riga in più sull'host} other {Diff
 msgid "{0, plural, one {Failed to close # port} other {Failed to close # ports}}"
 msgstr "{0, plural, one {Chiusura di # porta non riuscita} other {Chiusura di # porte non riuscita}}"
 
+#. placeholder {0}: runs.length
+msgid "{0, plural, one {From # recorded run} other {From # recorded runs}}"
+msgstr "{0, plural, one {Da # esecuzione registrata} many {Da # di esecuzioni registrate} other {Da # esecuzioni registrate}}"
+
 #. placeholder {0}: pendingGroupDelete?.ids.length ?? 0
 msgid "{0, plural, one {Its # automation moves to No group. The automation itself is kept.} other {Its # automations move to No group. The automations themselves are kept.}}"
 msgstr "{0, plural, one {La sua # automazione passa a «Nessun gruppo». L’automazione viene mantenuta.} other {Le sue # automazioni passano a «Nessun gruppo». Le automazioni vengono mantenute.}}"
@@ -420,6 +428,10 @@ msgstr "{0, plural, one {Esegui # workspace} other {Esegui # workspace}}"
 #. placeholder {0}: lines.length - MAX_VISIBLE_LINES
 msgid "{0, plural, one {Show # more line} other {Show # more lines}}"
 msgstr "{0, plural, one {Mostra # altra riga} other {Mostra altre # righe}}"
+
+#. placeholder {0}: planned.length
+msgid "{0, plural, one {Start # run} other {Start # runs}}"
+msgstr "{0, plural, one {Avvia # esecuzione} many {Avvia # di esecuzioni} other {Avvia # esecuzioni}}"
 
 #. placeholder {0}: move.chats.total - move.chats.ready
 msgid "{0, plural, one {This workspace moved. Its # chat stayed here.} other {This workspace moved. Its # chats stayed here.}}"
@@ -491,6 +503,10 @@ msgstr "{0} dietro di te"
 #. placeholder {0}: workspace.name
 msgid "{0} branch"
 msgstr "ramo di {0}"
+
+#. placeholder {0}: metricLabel(metric)
+msgid "{0} by seed"
+msgstr "{0} per seed"
 
 #. placeholder {0}: formatCompactNumber(member.usage.byAgent[key] ?? 0)
 msgid "{0} calls"
@@ -608,10 +624,21 @@ msgstr "{0} controlli su {1} falliti"
 msgid "{0} of {1} checks running"
 msgstr "{0} controlli su {1} in esecuzione"
 
+#. placeholder {0}: formatNumber(long)
+#. placeholder {1}: formatNumber(total)
+#. placeholder {2}: formatNumber(cutoff)
+msgid "{0} of {1} examples are longer than {2} tokens."
+msgstr "{0} esempi su {1} superano i {2} token."
+
 #. placeholder {0}: gb(resources.memoryUsedMb)
 #. placeholder {1}: gb(resources.memoryLimitMb)
 msgid "{0} of {1} GB"
 msgstr "{0} di {1} GB"
+
+#. placeholder {0}: formatNumber(done)
+#. placeholder {1}: formatNumber(runs.length)
+msgid "{0} of {1} runs completed"
+msgstr "{0} esecuzioni completate su {1}"
 
 #. placeholder {0}: issues.length
 msgid "{0} of {totalCount}"
@@ -700,6 +727,17 @@ msgstr "{0} vince in {1} turni"
 #. placeholder {1}: result.events.length
 msgid "{0} wins on damage after {1} turns"
 msgstr "{0} vince ai danni dopo {1} turni"
+
+#. placeholder {0}: formatNumber(first + 1)
+#. placeholder {1}: formatNumber(first + rows.length)
+#. placeholder {2}: formatNumber(matched)
+msgid "{0}–{1} of {2}"
+msgstr "{0}–{1} di {2}"
+
+#. placeholder {0}: formatNumber(bin.from)
+#. placeholder {1}: formatNumber(bin.to)
+msgid "{0}–{1} tokens"
+msgstr "{0}–{1} token"
 
 #. placeholder {0}: check.name
 #. placeholder {1}: took ? `, ${took}` : ""
@@ -1643,6 +1681,9 @@ msgstr "{restarted, plural, one {# agente riavviato.} other {# agenti riavviati.
 msgid "{restoredCount, plural, one {Undid the changes to # file.} other {Undid the changes to # files.}}"
 msgstr "{restoredCount, plural, one {Annullate le modifiche a # file.} other {Annullate le modifiche a # file.}}"
 
+msgid "{runCount, plural, one {From # recorded run} other {From # recorded runs}}"
+msgstr "{runCount, plural, one {Da # esecuzione registrata} many {Da # di esecuzioni registrate} other {Da # esecuzioni registrate}}"
+
 msgid "{runningCount, plural, one {Restart # running agent} other {Restart # running agents}}"
 msgstr "{runningCount, plural, one {Riavvia # agente in esecuzione} other {Riavvia # agenti in esecuzione}}"
 
@@ -1724,6 +1765,9 @@ msgstr "{toolName} interrotto"
 
 msgid "{tools} aren't set up yet. You can set them up later in Settings."
 msgstr "{tools} non sono ancora configurati. Puoi configurarli più tardi in Impostazioni."
+
+msgid "{total, plural, one {# example} other {# examples}}"
+msgstr "{total, plural, one {# esempio} many {# di esempi} other {# esempi}}"
 
 msgid "{total, plural, one {The check passed} other {All # checks passed}}"
 msgstr "{total, plural, one {Il controllo è passato} other {Tutti i # controlli sono passati}}"
@@ -2221,6 +2265,11 @@ msgstr "Chi siamo"
 #. placeholder {0}: formatBytes(fit.fullTrainingBytes)
 msgid "about {0}"
 msgstr "circa {0}"
+
+#. placeholder {0}: formatNumber(row.tokens)
+#. placeholder {1}: formatNumber(row.tokens - query.maxTokens)
+msgid "About {0} tokens. The last {1} are cut off."
+msgstr "Circa {0} token. Gli ultimi {1} vengono tagliati."
 
 msgid "About {displayName}"
 msgstr "Informazioni su {displayName}"
@@ -3054,6 +3103,9 @@ msgstr "Tutte le sessioni conservate durante l'aggiornamento."
 msgid "All sessions were closed and a fresh daemon is running."
 msgstr "Tutte le sessioni sono state chiuse ed è in esecuzione un daemon nuovo."
 
+msgid "All steps"
+msgstr "Tutti i passi"
+
 msgid "All tasks"
 msgstr "Tutti i task"
 
@@ -3671,6 +3723,17 @@ msgstr "Chiedi a un membro di aggiungerti a questo canale"
 msgid "Ask a model something, and compare your checkpoint with the model it came from."
 msgstr "Chiedi qualcosa a un modello e confronta il tuo checkpoint con il modello da cui proviene."
 
+#. placeholder {0}: formatNumber(selected.size)
+msgid "Ask about {0} selected"
+msgstr "Chiedi dei {0} selezionati"
+
+#. placeholder {0}: formatNumber(step)
+msgid "Ask about step {0}"
+msgstr "Chiedi del passo {0}"
+
+msgid "Ask about this"
+msgstr "Chiedi informazioni"
+
 msgid "Ask agent"
 msgstr "Chiedi all’agente"
 
@@ -4143,6 +4206,10 @@ msgstr "Migliore"
 msgid "Best before"
 msgstr "Migliore precedente"
 
+msgctxt "answer compared with before"
+msgid "Better"
+msgstr "Migliori"
+
 msgid "Better is"
 msgstr "È meglio"
 
@@ -4151,6 +4218,11 @@ msgstr "Migliore di ogni esecuzione precedente"
 
 msgid "Better than every earlier run, but not proven yet"
 msgstr "Migliore di ogni esecuzione precedente, ma non ancora dimostrato"
+
+#. placeholder {0}: best.name
+#. placeholder {1}: other.name
+msgid "Better. Every {0} seed beat every {1} seed."
+msgstr "Migliore. Ogni seed di {0} ha battuto ogni seed di {1}."
 
 msgid "Beyond: F5 is not a near-term claim"
 msgstr "Oltre: F5 non è una previsione a breve termine"
@@ -4647,6 +4719,9 @@ msgstr "Impossibile annullare: mancano gli snapshot di questo turno."
 msgid "Cancel"
 msgstr "Annulla"
 
+msgid "Cancel all"
+msgstr "Annulla tutte"
+
 msgid "Cancel download"
 msgstr "Annulla il download"
 
@@ -4825,6 +4900,9 @@ msgstr "Modificare le impostazioni relative alla privacy"
 
 msgid "Change-failure rate at or below the human-era baseline for two consecutive quarters."
 msgstr "Tasso di fallimento delle modifiche pari o inferiore alla linea di base dell'era umana per due trimestri consecutivi."
+
+msgid "Changed answers"
+msgstr "Risposte cambiate"
 
 msgctxt "Paradev tool"
 msgid "Changed environment config"
@@ -5832,6 +5910,10 @@ msgstr "confronta"
 
 msgid "Compare"
 msgstr "Confronta"
+
+#. placeholder {0}: best.name
+msgid "Compare {0} with"
+msgstr "Confronta {0} con"
 
 msgid "Compare {fullName}"
 msgstr "Confronta {fullName}"
@@ -8607,6 +8689,9 @@ msgstr "Fatto — lo stile chip con bordo usato dalla barra dei preset è ora il
 msgid "Done (isShimmering=false)"
 msgstr "Fatto (isShimmering=false)"
 
+msgid "Done in about"
+msgstr "Finito in circa"
+
 msgid "Download"
 msgstr "Download"
 
@@ -9039,6 +9124,9 @@ msgstr "Emoji"
 msgid "Empty"
 msgstr "Empty"
 
+msgid "Empty answer"
+msgstr "Risposta vuota"
+
 msgid "Empty command"
 msgstr "Comando vuoto"
 
@@ -9381,6 +9469,7 @@ msgstr "Espandi il workspace"
 msgid "Expected answer"
 msgstr "Risposta attesa"
 
+#. placeholder {0}: answer.expected
 #. placeholder {0}: entry.expected
 msgid "Expected: {0}"
 msgstr "Attesa: {0}"
@@ -10171,6 +10260,9 @@ msgstr "Scoprire perché la mia ultima esecuzione non è riuscita"
 msgid "Find out why my last run failed…"
 msgstr "Scoprire perché la mia ultima esecuzione non è riuscita…"
 
+msgid "Find similar training examples"
+msgstr "Trova esempi di addestramento simili"
+
 msgid "Find the cause, fix it and rerun"
 msgstr "Trova la causa, correggila e riesegui"
 
@@ -10589,6 +10681,10 @@ msgstr "Da snapshot del worktree prima e dopo questo turno. Un'altra chat ha lav
 
 msgid "From snapshots of the worktree before and after this turn. Another chat worked here at the same time, so this list has only the files this chat edited with its file tools. Other changes are listed apart."
 msgstr "Da snapshot del worktree prima e dopo questo turno. Un'altra chat ha lavorato qui nello stesso momento, quindi questo elenco contiene solo i file che questa chat ha modificato con i suoi strumenti per i file. Le altre modifiche sono elencate a parte."
+
+#. placeholder {0}: formatNumber(card.from_step)
+msgid "From step {0}"
+msgstr "Dal passo {0}"
 
 msgid "From your runs"
 msgstr "Dalle tue esecuzioni"
@@ -11165,6 +11261,9 @@ msgstr "Utilizzo alto"
 msgid "Higher"
 msgstr "Più alto"
 
+msgid "Higher is better."
+msgstr "Più alto è meglio."
+
 msgid "history"
 msgstr "cronologia"
 
@@ -11671,6 +11770,9 @@ msgstr "in questo periodo"
 
 msgid "In under a year, more than 145,000 developers across 180 countries have run {productName} and created over 1.85 million agent workspaces."
 msgstr "In meno di un anno, oltre 145.000 sviluppatori in 180 paesi hanno usato {productName} e creato più di 1,85 milioni di workspace di agenti."
+
+msgid "In validation set"
+msgstr "Nel set di validazione"
 
 msgid "In your next chat"
 msgstr "Nella tua prossima chat"
@@ -12594,6 +12696,12 @@ msgstr "Uscito dall'organizzazione"
 msgid "Left team"
 msgstr "Uscito dal team"
 
+msgid "Length"
+msgstr "Lunghezza"
+
+msgid "Lengths are estimates. The tokenizer of your model can count differently."
+msgstr "Le lunghezze sono stime. Il tokenizer del tuo modello può contare in modo diverso."
+
 msgid "Less"
 msgstr "Meno"
 
@@ -13193,6 +13301,9 @@ msgstr "Tooltip con sola scorciatoia su hover prolungato; il suo stile chip è o
 msgid "Long-running commands, such as a dev server. Each workspace opens the default one when it starts."
 msgstr "Comandi a lunga esecuzione, come un server di sviluppo. Ogni workspace apre il terminale predefinito all'avvio."
 
+msgid "Longest example in tokens"
+msgstr "Lunghezza massima di un esempio in token"
+
 msgid "Longest run (hours)"
 msgstr "Esecuzione più lunga (ore)"
 
@@ -13232,6 +13343,9 @@ msgstr "Più basso"
 
 msgid "Lower {metric}"
 msgstr "Riduci {metric}"
+
+msgid "Lower is better."
+msgstr "Più basso è meglio."
 
 msgid "Machine resources"
 msgstr "Risorse della macchina"
@@ -13433,6 +13547,9 @@ msgstr "Comandi del server MCP"
 
 msgid "MCP servers"
 msgstr "Server MCP"
+
+msgid "Mean"
+msgstr "Media"
 
 msgid "Measured over the trailing 30 days"
 msgstr "Misurato sugli ultimi 30 giorni"
@@ -14230,6 +14347,9 @@ msgstr "Nuova sezione…"
 msgid "New seed"
 msgstr "Nuovo seed"
 
+msgid "New seeds each"
+msgstr "Nuovi seed per ciascuna"
+
 msgid "New session"
 msgstr "Nuova sessione"
 
@@ -14330,6 +14450,9 @@ msgstr "Scheda successiva della barra laterale destra"
 msgid "Next run {0}"
 msgstr "Prossima esecuzione {0}"
 
+msgid "Next runs"
+msgstr "Prossime esecuzioni"
+
 msgid "Next slide"
 msgstr "Diapositiva successiva"
 
@@ -14421,6 +14544,9 @@ msgstr "Ancora nessun agente"
 
 msgid "No agents yet."
 msgstr "Ancora nessun agente."
+
+msgid "No answers here."
+msgstr "Nessuna risposta qui."
 
 msgid "No API keys yet."
 msgstr "Ancora nessuna chiave API."
@@ -14592,6 +14718,9 @@ msgstr "Ancora nessun evento"
 msgid "No examples found. Use JSON lines with a prompt and an expected answer."
 msgstr "Nessun esempio trovato. Usa righe JSON con un prompt e una risposta attesa."
 
+msgid "No examples match."
+msgstr "Nessun esempio corrisponde."
+
 msgid "No experiments yet"
 msgstr "Ancora nessun esperimento"
 
@@ -14612,6 +14741,9 @@ msgstr "Nessun file corrisponde ai tipi consentiti."
 
 msgid "No files match your search"
 msgstr "Nessun file corrisponde alla ricerca"
+
+msgid "No finished run has a result to compare yet."
+msgstr "Nessuna esecuzione completata ha ancora un risultato da confrontare."
 
 msgid "No fonts found."
 msgstr "Nessun font trovato."
@@ -14853,6 +14985,9 @@ msgstr "Nessun prefisso"
 
 msgid "No priority"
 msgstr "Nessuna priorità"
+
+msgid "No progress was recorded for these steps."
+msgstr "Nessun progresso registrato per questi passi."
 
 msgid "No project"
 msgstr "Nessun progetto"
@@ -15226,6 +15361,9 @@ msgstr "Non presente in questa versione"
 
 msgid "Not passed to workspaces"
 msgstr "Non passata ai workspace"
+
+msgid "Not readable"
+msgstr "Non leggibile"
 
 msgid "Not receiving events yet: Microsoft Graph refused the notification subscriptions. Check the app's admin consent and protected API approval, then reconnect."
 msgstr "Non stai ancora ricevendo eventi: Microsoft Graph ha rifiutato le sottoscrizioni alle notifiche. Controlla il consenso amministrativo dell'app e l'approvazione delle API protette, poi ricollegati."
@@ -15800,6 +15938,9 @@ msgstr "Apri come pannello dei commenti"
 msgid "Open automation"
 msgstr "Apri automazione"
 
+msgid "Open beside the chat"
+msgstr "Apri accanto alla chat"
+
 msgid "Open billing"
 msgstr "Apri fatturazione"
 
@@ -15835,6 +15976,9 @@ msgstr "Apri la palette dei comandi"
 
 msgid "Open comment on GitHub"
 msgstr "Apri il commento su GitHub"
+
+msgid "Open comparison"
+msgstr "Apri confronto"
 
 msgid "Open DevTools"
 msgstr "Apri i DevTools"
@@ -16193,6 +16337,9 @@ msgstr "aprire il task in un workspace"
 
 msgid "Open the workspace in the app picked in the Open In menu (VS Code, Cursor, etc.)"
 msgstr "Apri il workspace nell'app scelta nel menu \"Apri in\" (VS Code, Cursor, ecc.)"
+
+msgid "Open this chat in a project to see its data."
+msgstr "Apri questa chat in un progetto per vederne i dati."
 
 msgid "Open this link?"
 msgstr "Aprire questo link?"
@@ -18805,6 +18952,9 @@ msgstr "Riapertura…"
 msgid "reorder agents"
 msgstr "riordinare gli agenti"
 
+msgid "Repeat"
+msgstr "Ripeti"
+
 msgid "Repeat exactly"
 msgstr "Ripeti esattamente"
 
@@ -18971,6 +19121,9 @@ msgstr "Ripristina il valore predefinito"
 
 msgid "Reset to defaults"
 msgstr "Reimposta ai valori predefiniti"
+
+msgid "Reset to suggestion"
+msgstr "Ripristina il suggerimento"
 
 msgid "Reset worktree location"
 msgstr "Reimposta la posizione dei worktree"
@@ -19243,6 +19396,9 @@ msgstr "Risultato di ogni seed: {list}"
 
 msgid "Results"
 msgstr "Risultati"
+
+msgid "Results by seed"
+msgstr "Risultati per seed"
 
 msgid "Results by setup"
 msgstr "Risultati per configurazione"
@@ -19753,6 +19909,10 @@ msgstr "Le esecuzioni aspettano che ci sia questo spazio libero, così un checkp
 msgid "Runs while you sleep"
 msgstr "Lavora mentre dormi"
 
+msgctxt "answer compared with before"
+msgid "Same"
+msgstr "Uguali"
+
 msgid "Same as Switch Workspace"
 msgstr "Come “Cambia workspace”"
 
@@ -20057,6 +20217,9 @@ msgstr "Cerca nella documentazione..."
 msgid "Search environments..."
 msgstr "Cerca ambienti..."
 
+msgid "Search examples"
+msgstr "Cerca esempi"
+
 msgid "Search failed"
 msgstr "Ricerca non riuscita"
 
@@ -20337,8 +20500,14 @@ msgid "seed {0}"
 msgstr "seed {0}"
 
 #. placeholder {0}: formatNumber(run.seed)
+#. placeholder {0}: formatNumber(run.spec.seed)
 msgid "Seed {0}"
 msgstr "Seed {0}"
+
+#. placeholder {0}: formatNumber(seed)
+#. placeholder {1}: number(value)
+msgid "Seed {0}: {1}"
+msgstr "Seed {0}: {1}"
 
 msgid "Seeds"
 msgstr "Seed"
@@ -20464,6 +20633,9 @@ msgstr "Seleziona un intervallo..."
 msgid "Select repositories"
 msgstr "Seleziona repository"
 
+msgid "Select rows to ask"
+msgstr "Seleziona le righe su cui chiedere"
+
 msgid "Select run"
 msgstr "Seleziona esecuzione"
 
@@ -20484,6 +20656,9 @@ msgstr "Seleziona almeno due esecuzioni su questa macchina per confrontarle."
 
 msgid "Select worktree location"
 msgstr "Seleziona la posizione dei worktree"
+
+msgid "Select: {label}"
+msgstr "Seleziona: {label}"
 
 msgid "Selected agent is not available on this host"
 msgstr "L'agente selezionato non è disponibile su questo host"
@@ -20832,6 +21007,10 @@ msgstr "Concluse"
 msgid "Setup"
 msgstr "Setup"
 
+msgctxt "training configuration"
+msgid "Setup"
+msgstr "Configurazione"
+
 msgid "Setup scripts, once you convert conductor.json"
 msgstr "Script di setup, dopo aver convertito conductor.json"
 
@@ -20998,6 +21177,9 @@ msgstr "Mostra il programma di installazione di Apple"
 msgid "Show archived"
 msgstr "Mostra archiviati"
 
+msgid "Show as table"
+msgstr "Mostra come tabella"
+
 msgid "Show Borders"
 msgstr "Mostra bordi"
 
@@ -21076,6 +21258,9 @@ msgstr "Mostra le righe prima della modifica qui sotto"
 msgid "Show link menu"
 msgstr "Mostra menu del link"
 
+msgid "Show long examples"
+msgstr "Mostra esempi lunghi"
+
 msgid "Show me the last 10 runs of my Linear triage automation"
 msgstr "Mostrami le ultime 10 esecuzioni della mia automazione di triage su Linear"
 
@@ -21141,6 +21326,9 @@ msgstr "Mostra il payload che ha attivato questa esecuzione"
 
 msgid "Show translation"
 msgstr "Mostra la traduzione"
+
+msgid "Show what the agent wrote"
+msgstr "Mostra cosa ha scritto l’agente"
 
 msgid "Show workspace activity"
 msgstr "Mostra attività del workspace"
@@ -22065,9 +22253,20 @@ msgstr "«Indirizza» manda il messaggio nel turno in corso. «Metti in coda» l
 msgid "Steer the running turn; ⌘↩ to queue"
 msgstr "Indirizza il turno in corso; ⌘↩ per mettere in coda"
 
+msgid "Step"
+msgstr "Passo"
+
+#. placeholder {0}: formatNumber(step)
+msgid "step {0}"
+msgstr "passo {0}"
+
 #. placeholder {0}: formatNumber(Number(payload[0]?.payload.step))
+#. placeholder {0}: formatNumber(step)
 msgid "Step {0}"
 msgstr "Passo {0}"
+
+msgid "Steps"
+msgstr "Passi"
 
 msgid "Steps 3 and 4 repeat until the page is right."
 msgstr "I passaggi 3 e 4 si ripetono finché la pagina non è giusta."
@@ -22974,6 +23173,9 @@ msgstr "Il workspace cloud avrebbe dovuto avviarsi, ma non ha risposto in tempo.
 msgid "The code cannot be compared"
 msgstr "Impossibile confrontare il codice"
 
+msgid "The code changed after the earlier runs, so these results may not compare fairly."
+msgstr "Il codice è cambiato dopo le esecuzioni precedenti, quindi questi risultati potrebbero non essere confrontabili."
+
 msgid "The code changed too much to show here"
 msgstr "Il codice è cambiato troppo per essere mostrato qui"
 
@@ -23494,8 +23696,14 @@ msgstr "Queste cartelle contengono ancora i tuoi file, ma non sono state trasfer
 msgid "These ports are still in use"
 msgstr "Queste porte sono ancora in uso"
 
+msgid "These runs are not on this machine."
+msgstr "Queste esecuzioni non sono su questo computer."
+
 msgid "These runs used different data, so their results may not compare fairly."
 msgstr "Queste esecuzioni hanno usato dati diversi, quindi i risultati potrebbero non essere confrontabili."
+
+msgid "These two runs have no answers to the same questions."
+msgstr "Queste due esecuzioni non hanno risposte alle stesse domande."
 
 msgid "They run on the subscriptions and keys you already have."
 msgstr "Funzionano con gli abbonamenti e le chiavi che hai già."
@@ -24089,6 +24297,9 @@ msgstr "Tempo"
 msgid "Time to first workspace"
 msgstr "Tempo al primo workspace"
 
+msgid "Times come from the earlier runs"
+msgstr "I tempi derivano dalle esecuzioni precedenti"
+
 msgid "Tinted"
 msgstr "Colorato"
 
@@ -24211,6 +24422,9 @@ msgstr "Utilizzo dei token"
 msgid "Tokens"
 msgstr "Token"
 
+msgid "Tokens (estimated)"
+msgstr "Token (stimati)"
+
 msgid "Tokens are held by Paradev and attached to requests there. They are never written into your local agent config."
 msgstr "I token sono conservati da Paradev e allegati alle richieste lì. Non vengono mai scritti nella configurazione locale del tuo agente."
 
@@ -24249,6 +24463,9 @@ msgstr "Troppo grande per questa macchina"
 
 msgid "Too large to expand"
 msgstr "Troppo grande da espandere"
+
+msgid "Too long"
+msgstr "Troppo lungo"
 
 msgid "Too many dictations. Try again later."
 msgstr "Troppe dettature. Riprova più tardi."
@@ -24328,6 +24545,9 @@ msgstr "Sessioni di agente totali"
 msgid "Total automations"
 msgstr "Automazioni totali"
 
+msgid "Total compute time"
+msgstr "Tempo di calcolo totale"
+
 msgid "Total cost"
 msgstr "Costo totale"
 
@@ -24378,6 +24598,9 @@ msgstr "Loss di addestramento"
 
 msgid "Training minutes"
 msgstr "Minuti di addestramento"
+
+msgid "Training runs"
+msgstr "Esecuzioni di addestramento"
 
 msgid "Training settings"
 msgstr "Impostazioni di addestramento"
@@ -24780,6 +25003,14 @@ msgstr "Non pagata"
 
 msgid "Unpin"
 msgstr "Rimuovi dai fissati"
+
+msgid "Unproven. Each setup needs 2 or more seeds to be sure."
+msgstr "Non dimostrato. Ogni configurazione richiede 2 o più seed per esserne certi."
+
+#. placeholder {0}: best.name
+#. placeholder {1}: other.name
+msgid "Unproven. The results of {0} and {1} overlap."
+msgstr "Non dimostrato. I risultati di {0} e {1} si sovrappongono."
 
 msgctxt "github release action"
 msgid "Unpublished"
@@ -26142,6 +26373,10 @@ msgstr "Worktree"
 
 msgid "Worktrees are removed from disk; workspaces on the project's checkout only close. Files in the checkout stay as they are."
 msgstr "I worktree vengono rimossi dal disco; i workspace sul checkout del progetto vengono solo chiusi. I file nel checkout restano invariati."
+
+msgctxt "answer compared with before"
+msgid "Worse"
+msgstr "Peggiori"
 
 msgid "Would you like to reassign it?"
 msgstr "Vuoi riassegnarla?"

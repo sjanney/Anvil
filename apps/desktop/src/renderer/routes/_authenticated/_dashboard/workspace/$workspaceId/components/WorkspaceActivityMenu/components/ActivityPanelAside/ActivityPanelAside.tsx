@@ -5,6 +5,7 @@ import { useCallback, useLayoutEffect, useState } from "react";
 import {
 	CENTERED_CONTENT_WIDTH_PX,
 	PANEL_CONTENT_GAP_PX,
+	PANEL_DOCKS,
 	PANEL_EDGE_GAP_PX,
 	PANEL_TOP_GAP_PX,
 	PANEL_WIDTH_PX,
@@ -27,7 +28,7 @@ export function ActivityPanelAside({ workspaceId }: { workspaceId: string }) {
 		(state) => state.clearAnchorNode,
 	);
 	const { hidden } = useActivityPanelVisibility(workspaceId);
-	const fits = hasRoom && isTabVisible;
+	const fits = PANEL_DOCKS && hasRoom && isTabVisible;
 	const shown = fits && !hidden;
 
 	useLayoutEffect(() => {

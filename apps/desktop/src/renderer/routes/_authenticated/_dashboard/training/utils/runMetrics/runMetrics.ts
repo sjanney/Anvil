@@ -79,6 +79,18 @@ export function metricFormat(
 	};
 }
 
+/** Keeps the last zeros, so values that stand beside each other line up. */
+export function alignedMetricFormat(
+	key: string,
+	value: number,
+): Intl.NumberFormatOptions {
+	const format = metricFormat(key, value);
+	return {
+		...format,
+		minimumSignificantDigits: format.maximumSignificantDigits,
+	};
+}
+
 export function defaultMetric(keys: readonly string[]): string | undefined {
 	return keys.includes("loss") ? "loss" : [...keys].sort()[0];
 }

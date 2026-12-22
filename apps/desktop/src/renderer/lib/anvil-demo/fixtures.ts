@@ -522,6 +522,70 @@ export const DEMO_ANSWERS = [
 	},
 ];
 
+/** The same tickets, answered by the model before training. */
+export const DEMO_BASE_ANSWERS = DEMO_ANSWERS.map((answer, index) => ({
+	...answer,
+	...[
+		{ answer: "team: billing", correct: false },
+		{ answer: "team: billing", correct: true },
+		{ answer: "team: returns", correct: true },
+	][index],
+}));
+
+const demoExample = (
+	index: number,
+	question: string,
+	answer: string,
+	issues: ("duplicate" | "empty" | "validation" | "unreadable")[] = [],
+) => ({
+	index,
+	issues,
+	tokens: Math.ceil((question.length + answer.length) / 4),
+	turns: [
+		{ role: "user", content: question },
+		{ role: "assistant", content: answer },
+	],
+});
+
+const DEMO_EXAMPLES = [
+	demoExample(0, "Where is my refund for the returned shoes?", "team: billing"),
+	demoExample(
+		1,
+		"I returned a jacket. When do I get my refund?",
+		"team: billing",
+		["validation"],
+	),
+	demoExample(2, "The parcel I sent back is lost.", "team: returns"),
+	demoExample(3, "I cannot sign in on my new phone.", "team: login", [
+		"duplicate",
+	]),
+	demoExample(4, "I cannot sign in on my new phone.", "team: login", [
+		"duplicate",
+	]),
+	demoExample(5, "The code for my account does not arrive.", "", ["empty"]),
+	demoExample(
+		6,
+		"Please send the invoice for November again.",
+		"team: billing",
+	),
+	demoExample(7, "The label for my return does not print.", "team: returns"),
+];
+
+export const DEMO_DATASET = {
+	total: DEMO_EXAMPLES.length,
+	counts: { duplicate: 2, empty: 1, validation: 1, unreadable: 0 },
+	lengths: [...new Set(DEMO_EXAMPLES.map(({ tokens }) => tokens))]
+		.sort((a, b) => a - b)
+		.map((tokens) => [
+			tokens,
+			DEMO_EXAMPLES.filter((example) => example.tokens === tokens).length,
+		]),
+	rows: DEMO_EXAMPLES,
+};
+
+const demoCard = (card: Record<string, unknown>) =>
+	`\n\n\`\`\`anvil-card\n${JSON.stringify(card, null, 2)}\n\`\`\``;
+
 export const DEMO_TURNS = [
 	{
 		prompt:
@@ -534,7 +598,13 @@ export const DEMO_TURNS = [
 		prompt:
 			"Use the same test prompts, concurrency, and token budget across ranks 8, 16, and 32. I want the smallest configuration that meets the target.",
 		reply:
-			"**Rank 16** is the best fit so far. It finished in 24 minutes with 0.64 validation loss. The serve-throughput benchmark measured **104 tokens/s** and **182 ms p95** at **10.6 GiB**. Rank 8 trained faster but regressed on account recovery. Rank 32 added 11 minutes of training and gave no measurable quality gain.",
+			"**Rank 16** is the best fit so far. It finished in 24 minutes with 0.64 validation loss. The serve-throughput benchmark measured **104 tokens/s** and **182 ms p95** at **10.6 GiB**. Rank 8 trained faster but regressed on account recovery. Rank 32 added 11 minutes of training and gave no measurable quality gain." +
+			demoCard({
+				card: "compare",
+				title: "Ranks 8, 16 and 32",
+				runs: ["rank-16", "rank-32", "rank-8"].map(demoRunId),
+				from_step: 240,
+			}),
 		runs: ["rank-16", "rank-8", "rank-32"],
 	},
 	{
@@ -548,7 +618,15 @@ export const DEMO_TURNS = [
 		prompt:
 			"Run the held-out answer check against the adapter, and keep the from-scratch experiment separate.",
 		reply:
-			"Exact match improved from **64% to 82%** on the same 100 reference answers. Returns fell by two examples, so those should stay in the manual review set. On the second GPU, the from-scratch TinyStories run is at **step 280** and its loss is trending down. The held-out prompt check is queued.",
+			"Exact match improved from **64% to 82%** on the same 100 reference answers. Returns fell by two examples, so those should stay in the manual review set. On the second GPU, the from-scratch TinyStories run is at **step 280** and its loss is trending down. The held-out prompt check is queued." +
+			demoCard({
+				card: "answers",
+				title: "Answers that changed",
+				run: demoRunId("adapter-eval"),
+				against: demoRunId("base-eval"),
+				show: "worse",
+				dataset: "data/support_train.jsonl",
+			}),
 		runs: ["adapter-eval", "stories-transformer", "stories-eval"],
 	},
 	{

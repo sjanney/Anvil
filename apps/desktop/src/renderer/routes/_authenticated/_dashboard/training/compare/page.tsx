@@ -1,16 +1,16 @@
 import { Trans } from "@lingui/react/macro";
-import { useQueries, useQuery } from "@tanstack/react-query";
+import { useQuery } from "@tanstack/react-query";
 import { createFileRoute, useNavigate } from "@tanstack/react-router";
 import { useNow } from "renderer/hooks/useNow";
 import { useAnvilHost } from "renderer/lib/anvil-demo/useAnvilHost";
 import { StateScreenShell } from "renderer/routes/_authenticated/_dashboard/components/StateScreenShell";
+import { useAnvilRuns } from "../../hooks/useAnvilRuns";
 import { RunAgentToggle } from "../components/RunAgentToggle";
 import { useRunAgent } from "../providers/RunAgentProvider";
 import { compareRunsPrompt } from "../utils/runPrompts";
 import { RunComparisonView } from "./components/RunComparisonView";
 
 const CLOCK_TICK_MS = 30_000;
-const ACTIVE_POLL_MS = 3000;
 
 export const Route = createFileRoute(
 	"/_authenticated/_dashboard/training/compare/",
@@ -28,38 +28,17 @@ function ComparePage() {
 	const { activeHostUrl, client } = useAnvilHost();
 	const agent = useRunAgent();
 	const now = useNow(CLOCK_TICK_MS);
-	const results = useQueries({
-		queries: runIds.map((id) => ({
-			queryKey: ["anvil-training", activeHostUrl, "run", id],
-			queryFn: () => (client ? client.anvilRuns.get.query({ id }) : null),
-			enabled: !!client,
-			retry: false,
-			refetchInterval: (query: {
-				state: { data?: { status: string } | null };
-			}) => {
-				const status = query.state.data?.status;
-				return status === "queued" ||
-					status === "running" ||
-					status === "canceling"
-					? ACTIVE_POLL_MS
-					: false;
-			},
-		})),
-	});
+	const { runs, isLoading } = useAnvilRuns(runIds);
 	const projects = useQuery({
 		queryKey: ["anvil-training", activeHostUrl, "projects"],
 		queryFn: () => client?.project.list.query() ?? Promise.resolve([]),
 		enabled: !!client,
 	});
-	const runs = results
-		.map((result) => result.data)
-		.filter((run) => run != null);
-	const settled = results.every((result) => !result.isPending);
 
 	if (runs.length < 2) {
 		return (
 			<StateScreenShell>
-				{settled && (
+				{!isLoading && (
 					<div className="flex h-full items-center justify-center text-muted-foreground text-sm">
 						<Trans>Select two or more runs on this machine to compare.</Trans>
 					</div>

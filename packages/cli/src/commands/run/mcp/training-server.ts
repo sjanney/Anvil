@@ -51,7 +51,13 @@ const reads = {
 export function createTrainingServer(
 	host: () => ReturnType<typeof localRunClient>,
 ) {
-	const server = new McpServer({ name: "anvil-training", version: "1.0.0" });
+	const server = new McpServer(
+		{ name: "anvil-training", version: "1.0.0" },
+		{
+			instructions:
+				"In an Anvil chat, show run curves, results by seed, a plan for the next runs, changed answers and dataset samples as interactive cards. Read the anvil-show-cards skill for the format.",
+		},
+	);
 
 	server.registerTool(
 		"run_launch",

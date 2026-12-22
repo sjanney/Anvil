@@ -308,6 +308,12 @@ export class TerminalAgentStore extends EventEmitter {
 		return this.chatByTerminal.get(terminalId);
 	}
 
+	getAgentOfChat(chatSessionId: string): TerminalAgentBinding | undefined {
+		return [...this.chatByTerminal.values()].find(
+			(chat) => chat.chatSessionId === chatSessionId,
+		);
+	}
+
 	getChatOrTerminalAgent(terminalId: string): TerminalAgentBinding | undefined {
 		return this.chatByTerminal.get(terminalId) ?? this.get(terminalId);
 	}

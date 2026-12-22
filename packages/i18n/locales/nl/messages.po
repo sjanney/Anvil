@@ -317,6 +317,10 @@ msgstr "{0, plural, one {# werkruimte gearchiveerd} other {# werkruimtes gearchi
 msgid "{0, plural, one {# workspace} other {# workspaces}}"
 msgstr "{0, plural, one {# werkruimte} other {# werkruimtes}}"
 
+#. placeholder {0}: row.tokens
+msgid "{0, plural, one {About # token} other {About # tokens}}"
+msgstr "{0, plural, one {Ongeveer # token} other {Ongeveer # tokens}}"
+
 #. placeholder {0}: targets.length
 msgid "{0, plural, one {Archived # automation} other {Archived # automations}}"
 msgstr "{0, plural, one {# automatisering gearchiveerd} other {# automatiseringen gearchiveerd}}"
@@ -375,6 +379,10 @@ msgstr "{0, plural, one {Diff afgekapt — # regel meer op de host} other {Diff 
 msgid "{0, plural, one {Failed to close # port} other {Failed to close # ports}}"
 msgstr "{0, plural, one {Sluiten van # poort mislukt} other {Sluiten van # poorten mislukt}}"
 
+#. placeholder {0}: runs.length
+msgid "{0, plural, one {From # recorded run} other {From # recorded runs}}"
+msgstr "{0, plural, one {Uit # vastgelegde run} other {Uit # vastgelegde runs}}"
+
 #. placeholder {0}: pendingGroupDelete?.ids.length ?? 0
 msgid "{0, plural, one {Its # automation moves to No group. The automation itself is kept.} other {Its # automations move to No group. The automations themselves are kept.}}"
 msgstr "{0, plural, one {De # automatisering gaat naar \"Geen groep\". De automatisering zelf blijft bestaan.} other {De # automatiseringen gaan naar \"Geen groep\". De automatiseringen zelf blijven bestaan.}}"
@@ -420,6 +428,10 @@ msgstr "{0, plural, one {# werkruimte uitvoeren} other {# werkruimtes uitvoeren}
 #. placeholder {0}: lines.length - MAX_VISIBLE_LINES
 msgid "{0, plural, one {Show # more line} other {Show # more lines}}"
 msgstr "{0, plural, one {# regel meer tonen} other {# regels meer tonen}}"
+
+#. placeholder {0}: planned.length
+msgid "{0, plural, one {Start # run} other {Start # runs}}"
+msgstr "{0, plural, one {# run starten} other {# runs starten}}"
 
 #. placeholder {0}: move.chats.total - move.chats.ready
 msgid "{0, plural, one {This workspace moved. Its # chat stayed here.} other {This workspace moved. Its # chats stayed here.}}"
@@ -491,6 +503,10 @@ msgstr "{0} achter je"
 #. placeholder {0}: workspace.name
 msgid "{0} branch"
 msgstr "{0} aftakking"
+
+#. placeholder {0}: metricLabel(metric)
+msgid "{0} by seed"
+msgstr "{0} per seed"
 
 #. placeholder {0}: formatCompactNumber(member.usage.byAgent[key] ?? 0)
 msgid "{0} calls"
@@ -608,10 +624,21 @@ msgstr "{0} van {1} checks mislukt"
 msgid "{0} of {1} checks running"
 msgstr "{0} van {1} checks bezig"
 
+#. placeholder {0}: formatNumber(long)
+#. placeholder {1}: formatNumber(total)
+#. placeholder {2}: formatNumber(cutoff)
+msgid "{0} of {1} examples are longer than {2} tokens."
+msgstr "{0} van {1} voorbeelden zijn langer dan {2} tokens."
+
 #. placeholder {0}: gb(resources.memoryUsedMb)
 #. placeholder {1}: gb(resources.memoryLimitMb)
 msgid "{0} of {1} GB"
 msgstr "{0} van {1} GB"
+
+#. placeholder {0}: formatNumber(done)
+#. placeholder {1}: formatNumber(runs.length)
+msgid "{0} of {1} runs completed"
+msgstr "{0} van {1} runs voltooid"
 
 #. placeholder {0}: issues.length
 msgid "{0} of {totalCount}"
@@ -700,6 +727,17 @@ msgstr "{0} wint in {1} beurten"
 #. placeholder {1}: result.events.length
 msgid "{0} wins on damage after {1} turns"
 msgstr "{0} wint op schade na {1} beurten"
+
+#. placeholder {0}: formatNumber(first + 1)
+#. placeholder {1}: formatNumber(first + rows.length)
+#. placeholder {2}: formatNumber(matched)
+msgid "{0}–{1} of {2}"
+msgstr "{0}–{1} van {2}"
+
+#. placeholder {0}: formatNumber(bin.from)
+#. placeholder {1}: formatNumber(bin.to)
+msgid "{0}–{1} tokens"
+msgstr "{0}–{1} tokens"
 
 #. placeholder {0}: check.name
 #. placeholder {1}: took ? `, ${took}` : ""
@@ -1643,6 +1681,9 @@ msgstr "{restarted, plural, one {# agent herstart.} other {# agents herstart.}}"
 msgid "{restoredCount, plural, one {Undid the changes to # file.} other {Undid the changes to # files.}}"
 msgstr "{restoredCount, plural, one {Wijzigingen in # bestand ongedaan gemaakt.} other {Wijzigingen in # bestanden ongedaan gemaakt.}}"
 
+msgid "{runCount, plural, one {From # recorded run} other {From # recorded runs}}"
+msgstr "{runCount, plural, one {Uit # vastgelegde run} other {Uit # vastgelegde runs}}"
+
 msgid "{runningCount, plural, one {Restart # running agent} other {Restart # running agents}}"
 msgstr "{runningCount, plural, one {# actieve agent herstarten} other {# actieve agents herstarten}}"
 
@@ -1724,6 +1765,9 @@ msgstr "{toolName} onderbroken"
 
 msgid "{tools} aren't set up yet. You can set them up later in Settings."
 msgstr "{tools} zijn nog niet ingesteld. Je kunt ze later instellen in Instellingen."
+
+msgid "{total, plural, one {# example} other {# examples}}"
+msgstr "{total, plural, one {# voorbeeld} other {# voorbeelden}}"
 
 msgid "{total, plural, one {The check passed} other {All # checks passed}}"
 msgstr "{total, plural, one {De check is geslaagd} other {Alle # checks geslaagd}}"
@@ -2221,6 +2265,11 @@ msgstr "Over ons"
 #. placeholder {0}: formatBytes(fit.fullTrainingBytes)
 msgid "about {0}"
 msgstr "ongeveer {0}"
+
+#. placeholder {0}: formatNumber(row.tokens)
+#. placeholder {1}: formatNumber(row.tokens - query.maxTokens)
+msgid "About {0} tokens. The last {1} are cut off."
+msgstr "Ongeveer {0} tokens. De laatste {1} worden afgekapt."
 
 msgid "About {displayName}"
 msgstr "Over {displayName}"
@@ -3054,6 +3103,9 @@ msgstr "Alle sessies zijn behouden bij de upgrade."
 msgid "All sessions were closed and a fresh daemon is running."
 msgstr "Alle sessies zijn gesloten en er draait een verse daemon."
 
+msgid "All steps"
+msgstr "Alle stappen"
+
 msgid "All tasks"
 msgstr "Alle taken"
 
@@ -3671,6 +3723,17 @@ msgstr "Vraag een lid om je aan dit kanaal toe te voegen"
 msgid "Ask a model something, and compare your checkpoint with the model it came from."
 msgstr "Vraag een model iets en vergelijk je checkpoint met het model waaruit het is ontstaan."
 
+#. placeholder {0}: formatNumber(selected.size)
+msgid "Ask about {0} selected"
+msgstr "Vraag over {0} geselecteerde"
+
+#. placeholder {0}: formatNumber(step)
+msgid "Ask about step {0}"
+msgstr "Vraag over stap {0}"
+
+msgid "Ask about this"
+msgstr "Vraag hierover"
+
 msgid "Ask agent"
 msgstr "Agent vragen"
 
@@ -4143,6 +4206,10 @@ msgstr "Beste"
 msgid "Best before"
 msgstr "Beste eerdere"
 
+msgctxt "answer compared with before"
+msgid "Better"
+msgstr "Beter"
+
 msgid "Better is"
 msgstr "Beter is"
 
@@ -4151,6 +4218,11 @@ msgstr "Beter dan elke eerdere run"
 
 msgid "Better than every earlier run, but not proven yet"
 msgstr "Beter dan elke eerdere run, maar nog niet bewezen"
+
+#. placeholder {0}: best.name
+#. placeholder {1}: other.name
+msgid "Better. Every {0} seed beat every {1} seed."
+msgstr "Beter. Elke seed van {0} versloeg elke seed van {1}."
 
 msgid "Beyond: F5 is not a near-term claim"
 msgstr "Verder: F5 is geen claim voor de korte termijn"
@@ -4647,6 +4719,9 @@ msgstr "Ongedaan maken kan niet: de snapshots van deze beurt ontbreken."
 msgid "Cancel"
 msgstr "Annuleren"
 
+msgid "Cancel all"
+msgstr "Alles annuleren"
+
 msgid "Cancel download"
 msgstr "Download annuleren"
 
@@ -4825,6 +4900,9 @@ msgstr "Je privacyinstellingen wijzigen"
 
 msgid "Change-failure rate at or below the human-era baseline for two consecutive quarters."
 msgstr "Het percentage mislukte wijzigingen ligt twee kwartalen op rij op of onder het niveau van het menselijke tijdperk."
+
+msgid "Changed answers"
+msgstr "Gewijzigde antwoorden"
 
 msgctxt "Paradev tool"
 msgid "Changed environment config"
@@ -5832,6 +5910,10 @@ msgstr "vergelijken"
 
 msgid "Compare"
 msgstr "Vergelijken"
+
+#. placeholder {0}: best.name
+msgid "Compare {0} with"
+msgstr "{0} vergelijken met"
 
 msgid "Compare {fullName}"
 msgstr "{fullName} vergelijken"
@@ -8607,6 +8689,9 @@ msgstr "Klaar — de omkaderde chipstijl van de presetsbalk is nu de standaard v
 msgid "Done (isShimmering=false)"
 msgstr "Klaar (isShimmering=false)"
 
+msgid "Done in about"
+msgstr "Klaar over ongeveer"
+
 msgid "Download"
 msgstr "Download"
 
@@ -9039,6 +9124,9 @@ msgstr "Emoji"
 msgid "Empty"
 msgstr "Leeg"
 
+msgid "Empty answer"
+msgstr "Leeg antwoord"
+
 msgid "Empty command"
 msgstr "Leeg commando"
 
@@ -9381,6 +9469,7 @@ msgstr "Werkruimte uitklappen"
 msgid "Expected answer"
 msgstr "Verwacht antwoord"
 
+#. placeholder {0}: answer.expected
 #. placeholder {0}: entry.expected
 msgid "Expected: {0}"
 msgstr "Verwacht: {0}"
@@ -10171,6 +10260,9 @@ msgstr "Uitzoeken waarom mijn laatste run mislukte"
 msgid "Find out why my last run failed…"
 msgstr "Uitzoeken waarom mijn laatste run mislukte…"
 
+msgid "Find similar training examples"
+msgstr "Vergelijkbare trainingsvoorbeelden zoeken"
+
 msgid "Find the cause, fix it and rerun"
 msgstr "Zoek de oorzaak, los die op en voer opnieuw uit"
 
@@ -10589,6 +10681,10 @@ msgstr "Uit snapshots van de worktree voor en na deze beurt. Een andere chat wer
 
 msgid "From snapshots of the worktree before and after this turn. Another chat worked here at the same time, so this list has only the files this chat edited with its file tools. Other changes are listed apart."
 msgstr "Uit snapshots van de worktree voor en na deze beurt. Een andere chat werkte hier tegelijk, dus deze lijst bevat alleen de bestanden die deze chat met zijn bestandstools heeft bewerkt. Andere wijzigingen staan apart."
+
+#. placeholder {0}: formatNumber(card.from_step)
+msgid "From step {0}"
+msgstr "Vanaf stap {0}"
 
 msgid "From your runs"
 msgstr "Uit je runs"
@@ -11165,6 +11261,9 @@ msgstr "Hoog gebruik"
 msgid "Higher"
 msgstr "Hoger"
 
+msgid "Higher is better."
+msgstr "Hoger is beter."
+
 msgid "history"
 msgstr "geschiedenis"
 
@@ -11671,6 +11770,9 @@ msgstr "in deze periode"
 
 msgid "In under a year, more than 145,000 developers across 180 countries have run {productName} and created over 1.85 million agent workspaces."
 msgstr "In minder dan een jaar hebben meer dan 145.000 ontwikkelaars in 180 landen {productName} gebruikt en meer dan 1,85 miljoen agent-werkruimtes aangemaakt."
+
+msgid "In validation set"
+msgstr "In validatieset"
 
 msgid "In your next chat"
 msgstr "In je volgende chat"
@@ -12594,6 +12696,12 @@ msgstr "Organisatie verlaten"
 msgid "Left team"
 msgstr "Team verlaten"
 
+msgid "Length"
+msgstr "Lengte"
+
+msgid "Lengths are estimates. The tokenizer of your model can count differently."
+msgstr "Lengtes zijn schattingen. De tokenizer van je model kan anders tellen."
+
 msgid "Less"
 msgstr "Minder"
 
@@ -13193,6 +13301,9 @@ msgstr "Tooltip met alleen de sneltoets bij lang hoveren; de chipstijl is nu de 
 msgid "Long-running commands, such as a dev server. Each workspace opens the default one when it starts."
 msgstr "Langlopende commando's, zoals een devserver. Elke werkruimte opent bij het starten de standaardterminal."
 
+msgid "Longest example in tokens"
+msgstr "Maximale lengte van een voorbeeld in tokens"
+
 msgid "Longest run (hours)"
 msgstr "Langste run (uren)"
 
@@ -13232,6 +13343,9 @@ msgstr "Lager"
 
 msgid "Lower {metric}"
 msgstr "{metric} verlagen"
+
+msgid "Lower is better."
+msgstr "Lager is beter."
 
 msgid "Machine resources"
 msgstr "Machineresources"
@@ -13433,6 +13547,9 @@ msgstr "MCP-servercommando's"
 
 msgid "MCP servers"
 msgstr "MCP-servers"
+
+msgid "Mean"
+msgstr "Gemiddelde"
 
 msgid "Measured over the trailing 30 days"
 msgstr "Gemeten over de laatste 30 dagen"
@@ -14230,6 +14347,9 @@ msgstr "Nieuwe sectie…"
 msgid "New seed"
 msgstr "Nieuwe seed"
 
+msgid "New seeds each"
+msgstr "Nieuwe seeds per run"
+
 msgid "New session"
 msgstr "Nieuwe sessie"
 
@@ -14330,6 +14450,9 @@ msgstr "Volgend tabblad in de rechterzijbalk"
 msgid "Next run {0}"
 msgstr "Volgende run {0}"
 
+msgid "Next runs"
+msgstr "Volgende runs"
+
 msgid "Next slide"
 msgstr "Volgende slide"
 
@@ -14421,6 +14544,9 @@ msgstr "Nog geen agents"
 
 msgid "No agents yet."
 msgstr "Nog geen agents."
+
+msgid "No answers here."
+msgstr "Hier zijn geen antwoorden."
 
 msgid "No API keys yet."
 msgstr "Nog geen API-sleutels."
@@ -14592,6 +14718,9 @@ msgstr "Nog geen gebeurtenissen"
 msgid "No examples found. Use JSON lines with a prompt and an expected answer."
 msgstr "Geen voorbeelden gevonden. Gebruik JSON-regels met een prompt en een verwacht antwoord."
 
+msgid "No examples match."
+msgstr "Geen voorbeelden gevonden."
+
 msgid "No experiments yet"
 msgstr "Nog geen experimenten"
 
@@ -14612,6 +14741,9 @@ msgstr "Geen bestanden komen overeen met de toegestane typen."
 
 msgid "No files match your search"
 msgstr "Geen bestanden komen overeen met je zoekopdracht"
+
+msgid "No finished run has a result to compare yet."
+msgstr "Er is nog geen voltooide run met een resultaat om te vergelijken."
 
 msgid "No fonts found."
 msgstr "Geen lettertypen gevonden."
@@ -14853,6 +14985,9 @@ msgstr "Geen prefix"
 
 msgid "No priority"
 msgstr "Geen prioriteit"
+
+msgid "No progress was recorded for these steps."
+msgstr "Voor deze stappen is geen voortgang vastgelegd."
 
 msgid "No project"
 msgstr "Geen project"
@@ -15226,6 +15361,9 @@ msgstr "Niet in deze versie"
 
 msgid "Not passed to workspaces"
 msgstr "Niet doorgegeven aan workspaces"
+
+msgid "Not readable"
+msgstr "Niet leesbaar"
 
 msgid "Not receiving events yet: Microsoft Graph refused the notification subscriptions. Check the app's admin consent and protected API approval, then reconnect."
 msgstr "Er komen nog geen gebeurtenissen binnen: Microsoft Graph heeft de meldingsabonnementen geweigerd. Controleer de beheerderstoestemming en de goedkeuring van de beveiligde API van de app, en verbind opnieuw."
@@ -15800,6 +15938,9 @@ msgstr "Openen als opmerkingenpaneel"
 msgid "Open automation"
 msgstr "Automatisering openen"
 
+msgid "Open beside the chat"
+msgstr "Naast de chat openen"
+
 msgid "Open billing"
 msgstr "Facturering openen"
 
@@ -15835,6 +15976,9 @@ msgstr "Opdrachtenpalet openen"
 
 msgid "Open comment on GitHub"
 msgstr "Opmerking openen op GitHub"
+
+msgid "Open comparison"
+msgstr "Vergelijking openen"
 
 msgid "Open DevTools"
 msgstr "DevTools openen"
@@ -16193,6 +16337,9 @@ msgstr "de taak in een werkruimte openen"
 
 msgid "Open the workspace in the app picked in the Open In menu (VS Code, Cursor, etc.)"
 msgstr "De werkruimte openen in de app die is gekozen in het menu 'Openen in' (VS Code, Cursor, enz.)"
+
+msgid "Open this chat in a project to see its data."
+msgstr "Open deze chat in een project om de data te zien."
 
 msgid "Open this link?"
 msgstr "Deze link openen?"
@@ -18805,6 +18952,9 @@ msgstr "Bezig met heropenen…"
 msgid "reorder agents"
 msgstr "agents herordenen"
 
+msgid "Repeat"
+msgstr "Herhalen"
+
 msgid "Repeat exactly"
 msgstr "Exact herhalen"
 
@@ -18971,6 +19121,9 @@ msgstr "Terug naar standaard"
 
 msgid "Reset to defaults"
 msgstr "Standaardwaarden herstellen"
+
+msgid "Reset to suggestion"
+msgstr "Terug naar voorstel"
 
 msgid "Reset worktree location"
 msgstr "Worktree-locatie resetten"
@@ -19243,6 +19396,9 @@ msgstr "Resultaat van elke seed: {list}"
 
 msgid "Results"
 msgstr "Resultaten"
+
+msgid "Results by seed"
+msgstr "Resultaten per seed"
 
 msgid "Results by setup"
 msgstr "Resultaten per configuratie"
@@ -19753,6 +19909,10 @@ msgstr "Runs wachten tot er zoveel ruimte vrij is, zodat een checkpoint je schij
 msgid "Runs while you sleep"
 msgstr "Draait terwijl je slaapt"
 
+msgctxt "answer compared with before"
+msgid "Same"
+msgstr "Gelijk"
+
 msgid "Same as Switch Workspace"
 msgstr "Hetzelfde als ‘Van werkruimte wisselen’"
 
@@ -20057,6 +20217,9 @@ msgstr "Docs zoeken..."
 msgid "Search environments..."
 msgstr "Omgevingen zoeken..."
 
+msgid "Search examples"
+msgstr "Voorbeelden zoeken"
+
 msgid "Search failed"
 msgstr "Zoeken mislukt"
 
@@ -20337,8 +20500,14 @@ msgid "seed {0}"
 msgstr "seed {0}"
 
 #. placeholder {0}: formatNumber(run.seed)
+#. placeholder {0}: formatNumber(run.spec.seed)
 msgid "Seed {0}"
 msgstr "Seed {0}"
+
+#. placeholder {0}: formatNumber(seed)
+#. placeholder {1}: number(value)
+msgid "Seed {0}: {1}"
+msgstr "Seed {0}: {1}"
 
 msgid "Seeds"
 msgstr "Seeds"
@@ -20464,6 +20633,9 @@ msgstr "Bereik kiezen..."
 msgid "Select repositories"
 msgstr "Repositories selecteren"
 
+msgid "Select rows to ask"
+msgstr "Selecteer rijen om te vragen"
+
 msgid "Select run"
 msgstr "Run selecteren"
 
@@ -20484,6 +20656,9 @@ msgstr "Selecteer minstens twee runs op deze computer om ze te vergelijken."
 
 msgid "Select worktree location"
 msgstr "Locatie voor worktree kiezen"
+
+msgid "Select: {label}"
+msgstr "Selecteren: {label}"
 
 msgid "Selected agent is not available on this host"
 msgstr "De gekozen agent is niet beschikbaar op deze host"
@@ -20832,6 +21007,10 @@ msgstr "Afgerond"
 msgid "Setup"
 msgstr "Setup"
 
+msgctxt "training configuration"
+msgid "Setup"
+msgstr "Configuratie"
+
 msgid "Setup scripts, once you convert conductor.json"
 msgstr "Setupscripts, zodra je conductor.json omzet"
 
@@ -20998,6 +21177,9 @@ msgstr "Toon het installatieprogramma van Apple"
 msgid "Show archived"
 msgstr "Gearchiveerde tonen"
 
+msgid "Show as table"
+msgstr "Als tabel tonen"
+
 msgid "Show Borders"
 msgstr "Toon randen"
 
@@ -21076,6 +21258,9 @@ msgstr "Regels vóór de wijziging hieronder tonen"
 msgid "Show link menu"
 msgstr "Linkmenu tonen"
 
+msgid "Show long examples"
+msgstr "Lange voorbeelden tonen"
+
 msgid "Show me the last 10 runs of my Linear triage automation"
 msgstr "Laat de laatste 10 runs zien van mijn Linear-triage-automatisering"
 
@@ -21141,6 +21326,9 @@ msgstr "Activerende payload tonen"
 
 msgid "Show translation"
 msgstr "Vertaling tonen"
+
+msgid "Show what the agent wrote"
+msgstr "Tonen wat de agent schreef"
 
 msgid "Show workspace activity"
 msgstr "Werkruimteactiviteit tonen"
@@ -22065,9 +22253,20 @@ msgstr "'Bijsturen' stuurt een vervolgbericht naar de lopende beurt. 'In wachtri
 msgid "Steer the running turn; ⌘↩ to queue"
 msgstr "Lopende beurt bijsturen; ⌘↩ om in de wachtrij te zetten"
 
+msgid "Step"
+msgstr "Stap"
+
+#. placeholder {0}: formatNumber(step)
+msgid "step {0}"
+msgstr "stap {0}"
+
 #. placeholder {0}: formatNumber(Number(payload[0]?.payload.step))
+#. placeholder {0}: formatNumber(step)
 msgid "Step {0}"
 msgstr "Stap {0}"
+
+msgid "Steps"
+msgstr "Stappen"
 
 msgid "Steps 3 and 4 repeat until the page is right."
 msgstr "Stap 3 en 4 herhalen zich tot de pagina klopt."
@@ -22974,6 +23173,9 @@ msgstr "De cloudwerkruimte had gestart moeten zijn, maar reageerde niet op tijd.
 msgid "The code cannot be compared"
 msgstr "De code kan niet worden vergeleken"
 
+msgid "The code changed after the earlier runs, so these results may not compare fairly."
+msgstr "De code is na de eerdere runs gewijzigd, dus deze resultaten zijn mogelijk niet eerlijk te vergelijken."
+
 msgid "The code changed too much to show here"
 msgstr "De code is te veel gewijzigd om hier te tonen"
 
@@ -23494,8 +23696,14 @@ msgstr "Deze mappen bevatten nog je bestanden, maar zijn niet vanzelf naar het n
 msgid "These ports are still in use"
 msgstr "Deze poorten zijn nog in gebruik"
 
+msgid "These runs are not on this machine."
+msgstr "Deze runs staan niet op deze machine."
+
 msgid "These runs used different data, so their results may not compare fairly."
 msgstr "Deze runs gebruikten verschillende data, dus de resultaten zijn mogelijk niet eerlijk te vergelijken."
+
+msgid "These two runs have no answers to the same questions."
+msgstr "Deze twee runs hebben geen antwoorden op dezelfde vragen."
 
 msgid "They run on the subscriptions and keys you already have."
 msgstr "Ze draaien op de abonnementen en sleutels die je al hebt."
@@ -24089,6 +24297,9 @@ msgstr "Tijd"
 msgid "Time to first workspace"
 msgstr "Tijd tot eerste werkruimte"
 
+msgid "Times come from the earlier runs"
+msgstr "Tijden komen uit eerdere runs"
+
 msgid "Tinted"
 msgstr "Getint"
 
@@ -24211,6 +24422,9 @@ msgstr "Tokengebruik"
 msgid "Tokens"
 msgstr "Tokens"
 
+msgid "Tokens (estimated)"
+msgstr "Tokens (geschat)"
+
 msgid "Tokens are held by Paradev and attached to requests there. They are never written into your local agent config."
 msgstr "Tokens worden door Paradev bewaard en daar aan verzoeken toegevoegd. Ze worden nooit naar je lokale agentconfiguratie geschreven."
 
@@ -24249,6 +24463,9 @@ msgstr "Te groot voor deze machine"
 
 msgid "Too large to expand"
 msgstr "Te groot om uit te vouwen"
+
+msgid "Too long"
+msgstr "Te lang"
 
 msgid "Too many dictations. Try again later."
 msgstr "Te veel dicteeropdrachten. Probeer het later opnieuw."
@@ -24328,6 +24545,9 @@ msgstr "Totaal aantal agent-sessies"
 msgid "Total automations"
 msgstr "Totaal automatiseringen"
 
+msgid "Total compute time"
+msgstr "Totale rekentijd"
+
 msgid "Total cost"
 msgstr "Totale kosten"
 
@@ -24378,6 +24598,9 @@ msgstr "Trainingsloss"
 
 msgid "Training minutes"
 msgstr "Trainingsminuten"
+
+msgid "Training runs"
+msgstr "Trainingsruns"
 
 msgid "Training settings"
 msgstr "Trainingsinstellingen"
@@ -24780,6 +25003,14 @@ msgstr "Onbetaald"
 
 msgid "Unpin"
 msgstr "Losmaken"
+
+msgid "Unproven. Each setup needs 2 or more seeds to be sure."
+msgstr "Niet bewezen. Elke configuratie heeft 2 of meer seeds nodig om zeker te zijn."
+
+#. placeholder {0}: best.name
+#. placeholder {1}: other.name
+msgid "Unproven. The results of {0} and {1} overlap."
+msgstr "Niet bewezen. De resultaten van {0} en {1} overlappen."
 
 msgctxt "github release action"
 msgid "Unpublished"
@@ -26142,6 +26373,10 @@ msgstr "Worktrees"
 
 msgid "Worktrees are removed from disk; workspaces on the project's checkout only close. Files in the checkout stay as they are."
 msgstr "Worktrees worden van de schijf verwijderd; werkruimtes op de checkout van het project worden alleen gesloten. Bestanden in de checkout blijven ongewijzigd."
+
+msgctxt "answer compared with before"
+msgid "Worse"
+msgstr "Slechter"
 
 msgid "Would you like to reassign it?"
 msgstr "Wil je hem opnieuw toewijzen?"

@@ -1,3 +1,5 @@
+/** ANVIL: a docked panel covers chat cards, so it only opens as a popover. */
+export const PANEL_DOCKS: boolean = false;
 export const PANEL_WIDTH_PX = 320;
 export const PANEL_EDGE_GAP_PX = 12;
 export const PANEL_CONTENT_GAP_PX = 8;

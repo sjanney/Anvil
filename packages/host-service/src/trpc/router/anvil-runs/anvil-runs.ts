@@ -9,6 +9,7 @@ import {
 import { TRPCError } from "@trpc/server";
 import { z } from "zod";
 import type { AnvilRuns } from "../../../runtime/anvil-runs/anvil-runs";
+import { datasetFileInput } from "../../../runtime/anvil-runs/dataset-file";
 import {
 	hubRepoId,
 	hubSearchInput,
@@ -55,15 +56,19 @@ const runLinks = z.object({
 	hypothesis: note.optional(),
 	/** Terminal of the agent that Anvil wakes when the run ends. */
 	terminalId: z.string().min(1).max(200).optional(),
+	/** The same, for a run that the user started from a card in a chat. */
+	chatSessionId: z.string().min(1).max(200).optional(),
 });
 
 function links(
-	{ terminalId, ...rest }: z.output<typeof runLinks>,
+	{ terminalId, chatSessionId, ...rest }: z.output<typeof runLinks>,
 	store: TerminalAgentStore,
 ) {
 	const agent = terminalId
 		? store.getChatOrTerminalAgent(terminalId)
-		: undefined;
+		: chatSessionId
+			? store.getAgentOfChat(chatSessionId)
+			: undefined;
 	return { ...rest, notify: agent?.endedAt === undefined ? agent : undefined };
 }
 
@@ -263,6 +268,9 @@ export const anvilRunsRouter = router({
 	answers: localRun
 		.input(runId)
 		.query(({ ctx, input }) => ctx.anvilRuns.answers(input.id)),
+	datasetFile: localRun
+		.input(datasetFileInput)
+		.query(({ ctx, input }) => ctx.anvilRuns.datasetFile(input)),
 	codeDiff: localRun
 		.input(runId.extend({ from: z.uuid() }))
 		.query(({ ctx, input }) => ctx.anvilRuns.codeDiff(input.id, input.from)),
@@ -311,15 +319,19 @@ export const anvilRunsRouter = router({
 				seed: runSpecSchema.shape.seed,
 				name: runSpecSchema.shape.name.optional(),
 				exact: z.boolean().optional(),
+				args: runSpecSchema.shape.args.unwrap().optional(),
+				newId: z.uuid().optional(),
 			}),
 		)
 		.mutation(({ ctx, input }) => {
-			const { id, seed, name, exact, ...rest } = input;
+			const { id, seed, name, exact, args, newId, ...rest } = input;
 			return ctx.anvilRuns.rerun(id, {
 				...links(rest, ctx.terminalAgentStore),
 				seed,
 				name,
 				exact,
+				args,
+				newId,
 			});
 		}),
 	resume: localRun

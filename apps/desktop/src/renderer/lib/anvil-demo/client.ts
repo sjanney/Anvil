@@ -13,7 +13,9 @@ import type {
 } from "renderer/routes/_authenticated/_dashboard/training/types";
 import {
 	DEMO_ANSWERS,
+	DEMO_BASE_ANSWERS,
 	DEMO_CODE_PATCH,
+	DEMO_DATASET,
 	DEMO_MODELS,
 	DEMO_PROJECTS,
 	DEMO_WORKSPACE_ID,
@@ -229,7 +231,46 @@ function respond(path: string, input: Record<string, unknown>) {
 					})),
 			);
 		case "anvilRuns.answers":
-			return DEMO_ANSWERS;
+			return input.id === demoRunId("base-eval")
+				? DEMO_BASE_ANSWERS
+				: DEMO_ANSWERS;
+		case "anvilRuns.datasetFile": {
+			const query = String(input.search ?? "").toLowerCase();
+			const rows = DEMO_DATASET.rows.filter(
+				({ tokens, issues, turns }) =>
+					(!input.filter ||
+						(input.filter === "long"
+							? tokens > Number(input.maxTokens)
+							: issues.some((issue) => issue === input.filter))) &&
+					turns.some(({ content }) => content.toLowerCase().includes(query)),
+			);
+			const offset = Number(input.offset ?? 0);
+			return {
+				...DEMO_DATASET,
+				matched: rows.length,
+				rows: rows.slice(offset, offset + Number(input.limit)),
+			};
+		}
+		case "anvilRuns.rerun": {
+			const base = demo.runs.find(({ id }) => id === input.id);
+			if (!base) throw new Error("The run is unavailable.");
+			const run: RunRecord = {
+				...base,
+				id: String(input.newId ?? crypto.randomUUID()),
+				spec: runSpecSchema.parse({
+					...base.spec,
+					seed: input.seed,
+					name: input.name ?? base.spec.name,
+					args: input.args ?? base.spec.args,
+				}),
+				createdAt: Date.now(),
+			};
+			update((state) => ({
+				...state,
+				runs: [run, ...state.runs].slice(0, 40),
+			}));
+			return { run, differences: { code: false, packages: [], data: [] } };
+		}
 		case "anvilRuns.codeDiff": {
 			const [before, after] = [input.from, input.id].map(
 				(id) => demo.runs.find((run) => run.id === id)?.provenance,

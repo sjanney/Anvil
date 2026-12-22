@@ -311,6 +311,10 @@ msgstr "{0, plural, one {# робочий простір архівовано} f
 msgid "{0, plural, one {# workspace} other {# workspaces}}"
 msgstr "{0, plural, one {# робочий простір} few {# робочі простори} many {# робочих просторів} other {# робочого простору}}"
 
+#. placeholder {0}: row.tokens
+msgid "{0, plural, one {About # token} other {About # tokens}}"
+msgstr "{0, plural, one {Близько # токена} few {Близько # токенів} many {Близько # токенів} other {Близько # токена}}"
+
 #. placeholder {0}: targets.length
 msgid "{0, plural, one {Archived # automation} other {Archived # automations}}"
 msgstr "{0, plural, one {# автоматизацію архівовано} few {# автоматизації архівовано} many {# автоматизацій архівовано} other {# автоматизації архівовано}}"
@@ -369,6 +373,10 @@ msgstr "{0, plural, one {Diff обрізано — ще # рядок на хос
 msgid "{0, plural, one {Failed to close # port} other {Failed to close # ports}}"
 msgstr "{0, plural, one {Не вдалося закрити # порт} few {Не вдалося закрити # порти} many {Не вдалося закрити # портів} other {Не вдалося закрити # порту}}"
 
+#. placeholder {0}: runs.length
+msgid "{0, plural, one {From # recorded run} other {From # recorded runs}}"
+msgstr "{0, plural, one {За # записаним запуском} few {За # записаними запусками} many {За # записаними запусками} other {За # записаного запуску}}"
+
 #. placeholder {0}: pendingGroupDelete?.ids.length ?? 0
 msgid "{0, plural, one {Its # automation moves to No group. The automation itself is kept.} other {Its # automations move to No group. The automations themselves are kept.}}"
 msgstr "{0, plural, one {Її # автоматизація перейде до «Без групи». Сама автоматизація залишиться.} few {Її # автоматизації перейдуть до «Без групи». Самі автоматизації залишаться.} many {Її # автоматизацій перейдуть до «Без групи». Самі автоматизації залишаться.} other {Її # автоматизації перейдуть до «Без групи». Самі автоматизації залишаться.}}"
@@ -414,6 +422,10 @@ msgstr "{0, plural, one {Запустити # робочий простір} few
 #. placeholder {0}: lines.length - MAX_VISIBLE_LINES
 msgid "{0, plural, one {Show # more line} other {Show # more lines}}"
 msgstr "{0, plural, one {Показати ще # рядок} few {Показати ще # рядки} many {Показати ще # рядків} other {Показати ще # рядка}}"
+
+#. placeholder {0}: planned.length
+msgid "{0, plural, one {Start # run} other {Start # runs}}"
+msgstr "{0, plural, one {Почати # запуск} few {Почати # запуски} many {Почати # запусків} other {Почати # запуску}}"
 
 #. placeholder {0}: move.chats.total - move.chats.ready
 msgid "{0, plural, one {This workspace moved. Its # chat stayed here.} other {This workspace moved. Its # chats stayed here.}}"
@@ -485,6 +497,10 @@ msgstr "{0} позаду вас"
 #. placeholder {0}: workspace.name
 msgid "{0} branch"
 msgstr "гілка {0}"
+
+#. placeholder {0}: metricLabel(metric)
+msgid "{0} by seed"
+msgstr "{0} за сидами"
 
 #. placeholder {0}: formatCompactNumber(member.usage.byAgent[key] ?? 0)
 msgid "{0} calls"
@@ -602,10 +618,21 @@ msgstr "Не пройдено {0} з {1} перевірок"
 msgid "{0} of {1} checks running"
 msgstr "Виконується {0} з {1} перевірок"
 
+#. placeholder {0}: formatNumber(long)
+#. placeholder {1}: formatNumber(total)
+#. placeholder {2}: formatNumber(cutoff)
+msgid "{0} of {1} examples are longer than {2} tokens."
+msgstr "Довші за {2} токенів: {0} з {1} прикладів."
+
 #. placeholder {0}: gb(resources.memoryUsedMb)
 #. placeholder {1}: gb(resources.memoryLimitMb)
 msgid "{0} of {1} GB"
 msgstr "{0} з {1} ГБ"
+
+#. placeholder {0}: formatNumber(done)
+#. placeholder {1}: formatNumber(runs.length)
+msgid "{0} of {1} runs completed"
+msgstr "Завершено запусків: {0} з {1}"
 
 #. placeholder {0}: issues.length
 msgid "{0} of {totalCount}"
@@ -694,6 +721,17 @@ msgstr "{0} перемагає (ходів: {1})"
 #. placeholder {1}: result.events.length
 msgid "{0} wins on damage after {1} turns"
 msgstr "{0} перемагає за шкодою (ходів: {1})"
+
+#. placeholder {0}: formatNumber(first + 1)
+#. placeholder {1}: formatNumber(first + rows.length)
+#. placeholder {2}: formatNumber(matched)
+msgid "{0}–{1} of {2}"
+msgstr "{0}–{1} з {2}"
+
+#. placeholder {0}: formatNumber(bin.from)
+#. placeholder {1}: formatNumber(bin.to)
+msgid "{0}–{1} tokens"
+msgstr "{0}–{1} токенів"
 
 #. placeholder {0}: check.name
 #. placeholder {1}: took ? `, ${took}` : ""
@@ -1637,6 +1675,9 @@ msgstr "{restarted, plural, one {Перезапущено # агента.} few {
 msgid "{restoredCount, plural, one {Undid the changes to # file.} other {Undid the changes to # files.}}"
 msgstr "{restoredCount, plural, one {Скасовано зміни в # файлі.} few {Скасовано зміни в # файлах.} many {Скасовано зміни в # файлах.} other {Скасовано зміни в # файла.}}"
 
+msgid "{runCount, plural, one {From # recorded run} other {From # recorded runs}}"
+msgstr "{runCount, plural, one {За # записаним запуском} few {За # записаними запусками} many {За # записаними запусками} other {За # записаного запуску}}"
+
 msgid "{runningCount, plural, one {Restart # running agent} other {Restart # running agents}}"
 msgstr "{runningCount, plural, one {Перезапустити # запущеного агента} few {Перезапустити # запущені агенти} many {Перезапустити # запущених агентів} other {Перезапустити # запущеного агента}}"
 
@@ -1718,6 +1759,9 @@ msgstr "{toolName}: перервано"
 
 msgid "{tools} aren't set up yet. You can set them up later in Settings."
 msgstr "{tools} ще не налаштовано. Їх можна налаштувати пізніше в Налаштуваннях."
+
+msgid "{total, plural, one {# example} other {# examples}}"
+msgstr "{total, plural, one {# приклад} few {# приклади} many {# прикладів} other {# прикладу}}"
 
 msgid "{total, plural, one {The check passed} other {All # checks passed}}"
 msgstr "{total, plural, =1 {Перевірку пройдено} one {Пройдено всі перевірки: #} few {Пройдено всі перевірки: #} many {Пройдено всі перевірки: #} other {Пройдено всі перевірки: #}}"
@@ -2215,6 +2259,11 @@ msgstr "Про нас"
 #. placeholder {0}: formatBytes(fit.fullTrainingBytes)
 msgid "about {0}"
 msgstr "близько {0}"
+
+#. placeholder {0}: formatNumber(row.tokens)
+#. placeholder {1}: formatNumber(row.tokens - query.maxTokens)
+msgid "About {0} tokens. The last {1} are cut off."
+msgstr "Близько {0} токенів. Останні {1} буде відрізано."
 
 msgid "About {displayName}"
 msgstr "Про {displayName}"
@@ -3048,6 +3097,9 @@ msgstr "Усі сеанси збережено під час оновлення.
 msgid "All sessions were closed and a fresh daemon is running."
 msgstr "Усі сеанси закрито, працює новий демон."
 
+msgid "All steps"
+msgstr "Усі кроки"
+
 msgid "All tasks"
 msgstr "Усі завдання"
 
@@ -3665,6 +3717,17 @@ msgstr "Попросіть учасника додати вас до цього 
 msgid "Ask a model something, and compare your checkpoint with the model it came from."
 msgstr "Запитайте щось у моделі та порівняйте свою контрольну точку з моделлю, з якої вона походить."
 
+#. placeholder {0}: formatNumber(selected.size)
+msgid "Ask about {0} selected"
+msgstr "Запитати про вибрані ({0})"
+
+#. placeholder {0}: formatNumber(step)
+msgid "Ask about step {0}"
+msgstr "Запитати про крок {0}"
+
+msgid "Ask about this"
+msgstr "Запитати про це"
+
 msgid "Ask agent"
 msgstr "Запитати агента"
 
@@ -4137,6 +4200,10 @@ msgstr "Найкращий"
 msgid "Best before"
 msgstr "Найкращий попередній"
 
+msgctxt "answer compared with before"
+msgid "Better"
+msgstr "Краще"
+
 msgid "Better is"
 msgstr "Краще, коли"
 
@@ -4145,6 +4212,11 @@ msgstr "Краще за всі попередні запуски"
 
 msgid "Better than every earlier run, but not proven yet"
 msgstr "Краще за всі попередні запуски, але ще не доведено"
+
+#. placeholder {0}: best.name
+#. placeholder {1}: other.name
+msgid "Better. Every {0} seed beat every {1} seed."
+msgstr "Краще. Усі сиди {0} перевершили всі сиди {1}."
 
 msgid "Beyond: F5 is not a near-term claim"
 msgstr "Далі: F5 не обіцяємо найближчим часом"
@@ -4641,6 +4713,9 @@ msgstr "Не можна скасувати: знімки цього ходу в�
 msgid "Cancel"
 msgstr "Скасувати"
 
+msgid "Cancel all"
+msgstr "Скасувати всі"
+
 msgid "Cancel download"
 msgstr "Скасувати завантаження"
 
@@ -4819,6 +4894,9 @@ msgstr "Змінювати налаштування конфіденційнос
 
 msgid "Change-failure rate at or below the human-era baseline for two consecutive quarters."
 msgstr "Частка невдалих змін не вища за базовий рівень часів, коли код писали люди, два квартали поспіль."
+
+msgid "Changed answers"
+msgstr "Змінені відповіді"
 
 msgctxt "Paradev tool"
 msgid "Changed environment config"
@@ -5826,6 +5904,10 @@ msgstr "порівняти"
 
 msgid "Compare"
 msgstr "Порівняти"
+
+#. placeholder {0}: best.name
+msgid "Compare {0} with"
+msgstr "Порівняти {0} з"
 
 msgid "Compare {fullName}"
 msgstr "Порівняти {fullName}"
@@ -8601,6 +8683,9 @@ msgstr "Готово — стиль чипа з рамкою, який вико�
 msgid "Done (isShimmering=false)"
 msgstr "Готово (isShimmering=false)"
 
+msgid "Done in about"
+msgstr "Готово приблизно за"
+
 msgid "Download"
 msgstr "Завантажити"
 
@@ -9033,6 +9118,9 @@ msgstr "Емодзі"
 msgid "Empty"
 msgstr "Порожньо"
 
+msgid "Empty answer"
+msgstr "Порожня відповідь"
+
 msgid "Empty command"
 msgstr "Порожня команда"
 
@@ -9375,6 +9463,7 @@ msgstr "Розгорнути робочий простір"
 msgid "Expected answer"
 msgstr "Очікувана відповідь"
 
+#. placeholder {0}: answer.expected
 #. placeholder {0}: entry.expected
 msgid "Expected: {0}"
 msgstr "Очікувалося: {0}"
@@ -10165,6 +10254,9 @@ msgstr "З’ясувати, чому мій останній запуск за�
 msgid "Find out why my last run failed…"
 msgstr "З’ясувати, чому мій останній запуск завершився помилкою…"
 
+msgid "Find similar training examples"
+msgstr "Знайти схожі навчальні приклади"
+
 msgid "Find the cause, fix it and rerun"
 msgstr "Знайди причину, виправ її та запусти знову"
 
@@ -10583,6 +10675,10 @@ msgstr "За знімками worktree до і після цього ходу. �
 
 msgid "From snapshots of the worktree before and after this turn. Another chat worked here at the same time, so this list has only the files this chat edited with its file tools. Other changes are listed apart."
 msgstr "За знімками worktree до і після цього ходу. Одночасно тут працював інший чат, тому в цьому списку лише файли, які цей чат змінив своїми інструментами для файлів. Інші зміни показано окремо."
+
+#. placeholder {0}: formatNumber(card.from_step)
+msgid "From step {0}"
+msgstr "Від кроку {0}"
 
 msgid "From your runs"
 msgstr "З ваших запусків"
@@ -11159,6 +11255,9 @@ msgstr "Високе використання"
 msgid "Higher"
 msgstr "Вище"
 
+msgid "Higher is better."
+msgstr "Що більше, то краще."
+
 msgid "history"
 msgstr "історія"
 
@@ -11665,6 +11764,9 @@ msgstr "за цей період"
 
 msgid "In under a year, more than 145,000 developers across 180 countries have run {productName} and created over 1.85 million agent workspaces."
 msgstr "Менш ніж за рік понад 145 000 розробників зі 180 країн запустили {productName} і створили понад 1,85 мільйона робочих просторів агентів."
+
+msgid "In validation set"
+msgstr "Є у валідаційній вибірці"
 
 msgid "In your next chat"
 msgstr "У наступному чаті"
@@ -12588,6 +12690,12 @@ msgstr "Ви вийшли з організації"
 msgid "Left team"
 msgstr "Ви вийшли з команди"
 
+msgid "Length"
+msgstr "Довжина"
+
+msgid "Lengths are estimates. The tokenizer of your model can count differently."
+msgstr "Довжина приблизна. Токенізатор вашої моделі може рахувати інакше."
+
 msgid "Less"
 msgstr "Менше"
 
@@ -13187,6 +13295,9 @@ msgstr "Підказка лише з комбінацією клавіш піс�
 msgid "Long-running commands, such as a dev server. Each workspace opens the default one when it starts."
 msgstr "Довготривалі команди, як-от dev-сервер. Кожен робочий простір під час запуску відкриває термінал за замовчуванням."
 
+msgid "Longest example in tokens"
+msgstr "Максимальна довжина прикладу в токенах"
+
 msgid "Longest run (hours)"
 msgstr "Найдовший запуск (години)"
 
@@ -13226,6 +13337,9 @@ msgstr "Нижче"
 
 msgid "Lower {metric}"
 msgstr "Зменшити {metric}"
+
+msgid "Lower is better."
+msgstr "Що менше, то краще."
 
 msgid "Machine resources"
 msgstr "Ресурси машини"
@@ -13427,6 +13541,9 @@ msgstr "Команди MCP-сервера"
 
 msgid "MCP servers"
 msgstr "MCP-сервери"
+
+msgid "Mean"
+msgstr "Середнє"
 
 msgid "Measured over the trailing 30 days"
 msgstr "Виміряно за останні 30 днів"
@@ -14224,6 +14341,9 @@ msgstr "Новий розділ…"
 msgid "New seed"
 msgstr "Новий сид"
 
+msgid "New seeds each"
+msgstr "Нових сидів на кожен"
+
 msgid "New session"
 msgstr "Новий сеанс"
 
@@ -14324,6 +14444,9 @@ msgstr "Наступна вкладка правої бічної панелі"
 msgid "Next run {0}"
 msgstr "Наступний запуск: {0}"
 
+msgid "Next runs"
+msgstr "Наступні запуски"
+
 msgid "Next slide"
 msgstr "Наступний слайд"
 
@@ -14415,6 +14538,9 @@ msgstr "Агентів ще немає"
 
 msgid "No agents yet."
 msgstr "Агентів ще немає."
+
+msgid "No answers here."
+msgstr "Тут немає відповідей."
 
 msgid "No API keys yet."
 msgstr "Ключів API ще немає."
@@ -14586,6 +14712,9 @@ msgstr "Подій ще немає"
 msgid "No examples found. Use JSON lines with a prompt and an expected answer."
 msgstr "Прикладів не знайдено. Використовуйте рядки JSON із промптом та очікуваною відповіддю."
 
+msgid "No examples match."
+msgstr "Немає відповідних прикладів."
+
 msgid "No experiments yet"
 msgstr "Експериментів ще немає"
 
@@ -14606,6 +14735,9 @@ msgstr "Немає файлів допустимих типів."
 
 msgid "No files match your search"
 msgstr "Немає файлів, що відповідають пошуку"
+
+msgid "No finished run has a result to compare yet."
+msgstr "Ще немає завершених запусків із результатами для порівняння."
 
 msgid "No fonts found."
 msgstr "Шрифтів не знайдено."
@@ -14847,6 +14979,9 @@ msgstr "Без префікса"
 
 msgid "No priority"
 msgstr "Без пріоритету"
+
+msgid "No progress was recorded for these steps."
+msgstr "Для цих кроків поступ не записано."
 
 msgid "No project"
 msgstr "Без проєкту"
@@ -15220,6 +15355,9 @@ msgstr "Немає в цій версії"
 
 msgid "Not passed to workspaces"
 msgstr "Не передається в робочі простори"
+
+msgid "Not readable"
+msgstr "Не читається"
 
 msgid "Not receiving events yet: Microsoft Graph refused the notification subscriptions. Check the app's admin consent and protected API approval, then reconnect."
 msgstr "Події ще не надходять: Microsoft Graph відхилив підписки на сповіщення. Перевірте згоду адміністратора для застосунку та схвалення захищеного API, а потім підключіться знову."
@@ -15794,6 +15932,9 @@ msgstr "Відкрити як панель коментарів"
 msgid "Open automation"
 msgstr "Відкрити автоматизацію"
 
+msgid "Open beside the chat"
+msgstr "Відкрити поруч із чатом"
+
 msgid "Open billing"
 msgstr "Відкрити оплату"
 
@@ -15829,6 +15970,9 @@ msgstr "Відкрити палітру команд"
 
 msgid "Open comment on GitHub"
 msgstr "Відкрити коментар на GitHub"
+
+msgid "Open comparison"
+msgstr "Відкрити порівняння"
 
 msgid "Open DevTools"
 msgstr "Відкрити DevTools"
@@ -16187,6 +16331,9 @@ msgstr "відкрити завдання в робочому просторі"
 
 msgid "Open the workspace in the app picked in the Open In menu (VS Code, Cursor, etc.)"
 msgstr "Відкрити робочий простір у застосунку, вибраному в меню «Відкрити в» (VS Code, Cursor тощо)"
+
+msgid "Open this chat in a project to see its data."
+msgstr "Відкрийте цей чат у проєкті, щоб побачити дані."
 
 msgid "Open this link?"
 msgstr "Відкрити це посилання?"
@@ -18799,6 +18946,9 @@ msgstr "Повторне відкриття…"
 msgid "reorder agents"
 msgstr "змінити порядок агентів"
 
+msgid "Repeat"
+msgstr "Повторити"
+
 msgid "Repeat exactly"
 msgstr "Повторити точно"
 
@@ -18965,6 +19115,9 @@ msgstr "Скинути до значення за замовчуванням"
 
 msgid "Reset to defaults"
 msgstr "Скинути до значень за замовчуванням"
+
+msgid "Reset to suggestion"
+msgstr "Повернути запропоноване"
 
 msgid "Reset worktree location"
 msgstr "Скинути розташування worktree"
@@ -19237,6 +19390,9 @@ msgstr "Результат кожного сиду: {list}"
 
 msgid "Results"
 msgstr "Результати"
+
+msgid "Results by seed"
+msgstr "Результати за сидами"
 
 msgid "Results by setup"
 msgstr "Результати за конфігураціями"
@@ -19747,6 +19903,10 @@ msgstr "Запуски чекають, доки звільниться стіл�
 msgid "Runs while you sleep"
 msgstr "Працює, поки ви спите"
 
+msgctxt "answer compared with before"
+msgid "Same"
+msgstr "Без змін"
+
 msgid "Same as Switch Workspace"
 msgstr "Те саме, що «Змінити робочий простір»"
 
@@ -20051,6 +20211,9 @@ msgstr "Пошук у документації..."
 msgid "Search environments..."
 msgstr "Пошук середовищ..."
 
+msgid "Search examples"
+msgstr "Пошук прикладів"
+
 msgid "Search failed"
 msgstr "Не вдалося виконати пошук"
 
@@ -20331,8 +20494,14 @@ msgid "seed {0}"
 msgstr "сид {0}"
 
 #. placeholder {0}: formatNumber(run.seed)
+#. placeholder {0}: formatNumber(run.spec.seed)
 msgid "Seed {0}"
 msgstr "Сид {0}"
+
+#. placeholder {0}: formatNumber(seed)
+#. placeholder {1}: number(value)
+msgid "Seed {0}: {1}"
+msgstr "Сид {0}: {1}"
 
 msgid "Seeds"
 msgstr "Сиди"
@@ -20458,6 +20627,9 @@ msgstr "Виберіть діапазон..."
 msgid "Select repositories"
 msgstr "Виберіть репозиторії"
 
+msgid "Select rows to ask"
+msgstr "Виберіть рядки для запитання"
+
 msgid "Select run"
 msgstr "Вибрати запуск"
 
@@ -20478,6 +20650,9 @@ msgstr "Виберіть принаймні два запуски на цьом�
 
 msgid "Select worktree location"
 msgstr "Виберіть розташування worktree"
+
+msgid "Select: {label}"
+msgstr "Вибрати: {label}"
 
 msgid "Selected agent is not available on this host"
 msgstr "Вибраний агент недоступний на цьому хості"
@@ -20826,6 +21001,10 @@ msgstr "Завершені"
 msgid "Setup"
 msgstr "Налаштування"
 
+msgctxt "training configuration"
+msgid "Setup"
+msgstr "Конфігурація"
+
 msgid "Setup scripts, once you convert conductor.json"
 msgstr "Скрипти налаштування, після конвертації conductor.json"
 
@@ -20992,6 +21171,9 @@ msgstr "Показати інсталятор Apple"
 msgid "Show archived"
 msgstr "Показати архівні"
 
+msgid "Show as table"
+msgstr "Показати таблицею"
+
 msgid "Show Borders"
 msgstr "Показувати межі"
 
@@ -21070,6 +21252,9 @@ msgstr "Показати рядки перед зміною нижче"
 msgid "Show link menu"
 msgstr "Показати меню посилання"
 
+msgid "Show long examples"
+msgstr "Показати довгі приклади"
+
 msgid "Show me the last 10 runs of my Linear triage automation"
 msgstr "Покажи останні 10 запусків моєї автоматизації сортування Linear"
 
@@ -21135,6 +21320,9 @@ msgstr "Показати payload тригера"
 
 msgid "Show translation"
 msgstr "Показати переклад"
+
+msgid "Show what the agent wrote"
+msgstr "Показати, що написав агент"
 
 msgid "Show workspace activity"
 msgstr "Показати активність робочого простору"
@@ -22059,9 +22247,20 @@ msgstr "«Скерувати» надсилає повідомлення в по
 msgid "Steer the running turn; ⌘↩ to queue"
 msgstr "Скерувати поточний хід; ⌘↩, щоб додати в чергу"
 
+msgid "Step"
+msgstr "Крок"
+
+#. placeholder {0}: formatNumber(step)
+msgid "step {0}"
+msgstr "крок {0}"
+
 #. placeholder {0}: formatNumber(Number(payload[0]?.payload.step))
+#. placeholder {0}: formatNumber(step)
 msgid "Step {0}"
 msgstr "Крок {0}"
+
+msgid "Steps"
+msgstr "Кроки"
 
 msgid "Steps 3 and 4 repeat until the page is right."
 msgstr "Кроки 3 і 4 повторюються, доки сторінка не стане такою, як треба."
@@ -22968,6 +23167,9 @@ msgstr "Хмарний робочий простір мав запуститис
 msgid "The code cannot be compared"
 msgstr "Не вдається порівняти код"
 
+msgid "The code changed after the earlier runs, so these results may not compare fairly."
+msgstr "Код змінився після попередніх запусків, тому порівняння результатів може бути некоректним."
+
 msgid "The code changed too much to show here"
 msgstr "Код змінився надто сильно, щоб показати його тут"
 
@@ -23488,8 +23690,14 @@ msgstr "У цих папках досі є ваші файли, але вони 
 msgid "These ports are still in use"
 msgstr "Ці порти досі використовуються"
 
+msgid "These runs are not on this machine."
+msgstr "Цих запусків немає на цьому комп’ютері."
+
 msgid "These runs used different data, so their results may not compare fairly."
 msgstr "Ці запуски використовували різні дані, тому порівняння результатів може бути некоректним."
+
+msgid "These two runs have no answers to the same questions."
+msgstr "У цих двох запусках немає відповідей на однакові запитання."
 
 msgid "They run on the subscriptions and keys you already have."
 msgstr "Вони працюють на підписках і ключах, які у вас уже є."
@@ -24083,6 +24291,9 @@ msgstr "Час"
 msgid "Time to first workspace"
 msgstr "Час до першого робочого простору"
 
+msgid "Times come from the earlier runs"
+msgstr "Час розраховано за попередніми запусками"
+
 msgid "Tinted"
 msgstr "Тонований"
 
@@ -24205,6 +24416,9 @@ msgstr "Використання токенів"
 msgid "Tokens"
 msgstr "Токени"
 
+msgid "Tokens (estimated)"
+msgstr "Токени (оцінка)"
+
 msgid "Tokens are held by Paradev and attached to requests there. They are never written into your local agent config."
 msgstr "Токени зберігає Paradev і додає їх до запитів на своєму боці. Їх ніколи не записують у локальну конфігурацію вашого агента."
 
@@ -24243,6 +24457,9 @@ msgstr "Завелика для цієї машини"
 
 msgid "Too large to expand"
 msgstr "Завеликий для розгортання"
+
+msgid "Too long"
+msgstr "Задовгий"
 
 msgid "Too many dictations. Try again later."
 msgstr "Забагато диктувань. Спробуйте пізніше."
@@ -24322,6 +24539,9 @@ msgstr "Усього сеансів агентів"
 msgid "Total automations"
 msgstr "Усього автоматизацій"
 
+msgid "Total compute time"
+msgstr "Загальний час обчислень"
+
 msgid "Total cost"
 msgstr "Загальна вартість"
 
@@ -24372,6 +24592,9 @@ msgstr "Втрати під час навчання"
 
 msgid "Training minutes"
 msgstr "Хвилини навчання"
+
+msgid "Training runs"
+msgstr "Запуски навчання"
 
 msgid "Training settings"
 msgstr "Налаштування навчання"
@@ -24774,6 +24997,14 @@ msgstr "Не оплачено"
 
 msgid "Unpin"
 msgstr "Відкріпити"
+
+msgid "Unproven. Each setup needs 2 or more seeds to be sure."
+msgstr "Не доведено. Для певності кожній конфігурації потрібно 2 або більше сидів."
+
+#. placeholder {0}: best.name
+#. placeholder {1}: other.name
+msgid "Unproven. The results of {0} and {1} overlap."
+msgstr "Не доведено. Результати {0} і {1} перетинаються."
 
 msgctxt "github release action"
 msgid "Unpublished"
@@ -26136,6 +26367,10 @@ msgstr "Worktrees"
 
 msgid "Worktrees are removed from disk; workspaces on the project's checkout only close. Files in the checkout stay as they are."
 msgstr "Worktrees видаляються з диска; робочі простори в робочій копії проєкту лише закриваються. Файли в робочій копії залишаються без змін."
+
+msgctxt "answer compared with before"
+msgid "Worse"
+msgstr "Гірше"
 
 msgid "Would you like to reassign it?"
 msgstr "Бажаєте перепризначити його?"

@@ -46,6 +46,7 @@ import { TrainingChatStarter } from "renderer/routes/_authenticated/_dashboard/c
 import { useWorkspaceEnvironment } from "renderer/routes/_authenticated/_dashboard/hooks/useWorkspaceEnvironment";
 import { useChatTurnSnapshotsEnabled } from "renderer/stores/chat-turn-snapshots";
 import type { OpenFile } from "../../../../../../types";
+import { useChatQuoteTarget } from "../../../../stores/chatQuoteStore";
 import {
 	ChatPaneActionsProvider,
 	type OpenDiff,
@@ -408,6 +409,8 @@ export function SessionView({
 		(text: string) => composerRef.current?.addQuote(text),
 		[],
 	);
+	// ANVIL: cards quote their data in this chat, also from a pane beside it
+	useChatQuoteTarget(client.sessionId, quoteInComposer);
 	const openFind = useCallback(() => transcriptRef.current?.openFind(), []);
 	const [revealMessageId, setRevealMessageId] = useState<string | null>(null);
 	const clearRevealMessage = useCallback(() => setRevealMessageId(null), []);

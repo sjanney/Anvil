@@ -53,7 +53,7 @@ If you edit any file between the seeds, they are not repeats, because the code i
 
 Stop when the target is met and confirmed, the budget is used, or three ideas in a row give no gain. Do not use the remaining budget only because it is there. If you have no good idea left, say so.
 
-Call `experiment_finish` with a conclusion. Then report:
+Call `experiment_finish` with a conclusion. Then report the points below. In an Anvil chat, add the `seeds` card from the `anvil-show-cards` skill.
 
 - the goal, and if it was met
 - baseline and best result, with seeds and range

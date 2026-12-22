@@ -170,6 +170,17 @@ export interface SubagentPaneData {
 	agentType?: string;
 }
 
+/** ANVIL: a card from a chat, open beside it. The value is in saved layouts. */
+export const ANVIL_CARD_PANE_KIND = "anvil-card";
+
+export interface AnvilCardPaneData {
+	/** The code that the agent wrote. */
+	source: string;
+	/** The message that holds the card. */
+	scope: string;
+	chatSessionId?: string;
+}
+
 export type WorkspaceSearchKey =
 	| "sessionId"
 	| "terminalId"
@@ -213,4 +224,5 @@ export type PaneViewerData =
 	| ReviewPaneData
 	| PagesListPaneData
 	| NewTabPaneData
-	| SubagentPaneData;
+	| SubagentPaneData
+	| AnvilCardPaneData;

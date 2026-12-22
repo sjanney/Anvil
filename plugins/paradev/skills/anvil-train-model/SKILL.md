@@ -18,7 +18,7 @@ Use the Anvil MCP tools when you have them. Otherwise use the CLI. Both control 
 | Continue from a checkpoint | `run_resume` | `anvil run resume ID` |
 | Save what you learned | `run_note` | `anvil run note ID --conclusion "..."` |
 
-For "make this better" or any other goal that needs several runs, use the `anvil-run-experiments` skill. To judge a trained model, use `anvil-evaluate-model`.
+For "make this better" or any other goal that needs several runs, use the `anvil-run-experiments` skill. To judge a trained model, use `anvil-evaluate-model`. To show curves, plans or data in an Anvil chat, use `anvil-show-cards`.
 
 ## First model
 
