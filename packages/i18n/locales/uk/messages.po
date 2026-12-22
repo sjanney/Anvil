@@ -262,11 +262,6 @@ msgstr "{0, plural, one {# результат} few {# результати} many
 msgid "{0, plural, one {# run ended} other {# runs ended}}"
 msgstr "{0, plural, one {# запуск завершився} few {# запуски завершилися} many {# запусків завершилося} other {# запуску завершилося}}"
 
-#. placeholder {0}: group.runs.length
-#. placeholder {0}: runs.length
-msgid "{0, plural, one {# run} other {# runs}}"
-msgstr "{0, plural, one {# запуск} few {# запуски} many {# запусків} other {# запуску}}"
-
 #. placeholder {0}: agents.length
 msgid "{0, plural, one {# running agent: hide details} other {# running agents: hide details}}"
 msgstr "{0, plural, one {# запущений агент: сховати деталі} few {# запущені агенти: сховати деталі} many {# запущених агентів: сховати деталі} other {# запущеного агента: сховати деталі}}"
@@ -327,6 +322,10 @@ msgstr "{0, plural, one {Поставлено # запитання} few {Пос�
 #. placeholder {0}: Math.max(watchers.length, 1)
 msgid "{0, plural, one {Comments go to this agent} other {Comments go to these agents}}"
 msgstr "{0, plural, =1 {Коментарі надходять цьому агентові} one {Коментарі надходять цим агентам} few {Коментарі надходять цим агентам} many {Коментарі надходять цим агентам} other {Коментарі надходять цим агентам}}"
+
+#. placeholder {0}: runs.length
+msgid "{0, plural, one {Compare # run} other {Compare # runs}}"
+msgstr "{0, plural, one {Порівняти # запуск} few {Порівняти # запуски} many {Порівняти # запусків} other {Порівняти # запуску}}"
 
 #. placeholder {0}: failures.length
 #. placeholder {0}: nextFailures.length
@@ -582,6 +581,11 @@ msgstr "{0} працює над цим"
 msgid "{0} more. Refine your search"
 msgstr "Ще {0}. Уточніть пошук"
 
+#. placeholder {0}: formatNumber(group.runs.length)
+#. placeholder {1}: formatNumber(group.experiment.maxRuns)
+msgid "{0} of {1}"
+msgstr "{0} з {1}"
+
 #. placeholder {0}: index + 1
 #. placeholder {1}: pages.length
 msgctxt "question progress"
@@ -625,7 +629,7 @@ msgstr "Проєктів: {0}"
 msgid "{0} Running"
 msgstr "Виконується: {0}"
 
-#. placeholder {0}: selected.length
+#. placeholder {0}: comparedIds.length
 msgid "{0} runs selected"
 msgstr "Вибрано запусків: {0}"
 
@@ -1166,6 +1170,9 @@ msgstr "Не пройдено {failing} з {total} перевірок"
 msgid "{fileCount, plural, one {# file changed in this workspace} other {# files changed in this workspace}}"
 msgstr "{fileCount, plural, one {У цьому робочому просторі змінено # файл} few {У цьому робочому просторі змінено # файли} many {У цьому робочому просторі змінено # файлів} other {У цьому робочому просторі змінено # файлу}}"
 
+msgid "{fileCount, plural, one {# file changed} other {# files changed}}"
+msgstr "{fileCount, plural, one {Змінено # файл} few {Змінено # файли} many {Змінено # файлів} other {Змінено # файлу}}"
+
 msgid "{fileCount, plural, one {Edited # file} other {Edited # files}}"
 msgstr "{fileCount, plural, one {Змінено # файл} few {Змінено # файли} many {Змінено # файлів} other {Змінено # файлу}}"
 
@@ -1321,11 +1328,21 @@ msgstr "{messageCount, plural, one {Копіювання розмови (# по�
 msgid "{met} of {0} objectives carrying for {nextLabel} — {laggingLabels} furthest behind."
 msgstr "Для {nextLabel} виконано {met} з {0} цілей — найбільше відстають {laggingLabels}."
 
+#. placeholder {0}: formatNumber(last.step)
+msgid "{metric} is {to} at step {0}"
+msgstr "{metric}: {to} на кроці {0}"
+
+msgid "{metric} is {value}, and the best before was {before}."
+msgstr "{metric}: {value}, найкращий попередній результат — {before}."
+
 msgid "{metric} of {target} or less"
 msgstr "{metric}: {target} або менше"
 
 msgid "{metric} of {target} or more"
 msgstr "{metric}: {target} або більше"
+
+msgid "{metric}: {value}"
+msgstr "{metric}: {value}"
 
 msgid "{minimumContrast}:1 contrast"
 msgstr "контраст {minimumContrast}:1"
@@ -2083,6 +2100,9 @@ msgstr "Цільове усунення збоїв, зависань і поми
 msgid "A friend or colleague"
 msgstr "Друг або колега"
 
+msgid "A gap this small can be luck."
+msgstr "Така мала різниця може бути випадковою."
+
 msgid "A gateway is signed in with an API key."
 msgstr "Вхід у шлюз виконано за допомогою ключа API."
 
@@ -2187,6 +2207,9 @@ msgstr "Про {displayName}"
 
 msgid "About Paradev"
 msgstr "Про Paradev"
+
+msgid "About the same as the best earlier run"
+msgstr "Приблизно так само, як найкращий попередній запуск"
 
 msgid "About three weeks from first call to offer, ending with a paid work trial. Every step is with a founder, and you hear back within 48 hours."
 msgstr "Близько трьох тижнів від першого дзвінка до оферу, а завершується все оплачуваним пробним періодом. На кожному етапі ви спілкуєтеся із засновником, а відповідь отримуєте протягом 48 годин."
@@ -2703,6 +2726,10 @@ msgstr "Порівняно з базовою гілкою"
 msgid "Against Main"
 msgstr "Порівняно з main"
 
+msgid "Agent"
+msgstr "Агент"
+
+msgctxt "training run chat"
 msgid "Agent"
 msgstr "Агент"
 
@@ -3227,6 +3254,9 @@ msgstr "Anthropic відхилив цей ключ API."
 msgid "Anthropic rejected this token."
 msgstr "Anthropic відхилив цей токен."
 
+msgid "Anvil has no saved code for this run. It saves the code of each run in a Git project."
+msgstr "Anvil не має збереженого коду цього запуску. Код кожного запуску зберігається в проєкті Git."
+
 msgid "Anvil reads Hugging Face Trainer logs, and lines such as \"step 10 loss 0.5\". For any other script, write one line for each step:"
 msgstr "Anvil читає логи Hugging Face Trainer і рядки на зразок \"step 10 loss 0.5\". Для будь-якого іншого скрипту пишіть один рядок на кожен крок:"
 
@@ -3634,6 +3664,9 @@ msgstr "Запитувати схвалення"
 
 msgid "Ask for this to be removed"
 msgstr "Попросити видалити це"
+
+msgid "Ask the agent"
+msgstr "Запитати агента"
 
 msgid "Ask the agent instead"
 msgstr "Натомість запитати агента"
@@ -4055,8 +4088,9 @@ msgstr "на основі PR #{0}"
 msgid "Based on {0} tokens in the last 30 days, counting {1}."
 msgstr "На основі {0} токенів за останні 30 днів з урахуванням {1}."
 
-msgid "Baseline"
-msgstr "Базовий варіант"
+msgctxt "starting point of an experiment"
+msgid "baseline"
+msgstr "базовий варіант"
 
 msgid "Before"
 msgstr "До"
@@ -4079,14 +4113,17 @@ msgstr "Зараз у розробці."
 msgid "Best"
 msgstr "Найкращий"
 
-msgid "Best of {script}"
-msgstr "Найкращий для {script}"
-
-msgid "Best to worst"
-msgstr "Від найкращого до найгіршого"
+msgid "Best before"
+msgstr "Найкращий попередній"
 
 msgid "Better is"
 msgstr "Краще, коли"
+
+msgid "Better than every earlier run"
+msgstr "Краще за всі попередні запуски"
+
+msgid "Better than every earlier run, but not proven yet"
+msgstr "Краще за всі попередні запуски, але ще не доведено"
 
 msgid "Beyond: F5 is not a near-term claim"
 msgstr "Далі: F5 не обіцяємо найближчим часом"
@@ -4341,6 +4378,9 @@ msgstr "Дані перегляду очищено"
 
 msgid "Browsing history"
 msgstr "Історія перегляду"
+
+msgid "Budget"
+msgstr "Бюджет"
 
 msgid "Bug"
 msgstr "Баг"
@@ -4681,6 +4721,9 @@ msgstr "Помилка сертифіката"
 
 msgid "Chain of Thought"
 msgstr "Хід міркувань"
+
+msgid "Change"
+msgstr "Зміна"
 
 msgid "Change avatar"
 msgstr "Змінити аватар"
@@ -5566,6 +5609,10 @@ msgstr "Співзасновник і CTO, TrainLoop (YC W25)"
 msgid "Code"
 msgstr "Код"
 
+msgctxt "tab with the source code of a run"
+msgid "Code"
+msgstr "Код"
+
 msgid "Code block"
 msgstr "Блок коду"
 
@@ -5752,8 +5799,15 @@ msgstr "Опис компанії, останні новини, матеріал
 msgid "Company email"
 msgstr "Робоча електронна пошта"
 
+msgctxt "keyboard hint"
+msgid "compare"
+msgstr "порівняти"
+
 msgid "Compare"
 msgstr "Порівняти"
+
+msgid "Compare {fullName}"
+msgstr "Порівняти {fullName}"
 
 msgid "Compare my last two runs…"
 msgstr "Порівняти два мої останні запуски…"
@@ -5767,17 +5821,20 @@ msgstr "Порівняйте Paradev із Cursor, Claude Code, Codex, Windsurf, 
 msgid "Compare plans"
 msgstr "Порівняти тарифи"
 
-msgid "Compare runs"
-msgstr "Порівняти запуски"
-
 msgid "Compare these {count} runs"
 msgstr "Порівняти ці запуски ({count})"
+
+msgid "Compare up to {MAX_COMPARED} runs at a time"
+msgstr "Одночасно можна порівняти не більше {MAX_COMPARED} запусків"
 
 msgid "Compare with"
 msgstr "Порівняти з"
 
 msgid "Compared against the default style"
 msgstr "Порівняно зі стилем за замовчуванням"
+
+msgid "Comparing the code"
+msgstr "Порівняння коду"
 
 msgctxt "compare page type"
 msgid "Comparison"
@@ -5815,9 +5872,6 @@ msgstr "Компонований макет форми — працює в па�
 
 msgid "Compute"
 msgstr "Обчислення"
-
-msgid "Conclusion"
-msgstr "Висновок"
 
 msgid "Conductor chat history. Export it in Conductor under Settings → Account"
 msgstr "Історія чатів Conductor. Експортуйте її в Conductor: Settings → Account"
@@ -6179,6 +6233,9 @@ msgstr "Продовжити цей чат під іншим логіном"
 
 msgid "Continue this chat once the limit resets"
 msgstr "Продовжити цей чат, щойно ліміт скинеться"
+
+msgid "Continue this experiment"
+msgstr "Продовжити цей експеримент"
 
 #. placeholder {0}: connector.displayName
 msgid "Continue to {0}"
@@ -7685,11 +7742,17 @@ msgstr "Темна тема"
 msgid "Dashboard"
 msgstr "Дашборд"
 
+msgid "Data"
+msgstr "Дані"
+
 msgid "Data & APIs"
 msgstr "Дані та API"
 
 msgid "Data display"
 msgstr "Відображення даних"
+
+msgid "Data version"
+msgstr "Версія даних"
 
 msgid "Dataset"
 msgstr "Набір даних"
@@ -8751,6 +8814,9 @@ msgstr "Кожен запуск починає нову розмову з аге
 msgid "Each seat adds its plan's hours to one pool your team shares:"
 msgstr "Кожне місце додає години свого тарифу до спільного пулу вашої команди:"
 
+msgid "Each seed"
+msgstr "Кожен сид"
+
 msgid "Each session resumes where it left off."
 msgstr "Кожен сеанс продовжиться з того місця, де зупинився."
 
@@ -8765,6 +8831,10 @@ msgstr "Кожна поверхня має власну типографіку. 
 
 msgid "Each workspace gets its own cloud machine and keeps working when your laptop is closed. Check in from your desktop or phone."
 msgstr "Кожен робочий простір отримує власну хмарну машину і працює далі, коли ноутбук закрито. Стежте за ним з комп'ютера або телефона."
+
+msgctxt "training runs"
+msgid "Earlier"
+msgstr "Раніше"
 
 msgid "Early 2024"
 msgstr "Початок 2024"
@@ -10004,6 +10074,9 @@ msgstr "Фільтрувати проєкти..."
 msgid "Filter projects…"
 msgstr "Фільтрувати проєкти…"
 
+msgid "Filter runs"
+msgstr "Фільтрувати запуски"
+
 msgid "Filter workspaces…"
 msgstr "Фільтрувати робочі простори…"
 
@@ -10057,6 +10130,9 @@ msgstr "З’ясувати, чому мій останній запуск за�
 
 msgid "Find out why my last run failed…"
 msgstr "З’ясувати, чому мій останній запуск завершився помилкою…"
+
+msgid "Find the cause, fix it and rerun"
+msgstr "Знайди причину, виправ її та запусти знову"
 
 msgid "Finder"
 msgstr "Finder"
@@ -11013,6 +11089,9 @@ msgstr "Приховати термінал"
 msgid "Hide text"
 msgstr "Приховати текст"
 
+msgid "Hide the agent"
+msgstr "Приховати агента"
+
 msgid "Hide workspace activity"
 msgstr "Приховати активність робочого простору"
 
@@ -11165,6 +11244,9 @@ msgstr "Як працює система паралельних агентів?"
 
 msgid "How grouped commands open."
 msgstr "Як відкриваються згруповані команди."
+
+msgid "How is it going?"
+msgstr "Як ідуть справи?"
 
 msgid "How is Paradev different from just running Claude Code in a terminal?"
 msgstr "Чим Paradev відрізняється від простого запуску Claude Code у терміналі?"
@@ -11995,6 +12077,10 @@ msgstr "Це займе кілька хвилин, а T3 Code можна зал�
 msgid "It takes a few minutes. On Conductor Cloud? Start with the <0>cloud guide</0>."
 msgstr "Це займе кілька хвилин. Користуєтеся Conductor Cloud? Почніть із <0>посібника для хмари</0>."
 
+#. placeholder {0}: formatNumber(first.step)
+msgid "It was {from} at step {0}."
+msgstr "На кроці {0} було {from}."
+
 msgid "It will open once the connection is back."
 msgstr "Відкриється, щойно з'єднання відновиться."
 
@@ -12310,9 +12396,6 @@ msgstr "Остання (v{latestVersion})"
 msgid "Latest news"
 msgstr "Останні новини"
 
-msgid "Latest results"
-msgstr "Останні результати"
-
 msgid "Launch"
 msgstr "Запустити"
 
@@ -12356,6 +12439,10 @@ msgstr "Навчання"
 
 msgid "Learn more"
 msgstr "Докладніше"
+
+msgctxt "result of a training run"
+msgid "Learned"
+msgstr "Висновки"
 
 msgid "Learning rate"
 msgstr "Швидкість навчання"
@@ -13674,6 +13761,10 @@ msgstr "Максимум запусків"
 msgid "Most training time (hours)"
 msgstr "Максимальний час навчання (години)"
 
+msgctxt "keyboard hint"
+msgid "move"
+msgstr "перемістити"
+
 msgid "Move"
 msgstr "Перемістити"
 
@@ -14039,6 +14130,9 @@ msgstr "Новий розділ"
 
 msgid "New section…"
 msgstr "Новий розділ…"
+
+msgid "New seed"
+msgstr "Новий сид"
 
 msgid "New session"
 msgstr "Новий сеанс"
@@ -14925,6 +15019,10 @@ msgstr "Ніхто з вашої команди ще не поділився а�
 msgid "Nobody reviews differently because of it."
 msgstr "Через це ніхто не перевіряє код інакше."
 
+msgctxt "value of a setting"
+msgid "none"
+msgstr "немає"
+
 msgid "None"
 msgstr "Немає"
 
@@ -14960,6 +15058,9 @@ msgstr "Не автентифіковано. Надайте bearer JWT, x-api-ke
 
 msgid "Not available on this server"
 msgstr "Недоступно на цьому сервері"
+
+msgid "Not better than the best earlier run"
+msgstr "Не краще за найкращий попередній запуск"
 
 msgid "Not bound · configure in Settings → Links"
 msgstr "Не прив'язано · налаштуйте в Налаштування → Посилання"
@@ -15080,6 +15181,9 @@ msgstr "Примітка"
 msgid "Notes"
 msgstr "Нотатки"
 
+msgid "Nothing changed"
+msgstr "Нічого не змінилося"
+
 msgid "Nothing finished yet."
 msgstr "Поки нічого не завершено."
 
@@ -15143,6 +15247,10 @@ msgstr "Notion не налаштовано для цього середовищ�
 msgid "now"
 msgstr "зараз"
 
+msgid "Now"
+msgstr "Зараз"
+
+msgctxt "training runs"
 msgid "Now"
 msgstr "Зараз"
 
@@ -16267,6 +16375,9 @@ msgstr "Керує всіма сеансами PTY і продовжує пра�
 
 msgid "Package"
 msgstr "Пакет"
+
+msgid "Packages"
+msgstr "Пакети"
 
 msgid "packages/ui · component registry"
 msgstr "packages/ui · реєстр компонентів"
@@ -18565,6 +18676,9 @@ msgstr "Повторне відкриття…"
 msgid "reorder agents"
 msgstr "змінити порядок агентів"
 
+msgid "Repeat exactly"
+msgstr "Повторити точно"
+
 msgid "Replace"
 msgstr "Замінити"
 
@@ -18995,6 +19109,9 @@ msgctxt "what a tool returned"
 msgid "Result"
 msgstr "Результат"
 
+msgid "Result of each seed: {list}"
+msgstr "Результат кожного сиду: {list}"
+
 msgid "Results"
 msgstr "Результати"
 
@@ -19015,6 +19132,9 @@ msgstr "Відновити після скидання ліміту"
 
 msgid "Resume automation"
 msgstr "Відновити автоматизацію"
+
+msgid "Resume from here"
+msgstr "Продовжити звідси"
 
 msgctxt "Paradev tool"
 msgid "Resumed automation"
@@ -19340,6 +19460,9 @@ msgstr "Запустити в робочому просторі"
 msgid "run issues in workspaces"
 msgstr "запускати issues у робочих просторах"
 
+msgid "Run more seeds"
+msgstr "Запустити більше сидів"
+
 msgid "Run now"
 msgstr "Запустити зараз"
 
@@ -19393,6 +19516,9 @@ msgstr "Виконайте це в терміналі, потім вставте
 
 msgid "Run time"
 msgstr "Час роботи"
+
+msgid "Run to compare the code with"
+msgstr "Запуск, з яким порівняти код"
 
 msgid "Run workspace command"
 msgstr "Виконати команду робочого простору"
@@ -19492,8 +19618,14 @@ msgstr "Працює, поки ви спите"
 msgid "Same as Switch Workspace"
 msgstr "Те саме, що «Змінити робочий простір»"
 
+msgid "Same as the best earlier run"
+msgstr "Так само, як найкращий попередній запуск"
+
 msgid "Same as the previous best"
 msgstr "Дорівнює попередньому рекорду"
+
+msgid "Same code, different setup"
+msgstr "Той самий код, інша конфігурація"
 
 msgid "Same session"
 msgstr "Той самий сеанс"
@@ -20056,6 +20188,10 @@ msgstr "Сид"
 
 #. placeholder {0}: formatNumber(run.seed)
 #. placeholder {0}: formatNumber(run.spec.seed)
+msgid "seed {0}"
+msgstr "сид {0}"
+
+#. placeholder {0}: formatNumber(run.seed)
 msgid "Seed {0}"
 msgstr "Сид {0}"
 
@@ -20066,7 +20202,6 @@ msgid "Select"
 msgstr "Вибрати"
 
 #. placeholder {0}: automation.name
-#. placeholder {0}: run.spec.name
 msgid "Select {0}"
 msgstr "Вибрати {0}"
 
@@ -20844,6 +20979,9 @@ msgstr "Показувати стан і надсилати сповіщення
 msgid "Show text"
 msgstr "Показати текст"
 
+msgid "Show the agent"
+msgstr "Показати агента"
+
 msgid "Show the next tab in the right sidebar without moving focus"
 msgstr "Показати наступну вкладку правої бічної панелі, не переміщуючи фокус"
 
@@ -21114,6 +21252,10 @@ msgstr "Симулятор"
 
 msgid "Simulator starts when the workspace wakes up"
 msgstr "Симулятор запуститься, коли робочий простір прокинеться"
+
+msgctxt "compared with an earlier run"
+msgid "since"
+msgstr "від"
 
 msgid "Since 2025"
 msgstr "З 2025 року"
@@ -21630,9 +21772,6 @@ msgstr "Почати з нуля"
 msgid "Start from a template"
 msgstr "Почати із шаблону"
 
-msgid "Start from an open model"
-msgstr "Почати з відкритої моделі"
-
 msgid "Start new session"
 msgstr "Почати новий сеанс"
 
@@ -21700,6 +21839,9 @@ msgstr "Запуск сеансу чату"
 
 msgid "Starting cloud workspace"
 msgstr "Запуск хмарного робочого простору"
+
+msgid "Starting the agent"
+msgstr "Агент запускається"
 
 msgid "Starting the agent…"
 msgstr "Запускаємо агента…"
@@ -22576,6 +22718,9 @@ msgstr "Агент може зробити це за допомогою {display
 msgid "The agent can do this with {displayName}. Install it to continue."
 msgstr "Агент може зробити це за допомогою {displayName}. Встановіть його, щоб продовжити."
 
+msgid "The agent can read the results, the output and the checkpoints here."
+msgstr "Тут агент може читати результати, вивід і контрольні точки."
+
 msgid "The agent can use {displayName} now."
 msgstr "Тепер агент може використовувати {displayName}."
 
@@ -22671,6 +22816,12 @@ msgstr "Хмарний робочий простір не запущено. За
 
 msgid "The cloud workspace should have started but didn't answer in time. The next run tries again."
 msgstr "Хмарний робочий простір мав запуститися, але не відповів вчасно. Наступний запуск спробує знову."
+
+msgid "The code cannot be compared"
+msgstr "Не вдається порівняти код"
+
+msgid "The code changed too much to show here"
+msgstr "Код змінився надто сильно, щоб показати його тут"
 
 msgid "The commands Paradev runs to set up, run and archive this project's workspaces, from the repository's config.toml."
 msgstr "Команди з config.toml репозиторію, які Paradev виконує, щоб налаштувати, запустити й архівувати робочі простори цього проєкту."
@@ -23410,6 +23561,12 @@ msgstr "Це триває довше, ніж зазвичай. Можливо, �
 msgid "This is taking longer than usual. The workspace may already be ready. Reloading can pick it up."
 msgstr "Це триває довше, ніж зазвичай. Можливо, робочий простір уже готовий. Перезавантаження може його підхопити."
 
+msgid "This is the first result with this script, model and data."
+msgstr "Це перший результат із цим скриптом, моделлю та даними."
+
+msgid "This is the first run with saved code in this project. Later runs show what changed since an earlier run."
+msgstr "Це перший запуск зі збереженим кодом у цьому проєкті. Наступні запуски покажуть, що змінилося від попереднього запуску."
+
 msgid "This issue link is invalid."
 msgstr "Це посилання на issue недійсне."
 
@@ -23562,6 +23719,9 @@ msgstr "Це замінить його назву, команду, аргуме�
 
 msgid "This repository does not allow merging from here."
 msgstr "Цей репозиторій не дозволяє виконувати злиття звідси."
+
+msgid "This run"
+msgstr "Цей запуск"
 
 msgid "This schedule has no runs left."
 msgstr "У цьому розкладі більше немає запусків."
@@ -23761,6 +23921,10 @@ msgstr "Порада"
 
 msgid "Title"
 msgstr "Назва"
+
+msgctxt "changed from A to B"
+msgid "to"
+msgstr "на"
 
 msgid "To"
 msgstr "Куди"
@@ -24014,11 +24178,11 @@ msgstr "Навчити крихітну модель з нуля"
 msgid "Train from scratch on sample text for 60 steps. Saves validation loss and a checkpoint."
 msgstr "Навчання з нуля на зразку тексту за 60 кроків. Зберігає втрати на валідації та контрольну точку."
 
+msgid "Training loss"
+msgstr "Втрати під час навчання"
+
 msgid "Training minutes"
 msgstr "Хвилини навчання"
-
-msgid "Training now"
-msgstr "Зараз навчається"
 
 msgid "Training settings"
 msgstr "Налаштування навчання"
@@ -24893,6 +25057,21 @@ msgstr "Використовує ліміти вашого тарифу."
 msgid "v2ProjectId does not match the workspace's project"
 msgstr "v2ProjectId не відповідає проєкту робочого простору"
 
+msgid "Validation loss"
+msgstr "Втрати під час валідації"
+
+#. placeholder {0}: formatNumber(loss, metricFormat("loss", loss))
+msgid "Validation loss {0}"
+msgstr "Втрати під час валідації: {0}"
+
+msgid "Validation loss is at or near its best, so there is no sign of overfitting."
+msgstr "Втрати під час валідації на найкращому рівні або близько до нього, тож ознак перенавчання немає."
+
+#. placeholder {0}: formatNumber(signal.bestStep)
+#. placeholder {1}: formatNumber( signal.bestValue, metricFormat("loss", signal.bestValue), )
+msgid "Validation loss was best at step {0} ({1}), while training loss kept falling. That is a sign of overfitting."
+msgstr "Втрати під час валідації були найкращими на кроці {0} ({1}), а втрати під час навчання далі знижувалися. Це ознака перенавчання."
+
 msgid "Value"
 msgstr "Значення"
 
@@ -25136,6 +25315,9 @@ msgctxt "Paradev tool"
 msgid "Waiting for terminal output"
 msgstr "Очікування виводу термінала"
 
+msgid "Waiting for the first metrics"
+msgstr "Очікування перших метрик"
+
 msgid "Waiting for the subagent's first message…"
 msgstr "Очікування першого повідомлення субагента…"
 
@@ -25332,8 +25514,14 @@ msgstr "Що змінилося"
 msgid "What comes with you"
 msgstr "Що переноситься"
 
+msgid "What did this run show?"
+msgstr "Що показав цей запуск?"
+
 msgid "What did you see on the page?"
 msgstr "Що ви побачили на сторінці?"
+
+msgid "What do you expect this run to show?"
+msgstr "Чого ви очікуєте від цього запуску?"
 
 msgid "What do you want to do?"
 msgstr "Що ви хочете зробити?"
@@ -25397,6 +25585,9 @@ msgstr "Яку проблему ви намагаєтеся розв'язати?
 
 msgid "What shipped"
 msgstr "Що випущено"
+
+msgid "What should I try next?"
+msgstr "Що спробувати далі?"
 
 msgid "What should run automatically?"
 msgstr "Що має запускатися автоматично?"
@@ -25503,6 +25694,9 @@ msgstr "Які агенти можуть запускати автоматиза
 msgid "Which AI coding agents are supported?"
 msgstr "Які кодинг-агенти підтримуються?"
 
+msgid "Which one should I keep?"
+msgstr "Який із них залишити?"
+
 msgid "Which plans include automations?"
 msgstr "У яких тарифах є автоматизації?"
 
@@ -25517,6 +25711,10 @@ msgstr "Хто використовує Claude Code, Codex і pdev, на чий�
 
 msgid "Whole Task"
 msgstr "Завдання повністю"
+
+msgctxt "reason for a training run"
+msgid "Why"
+msgstr "Навіщо"
 
 msgid "Width"
 msgstr "Ширина"
@@ -25546,11 +25744,17 @@ msgstr "Зі значком"
 msgid "With label"
 msgstr "З підписом"
 
+msgid "With one seed, this gap can be luck. Run another seed."
+msgstr "З одним сидом ця різниця може бути випадковою. Запустіть ще один сид."
+
 msgid "with or without attachments"
 msgstr "з вкладеннями або без них"
 
 msgid "With the Paradev mobile app, I can address production issues from anywhere."
 msgstr "Завдяки мобільному застосунку Paradev я можу розв'язувати проблеми в продакшені звідусіль."
+
+msgid "with uncommitted changes"
+msgstr "з незакоміченими змінами"
 
 msgid "Wordmark, black"
 msgstr "Логотип-напис, чорний"

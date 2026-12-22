@@ -268,11 +268,6 @@ msgstr "{0, plural, one {# sonuç} other {# sonuç}}"
 msgid "{0, plural, one {# run ended} other {# runs ended}}"
 msgstr "{0, plural, one {# çalıştırma sona erdi} other {# çalıştırma sona erdi}}"
 
-#. placeholder {0}: group.runs.length
-#. placeholder {0}: runs.length
-msgid "{0, plural, one {# run} other {# runs}}"
-msgstr "{0, plural, one {# çalıştırma} other {# çalıştırma}}"
-
 #. placeholder {0}: agents.length
 msgid "{0, plural, one {# running agent: hide details} other {# running agents: hide details}}"
 msgstr "{0, plural, one {# çalışan ajan: ayrıntıları gizle} other {# çalışan ajan: ayrıntıları gizle}}"
@@ -333,6 +328,10 @@ msgstr "{0, plural, one {# soru soruldu} other {# soru soruldu}}"
 #. placeholder {0}: Math.max(watchers.length, 1)
 msgid "{0, plural, one {Comments go to this agent} other {Comments go to these agents}}"
 msgstr "{0, plural, one {Yorumlar bu ajana gider} other {Yorumlar bu ajanlara gider}}"
+
+#. placeholder {0}: runs.length
+msgid "{0, plural, one {Compare # run} other {Compare # runs}}"
+msgstr "{0, plural, one {# çalıştırmayı karşılaştır} other {# çalıştırmayı karşılaştır}}"
 
 #. placeholder {0}: failures.length
 #. placeholder {0}: nextFailures.length
@@ -588,6 +587,11 @@ msgstr "{0} bunun üzerinde çalışıyor"
 msgid "{0} more. Refine your search"
 msgstr "{0} tane daha. Aramanızı daraltın"
 
+#. placeholder {0}: formatNumber(group.runs.length)
+#. placeholder {1}: formatNumber(group.experiment.maxRuns)
+msgid "{0} of {1}"
+msgstr "{0} / {1}"
+
 #. placeholder {0}: index + 1
 #. placeholder {1}: pages.length
 msgctxt "question progress"
@@ -631,7 +635,7 @@ msgstr "{0} proje"
 msgid "{0} Running"
 msgstr "{0} çalışıyor"
 
-#. placeholder {0}: selected.length
+#. placeholder {0}: comparedIds.length
 msgid "{0} runs selected"
 msgstr "Seçilen çalıştırma sayısı: {0}"
 
@@ -1172,6 +1176,9 @@ msgstr "{total} kontrolden {failing} tanesi başarısız"
 msgid "{fileCount, plural, one {# file changed in this workspace} other {# files changed in this workspace}}"
 msgstr "{fileCount, plural, one {Bu çalışma alanında # dosya değişti} other {Bu çalışma alanında # dosya değişti}}"
 
+msgid "{fileCount, plural, one {# file changed} other {# files changed}}"
+msgstr "{fileCount, plural, one {# dosya değişti} other {# dosya değişti}}"
+
 msgid "{fileCount, plural, one {Edited # file} other {Edited # files}}"
 msgstr "{fileCount, plural, one {# dosya düzenlendi} other {# dosya düzenlendi}}"
 
@@ -1327,11 +1334,21 @@ msgstr "{messageCount, plural, one {Konuşma kopyalanıyor (# mesaj)} other {Kon
 msgid "{met} of {0} objectives carrying for {nextLabel} — {laggingLabels} furthest behind."
 msgstr "{0} hedeften {met} tanesi {nextLabel} için üzerine düşeni yapıyor — en geride {laggingLabels} var."
 
+#. placeholder {0}: formatNumber(last.step)
+msgid "{metric} is {to} at step {0}"
+msgstr "{0}. adımda {metric}: {to}"
+
+msgid "{metric} is {value}, and the best before was {before}."
+msgstr "{metric}: {value}, önceki en iyi değer: {before}."
+
 msgid "{metric} of {target} or less"
 msgstr "{metric} {target} veya daha az"
 
 msgid "{metric} of {target} or more"
 msgstr "{metric} {target} veya daha fazla"
+
+msgid "{metric}: {value}"
+msgstr "{metric}: {value}"
 
 msgid "{minimumContrast}:1 contrast"
 msgstr "{minimumContrast}:1 kontrast"
@@ -2089,6 +2106,9 @@ msgstr "Uygulama genelinde çökmelerin, donmaların ve yeniden bağlanma hatala
 msgid "A friend or colleague"
 msgstr "Bir arkadaş veya iş arkadaşı"
 
+msgid "A gap this small can be luck."
+msgstr "Bu kadar küçük bir fark şans eseri olabilir."
+
 msgid "A gateway is signed in with an API key."
 msgstr "Ağ geçidi API anahtarıyla oturum açmış durumda."
 
@@ -2193,6 +2213,9 @@ msgstr "{displayName} Hakkında"
 
 msgid "About Paradev"
 msgstr "Paradev hakkında"
+
+msgid "About the same as the best earlier run"
+msgstr "Önceki en iyi çalıştırmayla hemen hemen aynı"
 
 msgid "About three weeks from first call to offer, ending with a paid work trial. Every step is with a founder, and you hear back within 48 hours."
 msgstr "İlk görüşmeden teklife yaklaşık üç hafta sürer ve ücretli bir deneme çalışmasıyla biter. Her adımda bir kurucuyla görüşürsünüz ve 48 saat içinde yanıt alırsınız."
@@ -2709,6 +2732,10 @@ msgstr "Temele göre"
 msgid "Against Main"
 msgstr "main ile karşılaştır"
 
+msgid "Agent"
+msgstr "Ajan"
+
+msgctxt "training run chat"
 msgid "Agent"
 msgstr "Ajan"
 
@@ -3233,6 +3260,9 @@ msgstr "Anthropic bu API anahtarını reddetti."
 msgid "Anthropic rejected this token."
 msgstr "Anthropic bu token'ı reddetti."
 
+msgid "Anvil has no saved code for this run. It saves the code of each run in a Git project."
+msgstr "Anvil’de bu çalıştırmanın kayıtlı kodu yok. Anvil, Git projelerinde her çalıştırmanın kodunu kaydeder."
+
 msgid "Anvil reads Hugging Face Trainer logs, and lines such as \"step 10 loss 0.5\". For any other script, write one line for each step:"
 msgstr "Anvil, Hugging Face Trainer günlüklerini ve \"step 10 loss 0.5\" gibi satırları okur. Başka bir betik için her adımda bir satır yaz:"
 
@@ -3640,6 +3670,9 @@ msgstr "Onay iste"
 
 msgid "Ask for this to be removed"
 msgstr "Kaldırılmasını iste"
+
+msgid "Ask the agent"
+msgstr "Ajana sor"
 
 msgid "Ask the agent instead"
 msgstr "Bunun yerine ajana sor"
@@ -4061,8 +4094,9 @@ msgstr "PR #{0} temel alınarak"
 msgid "Based on {0} tokens in the last 30 days, counting {1}."
 msgstr "Son 30 gündeki {0} token temel alınmıştır; {1} sayılıyor."
 
-msgid "Baseline"
-msgstr "Referans"
+msgctxt "starting point of an experiment"
+msgid "baseline"
+msgstr "referans"
 
 msgid "Before"
 msgstr "Önce"
@@ -4085,14 +4119,17 @@ msgstr "Şu anda geliştiriliyor."
 msgid "Best"
 msgstr "En iyi"
 
-msgid "Best of {script}"
-msgstr "{script} için en iyi"
-
-msgid "Best to worst"
-msgstr "En iyiden en kötüye"
+msgid "Best before"
+msgstr "Önceki en iyi"
 
 msgid "Better is"
 msgstr "Daha iyi olan"
+
+msgid "Better than every earlier run"
+msgstr "Önceki tüm çalıştırmalardan daha iyi"
+
+msgid "Better than every earlier run, but not proven yet"
+msgstr "Önceki tüm çalıştırmalardan daha iyi, ancak henüz kanıtlanmadı"
 
 msgid "Beyond: F5 is not a near-term claim"
 msgstr "Ötesi: F5 yakın vadeli bir iddia değil"
@@ -4347,6 +4384,9 @@ msgstr "Tarama verileri temizlendi"
 
 msgid "Browsing history"
 msgstr "Tarama geçmişi"
+
+msgid "Budget"
+msgstr "Bütçe"
 
 msgid "Bug"
 msgstr "Böcek"
@@ -4687,6 +4727,9 @@ msgstr "Sertifika hatası"
 
 msgid "Chain of Thought"
 msgstr "Düşünce zinciri"
+
+msgid "Change"
+msgstr "Değişim"
 
 msgid "Change avatar"
 msgstr "Avatarı değiştir"
@@ -5572,6 +5615,10 @@ msgstr "Kurucu ortak ve CTO, TrainLoop (YC W25)"
 msgid "Code"
 msgstr "Kod"
 
+msgctxt "tab with the source code of a run"
+msgid "Code"
+msgstr "Kod"
+
 msgid "Code block"
 msgstr "Kod bloğu"
 
@@ -5758,8 +5805,15 @@ msgstr "{productName}'in şirket tanıtımı, son haberleri, marka varlıkları 
 msgid "Company email"
 msgstr "Şirket e-postası"
 
+msgctxt "keyboard hint"
+msgid "compare"
+msgstr "karşılaştır"
+
 msgid "Compare"
 msgstr "Karşılaştır"
+
+msgid "Compare {fullName}"
+msgstr "{fullName} çalıştırmasını karşılaştır"
 
 msgid "Compare my last two runs…"
 msgstr "Son iki çalıştırmamı karşılaştır…"
@@ -5773,17 +5827,20 @@ msgstr "Paradev'i Cursor, Claude Code, Codex, Windsurf, Devin, GitHub Copilot ve
 msgid "Compare plans"
 msgstr "Planları karşılaştır"
 
-msgid "Compare runs"
-msgstr "Çalıştırmaları karşılaştır"
-
 msgid "Compare these {count} runs"
 msgstr "Bu {count} çalıştırmayı karşılaştır"
+
+msgid "Compare up to {MAX_COMPARED} runs at a time"
+msgstr "Aynı anda en fazla {MAX_COMPARED} çalıştırmayı karşılaştır"
 
 msgid "Compare with"
 msgstr "Şununla karşılaştır"
 
 msgid "Compared against the default style"
 msgstr "Varsayılan stille karşılaştırıldı"
+
+msgid "Comparing the code"
+msgstr "Kod karşılaştırılıyor"
 
 msgctxt "compare page type"
 msgid "Comparison"
@@ -5821,9 +5878,6 @@ msgstr "Birleştirilebilir form düzeni — react-hook-form için @superset/ui/f
 
 msgid "Compute"
 msgstr "İşlem kaynakları"
-
-msgid "Conclusion"
-msgstr "Sonuç"
 
 msgid "Conductor chat history. Export it in Conductor under Settings → Account"
 msgstr "Conductor sohbet geçmişi. Conductor'da Settings → Account altından dışa aktarın"
@@ -6185,6 +6239,9 @@ msgstr "Bu sohbete başka bir hesapla devam et"
 
 msgid "Continue this chat once the limit resets"
 msgstr "Sınır sıfırlandığında bu sohbete devam et"
+
+msgid "Continue this experiment"
+msgstr "Bu deneye devam et"
 
 #. placeholder {0}: connector.displayName
 msgid "Continue to {0}"
@@ -7691,11 +7748,17 @@ msgstr "Koyu tema"
 msgid "Dashboard"
 msgstr "Pano"
 
+msgid "Data"
+msgstr "Veri"
+
 msgid "Data & APIs"
 msgstr "Veri ve API'ler"
 
 msgid "Data display"
 msgstr "Veri gösterimi"
+
+msgid "Data version"
+msgstr "Veri sürümü"
 
 msgid "Dataset"
 msgstr "Veri kümesi"
@@ -8757,6 +8820,9 @@ msgstr "Her çalıştırma ajanla yeni bir konuşma başlatır"
 msgid "Each seat adds its plan's hours to one pool your team shares:"
 msgstr "Her koltuk, planının saatlerini tüm ekibinizin paylaştığı tek bir havuza ekler:"
 
+msgid "Each seed"
+msgstr "Her tohum"
+
 msgid "Each session resumes where it left off."
 msgstr "Her oturum kaldığı yerden devam eder."
 
@@ -8771,6 +8837,10 @@ msgstr "Her yüzeyin kendi tipografisi vardır. Değişiklikler canlı önizleme
 
 msgid "Each workspace gets its own cloud machine and keeps working when your laptop is closed. Check in from your desktop or phone."
 msgstr "Her çalışma alanı kendi bulut makinesini alır ve dizüstünüz kapalıyken de çalışmaya devam eder. Masaüstünden veya telefonunuzdan kontrol edin."
+
+msgctxt "training runs"
+msgid "Earlier"
+msgstr "Daha önce"
 
 msgid "Early 2024"
 msgstr "2024 başı"
@@ -10010,6 +10080,9 @@ msgstr "Projeleri filtrele..."
 msgid "Filter projects…"
 msgstr "Projeleri filtrele…"
 
+msgid "Filter runs"
+msgstr "Çalıştırmaları filtrele"
+
 msgid "Filter workspaces…"
 msgstr "Çalışma alanlarını filtrele…"
 
@@ -10063,6 +10136,9 @@ msgstr "Son çalıştırmamın neden başarısız olduğunu bul"
 
 msgid "Find out why my last run failed…"
 msgstr "Son çalıştırmamın neden başarısız olduğunu bul…"
+
+msgid "Find the cause, fix it and rerun"
+msgstr "Nedeni bul, düzelt ve yeniden çalıştır"
 
 msgid "Finder"
 msgstr "Finder"
@@ -11019,6 +11095,9 @@ msgstr "Terminali gizle"
 msgid "Hide text"
 msgstr "Metni gizle"
 
+msgid "Hide the agent"
+msgstr "Ajanı gizle"
+
 msgid "Hide workspace activity"
 msgstr "Çalışma alanı etkinliğini gizle"
 
@@ -11171,6 +11250,9 @@ msgstr "Paralel ajan sistemi nasıl çalışıyor?"
 
 msgid "How grouped commands open."
 msgstr "Gruplanmış komutların nasıl açılacağı."
+
+msgid "How is it going?"
+msgstr "Nasıl gidiyor?"
 
 msgid "How is Paradev different from just running Claude Code in a terminal?"
 msgstr "Paradev'in Claude Code'u terminalde çalıştırmaktan farkı ne?"
@@ -12001,6 +12083,10 @@ msgstr "Birkaç dakika sürer ve denerken T3 Code'u kurulu bırakabilirsiniz."
 msgid "It takes a few minutes. On Conductor Cloud? Start with the <0>cloud guide</0>."
 msgstr "Birkaç dakika sürer. Conductor Cloud mu kullanıyorsunuz? <0>Bulut rehberiyle</0> başlayın."
 
+#. placeholder {0}: formatNumber(first.step)
+msgid "It was {from} at step {0}."
+msgstr "{0}. adımda {from} idi."
+
 msgid "It will open once the connection is back."
 msgstr "Bağlantı geri geldiğinde açılacak."
 
@@ -12316,9 +12402,6 @@ msgstr "En son (v{latestVersion})"
 msgid "Latest news"
 msgstr "Son haberler"
 
-msgid "Latest results"
-msgstr "En son sonuçlar"
-
 msgid "Launch"
 msgstr "Başlatma"
 
@@ -12362,6 +12445,10 @@ msgstr "Öğren"
 
 msgid "Learn more"
 msgstr "Daha fazla bilgi"
+
+msgctxt "result of a training run"
+msgid "Learned"
+msgstr "Öğrenilen"
 
 msgid "Learning rate"
 msgstr "Öğrenme oranı"
@@ -13680,6 +13767,10 @@ msgstr "En fazla çalıştırma sayısı"
 msgid "Most training time (hours)"
 msgstr "En uzun eğitim süresi (saat)"
 
+msgctxt "keyboard hint"
+msgid "move"
+msgstr "taşı"
+
 msgid "Move"
 msgstr "Taşı"
 
@@ -14045,6 +14136,9 @@ msgstr "Yeni bölüm"
 
 msgid "New section…"
 msgstr "Yeni bölüm…"
+
+msgid "New seed"
+msgstr "Yeni tohum"
 
 msgid "New session"
 msgstr "Yeni oturum"
@@ -14931,6 +15025,10 @@ msgstr "Takımınızdan henüz kimse otomasyon paylaşmadı."
 msgid "Nobody reviews differently because of it."
 msgstr "Kimse bu yüzden farklı inceleme yapmaz."
 
+msgctxt "value of a setting"
+msgid "none"
+msgstr "yok"
+
 msgid "None"
 msgstr "Yok"
 
@@ -14966,6 +15064,9 @@ msgstr "Kimlik doğrulanmadı. Bir bearer JWT, x-api-key veya oturum sağlayın.
 
 msgid "Not available on this server"
 msgstr "Bu sunucuda kullanılamıyor"
+
+msgid "Not better than the best earlier run"
+msgstr "Önceki en iyi çalıştırmadan daha iyi değil"
 
 msgid "Not bound · configure in Settings → Links"
 msgstr "Atanmadı · Ayarlar → Bağlantılar bölümünden yapılandırın"
@@ -15086,6 +15187,9 @@ msgstr "Not"
 msgid "Notes"
 msgstr "Notlar"
 
+msgid "Nothing changed"
+msgstr "Hiçbir şey değişmedi"
+
 msgid "Nothing finished yet."
 msgstr "Henüz biten bir şey yok."
 
@@ -15149,6 +15253,10 @@ msgstr "Notion bu ortam için yapılandırılmamış."
 msgid "now"
 msgstr "şimdi"
 
+msgid "Now"
+msgstr "Şimdi"
+
+msgctxt "training runs"
 msgid "Now"
 msgstr "Şimdi"
 
@@ -16273,6 +16381,9 @@ msgstr "Her PTY oturumunun sahibidir ve uygulama yeniden başlatmalarından sağ
 
 msgid "Package"
 msgstr "Paket"
+
+msgid "Packages"
+msgstr "Paketler"
 
 msgid "packages/ui · component registry"
 msgstr "packages/ui · bileşen kaydı"
@@ -18571,6 +18682,9 @@ msgstr "Yeniden açılıyor…"
 msgid "reorder agents"
 msgstr "ajanları yeniden sıralama"
 
+msgid "Repeat exactly"
+msgstr "Birebir tekrarla"
+
 msgid "Replace"
 msgstr "Değiştir"
 
@@ -19001,6 +19115,9 @@ msgctxt "what a tool returned"
 msgid "Result"
 msgstr "Sonuç"
 
+msgid "Result of each seed: {list}"
+msgstr "Her tohumun sonucu: {list}"
+
 msgid "Results"
 msgstr "Sonuçlar"
 
@@ -19021,6 +19138,9 @@ msgstr "Sıfırlanınca devam et"
 
 msgid "Resume automation"
 msgstr "Otomasyonu sürdür"
+
+msgid "Resume from here"
+msgstr "Buradan devam et"
 
 msgctxt "Paradev tool"
 msgid "Resumed automation"
@@ -19346,6 +19466,9 @@ msgstr "Çalışma alanında çalıştır"
 msgid "run issues in workspaces"
 msgstr "issue'ları çalışma alanlarında çalıştırma"
 
+msgid "Run more seeds"
+msgstr "Daha fazla tohum çalıştır"
+
 msgid "Run now"
 msgstr "Şimdi çalıştır"
 
@@ -19399,6 +19522,9 @@ msgstr "Bunu bir terminalde çalıştırın, ardından yazdırdığı belirteci 
 
 msgid "Run time"
 msgstr "Çalışma süresi"
+
+msgid "Run to compare the code with"
+msgstr "Kodun karşılaştırılacağı çalıştırma"
 
 msgid "Run workspace command"
 msgstr "Çalışma alanı komutunu çalıştır"
@@ -19498,8 +19624,14 @@ msgstr "Siz uyurken çalışır"
 msgid "Same as Switch Workspace"
 msgstr "“Çalışma alanı değiştir” ile aynı"
 
+msgid "Same as the best earlier run"
+msgstr "Önceki en iyi çalıştırmayla aynı"
+
 msgid "Same as the previous best"
 msgstr "Önceki en iyi sonuçla aynı"
+
+msgid "Same code, different setup"
+msgstr "Aynı kod, farklı kurulum"
 
 msgid "Same session"
 msgstr "Aynı oturum"
@@ -20062,6 +20194,10 @@ msgstr "Tohum"
 
 #. placeholder {0}: formatNumber(run.seed)
 #. placeholder {0}: formatNumber(run.spec.seed)
+msgid "seed {0}"
+msgstr "tohum {0}"
+
+#. placeholder {0}: formatNumber(run.seed)
 msgid "Seed {0}"
 msgstr "Tohum {0}"
 
@@ -20072,7 +20208,6 @@ msgid "Select"
 msgstr "Seçim"
 
 #. placeholder {0}: automation.name
-#. placeholder {0}: run.spec.name
 msgid "Select {0}"
 msgstr "{0} öğesini seç"
 
@@ -20850,6 +20985,9 @@ msgstr "Bu ajan için durum göster ve bildirim gönder."
 msgid "Show text"
 msgstr "Metni göster"
 
+msgid "Show the agent"
+msgstr "Ajanı göster"
+
 msgid "Show the next tab in the right sidebar without moving focus"
 msgstr "Odağı taşımadan sağ kenar çubuğunda sonraki sekmeyi göster"
 
@@ -21120,6 +21258,10 @@ msgstr "Simülatör"
 
 msgid "Simulator starts when the workspace wakes up"
 msgstr "Simülatör, çalışma alanı uyandığında başlar"
+
+msgctxt "compared with an earlier run"
+msgid "since"
+msgstr "şuna göre"
 
 msgid "Since 2025"
 msgstr "2025'ten beri"
@@ -21636,9 +21778,6 @@ msgstr "Baştan başla"
 msgid "Start from a template"
 msgstr "Şablondan başla"
 
-msgid "Start from an open model"
-msgstr "Açık bir modelle başlayın"
-
 msgid "Start new session"
 msgstr "Yeni oturum başlat"
 
@@ -21706,6 +21845,9 @@ msgstr "Sohbet oturumu başlatılıyor"
 
 msgid "Starting cloud workspace"
 msgstr "Bulut çalışma alanı başlatılıyor"
+
+msgid "Starting the agent"
+msgstr "Ajan başlatılıyor"
 
 msgid "Starting the agent…"
 msgstr "Aracı başlatılıyor…"
@@ -22582,6 +22724,9 @@ msgstr "Ajan bunu {displayName} ile yapabilir. Yükleyin ve {account} hesabını
 msgid "The agent can do this with {displayName}. Install it to continue."
 msgstr "Ajan bunu {displayName} ile yapabilir. Devam etmek için yükleyin."
 
+msgid "The agent can read the results, the output and the checkpoints here."
+msgstr "Ajan burada sonuçları, çıktıyı ve kontrol noktalarını okuyabilir."
+
 msgid "The agent can use {displayName} now."
 msgstr "Ajan artık {displayName} kullanabilir."
 
@@ -22677,6 +22822,12 @@ msgstr "Bulut çalışma alanı çalışmıyor. Başlatın, ardından tekrar den
 
 msgid "The cloud workspace should have started but didn't answer in time. The next run tries again."
 msgstr "Bulut çalışma alanının başlamış olması gerekiyordu ancak zamanında yanıt vermedi. Bir sonraki çalıştırma yeniden deneyecek."
+
+msgid "The code cannot be compared"
+msgstr "Kod karşılaştırılamıyor"
+
+msgid "The code changed too much to show here"
+msgstr "Kod burada gösterilemeyecek kadar çok değişti"
 
 msgid "The commands Paradev runs to set up, run and archive this project's workspaces, from the repository's config.toml."
 msgstr "Paradev'in bu projenin çalışma alanlarını hazırlamak, çalıştırmak ve arşivlemek için çalıştırdığı komutlar (deponun config.toml dosyası)."
@@ -23416,6 +23567,12 @@ msgstr "Bu normalden uzun sürüyor. Oturum zaten hazır olabilir. Yeniden yükl
 msgid "This is taking longer than usual. The workspace may already be ready. Reloading can pick it up."
 msgstr "Bu normalden uzun sürüyor. Çalışma alanı zaten hazır olabilir. Yeniden yüklemek onu getirebilir."
 
+msgid "This is the first result with this script, model and data."
+msgstr "Bu betik, model ve veriyle alınan ilk sonuç."
+
+msgid "This is the first run with saved code in this project. Later runs show what changed since an earlier run."
+msgstr "Bu, bu projede kayıtlı kodu olan ilk çalıştırma. Sonraki çalıştırmalar, önceki bir çalıştırmadan bu yana nelerin değiştiğini gösterir."
+
 msgid "This issue link is invalid."
 msgstr "Bu issue bağlantısı geçersiz."
 
@@ -23568,6 +23725,9 @@ msgstr "Bu işlem; etiketini, komutunu, argümanlarını, istem ve sürdürme ay
 
 msgid "This repository does not allow merging from here."
 msgstr "Bu depo buradan birleştirmeye izin vermiyor."
+
+msgid "This run"
+msgstr "Bu çalıştırma"
 
 msgid "This schedule has no runs left."
 msgstr "Bu zamanlamanın kalan çalıştırması yok."
@@ -23767,6 +23927,10 @@ msgstr "İpucu"
 
 msgid "Title"
 msgstr "Başlık"
+
+msgctxt "changed from A to B"
+msgid "to"
+msgstr "→"
 
 msgid "To"
 msgstr "Hedef"
@@ -24020,11 +24184,11 @@ msgstr "Çok küçük bir modeli sıfırdan eğit"
 msgid "Train from scratch on sample text for 60 steps. Saves validation loss and a checkpoint."
 msgstr "Örnek metinle 60 adımda sıfırdan eğit. Doğrulama kaybını ve bir kontrol noktasını kaydeder."
 
+msgid "Training loss"
+msgstr "Eğitim kaybı"
+
 msgid "Training minutes"
 msgstr "Eğitim dakikaları"
-
-msgid "Training now"
-msgstr "Şu anda eğitiliyor"
 
 msgid "Training settings"
 msgstr "Eğitim ayarları"
@@ -24899,6 +25063,21 @@ msgstr "Planınızın limitlerini kullanır."
 msgid "v2ProjectId does not match the workspace's project"
 msgstr "v2ProjectId, çalışma alanının projesiyle eşleşmiyor"
 
+msgid "Validation loss"
+msgstr "Doğrulama kaybı"
+
+#. placeholder {0}: formatNumber(loss, metricFormat("loss", loss))
+msgid "Validation loss {0}"
+msgstr "Doğrulama kaybı {0}"
+
+msgid "Validation loss is at or near its best, so there is no sign of overfitting."
+msgstr "Doğrulama kaybı en iyi değerinde veya ona yakın, yani aşırı öğrenme belirtisi yok."
+
+#. placeholder {0}: formatNumber(signal.bestStep)
+#. placeholder {1}: formatNumber( signal.bestValue, metricFormat("loss", signal.bestValue), )
+msgid "Validation loss was best at step {0} ({1}), while training loss kept falling. That is a sign of overfitting."
+msgstr "Doğrulama kaybı en iyi değerine {0}. adımda ulaştı ({1}), eğitim kaybı ise düşmeye devam etti. Bu, aşırı öğrenme belirtisidir."
+
 msgid "Value"
 msgstr "Değer"
 
@@ -25142,6 +25321,9 @@ msgctxt "Paradev tool"
 msgid "Waiting for terminal output"
 msgstr "Terminal çıktısı bekleniyor"
 
+msgid "Waiting for the first metrics"
+msgstr "İlk metrikler bekleniyor"
+
 msgid "Waiting for the subagent's first message…"
 msgstr "Alt ajanın ilk mesajı bekleniyor…"
 
@@ -25338,8 +25520,14 @@ msgstr "Neler değişti"
 msgid "What comes with you"
 msgstr "Sizinle neler gelir"
 
+msgid "What did this run show?"
+msgstr "Bu çalıştırma ne gösterdi?"
+
 msgid "What did you see on the page?"
 msgstr "Sayfada ne gördünüz?"
+
+msgid "What do you expect this run to show?"
+msgstr "Bu çalıştırmanın ne göstermesini bekliyorsun?"
 
 msgid "What do you want to do?"
 msgstr "Ne yapmak istiyorsunuz?"
@@ -25403,6 +25591,9 @@ msgstr "Hangi sorunu çözmeye çalışıyorsunuz?"
 
 msgid "What shipped"
 msgstr "Yayınlananlar"
+
+msgid "What should I try next?"
+msgstr "Sırada ne denemeliyim?"
 
 msgid "What should run automatically?"
 msgstr "Ne otomatik çalışmalı?"
@@ -25509,6 +25700,9 @@ msgstr "Hangi ajanlar bir otomasyonu çalıştırabilir?"
 msgid "Which AI coding agents are supported?"
 msgstr "Hangi AI kodlama ajanları destekleniyor?"
 
+msgid "Which one should I keep?"
+msgstr "Hangisini tutmalıyım?"
+
 msgid "Which plans include automations?"
 msgstr "Hangi planlar otomasyonları içerir?"
 
@@ -25523,6 +25717,10 @@ msgstr "Claude Code, Codex ve pdev'i kimin kullandığı, kimin hesabıyla ve ki
 
 msgid "Whole Task"
 msgstr "Tüm görev"
+
+msgctxt "reason for a training run"
+msgid "Why"
+msgstr "Neden"
 
 msgid "Width"
 msgstr "Genişlik"
@@ -25552,11 +25750,17 @@ msgstr "Simgeli"
 msgid "With label"
 msgstr "Etiketli"
 
+msgid "With one seed, this gap can be luck. Run another seed."
+msgstr "Tek tohumla bu fark şans eseri olabilir. Bir tohum daha çalıştır."
+
 msgid "with or without attachments"
 msgstr "ekli veya eksiz"
 
 msgid "With the Paradev mobile app, I can address production issues from anywhere."
 msgstr "Paradev mobil uygulamasıyla üretim ortamındaki sorunlara her yerden müdahale edebiliyorum."
+
+msgid "with uncommitted changes"
+msgstr "commit'lenmemiş değişikliklerle"
 
 msgid "Wordmark, black"
 msgstr "Yazı logosu, siyah"

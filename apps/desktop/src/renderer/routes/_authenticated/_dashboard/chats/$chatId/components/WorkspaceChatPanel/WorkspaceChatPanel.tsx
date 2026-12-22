@@ -3,10 +3,10 @@ import { SpinningIcon } from "@superset/ui/atoms/SpinningIcon";
 import { Tooltip, TooltipContent, TooltipTrigger } from "@superset/ui/tooltip";
 import { useNavigate } from "@tanstack/react-router";
 import { LuLoaderCircle, LuMaximize2, LuX } from "react-icons/lu";
+import { WorkspaceChat } from "renderer/routes/_authenticated/_dashboard/components/WorkspaceChat";
 import { navigateToWorkspace } from "renderer/routes/_authenticated/_dashboard/utils/workspace-navigation";
 import { WorkspaceProvider } from "renderer/routes/_authenticated/_dashboard/workspace/providers/WorkspaceProvider";
 import { useHostWorkspaces } from "renderer/routes/_authenticated/providers/HostWorkspacesProvider";
-import { WorkspaceChat } from "./components/WorkspaceChat";
 
 const ACTION =
 	"flex size-7 items-center justify-center rounded-md text-muted-foreground hover:bg-fill-hover hover:text-foreground";

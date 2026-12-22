@@ -33,8 +33,8 @@ export function ComparisonSummary({ runs }: { runs: RunRecord[] }) {
 				comparison.setups.some(({ runs }) => runs === 1)));
 	const metric = key ? metricLabel(key) : "";
 	return (
-		<section className="space-y-2 rounded-xl border border-border bg-card px-4 py-3.5 text-sm">
-			<p>
+		<section className="space-y-1.5 text-[13px]">
+			<p className="font-semibold text-[15px] leading-snug">
 				{!best || !comparison ? (
 					<Trans>No run is clearly best on the results so far.</Trans>
 				) : comparison.verdict === "single" ? (
@@ -48,18 +48,19 @@ export function ComparisonSummary({ runs }: { runs: RunRecord[] }) {
 					)
 				) : comparison.verdict === "close" ? (
 					<Trans>
-						Too close to call. <span className="font-medium">{best.name}</span>{" "}
-						is slightly ahead ({metric} {number(best.mean)}), but the difference
-						can come from the seed.
+						Too close to call.{" "}
+						<span className="font-semibold">{best.name}</span> is slightly ahead
+						({metric} {number(best.mean)}), but the difference can come from the
+						seed.
 					</Trans>
 				) : best.runs > 1 ? (
 					<Trans>
-						<span className="font-medium">{best.name}</span> has the best
+						<span className="font-semibold">{best.name}</span> has the best
 						result: {metric} {number(best.mean)} on average
 					</Trans>
 				) : (
 					<Trans>
-						<span className="font-medium">{best.name}</span> has the best
+						<span className="font-semibold">{best.name}</span> has the best
 						result: {metric} {number(best.mean)}
 					</Trans>
 				)}

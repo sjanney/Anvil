@@ -45,7 +45,7 @@ function WorkspaceLayout() {
 	const { workspaceId } = Route.useParams();
 	const isDemo = useAnvilDemoStore((state) => state.demo !== null);
 	if (workspaceId === DEMO_WORKSPACE_ID)
-		return isDemo ? <Outlet /> : <Redirect to="/home" replace />;
+		return isDemo ? <Outlet /> : <Redirect to="/training" replace />;
 	if (isDemo)
 		return (
 			<Redirect

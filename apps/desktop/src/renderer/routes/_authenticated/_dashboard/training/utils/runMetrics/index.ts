@@ -2,6 +2,7 @@ export {
 	bestRuns,
 	type ComparableRun,
 	defaultMetric,
+	hasRepeat,
 	headlineMetric,
 	isShare,
 	latestSample,

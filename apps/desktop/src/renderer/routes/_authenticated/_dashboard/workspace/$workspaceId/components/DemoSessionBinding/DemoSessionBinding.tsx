@@ -10,7 +10,14 @@ import { PageHeader } from "renderer/routes/_authenticated/_dashboard/components
 import { WorkspaceProvider } from "../../../providers/WorkspaceProvider";
 import { SessionView } from "../../hooks/usePaneRegistry/components/ChatSession/components/SessionView";
 
-export function DemoSessionBinding({ client }: { client: SessionClient }) {
+export function DemoSessionBinding({
+	client,
+	hasHeader = true,
+}: {
+	client: SessionClient;
+	/** False in a pane that has its own header. */
+	hasHeader?: boolean;
+}) {
 	const [queryClient] = useState(
 		() => new QueryClient({ defaultOptions: { queries: { retry: false } } }),
 	);
@@ -32,13 +39,15 @@ export function DemoSessionBinding({ client }: { client: SessionClient }) {
 			}}
 		>
 			<div className="flex h-full min-h-0 w-full flex-col">
-				<PageHeader
-					start={
-						<span className="truncate font-medium text-sm">
-							{DEMO_WORKSPACE_NAME}
-						</span>
-					}
-				/>
+				{hasHeader && (
+					<PageHeader
+						start={
+							<span className="truncate font-medium text-sm">
+								{DEMO_WORKSPACE_NAME}
+							</span>
+						}
+					/>
+				)}
 				<div className="min-h-0 flex-1">
 					<SessionView
 						client={client}

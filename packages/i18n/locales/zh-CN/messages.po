@@ -268,11 +268,6 @@ msgstr "{0, plural, one {#个结果} other {#个结果}}"
 msgid "{0, plural, one {# run ended} other {# runs ended}}"
 msgstr "{0, plural, other {# 次运行已结束}}"
 
-#. placeholder {0}: group.runs.length
-#. placeholder {0}: runs.length
-msgid "{0, plural, one {# run} other {# runs}}"
-msgstr "{0, plural, other {# 次运行}}"
-
 #. placeholder {0}: agents.length
 msgid "{0, plural, one {# running agent: hide details} other {# running agents: hide details}}"
 msgstr "{0, plural, one {#个运行中的智能体，隐藏详情} other {#个运行中的智能体，隐藏详情}}"
@@ -333,6 +328,10 @@ msgstr "{0, plural, other {提出了 # 个问题}}"
 #. placeholder {0}: Math.max(watchers.length, 1)
 msgid "{0, plural, one {Comments go to this agent} other {Comments go to these agents}}"
 msgstr "{0, plural, one {评论将发送给此智能体} other {评论将发送给这些智能体}}"
+
+#. placeholder {0}: runs.length
+msgid "{0, plural, one {Compare # run} other {Compare # runs}}"
+msgstr "{0, plural, other {比较 # 个运行}}"
 
 #. placeholder {0}: failures.length
 #. placeholder {0}: nextFailures.length
@@ -588,6 +587,11 @@ msgstr "{0} 正在处理"
 msgid "{0} more. Refine your search"
 msgstr "还有{0}个。请细化搜索"
 
+#. placeholder {0}: formatNumber(group.runs.length)
+#. placeholder {1}: formatNumber(group.experiment.maxRuns)
+msgid "{0} of {1}"
+msgstr "{0} / {1}"
+
 #. placeholder {0}: index + 1
 #. placeholder {1}: pages.length
 msgctxt "question progress"
@@ -631,7 +635,7 @@ msgstr "{0}个项目"
 msgid "{0} Running"
 msgstr "{0}项运行中"
 
-#. placeholder {0}: selected.length
+#. placeholder {0}: comparedIds.length
 msgid "{0} runs selected"
 msgstr "已选择 {0} 次运行"
 
@@ -1172,6 +1176,9 @@ msgstr "{total}项检查中有{failing}项失败"
 msgid "{fileCount, plural, one {# file changed in this workspace} other {# files changed in this workspace}}"
 msgstr "{fileCount, plural, one {此工作区中有 # 个文件更改} other {此工作区中有 # 个文件更改}}"
 
+msgid "{fileCount, plural, one {# file changed} other {# files changed}}"
+msgstr "{fileCount, plural, other {# 个文件已更改}}"
+
 msgid "{fileCount, plural, one {Edited # file} other {Edited # files}}"
 msgstr "{fileCount, plural, one {编辑了 # 个文件} other {编辑了 # 个文件}}"
 
@@ -1327,11 +1334,21 @@ msgstr "{messageCount, plural, one {正在复制对话（# 条消息）} other {
 msgid "{met} of {0} objectives carrying for {nextLabel} — {laggingLabels} furthest behind."
 msgstr "{0} 项目标中有 {met} 项在为 {nextLabel} 出力 —— {laggingLabels} 落后最多。"
 
+#. placeholder {0}: formatNumber(last.step)
+msgid "{metric} is {to} at step {0}"
+msgstr "第 {0} 步的 {metric} 为 {to}"
+
+msgid "{metric} is {value}, and the best before was {before}."
+msgstr "{metric} 为 {value}，此前最佳为 {before}。"
+
 msgid "{metric} of {target} or less"
 msgstr "{metric} 不高于 {target}"
 
 msgid "{metric} of {target} or more"
 msgstr "{metric} 不低于 {target}"
+
+msgid "{metric}: {value}"
+msgstr "{metric}：{value}"
 
 msgid "{minimumContrast}:1 contrast"
 msgstr "{minimumContrast}:1对比度"
@@ -2089,6 +2106,9 @@ msgstr "集中清理全应用的崩溃、卡死和重连失败。"
 msgid "A friend or colleague"
 msgstr "朋友或同事"
 
+msgid "A gap this small can be luck."
+msgstr "这么小的差距可能只是运气。"
+
 msgid "A gateway is signed in with an API key."
 msgstr "网关使用 API 密钥登录。"
 
@@ -2193,6 +2213,9 @@ msgstr "关于 {displayName}"
 
 msgid "About Paradev"
 msgstr "关于Paradev"
+
+msgid "About the same as the best earlier run"
+msgstr "与此前最佳运行基本持平"
 
 msgid "About three weeks from first call to offer, ending with a paid work trial. Every step is with a founder, and you hear back within 48 hours."
 msgstr "从第一次通话到发出 offer 大约三周，最后是一次带薪工作试用。每一步都由创始人参与，48 小时内给你答复。"
@@ -2709,6 +2732,10 @@ msgstr "对比基准分支"
 msgid "Against Main"
 msgstr "对比main"
 
+msgid "Agent"
+msgstr "智能体"
+
+msgctxt "training run chat"
 msgid "Agent"
 msgstr "智能体"
 
@@ -3233,6 +3260,9 @@ msgstr "Anthropic拒绝了此API密钥。"
 msgid "Anthropic rejected this token."
 msgstr "Anthropic拒绝了此令牌。"
 
+msgid "Anvil has no saved code for this run. It saves the code of each run in a Git project."
+msgstr "Anvil 没有保存此运行的代码。在 Git 项目中，它会保存每次运行的代码。"
+
 msgid "Anvil reads Hugging Face Trainer logs, and lines such as \"step 10 loss 0.5\". For any other script, write one line for each step:"
 msgstr "Anvil 会读取 Hugging Face Trainer 日志以及类似 \"step 10 loss 0.5\" 的行。对于其他脚本，请每一步写入一行："
 
@@ -3640,6 +3670,9 @@ msgstr "请求批准"
 
 msgid "Ask for this to be removed"
 msgstr "请求移除"
+
+msgid "Ask the agent"
+msgstr "询问智能体"
 
 msgid "Ask the agent instead"
 msgstr "改为请智能体处理"
@@ -4061,7 +4094,8 @@ msgstr "基于PR #{0}"
 msgid "Based on {0} tokens in the last 30 days, counting {1}."
 msgstr "基于最近30天的{0}个token，统计{1}。"
 
-msgid "Baseline"
+msgctxt "starting point of an experiment"
+msgid "baseline"
 msgstr "基线"
 
 msgid "Before"
@@ -4085,14 +4119,17 @@ msgstr "正在构建中。"
 msgid "Best"
 msgstr "最佳"
 
-msgid "Best of {script}"
-msgstr "{script} 的最佳结果"
-
-msgid "Best to worst"
-msgstr "最好到最差"
+msgid "Best before"
+msgstr "此前最佳"
 
 msgid "Better is"
 msgstr "更好的方向"
+
+msgid "Better than every earlier run"
+msgstr "优于此前所有运行"
+
+msgid "Better than every earlier run, but not proven yet"
+msgstr "优于此前所有运行，但尚未得到证实"
 
 msgid "Beyond: F5 is not a near-term claim"
 msgstr "再往后：F5不是近期的主张"
@@ -4347,6 +4384,9 @@ msgstr "浏览数据已清除"
 
 msgid "Browsing history"
 msgstr "浏览历史"
+
+msgid "Budget"
+msgstr "预算"
 
 msgid "Bug"
 msgstr "虫子"
@@ -4687,6 +4727,9 @@ msgstr "证书错误"
 
 msgid "Chain of Thought"
 msgstr "思维链"
+
+msgid "Change"
+msgstr "变化"
 
 msgid "Change avatar"
 msgstr "更换头像"
@@ -5572,6 +5615,10 @@ msgstr "联合创始人兼 CTO，TrainLoop (YC W25)"
 msgid "Code"
 msgstr "代码"
 
+msgctxt "tab with the source code of a run"
+msgid "Code"
+msgstr "代码"
+
 msgid "Code block"
 msgstr "代码块"
 
@@ -5758,8 +5805,15 @@ msgstr "{productName} 的公司简介、最新动态、品牌素材和媒体联�
 msgid "Company email"
 msgstr "公司邮箱"
 
+msgctxt "keyboard hint"
+msgid "compare"
+msgstr "比较"
+
 msgid "Compare"
 msgstr "对比"
+
+msgid "Compare {fullName}"
+msgstr "比较 {fullName}"
 
 msgid "Compare my last two runs…"
 msgstr "比较最近两次运行…"
@@ -5773,17 +5827,20 @@ msgstr "将 Paradev 与 Cursor、Claude Code、Codex、Windsurf、Devin、GitHub
 msgid "Compare plans"
 msgstr "方案对比"
 
-msgid "Compare runs"
-msgstr "比较运行"
-
 msgid "Compare these {count} runs"
 msgstr "比较这 {count} 次运行"
+
+msgid "Compare up to {MAX_COMPARED} runs at a time"
+msgstr "一次最多比较 {MAX_COMPARED} 个运行"
 
 msgid "Compare with"
 msgstr "比较对象"
 
 msgid "Compared against the default style"
 msgstr "与默认样式做了对比"
+
+msgid "Comparing the code"
+msgstr "正在比较代码"
 
 msgctxt "compare page type"
 msgid "Comparison"
@@ -5821,9 +5878,6 @@ msgstr "可组合的表单布局——搭配@superset/ui/form用于react-hook-fo
 
 msgid "Compute"
 msgstr "计算资源"
-
-msgid "Conclusion"
-msgstr "结论"
 
 msgid "Conductor chat history. Export it in Conductor under Settings → Account"
 msgstr "Conductor 聊天记录。请在 Conductor 的 Settings → Account 中导出"
@@ -6185,6 +6239,9 @@ msgstr "使用其他账号继续此对话"
 
 msgid "Continue this chat once the limit resets"
 msgstr "上限重置后继续此对话"
+
+msgid "Continue this experiment"
+msgstr "继续此实验"
 
 #. placeholder {0}: connector.displayName
 msgid "Continue to {0}"
@@ -7691,11 +7748,17 @@ msgstr "深色主题"
 msgid "Dashboard"
 msgstr "控制台"
 
+msgid "Data"
+msgstr "数据"
+
 msgid "Data & APIs"
 msgstr "数据与 API"
 
 msgid "Data display"
 msgstr "数据展示"
+
+msgid "Data version"
+msgstr "数据版本"
 
 msgid "Dataset"
 msgstr "数据集"
@@ -8757,6 +8820,9 @@ msgstr "每次运行都与智能体开始新的对话"
 msgid "Each seat adds its plan's hours to one pool your team shares:"
 msgstr "每个席位会把其套餐的时长加入整个团队共享的一个时长池："
 
+msgid "Each seed"
+msgstr "各个种子"
+
 msgid "Each session resumes where it left off."
 msgstr "每个会话都会从中断处继续。"
 
@@ -8771,6 +8837,10 @@ msgstr "每个界面都有各自的排版设置。更改会立即体现在实时
 
 msgid "Each workspace gets its own cloud machine and keeps working when your laptop is closed. Check in from your desktop or phone."
 msgstr "每个工作区都有独立的云端机器，笔记本合上也能继续工作。可在桌面端或手机上查看进度。"
+
+msgctxt "training runs"
+msgid "Earlier"
+msgstr "更早"
 
 msgid "Early 2024"
 msgstr "2024年初"
@@ -10010,6 +10080,9 @@ msgstr "筛选项目..."
 msgid "Filter projects…"
 msgstr "筛选项目…"
 
+msgid "Filter runs"
+msgstr "筛选运行"
+
 msgid "Filter workspaces…"
 msgstr "筛选工作区…"
 
@@ -10063,6 +10136,9 @@ msgstr "找出上次运行失败的原因"
 
 msgid "Find out why my last run failed…"
 msgstr "找出上次运行失败的原因…"
+
+msgid "Find the cause, fix it and rerun"
+msgstr "找出原因，修复后重新运行"
 
 msgid "Finder"
 msgstr "Finder"
@@ -11019,6 +11095,9 @@ msgstr "隐藏终端"
 msgid "Hide text"
 msgstr "隐藏文本"
 
+msgid "Hide the agent"
+msgstr "隐藏智能体"
+
 msgid "Hide workspace activity"
 msgstr "隐藏工作区动态"
 
@@ -11171,6 +11250,9 @@ msgstr "并行智能体系统是怎么工作的？"
 
 msgid "How grouped commands open."
 msgstr "分组命令的打开方式。"
+
+msgid "How is it going?"
+msgstr "进展如何？"
 
 msgid "How is Paradev different from just running Claude Code in a terminal?"
 msgstr "Paradev和直接在终端里跑Claude Code有什么不同？"
@@ -12001,6 +12083,10 @@ msgstr "只需几分钟，试用期间可以保留已安装的 T3 Code。"
 msgid "It takes a few minutes. On Conductor Cloud? Start with the <0>cloud guide</0>."
 msgstr "只需几分钟。在用 Conductor Cloud？请先看<0>云端指南</0>。"
 
+#. placeholder {0}: formatNumber(first.step)
+msgid "It was {from} at step {0}."
+msgstr "第 {0} 步时为 {from}。"
+
 msgid "It will open once the connection is back."
 msgstr "网络恢复后会自动打开。"
 
@@ -12316,9 +12402,6 @@ msgstr "最新（v{latestVersion}）"
 msgid "Latest news"
 msgstr "最新动态"
 
-msgid "Latest results"
-msgstr "最新结果"
-
 msgid "Launch"
 msgstr "启动"
 
@@ -12362,6 +12445,10 @@ msgstr "学习"
 
 msgid "Learn more"
 msgstr "了解更多"
+
+msgctxt "result of a training run"
+msgid "Learned"
+msgstr "结论"
 
 msgid "Learning rate"
 msgstr "学习率"
@@ -13680,6 +13767,10 @@ msgstr "最多运行次数"
 msgid "Most training time (hours)"
 msgstr "最长训练时间（小时）"
 
+msgctxt "keyboard hint"
+msgid "move"
+msgstr "移动"
+
 msgid "Move"
 msgstr "移动"
 
@@ -14045,6 +14136,9 @@ msgstr "新建分区"
 
 msgid "New section…"
 msgstr "新建分区…"
+
+msgid "New seed"
+msgstr "新种子"
 
 msgid "New session"
 msgstr "新建会话"
@@ -14931,6 +15025,10 @@ msgstr "团队里还没有人共享自动化。"
 msgid "Nobody reviews differently because of it."
 msgstr "没有人因此改变审查方式。"
 
+msgctxt "value of a setting"
+msgid "none"
+msgstr "无"
+
 msgid "None"
 msgstr "无"
 
@@ -14966,6 +15064,9 @@ msgstr "未通过身份验证。请提供bearer JWT、x-api-key或session。"
 
 msgid "Not available on this server"
 msgstr "此服务器不可用"
+
+msgid "Not better than the best earlier run"
+msgstr "未优于此前最佳运行"
 
 msgid "Not bound · configure in Settings → Links"
 msgstr "未绑定 · 在设置→链接中配置"
@@ -15086,6 +15187,9 @@ msgstr "注意"
 msgid "Notes"
 msgstr "笔记"
 
+msgid "Nothing changed"
+msgstr "没有变化"
+
 msgid "Nothing finished yet."
 msgstr "暂无已完成的任务。"
 
@@ -15151,6 +15255,10 @@ msgstr "刚刚"
 
 msgid "Now"
 msgstr "现在"
+
+msgctxt "training runs"
+msgid "Now"
+msgstr "当前"
 
 msgid "Now I open the workspace on my phone, type the one line it's waiting for, and it carries on."
 msgstr "现在，我在手机上打开工作区，输入它正在等待的那一行，它就会继续工作。"
@@ -16273,6 +16381,9 @@ msgstr "持有所有PTY会话，并在应用重启后继续存活。"
 
 msgid "Package"
 msgstr "包裹"
+
+msgid "Packages"
+msgstr "软件包"
 
 msgid "packages/ui · component registry"
 msgstr "packages/ui · 组件清单"
@@ -18571,6 +18682,9 @@ msgstr "正在重新打开…"
 msgid "reorder agents"
 msgstr "重新排序智能体"
 
+msgid "Repeat exactly"
+msgstr "完全重复"
+
 msgid "Replace"
 msgstr "替换"
 
@@ -19001,6 +19115,9 @@ msgctxt "what a tool returned"
 msgid "Result"
 msgstr "结果"
 
+msgid "Result of each seed: {list}"
+msgstr "各种子的结果：{list}"
+
 msgid "Results"
 msgstr "结果"
 
@@ -19021,6 +19138,9 @@ msgstr "重置后继续"
 
 msgid "Resume automation"
 msgstr "恢复自动化"
+
+msgid "Resume from here"
+msgstr "从此处继续"
 
 msgctxt "Paradev tool"
 msgid "Resumed automation"
@@ -19346,6 +19466,9 @@ msgstr "在工作区中运行"
 msgid "run issues in workspaces"
 msgstr "在工作区中运行议题"
 
+msgid "Run more seeds"
+msgstr "运行更多种子"
+
 msgid "Run now"
 msgstr "立即运行"
 
@@ -19399,6 +19522,9 @@ msgstr "在终端中运行此命令，然后粘贴它输出的令牌："
 
 msgid "Run time"
 msgstr "运行时长"
+
+msgid "Run to compare the code with"
+msgstr "用于比较代码的运行"
 
 msgid "Run workspace command"
 msgstr "运行工作区命令"
@@ -19498,8 +19624,14 @@ msgstr "你睡觉时也在运行"
 msgid "Same as Switch Workspace"
 msgstr "与“切换工作区”相同"
 
+msgid "Same as the best earlier run"
+msgstr "与此前最佳运行相同"
+
 msgid "Same as the previous best"
 msgstr "与之前的最佳结果相同"
+
+msgid "Same code, different setup"
+msgstr "代码相同，配置不同"
 
 msgid "Same session"
 msgstr "同一会话"
@@ -20062,6 +20194,10 @@ msgstr "种子"
 
 #. placeholder {0}: formatNumber(run.seed)
 #. placeholder {0}: formatNumber(run.spec.seed)
+msgid "seed {0}"
+msgstr "种子 {0}"
+
+#. placeholder {0}: formatNumber(run.seed)
 msgid "Seed {0}"
 msgstr "种子 {0}"
 
@@ -20072,7 +20208,6 @@ msgid "Select"
 msgstr "选择框"
 
 #. placeholder {0}: automation.name
-#. placeholder {0}: run.spec.name
 msgid "Select {0}"
 msgstr "选择 {0}"
 
@@ -20850,6 +20985,9 @@ msgstr "为此智能体显示状态并发送通知。"
 msgid "Show text"
 msgstr "显示文本"
 
+msgid "Show the agent"
+msgstr "显示智能体"
+
 msgid "Show the next tab in the right sidebar without moving focus"
 msgstr "显示右侧边栏中的下一个标签页，不移动焦点"
 
@@ -21120,6 +21258,10 @@ msgstr "模拟器"
 
 msgid "Simulator starts when the workspace wakes up"
 msgstr "工作区唤醒后将启动模拟器"
+
+msgctxt "compared with an earlier run"
+msgid "since"
+msgstr "对比"
 
 msgid "Since 2025"
 msgstr "自2025年起"
@@ -21636,9 +21778,6 @@ msgstr "重新开始"
 msgid "Start from a template"
 msgstr "从模板开始"
 
-msgid "Start from an open model"
-msgstr "从开放模型开始"
-
 msgid "Start new session"
 msgstr "开始新会话"
 
@@ -21706,6 +21845,9 @@ msgstr "正在启动聊天会话"
 
 msgid "Starting cloud workspace"
 msgstr "正在启动云端工作区"
+
+msgid "Starting the agent"
+msgstr "正在启动智能体"
 
 msgid "Starting the agent…"
 msgstr "正在启动智能体…"
@@ -22582,6 +22724,9 @@ msgstr "智能体可以借助 {displayName} 完成此操作。请安装并连接
 msgid "The agent can do this with {displayName}. Install it to continue."
 msgstr "智能体可以借助 {displayName} 完成此操作。请安装以继续。"
 
+msgid "The agent can read the results, the output and the checkpoints here."
+msgstr "智能体可以在这里读取结果、输出和检查点。"
+
 msgid "The agent can use {displayName} now."
 msgstr "智能体现在可以使用 {displayName} 了。"
 
@@ -22677,6 +22822,12 @@ msgstr "云端工作区未运行。请先启动它，然后重试。"
 
 msgid "The cloud workspace should have started but didn't answer in time. The next run tries again."
 msgstr "云端工作区本应已启动，但没有及时响应。下次运行时会重试。"
+
+msgid "The code cannot be compared"
+msgstr "无法比较代码"
+
+msgid "The code changed too much to show here"
+msgstr "代码改动过多，无法在此显示"
 
 msgid "The commands Paradev runs to set up, run and archive this project's workspaces, from the repository's config.toml."
 msgstr "Paradev 在设置、运行和归档此项目的工作区时执行的命令，来自仓库的 config.toml。"
@@ -23416,6 +23567,12 @@ msgstr "这比平时耗时更久。会话可能已经就绪。重新加载即可
 msgid "This is taking longer than usual. The workspace may already be ready. Reloading can pick it up."
 msgstr "这比平时耗时更久。工作区可能已经就绪。重新加载即可接上。"
 
+msgid "This is the first result with this script, model and data."
+msgstr "这是使用此脚本、模型和数据的首个结果。"
+
+msgid "This is the first run with saved code in this project. Later runs show what changed since an earlier run."
+msgstr "这是此项目中首个保存了代码的运行。之后的运行会显示与更早运行相比的变化。"
+
 msgid "This issue link is invalid."
 msgstr "此议题链接无效。"
 
@@ -23568,6 +23725,9 @@ msgstr "这会用当前内置配置替换它的名称、命令、参数、提示
 
 msgid "This repository does not allow merging from here."
 msgstr "此仓库不允许从这里合并。"
+
+msgid "This run"
+msgstr "此运行"
 
 msgid "This schedule has no runs left."
 msgstr "此计划已没有剩余的运行。"
@@ -23767,6 +23927,10 @@ msgstr "提示"
 
 msgid "Title"
 msgstr "标题"
+
+msgctxt "changed from A to B"
+msgid "to"
+msgstr "→"
 
 msgid "To"
 msgstr "到"
@@ -24020,11 +24184,11 @@ msgstr "从零开始训练微型模型"
 msgid "Train from scratch on sample text for 60 steps. Saves validation loss and a checkpoint."
 msgstr "使用示例文本从零开始训练 60 步。保存验证损失和一个检查点。"
 
+msgid "Training loss"
+msgstr "训练损失"
+
 msgid "Training minutes"
 msgstr "训练分钟数"
-
-msgid "Training now"
-msgstr "正在训练"
 
 msgid "Training settings"
 msgstr "训练设置"
@@ -24899,6 +25063,21 @@ msgstr "使用你的套餐额度。"
 msgid "v2ProjectId does not match the workspace's project"
 msgstr "v2ProjectId与该工作区的项目不匹配"
 
+msgid "Validation loss"
+msgstr "验证损失"
+
+#. placeholder {0}: formatNumber(loss, metricFormat("loss", loss))
+msgid "Validation loss {0}"
+msgstr "验证损失 {0}"
+
+msgid "Validation loss is at or near its best, so there is no sign of overfitting."
+msgstr "验证损失处于或接近最佳值，因此没有过拟合的迹象。"
+
+#. placeholder {0}: formatNumber(signal.bestStep)
+#. placeholder {1}: formatNumber( signal.bestValue, metricFormat("loss", signal.bestValue), )
+msgid "Validation loss was best at step {0} ({1}), while training loss kept falling. That is a sign of overfitting."
+msgstr "验证损失在第 {0} 步最佳（{1}），而训练损失仍在持续下降。这是过拟合的迹象。"
+
 msgid "Value"
 msgstr "值"
 
@@ -25142,6 +25321,9 @@ msgctxt "Paradev tool"
 msgid "Waiting for terminal output"
 msgstr "正在等待终端输出"
 
+msgid "Waiting for the first metrics"
+msgstr "正在等待首批指标"
+
 msgid "Waiting for the subagent's first message…"
 msgstr "正在等待子智能体的第一条消息…"
 
@@ -25338,8 +25520,14 @@ msgstr "变化内容"
 msgid "What comes with you"
 msgstr "哪些可以带走"
 
+msgid "What did this run show?"
+msgstr "此运行说明了什么？"
+
 msgid "What did you see on the page?"
 msgstr "你在页面上看到了什么？"
+
+msgid "What do you expect this run to show?"
+msgstr "你希望此运行说明什么？"
 
 msgid "What do you want to do?"
 msgstr "你想做什么？"
@@ -25403,6 +25591,9 @@ msgstr "你想解决什么问题？"
 
 msgid "What shipped"
 msgstr "已发布内容"
+
+msgid "What should I try next?"
+msgstr "接下来我该尝试什么？"
 
 msgid "What should run automatically?"
 msgstr "哪些事应该自动运行？"
@@ -25509,6 +25700,9 @@ msgstr "哪些智能体可以运行自动化？"
 msgid "Which AI coding agents are supported?"
 msgstr "支持哪些AI编码智能体？"
 
+msgid "Which one should I keep?"
+msgstr "我该保留哪一个？"
+
 msgid "Which plans include automations?"
 msgstr "哪些套餐包含自动化？"
 
@@ -25523,6 +25717,10 @@ msgstr "谁在使用 Claude Code、Codex 和 pdev，使用谁的账户，以及�
 
 msgid "Whole Task"
 msgstr "完整任务"
+
+msgctxt "reason for a training run"
+msgid "Why"
+msgstr "目的"
 
 msgid "Width"
 msgstr "宽度"
@@ -25552,11 +25750,17 @@ msgstr "带图标"
 msgid "With label"
 msgstr "带标签"
 
+msgid "With one seed, this gap can be luck. Run another seed."
+msgstr "只有一个种子时，这个差距可能只是运气。请再运行一个种子。"
+
 msgid "with or without attachments"
 msgstr "有无附件均可"
 
 msgid "With the Paradev mobile app, I can address production issues from anywhere."
 msgstr "有了 Paradev 手机应用，我可以随时随地处理生产环境问题。"
+
+msgid "with uncommitted changes"
+msgstr "包含未提交的更改"
 
 msgid "Wordmark, black"
 msgstr "文字标志，黑色"

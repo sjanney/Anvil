@@ -7,7 +7,7 @@ import { LuArrowRight } from "react-icons/lu";
 import { AnvilRunStatusBadge } from "../../../../components/AnvilRunStatusBadge";
 import { AnvilRunWait } from "../../../../components/AnvilRunWait";
 import type { RunWait } from "../../../../hooks/useRunWaits";
-import type { TrainingRunRow } from "../../../components/TrainingRunsView/types";
+import type { TrainingRunRow } from "../../../types";
 
 const RECENT = 5;
 

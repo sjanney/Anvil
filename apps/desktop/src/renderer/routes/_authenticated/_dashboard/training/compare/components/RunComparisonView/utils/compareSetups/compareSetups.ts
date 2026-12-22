@@ -1,5 +1,6 @@
 import type { RunRecord } from "../../../../../types";
 import { metricDirection } from "../../../../../utils/bestRunByMetric";
+import { isCloseResult } from "../../../../../utils/isCloseResult";
 
 /** One setup is every run that differs only in its seed. */
 export interface ComparedSetup {
@@ -15,9 +16,6 @@ export interface SetupComparison {
 	/** "repeat" means that one run of each setup is not enough to be sure. */
 	verdict: "single" | "better" | "repeat" | "close";
 }
-
-/** A difference this small, as a share of the best value, can come from the seed alone. */
-const CLOSE_SHARE = 0.01;
 
 const setupKey = ({ spec, configuration, provenance }: RunRecord) =>
 	JSON.stringify([
@@ -60,9 +58,8 @@ export function compareSetups(
 	if (!first) return null;
 	if (!second) return { setups, verdict: "single" };
 	const overlaps = sign * (first.worst - second.best) >= 0;
-	const isSmall =
-		Math.abs(first.mean - second.mean) <= Math.abs(first.mean) * CLOSE_SHARE;
-	if (overlaps || isSmall) return { setups, verdict: "close" };
+	if (overlaps || isCloseResult(first.mean, second.mean))
+		return { setups, verdict: "close" };
 	const isRepeated = first.runs > 1 && second.runs > 1;
 	return { setups, verdict: isRepeated ? "better" : "repeat" };
 }

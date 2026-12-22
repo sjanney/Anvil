@@ -26,13 +26,13 @@ export function ExperimentVerdict({
 	const number = (value: number) =>
 		formatNumber(value, metricFormat(metricKey, value));
 	const metric = metricLabel(metricKey);
-	const name = <span className="font-medium">{bestName}</span>;
+	const name = <span>{bestName}</span>;
 	const needsSeeds =
 		verdict === "unproven" &&
 		((best?.seeds ?? 0) < MIN_SEEDS || (baseline?.seeds ?? 0) < MIN_SEEDS);
 	return (
-		<section className="space-y-1 rounded-xl border border-border bg-card px-4 py-3.5 text-sm">
-			<p>
+		<section className="space-y-0.5 text-[13px]">
+			<p className="font-semibold text-[15px] leading-snug">
 				{!best || !baseline ? (
 					<Trans>No run has finished with a result yet.</Trans>
 				) : verdict === null ? (

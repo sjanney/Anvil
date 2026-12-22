@@ -2,7 +2,7 @@ import { expect, test } from "bun:test";
 import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
-import { fingerprintData, readCode } from "./reproducibility";
+import { diffSnapshots, fingerprintData, readCode } from "./reproducibility";
 
 test("a snapshot keeps uncommitted code but no environment file or index change", async () => {
 	const repo = mkdtempSync(join(tmpdir(), "anvil-snapshot-"));
@@ -60,6 +60,28 @@ test("files that a script writes do not make the code different", async () => {
 		expect(named.code).not.toBe(before.code);
 		writeFileSync(join(repo, "model.py"), "new");
 		expect((await readCode(repo, [])).code).not.toBe(before.code);
+	} finally {
+		rmSync(repo, { recursive: true, force: true });
+	}
+});
+
+test("a snapshot diff shows uncommitted changes, whatever the Git settings", async () => {
+	const repo = mkdtempSync(join(tmpdir(), "anvil-diff-"));
+	try {
+		await Bun.$`git init -q && git config diff.noprefix true && git config color.ui always`
+			.cwd(repo)
+			.quiet();
+		writeFileSync(join(repo, "train.py"), "lr = 1\n");
+		const before = (await readCode(repo, [], "a")).snapshot ?? "";
+		writeFileSync(join(repo, "train.py"), "lr = 2\n");
+		const after = (await readCode(repo, [], "b")).snapshot ?? "";
+		expect(await diffSnapshots(repo, before, before)).toBe("");
+		expect(await diffSnapshots(repo, before, after)).toContain(
+			"--- a/train.py\n+++ b/train.py\n@@ -1 +1 @@\n-lr = 1\n+lr = 2",
+		);
+		writeFileSync(join(repo, "big.py"), "x = 1\n".repeat(200_000));
+		const large = (await readCode(repo, [], "c")).snapshot ?? "";
+		expect(await diffSnapshots(repo, after, large)).toBeNull();
 	} finally {
 		rmSync(repo, { recursive: true, force: true });
 	}

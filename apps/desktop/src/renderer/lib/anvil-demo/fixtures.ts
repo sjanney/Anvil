@@ -24,6 +24,10 @@ interface DemoRunSpec {
 	script?: string;
 	dataset?: string;
 	log?: string;
+	hypothesis?: string;
+	conclusion?: string;
+	/** The validation loss stops falling while the training loss goes on. */
+	overfits?: boolean;
 }
 
 const RUNS: DemoRunSpec[] = [
@@ -37,6 +41,9 @@ const RUNS: DemoRunSpec[] = [
 		model: "Qwen/Qwen3-4B-Instruct-2507",
 		metric: 0.64,
 		args: ["--rank", "16"],
+		hypothesis: "Rank 32 overfits. A smaller adapter can keep its gain.",
+		conclusion:
+			"It did, it is under the 0.65 target, and it trained 11 minutes faster.",
 		baseline: 1.84,
 		gpu: 0,
 	},
@@ -50,6 +57,10 @@ const RUNS: DemoRunSpec[] = [
 		model: "Qwen/Qwen3-4B-Instruct-2507",
 		metric: 0.66,
 		args: ["--rank", "32"],
+		overfits: true,
+		hypothesis:
+			"Rank 8 is above the target. A larger adapter should get closer.",
+		conclusion: "Closer, but it starts to overfit near step 440.",
 		baseline: 1.83,
 		gpu: 0,
 	},
@@ -63,6 +74,8 @@ const RUNS: DemoRunSpec[] = [
 		model: "Qwen/Qwen3-4B-Instruct-2507",
 		metric: 0.72,
 		args: ["--rank", "8"],
+		hypothesis: "Start small, to have a baseline.",
+		conclusion: "Fast to train, but worse at account recovery.",
 		baseline: 1.86,
 		gpu: 0,
 	},
@@ -170,6 +183,31 @@ const RUNS: DemoRunSpec[] = [
 	},
 ];
 
+// The code changed after the run that had no memory left.
+const FIRST_CODE = ["oom", "dataset-check"];
+const DEMO_SNAPSHOTS = { first: "a".repeat(40), current: "b".repeat(40) };
+
+export const DEMO_CODE_PATCH = `diff --git a/train.py b/train.py
+index 3f1c2aa..9d04be1 100644
+--- a/train.py
++++ b/train.py
+@@ -18,9 +18,11 @@ def load_model(name: str):
+     model = AutoModelForCausalLM.from_pretrained(name, dtype=torch.bfloat16)
+-    model.config.use_cache = True
++    model.config.use_cache = False
++    model.gradient_checkpointing_enable()
+     return model
+ 
+ 
+-MAX_LENGTH = 8192
+-BATCH_SIZE = 8
++MAX_LENGTH = 2048
++BATCH_SIZE = 2
++GRADIENT_ACCUMULATION = 4
+ LEARNING_RATE = 2e-4
+ 
+`;
+
 export const DEMO_EXPERIMENT_ID = "00000000-0000-4000-a000-000000000001";
 const RANK_RUNS = ["rank-8", "rank-16", "rank-32"];
 
@@ -192,6 +230,9 @@ export function makeDemoRuns(now: number): RunRecord[] {
 				? "roneneldan/TinyStories"
 				: "Support QA examples",
 			log,
+			hypothesis,
+			conclusion,
+			overfits = false,
 		}) => {
 			const createdAt = now - age * MINUTE;
 			const startedAt = status === "queued" ? null : createdAt + 10_000;
@@ -216,9 +257,17 @@ export function makeDemoRuns(now: number): RunRecord[] {
 								const fraction = index / (status === "running" ? 13 : 24);
 								const improvement = (1 - fraction) ** 2.4;
 								const value = metric + (baseline - metric) * improvement;
+								const round = (loss: number) => Math.round(loss * 1000) / 1000;
+								const isCheck = status !== "running" && index % 3 === 0;
+								const dip = overfits
+									? 0.03 * Math.exp(-(((fraction - 0.85) / 0.1) ** 2))
+									: 0;
 								return {
 									step: (index + 1) * 20,
-									values: { loss: Math.round(value * 1000) / 1000 },
+									values: {
+										loss: round(value - (overfits ? 0.12 : 0.03) * fraction),
+										...(isCheck && { validation_loss: round(value - dip) }),
+									},
 								};
 							},
 						);
@@ -252,6 +301,16 @@ export function makeDemoRuns(now: number): RunRecord[] {
 								? "Validation finished\nRun artifacts saved"
 								: ""),
 				logTruncated: false,
+				provenance: {
+					workspaceId: null,
+					commit: null,
+					dirty: false,
+					snapshot: FIRST_CODE.includes(id)
+						? DEMO_SNAPSHOTS.first
+						: DEMO_SNAPSHOTS.current,
+				},
+				hypothesis: hypothesis ?? null,
+				conclusion: conclusion ?? null,
 				experimentId: RANK_RUNS.includes(id) ? DEMO_EXPERIMENT_ID : null,
 				progress: {
 					samples,
@@ -436,8 +495,8 @@ export function makeDemoExperiment(runs: RunRecord[], now: number) {
 			seed: 0,
 			status: run.status,
 			value: run.artifacts.metrics?.validation_loss ?? null,
-			hypothesis: null,
-			conclusion: null,
+			hypothesis: run.hypothesis ?? null,
+			conclusion: run.conclusion ?? null,
 		})),
 	};
 }

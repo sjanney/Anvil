@@ -36,3 +36,21 @@ export const runExperimentPrompt = ({
 	goal: string;
 }) =>
 	`Work on Anvil experiment ${id}. Goal: ${goal}\nUse the bundled Anvil experiment skill. Read the goal, metric and budget with \`anvil run experiment get ${id}\`. Start with a baseline, change one thing at a time, and repeat promising setups with 2 or more seeds. Launch each run with \`--experiment ${id}\` and write down what you expect. When the goal is met or the budget is used, finish the experiment with a conclusion and tell me what worked.`;
+
+/** A question typed next to a run, with what the agent needs to look it up. */
+export const aboutRunsPrompt = (
+	runs: readonly PromptRun[],
+	question: string,
+) =>
+	runs.length === 0
+		? question
+		: `${question}\n\nThis is about ${runs.map(describe).join(" and ")}. ${runs.map(read).join(" ")}`;
+
+export const aboutExperimentPrompt = (
+	{ id, goal }: { id: string; goal: string },
+	question: string,
+) =>
+	`${question}\n\nThis is about Anvil experiment ${id} ("${goal}"). Read it with \`anvil run experiment get ${id}\`.`;
+
+export const repeatSeedsPrompt = ({ id, goal }: { id: string; goal: string }) =>
+	`Anvil experiment ${id} ("${goal}") needs more seeds before its result is proven. Read it with \`anvil run experiment get ${id}\`. Repeat the best setup and the baseline with \`anvil run again <run id> --seed <n> --experiment ${id}\` until each has 2 or more seeds, and stay inside the budget. Then tell me if the result holds.`;
