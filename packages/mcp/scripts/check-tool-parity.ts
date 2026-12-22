@@ -91,6 +91,7 @@ const CLI_ONLY = new Set([
 	// ANVIL: "run mcp" serves the training tools locally; the host refuses relayed calls.
 	"run again",
 	"run cancel",
+	"run compare",
 	"run experiment finish",
 	"run experiment get",
 	"run experiment list",
