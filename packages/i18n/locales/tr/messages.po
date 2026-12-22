@@ -209,10 +209,6 @@ msgstr "{0, plural, one {# etiket} other {# etiket}}"
 msgid "{0, plural, one {# login} other {# logins}}"
 msgstr "{0, plural, one {# oturum bilgisi} other {# oturum bilgisi}}"
 
-#. placeholder {0}: gpus.length
-msgid "{0, plural, one {# NVIDIA GPU} other {# NVIDIA GPUs}}"
-msgstr "{0, plural, one {# NVIDIA GPU} other {# NVIDIA GPU}}"
-
 #. placeholder {0}: summary.passed
 msgid "{0, plural, one {# passed} other {# passed}}"
 msgstr "{0, plural, one {# geçti} other {# geçti}}"
@@ -267,6 +263,10 @@ msgstr "{0, plural, one {# sonuç} other {# sonuç}}"
 #. placeholder {0}: ended.length
 msgid "{0, plural, one {# run ended} other {# runs ended}}"
 msgstr "{0, plural, one {# çalıştırma sona erdi} other {# çalıştırma sona erdi}}"
+
+#. placeholder {0}: queue.length
+msgid "{0, plural, one {# run is waiting.} other {# runs are waiting.}}"
+msgstr "{0, plural, one {# çalıştırma bekliyor.} other {# çalıştırma bekliyor.}}"
 
 #. placeholder {0}: agents.length
 msgid "{0, plural, one {# running agent: hide details} other {# running agents: hide details}}"
@@ -421,6 +421,14 @@ msgstr "{0, plural, one {# çalışma alanı çalıştır} other {# çalışma a
 msgid "{0, plural, one {Show # more line} other {Show # more lines}}"
 msgstr "{0, plural, one {# satır daha göster} other {# satır daha göster}}"
 
+#. placeholder {0}: gpus.length
+msgid "{0, plural, one {The GPU can take a run} other {All # GPUs can take a run}}"
+msgstr "{0, plural, one {GPU çalıştırma için boş} other {# GPU’nun tümü çalıştırma için boş}}"
+
+#. placeholder {0}: gpus.length
+msgid "{0, plural, one {The GPU is training} other {All # GPUs are training}}"
+msgstr "{0, plural, one {GPU eğitim yapıyor} other {# GPU’nun tümü eğitim yapıyor}}"
+
 #. placeholder {0}: move.chats.total - move.chats.ready
 msgid "{0, plural, one {This workspace moved. Its # chat stayed here.} other {This workspace moved. Its # chats stayed here.}}"
 msgstr "{0, plural, one {Bu çalışma alanı taşındı. # sohbeti burada kaldı.} other {Bu çalışma alanı taşındı. # sohbeti burada kaldı.}}"
@@ -446,10 +454,6 @@ msgstr "{0} · {1} kullanıldı"
 #. placeholder {0}: host.version
 msgid "{0} · behind"
 msgstr "{0} · eski"
-
-#. placeholder {0}: appleGpu.name
-msgid "{0} (shares the main memory)"
-msgstr "{0} (ana belleği paylaşır)"
 
 #. placeholder {0}: creator.name
 #. placeholder {0}: option.name
@@ -496,6 +500,10 @@ msgstr "{0} dalı"
 msgid "{0} calls"
 msgstr "{0} çağrı"
 
+#. placeholder {0}: formatList(free.map(nameOf), { type: "conjunction" })
+msgid "{0} can take a run"
+msgstr "Çalıştırma için boş: {0}"
+
 #. placeholder {0}: params?.agent
 msgid "{0} cannot be signed in this way yet."
 msgstr "{0} henüz bu şekilde oturum açamıyor."
@@ -527,9 +535,15 @@ msgstr "{1} ile biten {0}"
 msgid "{0} files already exist in {where}. Do you want to replace them?"
 msgstr "{where} konumunda {0} dosya zaten var. Bunları değiştirmek istiyor musunuz?"
 
+#. placeholder {0}: formatBytes(data.freeDiskBytes)
 #. placeholder {0}: formatBytes(free)
 msgid "{0} free"
 msgstr "{0} boş"
+
+#. placeholder {0}: nameOf(gpu)
+#. placeholder {1}: formatBytes(gpu.totalBytes - gpu.usedBytes)
+msgid "{0} has {1} of free memory."
+msgstr "{0}: {1} boş bellek var."
 
 #. placeholder {0}: displayName(variables.name)
 msgid "{0} installed"
@@ -587,7 +601,9 @@ msgstr "{0} bunun üzerinde çalışıyor"
 msgid "{0} more. Refine your search"
 msgstr "{0} tane daha. Aramanızı daraltın"
 
+#. placeholder {0}: formatBytes(usedBytes)
 #. placeholder {0}: formatNumber(group.runs.length)
+#. placeholder {1}: formatBytes(totalBytes)
 #. placeholder {1}: formatNumber(group.experiment.maxRuns)
 msgid "{0} of {1}"
 msgstr "{0} / {1}"
@@ -613,9 +629,19 @@ msgstr "{1} kontrolden {0} tanesi çalışıyor"
 msgid "{0} of {1} GB"
 msgstr "{0} / {1} GB"
 
+#. placeholder {0}: watts(processor.powerW)
+#. placeholder {1}: watts(processor.powerLimitW)
+msgctxt "watts"
+msgid "{0} of {1} W"
+msgstr "{0} / {1} W"
+
 #. placeholder {0}: issues.length
 msgid "{0} of {totalCount}"
 msgstr "{totalCount} içinden {0}"
+
+#. placeholder {0}: formatBytes(freeBytes)
+msgid "{0} of memory is free."
+msgstr "Boş bellek: {0}."
 
 #. placeholder {0}: formatCompactNumber(payers.own)
 #. placeholder {1}: formatCompactNumber(payers.company)
@@ -683,6 +709,11 @@ msgstr "{0} güncellendi"
 msgid "{0} vs {1}"
 msgstr "{0} - {1}"
 
+#. placeholder {0}: watts(processor.powerW)
+msgctxt "watts"
+msgid "{0} W"
+msgstr "{0} W"
+
 #. placeholder {0}: file.path
 msgid "{0} was deleted in this change."
 msgstr "{0} bu değişiklikte silindi."
@@ -706,7 +737,6 @@ msgstr "{1} turun ardından {0} hasar üstünlüğüyle kazanıyor"
 msgid "{0}, {outcome}{1}"
 msgstr "{0}, {outcome}{1}"
 
-#. placeholder {0}: run.name
 #. placeholder {0}: run.spec.name
 msgid "{0}, its metrics, logs and checkpoints will be removed from this machine. You cannot undo this."
 msgstr "{0} ile metrikleri, günlükleri ve kontrol noktaları bu makineden kaldırılacak. Bunu geri alamazsın."
@@ -1007,6 +1037,9 @@ msgstr "{count, plural, one {# terminal durdu ve yeniden başlatılamadı.} othe
 
 msgid "{count, plural, one {# training run is active} other {# training runs are active}}"
 msgstr "{count, plural, one {# eğitim çalıştırması etkin} other {# eğitim çalıştırması etkin}}"
+
+msgid "{count, plural, one {# waiting} other {# waiting}}"
+msgstr "{count, plural, one {# bekliyor} other {# bekliyor}}"
 
 msgid "{count, plural, one {# workspace} other {# workspaces}}"
 msgstr "{count, plural, one {# çalışma alanı} other {# çalışma alanı}}"
@@ -1474,6 +1507,9 @@ msgstr "{name} eski yerine kondu."
 msgid "{name} writes these notes itself, from what it is told. To change one, tell it in the chat."
 msgstr "{name} bu notları kendisine söylenenlerden kendisi yazar. Birini değiştirmek için sohbette söyleyin."
 
+msgid "{name}, its metrics, logs and checkpoints will be removed from this machine. You cannot undo this."
+msgstr "{name} ile metrikleri, günlükleri ve kontrol noktaları bu makineden kaldırılacak. Bunu geri alamazsın."
+
 msgid "{name}: {hours} hours ({gbHours} GB-hours) per seat"
 msgstr "{name}: koltuk başına {hours} saat ({gbHours} GB-saat)"
 
@@ -1669,6 +1705,9 @@ msgstr "{seconds} sn"
 
 msgid "{selectedCount} selected"
 msgstr "{selectedCount} seçildi"
+
+msgid "{share} busy"
+msgstr "{share} dolu"
 
 msgid "{share}% human"
 msgstr "%{share} insan"
@@ -2152,6 +2191,10 @@ msgstr "Üretim değişikliklerinin çoğu, hiçbir insan farkı okumadan birle�
 msgid "A manifest and a few skill files. Paradev puts it where every agent looks."
 msgstr "Bir manifest ve birkaç beceri dosyası. Paradev onu her ajanın baktığı yere koyar."
 
+#. placeholder {0}: formatNumber(fits, { notation: "compact", maximumFractionDigits: 1, })
+msgid "A model of up to {0} parameters, with room to fine-tune it."
+msgstr "İnce ayar için yer kalacak şekilde en çok {0} parametreli bir model."
+
 msgid "A new version of Paradev is out. Reload to continue."
 msgstr "Paradev'in yeni bir sürümü çıktı. Devam etmek için yeniden yükleyin."
 
@@ -2203,6 +2246,11 @@ msgstr "Bir rutinin bir zamanlamaya ya da izleyeceği bir şeye ihtiyacı var."
 msgid "A run for this automation is already in progress."
 msgstr "Bu otomasyon için bir çalıştırma zaten sürüyor."
 
+#. placeholder {0}: formatBytes(minFreeDiskBytes)
+#. placeholder {1}: formatBytes(freeDiskBytes)
+msgid "A run starts when {0} is free, and {1} is free now."
+msgstr "Çalıştırma, {0} boşaldığında başlar. Şu anda {1} boş."
+
 msgid "A running box restarts. Files and uncommitted changes are kept. The project's start services and agent sessions start again; anything else running in a terminal stops."
 msgstr "Çalışan bir makine yeniden başlar. Dosyalar ve commit edilmemiş değişiklikler korunur. Projenin başlangıç servisleri ve ajan oturumları yeniden başlar; terminalde çalışan diğer her şey durur."
 
@@ -2225,6 +2273,7 @@ msgid "About"
 msgstr "Hakkımızda"
 
 #. placeholder {0}: formatBytes(fit.fullTrainingBytes)
+#. placeholder {0}: formatElapsed(0, expectedMs)
 msgid "about {0}"
 msgstr "yaklaşık {0}"
 
@@ -3290,6 +3339,12 @@ msgstr "Anthropic bu API anahtarını reddetti."
 
 msgid "Anthropic rejected this token."
 msgstr "Anthropic bu token'ı reddetti."
+
+msgid "Anvil also stops a run when its loss explodes or is not a number."
+msgstr "Anvil, kaybı aşırı büyüyen veya sayı olmayan bir çalıştırmayı da durdurur."
+
+msgid "Anvil found no GPU, so runs use the CPU, one at a time."
+msgstr "Anvil GPU bulamadı, bu yüzden çalıştırmalar sırayla CPU’yu kullanır."
 
 msgid "Anvil has no saved code for this run. It saves the code of each run in a Git project."
 msgstr "Anvil’de bu çalıştırmanın kayıtlı kodu yok. Anvil, Git projelerinde her çalıştırmanın kodunu kaydeder."
@@ -7079,9 +7134,6 @@ msgstr "Bu Dev yüklenemedi."
 msgid "Couldn't load this run's payload."
 msgstr "Bu çalıştırmanın yükü yüklenemedi."
 
-msgid "Couldn't load training runs"
-msgstr "Eğitim çalıştırmaları yüklenemedi"
-
 msgid "Couldn't load your chats. Trying again…"
 msgstr "Sohbetleriniz yüklenemedi. Yeniden deneniyor…"
 
@@ -7911,7 +7963,7 @@ msgstr "“{title}” silinsin mi?"
 msgid "Delete “{title}”?"
 msgstr "“{title}” silinsin mi?"
 
-#. placeholder {0}: run.name
+#. placeholder {0}: row.name
 msgid "Delete {0}"
 msgstr "{0} öğesini sil"
 
@@ -8714,6 +8766,10 @@ msgstr "indirildi"
 msgid "Downloaded models"
 msgstr "İndirilen modeller"
 
+#. placeholder {0}: formatNumber(storage.modelsBytes / usedBytes, { style: "percent", maximumFractionDigits: 0, })
+msgid "Downloaded models take {0} of it."
+msgstr "İndirilen modeller bunun {0} kadarını kaplıyor."
+
 msgctxt "Paradev tool"
 msgid "Downloaded page"
 msgstr "Sayfa indirildi"
@@ -9404,6 +9460,9 @@ msgstr "Çalışma alanını genişlet"
 
 msgid "Expected answer"
 msgstr "Beklenen yanıt"
+
+msgid "Expected time"
+msgstr "Beklenen süre"
 
 #. placeholder {0}: entry.expected
 msgid "Expected: {0}"
@@ -10160,6 +10219,9 @@ msgstr "Filtreler, {activeFilterCount} etkin"
 msgid "Find"
 msgstr "Bul"
 
+msgid "Find a model"
+msgstr "Model bul"
+
 msgid "Find a person…"
 msgstr "Kişi bul…"
 
@@ -10562,9 +10624,6 @@ msgstr "Ücretsiz"
 msgid "Free credits"
 msgstr "Ücretsiz krediler"
 
-msgid "Free disk space"
-msgstr "Boş disk alanı"
-
 msgid "Free disk space to keep (GiB)"
 msgstr "Boş tutulacak disk alanı (GiB)"
 
@@ -10963,7 +11022,7 @@ msgstr "Çalışma alanı bağlantısı alındı"
 msgid "GPU"
 msgstr "GPU"
 
-#. placeholder {0}: String(gpu.id)
+#. placeholder {0}: String(index)
 #. placeholder {0}: formatList(ids.map(String))
 msgctxt "which GPUs a training run uses"
 msgid "GPU {0}"
@@ -12374,6 +12433,10 @@ msgstr "YC'de sunum yapan Kiet Ho, Satya Patel ve Avi Peltz"
 msgid "Kill Terminal Session"
 msgstr "Terminal oturumunu sonlandır"
 
+msgctxt "model or run"
+msgid "Kind"
+msgstr "Tür"
+
 msgid "Knock out some TODOs"
 msgstr "Birkaç TODO'yu bitir"
 
@@ -12414,9 +12477,6 @@ msgstr "Büyük"
 
 msgid "Largest machine"
 msgstr "En büyük makine"
-
-msgid "Largest runs"
-msgstr "En büyük çalıştırmalar"
 
 msgid "Last 3 months"
 msgstr "Son 3 ay"
@@ -12695,6 +12755,9 @@ msgstr "{organizationName} ile sınırlansın mı?"
 
 msgid "Limit to people invited?"
 msgstr "Davet edilen kişilerle sınırlansın mı?"
+
+msgid "Limits"
+msgstr "Sınırlar"
 
 #. placeholder {0}: m.startLine
 #. placeholder {0}: metadata.startLine
@@ -13764,6 +13827,13 @@ msgstr "Model önerili kod, yeni dosyaların çoğunda görünür."
 msgid "Models"
 msgstr "Modeller"
 
+msgid "Models and runs use {used}"
+msgstr "Modeller ve çalıştırmalar {used} kaplıyor"
+
+#. placeholder {0}: formatBytes(storage.freeBytes)
+msgid "Models and runs use {used}, and {0} is free"
+msgstr "Modeller ve çalıştırmalar {used} kaplıyor, {0} boş"
+
 msgid "Models used"
 msgstr "Kullanılan modeller"
 
@@ -14259,6 +14329,9 @@ msgstr "Dala yeni push"
 
 msgid "New run"
 msgstr "Yeni çalıştırma"
+
+msgid "New runs wait for disk space"
+msgstr "Yeni çalıştırmalar disk alanı bekliyor"
 
 msgid "New section"
 msgstr "Yeni bölüm"
@@ -14953,6 +15026,9 @@ msgstr "Henüz herkese açık ajan yapılandırması yok. Bu bölüm gelecekteki
 msgid "No pull requests found."
 msgstr "Pull request bulunamadı."
 
+msgid "No readings in this time."
+msgstr "Bu sürede ölçüm yok."
+
 msgid "No release notes at {url}"
 msgstr "{url} adresinde sürüm notu yok"
 
@@ -14994,6 +15070,9 @@ msgstr "Henüz hiçbir çalıştırma bir sonuçla bitmedi."
 
 msgid "No run is clearly best on the results so far."
 msgstr "Şimdiye kadarki sonuçlara göre açıkça en iyi olan bir çalıştırma yok."
+
+msgid "No runs here yet."
+msgstr "Burada henüz çalıştırma yok."
 
 msgid "No runs yet"
 msgstr "Henüz çalıştırma yok"
@@ -15163,9 +15242,6 @@ msgstr "yok"
 
 msgid "None"
 msgstr "Yok"
-
-msgid "None found. Runs use the processor."
-msgstr "Bulunamadı. Çalıştırmalar işlemciyi kullanır."
 
 msgid "None of these runs wrote metrics.json yet."
 msgstr "Bu çalıştırmaların hiçbiri henüz metrics.json yazmadı."
@@ -15344,8 +15420,8 @@ msgstr "Henüz hiçbir şey yüklenmedi. Ajanı daha sonra başlatın veya kurul
 msgid "Nothing is running. Archive it and create a new one."
 msgstr "Hiçbir şey çalışmıyor. Bunu arşivleyip yeni bir tane oluşturun."
 
-msgid "Nothing is running. This machine is free."
-msgstr "Çalışan bir şey yok. Bu makine boş."
+msgid "Nothing is waiting."
+msgstr "Bekleyen bir şey yok."
 
 msgid "Nothing lives at {pathname}."
 msgstr "{pathname} yolunda bir şey yok."
@@ -17366,6 +17442,10 @@ msgstr "Yorum gönder"
 msgid "Post reply"
 msgstr "Yanıt gönder"
 
+msgctxt "electric power of a GPU"
+msgid "Power"
+msgstr "Güç"
+
 msgid "PR"
 msgstr "PR"
 
@@ -17609,6 +17689,9 @@ msgstr "İşleniyor..."
 
 msgid "Processor"
 msgstr "İşlemci"
+
+msgid "Processors"
+msgstr "İşlemciler"
 
 msgid "Product"
 msgstr "Ürün"
@@ -18281,6 +18364,13 @@ msgctxt "cloud workspace status"
 msgid "Ready"
 msgstr "Hazır"
 
+msgid "Ready for a run"
+msgstr "Çalıştırmaya hazır"
+
+#. placeholder {0}: formatBytes(freeBytes ?? 0)
+msgid "Ready for a run, with {0} of memory"
+msgstr "Çalıştırmaya hazır, {0} bellek var"
+
 msgid "Ready for fine-tuning as it is"
 msgstr "Bu haliyle ince ayara hazır"
 
@@ -18362,6 +18452,9 @@ msgstr "Son faturalar"
 
 msgid "Recent prompts"
 msgstr "Son istemler"
+
+msgid "Recent runs"
+msgstr "Son çalıştırmalar"
 
 msgid "Recently deleted"
 msgstr "Son silinenler"
@@ -19497,6 +19590,9 @@ msgstr "İptal edildi"
 msgid "Rewrote it and published version 2."
 msgstr "Yeniden yazdım ve sürüm 2'yi yayınladım."
 
+msgid "Right now"
+msgstr "Şu anda"
+
 msgid "right pane"
 msgstr "sağ panel"
 
@@ -19557,6 +19653,10 @@ msgstr "Sayfa başına satır"
 
 msgid "Run"
 msgstr "Çalıştır"
+
+msgctxt "a training run"
+msgid "Run"
+msgstr "Çalıştırma"
 
 msgid "Run \"gh auth login\" or set GITHUB_TOKEN"
 msgstr "\"gh auth login\" çalıştırın veya GITHUB_TOKEN ayarlayın"
@@ -19759,9 +19859,6 @@ msgstr "\"{name}\" şimdi çalıştırılıyor"
 msgid "Running agents on this profile lose access."
 msgstr "Bu profildeki çalışan ajanlar erişimini kaybeder."
 
-msgid "Running and queued"
-msgstr "Çalışan ve sırada bekleyen"
-
 msgctxt "Paradev tool"
 msgid "Running automation"
 msgstr "Otomasyon çalıştırılıyor"
@@ -19817,6 +19914,9 @@ msgstr "Bir kontrol noktası diskini doldurmasın diye çalıştırmalar bu kada
 
 msgid "Runs while you sleep"
 msgstr "Siz uyurken çalışır"
+
+msgid "Runs without a GPU go one at a time. GPU runs do not wait for them."
+msgstr "GPU’suz çalıştırmalar sırayla ilerler. GPU çalıştırmaları onları beklemez."
 
 msgid "Same as Switch Workspace"
 msgstr "“Çalışma alanı değiştir” ile aynı"
@@ -20396,14 +20496,10 @@ msgid "Seed"
 msgstr "Tohum"
 
 #. placeholder {0}: formatNumber(result.seed)
+#. placeholder {0}: formatNumber(row.seed)
 #. placeholder {0}: formatNumber(run.seed)
-#. placeholder {0}: formatNumber(run.spec.seed)
 msgid "seed {0}"
 msgstr "tohum {0}"
-
-#. placeholder {0}: formatNumber(run.seed)
-msgid "Seed {0}"
-msgstr "Tohum {0}"
 
 msgid "Seeds"
 msgstr "Tohumlar"
@@ -21676,6 +21772,10 @@ msgstr "Başka bir şey mi? Buraya ekleyin"
 msgid "Something else? Type your own answer"
 msgstr "Başka bir şey mi? Kendi yanıtınızı yazın"
 
+#. placeholder {0}: formatBytes(usedBytes)
+msgid "Something other than a run uses {0} here. A run can be slower until it stops."
+msgstr "Çalıştırma dışında bir şey burada {0} kullanıyor. O bitene kadar çalıştırma yavaşlayabilir."
+
 msgid "Something went wrong"
 msgstr "Bir şeyler ters gitti"
 
@@ -22140,6 +22240,12 @@ msgstr "Çalışan turu yönlendir; kuyruğa almak için ⌘↩"
 #. placeholder {0}: formatNumber(Number(payload[0]?.payload.step))
 msgid "Step {0}"
 msgstr "Adım {0}"
+
+#. placeholder {0}: formatNumber(latest.step)
+#. placeholder {1}: metricLabel(latest.key)
+#. placeholder {2}: formatNumber( latest.value, metricFormat(latest.key, latest.value), )
+msgid "Step {0}. {1} {2}."
+msgstr "Adım {0}. {1} {2}."
 
 msgid "Steps 3 and 4 repeat until the page is right."
 msgstr "Sayfa doğru olana kadar 3. ve 4. adımlar tekrarlanır."
@@ -22773,6 +22879,9 @@ msgstr "Çalışma alanı açmak, görev çalıştırmak veya otomasyonları yö
 msgid "Tell us what is wrong with it. Reporting does not remove the page on its own."
 msgstr "Neyin yanlış olduğunu anlatın. Bildirim tek başına sayfayı kaldırmaz."
 
+msgid "Temperature"
+msgstr "Sıcaklık"
+
 msgid "Ten parallel workstreams running, each landing merged work"
 msgstr "Her biri birleştirilmiş iş üreten on paralel iş akışı"
 
@@ -23198,6 +23307,9 @@ msgstr "Ekibimizi destekleyen fonlar ve melek yatırımcılar."
 msgid "The GPU ran out of memory."
 msgstr "GPU belleği tükendi."
 
+msgid "The GPU shares its memory with the rest of this Mac. Runs go one at a time."
+msgstr "GPU, belleği bu Mac’in geri kalanıyla paylaşır. Çalıştırmalar sırayla ilerler."
+
 #. placeholder {0}: info.version
 msgid "The host came back on {0}, not {targetVersion}."
 msgstr "Ana makine {targetVersion} yerine {0} ile geri döndü."
@@ -23580,6 +23692,9 @@ msgstr "Bunlar temel dal üzerinden bağlı, bu yüzden her biri altındakine bi
 msgid "These folders still have your files, but they did not come over to the new Paradev on their own."
 msgstr "Bu klasörlerde hâlâ dosyalarınız var, ancak yeni Paradev'e kendiliğinden aktarılmadılar."
 
+msgid "These limits apply to every run on this machine"
+msgstr "Bu sınırlar bu makinedeki her çalıştırma için geçerlidir"
+
 msgid "These ports are still in use"
 msgstr "Bu portlar hâlâ kullanımda"
 
@@ -23851,6 +23966,9 @@ msgstr "Bu Mac"
 
 msgid "This machine"
 msgstr "Bu bilgisayar"
+
+msgid "This machine can take a run"
+msgstr "Bu makine çalıştırma için boş"
 
 msgid "This machine has"
 msgstr "Bu makinenin belleği"
@@ -24178,6 +24296,13 @@ msgstr "Sınırda"
 msgid "Time"
 msgstr "Zaman"
 
+msgctxt "how long a run took"
+msgid "Time"
+msgstr "Süre"
+
+msgid "Time shown in the charts"
+msgstr "Grafiklerde gösterilen süre"
+
 msgid "Time to first workspace"
 msgstr "İlk çalışma alanına kadar geçen süre"
 
@@ -24464,6 +24589,12 @@ msgstr "Tüm ağırlıkları eğitme"
 
 msgid "Train from scratch on sample text for 60 steps. Saves validation loss and a checkpoint."
 msgstr "Örnek metinle 60 adımda sıfırdan eğit. Doğrulama kaybını ve bir kontrol noktasını kaydeder."
+
+msgid "Training"
+msgstr "Eğitiliyor"
+
+msgid "Training {activeName}"
+msgstr "{activeName} eğitiliyor"
 
 msgid "Training loss"
 msgstr "Eğitim kaybı"
@@ -25166,6 +25297,9 @@ msgstr "Kuruluşunuz içinde benzersiz, URL dostu tanımlayıcı."
 msgid "Usage"
 msgstr "Kullanım"
 
+msgid "Usage and memory of {name}"
+msgstr "{name} kullanımı ve belleği"
+
 msgid "Usage is out of date"
 msgstr "Kullanım verileri güncel değil"
 
@@ -25556,9 +25690,15 @@ msgctxt "Paradev tool"
 msgid "Waited for terminal output"
 msgstr "Terminal çıktısı beklendi"
 
+msgid "Waiting"
+msgstr "Bekleyenler"
+
 #. placeholder {0}: formatNumber(Math.round(resources.cpuWaitingPercent))
 msgid "Waiting {0}% of the last minute"
 msgstr "Son dakikanın %{0} kadarı CPU beklemekle geçti"
+
+msgid "Waiting for"
+msgstr "Neyi bekliyor"
 
 #. placeholder {0}: names.a
 #. placeholder {1}: names.b
@@ -25829,6 +25969,12 @@ msgstr "Ne eğitmek istiyorsunuz?"
 msgid "What early users say"
 msgstr "İlk kullanıcılar ne diyor"
 
+msgid "What fits in the free memory"
+msgstr "Boş belleğe ne sığar"
+
+msgid "What fits in the memory"
+msgstr "Belleğe ne sığar"
+
 msgid "What general access allows"
 msgstr "Genel erişimin izin verdikleri"
 
@@ -25903,9 +26049,6 @@ msgstr "Yazıldıkları öğe artık sayfada olmadığı için işaretleri yok."
 
 msgid "What this environment's builds and cloud workspaces run. Without one, the cloud reads the primary repository's .paradev/config.toml."
 msgstr "Bu ortamın derlemelerinde ve bulut çalışma alanlarında çalışanlar. Yoksa bulut, ana deponun .paradev/config.toml dosyasını okur."
-
-msgid "What this machine has for training, and what uses it now."
-msgstr "Bu makinenin eğitim için sahip oldukları ve şu anda onu kullananlar."
 
 msgid "What we believe"
 msgstr "Neye inanıyoruz"
@@ -26005,6 +26148,9 @@ msgstr "Bulut ajanlarının bu ortamda hangi eklentilerin MCP sunucularını kul
 
 msgid "Who can open it"
 msgstr "Kimler açabilir"
+
+msgid "Who used what, last 2 hours"
+msgstr "Kim neyi kullandı, son 2 saat"
 
 msgid "Who uses Claude Code, Codex and pdev, on whose account, and who is blocked."
 msgstr "Claude Code, Codex ve pdev'i kimin kullandığı, kimin hesabıyla ve kimin engellendiği."

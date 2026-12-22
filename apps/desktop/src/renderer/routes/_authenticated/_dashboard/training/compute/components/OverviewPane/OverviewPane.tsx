@@ -1,0 +1,168 @@
+import { Plural, Trans } from "@lingui/react/macro";
+import { useFormat } from "@superset/i18n/use-format";
+import { cn } from "@superset/ui/utils";
+import type { ReactNode } from "react";
+import { DiskLimitButton } from "../../../../components/DiskLimitButton";
+import { useFormatBytes } from "../../../../hooks/useFormatBytes";
+import type { TrainingRunRow } from "../../../types";
+import { useProcessorName } from "../../hooks/useProcessorName";
+import {
+	isBusy,
+	type Processor,
+	processorsOfRun,
+} from "../../utils/processors";
+import type { QueuedRun } from "../../utils/runQueue";
+import { ComputePane } from "../ComputePane";
+import { ComputeVerdict } from "../ComputeVerdict";
+import { NewRunButton } from "../NewRunButton";
+import { ProcessorHistory } from "../ProcessorHistory";
+import { type Range, RangeToggle } from "../RangeToggle";
+import { RunTimeline } from "../RunTimeline";
+import { WaitingRuns } from "../WaitingRuns";
+
+/** Can this machine take a run now, what happened on it, and what waits. */
+export function OverviewPane({
+	processors,
+	runs,
+	queue,
+	freeDiskBytes,
+	minFreeDiskBytes,
+	now,
+	range,
+	onRangeChange,
+	onOpen,
+	back,
+}: {
+	processors: Processor[];
+	runs: TrainingRunRow[];
+	queue: QueuedRun[];
+	freeDiskBytes: number | null;
+	minFreeDiskBytes: number;
+	now: number;
+	range: Range;
+	onRangeChange: (range: Range) => void;
+	onOpen: (processorId: string) => void;
+	back?: ReactNode;
+}) {
+	const formatBytes = useFormatBytes();
+	const { formatList } = useFormat();
+	const nameOf = useProcessorName();
+	const measured = processors.filter(({ historyId }) => historyId !== null);
+	const gpus = processors.filter(({ kind }) => kind === "gpu");
+	const main = gpus.length > 0 ? gpus : processors;
+	const active = runs.filter(isBusy);
+	const used = new Set(
+		active.flatMap((run) => processorsOfRun(run, processors)),
+	);
+	const free = main.filter(({ id }) => !used.has(id));
+	const isDiskLow = freeDiskBytes !== null && freeDiskBytes < minFreeDiskBytes;
+	const activeName = active.at(0)?.spec.name;
+
+	const title =
+		gpus.length === 0 ? (
+			activeName ? (
+				<Trans>Training {activeName}</Trans>
+			) : (
+				<Trans>This machine can take a run</Trans>
+			)
+		) : free.length === 0 ? (
+			<Plural
+				value={gpus.length}
+				one="The GPU is training"
+				other="All # GPUs are training"
+			/>
+		) : free.length === gpus.length ? (
+			<Plural
+				value={gpus.length}
+				one="The GPU can take a run"
+				other="All # GPUs can take a run"
+			/>
+		) : (
+			<Trans>
+				{formatList(free.map(nameOf), { type: "conjunction" })} can take a run
+			</Trans>
+		);
+
+	return (
+		<ComputePane
+			back={back}
+			title={<Trans>Overview</Trans>}
+			actions={
+				<>
+					{measured.length > 0 && (
+						<RangeToggle value={range} onChange={onRangeChange} />
+					)}
+					<NewRunButton />
+				</>
+			}
+		>
+			{isDiskLow ? (
+				<ComputeVerdict title={<Trans>New runs wait for disk space</Trans>}>
+					<div className="flex flex-wrap items-center gap-x-3 gap-y-1.5">
+						<Trans>
+							A run starts when {formatBytes(minFreeDiskBytes)} is free, and{" "}
+							{formatBytes(freeDiskBytes)} is free now.
+						</Trans>
+						<DiskLimitButton />
+					</div>
+				</ComputeVerdict>
+			) : (
+				<ComputeVerdict title={title}>
+					{queue.length > 0 && (
+						<>
+							<Plural
+								value={queue.length}
+								one="# run is waiting."
+								other="# runs are waiting."
+							/>{" "}
+						</>
+					)}
+					{gpus.length > 0 &&
+						free.map((gpu) =>
+							gpu.totalBytes === null || gpu.usedBytes === null ? null : (
+								<span key={gpu.id}>
+									<Trans>
+										{nameOf(gpu)} has{" "}
+										{formatBytes(gpu.totalBytes - gpu.usedBytes)} of free
+										memory.
+									</Trans>{" "}
+								</span>
+							),
+						)}
+				</ComputeVerdict>
+			)}
+			{measured.length > 0 && (
+				<div
+					className={cn(
+						"grid min-w-0 gap-x-8 gap-y-6",
+						measured.length > 1 && "@min-[680px]:grid-cols-2",
+					)}
+				>
+					{measured.map((processor) => (
+						<ProcessorHistory
+							key={processor.id}
+							processor={processor}
+							minutes={range}
+							title={
+								<button
+									type="button"
+									onClick={() => onOpen(processor.id)}
+									className="hover:underline"
+								>
+									{nameOf(processor)}
+								</button>
+							}
+						/>
+					))}
+				</div>
+			)}
+			<RunTimeline
+				processors={processors}
+				runs={runs}
+				now={now}
+				onOpen={onOpen}
+			/>
+			<WaitingRuns queue={queue} />
+		</ComputePane>
+	);
+}

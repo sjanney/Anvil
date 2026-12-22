@@ -209,10 +209,6 @@ msgstr "{0, plural, other {# 個標籤}}"
 msgid "{0, plural, one {# login} other {# logins}}"
 msgstr "{0, plural, one {#項登入資訊} other {#項登入資訊}}"
 
-#. placeholder {0}: gpus.length
-msgid "{0, plural, one {# NVIDIA GPU} other {# NVIDIA GPUs}}"
-msgstr "{0, plural, other {# 張 NVIDIA GPU}}"
-
 #. placeholder {0}: summary.passed
 msgid "{0, plural, one {# passed} other {# passed}}"
 msgstr "{0, plural, one {#項通過} other {#項通過}}"
@@ -267,6 +263,10 @@ msgstr "{0, plural, one {#個結果} other {#個結果}}"
 #. placeholder {0}: ended.length
 msgid "{0, plural, one {# run ended} other {# runs ended}}"
 msgstr "{0, plural, other {# 次執行已結束}}"
+
+#. placeholder {0}: queue.length
+msgid "{0, plural, one {# run is waiting.} other {# runs are waiting.}}"
+msgstr "{0, plural, other {# 個執行正在等待。}}"
 
 #. placeholder {0}: agents.length
 msgid "{0, plural, one {# running agent: hide details} other {# running agents: hide details}}"
@@ -421,6 +421,14 @@ msgstr "{0, plural, one {執行#個工作區} other {執行#個工作區}}"
 msgid "{0, plural, one {Show # more line} other {Show # more lines}}"
 msgstr "{0, plural, one {再顯示#行} other {再顯示#行}}"
 
+#. placeholder {0}: gpus.length
+msgid "{0, plural, one {The GPU can take a run} other {All # GPUs can take a run}}"
+msgstr "{0, plural, other {全部 # 張 GPU 都可以接受執行}}"
+
+#. placeholder {0}: gpus.length
+msgid "{0, plural, one {The GPU is training} other {All # GPUs are training}}"
+msgstr "{0, plural, other {全部 # 張 GPU 都在訓練}}"
+
 #. placeholder {0}: move.chats.total - move.chats.ready
 msgid "{0, plural, one {This workspace moved. Its # chat stayed here.} other {This workspace moved. Its # chats stayed here.}}"
 msgstr "{0, plural, one {此工作區已移動。它的 # 個聊天留在了這裡。} other {此工作區已移動。它的 # 個聊天留在了這裡。}}"
@@ -446,10 +454,6 @@ msgstr "{0} · 已用 {1}"
 #. placeholder {0}: host.version
 msgid "{0} · behind"
 msgstr "{0} · 落後"
-
-#. placeholder {0}: appleGpu.name
-msgid "{0} (shares the main memory)"
-msgstr "{0}（共用主記憶體）"
 
 #. placeholder {0}: creator.name
 #. placeholder {0}: option.name
@@ -496,6 +500,10 @@ msgstr "{0} 分支"
 msgid "{0} calls"
 msgstr "{0} 次呼叫"
 
+#. placeholder {0}: formatList(free.map(nameOf), { type: "conjunction" })
+msgid "{0} can take a run"
+msgstr "{0} 可以接受執行"
+
 #. placeholder {0}: params?.agent
 msgid "{0} cannot be signed in this way yet."
 msgstr "{0}還不能用這種方式登入。"
@@ -527,9 +535,15 @@ msgstr "{0}，尾號{1}"
 msgid "{0} files already exist in {where}. Do you want to replace them?"
 msgstr "{where}中已存在{0}個檔案。是否要替換它們？"
 
+#. placeholder {0}: formatBytes(data.freeDiskBytes)
 #. placeholder {0}: formatBytes(free)
 msgid "{0} free"
 msgstr "剩餘 {0}"
+
+#. placeholder {0}: nameOf(gpu)
+#. placeholder {1}: formatBytes(gpu.totalBytes - gpu.usedBytes)
+msgid "{0} has {1} of free memory."
+msgstr "{0} 有 {1} 可用記憶體。"
 
 #. placeholder {0}: displayName(variables.name)
 msgid "{0} installed"
@@ -587,7 +601,9 @@ msgstr "{0} 正在處理"
 msgid "{0} more. Refine your search"
 msgstr "還有{0}個。請細化搜尋"
 
+#. placeholder {0}: formatBytes(usedBytes)
 #. placeholder {0}: formatNumber(group.runs.length)
+#. placeholder {1}: formatBytes(totalBytes)
 #. placeholder {1}: formatNumber(group.experiment.maxRuns)
 msgid "{0} of {1}"
 msgstr "{0} / {1}"
@@ -613,9 +629,19 @@ msgstr "{1}項檢查中有{0}項在執行"
 msgid "{0} of {1} GB"
 msgstr "{0} / {1} GB"
 
+#. placeholder {0}: watts(processor.powerW)
+#. placeholder {1}: watts(processor.powerLimitW)
+msgctxt "watts"
+msgid "{0} of {1} W"
+msgstr "{0} / {1} W"
+
 #. placeholder {0}: issues.length
 msgid "{0} of {totalCount}"
 msgstr "{0}/{totalCount}"
+
+#. placeholder {0}: formatBytes(freeBytes)
+msgid "{0} of memory is free."
+msgstr "可用記憶體為 {0}。"
 
 #. placeholder {0}: formatCompactNumber(payers.own)
 #. placeholder {1}: formatCompactNumber(payers.company)
@@ -683,6 +709,11 @@ msgstr "{0} 已更新"
 msgid "{0} vs {1}"
 msgstr "{0} 對戰 {1}"
 
+#. placeholder {0}: watts(processor.powerW)
+msgctxt "watts"
+msgid "{0} W"
+msgstr "{0} W"
+
 #. placeholder {0}: file.path
 msgid "{0} was deleted in this change."
 msgstr "{0}已在此更改中被刪除。"
@@ -706,7 +737,6 @@ msgstr "{1} 回合結束，{0} 以傷害判定獲勝"
 msgid "{0}, {outcome}{1}"
 msgstr "{0}，{outcome}{1}"
 
-#. placeholder {0}: run.name
 #. placeholder {0}: run.spec.name
 msgid "{0}, its metrics, logs and checkpoints will be removed from this machine. You cannot undo this."
 msgstr "{0} 及其指標、記錄和檢查點將從這台機器移除。此操作無法復原。"
@@ -1007,6 +1037,9 @@ msgstr "{count, plural, one {# 個終端機已停止，無法重新啟動。} ot
 
 msgid "{count, plural, one {# training run is active} other {# training runs are active}}"
 msgstr "{count, plural, other {有 # 個訓練執行正在進行}}"
+
+msgid "{count, plural, one {# waiting} other {# waiting}}"
+msgstr "{count, plural, other {# 個等待中}}"
 
 msgid "{count, plural, one {# workspace} other {# workspaces}}"
 msgstr "{count, plural, one {#個工作區} other {#個工作區}}"
@@ -1474,6 +1507,9 @@ msgstr "{name} 已放回原位。"
 msgid "{name} writes these notes itself, from what it is told. To change one, tell it in the chat."
 msgstr "{name} 會根據別人告訴它的內容自行寫下這些筆記。若要修改某一則,請在聊天中告訴它。"
 
+msgid "{name}, its metrics, logs and checkpoints will be removed from this machine. You cannot undo this."
+msgstr "{name} 及其指標、記錄和檢查點將從這台機器移除。此操作無法復原。"
+
 msgid "{name}: {hours} hours ({gbHours} GB-hours) per seat"
 msgstr "{name}：每席位 {hours} 小時（{gbHours} GB 小時）"
 
@@ -1669,6 +1705,9 @@ msgstr "{seconds} 秒"
 
 msgid "{selectedCount} selected"
 msgstr "已選擇{selectedCount}項"
+
+msgid "{share} busy"
+msgstr "使用中 {share}"
 
 msgid "{share}% human"
 msgstr "人類{share}%"
@@ -2152,6 +2191,10 @@ msgstr "多數生產變更在無人閱讀差異的情況下合併。"
 msgid "A manifest and a few skill files. Paradev puts it where every agent looks."
 msgstr "一個資訊清單檔加幾個技能檔案。Paradev 會把它放到每個代理程式查找的位置。"
 
+#. placeholder {0}: formatNumber(fits, { notation: "compact", maximumFractionDigits: 1, })
+msgid "A model of up to {0} parameters, with room to fine-tune it."
+msgstr "最多 {0} 參數的模型，並留有微調空間。"
+
 msgid "A new version of Paradev is out. Reload to continue."
 msgstr "Paradev 已有新版本。請重新載入以繼續。"
 
@@ -2203,6 +2246,11 @@ msgstr "例行任務需要一個計劃或要關注的內容。"
 msgid "A run for this automation is already in progress."
 msgstr "此自動化已有一次執行正在進行中。"
 
+#. placeholder {0}: formatBytes(minFreeDiskBytes)
+#. placeholder {1}: formatBytes(freeDiskBytes)
+msgid "A run starts when {0} is free, and {1} is free now."
+msgstr "有 {0} 可用空間時執行才會開始，目前可用 {1}。"
+
 msgid "A running box restarts. Files and uncommitted changes are kept. The project's start services and agent sessions start again; anything else running in a terminal stops."
 msgstr "執行中的機器會重新啟動。檔案和未提交的變更會保留。專案的啟動服務和代理程式工作階段會重新開始；終端機中執行的其他內容將停止。"
 
@@ -2225,6 +2273,7 @@ msgid "About"
 msgstr "關於"
 
 #. placeholder {0}: formatBytes(fit.fullTrainingBytes)
+#. placeholder {0}: formatElapsed(0, expectedMs)
 msgid "about {0}"
 msgstr "約 {0}"
 
@@ -3290,6 +3339,12 @@ msgstr "Anthropic拒絕了此API金鑰。"
 
 msgid "Anthropic rejected this token."
 msgstr "Anthropic拒絕了此權杖。"
+
+msgid "Anvil also stops a run when its loss explodes or is not a number."
+msgstr "當損失暴增或不是數字時，Anvil 也會停止執行。"
+
+msgid "Anvil found no GPU, so runs use the CPU, one at a time."
+msgstr "Anvil 找不到 GPU，因此執行會逐一使用 CPU。"
 
 msgid "Anvil has no saved code for this run. It saves the code of each run in a Git project."
 msgstr "Anvil 沒有儲存此執行的程式碼。在 Git 專案中，它會儲存每次執行的程式碼。"
@@ -7079,9 +7134,6 @@ msgstr "無法載入這個 Dev。"
 msgid "Couldn't load this run's payload."
 msgstr "無法載入此次執行的酬載。"
 
-msgid "Couldn't load training runs"
-msgstr "無法載入訓練執行"
-
 msgid "Couldn't load your chats. Trying again…"
 msgstr "無法載入你的聊天。正在重試…"
 
@@ -7911,7 +7963,7 @@ msgstr "要刪除「{title}」嗎？"
 msgid "Delete “{title}”?"
 msgstr "刪除「{title}」？"
 
-#. placeholder {0}: run.name
+#. placeholder {0}: row.name
 msgid "Delete {0}"
 msgstr "刪除 {0}"
 
@@ -8714,6 +8766,10 @@ msgstr "已下載"
 msgid "Downloaded models"
 msgstr "已下載的模型"
 
+#. placeholder {0}: formatNumber(storage.modelsBytes / usedBytes, { style: "percent", maximumFractionDigits: 0, })
+msgid "Downloaded models take {0} of it."
+msgstr "其中已下載的模型占 {0}。"
+
 msgctxt "Paradev tool"
 msgid "Downloaded page"
 msgstr "已下載頁面"
@@ -9404,6 +9460,9 @@ msgstr "展開工作區"
 
 msgid "Expected answer"
 msgstr "預期回答"
+
+msgid "Expected time"
+msgstr "預計時間"
 
 #. placeholder {0}: entry.expected
 msgid "Expected: {0}"
@@ -10160,6 +10219,9 @@ msgstr "篩選，{activeFilterCount}項生效"
 msgid "Find"
 msgstr "尋找"
 
+msgid "Find a model"
+msgstr "尋找模型"
+
 msgid "Find a person…"
 msgstr "尋找成員…"
 
@@ -10562,9 +10624,6 @@ msgstr "免費版"
 msgid "Free credits"
 msgstr "免費額度"
 
-msgid "Free disk space"
-msgstr "可用磁碟空間"
-
 msgid "Free disk space to keep (GiB)"
 msgstr "要保留的可用磁碟空間 (GiB)"
 
@@ -10963,7 +11022,7 @@ msgstr "已取得工作區連結"
 msgid "GPU"
 msgstr "GPU"
 
-#. placeholder {0}: String(gpu.id)
+#. placeholder {0}: String(index)
 #. placeholder {0}: formatList(ids.map(String))
 msgctxt "which GPUs a training run uses"
 msgid "GPU {0}"
@@ -12374,6 +12433,10 @@ msgstr "Kiet Ho、Satya Patel 和 Avi Peltz 在 YC 演講"
 msgid "Kill Terminal Session"
 msgstr "終止終端會話"
 
+msgctxt "model or run"
+msgid "Kind"
+msgstr "類型"
+
 msgid "Knock out some TODOs"
 msgstr "清掉一些TODO"
 
@@ -12414,9 +12477,6 @@ msgstr "大型"
 
 msgid "Largest machine"
 msgstr "最大機器"
-
-msgid "Largest runs"
-msgstr "占用空間最大的執行"
 
 msgid "Last 3 months"
 msgstr "最近3個月"
@@ -12695,6 +12755,9 @@ msgstr "限制為 {organizationName}？"
 
 msgid "Limit to people invited?"
 msgstr "限制為僅受邀者？"
+
+msgid "Limits"
+msgstr "限制"
 
 #. placeholder {0}: m.startLine
 #. placeholder {0}: metadata.startLine
@@ -13764,6 +13827,13 @@ msgstr "多數新檔案中出現了模型建議的程式碼。"
 msgid "Models"
 msgstr "模型"
 
+msgid "Models and runs use {used}"
+msgstr "模型和執行占用 {used}"
+
+#. placeholder {0}: formatBytes(storage.freeBytes)
+msgid "Models and runs use {used}, and {0} is free"
+msgstr "模型和執行占用 {used}，剩餘 {0}"
+
 msgid "Models used"
 msgstr "使用的模型"
 
@@ -14259,6 +14329,9 @@ msgstr "向分支推送了新提交"
 
 msgid "New run"
 msgstr "新增執行"
+
+msgid "New runs wait for disk space"
+msgstr "新執行正在等待磁碟空間"
 
 msgid "New section"
 msgstr "新增區段"
@@ -14953,6 +15026,9 @@ msgstr "暫無公開的代理程式配置。此頁面已為將來的代理程式
 msgid "No pull requests found."
 msgstr "未找到拉取請求。"
 
+msgid "No readings in this time."
+msgstr "這段時間沒有讀數。"
+
 msgid "No release notes at {url}"
 msgstr "{url} 上沒有版本說明"
 
@@ -14994,6 +15070,9 @@ msgstr "還沒有執行得出結果。"
 
 msgid "No run is clearly best on the results so far."
 msgstr "就目前的結果來看，沒有明顯最好的執行。"
+
+msgid "No runs here yet."
+msgstr "這裡還沒有執行。"
 
 msgid "No runs yet"
 msgstr "還沒有執行過"
@@ -15163,9 +15242,6 @@ msgstr "無"
 
 msgid "None"
 msgstr "無"
-
-msgid "None found. Runs use the processor."
-msgstr "找不到。執行將使用處理器。"
 
 msgid "None of these runs wrote metrics.json yet."
 msgstr "這些執行都尚未寫入 metrics.json。"
@@ -15344,8 +15420,8 @@ msgstr "尚未安裝任何內容。稍後啟動代理程式，或撰寫安裝指
 msgid "Nothing is running. Archive it and create a new one."
 msgstr "沒有任何東西在執行。封存它，再建一個。"
 
-msgid "Nothing is running. This machine is free."
-msgstr "沒有正在執行的工作。這台機器目前閒置。"
+msgid "Nothing is waiting."
+msgstr "沒有等待中的執行。"
 
 msgid "Nothing lives at {pathname}."
 msgstr "{pathname}下沒有任何內容。"
@@ -17366,6 +17442,10 @@ msgstr "發表評論"
 msgid "Post reply"
 msgstr "發表回覆"
 
+msgctxt "electric power of a GPU"
+msgid "Power"
+msgstr "功率"
+
 msgid "PR"
 msgstr "PR"
 
@@ -17608,6 +17688,9 @@ msgid "Processing..."
 msgstr "處理中..."
 
 msgid "Processor"
+msgstr "處理器"
+
+msgid "Processors"
 msgstr "處理器"
 
 msgid "Product"
@@ -18281,6 +18364,13 @@ msgctxt "cloud workspace status"
 msgid "Ready"
 msgstr "就緒"
 
+msgid "Ready for a run"
+msgstr "可以開始執行"
+
+#. placeholder {0}: formatBytes(freeBytes ?? 0)
+msgid "Ready for a run, with {0} of memory"
+msgstr "可以開始執行，有 {0} 記憶體可用"
+
 msgid "Ready for fine-tuning as it is"
 msgstr "不需處理即可微調"
 
@@ -18362,6 +18452,9 @@ msgstr "最近的帳單"
 
 msgid "Recent prompts"
 msgstr "最近的提示詞"
+
+msgid "Recent runs"
+msgstr "最近的執行"
 
 msgid "Recently deleted"
 msgstr "最近刪除"
@@ -19497,6 +19590,9 @@ msgstr "已撤銷"
 msgid "Rewrote it and published version 2."
 msgstr "已重寫並發布第 2 版。"
 
+msgid "Right now"
+msgstr "目前"
+
 msgid "right pane"
 msgstr "右側面板"
 
@@ -19555,6 +19651,10 @@ msgstr "行有變更"
 msgid "Rows per page"
 msgstr "每頁列數"
 
+msgid "Run"
+msgstr "執行"
+
+msgctxt "a training run"
 msgid "Run"
 msgstr "執行"
 
@@ -19759,9 +19859,6 @@ msgstr "正在立即執行「{name}」"
 msgid "Running agents on this profile lose access."
 msgstr "使用此配置檔案執行中的代理程式將失去存取權限。"
 
-msgid "Running and queued"
-msgstr "執行中與排隊中"
-
 msgctxt "Paradev tool"
 msgid "Running automation"
 msgstr "正在執行自動化"
@@ -19817,6 +19914,9 @@ msgstr "執行會等到有這麼多可用空間後再開始，以免檢查點占
 
 msgid "Runs while you sleep"
 msgstr "你睡覺時也在執行"
+
+msgid "Runs without a GPU go one at a time. GPU runs do not wait for them."
+msgstr "不使用 GPU 的執行會逐一進行，GPU 執行不需要等待它們。"
 
 msgid "Same as Switch Workspace"
 msgstr "與「切換工作區」相同"
@@ -20396,13 +20496,9 @@ msgid "Seed"
 msgstr "種子"
 
 #. placeholder {0}: formatNumber(result.seed)
+#. placeholder {0}: formatNumber(row.seed)
 #. placeholder {0}: formatNumber(run.seed)
-#. placeholder {0}: formatNumber(run.spec.seed)
 msgid "seed {0}"
-msgstr "種子 {0}"
-
-#. placeholder {0}: formatNumber(run.seed)
-msgid "Seed {0}"
 msgstr "種子 {0}"
 
 msgid "Seeds"
@@ -21676,6 +21772,10 @@ msgstr "還有其他？在此新增"
 msgid "Something else? Type your own answer"
 msgstr "還有其他？輸入你自己的回答"
 
+#. placeholder {0}: formatBytes(usedBytes)
+msgid "Something other than a run uses {0} here. A run can be slower until it stops."
+msgstr "執行以外的程式在這裡占用了 {0}。在它停止之前，執行可能會變慢。"
+
 msgid "Something went wrong"
 msgstr "出了點問題"
 
@@ -22140,6 +22240,12 @@ msgstr "引導目前回合；按⌘↩加入佇列"
 #. placeholder {0}: formatNumber(Number(payload[0]?.payload.step))
 msgid "Step {0}"
 msgstr "第 {0} 步"
+
+#. placeholder {0}: formatNumber(latest.step)
+#. placeholder {1}: metricLabel(latest.key)
+#. placeholder {2}: formatNumber( latest.value, metricFormat(latest.key, latest.value), )
+msgid "Step {0}. {1} {2}."
+msgstr "第 {0} 步。{1} {2}。"
 
 msgid "Steps 3 and 4 repeat until the page is right."
 msgstr "步驟 3 和 4 會重複，直到頁面滿意為止。"
@@ -22773,6 +22879,9 @@ msgstr "讓任意代理程式用<0>superset</0> CLI來建立工作區、執行�
 msgid "Tell us what is wrong with it. Reporting does not remove the page on its own."
 msgstr "請告訴我們問題所在。檢舉本身不會移除該頁面。"
 
+msgid "Temperature"
+msgstr "溫度"
+
 msgid "Ten parallel workstreams running, each landing merged work"
 msgstr "十條並行工作流程同時執行，各自交付已合併的成果"
 
@@ -23198,6 +23307,9 @@ msgstr "支持我們團隊的基金與天使投資人。"
 msgid "The GPU ran out of memory."
 msgstr "GPU 記憶體不足。"
 
+msgid "The GPU shares its memory with the rest of this Mac. Runs go one at a time."
+msgstr "GPU 與這台 Mac 的其他部分共用記憶體。執行會逐一進行。"
+
 #. placeholder {0}: info.version
 msgid "The host came back on {0}, not {targetVersion}."
 msgstr "主機以 {0} 而非 {targetVersion} 恢復。"
@@ -23580,6 +23692,9 @@ msgstr "它們透過基礎分支相連，因此每一個都會合併到它下面
 msgid "These folders still have your files, but they did not come over to the new Paradev on their own."
 msgstr "這些資料夾中仍有你的檔案，但沒有自動移轉到新版 Paradev。"
 
+msgid "These limits apply to every run on this machine"
+msgstr "這些限制適用於這台電腦上的所有執行"
+
 msgid "These ports are still in use"
 msgstr "這些埠仍在使用中"
 
@@ -23851,6 +23966,9 @@ msgstr "這台Mac"
 
 msgid "This machine"
 msgstr "本機"
+
+msgid "This machine can take a run"
+msgstr "這台電腦可以接受執行"
 
 msgid "This machine has"
 msgstr "這台機器有"
@@ -24178,6 +24296,13 @@ msgstr "勉強"
 msgid "Time"
 msgstr "時間"
 
+msgctxt "how long a run took"
+msgid "Time"
+msgstr "用時"
+
+msgid "Time shown in the charts"
+msgstr "圖表顯示的時間"
+
 msgid "Time to first workspace"
 msgstr "到第一個工作區的時間"
 
@@ -24464,6 +24589,12 @@ msgstr "訓練全部權重"
 
 msgid "Train from scratch on sample text for 60 steps. Saves validation loss and a checkpoint."
 msgstr "使用範例文字從零開始訓練 60 步。儲存驗證損失和一個檢查點。"
+
+msgid "Training"
+msgstr "訓練中"
+
+msgid "Training {activeName}"
+msgstr "正在訓練 {activeName}"
 
 msgid "Training loss"
 msgstr "訓練損失"
@@ -25166,6 +25297,9 @@ msgstr "URL友好的識別符號，在你的組織內唯一。"
 msgid "Usage"
 msgstr "用量"
 
+msgid "Usage and memory of {name}"
+msgstr "{name} 的用量和記憶體"
+
 msgid "Usage is out of date"
 msgstr "用量資料已過期"
 
@@ -25556,9 +25690,15 @@ msgctxt "Paradev tool"
 msgid "Waited for terminal output"
 msgstr "已等待終端輸出"
 
+msgid "Waiting"
+msgstr "等待中"
+
 #. placeholder {0}: formatNumber(Math.round(resources.cpuWaitingPercent))
 msgid "Waiting {0}% of the last minute"
 msgstr "過去一分鐘內有 {0}% 的時間在等待 CPU"
+
+msgid "Waiting for"
+msgstr "等待對象"
 
 #. placeholder {0}: names.a
 #. placeholder {1}: names.b
@@ -25829,6 +25969,12 @@ msgstr "你想訓練什麼？"
 msgid "What early users say"
 msgstr "早期使用者怎麼說"
 
+msgid "What fits in the free memory"
+msgstr "可用記憶體能放下的模型"
+
+msgid "What fits in the memory"
+msgstr "記憶體能放下的模型"
+
 msgid "What general access allows"
 msgstr "通用存取權限允許的操作"
 
@@ -25903,9 +26049,6 @@ msgstr "這些評論所針對的內容已不在頁面上，因此沒有標記。
 
 msgid "What this environment's builds and cloud workspaces run. Without one, the cloud reads the primary repository's .paradev/config.toml."
 msgstr "此環境的建置和雲端工作區執行的內容。沒有設定時，雲端讀取主要儲存庫的 .paradev/config.toml。"
-
-msgid "What this machine has for training, and what uses it now."
-msgstr "這台機器可用於訓練的資源，以及目前的使用情況。"
 
 msgid "What we believe"
 msgstr "我們的信念"
@@ -26005,6 +26148,9 @@ msgstr "此環境中雲端代理程式可使用哪些外掛的MCP伺服器。"
 
 msgid "Who can open it"
 msgstr "誰可以開啟"
+
+msgid "Who used what, last 2 hours"
+msgstr "最近 2 小時的使用情況"
 
 msgid "Who uses Claude Code, Codex and pdev, on whose account, and who is blocked."
 msgstr "誰在使用 Claude Code、Codex 和 pdev，使用誰的帳戶，以及誰被封鎖。"

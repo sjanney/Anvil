@@ -209,10 +209,6 @@ msgstr "{0, plural, one {# etykieta} few {# etykiety} many {# etykiet} other {# 
 msgid "{0, plural, one {# login} other {# logins}}"
 msgstr "{0, plural, one {# logowanie} few {# logowania} many {# logowań} other {# logowania}}"
 
-#. placeholder {0}: gpus.length
-msgid "{0, plural, one {# NVIDIA GPU} other {# NVIDIA GPUs}}"
-msgstr "{0, plural, one {# GPU NVIDIA} few {# GPU NVIDIA} many {# GPU NVIDIA} other {# GPU NVIDIA}}"
-
 #. placeholder {0}: summary.passed
 msgid "{0, plural, one {# passed} other {# passed}}"
 msgstr "{0, plural, one {# zaliczony} few {# zaliczone} many {# zaliczonych} other {# zaliczonego}}"
@@ -267,6 +263,10 @@ msgstr "{0, plural, one {# wynik} few {# wyniki} many {# wyników} other {# wyni
 #. placeholder {0}: ended.length
 msgid "{0, plural, one {# run ended} other {# runs ended}}"
 msgstr "{0, plural, one {# przebieg zakończony} few {# przebiegi zakończone} many {# przebiegów zakończonych} other {# przebiegu zakończonego}}"
+
+#. placeholder {0}: queue.length
+msgid "{0, plural, one {# run is waiting.} other {# runs are waiting.}}"
+msgstr "{0, plural, one {Czeka # uruchomienie.} few {Czekają # uruchomienia.} many {Czeka # uruchomień.} other {Czeka # uruchomienia.}}"
 
 #. placeholder {0}: agents.length
 msgid "{0, plural, one {# running agent: hide details} other {# running agents: hide details}}"
@@ -421,6 +421,14 @@ msgstr "{0, plural, one {Uruchom # obszar roboczy} few {Uruchom # obszary robocz
 msgid "{0, plural, one {Show # more line} other {Show # more lines}}"
 msgstr "{0, plural, one {Pokaż jeszcze # wiersz} few {Pokaż jeszcze # wiersze} many {Pokaż jeszcze # wierszy} other {Pokaż jeszcze # wiersza}}"
 
+#. placeholder {0}: gpus.length
+msgid "{0, plural, one {The GPU can take a run} other {All # GPUs can take a run}}"
+msgstr "{0, plural, one {GPU jest wolne} few {Wszystkie # GPU są wolne} many {Wszystkie # GPU są wolne} other {Wszystkie # GPU są wolne}}"
+
+#. placeholder {0}: gpus.length
+msgid "{0, plural, one {The GPU is training} other {All # GPUs are training}}"
+msgstr "{0, plural, one {GPU trenuje} few {Wszystkie # GPU trenują} many {Wszystkie # GPU trenują} other {Wszystkie # GPU trenują}}"
+
 #. placeholder {0}: move.chats.total - move.chats.ready
 msgid "{0, plural, one {This workspace moved. Its # chat stayed here.} other {This workspace moved. Its # chats stayed here.}}"
 msgstr "{0, plural, one {Ten obszar roboczy został przeniesiony. Jego # czat pozostał tutaj.} few {Ten obszar roboczy został przeniesiony. Jego # czaty pozostały tutaj.} many {Ten obszar roboczy został przeniesiony. Jego # czatów pozostało tutaj.} other {Ten obszar roboczy został przeniesiony. Jego # czatu pozostało tutaj.}}"
@@ -446,10 +454,6 @@ msgstr "{0} · wykorzystano {1}"
 #. placeholder {0}: host.version
 msgid "{0} · behind"
 msgstr "{0} · nieaktualny"
-
-#. placeholder {0}: appleGpu.name
-msgid "{0} (shares the main memory)"
-msgstr "{0} (współdzieli pamięć główną)"
 
 #. placeholder {0}: creator.name
 #. placeholder {0}: option.name
@@ -496,6 +500,10 @@ msgstr "gałąź {0}"
 msgid "{0} calls"
 msgstr "Wywołania: {0}"
 
+#. placeholder {0}: formatList(free.map(nameOf), { type: "conjunction" })
+msgid "{0} can take a run"
+msgstr "Gotowe na uruchomienie: {0}"
+
 #. placeholder {0}: params?.agent
 msgid "{0} cannot be signed in this way yet."
 msgstr "{0} nie może się jeszcze zalogować w ten sposób."
@@ -527,9 +535,15 @@ msgstr "{0} kończąca się na {1}"
 msgid "{0} files already exist in {where}. Do you want to replace them?"
 msgstr "W {where} istnieje już {0} plików. Czy chcesz je zastąpić?"
 
+#. placeholder {0}: formatBytes(data.freeDiskBytes)
 #. placeholder {0}: formatBytes(free)
 msgid "{0} free"
 msgstr "{0} wolnego miejsca"
+
+#. placeholder {0}: nameOf(gpu)
+#. placeholder {1}: formatBytes(gpu.totalBytes - gpu.usedBytes)
+msgid "{0} has {1} of free memory."
+msgstr "{0} ma {1} wolnej pamięci."
 
 #. placeholder {0}: displayName(variables.name)
 msgid "{0} installed"
@@ -587,7 +601,9 @@ msgstr "{0} nad tym pracuje"
 msgid "{0} more. Refine your search"
 msgstr "jeszcze {0}. Doprecyzuj wyszukiwanie"
 
+#. placeholder {0}: formatBytes(usedBytes)
 #. placeholder {0}: formatNumber(group.runs.length)
+#. placeholder {1}: formatBytes(totalBytes)
 #. placeholder {1}: formatNumber(group.experiment.maxRuns)
 msgid "{0} of {1}"
 msgstr "{0} z {1}"
@@ -613,9 +629,19 @@ msgstr "{0} z {1} kontroli w toku"
 msgid "{0} of {1} GB"
 msgstr "{0} z {1} GB"
 
+#. placeholder {0}: watts(processor.powerW)
+#. placeholder {1}: watts(processor.powerLimitW)
+msgctxt "watts"
+msgid "{0} of {1} W"
+msgstr "{0} z {1} W"
+
 #. placeholder {0}: issues.length
 msgid "{0} of {totalCount}"
 msgstr "{0} z {totalCount}"
+
+#. placeholder {0}: formatBytes(freeBytes)
+msgid "{0} of memory is free."
+msgstr "Wolna pamięć: {0}."
 
 #. placeholder {0}: formatCompactNumber(payers.own)
 #. placeholder {1}: formatCompactNumber(payers.company)
@@ -683,6 +709,11 @@ msgstr "Zaktualizowano {0}"
 msgid "{0} vs {1}"
 msgstr "{0} kontra {1}"
 
+#. placeholder {0}: watts(processor.powerW)
+msgctxt "watts"
+msgid "{0} W"
+msgstr "{0} W"
+
 #. placeholder {0}: file.path
 msgid "{0} was deleted in this change."
 msgstr "{0} został usunięty w tej zmianie."
@@ -706,7 +737,6 @@ msgstr "{0} wygrywa na obrażenia po {1} turach"
 msgid "{0}, {outcome}{1}"
 msgstr "{0}, {outcome}{1}"
 
-#. placeholder {0}: run.name
 #. placeholder {0}: run.spec.name
 msgid "{0}, its metrics, logs and checkpoints will be removed from this machine. You cannot undo this."
 msgstr "{0} wraz z metrykami, dziennikami i punktami kontrolnymi zostanie usunięty z tego komputera. Nie można tego cofnąć."
@@ -1007,6 +1037,9 @@ msgstr "{count, plural, one {# terminal został zatrzymany i nie udało się go 
 
 msgid "{count, plural, one {# training run is active} other {# training runs are active}}"
 msgstr "{count, plural, one {# przebieg treningu jest aktywny} few {# przebiegi treningu są aktywne} many {# przebiegów treningu jest aktywnych} other {# przebiegu treningu jest aktywne}}"
+
+msgid "{count, plural, one {# waiting} other {# waiting}}"
+msgstr "{count, plural, one {# czeka} few {# czekają} many {# czeka} other {# czeka}}"
 
 msgid "{count, plural, one {# workspace} other {# workspaces}}"
 msgstr "{count, plural, one {# obszar roboczy} few {# obszary robocze} many {# obszarów roboczych} other {# obszaru roboczego}}"
@@ -1474,6 +1507,9 @@ msgstr "{name} wróciło na swoje miejsce."
 msgid "{name} writes these notes itself, from what it is told. To change one, tell it in the chat."
 msgstr "{name} pisze te notatki samodzielnie, na podstawie tego, co usłyszy. Aby którąś zmienić, powiedz mu o tym na czacie."
 
+msgid "{name}, its metrics, logs and checkpoints will be removed from this machine. You cannot undo this."
+msgstr "{name} wraz z metrykami, dziennikami i punktami kontrolnymi zostanie usunięty z tego komputera. Nie można tego cofnąć."
+
 msgid "{name}: {hours} hours ({gbHours} GB-hours) per seat"
 msgstr "{name}: {hours} godzin ({gbHours} GB-godzin) na miejsce"
 
@@ -1669,6 +1705,9 @@ msgstr "{seconds} s"
 
 msgid "{selectedCount} selected"
 msgstr "{selectedCount} zaznaczonych"
+
+msgid "{share} busy"
+msgstr "Zajętość: {share}"
 
 msgid "{share}% human"
 msgstr "{share}% człowiek"
@@ -2152,6 +2191,10 @@ msgstr "Większość zmian produkcyjnych scala się bez czytania diffa przez cz�
 msgid "A manifest and a few skill files. Paradev puts it where every agent looks."
 msgstr "Manifest i kilka plików umiejętności. Paradev umieszcza wtyczkę tam, gdzie szuka każdy agent."
 
+#. placeholder {0}: formatNumber(fits, { notation: "compact", maximumFractionDigits: 1, })
+msgid "A model of up to {0} parameters, with room to fine-tune it."
+msgstr "Model do {0} parametrów, z miejscem na dostrojenie."
+
 msgid "A new version of Paradev is out. Reload to continue."
 msgstr "Dostępna jest nowa wersja Paradev. Odśwież, aby kontynuować."
 
@@ -2203,6 +2246,11 @@ msgstr "Rutyna potrzebuje harmonogramu lub czegoś do obserwowania."
 msgid "A run for this automation is already in progress."
 msgstr "Uruchomienie tej automatyzacji jest już w toku."
 
+#. placeholder {0}: formatBytes(minFreeDiskBytes)
+#. placeholder {1}: formatBytes(freeDiskBytes)
+msgid "A run starts when {0} is free, and {1} is free now."
+msgstr "Uruchomienie rozpocznie się, gdy będzie wolne {0}. Teraz jest wolne {1}."
+
 msgid "A running box restarts. Files and uncommitted changes are kept. The project's start services and agent sessions start again; anything else running in a terminal stops."
 msgstr "Działająca maszyna uruchomi się ponownie. Pliki i niezatwierdzone zmiany zostaną zachowane. Usługi startowe projektu i sesje agentów uruchomią się ponownie; wszystko inne działające w terminalu zostanie zatrzymane."
 
@@ -2225,6 +2273,7 @@ msgid "About"
 msgstr "O nas"
 
 #. placeholder {0}: formatBytes(fit.fullTrainingBytes)
+#. placeholder {0}: formatElapsed(0, expectedMs)
 msgid "about {0}"
 msgstr "około {0}"
 
@@ -3290,6 +3339,12 @@ msgstr "Anthropic odrzucił ten klucz API."
 
 msgid "Anthropic rejected this token."
 msgstr "Anthropic odrzucił ten token."
+
+msgid "Anvil also stops a run when its loss explodes or is not a number."
+msgstr "Anvil zatrzymuje też uruchomienie, gdy jego strata gwałtownie rośnie lub nie jest liczbą."
+
+msgid "Anvil found no GPU, so runs use the CPU, one at a time."
+msgstr "Anvil nie znalazł GPU, więc uruchomienia używają CPU, jedno po drugim."
 
 msgid "Anvil has no saved code for this run. It saves the code of each run in a Git project."
 msgstr "Anvil nie ma zapisanego kodu tego przebiegu. Zapisuje kod każdego przebiegu w projekcie Git."
@@ -7079,9 +7134,6 @@ msgstr "Nie udało się wczytać tego Deva."
 msgid "Couldn't load this run's payload."
 msgstr "Nie udało się wczytać ładunku tego uruchomienia."
 
-msgid "Couldn't load training runs"
-msgstr "Nie udało się wczytać przebiegów treningowych"
-
 msgid "Couldn't load your chats. Trying again…"
 msgstr "Nie udało się wczytać czatów. Ponawianie…"
 
@@ -7911,7 +7963,7 @@ msgstr "Usunąć „{title}”?"
 msgid "Delete “{title}”?"
 msgstr "Usunąć „{title}”?"
 
-#. placeholder {0}: run.name
+#. placeholder {0}: row.name
 msgid "Delete {0}"
 msgstr "Usuń {0}"
 
@@ -8714,6 +8766,10 @@ msgstr "pobrano"
 msgid "Downloaded models"
 msgstr "Pobrane modele"
 
+#. placeholder {0}: formatNumber(storage.modelsBytes / usedBytes, { style: "percent", maximumFractionDigits: 0, })
+msgid "Downloaded models take {0} of it."
+msgstr "Pobrane modele zajmują z tego {0}."
+
 msgctxt "Paradev tool"
 msgid "Downloaded page"
 msgstr "Pobrano stronę"
@@ -9404,6 +9460,9 @@ msgstr "Rozwiń obszar roboczy"
 
 msgid "Expected answer"
 msgstr "Oczekiwana odpowiedź"
+
+msgid "Expected time"
+msgstr "Przewidywany czas"
 
 #. placeholder {0}: entry.expected
 msgid "Expected: {0}"
@@ -10160,6 +10219,9 @@ msgstr "Filtry, aktywne: {activeFilterCount}"
 msgid "Find"
 msgstr "Znajdź"
 
+msgid "Find a model"
+msgstr "Znajdź model"
+
 msgid "Find a person…"
 msgstr "Znajdź osobę…"
 
@@ -10562,9 +10624,6 @@ msgstr "Darmowy"
 msgid "Free credits"
 msgstr "Darmowe kredyty"
 
-msgid "Free disk space"
-msgstr "Wolne miejsce na dysku"
-
 msgid "Free disk space to keep (GiB)"
 msgstr "Wolne miejsce na dysku do zachowania (GiB)"
 
@@ -10963,7 +11022,7 @@ msgstr "Pobrano link do obszaru roboczego"
 msgid "GPU"
 msgstr "GPU"
 
-#. placeholder {0}: String(gpu.id)
+#. placeholder {0}: String(index)
 #. placeholder {0}: formatList(ids.map(String))
 msgctxt "which GPUs a training run uses"
 msgid "GPU {0}"
@@ -12374,6 +12433,10 @@ msgstr "Kiet Ho, Satya Patel i Avi Peltz podczas prezentacji w YC"
 msgid "Kill Terminal Session"
 msgstr "Zabij sesję terminala"
 
+msgctxt "model or run"
+msgid "Kind"
+msgstr "Rodzaj"
+
 msgid "Knock out some TODOs"
 msgstr "Uporaj się z kilkoma TODO"
 
@@ -12414,9 +12477,6 @@ msgstr "Duża"
 
 msgid "Largest machine"
 msgstr "Największa maszyna"
-
-msgid "Largest runs"
-msgstr "Największe przebiegi"
 
 msgid "Last 3 months"
 msgstr "Ostatnie 3 miesiące"
@@ -12695,6 +12755,9 @@ msgstr "Ograniczyć do {organizationName}?"
 
 msgid "Limit to people invited?"
 msgstr "Ograniczyć do zaproszonych osób?"
+
+msgid "Limits"
+msgstr "Limity"
 
 #. placeholder {0}: m.startLine
 #. placeholder {0}: metadata.startLine
@@ -13764,6 +13827,13 @@ msgstr "Kod podpowiedziany przez model pojawia się w większości nowych plikó
 msgid "Models"
 msgstr "Modele"
 
+msgid "Models and runs use {used}"
+msgstr "Modele i uruchomienia zajmują {used}"
+
+#. placeholder {0}: formatBytes(storage.freeBytes)
+msgid "Models and runs use {used}, and {0} is free"
+msgstr "Modele i uruchomienia zajmują {used}, a wolne jest {0}"
+
 msgid "Models used"
 msgstr "Użyte modele"
 
@@ -14259,6 +14329,9 @@ msgstr "Nowy push do gałęzi"
 
 msgid "New run"
 msgstr "Nowy przebieg"
+
+msgid "New runs wait for disk space"
+msgstr "Nowe uruchomienia czekają na miejsce na dysku"
 
 msgid "New section"
 msgstr "Nowa sekcja"
@@ -14953,6 +15026,9 @@ msgstr "Brak publicznych konfiguracji agentów. Ta ścieżka jest gotowa na przy
 msgid "No pull requests found."
 msgstr "Nie znaleziono pull requestów."
 
+msgid "No readings in this time."
+msgstr "Brak odczytów w tym czasie."
+
 msgid "No release notes at {url}"
 msgstr "Brak informacji o wydaniu pod {url}"
 
@@ -14994,6 +15070,9 @@ msgstr "Żaden przebieg nie zakończył się jeszcze wynikiem."
 
 msgid "No run is clearly best on the results so far."
 msgstr "Na podstawie dotychczasowych wyników żadne uruchomienie nie jest wyraźnie najlepsze."
+
+msgid "No runs here yet."
+msgstr "Nie ma tu jeszcze uruchomień."
 
 msgid "No runs yet"
 msgstr "Brak uruchomień"
@@ -15163,9 +15242,6 @@ msgstr "brak"
 
 msgid "None"
 msgstr "Brak"
-
-msgid "None found. Runs use the processor."
-msgstr "Nie znaleziono. Przebiegi używają procesora."
 
 msgid "None of these runs wrote metrics.json yet."
 msgstr "Żaden z tych przebiegów nie zapisał jeszcze pliku metrics.json."
@@ -15344,8 +15420,8 @@ msgstr "Nic jeszcze nie zainstalowano. Uruchom agenta później lub napisz skryp
 msgid "Nothing is running. Archive it and create a new one."
 msgstr "Nic nie działa. Zarchiwizuj go i utwórz nowy."
 
-msgid "Nothing is running. This machine is free."
-msgstr "Nic nie jest uruchomione. Ten komputer jest wolny."
+msgid "Nothing is waiting."
+msgstr "Nic nie czeka."
 
 msgid "Nothing lives at {pathname}."
 msgstr "Pod {pathname} nic nie ma."
@@ -17366,6 +17442,10 @@ msgstr "Opublikuj komentarz"
 msgid "Post reply"
 msgstr "Opublikuj odpowiedź"
 
+msgctxt "electric power of a GPU"
+msgid "Power"
+msgstr "Moc"
+
 msgid "PR"
 msgstr "PR"
 
@@ -17609,6 +17689,9 @@ msgstr "Przetwarzanie..."
 
 msgid "Processor"
 msgstr "Procesor"
+
+msgid "Processors"
+msgstr "Procesory"
 
 msgid "Product"
 msgstr "Produkt"
@@ -18281,6 +18364,13 @@ msgctxt "cloud workspace status"
 msgid "Ready"
 msgstr "Gotowy"
 
+msgid "Ready for a run"
+msgstr "Gotowe na uruchomienie"
+
+#. placeholder {0}: formatBytes(freeBytes ?? 0)
+msgid "Ready for a run, with {0} of memory"
+msgstr "Gotowe na uruchomienie, z {0} pamięci"
+
 msgid "Ready for fine-tuning as it is"
 msgstr "Gotowy do dostrajania bez zmian"
 
@@ -18362,6 +18452,9 @@ msgstr "Ostatnie faktury"
 
 msgid "Recent prompts"
 msgstr "Ostatnie prompty"
+
+msgid "Recent runs"
+msgstr "Ostatnie uruchomienia"
 
 msgid "Recently deleted"
 msgstr "Ostatnio usunięte"
@@ -19497,6 +19590,9 @@ msgstr "Unieważnione"
 msgid "Rewrote it and published version 2."
 msgstr "Przepisałem i opublikowałem wersję 2."
 
+msgid "Right now"
+msgstr "W tej chwili"
+
 msgid "right pane"
 msgstr "prawy panel"
 
@@ -19557,6 +19653,10 @@ msgstr "Wierszy na stronę"
 
 msgid "Run"
 msgstr "Uruchom"
+
+msgctxt "a training run"
+msgid "Run"
+msgstr "Uruchomienie"
 
 msgid "Run \"gh auth login\" or set GITHUB_TOKEN"
 msgstr "Uruchom \"gh auth login\" lub ustaw GITHUB_TOKEN"
@@ -19759,9 +19859,6 @@ msgstr "Uruchamianie „{name}” teraz"
 msgid "Running agents on this profile lose access."
 msgstr "Działający agenci na tym profilu stracą dostęp."
 
-msgid "Running and queued"
-msgstr "Uruchomione i w kolejce"
-
 msgctxt "Paradev tool"
 msgid "Running automation"
 msgstr "Uruchamianie automatyzacji"
@@ -19817,6 +19914,9 @@ msgstr "Przebiegi czekają, aż będzie tyle wolnego miejsca, aby punkt kontroln
 
 msgid "Runs while you sleep"
 msgstr "Działa, gdy śpisz"
+
+msgid "Runs without a GPU go one at a time. GPU runs do not wait for them."
+msgstr "Uruchomienia bez GPU idą jedno po drugim. Uruchomienia na GPU na nie nie czekają."
 
 msgid "Same as Switch Workspace"
 msgstr "To samo co „Przełącz obszar roboczy”"
@@ -20396,14 +20496,10 @@ msgid "Seed"
 msgstr "Ziarno"
 
 #. placeholder {0}: formatNumber(result.seed)
+#. placeholder {0}: formatNumber(row.seed)
 #. placeholder {0}: formatNumber(run.seed)
-#. placeholder {0}: formatNumber(run.spec.seed)
 msgid "seed {0}"
 msgstr "ziarno {0}"
-
-#. placeholder {0}: formatNumber(run.seed)
-msgid "Seed {0}"
-msgstr "Ziarno {0}"
 
 msgid "Seeds"
 msgstr "Ziarna"
@@ -21676,6 +21772,10 @@ msgstr "Coś innego? Dodaj tutaj"
 msgid "Something else? Type your own answer"
 msgstr "Coś innego? Wpisz własną odpowiedź"
 
+#. placeholder {0}: formatBytes(usedBytes)
+msgid "Something other than a run uses {0} here. A run can be slower until it stops."
+msgstr "Coś innego niż uruchomienie używa tu {0}. Dopóki się nie skończy, uruchomienie może być wolniejsze."
+
 msgid "Something went wrong"
 msgstr "Coś poszło nie tak"
 
@@ -22140,6 +22240,12 @@ msgstr "Pokieruj trwającą turą; ⌘↩, aby dodać do kolejki"
 #. placeholder {0}: formatNumber(Number(payload[0]?.payload.step))
 msgid "Step {0}"
 msgstr "Krok {0}"
+
+#. placeholder {0}: formatNumber(latest.step)
+#. placeholder {1}: metricLabel(latest.key)
+#. placeholder {2}: formatNumber( latest.value, metricFormat(latest.key, latest.value), )
+msgid "Step {0}. {1} {2}."
+msgstr "Krok {0}. {1} {2}."
 
 msgid "Steps 3 and 4 repeat until the page is right."
 msgstr "Kroki 3 i 4 powtarzają się, aż strona będzie dobra."
@@ -22773,6 +22879,9 @@ msgstr "Poproś dowolnego agenta, aby użył CLI <0>superset</0> do tworzenia ob
 msgid "Tell us what is wrong with it. Reporting does not remove the page on its own."
 msgstr "Napisz, co jest nie tak. Samo zgłoszenie nie usuwa strony."
 
+msgid "Temperature"
+msgstr "Temperatura"
+
 msgid "Ten parallel workstreams running, each landing merged work"
 msgstr "Dziesięć równoległych strumieni pracy, z których każdy dostarcza scalone zmiany"
 
@@ -23198,6 +23307,9 @@ msgstr "Fundusze i aniołowie biznesu, którzy wspierają nasz zespół."
 msgid "The GPU ran out of memory."
 msgstr "Na GPU zabrakło pamięci."
 
+msgid "The GPU shares its memory with the rest of this Mac. Runs go one at a time."
+msgstr "GPU dzieli pamięć z resztą tego Maca. Uruchomienia idą jedno po drugim."
+
 #. placeholder {0}: info.version
 msgid "The host came back on {0}, not {targetVersion}."
 msgstr "Host wrócił w wersji {0}, a nie {targetVersion}."
@@ -23580,6 +23692,9 @@ msgstr "Są połączone gałęzią bazową, więc każdy jest scalany z tym poni
 msgid "These folders still have your files, but they did not come over to the new Paradev on their own."
 msgstr "Te foldery nadal zawierają Twoje pliki, ale nie zostały same przeniesione do nowego Paradev."
 
+msgid "These limits apply to every run on this machine"
+msgstr "Te limity dotyczą każdego uruchomienia na tej maszynie"
+
 msgid "These ports are still in use"
 msgstr "Te porty są nadal używane"
 
@@ -23851,6 +23966,9 @@ msgstr "Ten Mac"
 
 msgid "This machine"
 msgstr "Ten komputer"
+
+msgid "This machine can take a run"
+msgstr "Ta maszyna jest gotowa na uruchomienie"
 
 msgid "This machine has"
 msgstr "Ten komputer ma"
@@ -24178,6 +24296,13 @@ msgstr "Na styk"
 msgid "Time"
 msgstr "Czas"
 
+msgctxt "how long a run took"
+msgid "Time"
+msgstr "Czas"
+
+msgid "Time shown in the charts"
+msgstr "Czas pokazany na wykresach"
+
 msgid "Time to first workspace"
 msgstr "Czas do pierwszego obszaru roboczego"
 
@@ -24464,6 +24589,12 @@ msgstr "Trening wszystkich wag"
 
 msgid "Train from scratch on sample text for 60 steps. Saves validation loss and a checkpoint."
 msgstr "Trenuj od podstaw przez 60 kroków na przykładowym tekście. Zapisuje stratę walidacyjną i punkt kontrolny."
+
+msgid "Training"
+msgstr "Trenuje"
+
+msgid "Training {activeName}"
+msgstr "Trenowanie: {activeName}"
 
 msgid "Training loss"
 msgstr "Strata treningowa"
@@ -25166,6 +25297,9 @@ msgstr "Identyfikator przyjazny adresom URL, unikalny w organizacji."
 msgid "Usage"
 msgstr "Zużycie"
 
+msgid "Usage and memory of {name}"
+msgstr "Zużycie i pamięć: {name}"
+
 msgid "Usage is out of date"
 msgstr "Dane o wykorzystaniu są nieaktualne"
 
@@ -25556,9 +25690,15 @@ msgctxt "Paradev tool"
 msgid "Waited for terminal output"
 msgstr "Zaczekano na dane wyjściowe terminala"
 
+msgid "Waiting"
+msgstr "Oczekujące"
+
 #. placeholder {0}: formatNumber(Math.round(resources.cpuWaitingPercent))
 msgid "Waiting {0}% of the last minute"
 msgstr "Oczekiwanie na CPU przez {0}% ostatniej minuty"
+
+msgid "Waiting for"
+msgstr "Czeka na"
 
 #. placeholder {0}: names.a
 #. placeholder {1}: names.b
@@ -25829,6 +25969,12 @@ msgstr "Co chcesz wytrenować?"
 msgid "What early users say"
 msgstr "Co mówią pierwsi użytkownicy"
 
+msgid "What fits in the free memory"
+msgstr "Co zmieści się w wolnej pamięci"
+
+msgid "What fits in the memory"
+msgstr "Co zmieści się w pamięci"
+
 msgid "What general access allows"
 msgstr "Na co pozwala dostęp ogólny"
 
@@ -25903,9 +26049,6 @@ msgstr "To, czego dotyczyły, nie znajduje się już na stronie, więc nie mają
 
 msgid "What this environment's builds and cloud workspaces run. Without one, the cloud reads the primary repository's .paradev/config.toml."
 msgstr "Co uruchamiają kompilacje i obszary robocze w chmurze tego środowiska. Bez niej chmura czyta .paradev/config.toml głównego repozytorium."
-
-msgid "What this machine has for training, and what uses it now."
-msgstr "Co ten komputer ma do treningu i co go teraz używa."
 
 msgid "What we believe"
 msgstr "W co wierzymy"
@@ -26005,6 +26148,9 @@ msgstr "Wtyczki, których serwerów MCP agenci w chmurze mogą używać w tym ś
 
 msgid "Who can open it"
 msgstr "Kto może otworzyć"
+
+msgid "Who used what, last 2 hours"
+msgstr "Kto czego używał, ostatnie 2 godziny"
 
 msgid "Who uses Claude Code, Codex and pdev, on whose account, and who is blocked."
 msgstr "Kto używa Claude Code, Codex i pdev, na czyim koncie i kto jest zablokowany."

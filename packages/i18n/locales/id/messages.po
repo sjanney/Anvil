@@ -209,10 +209,6 @@ msgstr "{0, plural, other {# label}}"
 msgid "{0, plural, one {# login} other {# logins}}"
 msgstr "{0, plural, one {# login} other {# login}}"
 
-#. placeholder {0}: gpus.length
-msgid "{0, plural, one {# NVIDIA GPU} other {# NVIDIA GPUs}}"
-msgstr "{0, plural, other {# GPU NVIDIA}}"
-
 #. placeholder {0}: summary.passed
 msgid "{0, plural, one {# passed} other {# passed}}"
 msgstr "{0, plural, one {# lulus} other {# lulus}}"
@@ -267,6 +263,10 @@ msgstr "{0, plural, one {# hasil} other {# hasil}}"
 #. placeholder {0}: ended.length
 msgid "{0, plural, one {# run ended} other {# runs ended}}"
 msgstr "{0, plural, other {# proses berakhir}}"
+
+#. placeholder {0}: queue.length
+msgid "{0, plural, one {# run is waiting.} other {# runs are waiting.}}"
+msgstr "{0, plural, other {# run menunggu.}}"
 
 #. placeholder {0}: agents.length
 msgid "{0, plural, one {# running agent: hide details} other {# running agents: hide details}}"
@@ -421,6 +421,14 @@ msgstr "{0, plural, one {Jalankan # Workspace} other {Jalankan # Workspace}}"
 msgid "{0, plural, one {Show # more line} other {Show # more lines}}"
 msgstr "{0, plural, one {Tampilkan # baris lagi} other {Tampilkan # baris lagi}}"
 
+#. placeholder {0}: gpus.length
+msgid "{0, plural, one {The GPU can take a run} other {All # GPUs can take a run}}"
+msgstr "{0, plural, other {Semua (#) GPU siap menerima run}}"
+
+#. placeholder {0}: gpus.length
+msgid "{0, plural, one {The GPU is training} other {All # GPUs are training}}"
+msgstr "{0, plural, other {Semua (#) GPU sedang melatih}}"
+
 #. placeholder {0}: move.chats.total - move.chats.ready
 msgid "{0, plural, one {This workspace moved. Its # chat stayed here.} other {This workspace moved. Its # chats stayed here.}}"
 msgstr "{0, plural, one {Workspace ini sudah dipindahkan. # chat-nya tetap di sini.} other {Workspace ini sudah dipindahkan. # chat-nya tetap di sini.}}"
@@ -446,10 +454,6 @@ msgstr "{0} · {1} terpakai"
 #. placeholder {0}: host.version
 msgid "{0} · behind"
 msgstr "{0} · tertinggal"
-
-#. placeholder {0}: appleGpu.name
-msgid "{0} (shares the main memory)"
-msgstr "{0} (berbagi memori utama)"
 
 #. placeholder {0}: creator.name
 #. placeholder {0}: option.name
@@ -496,6 +500,10 @@ msgstr "cabang {0}"
 msgid "{0} calls"
 msgstr "{0} panggilan"
 
+#. placeholder {0}: formatList(free.map(nameOf), { type: "conjunction" })
+msgid "{0} can take a run"
+msgstr "Siap menerima run: {0}"
+
 #. placeholder {0}: params?.agent
 msgid "{0} cannot be signed in this way yet."
 msgstr "{0} belum bisa masuk dengan cara ini."
@@ -527,9 +535,15 @@ msgstr "{0} berakhiran {1}"
 msgid "{0} files already exist in {where}. Do you want to replace them?"
 msgstr "{0} file sudah ada di {where}. Ingin menggantinya?"
 
+#. placeholder {0}: formatBytes(data.freeDiskBytes)
 #. placeholder {0}: formatBytes(free)
 msgid "{0} free"
 msgstr "{0} kosong"
+
+#. placeholder {0}: nameOf(gpu)
+#. placeholder {1}: formatBytes(gpu.totalBytes - gpu.usedBytes)
+msgid "{0} has {1} of free memory."
+msgstr "{0} memiliki {1} memori kosong."
 
 #. placeholder {0}: displayName(variables.name)
 msgid "{0} installed"
@@ -587,7 +601,9 @@ msgstr "{0} sedang mengerjakannya"
 msgid "{0} more. Refine your search"
 msgstr "{0} lagi. Persempit pencarian Anda"
 
+#. placeholder {0}: formatBytes(usedBytes)
 #. placeholder {0}: formatNumber(group.runs.length)
+#. placeholder {1}: formatBytes(totalBytes)
 #. placeholder {1}: formatNumber(group.experiment.maxRuns)
 msgid "{0} of {1}"
 msgstr "{0} dari {1}"
@@ -613,9 +629,19 @@ msgstr "{0} dari {1} check berjalan"
 msgid "{0} of {1} GB"
 msgstr "{0} dari {1} GB"
 
+#. placeholder {0}: watts(processor.powerW)
+#. placeholder {1}: watts(processor.powerLimitW)
+msgctxt "watts"
+msgid "{0} of {1} W"
+msgstr "{0} dari {1} W"
+
 #. placeholder {0}: issues.length
 msgid "{0} of {totalCount}"
 msgstr "{0} dari {totalCount}"
+
+#. placeholder {0}: formatBytes(freeBytes)
+msgid "{0} of memory is free."
+msgstr "Memori kosong: {0}."
 
 #. placeholder {0}: formatCompactNumber(payers.own)
 #. placeholder {1}: formatCompactNumber(payers.company)
@@ -683,6 +709,11 @@ msgstr "{0} diperbarui"
 msgid "{0} vs {1}"
 msgstr "{0} melawan {1}"
 
+#. placeholder {0}: watts(processor.powerW)
+msgctxt "watts"
+msgid "{0} W"
+msgstr "{0} W"
+
 #. placeholder {0}: file.path
 msgid "{0} was deleted in this change."
 msgstr "{0} dihapus dalam perubahan ini."
@@ -706,7 +737,6 @@ msgstr "{0} menang berdasarkan kerusakan setelah {1} giliran"
 msgid "{0}, {outcome}{1}"
 msgstr "{0}, {outcome}{1}"
 
-#. placeholder {0}: run.name
 #. placeholder {0}: run.spec.name
 msgid "{0}, its metrics, logs and checkpoints will be removed from this machine. You cannot undo this."
 msgstr "{0}, beserta metrik, log, dan titik pemeriksaannya, akan dihapus dari komputer ini. Tindakan ini tidak dapat dibatalkan."
@@ -1007,6 +1037,9 @@ msgstr "{count, plural, one {# terminal berhenti dan tidak bisa dijalankan lagi.
 
 msgid "{count, plural, one {# training run is active} other {# training runs are active}}"
 msgstr "{count, plural, other {# proses pelatihan sedang aktif}}"
+
+msgid "{count, plural, one {# waiting} other {# waiting}}"
+msgstr "{count, plural, other {# menunggu}}"
 
 msgid "{count, plural, one {# workspace} other {# workspaces}}"
 msgstr "{count, plural, one {# workspace} other {# workspace}}"
@@ -1474,6 +1507,9 @@ msgstr "{name} dikembalikan ke tempatnya."
 msgid "{name} writes these notes itself, from what it is told. To change one, tell it in the chat."
 msgstr "{name} menulis catatan ini sendiri, dari apa yang diberitahukan kepadanya. Untuk mengubahnya, beri tahu di chat."
 
+msgid "{name}, its metrics, logs and checkpoints will be removed from this machine. You cannot undo this."
+msgstr "{name}, beserta metrik, log, dan titik pemeriksaannya, akan dihapus dari komputer ini. Tindakan ini tidak dapat dibatalkan."
+
 msgid "{name}: {hours} hours ({gbHours} GB-hours) per seat"
 msgstr "{name}: {hours} jam ({gbHours} GB-jam) per kursi"
 
@@ -1669,6 +1705,9 @@ msgstr "{seconds} dtk"
 
 msgid "{selectedCount} selected"
 msgstr "{selectedCount} dipilih"
+
+msgid "{share} busy"
+msgstr "{share} sibuk"
 
 msgid "{share}% human"
 msgstr "{share}% manusia"
@@ -2152,6 +2191,10 @@ msgstr "Mayoritas perubahan produksi di-merge tanpa ada manusia yang membaca dif
 msgid "A manifest and a few skill files. Paradev puts it where every agent looks."
 msgstr "Sebuah manifest dan beberapa file skill. Paradev menaruhnya di tempat setiap agen mencarinya."
 
+#. placeholder {0}: formatNumber(fits, { notation: "compact", maximumFractionDigits: 1, })
+msgid "A model of up to {0} parameters, with room to fine-tune it."
+msgstr "Model hingga {0} parameter, dengan ruang untuk fine-tune."
+
 msgid "A new version of Paradev is out. Reload to continue."
 msgstr "Versi baru Paradev sudah tersedia. Muat ulang untuk melanjutkan."
 
@@ -2203,6 +2246,11 @@ msgstr "Rutinitas memerlukan jadwal atau sesuatu untuk dipantau."
 msgid "A run for this automation is already in progress."
 msgstr "Sebuah run untuk otomatisasi ini sedang berjalan."
 
+#. placeholder {0}: formatBytes(minFreeDiskBytes)
+#. placeholder {1}: formatBytes(freeDiskBytes)
+msgid "A run starts when {0} is free, and {1} is free now."
+msgstr "Run dimulai saat {0} kosong. Sekarang {1} kosong."
+
 msgid "A running box restarts. Files and uncommitted changes are kept. The project's start services and agent sessions start again; anything else running in a terminal stops."
 msgstr "Mesin yang sedang berjalan akan dimulai ulang. File dan perubahan yang belum di-commit tetap disimpan. Layanan awal proyek dan sesi agen berjalan lagi; hal lain yang berjalan di terminal akan berhenti."
 
@@ -2225,6 +2273,7 @@ msgid "About"
 msgstr "Tentang"
 
 #. placeholder {0}: formatBytes(fit.fullTrainingBytes)
+#. placeholder {0}: formatElapsed(0, expectedMs)
 msgid "about {0}"
 msgstr "sekitar {0}"
 
@@ -3290,6 +3339,12 @@ msgstr "Anthropic menolak kunci API ini."
 
 msgid "Anthropic rejected this token."
 msgstr "Anthropic menolak token ini."
+
+msgid "Anvil also stops a run when its loss explodes or is not a number."
+msgstr "Anvil juga menghentikan run saat loss melonjak tajam atau bukan angka."
+
+msgid "Anvil found no GPU, so runs use the CPU, one at a time."
+msgstr "Anvil tidak menemukan GPU, jadi run memakai CPU, satu per satu."
 
 msgid "Anvil has no saved code for this run. It saves the code of each run in a Git project."
 msgstr "Anvil tidak memiliki kode tersimpan untuk proses ini. Anvil menyimpan kode setiap proses di proyek Git."
@@ -7079,9 +7134,6 @@ msgstr "Tidak dapat memuat Dev ini."
 msgid "Couldn't load this run's payload."
 msgstr "Tidak dapat memuat payload run ini."
 
-msgid "Couldn't load training runs"
-msgstr "Proses pelatihan tidak dapat dimuat"
-
 msgid "Couldn't load your chats. Trying again…"
 msgstr "Tidak dapat memuat chat Anda. Mencoba lagi…"
 
@@ -7911,7 +7963,7 @@ msgstr "Hapus “{title}”?"
 msgid "Delete “{title}”?"
 msgstr "Hapus “{title}”?"
 
-#. placeholder {0}: run.name
+#. placeholder {0}: row.name
 msgid "Delete {0}"
 msgstr "Hapus {0}"
 
@@ -8714,6 +8766,10 @@ msgstr "terunduh"
 msgid "Downloaded models"
 msgstr "Model yang diunduh"
 
+#. placeholder {0}: formatNumber(storage.modelsBytes / usedBytes, { style: "percent", maximumFractionDigits: 0, })
+msgid "Downloaded models take {0} of it."
+msgstr "Model yang diunduh memakai {0} darinya."
+
 msgctxt "Paradev tool"
 msgid "Downloaded page"
 msgstr "Halaman diunduh"
@@ -9404,6 +9460,9 @@ msgstr "Bentangkan workspace"
 
 msgid "Expected answer"
 msgstr "Jawaban yang diharapkan"
+
+msgid "Expected time"
+msgstr "Perkiraan waktu"
 
 #. placeholder {0}: entry.expected
 msgid "Expected: {0}"
@@ -10160,6 +10219,9 @@ msgstr "Filter, {activeFilterCount} aktif"
 msgid "Find"
 msgstr "Cari"
 
+msgid "Find a model"
+msgstr "Cari model"
+
 msgid "Find a person…"
 msgstr "Cari orang…"
 
@@ -10562,9 +10624,6 @@ msgstr "Gratis"
 msgid "Free credits"
 msgstr "Kredit gratis"
 
-msgid "Free disk space"
-msgstr "Ruang disk kosong"
-
 msgid "Free disk space to keep (GiB)"
 msgstr "Ruang disk yang dijaga kosong (GiB)"
 
@@ -10963,7 +11022,7 @@ msgstr "Tautan workspace diambil"
 msgid "GPU"
 msgstr "GPU"
 
-#. placeholder {0}: String(gpu.id)
+#. placeholder {0}: String(index)
 #. placeholder {0}: formatList(ids.map(String))
 msgctxt "which GPUs a training run uses"
 msgid "GPU {0}"
@@ -12374,6 +12433,10 @@ msgstr "Kiet Ho, Satya Patel, dan Avi Peltz presentasi di YC"
 msgid "Kill Terminal Session"
 msgstr "Matikan Sesi Terminal"
 
+msgctxt "model or run"
+msgid "Kind"
+msgstr "Jenis"
+
 msgid "Knock out some TODOs"
 msgstr "Beresin beberapa TODO"
 
@@ -12414,9 +12477,6 @@ msgstr "Besar"
 
 msgid "Largest machine"
 msgstr "Mesin terbesar"
-
-msgid "Largest runs"
-msgstr "Proses terbesar"
 
 msgid "Last 3 months"
 msgstr "3 bulan terakhir"
@@ -12695,6 +12755,9 @@ msgstr "Batasi ke {organizationName}?"
 
 msgid "Limit to people invited?"
 msgstr "Batasi ke orang yang diundang?"
+
+msgid "Limits"
+msgstr "Batas"
 
 #. placeholder {0}: m.startLine
 #. placeholder {0}: metadata.startLine
@@ -13764,6 +13827,13 @@ msgstr "Kode saran model muncul di mayoritas file baru."
 msgid "Models"
 msgstr "Model"
 
+msgid "Models and runs use {used}"
+msgstr "Model dan run memakai {used}"
+
+#. placeholder {0}: formatBytes(storage.freeBytes)
+msgid "Models and runs use {used}, and {0} is free"
+msgstr "Model dan run memakai {used}, dan {0} kosong"
+
 msgid "Models used"
 msgstr "Model yang dipakai"
 
@@ -14259,6 +14329,9 @@ msgstr "Push baru ke branch"
 
 msgid "New run"
 msgstr "Proses baru"
+
+msgid "New runs wait for disk space"
+msgstr "Run baru menunggu ruang disk"
 
 msgid "New section"
 msgstr "Bagian baru"
@@ -14953,6 +15026,9 @@ msgstr "Belum ada konfigurasi agen publik. Rute ini siap untuk daftar konfiguras
 msgid "No pull requests found."
 msgstr "Tidak ada pull request ditemukan."
 
+msgid "No readings in this time."
+msgstr "Tidak ada pembacaan pada waktu ini."
+
 msgid "No release notes at {url}"
 msgstr "Tidak ada catatan rilis di {url}"
 
@@ -14994,6 +15070,9 @@ msgstr "Belum ada proses yang selesai dengan hasil."
 
 msgid "No run is clearly best on the results so far."
 msgstr "Belum ada proses yang jelas terbaik dari hasil sejauh ini."
+
+msgid "No runs here yet."
+msgstr "Belum ada run di sini."
 
 msgid "No runs yet"
 msgstr "Belum ada run"
@@ -15163,9 +15242,6 @@ msgstr "tidak ada"
 
 msgid "None"
 msgstr "Tidak ada"
-
-msgid "None found. Runs use the processor."
-msgstr "Tidak ditemukan. Proses memakai prosesor."
 
 msgid "None of these runs wrote metrics.json yet."
 msgstr "Belum ada proses ini yang menulis metrics.json."
@@ -15344,8 +15420,8 @@ msgstr "Belum ada yang dipasang. Mulai agen nanti atau tulis skrip pemasangan."
 msgid "Nothing is running. Archive it and create a new one."
 msgstr "Tidak ada yang berjalan. Arsipkan dan buat yang baru."
 
-msgid "Nothing is running. This machine is free."
-msgstr "Tidak ada yang berjalan. Komputer ini sedang kosong."
+msgid "Nothing is waiting."
+msgstr "Tidak ada yang menunggu."
 
 msgid "Nothing lives at {pathname}."
 msgstr "Tidak ada apa pun di {pathname}."
@@ -17366,6 +17442,10 @@ msgstr "Kirim komentar"
 msgid "Post reply"
 msgstr "Kirim balasan"
 
+msgctxt "electric power of a GPU"
+msgid "Power"
+msgstr "Daya"
+
 msgid "PR"
 msgstr "PR"
 
@@ -17608,6 +17688,9 @@ msgid "Processing..."
 msgstr "Memproses..."
 
 msgid "Processor"
+msgstr "Prosesor"
+
+msgid "Processors"
 msgstr "Prosesor"
 
 msgid "Product"
@@ -18281,6 +18364,13 @@ msgctxt "cloud workspace status"
 msgid "Ready"
 msgstr "Siap"
 
+msgid "Ready for a run"
+msgstr "Siap untuk run"
+
+#. placeholder {0}: formatBytes(freeBytes ?? 0)
+msgid "Ready for a run, with {0} of memory"
+msgstr "Siap untuk run, dengan memori {0}"
+
 msgid "Ready for fine-tuning as it is"
 msgstr "Siap untuk fine-tuning apa adanya"
 
@@ -18362,6 +18452,9 @@ msgstr "Faktur terbaru"
 
 msgid "Recent prompts"
 msgstr "Prompt terbaru"
+
+msgid "Recent runs"
+msgstr "Run terbaru"
 
 msgid "Recently deleted"
 msgstr "Baru dihapus"
@@ -19497,6 +19590,9 @@ msgstr "Dicabut"
 msgid "Rewrote it and published version 2."
 msgstr "Sudah ditulis ulang dan versi 2 diterbitkan."
 
+msgid "Right now"
+msgstr "Saat ini"
+
 msgid "right pane"
 msgstr "panel kanan"
 
@@ -19557,6 +19653,10 @@ msgstr "Baris per halaman"
 
 msgid "Run"
 msgstr "Jalankan"
+
+msgctxt "a training run"
+msgid "Run"
+msgstr "Run"
 
 msgid "Run \"gh auth login\" or set GITHUB_TOKEN"
 msgstr "Jalankan \"gh auth login\" atau atur GITHUB_TOKEN"
@@ -19759,9 +19859,6 @@ msgstr "Menjalankan \"{name}\" sekarang"
 msgid "Running agents on this profile lose access."
 msgstr "Agen yang berjalan di profil ini kehilangan akses."
 
-msgid "Running and queued"
-msgstr "Berjalan dan dalam antrean"
-
 msgctxt "Paradev tool"
 msgid "Running automation"
 msgstr "Sedang menjalankan otomatisasi"
@@ -19817,6 +19914,9 @@ msgstr "Proses menunggu hingga ruang ini kosong, agar titik pemeriksaan tidak me
 
 msgid "Runs while you sleep"
 msgstr "Berjalan saat Anda tidur"
+
+msgid "Runs without a GPU go one at a time. GPU runs do not wait for them."
+msgstr "Run tanpa GPU berjalan satu per satu. Run GPU tidak menunggunya."
 
 msgid "Same as Switch Workspace"
 msgstr "Sama seperti “Ganti workspace”"
@@ -20396,14 +20496,10 @@ msgid "Seed"
 msgstr "Seed"
 
 #. placeholder {0}: formatNumber(result.seed)
+#. placeholder {0}: formatNumber(row.seed)
 #. placeholder {0}: formatNumber(run.seed)
-#. placeholder {0}: formatNumber(run.spec.seed)
 msgid "seed {0}"
 msgstr "seed {0}"
-
-#. placeholder {0}: formatNumber(run.seed)
-msgid "Seed {0}"
-msgstr "Seed {0}"
 
 msgid "Seeds"
 msgstr "Seed"
@@ -21676,6 +21772,10 @@ msgstr "Ada yang lain? Tambahkan di sini"
 msgid "Something else? Type your own answer"
 msgstr "Ada yang lain? Ketik jawaban Anda sendiri"
 
+#. placeholder {0}: formatBytes(usedBytes)
+msgid "Something other than a run uses {0} here. A run can be slower until it stops."
+msgstr "Sesuatu selain run memakai {0} di sini. Run bisa lebih lambat sampai itu berhenti."
+
 msgid "Something went wrong"
 msgstr "Terjadi kesalahan"
 
@@ -22140,6 +22240,12 @@ msgstr "Arahkan giliran yang berjalan; ⌘↩ untuk mengantrekan"
 #. placeholder {0}: formatNumber(Number(payload[0]?.payload.step))
 msgid "Step {0}"
 msgstr "Langkah {0}"
+
+#. placeholder {0}: formatNumber(latest.step)
+#. placeholder {1}: metricLabel(latest.key)
+#. placeholder {2}: formatNumber( latest.value, metricFormat(latest.key, latest.value), )
+msgid "Step {0}. {1} {2}."
+msgstr "Langkah {0}. {1} {2}."
 
 msgid "Steps 3 and 4 repeat until the page is right."
 msgstr "Langkah 3 dan 4 diulang sampai halamannya pas."
@@ -22773,6 +22879,9 @@ msgstr "Minta agen mana pun memakai CLI <0>superset</0> untuk menjalankan worksp
 msgid "Tell us what is wrong with it. Reporting does not remove the page on its own."
 msgstr "Beri tahu kami apa yang salah. Melaporkan saja tidak menghapus halaman ini."
 
+msgid "Temperature"
+msgstr "Suhu"
+
 msgid "Ten parallel workstreams running, each landing merged work"
 msgstr "Sepuluh alur kerja paralel berjalan, masing-masing menghasilkan pekerjaan yang digabungkan"
 
@@ -23198,6 +23307,9 @@ msgstr "Dana ventura dan angel investor yang mendukung tim kami."
 msgid "The GPU ran out of memory."
 msgstr "GPU kehabisan memori."
 
+msgid "The GPU shares its memory with the rest of this Mac. Runs go one at a time."
+msgstr "GPU berbagi memori dengan bagian lain Mac ini. Run berjalan satu per satu."
+
 #. placeholder {0}: info.version
 msgid "The host came back on {0}, not {targetVersion}."
 msgstr "Host kembali dengan {0}, bukan {targetVersion}."
@@ -23580,6 +23692,9 @@ msgstr "Ini terhubung melalui branch dasar, jadi masing-masing di-merge ke yang 
 msgid "These folders still have your files, but they did not come over to the new Paradev on their own."
 msgstr "Folder ini masih berisi file Anda, tetapi tidak otomatis dipindahkan ke Paradev yang baru."
 
+msgid "These limits apply to every run on this machine"
+msgstr "Batas ini berlaku untuk setiap run di mesin ini"
+
 msgid "These ports are still in use"
 msgstr "Port ini masih dipakai"
 
@@ -23851,6 +23966,9 @@ msgstr "Mac ini"
 
 msgid "This machine"
 msgstr "Mesin ini"
+
+msgid "This machine can take a run"
+msgstr "Mesin ini siap menerima run"
 
 msgid "This machine has"
 msgstr "Mesin ini punya"
@@ -24178,6 +24296,13 @@ msgstr "Pas-pasan"
 msgid "Time"
 msgstr "Waktu"
 
+msgctxt "how long a run took"
+msgid "Time"
+msgstr "Durasi"
+
+msgid "Time shown in the charts"
+msgstr "Waktu yang ditampilkan di grafik"
+
 msgid "Time to first workspace"
 msgstr "Waktu ke workspace pertama"
 
@@ -24464,6 +24589,12 @@ msgstr "Latih semua bobot"
 
 msgid "Train from scratch on sample text for 60 steps. Saves validation loss and a checkpoint."
 msgstr "Latih dari awal dengan teks contoh selama 60 langkah. Menyimpan nilai loss validasi dan checkpoint."
+
+msgid "Training"
+msgstr "Melatih"
+
+msgid "Training {activeName}"
+msgstr "Melatih {activeName}"
 
 msgid "Training loss"
 msgstr "Loss pelatihan"
@@ -25166,6 +25297,9 @@ msgstr "Pengenal ramah URL, unik di dalam organisasi Anda."
 msgid "Usage"
 msgstr "Penggunaan"
 
+msgid "Usage and memory of {name}"
+msgstr "Penggunaan dan memori {name}"
+
 msgid "Usage is out of date"
 msgstr "Data penggunaan sudah tidak mutakhir"
 
@@ -25556,9 +25690,15 @@ msgctxt "Paradev tool"
 msgid "Waited for terminal output"
 msgstr "Selesai menunggu output terminal"
 
+msgid "Waiting"
+msgstr "Menunggu"
+
 #. placeholder {0}: formatNumber(Math.round(resources.cpuWaitingPercent))
 msgid "Waiting {0}% of the last minute"
 msgstr "Menunggu CPU {0}% dari menit terakhir"
+
+msgid "Waiting for"
+msgstr "Menunggu apa"
 
 #. placeholder {0}: names.a
 #. placeholder {1}: names.b
@@ -25829,6 +25969,12 @@ msgstr "Apa yang ingin Anda latih?"
 msgid "What early users say"
 msgstr "Kata para pengguna awal"
 
+msgid "What fits in the free memory"
+msgstr "Yang muat di memori kosong"
+
+msgid "What fits in the memory"
+msgstr "Yang muat di memori"
+
 msgid "What general access allows"
 msgstr "Yang diizinkan akses umum"
 
@@ -25903,9 +26049,6 @@ msgstr "Yang menjadi acuannya sudah tidak ada di halaman, jadi tidak punya penan
 
 msgid "What this environment's builds and cloud workspaces run. Without one, the cloud reads the primary repository's .paradev/config.toml."
 msgstr "Yang dijalankan build dan workspace cloud environment ini. Tanpanya, cloud membaca .paradev/config.toml milik repositori utama."
-
-msgid "What this machine has for training, and what uses it now."
-msgstr "Yang dimiliki komputer ini untuk pelatihan, dan yang memakainya sekarang."
 
 msgid "What we believe"
 msgstr "Yang kami yakini"
@@ -26005,6 +26148,9 @@ msgstr "Plugin yang server MCP-nya bisa dipakai agen cloud di environment ini."
 
 msgid "Who can open it"
 msgstr "Siapa yang bisa membuka"
+
+msgid "Who used what, last 2 hours"
+msgstr "Siapa memakai apa, 2 jam terakhir"
 
 msgid "Who uses Claude Code, Codex and pdev, on whose account, and who is blocked."
 msgstr "Siapa yang menggunakan Claude Code, Codex, dan pdev, dengan akun siapa, dan siapa yang diblokir."

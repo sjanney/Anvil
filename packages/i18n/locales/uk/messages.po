@@ -203,10 +203,6 @@ msgstr "{0, plural, one {# мітка} few {# мітки} many {# міток} ot
 msgid "{0, plural, one {# login} other {# logins}}"
 msgstr "{0, plural, one {# логін} few {# логіни} many {# логінів} other {# логіна}}"
 
-#. placeholder {0}: gpus.length
-msgid "{0, plural, one {# NVIDIA GPU} other {# NVIDIA GPUs}}"
-msgstr "{0, plural, one {# GPU NVIDIA} few {# GPU NVIDIA} many {# GPU NVIDIA} other {# GPU NVIDIA}}"
-
 #. placeholder {0}: summary.passed
 msgid "{0, plural, one {# passed} other {# passed}}"
 msgstr "{0, plural, one {# пройдено} few {# пройдено} many {# пройдено} other {# пройдено}}"
@@ -261,6 +257,10 @@ msgstr "{0, plural, one {# результат} few {# результати} many
 #. placeholder {0}: ended.length
 msgid "{0, plural, one {# run ended} other {# runs ended}}"
 msgstr "{0, plural, one {# запуск завершився} few {# запуски завершилися} many {# запусків завершилося} other {# запуску завершилося}}"
+
+#. placeholder {0}: queue.length
+msgid "{0, plural, one {# run is waiting.} other {# runs are waiting.}}"
+msgstr "{0, plural, one {Очікує # запуск.} few {Очікують # запуски.} many {Очікують # запусків.} other {Очікують # запуску.}}"
 
 #. placeholder {0}: agents.length
 msgid "{0, plural, one {# running agent: hide details} other {# running agents: hide details}}"
@@ -415,6 +415,14 @@ msgstr "{0, plural, one {Запустити # робочий простір} few
 msgid "{0, plural, one {Show # more line} other {Show # more lines}}"
 msgstr "{0, plural, one {Показати ще # рядок} few {Показати ще # рядки} many {Показати ще # рядків} other {Показати ще # рядка}}"
 
+#. placeholder {0}: gpus.length
+msgid "{0, plural, one {The GPU can take a run} other {All # GPUs can take a run}}"
+msgstr "{0, plural, one {GPU вільний для запуску} few {Усі # GPU вільні для запуску} many {Усі # GPU вільні для запуску} other {Усі # GPU вільні для запуску}}"
+
+#. placeholder {0}: gpus.length
+msgid "{0, plural, one {The GPU is training} other {All # GPUs are training}}"
+msgstr "{0, plural, one {GPU зайнятий навчанням} few {Усі # GPU зайняті навчанням} many {Усі # GPU зайняті навчанням} other {Усі # GPU зайняті навчанням}}"
+
 #. placeholder {0}: move.chats.total - move.chats.ready
 msgid "{0, plural, one {This workspace moved. Its # chat stayed here.} other {This workspace moved. Its # chats stayed here.}}"
 msgstr "{0, plural, one {Цей робочий простір переміщено. Його # чат залишився тут.} few {Цей робочий простір переміщено. Його # чати залишилися тут.} many {Цей робочий простір переміщено. Його # чатів залишилися тут.} other {Цей робочий простір переміщено. Його # чату залишилося тут.}}"
@@ -440,10 +448,6 @@ msgstr "{0} · використано {1}"
 #. placeholder {0}: host.version
 msgid "{0} · behind"
 msgstr "{0} · застаріла"
-
-#. placeholder {0}: appleGpu.name
-msgid "{0} (shares the main memory)"
-msgstr "{0} (використовує спільну оперативну пам’ять)"
 
 #. placeholder {0}: creator.name
 #. placeholder {0}: option.name
@@ -490,6 +494,10 @@ msgstr "гілка {0}"
 msgid "{0} calls"
 msgstr "Викликів: {0}"
 
+#. placeholder {0}: formatList(free.map(nameOf), { type: "conjunction" })
+msgid "{0} can take a run"
+msgstr "Вільно для запуску: {0}"
+
 #. placeholder {0}: params?.agent
 msgid "{0} cannot be signed in this way yet."
 msgstr "Для {0} цей спосіб входу поки недоступний."
@@ -521,9 +529,15 @@ msgstr "{0}, закінчується на {1}"
 msgid "{0} files already exist in {where}. Do you want to replace them?"
 msgstr "У {where} уже є такі файли ({0}). Замінити їх?"
 
+#. placeholder {0}: formatBytes(data.freeDiskBytes)
 #. placeholder {0}: formatBytes(free)
 msgid "{0} free"
 msgstr "{0} вільно"
+
+#. placeholder {0}: nameOf(gpu)
+#. placeholder {1}: formatBytes(gpu.totalBytes - gpu.usedBytes)
+msgid "{0} has {1} of free memory."
+msgstr "{0}: вільно {1} пам’яті."
 
 #. placeholder {0}: displayName(variables.name)
 msgid "{0} installed"
@@ -581,7 +595,9 @@ msgstr "{0} працює над цим"
 msgid "{0} more. Refine your search"
 msgstr "Ще {0}. Уточніть пошук"
 
+#. placeholder {0}: formatBytes(usedBytes)
 #. placeholder {0}: formatNumber(group.runs.length)
+#. placeholder {1}: formatBytes(totalBytes)
 #. placeholder {1}: formatNumber(group.experiment.maxRuns)
 msgid "{0} of {1}"
 msgstr "{0} з {1}"
@@ -607,9 +623,19 @@ msgstr "Виконується {0} з {1} перевірок"
 msgid "{0} of {1} GB"
 msgstr "{0} з {1} ГБ"
 
+#. placeholder {0}: watts(processor.powerW)
+#. placeholder {1}: watts(processor.powerLimitW)
+msgctxt "watts"
+msgid "{0} of {1} W"
+msgstr "{0} з {1} Вт"
+
 #. placeholder {0}: issues.length
 msgid "{0} of {totalCount}"
 msgstr "{0} з {totalCount}"
+
+#. placeholder {0}: formatBytes(freeBytes)
+msgid "{0} of memory is free."
+msgstr "Вільно пам’яті: {0}."
 
 #. placeholder {0}: formatCompactNumber(payers.own)
 #. placeholder {1}: formatCompactNumber(payers.company)
@@ -677,6 +703,11 @@ msgstr "{0} оновлено"
 msgid "{0} vs {1}"
 msgstr "{0} проти {1}"
 
+#. placeholder {0}: watts(processor.powerW)
+msgctxt "watts"
+msgid "{0} W"
+msgstr "{0} Вт"
+
 #. placeholder {0}: file.path
 msgid "{0} was deleted in this change."
 msgstr "{0} видалено в цій зміні."
@@ -700,7 +731,6 @@ msgstr "{0} перемагає за шкодою (ходів: {1})"
 msgid "{0}, {outcome}{1}"
 msgstr "{0}, {outcome}{1}"
 
-#. placeholder {0}: run.name
 #. placeholder {0}: run.spec.name
 msgid "{0}, its metrics, logs and checkpoints will be removed from this machine. You cannot undo this."
 msgstr "{0}, а також метрики, логи й контрольні точки цього запуску буде видалено з цього комп’ютера. Скасувати це не можна."
@@ -1001,6 +1031,9 @@ msgstr "{count, plural, one {# термінал зупинено, і його н
 
 msgid "{count, plural, one {# training run is active} other {# training runs are active}}"
 msgstr "{count, plural, one {Триває # запуск навчання} few {Тривають # запуски навчання} many {Триває # запусків навчання} other {Триває # запуску навчання}}"
+
+msgid "{count, plural, one {# waiting} other {# waiting}}"
+msgstr "{count, plural, one {# очікує} few {# очікують} many {# очікують} other {# очікують}}"
 
 msgid "{count, plural, one {# workspace} other {# workspaces}}"
 msgstr "{count, plural, one {# робочий простір} few {# робочі простори} many {# робочих просторів} other {# робочого простору}}"
@@ -1468,6 +1501,9 @@ msgstr "{name}: повернуто на попереднє місце."
 msgid "{name} writes these notes itself, from what it is told. To change one, tell it in the chat."
 msgstr "{name} сам пише ці нотатки з того, що йому кажуть. Щоб змінити нотатку, скажіть йому про це в чаті."
 
+msgid "{name}, its metrics, logs and checkpoints will be removed from this machine. You cannot undo this."
+msgstr "{name}, а також метрики, логи й контрольні точки цього запуску буде видалено з цього комп’ютера. Скасувати це не можна."
+
 msgid "{name}: {hours} hours ({gbHours} GB-hours) per seat"
 msgstr "{name}: {hours} год ({gbHours} ГБ-год) на місце"
 
@@ -1663,6 +1699,9 @@ msgstr "{seconds} с"
 
 msgid "{selectedCount} selected"
 msgstr "Вибрано: {selectedCount}"
+
+msgid "{share} busy"
+msgstr "Зайнято {share}"
 
 msgid "{share}% human"
 msgstr "людина: {share}%"
@@ -2146,6 +2185,10 @@ msgstr "Більшість змін у продакшені зливається
 msgid "A manifest and a few skill files. Paradev puts it where every agent looks."
 msgstr "Маніфест і кілька файлів навичок. Paradev кладе його туди, де шукає кожен агент."
 
+#. placeholder {0}: formatNumber(fits, { notation: "compact", maximumFractionDigits: 1, })
+msgid "A model of up to {0} parameters, with room to fine-tune it."
+msgstr "Модель до {0} параметрів, із запасом для донавчання."
+
 msgid "A new version of Paradev is out. Reload to continue."
 msgstr "Вийшла нова версія Paradev. Перезавантажте, щоб продовжити."
 
@@ -2197,6 +2240,11 @@ msgstr "Для рутини потрібен розклад або щось, з�
 msgid "A run for this automation is already in progress."
 msgstr "Запуск цієї автоматизації вже триває."
 
+#. placeholder {0}: formatBytes(minFreeDiskBytes)
+#. placeholder {1}: formatBytes(freeDiskBytes)
+msgid "A run starts when {0} is free, and {1} is free now."
+msgstr "Запуск почнеться, коли звільниться {0}. Зараз вільно {1}."
+
 msgid "A running box restarts. Files and uncommitted changes are kept. The project's start services and agent sessions start again; anything else running in a terminal stops."
 msgstr "Запущена машина перезапуститься. Файли й незакомічені зміни збережуться. Стартові сервіси проєкту й сесії агентів запустяться знову; усе інше, що працює в терміналі, зупиниться."
 
@@ -2219,6 +2267,7 @@ msgid "About"
 msgstr "Про нас"
 
 #. placeholder {0}: formatBytes(fit.fullTrainingBytes)
+#. placeholder {0}: formatElapsed(0, expectedMs)
 msgid "about {0}"
 msgstr "близько {0}"
 
@@ -3284,6 +3333,12 @@ msgstr "Anthropic відхилив цей ключ API."
 
 msgid "Anthropic rejected this token."
 msgstr "Anthropic відхилив цей токен."
+
+msgid "Anvil also stops a run when its loss explodes or is not a number."
+msgstr "Anvil також зупиняє запуск, якщо його функція втрат різко зростає або не є числом."
+
+msgid "Anvil found no GPU, so runs use the CPU, one at a time."
+msgstr "Anvil не знайшов GPU, тому запуски йдуть на CPU по одному."
 
 msgid "Anvil has no saved code for this run. It saves the code of each run in a Git project."
 msgstr "Anvil не має збереженого коду цього запуску. Код кожного запуску зберігається в проєкті Git."
@@ -7073,9 +7128,6 @@ msgstr "Не вдалося завантажити цього Dev."
 msgid "Couldn't load this run's payload."
 msgstr "Не вдалося завантажити дані цього запуску."
 
-msgid "Couldn't load training runs"
-msgstr "Не вдалося завантажити запуски навчання"
-
 msgid "Couldn't load your chats. Trying again…"
 msgstr "Не вдалося завантажити чати. Повторна спроба…"
 
@@ -7905,7 +7957,7 @@ msgstr "Видалити «{title}»?"
 msgid "Delete “{title}”?"
 msgstr "Видалити «{title}»?"
 
-#. placeholder {0}: run.name
+#. placeholder {0}: row.name
 msgid "Delete {0}"
 msgstr "Видалити {0}"
 
@@ -8708,6 +8760,10 @@ msgstr "завантажено"
 msgid "Downloaded models"
 msgstr "Завантажені моделі"
 
+#. placeholder {0}: formatNumber(storage.modelsBytes / usedBytes, { style: "percent", maximumFractionDigits: 0, })
+msgid "Downloaded models take {0} of it."
+msgstr "Завантажені моделі займають {0} цього обсягу."
+
 msgctxt "Paradev tool"
 msgid "Downloaded page"
 msgstr "Завантажено сторінку"
@@ -9398,6 +9454,9 @@ msgstr "Розгорнути робочий простір"
 
 msgid "Expected answer"
 msgstr "Очікувана відповідь"
+
+msgid "Expected time"
+msgstr "Очікуваний час"
 
 #. placeholder {0}: entry.expected
 msgid "Expected: {0}"
@@ -10154,6 +10213,9 @@ msgstr "Фільтри, активних: {activeFilterCount}"
 msgid "Find"
 msgstr "Знайти"
 
+msgid "Find a model"
+msgstr "Знайти модель"
+
 msgid "Find a person…"
 msgstr "Знайти людину…"
 
@@ -10556,9 +10618,6 @@ msgstr "Безкоштовно"
 msgid "Free credits"
 msgstr "Безкоштовні кредити"
 
-msgid "Free disk space"
-msgstr "Вільне місце на диску"
-
 msgid "Free disk space to keep (GiB)"
 msgstr "Скільки місця на диску лишати вільним (ГіБ)"
 
@@ -10957,7 +11016,7 @@ msgstr "Отримано посилання на робочий простір"
 msgid "GPU"
 msgstr "GPU"
 
-#. placeholder {0}: String(gpu.id)
+#. placeholder {0}: String(index)
 #. placeholder {0}: formatList(ids.map(String))
 msgctxt "which GPUs a training run uses"
 msgid "GPU {0}"
@@ -12368,6 +12427,10 @@ msgstr "Kiet Ho, Satya Patel і Avi Peltz виступають у YC"
 msgid "Kill Terminal Session"
 msgstr "Завершити сеанс термінала"
 
+msgctxt "model or run"
+msgid "Kind"
+msgstr "Тип"
+
 msgid "Knock out some TODOs"
 msgstr "Розберися з кількома TODO"
 
@@ -12408,9 +12471,6 @@ msgstr "Велика"
 
 msgid "Largest machine"
 msgstr "Найбільша машина"
-
-msgid "Largest runs"
-msgstr "Найбільші запуски"
 
 msgid "Last 3 months"
 msgstr "Останні 3 місяці"
@@ -12689,6 +12749,9 @@ msgstr "Лише для {organizationName}?"
 
 msgid "Limit to people invited?"
 msgstr "Лише для запрошених?"
+
+msgid "Limits"
+msgstr "Обмеження"
 
 #. placeholder {0}: m.startLine
 #. placeholder {0}: metadata.startLine
@@ -13758,6 +13821,13 @@ msgstr "Код, запропонований моделлю, з'являєтьс
 msgid "Models"
 msgstr "Моделі"
 
+msgid "Models and runs use {used}"
+msgstr "Моделі та запуски займають {used}"
+
+#. placeholder {0}: formatBytes(storage.freeBytes)
+msgid "Models and runs use {used}, and {0} is free"
+msgstr "Моделі та запуски займають {used}, вільно {0}"
+
 msgid "Models used"
 msgstr "Використані моделі"
 
@@ -14253,6 +14323,9 @@ msgstr "Новий push у гілку"
 
 msgid "New run"
 msgstr "Новий запуск"
+
+msgid "New runs wait for disk space"
+msgstr "Нові запуски чекають на місце на диску"
 
 msgid "New section"
 msgstr "Новий розділ"
@@ -14947,6 +15020,9 @@ msgstr "Публічних конфігурацій агентів ще нема
 msgid "No pull requests found."
 msgstr "Пул-реквестів не знайдено."
 
+msgid "No readings in this time."
+msgstr "За цей час немає показів."
+
 msgid "No release notes at {url}"
 msgstr "Немає нотаток до релізу за адресою {url}"
 
@@ -14988,6 +15064,9 @@ msgstr "Жоден запуск ще не завершився з результ
 
 msgid "No run is clearly best on the results so far."
 msgstr "За поточними результатами жоден запуск не є явно найкращим."
+
+msgid "No runs here yet."
+msgstr "Тут ще немає запусків."
 
 msgid "No runs yet"
 msgstr "Запусків ще немає"
@@ -15157,9 +15236,6 @@ msgstr "немає"
 
 msgid "None"
 msgstr "Немає"
-
-msgid "None found. Runs use the processor."
-msgstr "Не знайдено. Запуски використовують процесор."
 
 msgid "None of these runs wrote metrics.json yet."
 msgstr "Жоден із цих запусків ще не записав metrics.json."
@@ -15338,8 +15414,8 @@ msgstr "Поки нічого не встановлено. Запустіть а
 msgid "Nothing is running. Archive it and create a new one."
 msgstr "Нічого не запущено. Заархівуйте його й створіть новий."
 
-msgid "Nothing is running. This machine is free."
-msgstr "Нічого не виконується. Цей комп’ютер вільний."
+msgid "Nothing is waiting."
+msgstr "Нічого не очікує."
 
 msgid "Nothing lives at {pathname}."
 msgstr "За адресою {pathname} нічого немає."
@@ -17360,6 +17436,10 @@ msgstr "Опублікувати коментар"
 msgid "Post reply"
 msgstr "Надіслати відповідь"
 
+msgctxt "electric power of a GPU"
+msgid "Power"
+msgstr "Потужність"
+
 msgid "PR"
 msgstr "PR"
 
@@ -17603,6 +17683,9 @@ msgstr "Обробка..."
 
 msgid "Processor"
 msgstr "Процесор"
+
+msgid "Processors"
+msgstr "Процесори"
 
 msgid "Product"
 msgstr "Продукт"
@@ -18275,6 +18358,13 @@ msgctxt "cloud workspace status"
 msgid "Ready"
 msgstr "Готово"
 
+msgid "Ready for a run"
+msgstr "Готовий до запуску"
+
+#. placeholder {0}: formatBytes(freeBytes ?? 0)
+msgid "Ready for a run, with {0} of memory"
+msgstr "Готовий до запуску, доступно {0} пам’яті"
+
 msgid "Ready for fine-tuning as it is"
 msgstr "Готовий до донавчання як є"
 
@@ -18356,6 +18446,9 @@ msgstr "Нещодавні рахунки"
 
 msgid "Recent prompts"
 msgstr "Нещодавні промпти"
+
+msgid "Recent runs"
+msgstr "Нещодавні запуски"
 
 msgid "Recently deleted"
 msgstr "Нещодавно видалені"
@@ -19491,6 +19584,9 @@ msgstr "Відкликано"
 msgid "Rewrote it and published version 2."
 msgstr "Переписав і опублікував версію 2."
 
+msgid "Right now"
+msgstr "Просто зараз"
+
 msgid "right pane"
 msgstr "права панель"
 
@@ -19551,6 +19647,10 @@ msgstr "Рядків на сторінці"
 
 msgid "Run"
 msgstr "Запустити"
+
+msgctxt "a training run"
+msgid "Run"
+msgstr "Запуск"
 
 msgid "Run \"gh auth login\" or set GITHUB_TOKEN"
 msgstr "Виконайте «gh auth login» або задайте GITHUB_TOKEN"
@@ -19753,9 +19853,6 @@ msgstr "Запускаємо «{name}»"
 msgid "Running agents on this profile lose access."
 msgstr "Запущені агенти цього профілю втратять доступ."
 
-msgid "Running and queued"
-msgstr "Виконуються та в черзі"
-
 msgctxt "Paradev tool"
 msgid "Running automation"
 msgstr "Запуск автоматизації"
@@ -19811,6 +19908,9 @@ msgstr "Запуски чекають, доки звільниться стіл�
 
 msgid "Runs while you sleep"
 msgstr "Працює, поки ви спите"
+
+msgid "Runs without a GPU go one at a time. GPU runs do not wait for them."
+msgstr "Запуски без GPU йдуть по одному. Запуски на GPU на них не чекають."
 
 msgid "Same as Switch Workspace"
 msgstr "Те саме, що «Змінити робочий простір»"
@@ -20390,14 +20490,10 @@ msgid "Seed"
 msgstr "Сид"
 
 #. placeholder {0}: formatNumber(result.seed)
+#. placeholder {0}: formatNumber(row.seed)
 #. placeholder {0}: formatNumber(run.seed)
-#. placeholder {0}: formatNumber(run.spec.seed)
 msgid "seed {0}"
 msgstr "сид {0}"
-
-#. placeholder {0}: formatNumber(run.seed)
-msgid "Seed {0}"
-msgstr "Сид {0}"
 
 msgid "Seeds"
 msgstr "Сиди"
@@ -21670,6 +21766,10 @@ msgstr "Щось інше? Додайте тут"
 msgid "Something else? Type your own answer"
 msgstr "Щось інше? Введіть свою відповідь"
 
+#. placeholder {0}: formatBytes(usedBytes)
+msgid "Something other than a run uses {0} here. A run can be slower until it stops."
+msgstr "Щось, крім запусків, використовує тут {0}. Доки воно працює, запуск може йти повільніше."
+
 msgid "Something went wrong"
 msgstr "Щось пішло не так"
 
@@ -22134,6 +22234,12 @@ msgstr "Скерувати поточний хід; ⌘↩, щоб додати 
 #. placeholder {0}: formatNumber(Number(payload[0]?.payload.step))
 msgid "Step {0}"
 msgstr "Крок {0}"
+
+#. placeholder {0}: formatNumber(latest.step)
+#. placeholder {1}: metricLabel(latest.key)
+#. placeholder {2}: formatNumber( latest.value, metricFormat(latest.key, latest.value), )
+msgid "Step {0}. {1} {2}."
+msgstr "Крок {0}. {1} {2}."
 
 msgid "Steps 3 and 4 repeat until the page is right."
 msgstr "Кроки 3 і 4 повторюються, доки сторінка не стане такою, як треба."
@@ -22767,6 +22873,9 @@ msgstr "Попросіть будь-якого агента використат
 msgid "Tell us what is wrong with it. Reporting does not remove the page on its own."
 msgstr "Розкажіть, що з нею не так. Сама скарга не видаляє сторінку."
 
+msgid "Temperature"
+msgstr "Температура"
+
 msgid "Ten parallel workstreams running, each landing merged work"
 msgstr "Десять паралельних робочих потоків, кожен з яких доводить роботу до злиття"
 
@@ -23192,6 +23301,9 @@ msgstr "Фонди й бізнес-ангели, які підтримують �
 msgid "The GPU ran out of memory."
 msgstr "На GPU закінчилася пам’ять."
 
+msgid "The GPU shares its memory with the rest of this Mac. Runs go one at a time."
+msgstr "GPU ділить пам’ять з рештою цього Mac. Запуски йдуть по одному."
+
 #. placeholder {0}: info.version
 msgid "The host came back on {0}, not {targetVersion}."
 msgstr "Хост повернувся з версією {0}, а не {targetVersion}."
@@ -23574,6 +23686,9 @@ msgstr "Вони пов'язані базовою гілкою, тож коже�
 msgid "These folders still have your files, but they did not come over to the new Paradev on their own."
 msgstr "У цих папках досі є ваші файли, але вони не перенеслися в новий Paradev самі."
 
+msgid "These limits apply to every run on this machine"
+msgstr "Ці обмеження діють для кожного запуску на цьому комп’ютері"
+
 msgid "These ports are still in use"
 msgstr "Ці порти досі використовуються"
 
@@ -23845,6 +23960,9 @@ msgstr "Цей Mac"
 
 msgid "This machine"
 msgstr "Ця машина"
+
+msgid "This machine can take a run"
+msgstr "Цей комп’ютер готовий до запуску"
 
 msgid "This machine has"
 msgstr "Ця машина має"
@@ -24172,6 +24290,13 @@ msgstr "Впритул"
 msgid "Time"
 msgstr "Час"
 
+msgctxt "how long a run took"
+msgid "Time"
+msgstr "Тривалість"
+
+msgid "Time shown in the charts"
+msgstr "Період на графіках"
+
 msgid "Time to first workspace"
 msgstr "Час до першого робочого простору"
 
@@ -24458,6 +24583,12 @@ msgstr "Навчити всі ваги"
 
 msgid "Train from scratch on sample text for 60 steps. Saves validation loss and a checkpoint."
 msgstr "Навчання з нуля на зразку тексту за 60 кроків. Зберігає втрати на валідації та контрольну точку."
+
+msgid "Training"
+msgstr "Навчання"
+
+msgid "Training {activeName}"
+msgstr "Навчається {activeName}"
 
 msgid "Training loss"
 msgstr "Втрати під час навчання"
@@ -25160,6 +25291,9 @@ msgstr "Ідентифікатор для URL, унікальний у межа�
 msgid "Usage"
 msgstr "Використання"
 
+msgid "Usage and memory of {name}"
+msgstr "Використання та пам’ять: {name}"
+
 msgid "Usage is out of date"
 msgstr "Дані про використання застаріли"
 
@@ -25550,9 +25684,15 @@ msgctxt "Paradev tool"
 msgid "Waited for terminal output"
 msgstr "Дочекалися виводу термінала"
 
+msgid "Waiting"
+msgstr "Очікують"
+
 #. placeholder {0}: formatNumber(Math.round(resources.cpuWaitingPercent))
 msgid "Waiting {0}% of the last minute"
 msgstr "Очікування CPU {0}% останньої хвилини"
+
+msgid "Waiting for"
+msgstr "На що чекає"
 
 #. placeholder {0}: names.a
 #. placeholder {1}: names.b
@@ -25823,6 +25963,12 @@ msgstr "Що ви хочете навчити?"
 msgid "What early users say"
 msgstr "Що кажуть перші користувачі"
 
+msgid "What fits in the free memory"
+msgstr "Що вміститься у вільну пам’ять"
+
+msgid "What fits in the memory"
+msgstr "Що вміститься в пам’ять"
+
 msgid "What general access allows"
 msgstr "Що дозволяє загальний доступ"
 
@@ -25897,9 +26043,6 @@ msgstr "Того, до чого їх було написано, більше н�
 
 msgid "What this environment's builds and cloud workspaces run. Without one, the cloud reads the primary repository's .paradev/config.toml."
 msgstr "Що запускають збірки й хмарні робочі простори цього середовища. Без неї хмара читає .paradev/config.toml основного репозиторію."
-
-msgid "What this machine has for training, and what uses it now."
-msgstr "Що цей комп’ютер має для навчання й чим він зараз зайнятий."
 
 msgid "What we believe"
 msgstr "У що ми віримо"
@@ -25999,6 +26142,9 @@ msgstr "Плагіни, MCP-сервери яких хмарні агенти м
 
 msgid "Who can open it"
 msgstr "Хто може відкрити"
+
+msgid "Who used what, last 2 hours"
+msgstr "Хто що використовував за останні 2 години"
 
 msgid "Who uses Claude Code, Codex and pdev, on whose account, and who is blocked."
 msgstr "Хто використовує Claude Code, Codex і pdev, на чийому обліковому записі та кого заблоковано."

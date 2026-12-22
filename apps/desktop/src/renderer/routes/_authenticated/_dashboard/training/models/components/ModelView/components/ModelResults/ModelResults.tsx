@@ -64,7 +64,7 @@ export function ModelResults({ results }: { results: ModelResult[] }) {
 					<thead>
 						<tr>
 							<th scope="col" className={cn(TABLE_HEAD, "text-left")}>
-								<Trans>Run</Trans>
+								<Trans context="a training run">Run</Trans>
 							</th>
 							<th scope="col" className={cn(TABLE_HEAD, "pl-4 text-right")}>
 								<Trans>Result</Trans>

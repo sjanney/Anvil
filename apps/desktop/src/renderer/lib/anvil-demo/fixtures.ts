@@ -559,3 +559,44 @@ export const DEMO_TURNS = [
 		runs: ["rank-16", "adapter-eval"],
 	},
 ];
+
+/** Usage and memory while each demo run had the GPU, by age in minutes. */
+const GPU_LOAD: Record<
+	number,
+	[from: number, to: number, usage: number, usedMiB: number][]
+> = {
+	0: [
+		[112, 93, 90, 10_600],
+		[76, 41, 93, 11_350],
+		[36, 12, 92, 10_850],
+		[12, 0, 34, 10_854],
+	],
+	1: [[15, 0, 87, 18_332]],
+};
+
+export function demoGpuReading(gpu: number, at: number, now = at) {
+	const age = (now - at) / MINUTE;
+	const [, , usage, usedMiB] = GPU_LOAD[gpu]?.find(
+		([from, to]) => age <= from && age >= to,
+	) ?? [0, 0, 2, 560];
+	const wobble = Math.sin(at / 9000 + gpu) + Math.sin(at / 23_000) * 1.5;
+	return {
+		utilization: Math.max(0, Math.min(100, Math.round(usage + wobble))),
+		usedMiB,
+	};
+}
+
+export function demoGpuHistory(minutes: number, now: number) {
+	const from = now - minutes * MINUTE;
+	return {
+		from,
+		to: now,
+		devices: [0, 1].map((gpu) => ({
+			id: String(gpu),
+			samples: Array.from({ length: 121 }, (_, index) => {
+				const at = from + (index / 120) * (now - from);
+				return { at, ...demoGpuReading(gpu, at, now) };
+			}),
+		})),
+	};
+}
