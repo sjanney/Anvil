@@ -1,9 +1,10 @@
-import { Trans, useLingui } from "@lingui/react/macro";
+import { Trans } from "@lingui/react/macro";
 import { formatElapsed } from "@superset/i18n/format";
 import { useFormat } from "@superset/i18n/use-format";
 import { Link } from "@tanstack/react-router";
 import { AnvilRunStatusBadge } from "renderer/routes/_authenticated/_dashboard/components/AnvilRunStatusBadge";
 import { PropertyRow } from "renderer/routes/_authenticated/_dashboard/components/PropertyRow";
+import { useGpuLabel } from "renderer/routes/_authenticated/_dashboard/hooks/useGpuLabel";
 import type { RunRecord } from "../../../../../types";
 
 interface RunRecordSideProps {
@@ -13,8 +14,8 @@ interface RunRecordSideProps {
 }
 
 export function RunRecordSide({ run, projectName, now }: RunRecordSideProps) {
-	const { t } = useLingui();
-	const { formatDateTime, formatList } = useFormat();
+	const gpuLabel = useGpuLabel();
+	const { formatDateTime } = useFormat();
 	const empty = <span className="text-muted-foreground">—</span>;
 	return (
 		<aside className="space-y-1 px-3 py-[18px] text-[13px]">
@@ -45,14 +46,7 @@ export function RunRecordSide({ run, projectName, now }: RunRecordSideProps) {
 					</Link>
 				</PropertyRow>
 			)}
-			<PropertyRow label={<Trans>Compute</Trans>}>
-				{run.spec.gpuIds.length > 0
-					? t({
-							message: `GPU ${formatList(run.spec.gpuIds.map(String))}`,
-							context: "which GPUs a training run uses",
-						})
-					: t`CPU`}
-			</PropertyRow>
+			<PropertyRow label={<Trans>Compute</Trans>}>{gpuLabel(run)}</PropertyRow>
 			<PropertyRow label={<Trans>Queued</Trans>}>
 				<span className="tabular-nums">
 					{formatDateTime(run.createdAt, {

@@ -44,7 +44,7 @@ A launch starts without approval, so launch only what the user asked for. If the
   "name": "Small classifier, lr 3e-4",
   "command": ".venv/bin/python",
   "args": ["train.py", "--lr", "3e-4", "--steps", "2000"],
-  "gpuIds": [0],
+  "gpuCount": 1,
   "seed": 1,
   "data": ["data/train.jsonl", "data/validation.jsonl"],
   "limits": { "maxMinutes": 90, "stallMinutes": 20 }
@@ -52,12 +52,12 @@ A launch starts without approval, so launch only what the user asked for. If the
 ```
 
 - `command` runs without a shell from the project folder. Pipes, `&&`, and `$VARS` do not work.
-- Without `gpuIds` the run uses the CPU, also when the machine has a GPU.
+- `gpuCount` takes any free GPUs. `gpuIds` takes specific ones, for example `[0]`. Use one of them, not both. Without them the run uses the CPU, also when the machine has a GPU.
 - List each local data file in `data`. Anvil then reports if the data changed between two runs.
 - Anvil hides nothing in a spec. Never put a token or password in it, in the log, or in a message.
 - Set `stopOnDivergence` to `false` in `limits` only if a rising loss is normal, for example in reinforcement learning.
 
-Anvil runs one job at a time. A queued run uses the code that exists when it starts, so do not edit the training code while runs wait. If that happened, `provenance.changedSinceLaunch` is true.
+Anvil runs one CPU job at a time. GPU jobs run side by side when their GPUs are free. A queued run uses the code that exists when it starts, so do not edit the training code while runs wait. If that happened, `provenance.changedSinceLaunch` is true.
 
 ## While it runs
 

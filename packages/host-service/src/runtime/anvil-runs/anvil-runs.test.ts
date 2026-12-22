@@ -1,5 +1,5 @@
 import { Database } from "bun:sqlite";
-import { expect, spyOn, test } from "bun:test";
+import { expect, mock, spyOn, test } from "bun:test";
 import { EventEmitter } from "node:events";
 import {
 	mkdirSync,
@@ -18,6 +18,7 @@ import { drizzle } from "drizzle-orm/bun-sqlite";
 import type { HostDb } from "../../db";
 import * as schema from "../../db/schema";
 import { AnvilRuns, type AnvilRunsDependencies } from "./anvil-runs";
+import { reserveGpus } from "./gpu";
 
 const roomyDisk = { freeDiskBytes: () => null };
 
@@ -459,4 +460,108 @@ test("an exact rerun uses the saved code, and a normal rerun reports the change"
 	} finally {
 		rmSync(repo, { recursive: true, force: true });
 	}
+});
+
+const twoGpus = async () => [
+	{ index: 0, uuid: "GPU-a", name: "First" },
+	{ index: 1, uuid: "GPU-b", name: "Second" },
+];
+
+test("GPU runs share the machine, even between two hosts, and wait for a free GPU", async () => {
+	using first = setup();
+	using second = setup();
+	const gpus: AnvilRunsDependencies = {
+		discoverGpus: twoGpus,
+		reserveGpus: (spec, inventory) =>
+			reserveGpus(spec, inventory, join(first.root, "leases")),
+	};
+	const [a, b] = [first.open(undefined, gpus), second.open(undefined, gpus)];
+	const oneGpu = { ...spec("gpu"), gpuCount: 1 };
+	a.enqueue("project", spec("cpu"), "cpu");
+	a.enqueue("project", oneGpu, "gpu");
+	expect(a.find("cpu")?.status).toBe("running");
+	await until(() => a.find("gpu")?.status === "running");
+	b.enqueue("project", oneGpu, "gpu");
+	await until(() => b.find("gpu")?.status === "running");
+	expect(a.find("gpu")?.assignedGpuIds).toEqual([0]);
+	expect(b.find("gpu")?.assignedGpuIds).toEqual([1]);
+	expect(first.starts[0]?.env?.CUDA_VISIBLE_DEVICES).toBe("");
+	expect(first.starts[1]?.env?.CUDA_VISIBLE_DEVICES).toBe("GPU-a");
+
+	b.enqueue("project", { ...spec("fixed"), gpuIds: [1] }, "fixed");
+	await Bun.sleep(50);
+	expect(b.find("fixed")?.status).toBe("queued");
+	second.children[0]?.emit("close", 0);
+	await until(() => {
+		b.setLimits({});
+		return b.find("fixed")?.status === "running";
+	});
+	await Promise.all([a.stop(), b.stop()]);
+	expect(a.find("cpu")?.status).toBe("interrupted");
+	expect(a.find("gpu")?.status).toBe("interrupted");
+});
+
+test("a GPU run fails with a clear message when the machine has no such GPU", async () => {
+	using host = setup();
+	const runs = host.open(undefined, { discoverGpus: twoGpus });
+	runs.enqueue("project", { ...spec("run"), gpuCount: 3 }, "run");
+	await until(() => runs.find("run")?.status === "failed");
+	expect(runs.find("run")?.logTail).toContain("GPUs are unavailable");
+	expect(host.children).toHaveLength(0);
+});
+
+test("a run whose GPU reservation is lost stops and fails", async () => {
+	using host = setup();
+	const lost = new AbortController();
+	const release = mock(async () => {});
+	const runs = host.open(undefined, {
+		discoverGpus: twoGpus,
+		reserveGpus: async () => ({
+			devices: await twoGpus(),
+			compromised: lost.signal,
+			release,
+		}),
+	});
+	runs.enqueue("project", { ...spec("run"), gpuCount: 2 }, "run");
+	await until(() => runs.find("run")?.status === "running");
+	lost.abort();
+	expect(runs.find("run")?.status).toBe("canceling");
+	host.children[0]?.emit("close", 0);
+	expect(runs.find("run")?.status).toBe("failed");
+	expect(release).toHaveBeenCalledTimes(1);
+});
+
+test("overlapping runs of one experiment share its time budget", async () => {
+	using host = setup();
+	const runs = host.open(undefined, {
+		watchdogMs: 5,
+		discoverGpus: twoGpus,
+		reserveGpus: (spec, inventory) =>
+			reserveGpus(spec, inventory, join(host.root, "leases")),
+	});
+	const { id: experimentId } = runs.experiments.start("project", undefined, {
+		goal: "Lower the loss",
+		metric: "loss",
+		direction: "min",
+		maxRuns: 5,
+		maxMinutes: 1,
+	});
+	for (const id of ["one", "two"])
+		runs.enqueue("project", { ...spec(id), gpuCount: 1 }, id, { experimentId });
+	await until(() => runs.find("two")?.status === "running");
+	host.db
+		.insert(schema.anvilTrainingRuns)
+		.values({
+			id: "earlier",
+			projectId: "project",
+			spec: spec("earlier"),
+			status: "succeeded",
+			createdAt: 1,
+			startedAt: 1,
+			activeMs: 60_000,
+			experimentId,
+		})
+		.run();
+	await until(() => runs.find("one")?.stopReason === "budget");
+	await until(() => runs.find("two")?.stopReason === "budget");
 });

@@ -481,6 +481,9 @@ export const anvilTrainingRuns = sqliteTable(
 		activeMs: integer("active_ms").notNull().default(0),
 		parentRunId: text("parent_run_id"),
 		experimentId: text("experiment_id"),
+		assignedGpuIds: text("assigned_gpu_ids", { mode: "json" }).$type<
+			number[]
+		>(),
 		hypothesis: text(),
 		conclusion: text(),
 		notify: text({ mode: "json" }).$type<TerminalAgentBinding>(),

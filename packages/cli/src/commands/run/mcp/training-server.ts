@@ -51,7 +51,7 @@ export function createTrainingServer(
 		"run_launch",
 		{
 			description:
-				"Start a training run on this machine. The command runs from the project root without a shell. Runs start one at a time, in order. Without gpuIds the run uses the CPU. Returns the run ID. When the run ends, Anvil sends a message to the agent session that launched it, if it can identify that session. If the user asks to review the run first, use run_propose.",
+				"Start a training run on this machine. The command runs from the project root without a shell. CPU runs start one at a time, in order. GPU runs start side by side when their GPUs are free. Without gpuCount or gpuIds the run uses the CPU. Returns the run ID. When the run ends, Anvil sends a message to the agent session that launched it, if it can identify that session. If the user asks to review the run first, use run_propose.",
 			inputSchema: { ...launchInput, ...linkInput },
 			annotations: starts,
 		},

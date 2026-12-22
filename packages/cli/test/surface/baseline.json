@@ -3327,6 +3327,34 @@
 				}
 			]
 		},
+		"run compare": {
+			"runnable": true,
+			"sandbox": false,
+			"options": [
+				{
+					"name": "data-dir",
+					"aliases": [],
+					"type": "string",
+					"required": false
+				},
+				{
+					"name": "ssh",
+					"aliases": [],
+					"type": "string",
+					"required": false
+				}
+			],
+			"args": [
+				{
+					"name": "baseline",
+					"required": true
+				},
+				{
+					"name": "candidate",
+					"required": true
+				}
+			]
+		},
 		"run experiment": {
 			"runnable": false,
 			"options": [],

@@ -7,6 +7,7 @@ import type { ReactNode } from "react";
 import { LuBot, LuCheck, LuChevronRight } from "react-icons/lu";
 import { AnvilRunStatusBadge } from "renderer/routes/_authenticated/_dashboard/components/AnvilRunStatusBadge";
 import { PageHeader } from "renderer/routes/_authenticated/_dashboard/components/PageHeader";
+import { useGpuLabel } from "renderer/routes/_authenticated/_dashboard/hooks/useGpuLabel";
 import { RunProgressChart } from "../../../components/RunProgressChart";
 import type { RunRecord } from "../../../types";
 import { bestRunByMetric } from "../../../utils/bestRunByMetric";
@@ -80,7 +81,8 @@ export function RunComparisonView({
 	onAskAgent,
 }: RunComparisonViewProps) {
 	const { t } = useLingui();
-	const { formatNumber, formatList } = useFormat();
+	const gpuLabel = useGpuLabel();
+	const { formatNumber } = useFormat();
 	const span = runs.length + 1;
 	const metricKeys = [
 		...new Set(runs.flatMap((run) => Object.keys(run.artifacts.metrics ?? {}))),
@@ -131,13 +133,7 @@ export function RunComparisonView({
 		{
 			key: "gpus",
 			label: <Trans>Compute</Trans>,
-			value: (run) =>
-				run.spec.gpuIds.length > 0
-					? t({
-							message: `GPU ${formatList(run.spec.gpuIds.map(String))}`,
-							context: "which GPUs a training run uses",
-						})
-					: t`CPU`,
+			value: gpuLabel,
 		},
 	];
 	const outcomes: typeof settings = [

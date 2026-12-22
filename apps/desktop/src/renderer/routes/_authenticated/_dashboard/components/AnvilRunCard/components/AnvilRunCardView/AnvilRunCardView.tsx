@@ -5,7 +5,7 @@ import type {
 	RunStatus,
 	RunStopReason,
 } from "@anvil/core";
-import { Trans, useLingui } from "@lingui/react/macro";
+import { Trans } from "@lingui/react/macro";
 import { formatElapsed } from "@superset/i18n/format";
 import { useFormat } from "@superset/i18n/use-format";
 import { Button } from "@superset/ui/button";
@@ -14,6 +14,7 @@ import { LuArrowRight, LuSparkles, LuWrench } from "react-icons/lu";
 import { AnvilRunDelta } from "renderer/routes/_authenticated/_dashboard/components/AnvilRunDelta";
 import { AnvilRunFailure } from "renderer/routes/_authenticated/_dashboard/components/AnvilRunFailure";
 import { AnvilRunStatusBadge } from "renderer/routes/_authenticated/_dashboard/components/AnvilRunStatusBadge";
+import { useGpuLabel } from "renderer/routes/_authenticated/_dashboard/hooks/useGpuLabel";
 import { RunProgressChart } from "renderer/routes/_authenticated/_dashboard/training/components/RunProgressChart";
 import {
 	headlineMetric,
@@ -33,6 +34,7 @@ export interface AnvilRunCardViewProps {
 		finishedAt: number | null;
 		exitCode: number | null;
 		stopReason?: RunStopReason | null;
+		assignedGpuIds?: number[] | null;
 		logTail: string;
 		configuration?: RunConfiguration | null;
 	};
@@ -73,8 +75,8 @@ export function AnvilRunCardView({
 	onFix,
 	onSuggestNext,
 }: AnvilRunCardViewProps) {
-	const { t } = useLingui();
-	const { formatNumber, formatList } = useFormat();
+	const { formatNumber } = useFormat();
+	const gpuLabel = useGpuLabel();
 	const { status } = run;
 	const isLive = status === "running" || status === "canceling";
 	const log = lastLines(run.logTail);
@@ -93,13 +95,7 @@ export function AnvilRunCardView({
 		{ key: "dataset", text: run.configuration?.dataset },
 		{
 			key: "gpus",
-			text:
-				run.spec.gpuIds.length > 0
-					? t({
-							message: `GPU ${formatList(run.spec.gpuIds.map(String))}`,
-							context: "which GPUs a training run uses",
-						})
-					: t`CPU`,
+			text: gpuLabel(run),
 		},
 		{
 			key: "elapsed",

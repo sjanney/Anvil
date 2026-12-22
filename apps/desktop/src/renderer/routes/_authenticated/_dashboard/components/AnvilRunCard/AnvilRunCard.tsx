@@ -1,3 +1,4 @@
+import { wantsGpu } from "@anvil/core";
 import { Trans } from "@lingui/react/macro";
 import { useNavigate } from "@tanstack/react-router";
 import { type ReactNode, useState } from "react";
@@ -68,7 +69,9 @@ export function AnvilRunCard({
 				previousBest={best}
 				waitingFor={
 					history.find(
-						({ status }) => status === "running" || status === "canceling",
+						({ status, spec }) =>
+							(status === "running" || status === "canceling") &&
+							wantsGpu(spec) === wantsGpu(run.spec),
 					)?.spec.name
 				}
 				now={now.getTime()}

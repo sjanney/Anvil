@@ -395,7 +395,10 @@ describe("recurrence timezone math", () => {
 
 		expect(
 			runs.map((run) =>
-				formatDateTimeInTimezone(run, "America/New_York", { locale: "en-US" }),
+				// macOS supplies its own ICU data, which can write "at" before the time.
+				formatDateTimeInTimezone(run, "America/New_York", {
+					locale: "en-US",
+				}).replace(" at ", ", "),
 			),
 		).toEqual([
 			"Oct 29, 2026, 8:00 PM EDT",

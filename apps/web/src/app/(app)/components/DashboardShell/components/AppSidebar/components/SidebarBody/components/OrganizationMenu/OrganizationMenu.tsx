@@ -40,7 +40,7 @@ export function OrganizationMenu() {
 	const { data: activePlan } = useQuery(trpc.billing.activePlan.queryOptions());
 
 	const isPro = isPaidPlan(activePlan?.plan);
-	const planName = activePlan?.planTier ?? activePlan?.plan;
+	const planName = activePlan?.planTier;
 	const planLabel =
 		isPro && planName
 			? planName.charAt(0).toUpperCase() + planName.slice(1)

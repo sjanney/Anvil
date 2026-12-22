@@ -18,6 +18,7 @@ export interface RunRecord {
 	finishedAt: number | null;
 	exitCode: number | null;
 	stopReason?: RunStopReason | null;
+	assignedGpuIds?: number[] | null;
 	configuration?: RunConfiguration | null;
 	provenance?: RunProvenance | null;
 	progress?: { samples: RunMetricSample[]; checkpoints: RunCheckpoint[] };

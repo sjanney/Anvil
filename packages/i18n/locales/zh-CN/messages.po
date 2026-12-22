@@ -10541,10 +10541,15 @@ msgctxt "Paradev tool"
 msgid "Got workspace link"
 msgstr "已获取工作区链接"
 
-#. placeholder {0}: formatList(run.spec.gpuIds.map(String))
+#. placeholder {0}: formatList(ids.map(String))
 msgctxt "which GPUs a training run uses"
 msgid "GPU {0}"
 msgstr "GPU {0}"
+
+#. placeholder {0}: formatNumber(spec.gpuCount)
+msgctxt "how many GPUs a training run uses"
+msgid "GPU × {0}"
+msgstr "GPU × {0}"
 
 msgid "GPUs"
 msgstr "GPU"

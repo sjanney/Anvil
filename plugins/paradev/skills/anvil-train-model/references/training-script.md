@@ -10,7 +10,7 @@ Copy `scripts/anvil_run.py` from this skill into the project, next to the traini
 | `ANVIL_PROJECT_DIR` | The project checkout. In an exact repeat, the code runs from a copy, so read data from here |
 | `ANVIL_SEED` | The seed in the spec. Not set if the spec has none |
 | `ANVIL_RESUME_FROM` | Path of the checkpoint to continue from. Empty for a new run |
-| `CUDA_VISIBLE_DEVICES` | From `gpuIds` in the spec. Empty means CPU |
+| `CUDA_VISIBLE_DEVICES` | The GPUs that Anvil reserved for the run. Empty means CPU |
 
 ## What the script writes
 
@@ -104,7 +104,7 @@ if not run.should_stop:
 Anvil runs one command. Use the launcher as a Python module, so Anvil can also record the package versions:
 
 ```json
-{ "command": ".venv/bin/python", "args": ["-m", "torch.distributed.run", "--nproc-per-node=2", "train.py"], "gpuIds": [0, 1] }
+{ "command": ".venv/bin/python", "args": ["-m", "torch.distributed.run", "--nproc-per-node=2", "train.py"], "gpuCount": 2 }
 ```
 
 Only rank 0 writes metrics and checkpoints. All ranks must agree to stop: share `should_stop` between ranks before you act on it.

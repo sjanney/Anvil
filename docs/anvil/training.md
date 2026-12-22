@@ -49,13 +49,16 @@ proposal never starts.
 
 The host runs the executable and argument list from the project checkout or originating workspace. The host records the
 checkout's Git commit and dirty state at submission when available. A run spec
-uses `version: 1`, `name`, `command`, and optionally `args` and `gpuIds`. Only
+uses `version: 1`, `name`, `command`, and optionally `args`, `gpuCount`, and `gpuIds`. Only
 run specs and scripts you trust. Put secrets in your training environment instead
 of the spec, which is saved in run history.
 
-Anvil queues one run at a time per local host service. For a CUDA script, set
-`"gpuIds": [0]` to pass a device selection to CUDA. The remaining runs wait in
-the local queue. The host records final status, exit code, and up to 65,536
+Anvil starts one CPU run at a time per local host service. For a CUDA script,
+set `"gpuCount": 1` to use any free GPU, or `"gpuIds": [0]` to choose one. GPU
+runs start side by side when their GPUs are free, and wait in order when they
+are not. Anvil reserves GPUs for all Anvil hosts of the same user on the machine,
+but it does not see programs that start outside Anvil. GPU runs need Linux and
+`nvidia-smi`. The host records final status, exit code, and up to 65,536
 log characters. A run active during host shutdown is marked interrupted. Queued
 runs can start again when the host restarts, after the interrupted process ends.
 A run that exits because of a signal has exit code 128 plus the signal number.
@@ -64,7 +67,7 @@ When you cancel a run, Anvil sends SIGTERM to its process group. The script has
 30 seconds to save a checkpoint before Anvil sends SIGKILL. Removing a project
 cancels its runs.
 
-Without `gpuIds`, CUDA devices are hidden and the script runs on the CPU.
+Without `gpuCount` or `gpuIds`, CUDA devices are hidden and the script runs on the CPU.
 
 Anvil supplies `ANVIL_RUN_DIR` to each training process. The example writes a
 model checkpoint in `checkpoints/` and a JSON object of numeric validation
@@ -106,7 +109,8 @@ starts, Anvil also records the Python packages and a fingerprint of each path in
 `anvil run again <id>` repeats a run and reports what changed. `--seed 2` uses
 another seed, and `--exact` uses the saved code. `anvil run resume <id>`
 continues from the newest checkpoint. The script receives `ANVIL_SEED`,
-`ANVIL_PROJECT_DIR`, and `ANVIL_RESUME_FROM`.
+`ANVIL_PROJECT_DIR`, and `ANVIL_RESUME_FROM`. `anvil run compare <id> <id>` shows
+how the final metrics of two runs differ.
 
 ## Experiments
 

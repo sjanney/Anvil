@@ -8,6 +8,7 @@ import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { useNavigate } from "@tanstack/react-router";
 import { useId, useState } from "react";
 import { useAnvilHost } from "renderer/lib/anvil-demo/useAnvilHost";
+import { useGpuLabel } from "../../hooks/useGpuLabel";
 import { AnvilRunCard } from "../AnvilRunCard";
 
 export function AnvilRunProposalCard({
@@ -20,6 +21,7 @@ export function AnvilRunProposalCard({
 	showRun?: boolean;
 }) {
 	const navigate = useNavigate();
+	const gpuLabel = useGpuLabel();
 	const { activeHostUrl, client } = useAnvilHost();
 	const cache = useQueryClient();
 	const editId = useId();
@@ -86,13 +88,7 @@ export function AnvilRunProposalCard({
 			</div>
 			<p className="text-muted-foreground text-sm">
 				{projectName && <>{projectName} · </>}
-				{plan.spec.gpuIds.length > 0 ? (
-					<>
-						<Trans>GPUs</Trans> {plan.spec.gpuIds.join(", ")}
-					</>
-				) : (
-					<Trans>CPU</Trans>
-				)}
+				{gpuLabel(plan)}
 			</p>
 			{plan.status === "pending" && isTinyTextModelSpec(plan.spec) && (
 				<p className="rounded-lg bg-[var(--anvil-air)] px-3 py-2 text-sm">

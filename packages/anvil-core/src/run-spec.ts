@@ -5,52 +5,78 @@ const argumentSchema = z
 	.max(4096)
 	.refine((value) => !value.includes("\0"));
 
-export const runSpecSchema = z.strictObject({
-	version: z.literal(1),
-	name: z.string().trim().min(1).max(120),
-	command: argumentSchema.pipe(z.string().min(1)),
-	args: z.array(argumentSchema).max(128).default([]),
-	gpuIds: z.array(z.number().int().min(0).max(255)).max(16).default([]),
-	seed: z
-		.number()
-		.int()
-		.min(0)
-		.max(2 ** 32 - 1)
-		.optional()
-		.describe("Random seed. The script reads it from ANVIL_SEED."),
-	data: z
-		.array(argumentSchema.pipe(z.string().min(1)))
-		.max(16)
-		.optional()
-		.describe(
-			"Dataset files or folders, relative to the project. Anvil fingerprints them.",
-		),
-	limits: z
-		.strictObject({
-			maxMinutes: z.number().int().min(1).optional(),
-			stallMinutes: z.number().int().min(1).optional(),
-			stopOnDivergence: z.boolean().optional(),
-		})
-		.optional()
-		.describe(
-			"Limits for this run. maxMinutes can only shorten the host's limit.",
-		),
-	resume: z
-		.strictObject({
-			runId: z.uuid(),
-			checkpoint: z
-				.string()
-				.min(1)
-				.max(255)
-				.refine((name) => !/[\\/\0]/.test(name) && !/^\.+$/.test(name)),
-		})
-		.optional()
-		.describe(
-			"Checkpoint to continue from. The script reads its path from ANVIL_RESUME_FROM.",
-		),
-});
+export const runSpecSchema = z
+	.strictObject({
+		version: z.literal(1),
+		name: z.string().trim().min(1).max(120),
+		command: argumentSchema.pipe(z.string().min(1)),
+		args: z.array(argumentSchema).max(128).default([]),
+		gpuIds: z
+			.array(z.number().int().min(0).max(255))
+			.max(16)
+			.refine(
+				(ids) => new Set(ids).size === ids.length,
+				"GPU IDs must be unique",
+			)
+			.default([])
+			.describe(
+				"Specific GPUs to use. The run waits until all of them are free.",
+			),
+		gpuCount: z
+			.number()
+			.int()
+			.min(1)
+			.max(16)
+			.optional()
+			.describe("Number of GPUs to use. Anvil picks free ones."),
+		seed: z
+			.number()
+			.int()
+			.min(0)
+			.max(2 ** 32 - 1)
+			.optional()
+			.describe("Random seed. The script reads it from ANVIL_SEED."),
+		data: z
+			.array(argumentSchema.pipe(z.string().min(1)))
+			.max(16)
+			.optional()
+			.describe(
+				"Dataset files or folders, relative to the project. Anvil fingerprints them.",
+			),
+		limits: z
+			.strictObject({
+				maxMinutes: z.number().int().min(1).optional(),
+				stallMinutes: z.number().int().min(1).optional(),
+				stopOnDivergence: z.boolean().optional(),
+			})
+			.optional()
+			.describe(
+				"Limits for this run. maxMinutes can only shorten the host's limit.",
+			),
+		resume: z
+			.strictObject({
+				runId: z.uuid(),
+				checkpoint: z
+					.string()
+					.min(1)
+					.max(255)
+					.refine((name) => !/[\\/\0]/.test(name) && !/^\.+$/.test(name)),
+			})
+			.optional()
+			.describe(
+				"Checkpoint to continue from. The script reads its path from ANVIL_RESUME_FROM.",
+			),
+	})
+	.refine((spec) => !spec.gpuCount || spec.gpuIds.length === 0, {
+		path: ["gpuCount"],
+		message: "Choose a GPU count or specific GPU IDs",
+	});
 
 export type RunSpec = z.output<typeof runSpecSchema>;
+
+export function wantsGpu(spec: RunSpec) {
+	return !!spec.gpuCount || spec.gpuIds.length > 0;
+}
 
 export const runStatuses = [
 	"queued",
