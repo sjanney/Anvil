@@ -6,7 +6,7 @@ import type { ReactNode } from "react";
 import { LuArrowUpRight, LuLock } from "react-icons/lu";
 import { ModelIcon } from "../../../../../components/ModelIcon";
 import type { HubEntry } from "../../../../hooks/useHubCatalog";
-import { licenseLabel, loadedBytes } from "../../../../utils/hubModel";
+import { licenseLabel, weightBytes } from "../../../../utils/hubModel";
 
 export type HubDownloadStatus =
 	| "downloading"
@@ -25,8 +25,6 @@ interface HubRowProps {
 	onPreview?: () => void;
 	onSelect?: () => void;
 	selectLabel?: ReactNode;
-	/** Shown once the model is on this machine. */
-	readyAction?: ReactNode;
 }
 
 export function HubRow({
@@ -38,12 +36,12 @@ export function HubRow({
 	onPreview,
 	onSelect,
 	selectLabel = <Trans>Select</Trans>,
-	readyAction,
 }: HubRowProps) {
 	const { formatNumber } = useFormat();
 	const { id, parameters, gated } = entry;
 	const separator = id.indexOf("/");
 	const owner = separator > 0 ? id.slice(0, separator) : null;
+	const bytes = weightBytes(entry);
 	const license = licenseLabel(entry.license);
 	const compact = (value: number) =>
 		formatNumber(value, { notation: "compact", maximumFractionDigits: 1 });
@@ -56,13 +54,14 @@ export function HubRow({
 		{
 			key: "memory",
 			label: <Trans>Memory to load</Trans>,
-			value: parameters
-				? formatNumber(loadedBytes(parameters) / 1e9, {
-						style: "unit",
-						unit: "gigabyte",
-						maximumSignificantDigits: 2,
-					})
-				: null,
+			value:
+				bytes === null
+					? null
+					: formatNumber(bytes / 1e9, {
+							style: "unit",
+							unit: "gigabyte",
+							maximumSignificantDigits: 2,
+						}),
 		},
 		{ key: "license", label: <Trans>License</Trans>, value: license },
 		{
@@ -141,11 +140,9 @@ export function HubRow({
 			</dl>
 			<div className="ml-auto flex shrink-0 items-center justify-end gap-2 @min-[820px]:w-52">
 				{status === "downloaded" ? (
-					(readyAction ?? (
-						<Badge variant="success">
-							<Trans>Ready</Trans>
-						</Badge>
-					))
+					<Badge variant="success">
+						<Trans>Ready</Trans>
+					</Badge>
 				) : onDownload ? (
 					<Button
 						type="button"

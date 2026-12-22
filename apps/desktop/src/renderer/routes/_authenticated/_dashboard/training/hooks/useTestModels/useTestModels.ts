@@ -1,6 +1,7 @@
 import { useQuery } from "@tanstack/react-query";
 import { useMemo } from "react";
 import { useAnvilHost } from "renderer/lib/anvil-demo/useAnvilHost";
+import { useCheckpoints } from "../useCheckpoints";
 
 /** A model on this machine that the playground and evals can open. */
 export interface TestModel {
@@ -21,12 +22,7 @@ export function useTestModels(
 	search: { model?: string; run?: string; checkpoint?: string } = {},
 ) {
 	const { activeHostUrl, client } = useAnvilHost();
-	const checkpoints = useQuery({
-		queryKey: ["anvil-training", activeHostUrl, "checkpoints"],
-		queryFn: () => client?.anvilRuns.checkpoints.query() ?? [],
-		enabled: !!client,
-		retry: false,
-	});
+	const checkpoints = useCheckpoints();
 	const downloads = useQuery({
 		queryKey: ["anvil-model-downloads", activeHostUrl],
 		queryFn: () => client?.anvilRuns.modelDownloads.query() ?? [],

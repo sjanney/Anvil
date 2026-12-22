@@ -228,7 +228,7 @@ export function makeDemoRuns(now: number): RunRecord[] {
 			script = project === "evals" ? "evaluate.py" : "train.py",
 			dataset = project === "stories"
 				? "roneneldan/TinyStories"
-				: "Support QA examples",
+				: "anvil-examples/support-qa",
 			log,
 			hypothesis,
 			conclusion,

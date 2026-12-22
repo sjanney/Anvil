@@ -14,16 +14,19 @@ export interface HubEntry {
 	task: string | null;
 	gated: boolean;
 	parameters?: number | null;
+	/** Absent from a host older than this field. */
+	fileBytes?: number | null;
 	license?: string | null;
 }
 
 interface HubCatalogInput {
 	kind?: "models" | "datasets";
 	query?: string;
-	sort?: "downloads" | "trendingScore";
+	sort?: "downloads" | "trendingScore" | "likes";
 	task?: HubTask;
 	author?: string;
 	maxParameters?: number;
+	enabled?: boolean;
 }
 
 export function useHubCatalog({
@@ -33,6 +36,7 @@ export function useHubCatalog({
 	task,
 	author,
 	maxParameters,
+	enabled = true,
 }: HubCatalogInput = {}) {
 	const { activeHostUrl, client } = useAnvilHost();
 	const input = { query, sort, task, author, maxParameters };
@@ -40,7 +44,7 @@ export function useHubCatalog({
 		queryKey: ["anvil-hub", activeHostUrl, kind, input],
 		queryFn: async ({ signal }): Promise<HubEntry[]> =>
 			(await client?.anvilRuns[kind].query(input, { signal })) ?? [],
-		enabled: !!client,
+		enabled: !!client && enabled,
 		staleTime: 60_000,
 		placeholderData: keepPreviousData,
 		retry: false,

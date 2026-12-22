@@ -14,6 +14,7 @@ import {
 	hubSearchInput,
 	previewDataset,
 	readDownloadSize,
+	readHubModel,
 	searchHub,
 } from "../../../runtime/anvil-runs/hugging-face";
 import {
@@ -84,6 +85,9 @@ export const anvilRunsRouter = router({
 	models: localRun
 		.input(hubSearchInput)
 		.query(({ input }) => searchHub("models", input)),
+	model: localRun
+		.input(z.object({ id: hubRepoId }))
+		.query(({ input }) => readHubModel(input.id)),
 	datasets: localRun
 		.input(hubSearchInput)
 		.query(({ input }) => searchHub("datasets", input)),

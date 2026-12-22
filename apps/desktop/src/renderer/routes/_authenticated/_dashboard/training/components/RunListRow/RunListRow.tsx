@@ -2,10 +2,10 @@ import { useLingui } from "@lingui/react/macro";
 import { useFormat } from "@superset/i18n/use-format";
 import { cn } from "@superset/ui/utils";
 import { LuCheck } from "react-icons/lu";
-import { useRunStatusLabel } from "../../../../hooks/useRunStatusLabel";
-import type { TrainingRunRow } from "../../../../types";
-import { headlineMetric, metricFormat } from "../../../../utils/runMetrics";
-import { RunStatusGlyph } from "../../../RunStatusGlyph";
+import { useRunStatusLabel } from "../../hooks/useRunStatusLabel";
+import type { TrainingRunRow } from "../../types";
+import { headlineMetric, metricFormat } from "../../utils/runMetrics";
+import { RunStatusGlyph } from "../RunStatusGlyph";
 
 export function RunListRow({
 	run,
@@ -22,9 +22,10 @@ export function RunListRow({
 	now: number;
 	isOpen: boolean;
 	/** Set while the run is part of a comparison. */
-	compareColor: string | undefined;
+	compareColor?: string;
 	onOpen: () => void;
-	onToggleCompare: () => void;
+	/** Absent where runs cannot be picked for a comparison. */
+	onToggleCompare?: () => void;
 }) {
 	const { t } = useLingui();
 	const { formatCompactRelativeTime, formatNumber } = useFormat();
@@ -44,26 +45,29 @@ export function RunListRow({
 				<RunStatusGlyph
 					status={run.status}
 					className={cn(
-						"group-focus-within/row:opacity-0 group-hover/row:opacity-0",
+						onToggleCompare &&
+							"group-focus-within/row:opacity-0 group-hover/row:opacity-0",
 						isCompared && "opacity-0",
 					)}
 				/>
-				<button
-					type="button"
-					aria-pressed={isCompared}
-					aria-label={t`Compare ${fullName}`}
-					tabIndex={-1}
-					onClick={onToggleCompare}
-					style={isCompared ? { backgroundColor: compareColor } : undefined}
-					className={cn(
-						"absolute inset-px z-10 grid place-items-center rounded-[4px] border-[1.5px] border-muted-foreground text-white opacity-0 group-focus-within/row:opacity-100 group-hover/row:opacity-100",
-						isCompared && "border-transparent opacity-100",
-					)}
-				>
-					{isCompared && (
-						<LuCheck aria-hidden strokeWidth={3} className="size-2.5" />
-					)}
-				</button>
+				{onToggleCompare && (
+					<button
+						type="button"
+						aria-pressed={isCompared}
+						aria-label={t`Compare ${fullName}`}
+						tabIndex={-1}
+						onClick={onToggleCompare}
+						style={isCompared ? { backgroundColor: compareColor } : undefined}
+						className={cn(
+							"absolute inset-px z-10 grid place-items-center rounded-[4px] border-[1.5px] border-muted-foreground text-white opacity-0 group-focus-within/row:opacity-100 group-hover/row:opacity-100",
+							isCompared && "border-transparent opacity-100",
+						)}
+					>
+						{isCompared && (
+							<LuCheck aria-hidden strokeWidth={3} className="size-2.5" />
+						)}
+					</button>
+				)}
 			</span>
 			<button
 				type="button"

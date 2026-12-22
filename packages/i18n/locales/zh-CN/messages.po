@@ -527,9 +527,9 @@ msgstr "{0}，尾号{1}"
 msgid "{0} files already exist in {where}. Do you want to replace them?"
 msgstr "{where}中已存在{0}个文件。是否要替换它们？"
 
-#. placeholder {0}: formatBytes(total)
-msgid "{0} in the Hugging Face cache"
-msgstr "Hugging Face 缓存中有 {0}"
+#. placeholder {0}: formatBytes(free)
+msgid "{0} free"
+msgstr "剩余 {0}"
 
 #. placeholder {0}: displayName(variables.name)
 msgid "{0} installed"
@@ -630,6 +630,10 @@ msgstr "{0}选项"
 #. placeholder {0}: normalizedProjectIds.length
 msgid "{0} projects"
 msgstr "{0}个项目"
+
+#. placeholder {0}: formatNumber(totalRows)
+msgid "{0} rows."
+msgstr "{0} 行。"
 
 #. placeholder {0}: tally.running
 msgid "{0} Running"
@@ -971,6 +975,9 @@ msgstr "{count, plural, one {#项检查失败} other {#项检查失败}}"
 msgid "{count, plural, one {# Check Needs Action} other {# Checks Need Action}}"
 msgstr "{count, plural, one {#项检查需要处理} other {#项检查需要处理}}"
 
+msgid "{count, plural, one {# checkpoint} other {# checkpoints}}"
+msgstr "{count, plural, other {# 个检查点}}"
+
 msgid "{count, plural, one {# comment, new replies} other {# comments, new replies}}"
 msgstr "{count, plural, one {#条评论，有新回复} other {#条评论，有新回复}}"
 
@@ -1259,7 +1266,7 @@ msgstr "{id} 是一个大模型。"
 msgid "{id} is a large model. {0} is free on this disk."
 msgstr "{id} 是一个大模型。此磁盘有 {0} 可用空间。"
 
-#. placeholder {0}: formatBytes(sizeBytes)
+#. placeholder {0}: formatBytes(size)
 msgid "{id} will be removed from the Hugging Face cache on this machine, which frees {0}. Other tools that use it must download it again."
 msgstr "{id} 将从这台机器的 Hugging Face 缓存中移除，可释放 {0}。使用它的其他工具需要重新下载。"
 
@@ -1775,6 +1782,9 @@ msgstr "{vendor} 当前正在限制下载。请稍等片刻后重试。"
 msgid "{waiting} Waiting"
 msgstr "{waiting}人等待"
 
+msgid "{weights} plus your batch"
+msgstr "{weights} 加上你的批次"
+
 msgid "{windowLabel} limit {percent} used"
 msgstr "{windowLabel} 限额：已使用 {percent}"
 
@@ -2208,6 +2218,10 @@ msgstr "Aa"
 msgid "About"
 msgstr "关于"
 
+#. placeholder {0}: formatBytes(fit.fullTrainingBytes)
+msgid "about {0}"
+msgstr "约 {0}"
+
 msgid "About {displayName}"
 msgstr "关于 {displayName}"
 
@@ -2237,6 +2251,10 @@ msgstr "接受邀请"
 
 msgid "Accept terms"
 msgstr "接受条款"
+
+msgctxt "who can download a model"
+msgid "Access"
+msgstr "访问权限"
 
 msgid "Access denied"
 msgstr "访问被拒绝"
@@ -3262,6 +3280,9 @@ msgstr "Anthropic拒绝了此令牌。"
 
 msgid "Anvil has no saved code for this run. It saves the code of each run in a Git project."
 msgstr "Anvil 没有保存此运行的代码。在 Git 项目中，它会保存每次运行的代码。"
+
+msgid "Anvil holds some rows back to measure the validation loss."
+msgstr "Anvil 会留出一部分行来测量验证损失。"
 
 msgid "Anvil reads Hugging Face Trainer logs, and lines such as \"step 10 loss 0.5\". For any other script, write one line for each step:"
 msgstr "Anvil 会读取 Hugging Face Trainer 日志以及类似 \"step 10 loss 0.5\" 的行。对于其他脚本，请每一步写入一行："
@@ -8676,6 +8697,10 @@ msgstr "已下载页面"
 msgid "Downloading"
 msgstr "下载中"
 
+#. placeholder {0}: shortName(models.active.id)
+msgid "Downloading {0}"
+msgstr "正在下载 {0}"
+
 msgid "Downloading {name}…"
 msgstr "正在下载 {name}…"
 
@@ -8810,6 +8835,15 @@ msgstr "每条各占一个新标签页"
 
 msgid "Each morning at 8am, look at yesterday's failed CI runs, diagnose the most common failure, and open a fix PR."
 msgstr "每天早上8点，查看昨天失败的CI运行，诊断最常见的失败原因，并提一个修复PR。"
+
+msgid "Each row has a prompt and an answer."
+msgstr "每行有一个提示词和一个回答。"
+
+msgid "Each row is a conversation."
+msgstr "每行是一段对话。"
+
+msgid "Each row is a piece of text."
+msgstr "每行是一段文本。"
 
 msgid "Each run makes its own"
 msgstr "每次运行都新建一个"
@@ -10143,6 +10177,9 @@ msgstr "找出原因，修复后重新运行"
 msgid "Finder"
 msgstr "Finder"
 
+msgid "Fine-tune"
+msgstr "微调"
+
 msgid "Fine-tune a language model"
 msgstr "微调语言模型"
 
@@ -10151,6 +10188,9 @@ msgstr "用我的数据微调小型模型…"
 
 msgid "Fine-tune a small model with LoRA"
 msgstr "用 LoRA 微调小型模型"
+
+msgid "Fine-tune an adapter (LoRA)"
+msgstr "微调适配器 (LoRA)"
 
 msgid "Fine-tune an open model on your data, or run your own training script on this machine."
 msgstr "用你的数据微调开放模型，或在这台机器上运行你自己的训练脚本。"
@@ -10183,11 +10223,20 @@ msgstr "正在完成移动…"
 msgid "First page"
 msgstr "第一页"
 
+msgid "First rows"
+msgstr "前几行"
+
 msgid "First time? Turn on device code sign-in in <0>ChatGPT settings</0>."
 msgstr "首次使用？请在 <0>ChatGPT 设置</0>中开启设备代码登录。"
 
 msgid "Fit"
 msgstr "适应窗口"
+
+msgid "Fits on one GPU with {room} of room to train"
+msgstr "可放入一块 GPU，训练空间还有 {room}"
+
+msgid "Fits on this machine with {room} of room to train"
+msgstr "可放入这台机器，训练空间还有 {room}"
 
 msgid "Fits this machine"
 msgstr "适合这台机器"
@@ -10540,6 +10589,9 @@ msgstr "根据本轮前后的 worktree 快照统计。另一个聊天同时在�
 
 msgid "From snapshots of the worktree before and after this turn. Another chat worked here at the same time, so this list has only the files this chat edited with its file tools. Other changes are listed apart."
 msgstr "根据本轮前后的 worktree 快照统计。另一个聊天同时在此工作，因此此列表只包含本聊天用文件工具编辑过的文件，其他更改单独列出。"
+
+msgid "From your runs"
+msgstr "来自你的运行"
 
 msgid "Front matter hidden. Switch to Markdown to edit it"
 msgstr "已隐藏front matter，切换到Markdown可编辑"
@@ -11320,6 +11372,9 @@ msgstr "https://"
 msgid "https://github.com/owner/repo.git or /path/to/repo"
 msgstr "https://github.com/owner/repo.git 或 /path/to/repo"
 
+msgid "Hugging Face lists no size for its weights."
+msgstr "Hugging Face 没有列出其权重的大小。"
+
 msgid "Human"
 msgstr "人类"
 
@@ -12059,6 +12114,16 @@ msgstr "该订阅已关联到你不是成员的组织。请让该组织的所有
 msgid "It is linked to {organization}."
 msgstr "已关联到 {organization}。"
 
+msgid "It is not on this machine yet."
+msgstr "它还不在这台机器上。"
+
+#. placeholder {0}: formatBytes(freeDiskBytes)
+msgid "It is not on this machine yet. You have {0} of free disk space."
+msgstr "它还不在这台机器上。你的磁盘剩余空间为 {0}。"
+
+msgid "It is on this machine and ready to use."
+msgstr "它在这台机器上，可以直接使用。"
+
 msgid "It is yours alone. Talk to it here, and add it to groups when you want its help there."
 msgstr "它只属于你。在这里和它交谈，需要它帮忙时把它加入群组。"
 
@@ -12242,6 +12307,9 @@ msgstr "继续等待"
 
 msgid "Keep working"
 msgstr "继续工作"
+
+msgid "Kept for the system"
+msgstr "为系统保留"
 
 msgid "Kept the new file because it changed after it was created"
 msgstr "已保留新文件，它在创建后发生了更改"
@@ -12516,6 +12584,10 @@ msgstr "正在退出..."
 msgid "Left alone, changed since this turn: {skippedNames}"
 msgstr "本轮之后又有更改，因此未撤销：{skippedNames}"
 
+msgctxt "memory that the model does not use"
+msgid "Left free"
+msgstr "剩余空间"
+
 msgid "Left organization"
 msgstr "已退出组织"
 
@@ -12569,6 +12641,9 @@ msgstr "浅色主题"
 
 msgid "Like building with Paradev?"
 msgstr "喜欢用Paradev开发吗？"
+
+msgid "Likes"
+msgstr "点赞"
 
 msgid "Lime"
 msgstr "青柠色"
@@ -13032,6 +13107,9 @@ msgstr "加载中..."
 msgid "Loading…"
 msgstr "正在加载…"
 
+msgid "Loads, but leaves too little room to train"
+msgstr "可以加载，但留给训练的空间太少"
+
 msgctxt "MCP server scope"
 msgid "local"
 msgstr "本地"
@@ -13417,6 +13495,9 @@ msgstr "内存占比"
 
 msgid "Memory to load"
 msgstr "加载所需内存"
+
+msgid "Memory to load the weights"
+msgstr "加载权重所需的内存"
 
 msgctxt "machine pressure"
 msgid "Memory-bound"
@@ -13975,11 +14056,17 @@ msgstr "需要 {0} 可用磁盘空间"
 msgid "Needs {0} of free disk space. {1} is free."
 msgstr "需要 {0} 可用磁盘空间。当前可用 {1}。"
 
+msgid "Needs {weights} to load"
+msgstr "加载需要 {weights}"
+
 msgid "Needs Action"
 msgstr "需要处理"
 
 msgid "Needs approval"
 msgstr "需要批准"
+
+msgid "Needs approval on Hugging Face"
+msgstr "需要在 Hugging Face 上获得批准"
 
 msgid "Needs attention"
 msgstr "需要处理"
@@ -13992,6 +14079,9 @@ msgstr "需要我处理"
 
 msgid "Needs retry"
 msgstr "需要重试"
+
+msgid "Needs some work before fine-tuning"
+msgstr "微调前需要先处理"
 
 msgid "Needs tests"
 msgstr "需要测试"
@@ -15355,8 +15445,16 @@ msgstr "焦点更改时"
 msgid "On GitHub, it has 15k+ stars, 1,000+ forks, and 100+ contributors. It also hit #1 on Product Hunt."
 msgstr "Paradev 在 GitHub 上拥有 15k+ 星标、1,000+ 次 fork 和 100+ 位贡献者，还曾登上 Product Hunt 第一名。"
 
+msgid "On Hugging Face"
+msgstr "在 Hugging Face 上"
+
 msgid "On iPhone and iPad, requires iOS 26 or iPadOS 26 or later. Included with Paradev Pro."
 msgstr "在 iPhone 和 iPad 上需要 iOS 26 或 iPadOS 26 或更高版本。包含在 Paradev Pro 中。"
+
+#. placeholder {0}: memory.name
+msgctxt "on one GPU of this model"
+msgid "On one {0}"
+msgstr "在一块 {0} 上"
 
 msgid "On our radar. Order and scope may change."
 msgstr "在我们的视野内。顺序和范围可能会变。"
@@ -15405,6 +15503,9 @@ msgstr "一名工程师能同时维持10条以上并行工作流，且智能体�
 
 msgid "One engineer sustains 3 or more agent workstreams through a workday."
 msgstr "一名工程师在一个工作日内维持3条以上智能体工作流。"
+
+msgid "One GPU has"
+msgstr "一块 GPU 有"
 
 msgid "One human drives at most one agent at a time."
 msgstr "一个人同时最多驱动一个智能体。"
@@ -15612,6 +15713,10 @@ msgstr "打开"
 
 msgid "Open"
 msgstr "打开"
+
+msgctxt "anyone can download the model"
+msgid "Open"
+msgstr "开放"
 
 msgctxt "pull request or issue state"
 msgid "Open"
@@ -15931,6 +16036,9 @@ msgstr "打开导航"
 
 msgid "Open on GitHub"
 msgstr "在GitHub上打开"
+
+msgid "Open on Hugging Face"
+msgstr "在 Hugging Face 上打开"
 
 msgid "Open page"
 msgstr "打开页面"
@@ -16378,6 +16486,9 @@ msgstr "需要所有者权限"
 
 msgid "Owns every PTY session and survives app restarts."
 msgstr "持有所有PTY会话，并在应用重启后继续存活。"
+
+msgid "p95 latency"
+msgstr "p95 延迟"
 
 msgid "Package"
 msgstr "包裹"
@@ -16829,6 +16940,12 @@ msgstr "支付成功"
 msgid "PDF"
 msgstr "PDF"
 
+msgid "Peak in your runs"
+msgstr "你的运行中的峰值"
+
+msgid "Peak memory"
+msgstr "峰值内存"
+
 msgid "Peak pace"
 msgstr "峰值速度"
 
@@ -16961,9 +17078,6 @@ msgstr "选择环境"
 
 msgid "Pick an icon and a color, or upload a custom image. Defaults to the linked GitHub owner's avatar."
 msgstr "选择图标和颜色，或上传自定义图片。默认使用关联的GitHub所有者头像。"
-
-msgid "Pick an open model as your base, then train it on your data in a chat."
-msgstr "选择一个开放模型作为基础，然后在聊天中用你的数据训练它。"
 
 msgid "Pick any"
 msgstr "可多选"
@@ -17253,6 +17367,9 @@ msgstr "前缀"
 
 msgid "Prefix of this team's task IDs. Changing it renames every task in the team."
 msgstr "此团队任务 ID 的前缀。更改后，团队中所有任务都会重新命名。"
+
+msgid "Prepare with an agent"
+msgstr "让智能体准备"
 
 msgid "Preparing"
 msgstr "正在准备"
@@ -17580,6 +17697,9 @@ msgstr "属性"
 
 msgid "Provide either id or slug"
 msgstr "请提供id或slug"
+
+msgid "Provider"
+msgstr "提供方"
 
 msgid "Providers"
 msgstr "提供商"
@@ -18102,6 +18222,9 @@ msgstr "就绪"
 msgctxt "cloud workspace status"
 msgid "Ready"
 msgstr "就绪"
+
+msgid "Ready for fine-tuning as it is"
+msgstr "无需处理即可微调"
 
 msgid "Ready for review"
 msgstr "待审查"
@@ -19337,6 +19460,9 @@ msgstr "角色已更新"
 msgid "Roll back an agent session to any checkpoint, conversation and file changes together."
 msgstr "把智能体会话回滚到任意检查点，对话和文件改动一起回退。"
 
+msgid "Room to train"
+msgstr "训练空间"
+
 msgid "Rotate"
 msgstr "旋转"
 
@@ -19465,6 +19591,9 @@ msgstr "在工作区中运行"
 
 msgid "run issues in workspaces"
 msgstr "在工作区中运行议题"
+
+msgid "Run it"
+msgstr "运行它"
 
 msgid "Run more seeds"
 msgstr "运行更多种子"
@@ -19611,6 +19740,9 @@ msgstr "未找到在线主机的运行"
 
 msgid "Runs that started their workspace in the last 7 days"
 msgstr "过去 7 天内启动了工作区的运行"
+
+msgid "Runs that used it"
+msgstr "用过它的运行"
 
 msgid "Runs the tests and reviews each pull request you're asked to review."
 msgstr "运行测试，并评审每个请你评审的 pull request。"
@@ -19907,6 +20039,9 @@ msgstr "搜索更改的文件"
 msgid "Search chats..."
 msgstr "搜索聊天..."
 
+msgid "Search datasets"
+msgstr "搜索数据集"
+
 msgid "Search developers"
 msgstr "搜索开发者"
 
@@ -20044,6 +20179,9 @@ msgstr "在排行榜中搜索对手"
 
 msgid "Search the web"
 msgstr "搜索网页"
+
+msgid "Search this machine"
+msgstr "搜索这台机器"
 
 msgid "Search triggers..."
 msgstr "搜索触发器..."
@@ -20192,6 +20330,7 @@ msgstr "看看你最近30天在公开排行榜上的位置。仅包含token数�
 msgid "Seed"
 msgstr "种子"
 
+#. placeholder {0}: formatNumber(result.seed)
 #. placeholder {0}: formatNumber(run.seed)
 #. placeholder {0}: formatNumber(run.spec.seed)
 msgid "seed {0}"
@@ -21933,6 +22072,9 @@ msgstr "第 {0} 步"
 msgid "Steps 3 and 4 repeat until the page is right."
 msgstr "第 3 步和第 4 步会重复，直到页面满意为止。"
 
+msgid "Steps/min"
+msgstr "步/分钟"
+
 msgid "Still asks in Full access mode"
 msgstr "完全访问模式下仍会询问"
 
@@ -22799,6 +22941,12 @@ msgstr "构建运行超过 {BUILD_LIMIT_MINUTES} 分钟，已被停止"
 msgid "The build stopped unexpectedly"
 msgstr "构建意外停止"
 
+msgid "The built-in fine-tuning cannot read these columns, or there is no split named train."
+msgstr "内置微调无法读取这些列，或者没有名为 train 的拆分。"
+
+msgid "The built-in fine-tuning trains text models. An agent can write a script for this one."
+msgstr "内置微调只训练文本模型。智能体可以为这个模型编写脚本。"
+
 msgid "The button now stands out. I checked it in your pane."
 msgstr "按钮现在更醒目了。我已在你的窗格中确认过。"
 
@@ -23223,6 +23371,9 @@ msgstr "该站点的证书已过期"
 msgid "The site's certificate is invalid"
 msgstr "该站点的证书无效"
 
+msgid "The size of this model is not known"
+msgstr "这个模型的大小未知"
+
 msgid "The stack changed while this was open. Check it and try again."
 msgstr "打开期间堆栈已变化。请检查后重试。"
 
@@ -23270,6 +23421,18 @@ msgstr "用户希望提示框只显示快捷键。\n"
 "1. 找到提示框的调用位置。\n"
 "2. 去掉标签，保留 `HotkeyLabel` 键帽。\n"
 "3. 确认 Kbd 样式在标签背景上仍然可见。"
+
+msgid "The weights are downloading to this machine."
+msgstr "权重正在下载到这台机器。"
+
+#. placeholder {0}: formatBytes(memory.totalBytes)
+#. placeholder {1}: formatBytes(fit.reservedBytes)
+msgid "The weights need {weights} of {0}. Anvil keeps {1} free for the system."
+msgstr "权重需要 {0} 中的 {weights}。Anvil 会为系统留出 {1}。"
+
+#. placeholder {0}: formatBytes(memory.totalBytes)
+msgid "The weights need {weights}, and the most that one run gets here is {0}."
+msgstr "权重需要 {weights}，而这里一次运行最多可用 {0}。"
 
 msgid "The workspace could not be created."
 msgstr "无法创建工作区。"
@@ -23479,6 +23642,9 @@ msgstr "此配置无效：{0}"
 msgid "This conversation is too long for the model"
 msgstr "此对话对模型来说太长了"
 
+msgid "This data is not on Hugging Face, so Anvil cannot show its rows here. Open a run to see the project that has it."
+msgstr "这些数据不在 Hugging Face 上，因此 Anvil 无法在这里显示它的行。打开一次运行即可查看数据所在的项目。"
+
 msgid "This deletes the Dev and your chat with it, and takes it out of every group. It cannot be undone."
 msgstr "这会删除该 Dev 以及你与它的聊天，并将它移出所有群组。此操作无法撤销。"
 
@@ -23596,6 +23762,9 @@ msgstr "这台Mac"
 
 msgid "This machine"
 msgstr "本机"
+
+msgid "This machine has"
+msgstr "这台机器有"
 
 msgid "This machine size is not available for your organization. Pick another size"
 msgstr "你的组织不提供此机器规格。请选择其他规格"
@@ -23910,6 +24079,10 @@ msgstr "从工单到上线中位不足一天"
 msgid "Tier"
 msgstr "等级"
 
+msgctxt "the model barely fits in memory"
+msgid "Tight"
+msgstr "勉强"
+
 msgid "Time"
 msgstr "时间"
 
@@ -24050,6 +24223,9 @@ msgstr "每次会话的 Token，近 30 天"
 msgid "Tokens stay off your machine"
 msgstr "令牌不会留在你的设备上"
 
+msgid "Tokens/s"
+msgstr "词元/秒"
+
 msgid "Tomorrow"
 msgstr "明天"
 
@@ -24060,6 +24236,16 @@ msgstr "差距太小，无法判定：{name} 与基线的结果在不同种子�
 #. placeholder {1}: number(best.mean)
 msgid "Too close to call. <0>{0}</0> is slightly ahead ({metric} {1}), but the difference can come from the seed."
 msgstr "差距太小，无法判定。<0>{0}</0> 略微领先（{metric} {1}），但差异可能来自种子。"
+
+msgctxt "the model does not fit in memory"
+msgid "Too large"
+msgstr "太大"
+
+msgid "Too large for one of your GPUs"
+msgstr "对你的单块 GPU 来说太大"
+
+msgid "Too large for this machine"
+msgstr "对这台机器来说太大"
 
 msgid "Too large to expand"
 msgstr "文件过大，无法展开"
@@ -24180,6 +24366,9 @@ msgstr "使用 Python 3 在示例文本上训练字符级模型。"
 
 msgid "Train a tiny model from scratch"
 msgstr "从零开始训练微型模型"
+
+msgid "Train every weight"
+msgstr "训练全部权重"
 
 msgid "Train from scratch on sample text for 60 steps. Saves validation loss and a checkpoint."
 msgstr "使用示例文本从零开始训练 60 步。保存验证损失和一个检查点。"
@@ -24344,6 +24533,10 @@ msgstr "教程"
 msgid "Two Hands"
 msgstr "双手齐开"
 
+msgid "Type"
+msgstr "类型"
+
+msgctxt "kind of model"
 msgid "Type"
 msgstr "类型"
 
@@ -24927,9 +25120,6 @@ msgstr "使用其他端口"
 msgid "Use Any Agents"
 msgstr "使用任意智能体"
 
-msgid "Use as base"
-msgstr "用作基础"
-
 msgid "Use as workspace run"
 msgstr "用作工作区运行脚本"
 
@@ -24941,6 +25131,9 @@ msgstr "使用Claude Code、Codex或任何编码智能体。按任务选择，�
 
 msgid "Use example"
 msgstr "使用示例"
+
+msgid "Use for a new run"
+msgstr "用于新的运行"
 
 msgid "Use global default"
 msgstr "使用全局默认值"
@@ -24992,9 +25185,6 @@ msgstr "使用重新设计的窗口布局：图标栏、标题栏中的标签页
 
 msgid "Use this account"
 msgstr "使用此账户"
-
-msgid "Use this dataset"
-msgstr "使用此数据集"
 
 msgid "Use this folder"
 msgstr "使用此文件夹"
@@ -25483,6 +25673,9 @@ msgstr "每周注册完成率"
 msgid "Weekly Sonnet limit reached"
 msgstr "已达到 Sonnet 每周上限"
 
+msgid "Weights"
+msgstr "权重"
+
 msgid "Welcome back"
 msgstr "欢迎回来"
 
@@ -25630,6 +25823,9 @@ msgstr "我们发布了什么"
 
 msgid "What would you like to know?"
 msgstr "你想了解什么？"
+
+msgid "What you can do with it"
+msgstr "你可以用它做什么"
 
 msgid "What you get"
 msgstr "你将获得"
@@ -26026,6 +26222,10 @@ msgstr "黄色"
 msgid "Yes"
 msgstr "是"
 
+msgctxt "the model fits in memory"
+msgid "Yes"
+msgstr "可以"
+
 msgid "Yes, demote me"
 msgstr "是，降低我的角色"
 
@@ -26194,6 +26394,9 @@ msgstr "你有未保存的环境变量。确定要关闭吗？"
 
 msgid "You install and connect once per account."
 msgstr "每个账号只需安装和连接一次。"
+
+msgid "You need to accept its license on Hugging Face before you download it."
+msgstr "下载前需要在 Hugging Face 上接受其许可证。"
 
 msgid "You need to be part of an organization to connect accounts."
 msgstr "您需要加入一个组织才能连接账户。"
@@ -26399,6 +26602,9 @@ msgstr "你的提示词"
 
 msgid "Your rank"
 msgstr "你的排名"
+
+msgid "Your results with this model"
+msgstr "你使用此模型的结果"
 
 #. placeholder {0}: String(gaps.length)
 msgid "Your rung is a weighted score across the {0} objectives measured for you, so a strong one offsets a weak one. Measured over the trailing 30 days."

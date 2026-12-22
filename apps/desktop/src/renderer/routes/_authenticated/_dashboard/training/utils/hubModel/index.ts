@@ -1,1 +1,6 @@
-export { licenseLabel, loadedBytes } from "./hubModel";
+export {
+	licenseLabel,
+	loadedBytes,
+	shortName,
+	weightBytes,
+} from "./hubModel";

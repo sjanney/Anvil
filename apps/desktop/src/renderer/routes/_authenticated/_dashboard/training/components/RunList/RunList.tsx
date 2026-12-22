@@ -10,7 +10,7 @@ import { RUN_COLORS } from "../../constants";
 import type { TrainingRunRow } from "../../types";
 import { distinctNames } from "../../utils/distinctNames";
 import type { RunListGroup } from "../../utils/groupRuns";
-import { RunListRow } from "./components/RunListRow";
+import { RunListRow } from "../RunListRow";
 
 const STEP: Record<string, number> = {
 	ArrowDown: 1,

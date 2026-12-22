@@ -18,12 +18,12 @@ import {
 } from "../../stores/workbenchStore";
 import { filterRuns, type RunFilter } from "../../utils/filterRuns";
 import { groupRuns } from "../../utils/groupRuns";
+import { paneWidths } from "../../utils/paneWidths";
 import { RunAgentPane } from "../RunAgentPane";
 import { RunList } from "../RunList";
 import { RunListHeader } from "../RunListHeader";
 import { NewRunHost } from "./components/NewRunHost";
 import { useWorkbenchAgent } from "./hooks/useWorkbenchAgent";
-import { paneWidths } from "./utils/paneWidths";
 
 const CLOCK_TICK_MS = 30_000;
 

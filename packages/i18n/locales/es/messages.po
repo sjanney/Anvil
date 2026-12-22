@@ -527,9 +527,9 @@ msgstr "{0} terminada en {1}"
 msgid "{0} files already exist in {where}. Do you want to replace them?"
 msgstr "Ya hay {0} archivos en {where}. ¿Quieres reemplazarlos?"
 
-#. placeholder {0}: formatBytes(total)
-msgid "{0} in the Hugging Face cache"
-msgstr "{0} en la caché de Hugging Face"
+#. placeholder {0}: formatBytes(free)
+msgid "{0} free"
+msgstr "{0} libres"
 
 #. placeholder {0}: displayName(variables.name)
 msgid "{0} installed"
@@ -630,6 +630,10 @@ msgstr "Opciones de {0}"
 #. placeholder {0}: normalizedProjectIds.length
 msgid "{0} projects"
 msgstr "{0} proyectos"
+
+#. placeholder {0}: formatNumber(totalRows)
+msgid "{0} rows."
+msgstr "{0} filas."
 
 #. placeholder {0}: tally.running
 msgid "{0} Running"
@@ -971,6 +975,9 @@ msgstr "{count, plural, one {# comprobación fallida} other {# comprobaciones fa
 msgid "{count, plural, one {# Check Needs Action} other {# Checks Need Action}}"
 msgstr "{count, plural, one {# comprobación requiere acción} other {# comprobaciones requieren acción}}"
 
+msgid "{count, plural, one {# checkpoint} other {# checkpoints}}"
+msgstr "{count, plural, one {# punto de control} other {# puntos de control}}"
+
 msgid "{count, plural, one {# comment, new replies} other {# comments, new replies}}"
 msgstr "{count, plural, one {# comentario con respuestas nuevas} other {# comentarios con respuestas nuevas}}"
 
@@ -1259,7 +1266,7 @@ msgstr "{id} es un modelo grande."
 msgid "{id} is a large model. {0} is free on this disk."
 msgstr "{id} es un modelo grande. Hay {0} libres en este disco."
 
-#. placeholder {0}: formatBytes(sizeBytes)
+#. placeholder {0}: formatBytes(size)
 msgid "{id} will be removed from the Hugging Face cache on this machine, which frees {0}. Other tools that use it must download it again."
 msgstr "{id} se eliminará de la caché de Hugging Face en este equipo, lo que libera {0}. Las demás herramientas que lo usan tendrán que descargarlo de nuevo."
 
@@ -1775,6 +1782,9 @@ msgstr "{vendor} está limitando las descargas en este momento. Espera un minuto
 msgid "{waiting} Waiting"
 msgstr "{waiting} en espera"
 
+msgid "{weights} plus your batch"
+msgstr "{weights} más tu lote"
+
 msgid "{windowLabel} limit {percent} used"
 msgstr "Límite {windowLabel}: {percent} usado"
 
@@ -2208,6 +2218,10 @@ msgstr "Aa"
 msgid "About"
 msgstr "Acerca de"
 
+#. placeholder {0}: formatBytes(fit.fullTrainingBytes)
+msgid "about {0}"
+msgstr "unos {0}"
+
 msgid "About {displayName}"
 msgstr "Acerca de {displayName}"
 
@@ -2237,6 +2251,10 @@ msgstr "Aceptar la invitación"
 
 msgid "Accept terms"
 msgstr "Aceptar las condiciones"
+
+msgctxt "who can download a model"
+msgid "Access"
+msgstr "Acceso"
 
 msgid "Access denied"
 msgstr "Acceso denegado"
@@ -3262,6 +3280,9 @@ msgstr "Anthropic rechazó este token."
 
 msgid "Anvil has no saved code for this run. It saves the code of each run in a Git project."
 msgstr "Anvil no tiene código guardado de esta ejecución. Guarda el código de cada ejecución en un proyecto de Git."
+
+msgid "Anvil holds some rows back to measure the validation loss."
+msgstr "Anvil reserva algunas filas para medir la pérdida de validación."
 
 msgid "Anvil reads Hugging Face Trainer logs, and lines such as \"step 10 loss 0.5\". For any other script, write one line for each step:"
 msgstr "Anvil lee los registros de Hugging Face Trainer y líneas como \"step 10 loss 0.5\". Con cualquier otro script, escribe una línea por cada paso:"
@@ -8676,6 +8697,10 @@ msgstr "Página descargada"
 msgid "Downloading"
 msgstr "Descargando"
 
+#. placeholder {0}: shortName(models.active.id)
+msgid "Downloading {0}"
+msgstr "Descargando {0}"
+
 msgid "Downloading {name}…"
 msgstr "Descargando {name}…"
 
@@ -8810,6 +8835,15 @@ msgstr "Cada uno en su propia pestaña"
 
 msgid "Each morning at 8am, look at yesterday's failed CI runs, diagnose the most common failure, and open a fix PR."
 msgstr "Cada mañana a las 8:00, revisa las ejecuciones de CI fallidas de ayer, diagnostica el fallo más habitual y abre un PR con la corrección."
+
+msgid "Each row has a prompt and an answer."
+msgstr "Cada fila tiene un prompt y una respuesta."
+
+msgid "Each row is a conversation."
+msgstr "Cada fila es una conversación."
+
+msgid "Each row is a piece of text."
+msgstr "Cada fila es un fragmento de texto."
 
 msgid "Each run makes its own"
 msgstr "Cada ejecución crea el suyo"
@@ -10143,6 +10177,9 @@ msgstr "Encuentra la causa, corrígela y vuelve a ejecutar"
 msgid "Finder"
 msgstr "Finder"
 
+msgid "Fine-tune"
+msgstr "Ajustar"
+
 msgid "Fine-tune a language model"
 msgstr "Ajustar un modelo de lenguaje"
 
@@ -10151,6 +10188,9 @@ msgstr "Ajustar un modelo pequeño con mis datos…"
 
 msgid "Fine-tune a small model with LoRA"
 msgstr "Ajustar un modelo pequeño con LoRA"
+
+msgid "Fine-tune an adapter (LoRA)"
+msgstr "Ajustar un adaptador (LoRA)"
 
 msgid "Fine-tune an open model on your data, or run your own training script on this machine."
 msgstr "Ajusta un modelo abierto con tus datos o ejecuta tu propio script de entrenamiento en este equipo."
@@ -10183,11 +10223,20 @@ msgstr "Terminando de mover…"
 msgid "First page"
 msgstr "Primera página"
 
+msgid "First rows"
+msgstr "Primeras filas"
+
 msgid "First time? Turn on device code sign-in in <0>ChatGPT settings</0>."
 msgstr "¿Primera vez? Activa el inicio de sesión con código de dispositivo en la <0>configuración de ChatGPT</0>."
 
 msgid "Fit"
 msgstr "Ajustar"
+
+msgid "Fits on one GPU with {room} of room to train"
+msgstr "Cabe en una GPU con {room} de margen para entrenar"
+
+msgid "Fits on this machine with {room} of room to train"
+msgstr "Cabe en esta máquina con {room} de margen para entrenar"
 
 msgid "Fits this machine"
 msgstr "Cabe en este equipo"
@@ -10540,6 +10589,9 @@ msgstr "A partir de instantáneas del worktree antes y después de este turno. O
 
 msgid "From snapshots of the worktree before and after this turn. Another chat worked here at the same time, so this list has only the files this chat edited with its file tools. Other changes are listed apart."
 msgstr "A partir de instantáneas del worktree antes y después de este turno. Otro chat trabajó aquí al mismo tiempo, así que esta lista solo tiene los archivos que este chat editó con sus herramientas de archivos. Los demás cambios aparecen aparte."
+
+msgid "From your runs"
+msgstr "De tus ejecuciones"
 
 msgid "Front matter hidden. Switch to Markdown to edit it"
 msgstr "Front matter oculto. Cambiar a Markdown para editarlo"
@@ -11320,6 +11372,9 @@ msgstr "https://"
 msgid "https://github.com/owner/repo.git or /path/to/repo"
 msgstr "https://github.com/owner/repo.git o /ruta/al/repo"
 
+msgid "Hugging Face lists no size for its weights."
+msgstr "Hugging Face no indica el tamaño de sus pesos."
+
 msgid "Human"
 msgstr "Humano"
 
@@ -12059,6 +12114,16 @@ msgstr "Ya está vinculada a una organización de la que no eres miembro. Pide a
 msgid "It is linked to {organization}."
 msgstr "Está vinculada a {organization}."
 
+msgid "It is not on this machine yet."
+msgstr "Todavía no está en esta máquina."
+
+#. placeholder {0}: formatBytes(freeDiskBytes)
+msgid "It is not on this machine yet. You have {0} of free disk space."
+msgstr "Todavía no está en esta máquina. Tienes {0} libres en el disco."
+
+msgid "It is on this machine and ready to use."
+msgstr "Está en esta máquina y listo para usarse."
+
 msgid "It is yours alone. Talk to it here, and add it to groups when you want its help there."
 msgstr "Es solo tuyo. Habla con él aquí y añádelo a grupos cuando quieras su ayuda allí."
 
@@ -12242,6 +12307,9 @@ msgstr "Seguir esperando"
 
 msgid "Keep working"
 msgstr "Seguir trabajando"
+
+msgid "Kept for the system"
+msgstr "Reservado para el sistema"
 
 msgid "Kept the new file because it changed after it was created"
 msgstr "Se conservó el archivo nuevo: cambió después de crearse"
@@ -12516,6 +12584,10 @@ msgstr "Saliendo..."
 msgid "Left alone, changed since this turn: {skippedNames}"
 msgstr "Sin tocar, cambiados desde este turno: {skippedNames}"
 
+msgctxt "memory that the model does not use"
+msgid "Left free"
+msgstr "Queda libre"
+
 msgid "Left organization"
 msgstr "Has salido de la organización"
 
@@ -12569,6 +12641,9 @@ msgstr "Tema claro"
 
 msgid "Like building with Paradev?"
 msgstr "¿Te gusta crear con Paradev?"
+
+msgid "Likes"
+msgstr "Me gusta"
 
 msgid "Lime"
 msgstr "Lima"
@@ -13032,6 +13107,9 @@ msgstr "Cargando..."
 msgid "Loading…"
 msgstr "Cargando…"
 
+msgid "Loads, but leaves too little room to train"
+msgstr "Se carga, pero deja muy poco margen para entrenar"
+
 msgctxt "MCP server scope"
 msgid "local"
 msgstr "local"
@@ -13417,6 +13495,9 @@ msgstr "Porcentaje de memoria"
 
 msgid "Memory to load"
 msgstr "Memoria para cargar"
+
+msgid "Memory to load the weights"
+msgstr "Memoria para cargar los pesos"
 
 msgctxt "machine pressure"
 msgid "Memory-bound"
@@ -13975,11 +14056,17 @@ msgstr "Necesita {0} de espacio libre en disco"
 msgid "Needs {0} of free disk space. {1} is free."
 msgstr "Necesita {0} de espacio libre en disco. Hay {1} libres."
 
+msgid "Needs {weights} to load"
+msgstr "Necesita {weights} para cargarse"
+
 msgid "Needs Action"
 msgstr "Requiere acción"
 
 msgid "Needs approval"
 msgstr "Requiere aprobación"
+
+msgid "Needs approval on Hugging Face"
+msgstr "Requiere aprobación en Hugging Face"
 
 msgid "Needs attention"
 msgstr "Necesita atención"
@@ -13992,6 +14079,9 @@ msgstr "Me necesita"
 
 msgid "Needs retry"
 msgstr "Necesita reintento"
+
+msgid "Needs some work before fine-tuning"
+msgstr "Necesita preparación antes del ajuste"
 
 msgid "Needs tests"
 msgstr "Necesita pruebas"
@@ -15355,8 +15445,16 @@ msgstr "Al cambiar el foco"
 msgid "On GitHub, it has 15k+ stars, 1,000+ forks, and 100+ contributors. It also hit #1 on Product Hunt."
 msgstr "En GitHub tiene más de 15k estrellas, más de 1.000 forks y más de 100 colaboradores. También llegó al n.º 1 en Product Hunt."
 
+msgid "On Hugging Face"
+msgstr "En Hugging Face"
+
 msgid "On iPhone and iPad, requires iOS 26 or iPadOS 26 or later. Included with Paradev Pro."
 msgstr "En iPhone y iPad, requiere iOS 26 o iPadOS 26 o posterior. Incluido en Paradev Pro."
+
+#. placeholder {0}: memory.name
+msgctxt "on one GPU of this model"
+msgid "On one {0}"
+msgstr "En una {0}"
 
 msgid "On our radar. Order and scope may change."
 msgstr "Lo tenemos en el radar. El orden y el alcance pueden cambiar."
@@ -15405,6 +15503,9 @@ msgstr "Una sola persona mantiene 10 o más líneas de trabajo simultáneas, y l
 
 msgid "One engineer sustains 3 or more agent workstreams through a workday."
 msgstr "Un ingeniero mantiene 3 o más líneas de trabajo con agentes a lo largo de una jornada."
+
+msgid "One GPU has"
+msgstr "Una GPU tiene"
 
 msgid "One human drives at most one agent at a time."
 msgstr "Una persona dirige como máximo un agente a la vez."
@@ -15612,6 +15713,10 @@ msgstr "abrir"
 
 msgid "Open"
 msgstr "Abrir"
+
+msgctxt "anyone can download the model"
+msgid "Open"
+msgstr "Abierto"
 
 msgctxt "pull request or issue state"
 msgid "Open"
@@ -15931,6 +16036,9 @@ msgstr "Abrir navegación"
 
 msgid "Open on GitHub"
 msgstr "Abrir en GitHub"
+
+msgid "Open on Hugging Face"
+msgstr "Abrir en Hugging Face"
 
 msgid "Open page"
 msgstr "Abrir página"
@@ -16378,6 +16486,9 @@ msgstr "Se requiere acceso de propietario"
 
 msgid "Owns every PTY session and survives app restarts."
 msgstr "Es dueño de todas las sesiones PTY y sobrevive a los reinicios de la app."
+
+msgid "p95 latency"
+msgstr "Latencia p95"
 
 msgid "Package"
 msgstr "Paquete"
@@ -16829,6 +16940,12 @@ msgstr "Pago correcto"
 msgid "PDF"
 msgstr "PDF"
 
+msgid "Peak in your runs"
+msgstr "Máximo en tus ejecuciones"
+
+msgid "Peak memory"
+msgstr "Memoria máxima"
+
 msgid "Peak pace"
 msgstr "Ritmo máximo"
 
@@ -16961,9 +17078,6 @@ msgstr "Elige un entorno"
 
 msgid "Pick an icon and a color, or upload a custom image. Defaults to the linked GitHub owner's avatar."
 msgstr "Elige un icono y un color, o sube una imagen propia. Por defecto usa el avatar del propietario de GitHub enlazado."
-
-msgid "Pick an open model as your base, then train it on your data in a chat."
-msgstr "Elige un modelo abierto como base y entrénalo con tus datos en un chat."
 
 msgid "Pick any"
 msgstr "Elige las que quieras"
@@ -17253,6 +17367,9 @@ msgstr "Prefijo"
 
 msgid "Prefix of this team's task IDs. Changing it renames every task in the team."
 msgstr "Prefijo de los ID de tarea de este equipo. Al cambiarlo se renombran todas las tareas del equipo."
+
+msgid "Prepare with an agent"
+msgstr "Preparar con un agente"
 
 msgid "Preparing"
 msgstr "Preparando"
@@ -17580,6 +17697,9 @@ msgstr "Propiedades"
 
 msgid "Provide either id or slug"
 msgstr "Proporciona id o slug"
+
+msgid "Provider"
+msgstr "Proveedor"
 
 msgid "Providers"
 msgstr "Proveedores"
@@ -18102,6 +18222,9 @@ msgstr "Listo"
 msgctxt "cloud workspace status"
 msgid "Ready"
 msgstr "Listo"
+
+msgid "Ready for fine-tuning as it is"
+msgstr "Listo para el ajuste tal como está"
 
 msgid "Ready for review"
 msgstr "Lista para revisión"
@@ -19337,6 +19460,9 @@ msgstr "Rol actualizado"
 msgid "Roll back an agent session to any checkpoint, conversation and file changes together."
 msgstr "Revierte una sesión de agente a cualquier punto de control, con la conversación y los cambios de archivos a la vez."
 
+msgid "Room to train"
+msgstr "Margen para entrenar"
+
 msgid "Rotate"
 msgstr "Girar"
 
@@ -19465,6 +19591,9 @@ msgstr "Ejecutar en un espacio de trabajo"
 
 msgid "run issues in workspaces"
 msgstr "ejecutar issues en espacios de trabajo"
+
+msgid "Run it"
+msgstr "Ejecutarlo"
 
 msgid "Run more seeds"
 msgstr "Ejecutar más semillas"
@@ -19611,6 +19740,9 @@ msgstr "Ejecuciones que no encontraron un host en línea"
 
 msgid "Runs that started their workspace in the last 7 days"
 msgstr "Ejecuciones que iniciaron su espacio de trabajo en los últimos 7 días"
+
+msgid "Runs that used it"
+msgstr "Ejecuciones que lo usaron"
 
 msgid "Runs the tests and reviews each pull request you're asked to review."
 msgstr "Ejecuta los tests y revisa cada pull request que te piden revisar."
@@ -19907,6 +20039,9 @@ msgstr "Buscar archivos modificados"
 msgid "Search chats..."
 msgstr "Buscar chats..."
 
+msgid "Search datasets"
+msgstr "Buscar conjuntos de datos"
+
 msgid "Search developers"
 msgstr "Buscar desarrolladores"
 
@@ -20044,6 +20179,9 @@ msgstr "Buscar un rival en la clasificación"
 
 msgid "Search the web"
 msgstr "Busca en la web"
+
+msgid "Search this machine"
+msgstr "Buscar en esta máquina"
 
 msgid "Search triggers..."
 msgstr "Buscar disparadores..."
@@ -20192,6 +20330,7 @@ msgstr "Descubre en qué puesto de la clasificación pública quedan tus último
 msgid "Seed"
 msgstr "Semilla"
 
+#. placeholder {0}: formatNumber(result.seed)
 #. placeholder {0}: formatNumber(run.seed)
 #. placeholder {0}: formatNumber(run.spec.seed)
 msgid "seed {0}"
@@ -21933,6 +22072,9 @@ msgstr "Paso {0}"
 msgid "Steps 3 and 4 repeat until the page is right."
 msgstr "Los pasos 3 y 4 se repiten hasta que la página quede bien."
 
+msgid "Steps/min"
+msgstr "Pasos/min"
+
 msgid "Still asks in Full access mode"
 msgstr "Sigue preguntando en el modo Acceso total"
 
@@ -22799,6 +22941,12 @@ msgstr "La compilación duró más de {BUILD_LIMIT_MINUTES} minutos y se detuvo"
 msgid "The build stopped unexpectedly"
 msgstr "La compilación se detuvo inesperadamente"
 
+msgid "The built-in fine-tuning cannot read these columns, or there is no split named train."
+msgstr "El ajuste integrado no puede leer estas columnas, o no hay una partición llamada train."
+
+msgid "The built-in fine-tuning trains text models. An agent can write a script for this one."
+msgstr "El ajuste integrado entrena modelos de texto. Un agente puede escribir un script para este."
+
 msgid "The button now stands out. I checked it in your pane."
 msgstr "El botón ahora destaca. Lo he comprobado en tu panel."
 
@@ -23223,6 +23371,9 @@ msgstr "El certificado del sitio ha caducado"
 msgid "The site's certificate is invalid"
 msgstr "El certificado del sitio no es válido"
 
+msgid "The size of this model is not known"
+msgstr "No se conoce el tamaño de este modelo"
+
 msgid "The stack changed while this was open. Check it and try again."
 msgstr "La pila cambió mientras esto estaba abierto. Revísala e inténtalo de nuevo."
 
@@ -23270,6 +23421,18 @@ msgstr "El usuario quiere que el tooltip muestre solo el atajo.\n"
 "1. Buscar dónde se llama al tooltip.\n"
 "2. Quitar la etiqueta y mantener las teclas `HotkeyLabel`.\n"
 "3. Comprobar que el estilo Kbd sigue visible sobre el fondo del chip."
+
+msgid "The weights are downloading to this machine."
+msgstr "Los pesos se están descargando en esta máquina."
+
+#. placeholder {0}: formatBytes(memory.totalBytes)
+#. placeholder {1}: formatBytes(fit.reservedBytes)
+msgid "The weights need {weights} of {0}. Anvil keeps {1} free for the system."
+msgstr "Los pesos necesitan {weights} de {0}. Anvil deja {1} libres para el sistema."
+
+#. placeholder {0}: formatBytes(memory.totalBytes)
+msgid "The weights need {weights}, and the most that one run gets here is {0}."
+msgstr "Los pesos necesitan {weights}, y aquí una ejecución recibe como máximo {0}."
 
 msgid "The workspace could not be created."
 msgstr "No se pudo crear el espacio de trabajo."
@@ -23479,6 +23642,9 @@ msgstr "Esta configuración no es válida: {0}"
 msgid "This conversation is too long for the model"
 msgstr "Esta conversación es demasiado larga para el modelo"
 
+msgid "This data is not on Hugging Face, so Anvil cannot show its rows here. Open a run to see the project that has it."
+msgstr "Estos datos no están en Hugging Face, así que Anvil no puede mostrar sus filas aquí. Abre una ejecución para ver el proyecto que los tiene."
+
 msgid "This deletes the Dev and your chat with it, and takes it out of every group. It cannot be undone."
 msgstr "Esto elimina el Dev y tu chat con él, y lo quita de todos los grupos. No se puede deshacer."
 
@@ -23596,6 +23762,9 @@ msgstr "Este Mac"
 
 msgid "This machine"
 msgstr "Este equipo"
+
+msgid "This machine has"
+msgstr "Esta máquina tiene"
 
 msgid "This machine size is not available for your organization. Pick another size"
 msgstr "Este tamaño de máquina no está disponible para tu organización. Elige otro tamaño"
@@ -23910,6 +24079,10 @@ msgstr "Del ticket a producción en menos de un día, en la mediana"
 msgid "Tier"
 msgstr "Nivel"
 
+msgctxt "the model barely fits in memory"
+msgid "Tight"
+msgstr "Justo"
+
 msgid "Time"
 msgstr "Tiempo"
 
@@ -24050,6 +24223,9 @@ msgstr "tokens por sesión, últimos 30 días"
 msgid "Tokens stay off your machine"
 msgstr "Los tokens no se guardan en tu máquina"
 
+msgid "Tokens/s"
+msgstr "Tokens/s"
+
 msgid "Tomorrow"
 msgstr "Mañana"
 
@@ -24060,6 +24236,16 @@ msgstr "Demasiado igualado: los resultados de {name} y de la referencia se solap
 #. placeholder {1}: number(best.mean)
 msgid "Too close to call. <0>{0}</0> is slightly ahead ({metric} {1}), but the difference can come from the seed."
 msgstr "Demasiado igualado. <0>{0}</0> va ligeramente por delante ({metric} {1}), pero la diferencia puede deberse a la semilla."
+
+msgctxt "the model does not fit in memory"
+msgid "Too large"
+msgstr "Demasiado grande"
+
+msgid "Too large for one of your GPUs"
+msgstr "Demasiado grande para una de tus GPU"
+
+msgid "Too large for this machine"
+msgstr "Demasiado grande para esta máquina"
 
 msgid "Too large to expand"
 msgstr "Demasiado grande para expandir"
@@ -24180,6 +24366,9 @@ msgstr "Entrena un modelo de caracteres con texto de ejemplo usando Python 3."
 
 msgid "Train a tiny model from scratch"
 msgstr "Entrenar un modelo diminuto desde cero"
+
+msgid "Train every weight"
+msgstr "Entrenar todos los pesos"
 
 msgid "Train from scratch on sample text for 60 steps. Saves validation loss and a checkpoint."
 msgstr "Entrena desde cero con texto de ejemplo durante 60 pasos. Guarda la pérdida de validación y un punto de control."
@@ -24344,6 +24533,10 @@ msgstr "Tutorial"
 msgid "Two Hands"
 msgstr "Dos manos"
 
+msgid "Type"
+msgstr "Tipo"
+
+msgctxt "kind of model"
 msgid "Type"
 msgstr "Tipo"
 
@@ -24927,9 +25120,6 @@ msgstr "Usar otro puerto"
 msgid "Use Any Agents"
 msgstr "Usa cualquier agente"
 
-msgid "Use as base"
-msgstr "Usar como base"
-
 msgid "Use as workspace run"
 msgstr "Usar como ejecución del espacio de trabajo"
 
@@ -24941,6 +25131,9 @@ msgstr "Usa Claude Code, Codex o cualquier agente de código. Elige uno por tare
 
 msgid "Use example"
 msgstr "Usar ejemplo"
+
+msgid "Use for a new run"
+msgstr "Usar en una nueva ejecución"
 
 msgid "Use global default"
 msgstr "Usar el valor global predeterminado"
@@ -24992,9 +25185,6 @@ msgstr "Usa el diseño de ventana renovado: una barra de iconos, pestañas en la
 
 msgid "Use this account"
 msgstr "Usar esta cuenta"
-
-msgid "Use this dataset"
-msgstr "Usar este conjunto de datos"
 
 msgid "Use this folder"
 msgstr "Usar esta carpeta"
@@ -25483,6 +25673,9 @@ msgstr "Tasa semanal de registros completados"
 msgid "Weekly Sonnet limit reached"
 msgstr "Límite semanal de Sonnet alcanzado"
 
+msgid "Weights"
+msgstr "Pesos"
+
 msgid "Welcome back"
 msgstr "Hola de nuevo"
 
@@ -25630,6 +25823,9 @@ msgstr "Lo que hemos lanzado"
 
 msgid "What would you like to know?"
 msgstr "¿Qué te gustaría saber?"
+
+msgid "What you can do with it"
+msgstr "Qué puedes hacer con él"
 
 msgid "What you get"
 msgstr "Lo que obtienes"
@@ -26026,6 +26222,10 @@ msgstr "Amarillo"
 msgid "Yes"
 msgstr "Sí"
 
+msgctxt "the model fits in memory"
+msgid "Yes"
+msgstr "Sí"
+
 msgid "Yes, demote me"
 msgstr "Sí, bajar mi rol"
 
@@ -26194,6 +26394,9 @@ msgstr "Tienes variables de entorno sin guardar. ¿Seguro que quieres cerrar?"
 
 msgid "You install and connect once per account."
 msgstr "Instalas y conectas una vez por cuenta."
+
+msgid "You need to accept its license on Hugging Face before you download it."
+msgstr "Debes aceptar su licencia en Hugging Face antes de descargarlo."
 
 msgid "You need to be part of an organization to connect accounts."
 msgstr "Necesitas formar parte de una organización para conectar cuentas."
@@ -26399,6 +26602,9 @@ msgstr "Tu prompt"
 
 msgid "Your rank"
 msgstr "Tu puesto"
+
+msgid "Your results with this model"
+msgstr "Tus resultados con este modelo"
 
 #. placeholder {0}: String(gaps.length)
 msgid "Your rung is a weighted score across the {0} objectives measured for you, so a strong one offsets a weak one. Measured over the trailing 30 days."
