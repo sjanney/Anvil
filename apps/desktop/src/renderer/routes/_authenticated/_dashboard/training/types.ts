@@ -48,7 +48,8 @@ export interface TrainingRunRow {
 	stopReason?: RunStopReason | null;
 	experimentId?: string | null;
 	configuration?: RunConfiguration | null;
-	provenance?: RunProvenance | null;
+	/** Absent from a host older than this field. */
+	hasSavedCode?: boolean;
 	/** Absent from a host older than this field. */
 	metrics?: Record<string, number> | null;
 }

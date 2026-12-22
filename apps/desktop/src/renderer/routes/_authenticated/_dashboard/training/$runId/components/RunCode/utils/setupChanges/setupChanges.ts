@@ -1,6 +1,6 @@
-import type { TrainingRunRow } from "../../../../../types";
+import type { RunRecord } from "../../../../../types";
 
-type Setup = Pick<TrainingRunRow, "spec" | "configuration" | "provenance">;
+export type Setup = Pick<RunRecord, "spec" | "configuration" | "provenance">;
 
 export interface SetupChange {
 	kind:

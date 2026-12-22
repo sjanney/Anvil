@@ -422,6 +422,35 @@ test("an experiment enforces its budget and decides itself if the goal is met", 
 	);
 });
 
+test("the list marks the runs whose saved code can be compared", async () => {
+	const repo = mkdtempSync(join(tmpdir(), "anvil-repo-"));
+	try {
+		using host = setup(repo);
+		await Bun.$`git init -q && echo old > train.py`.cwd(repo).quiet();
+		const runs = host.open();
+		const first = await runs.launch("project", undefined, spec("first"));
+		writeFileSync(join(repo, "train.py"), "new\n");
+		const second = await runs.launch("project", undefined, spec("second"));
+		runs.enqueue("project", spec("no code"), "bare");
+		if (!first || !second) throw new Error("Could not launch the runs");
+		expect(
+			new Map(runs.list().map((run) => [run.id, run.hasSavedCode])),
+		).toEqual(
+			new Map([
+				["bare", false],
+				[second.id, true],
+				[first.id, true],
+			]),
+		);
+		const diff = await runs.codeDiff(second.id, first.id);
+		expect(diff.patch).toContain("-old\n+new");
+		expect(diff.baseline).toEqual(first.provenance);
+		await runs.stop();
+	} finally {
+		rmSync(repo, { recursive: true, force: true });
+	}
+});
+
 test("an exact rerun uses the saved code, and a normal rerun reports the change", async () => {
 	const repo = mkdtempSync(join(tmpdir(), "anvil-repo-"));
 	try {

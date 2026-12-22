@@ -143,6 +143,24 @@ export const Overfitting: Story = {
 	},
 };
 
+export const CloseToTheBest: Story = {
+	args: {
+		run: {
+			...LORA_RANK_16_RECORD,
+			artifacts: {
+				...LORA_RANK_16_RECORD.artifacts,
+				metrics: { validation_loss: 0.46604 },
+			},
+		},
+		previousBests: { validation_loss: 0.4661 },
+	},
+	play: async ({ canvas }) => {
+		await expect(
+			canvas.getByText("About the same as the best earlier run"),
+		).toBeVisible();
+	},
+};
+
 export const EditNote: Story = {
 	args: { run: LORA_RANK_16_RECORD },
 	play: async ({ canvas, args }) => {

@@ -1,1 +1,1 @@
-export { type SetupChange, setupChanges } from "./setupChanges";
+export { type Setup, type SetupChange, setupChanges } from "./setupChanges";

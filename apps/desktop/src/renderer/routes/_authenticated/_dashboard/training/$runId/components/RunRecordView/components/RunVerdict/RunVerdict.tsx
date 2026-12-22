@@ -3,6 +3,7 @@ import { useFormat } from "@superset/i18n/use-format";
 import type { ReactNode } from "react";
 import type { RunRecord } from "../../../../../types";
 import { metricDirection } from "../../../../../utils/bestRunByMetric";
+import { isCloseResult } from "../../../../../utils/isCloseResult";
 import {
 	defaultMetric,
 	headlineMetric,
@@ -87,6 +88,18 @@ export function RunVerdict({
 			{metric} is {value}, and the best before was {before}.
 		</Trans>
 	);
+	if (
+		gain !== 0 &&
+		isCloseResult(
+			gain > 0 ? headline.value : previousBest,
+			gain > 0 ? previousBest : headline.value,
+		)
+	)
+		return (
+			<Verdict title={<Trans>About the same as the best earlier run</Trans>}>
+				{comparison} <Trans>A gap this small can be luck.</Trans>
+			</Verdict>
+		);
 	if (gain > 0)
 		return (
 			<Verdict

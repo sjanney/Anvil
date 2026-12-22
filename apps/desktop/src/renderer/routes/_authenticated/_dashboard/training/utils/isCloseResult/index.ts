@@ -1,0 +1,1 @@
+export { isCloseResult } from "./isCloseResult";

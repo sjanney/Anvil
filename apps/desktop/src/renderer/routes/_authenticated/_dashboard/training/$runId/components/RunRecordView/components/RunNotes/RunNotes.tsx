@@ -73,6 +73,10 @@ export function RunNotes({
 									onChange={(event) =>
 										setDraft({ key, text: event.target.value })
 									}
+									onFocus={({ currentTarget }) => {
+										const end = currentTarget.value.length;
+										currentTarget.setSelectionRange(end, end);
+									}}
 									onKeyDown={handleKeyDown}
 									className="min-h-14 bg-background px-2 py-1.5 text-[13px] md:text-[13px]"
 								/>

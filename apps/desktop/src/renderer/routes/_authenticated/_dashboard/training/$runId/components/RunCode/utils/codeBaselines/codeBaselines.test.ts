@@ -7,12 +7,7 @@ const run = (id: string, createdAt: number, over: object = {}) => ({
 	projectId: "p",
 	experimentId: null as string | null,
 	configuration: { recipe: "project-script" as const, model: "m" },
-	provenance: {
-		workspaceId: null,
-		commit: null,
-		dirty: null,
-		snapshot: id as string | null,
-	},
+	hasSavedCode: true,
 	...over,
 });
 
@@ -24,7 +19,7 @@ test("starts from the last run of the same experiment, then of the same model", 
 		}),
 		run("same-model", 4),
 		run("same-experiment", 3, { experimentId: "e" }),
-		run("no-code", 6, { provenance: null }),
+		run("no-code", 6, { hasSavedCode: false }),
 		run("other-project", 6, { projectId: "q" }),
 	];
 	const inExperiment = codeBaselines(

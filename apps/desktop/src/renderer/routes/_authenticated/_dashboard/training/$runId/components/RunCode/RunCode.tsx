@@ -17,7 +17,7 @@ export function RunCode({ run }: { run: RunRecord }) {
 		<RunCodeView
 			run={run}
 			options={options}
-			baseline={baseline}
+			baseline={baseline && { ...baseline, provenance: diff.data?.baseline }}
 			patch={diff.data?.patch}
 			error={diff.error ? errorMessage(diff.error) : null}
 			onChooseBaseline={setChosenId}

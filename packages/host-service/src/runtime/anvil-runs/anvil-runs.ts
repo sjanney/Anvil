@@ -221,6 +221,10 @@ export class AnvilRuns {
 				parentRunId: anvilTrainingRuns.parentRunId,
 				experimentId: anvilTrainingRuns.experimentId,
 				assignedGpuIds: anvilTrainingRuns.assignedGpuIds,
+				hasSavedCode:
+					sql`json_extract(${anvilTrainingRuns.provenance}, '$.snapshot') is not null`.mapWith(
+						Boolean,
+					),
 			})
 			.from(anvilTrainingRuns)
 			.orderBy(desc(anvilTrainingRuns.createdAt), desc(anvilTrainingRuns.id))
@@ -512,7 +516,7 @@ export class AnvilRuns {
 		return { cwd, workspaceId: undefined };
 	}
 
-	/** What changed in the code from the run `from` to the run `id`. */
+	/** What changed in the code from the run `from` to the run `id`, and what `from` ran with. */
 	async codeDiff(id: string, from: string) {
 		const run = this.require(id);
 		const baseline = this.require(from);
@@ -538,7 +542,7 @@ export class AnvilRuns {
 				"The saved code of one of these runs is not in this repository.",
 			);
 		});
-		return { patch };
+		return { patch, baseline: baseline.provenance };
 	}
 
 	/** Repeats and resumed runs stay in the experiment while it is active. */

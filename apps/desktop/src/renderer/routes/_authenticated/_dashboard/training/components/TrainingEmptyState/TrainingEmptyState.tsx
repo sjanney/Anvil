@@ -1,7 +1,7 @@
 import { Trans } from "@lingui/react/macro";
 import { Button } from "@superset/ui/button";
 import { Link } from "@tanstack/react-router";
-import { LuActivity, LuBot } from "react-icons/lu";
+import { LuActivity, LuBot, LuPlus } from "react-icons/lu";
 import { TrainingTemplates } from "../../../components/TrainingTemplates";
 
 export function TrainingEmptyState({
@@ -25,6 +25,12 @@ export function TrainingEmptyState({
 						<Trans>Create with AI</Trans>
 					</Button>
 					<Button asChild size="sm" variant="outline">
+						<Link to="/training" search={{ newRun: true }}>
+							<LuPlus aria-hidden />
+							<Trans>New run</Trans>
+						</Link>
+					</Button>
+					<Button asChild size="sm" variant="ghost">
 						<Link to="/training/compute">
 							<Trans>Check my setup</Trans>
 						</Link>

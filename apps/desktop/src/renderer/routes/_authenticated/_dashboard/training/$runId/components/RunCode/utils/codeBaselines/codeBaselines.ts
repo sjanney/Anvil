@@ -7,7 +7,7 @@ type Candidate = Pick<
 	| "createdAt"
 	| "experimentId"
 	| "configuration"
-	| "provenance"
+	| "hasSavedCode"
 >;
 
 /** The earlier runs whose code can be compared with this one, newest first, and the one to start from. */
@@ -17,10 +17,10 @@ export function codeBaselines<Run extends Candidate>(
 ) {
 	const options = history
 		.filter(
-			({ projectId, createdAt, provenance }) =>
+			({ projectId, createdAt, hasSavedCode }) =>
 				projectId === run.projectId &&
 				createdAt < run.createdAt &&
-				!!provenance?.snapshot,
+				hasSavedCode !== false,
 		)
 		.toSorted((a, b) => b.createdAt - a.createdAt);
 	const start =

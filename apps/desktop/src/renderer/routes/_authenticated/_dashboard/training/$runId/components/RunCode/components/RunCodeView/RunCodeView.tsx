@@ -16,7 +16,7 @@ import { useDiffCardCodeViewTheme } from "renderer/routes/_authenticated/_dashbo
 import { DiffFileHeaderName } from "renderer/screens/main/components/DiffFileHeaderName";
 import { useElementWidth } from "../../../../../hooks/useElementWidth";
 import type { RunRecord, TrainingRunRow } from "../../../../../types";
-import { setupChanges } from "../../utils/setupChanges";
+import { type Setup, setupChanges } from "../../utils/setupChanges";
 import { SetupChanges } from "./components/SetupChanges";
 
 /** Below this width, two columns of code are too narrow to read. */
@@ -32,7 +32,7 @@ export function RunCodeView({
 }: {
 	run: RunRecord;
 	options: readonly TrainingRunRow[];
-	baseline: TrainingRunRow | undefined;
+	baseline: (TrainingRunRow & Setup) | undefined;
 	/** Undefined while it loads, null when it is too large to show. */
 	patch: string | null | undefined;
 	error: string | null;
