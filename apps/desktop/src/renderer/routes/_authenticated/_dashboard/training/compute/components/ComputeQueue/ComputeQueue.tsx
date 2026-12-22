@@ -1,130 +1,110 @@
 import { Trans, useLingui } from "@lingui/react/macro";
-import { useFormat } from "@superset/i18n/use-format";
 import { Button } from "@superset/ui/button";
 import { Skeleton } from "@superset/ui/skeleton";
 import { Link } from "@tanstack/react-router";
-import { LuArrowRight, LuListOrdered } from "react-icons/lu";
+import type { ReactNode } from "react";
+import { LuArrowRight } from "react-icons/lu";
 import { AnvilRunStatusBadge } from "../../../../components/AnvilRunStatusBadge";
+import { AnvilRunWait } from "../../../../components/AnvilRunWait";
+import type { RunWait } from "../../../../hooks/useRunWaits";
 import type { TrainingRunRow } from "../../../components/TrainingRunsView/types";
+
+const RECENT = 5;
 
 export function ComputeQueue({
 	runs,
-	active,
-	queued,
+	waits,
+	waitAction,
 	isLoading,
 	hasError,
 }: {
 	runs: TrainingRunRow[];
-	active: number;
-	queued: number;
+	waits: ReadonlyMap<string, RunWait>;
+	waitAction?: ReactNode;
 	isLoading: boolean;
 	hasError: boolean;
 }) {
-	const { formatNumber } = useFormat();
 	const { t } = useLingui();
+	const isPending = ({ status }: TrainingRunRow) =>
+		status === "running" || status === "canceling" || status === "queued";
 	const pending = runs
-		.filter(
-			({ status }) =>
-				status === "running" || status === "canceling" || status === "queued",
-		)
+		.filter(isPending)
 		.toSorted(
 			(a, b) =>
 				Number(a.status === "queued") - Number(b.status === "queued") ||
 				a.createdAt - b.createdAt,
 		);
-
 	const recent = runs
-		.filter(
-			({ status }) =>
-				status !== "running" && status !== "canceling" && status !== "queued",
-		)
+		.filter((run) => !isPending(run))
 		.toSorted(
 			(a, b) => (b.finishedAt ?? b.createdAt) - (a.finishedAt ?? a.createdAt),
 		)
-		.slice(0, 5);
+		.slice(0, RECENT);
 	const groups = [
-		{ label: t`Queue`, runs: pending, recent: false },
-		{ label: t`Recent`, runs: recent, recent: true },
-	];
+		{ key: "queue", label: t`Running and queued`, runs: pending },
+		{ key: "recent", label: t`Recent`, runs: recent },
+	].filter((group) => group.runs.length > 0);
 
 	return (
-		<section className="flex min-h-56 min-w-0 flex-col overflow-hidden rounded-xl border border-border bg-card">
-			<header className="flex flex-wrap items-center justify-between gap-2 px-4 py-3">
-				<h2 className="flex items-center gap-2 font-medium text-lg">
-					<LuListOrdered
-						aria-hidden
-						className="size-4 text-[var(--anvil-ink-blue)]"
-					/>
-					<Trans>Queue</Trans>
+		<section className="min-w-0 overflow-hidden rounded-xl border border-border bg-card">
+			<header className="flex items-center justify-between gap-2 py-1.5 pr-2 pl-4">
+				<h2 className="font-medium text-base">
+					<Trans context="training section">Runs</Trans>
 				</h2>
 				<Button asChild variant="ghost" size="sm">
-					<Link to="/training" search={{ status: "active" }}>
-						<Trans>Training runs</Trans>
+					<Link to="/training">
+						<Trans>View all</Trans>
 						<LuArrowRight aria-hidden className="size-3.5" />
 					</Link>
 				</Button>
 			</header>
-			<dl className="grid grid-cols-2 divide-x divide-border border-border border-y bg-background/60">
-				<div className="px-4 py-3">
-					<dt className="text-muted-foreground text-xs">
-						<Trans>Running now</Trans>
-					</dt>
-					<dd className="font-medium text-2xl tabular-nums">
-						{formatNumber(active)}
-					</dd>
-				</div>
-				<div className="px-4 py-3">
-					<dt className="text-muted-foreground text-xs">
-						<Trans>Queued</Trans>
-					</dt>
-					<dd className="font-medium text-2xl tabular-nums">
-						{formatNumber(queued)}
-					</dd>
-				</div>
-			</dl>
-			{!pending.length &&
-				(isLoading ? (
-					<Skeleton className="m-4 h-8" />
-				) : (
-					<div className="px-4 py-3 text-muted-foreground text-sm">
+			{isLoading && !runs.length ? (
+				<Skeleton className="m-4 h-8" />
+			) : (
+				pending.length === 0 && (
+					<p className="border-border border-t px-4 py-3 text-muted-foreground text-sm">
 						{hasError ? (
 							<Trans>Couldn't load training runs</Trans>
-						) : active + queued === 0 ? (
-							<Trans>Idle</Trans>
-						) : null}
-					</div>
-				))}
-			{groups
-				.filter((group) => group.runs.length > 0)
-				.map((group) => (
-					<div
-						key={group.label}
-						className={group.recent ? "border-border border-t" : undefined}
-					>
-						{group.recent && (
-							<h3 className="bg-background/60 px-4 py-2.5 font-medium text-sm">
-								{group.label}
-							</h3>
+						) : (
+							<Trans>Nothing is running. This machine is free.</Trans>
 						)}
-						<ul aria-label={group.label} className="divide-y divide-border">
-							{group.runs.map((run) => (
-								<li key={run.id}>
+					</p>
+				)
+			)}
+			{groups.map((group) => (
+				<div key={group.key} className="border-border border-t">
+					<h3 className="px-4 pt-2.5 pb-1 text-muted-foreground text-xs">
+						{group.label}
+					</h3>
+					<ul aria-label={group.label} className="divide-y divide-border">
+						{group.runs.map((run) => (
+							<li key={run.id} className="px-4 py-2 text-sm">
+								<div className="flex items-center justify-between gap-3">
 									<Link
 										to="/training/$runId"
 										params={{ runId: run.id }}
-										className="flex items-center justify-between gap-3 px-4 py-3 text-sm hover:bg-fill-hover"
+										className="min-w-0 truncate hover:underline"
 									>
-										<span className="min-w-0 truncate">{run.spec.name}</span>
-										<AnvilRunStatusBadge
-											status={run.status}
-											className="shrink-0"
-										/>
+										{run.spec.name}
 									</Link>
-								</li>
-							))}
-						</ul>
-					</div>
-				))}
+									<AnvilRunStatusBadge
+										status={run.status}
+										className="shrink-0"
+									/>
+								</div>
+								{run.status === "queued" && (
+									<div className="pt-1 text-muted-foreground text-xs">
+										<AnvilRunWait
+											wait={waits.get(run.id)}
+											action={waitAction}
+										/>
+									</div>
+								)}
+							</li>
+						))}
+					</ul>
+				</div>
+			))}
 		</section>
 	);
 }

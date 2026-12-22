@@ -565,3 +565,80 @@ test("overlapping runs of one experiment share its time budget", async () => {
 	await until(() => runs.find("one")?.stopReason === "budget");
 	await until(() => runs.find("two")?.stopReason === "budget");
 });
+
+test("a run waits only for the disk space that it needs, and says so", () => {
+	using host = setup();
+	const runs = host.open(undefined, { freeDiskBytes: () => 2 * 1024 ** 3 });
+	runs.enqueue("project", spec("large"), "large");
+	runs.enqueue(
+		"project",
+		{ ...spec("small"), limits: { minFreeDiskGiB: 1 } },
+		"small",
+	);
+	expect(runs.find("small")?.status).toBe("running");
+	expect(runs.queue().waiting).toEqual([
+		{ id: "large", reason: "disk", neededBytes: 10 * 1024 ** 3 },
+	]);
+	runs.enqueue(
+		"project",
+		{ ...spec("own limit"), limits: { minFreeDiskGiB: 5 } },
+		"own-limit",
+	);
+	runs.setLimits({ minFreeDiskGiB: 1 });
+	expect(runs.queue().waiting).toEqual([
+		{ id: "large", reason: "run", neededBytes: null },
+		{ id: "own-limit", reason: "run", neededBytes: null },
+	]);
+});
+
+test("a launch that asks for a missing GPU is refused at once", async () => {
+	using host = setup();
+	const runs = host.open(undefined, { discoverGpus: async () => [] });
+	await expect(
+		runs.launch("project", undefined, { ...spec("gpu"), gpuCount: 1 }),
+	).rejects.toThrow("no NVIDIA GPU");
+	expect(runs.list()).toHaveLength(0);
+});
+
+test("keeps the checkpoints and history that Trainer saved in the project", async () => {
+	const repo = mkdtempSync(join(tmpdir(), "anvil-trainer-"));
+	try {
+		using host = setup(repo);
+		const runs = host.open();
+		const id = runs.enqueue("project", spec("trainer"))?.id ?? "";
+		const folder = join(repo, "out", "checkpoint-2");
+		mkdirSync(folder, { recursive: true });
+		writeFileSync(join(folder, "config.json"), "{}");
+		writeFileSync(join(folder, "model.safetensors"), "weights");
+		writeFileSync(
+			join(folder, "trainer_state.json"),
+			JSON.stringify({
+				global_step: 2,
+				log_history: [
+					{ step: 1, epoch: 0.5, loss: 2 },
+					{ step: 2, epoch: 1, eval_loss: 1.5, eval_runtime: 3 },
+				],
+			}),
+		);
+		host.children[0]?.emit("close", 0);
+		await until(() => runs.find(id)?.status === "succeeded");
+		rmSync(join(repo, "out"), { recursive: true });
+		const { samples, checkpoints } = await runs.progress(id);
+		expect(samples).toEqual([
+			{ step: 1, values: { loss: 2 } },
+			{ step: 2, values: { eval_loss: 1.5 } },
+		]);
+		expect(checkpoints).toMatchObject([
+			{ name: "out-checkpoint-2", format: "model" },
+		]);
+		expect(await runs.listWithMetrics()).toMatchObject([
+			{ metrics: { loss: 2, eval_loss: 1.5 } },
+		]);
+
+		await runs.remove(id);
+		expect(runs.find(id)).toBeUndefined();
+		expect((await runs.progress(id)).checkpoints).toEqual([]);
+	} finally {
+		rmSync(repo, { recursive: true, force: true });
+	}
+});

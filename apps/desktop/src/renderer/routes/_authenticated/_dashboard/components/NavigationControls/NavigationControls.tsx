@@ -1,3 +1,4 @@
+import { useLingui } from "@lingui/react/macro";
 import {
 	HEADER_ICON_BUTTON_CLASS,
 	HEADER_ICON_STROKE_WIDTH,
@@ -10,6 +11,7 @@ import { useParadevShell } from "renderer/hooks/useParadevShell";
 import { HotkeyLabel } from "renderer/hotkeys";
 
 export function NavigationControls() {
+	const { t } = useLingui();
 	const router = useRouter();
 	const location = useLocation();
 
@@ -27,6 +29,7 @@ export function NavigationControls() {
 				<TooltipTrigger asChild>
 					<button
 						type="button"
+						aria-label={t`Go back`}
 						onClick={() => router.history.back()}
 						disabled={!canGoBack}
 						className={buttonClassName}
@@ -35,7 +38,7 @@ export function NavigationControls() {
 					</button>
 				</TooltipTrigger>
 				<TooltipContent side="bottom">
-					<HotkeyLabel fallbackLabel="Go back" id="NAVIGATE_BACK" />
+					<HotkeyLabel fallbackLabel={t`Go back`} id="NAVIGATE_BACK" />
 				</TooltipContent>
 			</Tooltip>
 
@@ -43,6 +46,7 @@ export function NavigationControls() {
 				<TooltipTrigger asChild>
 					<button
 						type="button"
+						aria-label={t`Go forward`}
 						onClick={() => router.history.forward()}
 						disabled={!canGoForward}
 						className={buttonClassName}
@@ -51,7 +55,7 @@ export function NavigationControls() {
 					</button>
 				</TooltipTrigger>
 				<TooltipContent side="bottom">
-					<HotkeyLabel fallbackLabel="Go forward" id="NAVIGATE_FORWARD" />
+					<HotkeyLabel fallbackLabel={t`Go forward`} id="NAVIGATE_FORWARD" />
 				</TooltipContent>
 			</Tooltip>
 		</div>

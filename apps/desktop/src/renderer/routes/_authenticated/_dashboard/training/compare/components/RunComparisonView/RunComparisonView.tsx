@@ -121,6 +121,12 @@ export function RunComparisonView({
 			mono: name !== null,
 		})),
 		{
+			key: "seed",
+			label: <Trans>Seed</Trans>,
+			value: ({ spec }) =>
+				spec.seed === undefined ? none : formatNumber(spec.seed),
+		},
+		{
 			key: "command",
 			label: <Trans>Command</Trans>,
 			value: (run) => run.spec.command,
@@ -289,7 +295,10 @@ export function RunComparisonView({
 															<span className="inline-flex items-center gap-1">
 																{value === undefined
 																	? none
-																	: formatNumber(value, metricFormat(value))}
+																	: formatNumber(
+																			value,
+																			metricFormat(key, value),
+																		)}
 																{isBest && (
 																	<LuCheck
 																		role="img"

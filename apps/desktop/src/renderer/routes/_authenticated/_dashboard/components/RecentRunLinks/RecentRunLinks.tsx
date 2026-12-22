@@ -21,7 +21,7 @@ export function RecentRunLinks({ projectIds = [] }: { projectIds?: string[] }) {
 						aria-hidden
 						className="size-4 text-[var(--anvil-ink-blue)]"
 					/>
-					<Trans>Training runs</Trans>
+					<Trans context="training section">Runs</Trans>
 				</h2>
 				<Button asChild size="sm" variant="ghost" className="rounded-full">
 					<Link

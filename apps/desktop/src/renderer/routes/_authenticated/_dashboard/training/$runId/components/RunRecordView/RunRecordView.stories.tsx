@@ -1,4 +1,5 @@
 import type { Meta, StoryObj } from "@storybook/react-vite";
+import { StoryRouter } from "renderer/lib/storybook/StoryRouter";
 import { expect, fn, userEvent, waitFor, within } from "storybook/test";
 import {
 	COMPLETED_RECORD,
@@ -13,9 +14,11 @@ const meta = {
 	parameters: { layout: "fullscreen" },
 	decorators: [
 		(Story) => (
-			<div className="fixed inset-0 bg-background">
-				<Story />
-			</div>
+			<StoryRouter initialPath="/training/run">
+				<div className="fixed inset-0 bg-background">
+					<Story />
+				</div>
+			</StoryRouter>
 		),
 	],
 	args: {
@@ -30,6 +33,8 @@ const meta = {
 		onResume: fn(),
 		onRunAgain: fn(),
 		onAskAgent: fn(),
+		onOpenFolder: fn(),
+		onDelete: fn(),
 	},
 } satisfies Meta<typeof RunRecordView>;
 export default meta;
@@ -55,6 +60,29 @@ export const Completed: Story = {
 		await expect(
 			canvas.queryByRole("button", { name: "Cancel run" }),
 		).not.toBeInTheDocument();
+		await expect(canvas.getAllByRole("link", { name: "Try it" })).toHaveLength(
+			3,
+		);
+	},
+};
+
+export const WaitingForDisk: Story = {
+	args: {
+		run: {
+			...RUNNING_RECORD,
+			status: "queued",
+			startedAt: null,
+			logTail: "",
+			artifacts: { ...RUNNING_RECORD.artifacts, checkpoints: [] },
+		},
+		wait: {
+			reason: "disk",
+			neededBytes: 10 * 1024 ** 3,
+			freeBytes: 4 * 1024 ** 3,
+		},
+	},
+	play: async ({ canvas }) => {
+		await expect(canvas.getByText(/of free disk space/)).toBeVisible();
 	},
 };
 

@@ -809,7 +809,7 @@ function WorkspaceContent() {
 												search={{ projectId: workspace.projectId }}
 											>
 												<LuActivity aria-hidden className="size-4" />
-												<Trans>Training runs</Trans>
+												<Trans context="training section">Runs</Trans>
 											</Link>
 										</Button>
 									</div>

@@ -12,6 +12,8 @@ import type { AnvilRuns } from "../../../runtime/anvil-runs/anvil-runs";
 import {
 	hubRepoId,
 	hubSearchInput,
+	previewDataset,
+	readDownloadSize,
 	searchHub,
 } from "../../../runtime/anvil-runs/hugging-face";
 import {
@@ -19,7 +21,7 @@ import {
 	evaluationSpec,
 	playgroundInput,
 } from "../../../runtime/anvil-runs/local-model";
-import { readTinyTextCheckpoint } from "../../../runtime/anvil-runs/tiny-text-checkpoint";
+import { assertLoraPackages } from "../../../runtime/anvil-runs/lora-packages";
 import { TrainingError } from "../../../runtime/anvil-runs/training-error";
 import type { TerminalAgentStore } from "../../../terminal-agents/store";
 import { machineOnlyProcedure, router } from "../../index";
@@ -76,24 +78,6 @@ function assertTarget(
 		});
 }
 
-async function tinyTextCheckpoint(runs: AnvilRuns, id: string | undefined) {
-	if (!id) return undefined;
-	if (runs.find(id)?.status !== "succeeded")
-		throw new TRPCError({
-			code: "NOT_FOUND",
-			message: "The completed training run is unavailable.",
-		});
-	try {
-		const { path } = await runs.artifacts(id);
-		return await readTinyTextCheckpoint(path);
-	} catch {
-		throw new TRPCError({
-			code: "PRECONDITION_FAILED",
-			message: "This run does not have a compatible tiny text checkpoint.",
-		});
-	}
-}
-
 export const anvilRunsRouter = router({
 	models: localRun
 		.input(hubSearchInput)
@@ -101,6 +85,22 @@ export const anvilRunsRouter = router({
 	datasets: localRun
 		.input(hubSearchInput)
 		.query(({ input }) => searchHub("datasets", input)),
+	datasetPreview: localRun
+		.input(z.object({ id: hubRepoId }))
+		.query(({ input }) => previewDataset(input.id)),
+	modelSize: localRun
+		.input(z.object({ id: hubRepoId }))
+		.query(async ({ input }) => ({ bytes: await readDownloadSize(input.id) })),
+	removeModel: localRun
+		.input(z.object({ id: hubRepoId }))
+		.mutation(async ({ ctx, input }) => {
+			if (!(await ctx.anvilRuns.modelDownloads.remove(input.id)))
+				throw new TRPCError({
+					code: "CONFLICT",
+					message: "This model is downloading. Cancel the download first.",
+				});
+			return ctx.anvilRuns.modelDownloads.list();
+		}),
 	modelDownloads: localRun.query(({ ctx }) =>
 		ctx.anvilRuns.modelDownloads.list(),
 	),
@@ -168,25 +168,12 @@ export const anvilRunsRouter = router({
 						"A training run is active on this host. Wait for it to finish before generating text.",
 				});
 			}
-			const checkpoint = await tinyTextCheckpoint(
-				ctx.anvilRuns,
-				input.checkpointRunId,
+			const result = await ctx.anvilRuns.playground.generate(
+				input,
+				await ctx.anvilRuns.modelSource(input),
+				signal,
+				ctx.anvilRuns.pythonPath() ?? undefined,
 			);
-			let result: Awaited<ReturnType<typeof ctx.anvilRuns.playground.generate>>;
-			try {
-				result = await ctx.anvilRuns.playground.generate(
-					input,
-					signal,
-					ctx.anvilRuns.pythonPath() ?? undefined,
-					checkpoint,
-				);
-			} catch {
-				throw new TRPCError({
-					code: "PRECONDITION_FAILED",
-					message:
-						"Could not load or run this model. Download a compatible Safetensors text model, and check that Python 3, PyTorch, and Transformers are installed.",
-				});
-			}
 			if (!result)
 				throw new TRPCError({
 					code: "CONFLICT",
@@ -210,12 +197,17 @@ export const anvilRunsRouter = router({
 				undefined,
 				evaluationSpec(
 					input,
+					await ctx.anvilRuns.modelSource(input),
 					ctx.anvilRuns.pythonPath() ?? undefined,
-					await tinyTextCheckpoint(ctx.anvilRuns, input.checkpointRunId),
 				),
 				{
 					id: input.id,
-					configuration: { recipe: "evaluation", model: input.model },
+					configuration: {
+						recipe: "evaluation",
+						model: input.checkpoint
+							? `${ctx.anvilRuns.find(input.checkpointRunId ?? "")?.spec.name} / ${input.checkpoint}`
+							: input.model,
+					},
 				},
 			);
 		}),
@@ -245,7 +237,34 @@ export const anvilRunsRouter = router({
 		queue: ctx.anvilRuns.queue(),
 		limits: ctx.anvilRuns.limits(),
 	})),
-	list: localRun.query(({ ctx }) => ctx.anvilRuns.listWithMetrics()),
+	storage: localRun.query(async ({ ctx }) => {
+		const [runs, models] = await Promise.all([
+			ctx.anvilRuns.storage(),
+			ctx.anvilRuns.modelDownloads.list(),
+		]);
+		return {
+			...runs,
+			modelsBytes: models.reduce(
+				(sum, { sizeBytes }) => sum + (sizeBytes ?? 0),
+				0,
+			),
+		};
+	}),
+	list: localRun
+		.input(z.object({ limit: z.number().int().min(1).max(5000) }).optional())
+		.query(({ ctx, input }) => ctx.anvilRuns.listWithMetrics(input?.limit)),
+	checkpoints: localRun.query(({ ctx }) => ctx.anvilRuns.openCheckpoints()),
+	answers: localRun
+		.input(runId)
+		.query(({ ctx, input }) => ctx.anvilRuns.answers(input.id)),
+	remove: localRun
+		.input(runId)
+		.mutation(({ ctx, input }) => ctx.anvilRuns.remove(input.id)),
+	removeCheckpoint: localRun
+		.input(runId.extend({ name: z.string().min(1).max(255) }))
+		.mutation(({ ctx, input }) =>
+			ctx.anvilRuns.removeCheckpoint(input.id, input.name),
+		),
 	get: localRun.input(runId).query(async ({ ctx, input }) => {
 		const run = ctx.anvilRuns.find(input.id);
 		if (!run)
@@ -370,6 +389,7 @@ export const anvilRunsRouter = router({
 					message: "The project is unavailable on this host.",
 				});
 			}
+			const interpreter = ctx.anvilRuns.pythonPath() ?? undefined;
 			if (
 				input.run.recipe === "linear-regression" &&
 				!(await ctx.anvilRuns.compute()).python
@@ -379,10 +399,15 @@ export const anvilRunsRouter = router({
 					message: "The built-in recipe requires Python 3.",
 				});
 			}
+			if (input.run.recipe === "lora") {
+				await assertLoraPackages(interpreter);
+				if ((await ctx.anvilRuns.compute()).gpus.length > 0)
+					input.run.gpuCount = 1;
+			}
 			return ctx.anvilRuns.launch(
 				input.projectId,
 				undefined,
-				guidedRunSpec(input.run, ctx.anvilRuns.pythonPath() ?? undefined),
+				guidedRunSpec(input.run, interpreter),
 				{
 					id: input.id,
 					configuration:

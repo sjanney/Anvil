@@ -8,8 +8,8 @@ import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { useNavigate } from "@tanstack/react-router";
 import { useId, useState } from "react";
 import { useAnvilHost } from "renderer/lib/anvil-demo/useAnvilHost";
-import { useGpuLabel } from "../../hooks/useGpuLabel";
 import { AnvilDisclosure } from "renderer/routes/_authenticated/_dashboard/components/AnvilDisclosure";
+import { useGpuLabel } from "../../hooks/useGpuLabel";
 import { AnvilRunCard } from "../AnvilRunCard";
 
 export function AnvilRunProposalCard({

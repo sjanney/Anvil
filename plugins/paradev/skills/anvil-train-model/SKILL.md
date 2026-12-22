@@ -23,6 +23,12 @@ For "make this better" or any other goal that needs several runs, use the `anvil
 
 If the user only wants to see training work, run `anvil run starter`. It trains a tiny character model from scratch in one short CPU run, with only Python 3. It starts immediately. Add `--review` if the user wants to approve it first. Do not present this model as useful: it shows the workflow.
 
+## Fine-tune with the built-in recipe
+
+Anvil has a LoRA recipe for language models. It uses MLX on Apple chips, and PEFT on NVIDIA GPUs or the CPU, and it measures the validation loss before and after training. It fits when the data is a JSONL, CSV or Parquet file, or a Hugging Face dataset, with a prompt and an answer, messages, or text in each row.
+
+You cannot start this recipe yourself. Check the data, then tell the user to open **Runs → New run** and give the values for the model, dataset, steps, rank and learning rate. When the run ends, read it with `run_get`. You can repeat it with `run_again` and another seed. Write your own script if the user wants you to start the run, or if the task needs another method.
+
 ## Custom training
 
 1. **Learn the task.** Find the expected output, the data, the metric, and which direction is better. Ask only for what the project and the request do not tell you.
@@ -52,7 +58,8 @@ A launch starts without approval, so launch only what the user asked for. If the
 ```
 
 - `command` runs without a shell from the project folder. Pipes, `&&`, and `$VARS` do not work.
-- `gpuCount` takes any free GPUs. `gpuIds` takes specific ones, for example `[0]`. Use one of them, not both. Without them the run uses the CPU, also when the machine has a GPU.
+- `gpuCount` takes any free GPUs. `gpuIds` takes specific ones, for example `[0]`. Use one of them, not both. Without them the run uses the CPU, also when the machine has an NVIDIA GPU. A script can always use the GPU of a Mac, so leave both out there.
+- `limits.minFreeDiskGiB` lets a small run start with less free disk than the host's limit, which is 10 GiB. Set it to what the run writes, with some room.
 - List each local data file in `data`. Anvil then reports if the data changed between two runs.
 - Anvil hides nothing in a spec. Never put a token or password in it, in the log, or in a message.
 - Set `stopOnDivergence` to `false` in `limits` only if a rising loss is normal, for example in reinforcement learning.
@@ -80,6 +87,8 @@ Read `status`, `stopReason`, and the last log lines before you change anything. 
 | Training loss falls, validation loss rises | Overfitting | Keep the best checkpoint, not the last one |
 
 `interrupted` means that Anvil closed during the run. Resume it if it saved a checkpoint.
+
+A run that stays `queued` waits for the run before it, for a GPU, or for disk space. `compute_status` shows which one in `queue.waiting`.
 
 Change one thing for each retry, and say what you expect it to do. After two failures with the same cause, stop and show the user the evidence.
 

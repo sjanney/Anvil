@@ -1,4 +1,7 @@
 import { type ChildProcess, spawn } from "node:child_process";
+import { readdir, readFile, rm, stat } from "node:fs/promises";
+import { homedir } from "node:os";
+import { join } from "node:path";
 import { z } from "zod";
 
 const HUB = "https://huggingface.co";
@@ -105,6 +108,135 @@ export async function searchHub(
 	return found.slice(0, 24);
 }
 
+function hubCache() {
+	const { HF_HUB_CACHE, HF_HOME } = process.env;
+	return (
+		HF_HUB_CACHE ||
+		join(HF_HOME || join(homedir(), ".cache", "huggingface"), "hub")
+	);
+}
+
+function cacheFolder(id: string) {
+	return `models--${id.replaceAll("/", "--")}`;
+}
+
+/** Models with a complete set of weights. An interrupted download is not one. */
+export async function listCachedModels(cache = hubCache()) {
+	const names = await readdir(cache).catch(() => []);
+	const models = await Promise.all(
+		names
+			.filter((name) => name.startsWith("models--"))
+			.map(async (name) => {
+				try {
+					const root = join(cache, name);
+					const revision = (
+						await readFile(join(root, "refs", "main"), "utf8")
+					).trim();
+					if (!/^[a-f0-9]+$/.test(revision)) return null;
+					const snapshot = join(root, "snapshots", revision);
+					const files = await readdir(snapshot);
+					const weights = files.filter((file) => file.endsWith(".safetensors"));
+					if (weights.length === 0) return null;
+					const [config, sizes] = await Promise.all([
+						readFile(join(snapshot, "config.json"), "utf8"),
+						// Links into the cache, so a missing file rejects.
+						Promise.all(files.map((file) => stat(join(snapshot, file)))),
+					]);
+					const shards = weights
+						.map((file) => /-of-(\d+)\.safetensors$/.exec(file)?.[1])
+						.find(Boolean);
+					if (shards && weights.length < Number(shards)) return null;
+					const { architectures } = z
+						.object({ architectures: z.array(z.string()).nullish() })
+						.parse(JSON.parse(config));
+					return {
+						id: name.slice("models--".length).replaceAll("--", "/"),
+						status: "downloaded" as const,
+						sizeBytes: sizes.reduce((sum, { size }) => sum + size, 0),
+						textGeneration: !!architectures?.some((architecture) =>
+							/ForCausalLM$|LMHeadModel$|ForConditionalGeneration$/.test(
+								architecture,
+							),
+						),
+					};
+				} catch {
+					return null;
+				}
+			}),
+	);
+	return models.filter((model) => model !== null);
+}
+
+/** The bytes that a download of this model takes. */
+export async function readDownloadSize(id: string) {
+	const url = new URL(`/api/models/${id}`, HUB);
+	url.searchParams.set("blobs", "true");
+	const result = await fetch(url, { signal: AbortSignal.timeout(8000) });
+	if (!result.ok)
+		throw new Error(`Hugging Face returned HTTP ${result.status}.`);
+	const { siblings } = z
+		.object({
+			siblings: z.array(
+				z.object({ rfilename: z.string(), size: z.number().nullish() }),
+			),
+		})
+		.parse(await result.json());
+	return siblings
+		.filter(({ rfilename }) => !isUnusedFile(rfilename))
+		.reduce((sum, { size }) => sum + (size ?? 0), 0);
+}
+
+function isUnusedFile(file: string) {
+	return UNUSED_FILES.some((pattern) =>
+		pattern.startsWith("*")
+			? file.endsWith(pattern.slice(1))
+			: file.startsWith(pattern.slice(0, -1)),
+	);
+}
+
+const datasetPreview = z.object({
+	features: z.array(z.object({ name: z.string() })),
+	rows: z.array(z.object({ row: z.record(z.string(), z.unknown()) })),
+});
+const datasetSplits = z.object({
+	splits: z.array(z.object({ config: z.string(), split: z.string() })),
+});
+
+/** The first rows, from the same viewer that the dataset page on Hugging Face uses. */
+export async function previewDataset(id: string) {
+	const read = async (path: string, query: Record<string, string>) => {
+		const url = new URL(path, "https://datasets-server.huggingface.co");
+		for (const [name, value] of Object.entries(query))
+			url.searchParams.set(name, value);
+		const result = await fetch(url, { signal: AbortSignal.timeout(10_000) });
+		if (!result.ok)
+			throw new Error("Hugging Face has no preview for this dataset.");
+		return result.json();
+	};
+	const { splits } = datasetSplits.parse(
+		await read("/splits", { dataset: id }),
+	);
+	const chosen = splits.find(({ split }) => split === "train") ?? splits[0];
+	if (!chosen) throw new Error("Hugging Face has no preview for this dataset.");
+	const { features, rows } = datasetPreview.parse(
+		await read("/first-rows", { dataset: id, ...chosen }),
+	);
+	const cell = (value: unknown) =>
+		(typeof value === "string" ? value : (JSON.stringify(value) ?? "")).slice(
+			0,
+			400,
+		);
+	const columns = features.map(({ name }) => name).slice(0, 8);
+	return {
+		config: chosen.config,
+		split: chosen.split,
+		columns,
+		rows: rows
+			.slice(0, 5)
+			.map(({ row }) => columns.map((column) => cell(row[column]))),
+	};
+}
+
 type DownloadState =
 	| "downloading"
 	| "downloaded"
@@ -112,6 +244,21 @@ type DownloadState =
 	| "unavailable"
 	| "access-required"
 	| "canceled";
+
+// Copies of the weights for other tools. PyTorch and MLX read the Safetensors files.
+const UNUSED_FILES = [
+	"*.bin",
+	"*.gguf",
+	"*.h5",
+	"*.msgpack",
+	"*.onnx",
+	"*.onnx_data",
+	"*.pt",
+	"*.pth",
+	"*.tflite",
+	"onnx/*",
+	"original/*",
+];
 
 const downloadScript = `
 import sys
@@ -123,7 +270,7 @@ except ImportError:
     sys.exit(10)
 
 try:
-    snapshot_download(repo_id=sys.argv[1], endpoint="https://huggingface.co")
+    snapshot_download(repo_id=sys.argv[1], endpoint="https://huggingface.co", ignore_patterns=sys.argv[2:])
 except (GatedRepoError, RepositoryNotFoundError):
     sys.exit(11)
 except Exception:
@@ -136,8 +283,33 @@ export class HubDownloads {
 		| { id: string; child: ChildProcess; canceled: boolean }
 		| undefined;
 
-	list() {
-		return Array.from(this.states, ([id, status]) => ({ id, status }));
+	constructor(private readonly cache?: string) {}
+
+	/** This session's downloads, then every other model that the machine already has. */
+	async list() {
+		const cached = await listCachedModels(this.cache);
+		const known = new Map(cached.map((model) => [model.id, model]));
+		return [
+			...Array.from(this.states, ([id, status]) => ({
+				sizeBytes: null,
+				textGeneration: false,
+				...known.get(id),
+				id,
+				status:
+					status !== "downloading" && known.has(id) ? "downloaded" : status,
+			})),
+			...cached.filter(({ id }) => !this.states.has(id)),
+		];
+	}
+
+	async remove(id: string) {
+		if (this.active?.id === id) return false;
+		await rm(join(this.cache ?? hubCache(), cacheFolder(id)), {
+			recursive: true,
+			force: true,
+		});
+		this.states.delete(id);
+		return true;
 	}
 
 	start(id: string, interpreter = "python3") {
@@ -147,10 +319,14 @@ export class HubDownloads {
 			if (oldest) this.states.delete(oldest);
 		}
 		this.states.set(id, "downloading");
-		const child = spawn(interpreter, ["-c", downloadScript, id], {
-			env: { ...process.env, HF_HUB_DISABLE_PROGRESS_BARS: "1" },
-			stdio: "ignore",
-		});
+		const child = spawn(
+			interpreter,
+			["-c", downloadScript, id, ...UNUSED_FILES],
+			{
+				env: { ...process.env, HF_HUB_DISABLE_PROGRESS_BARS: "1" },
+				stdio: "ignore",
+			},
+		);
 		const job = { id, child, canceled: false };
 		this.active = job;
 		let spawnFailed = false;

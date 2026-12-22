@@ -1,6 +1,7 @@
 import { Trans, useLingui } from "@lingui/react/macro";
 import { errorMessage } from "@superset/i18n/errors";
 import { Button } from "@superset/ui/button";
+import { Checkbox } from "@superset/ui/checkbox";
 import { Input } from "@superset/ui/input";
 import { Label } from "@superset/ui/label";
 import {
@@ -10,31 +11,37 @@ import {
 	SelectTrigger,
 	SelectValue,
 } from "@superset/ui/select";
-import { Textarea } from "@superset/ui/textarea";
-import { useMutation } from "@tanstack/react-query";
-import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
+import { useMutation, useQueryClient } from "@tanstack/react-query";
+import { createFileRoute, useNavigate } from "@tanstack/react-router";
 import { type FormEvent, useState } from "react";
 import { useAnvilHost } from "renderer/lib/anvil-demo/useAnvilHost";
-import { AnvilRunStatusBadge } from "../../components/AnvilRunStatusBadge";
 import { AnvilSectionIntro } from "../../components/AnvilSectionIntro";
-import { DownloadedModelOptions } from "../components/DownloadedModelOptions";
-import { TrainingNavigation } from "../components/TrainingNavigation";
+import { ModelPicker } from "../components/ModelPicker";
+import { TestNavigation } from "../components/TestNavigation";
 import { TrainingWorkspace } from "../components/TrainingWorkspace";
+import { type TestModel, useTestModels } from "../hooks/useTestModels";
 import { useTrainingRuns } from "../hooks/useTrainingRuns";
+import type { EvalExample } from "../utils/parseExamples";
+import { EvalHistory } from "./components/EvalHistory";
+import { ExampleEditor, type LoadedExamples } from "./components/ExampleEditor";
 
 export const Route = createFileRoute(
 	"/_authenticated/_dashboard/training/evals/",
 )({
 	validateSearch: (
 		search: Record<string, unknown>,
-	): { model: string; checkpointRunId?: string; projectId?: string } => ({
-		model: typeof search.model === "string" ? search.model : "",
+	): {
+		model?: string;
+		run?: string;
+		checkpoint?: string;
+		projectId?: string;
+	} => ({
+		model: typeof search.model === "string" ? search.model : undefined,
+		run: typeof search.run === "string" ? search.run : undefined,
+		checkpoint:
+			typeof search.checkpoint === "string" ? search.checkpoint : undefined,
 		projectId:
 			typeof search.projectId === "string" ? search.projectId : undefined,
-		checkpointRunId:
-			typeof search.checkpointRunId === "string"
-				? search.checkpointRunId
-				: undefined,
 	}),
 	component: TrainingEvalsPage,
 });
@@ -42,36 +49,61 @@ export const Route = createFileRoute(
 function TrainingEvalsPage() {
 	const { t } = useLingui();
 	const navigate = useNavigate();
-	const {
-		model,
-		checkpointRunId,
-		projectId: sourceProjectId,
-	} = Route.useSearch();
-	const { client } = useAnvilHost();
+	const cache = useQueryClient();
+	const search = Route.useSearch();
+	const { activeHostUrl, client } = useAnvilHost();
 	const { projects, runs } = useTrainingRuns();
-	const [examples, setExamples] = useState(["first"]);
+	const { models, initial, baseOf } = useTestModels(search);
+	const [chosen, setChosen] = useState<TestModel>();
+	const [rows, setRows] = useState(["first"]);
+	const [loaded, setLoaded] = useState<LoadedExamples | null>(null);
+	const [withBase, setWithBase] = useState(true);
 	const [projectId, setProjectId] = useState("");
+	const model = chosen ?? initial;
+	const base = baseOf(model);
 	const selectedProject =
-		projects.find(({ id }) => id === projectId)?.id ??
-		projects.find(({ id }) => id === sourceProjectId)?.id ??
-		projects[0]?.id;
+		[projectId, search.projectId, runs[0]?.projectId].find((id) =>
+			projects.some((project) => project.id === id),
+		) ?? projects[0]?.id;
 	const evaluate = useMutation({
-		mutationFn: async (input: {
+		mutationFn: async ({
+			projectId,
+			scoring,
+			examples,
+			targets,
+		}: {
 			projectId: string;
-			model: string;
-			name: string;
-			examples: { prompt: string; expected: string }[];
+			scoring: "exact" | "contains";
+			examples: EvalExample[];
+			targets: { model: TestModel; name: string }[];
 		}) => {
 			if (!client) throw new Error(t`The host service is not running`);
-			return client.anvilRuns.evaluate.mutate({
-				id: crypto.randomUUID(),
-				checkpointRunId,
-				...input,
-			});
+			const started = [];
+			for (const target of targets)
+				started.push(
+					await client.anvilRuns.evaluate.mutate({
+						id: crypto.randomUUID(),
+						projectId,
+						name: target.name,
+						scoring,
+						examples,
+						...target.model.input,
+					}),
+				);
+			return started;
 		},
-		onSuccess: (run) => {
-			if (run)
-				void navigate({ to: "/training/$runId", params: { runId: run.id } });
+		onSuccess: (started) => {
+			void cache.invalidateQueries({
+				queryKey: ["anvil-training", activeHostUrl],
+			});
+			const ids = started.flatMap((run) => (run ? [run.id] : []));
+			if (ids.length === 1 && ids[0])
+				void navigate({ to: "/training/$runId", params: { runId: ids[0] } });
+			else if (ids.length > 1)
+				void navigate({
+					to: "/training/compare",
+					search: { runs: ids.join(",") },
+				});
 		},
 	});
 	const evals = runs
@@ -80,42 +112,59 @@ function TrainingEvalsPage() {
 
 	function submit(event: FormEvent<HTMLFormElement>) {
 		event.preventDefault();
-		if (!selectedProject || evaluate.isPending) return;
+		if (!selectedProject || !model || evaluate.isPending) return;
 		const form = new FormData(event.currentTarget);
-		const input = examples.map((id) => ({
-			prompt: String(form.get(`prompt-${id}`) ?? "").trim(),
-			expected: String(form.get(`expected-${id}`) ?? "").trim(),
-		}));
-		if (input.some(({ prompt, expected }) => !prompt || !expected)) return;
+		const examples =
+			loaded?.examples ??
+			rows
+				.map((id) => ({
+					prompt: String(form.get(`prompt-${id}`) ?? "").trim(),
+					expected: String(form.get(`expected-${id}`) ?? "").trim(),
+				}))
+				.filter(({ prompt, expected }) => prompt && expected);
+		if (!examples.length) return;
+		const name = String(form.get("name") ?? "").trim();
 		evaluate.mutate({
 			projectId: selectedProject,
-			name: String(form.get("name") ?? ""),
-			model: String(form.get("model") ?? "").trim(),
-			examples: input,
+			scoring: form.get("scoring") === "contains" ? "contains" : "exact",
+			examples,
+			targets: [
+				{ model, name },
+				...(base && withBase
+					? [{ model: base, name: t`${name} (base model)` }]
+					: []),
+			],
 		});
 	}
 
 	return (
-		<TrainingWorkspace tabs={<TrainingNavigation />}>
+		<TrainingWorkspace tabs={<TestNavigation />}>
 			<AnvilSectionIntro
 				title={<Trans>Evals</Trans>}
 				description={
 					<Trans>
-						Score a downloaded model on your own examples. Each eval runs as a
-						training run.
+						Score a model on your own examples. Use examples that the model did
+						not see in training.
 					</Trans>
 				}
 			/>
 			<div className="grid items-start gap-4 @min-[830px]:grid-cols-[minmax(0,2fr)_minmax(14rem,1fr)]">
 				<form
 					onSubmit={submit}
-					className="space-y-4 rounded-xl border border-border bg-card p-4"
+					className="@container space-y-5 rounded-xl border border-border bg-card p-4"
 				>
-					<h2 className="font-medium text-lg">
-						<Trans>New eval</Trans>
-					</h2>
-					<DownloadedModelOptions id="eval-downloaded-models" />
-					<div className="grid gap-3 @min-[530px]:grid-cols-3">
+					<div className="grid gap-4 @min-[530px]:grid-cols-2">
+						<div className="min-w-0 space-y-2">
+							<Label htmlFor="eval-model">
+								<Trans>Model</Trans>
+							</Label>
+							<ModelPicker
+								id="eval-model"
+								models={models}
+								value={model}
+								onSelect={setChosen}
+							/>
+						</div>
 						<div className="space-y-2">
 							<Label htmlFor="eval-name">
 								<Trans>Name</Trans>
@@ -123,30 +172,33 @@ function TrainingEvalsPage() {
 							<Input
 								id="eval-name"
 								name="name"
-								maxLength={120}
+								maxLength={100}
 								required
-								placeholder={t`For example Support answers`}
+								key={model?.key}
+								defaultValue={
+									model
+										? t`Eval of ${model.name.split("/").at(-1)}`.slice(0, 100)
+										: ""
+								}
 							/>
 						</div>
 						<div className="space-y-2">
-							<Label htmlFor="eval-model">
-								{checkpointRunId ? (
-									<Trans>Checkpoint</Trans>
-								) : (
-									<Trans>Model</Trans>
-								)}
+							<Label htmlFor="eval-scoring">
+								<Trans>An answer is correct when it</Trans>
 							</Label>
-							<Input
-								id="eval-model"
-								name="model"
-								list="eval-downloaded-models"
-								defaultValue={model}
-								readOnly={!!checkpointRunId}
-								key={model}
-								maxLength={192}
-								required
-								placeholder={t`For example Qwen/Qwen3-0.6B`}
-							/>
+							<Select name="scoring" defaultValue="exact">
+								<SelectTrigger id="eval-scoring" className="w-full">
+									<SelectValue />
+								</SelectTrigger>
+								<SelectContent>
+									<SelectItem value="exact">
+										<Trans>Is exactly the expected answer</Trans>
+									</SelectItem>
+									<SelectItem value="contains">
+										<Trans>Contains the expected answer</Trans>
+									</SelectItem>
+								</SelectContent>
+							</Select>
 						</div>
 						<div className="space-y-2">
 							<Label htmlFor="eval-project">
@@ -169,107 +221,41 @@ function TrainingEvalsPage() {
 							</Select>
 						</div>
 					</div>
-					{examples.map((id) => (
-						<div
-							key={id}
-							className="grid items-end gap-3 rounded-lg bg-muted/30 p-3 sm:grid-cols-[1fr_1fr_auto]"
-						>
-							<div className="space-y-2">
-								<Label htmlFor={`eval-prompt-${id}`}>
-									<Trans>Prompt</Trans>
-								</Label>
-								<Textarea
-									id={`eval-prompt-${id}`}
-									name={`prompt-${id}`}
-									rows={2}
-									required
-									maxLength={1024}
-								/>
-							</div>
-							<div className="space-y-2">
-								<Label htmlFor={`eval-expected-${id}`}>
-									<Trans>Expected answer</Trans>
-								</Label>
-								<Textarea
-									id={`eval-expected-${id}`}
-									name={`expected-${id}`}
-									rows={2}
-									required
-									maxLength={1024}
-								/>
-							</div>
-							<Button
-								type="button"
-								variant="ghost"
-								size="sm"
-								disabled={examples.length === 1}
-								onClick={() =>
-									setExamples((rows) => rows.filter((row) => row !== id))
-								}
-							>
-								<Trans>Remove</Trans>
-							</Button>
-						</div>
-					))}
+					<ExampleEditor
+						rows={rows}
+						onRowsChange={setRows}
+						loaded={loaded}
+						onLoad={setLoaded}
+					/>
 					{evaluate.error && (
 						<p role="alert" className="text-destructive text-sm">
 							{errorMessage(evaluate.error)}
 						</p>
 					)}
-					<div className="flex flex-wrap justify-between gap-2">
-						<Button
-							type="button"
-							variant="outline"
-							disabled={examples.length >= 16}
-							onClick={() =>
-								setExamples((rows) => [...rows, crypto.randomUUID()])
-							}
-						>
-							<Trans>Add example</Trans>
-						</Button>
+					<div className="flex flex-wrap items-center justify-between gap-3">
+						{base ? (
+							<Label className="flex items-center gap-2 font-normal text-sm">
+								<Checkbox
+									checked={withBase}
+									onCheckedChange={(checked) => setWithBase(checked === true)}
+								/>
+								<Trans>Also score {base.name}</Trans>
+							</Label>
+						) : (
+							<span />
+						)}
 						<Button
 							type="submit"
-							disabled={!client || !selectedProject || evaluate.isPending}
+							size="sm"
+							disabled={
+								!client || !model || !selectedProject || evaluate.isPending
+							}
 						>
 							<Trans>Run eval</Trans>
 						</Button>
 					</div>
 				</form>
-				<section className="rounded-xl border border-border bg-card">
-					<h2 className="px-4 py-3 font-medium">
-						<Trans>Recent evals</Trans>
-					</h2>
-					{evals.length ? (
-						<ul className="divide-y divide-border border-t border-border">
-							{evals.map((run) => (
-								<li key={run.id}>
-									<Link
-										to="/training/$runId"
-										params={{ runId: run.id }}
-										className="flex items-center justify-between gap-2 px-4 py-3 text-sm hover:bg-muted/30"
-									>
-										<span className="min-w-0">
-											<span className="block truncate font-medium">
-												{run.spec.name}
-											</span>
-											<span className="block truncate text-muted-foreground text-xs">
-												{run.configuration?.model}
-											</span>
-										</span>
-										<AnvilRunStatusBadge
-											status={run.status}
-											className="shrink-0"
-										/>
-									</Link>
-								</li>
-							))}
-						</ul>
-					) : (
-						<p className="border-border border-t p-4 text-muted-foreground text-sm">
-							<Trans>No runs yet</Trans>
-						</p>
-					)}
-				</section>
+				<EvalHistory runs={evals} />
 			</div>
 		</TrainingWorkspace>
 	);

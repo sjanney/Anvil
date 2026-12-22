@@ -6,6 +6,7 @@ import { AnvilRunDelta } from "../../../components/AnvilRunDelta";
 import type { TrainingRunRow } from "../../../training/components/TrainingRunsView/types";
 import {
 	headlineMetric,
+	metricFormat,
 	metricLabel,
 	previousBest,
 } from "../../../training/utils/runMetrics";
@@ -77,9 +78,10 @@ export function HomeResults({
 										/>
 										<span className="w-28 shrink-0 text-right">
 											<span className="block font-medium text-sm tabular-nums">
-												{formatNumber(metric.value, {
-													maximumSignificantDigits: 4,
-												})}
+												{formatNumber(
+													metric.value,
+													metricFormat(metric.key, metric.value),
+												)}
 											</span>
 											<span
 												className="block truncate text-muted-foreground text-xs"

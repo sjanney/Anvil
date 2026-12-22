@@ -1,10 +1,23 @@
 import { z } from "zod";
-import { runSpecSchema } from "./run-spec";
+import { loraRecipe } from "./lora-recipe";
+import { runSpecSchema, SMALL_RUN_DISK_GIB } from "./run-spec";
 
 export const guidedRunSchema = z.discriminatedUnion("recipe", [
 	z.object({
 		recipe: z.literal("linear-regression"),
 		name: runSpecSchema.shape.name,
+	}),
+	z.object({
+		recipe: z.literal("lora"),
+		name: runSpecSchema.shape.name,
+		model: z.string().trim().min(1).max(512),
+		dataset: z.string().trim().min(1).max(512),
+		steps: z.number().int().min(1).max(100_000).default(200),
+		examples: z.number().int().min(4).max(1_000_000).default(1000),
+		rank: z.number().int().min(1).max(256).default(16),
+		learningRate: z.number().positive().max(1).default(0.0002),
+		seed: runSpecSchema.shape.seed,
+		gpuCount: z.literal(1).optional(),
 	}),
 	z.object({
 		recipe: z.literal("project-script"),
@@ -47,6 +60,13 @@ loss = sum((weight * x + bias - (2 * x + 1)) ** 2 for x in validation)
 (output / "metrics.json").write_text(json.dumps({"validation_loss": loss / len(validation)}))
 `.trim();
 
+const LORA_DISK_GIB = 2;
+
+/** A path in the project. Anything else names a dataset on Hugging Face. */
+export function isDatasetFile(dataset: string) {
+	return /\.(jsonl?|csv|parquet)$/i.test(dataset);
+}
+
 export function guidedRunSpec(input: GuidedRun, interpreter = "python3") {
 	if (input.recipe === "linear-regression") {
 		return runSpecSchema.parse({
@@ -54,6 +74,29 @@ export function guidedRunSpec(input: GuidedRun, interpreter = "python3") {
 			name: input.name,
 			command: interpreter,
 			args: ["-u", "-c", linearRegression],
+			limits: { minFreeDiskGiB: SMALL_RUN_DISK_GIB },
+		});
+	}
+	if (input.recipe === "lora") {
+		return runSpecSchema.parse({
+			version: 1,
+			name: input.name,
+			command: interpreter,
+			args: [
+				"-u",
+				"-c",
+				loraRecipe,
+				`--model=${input.model}`,
+				`--dataset=${input.dataset}`,
+				`--steps=${input.steps}`,
+				`--examples=${input.examples}`,
+				`--rank=${input.rank}`,
+				`--learning-rate=${input.learningRate}`,
+			],
+			seed: input.seed ?? 0,
+			gpuCount: input.gpuCount,
+			data: isDatasetFile(input.dataset) ? [input.dataset] : undefined,
+			limits: { minFreeDiskGiB: LORA_DISK_GIB },
 		});
 	}
 

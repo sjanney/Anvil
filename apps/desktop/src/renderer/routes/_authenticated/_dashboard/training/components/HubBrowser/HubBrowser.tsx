@@ -12,13 +12,16 @@ import {
 } from "@superset/ui/select";
 import { Skeleton } from "@superset/ui/skeleton";
 import { cn } from "@superset/ui/utils";
-import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { Link } from "@tanstack/react-router";
 import { type ReactNode, useEffect, useState } from "react";
 import { LuSearch } from "react-icons/lu";
-import { useAnvilHost } from "renderer/lib/anvil-demo/useAnvilHost";
+import { useTrainingCompute } from "../../../hooks/useTrainingCompute";
 import { type HubTask, useHubCatalog } from "../../hooks/useHubCatalog";
+import { useModelDownloads } from "../../hooks/useModelDownloads";
+import { fitParameters } from "../../utils/fitParameters";
 import { MODEL_PROVIDERS, ModelProviders } from "../ModelProviders";
+import { CuratedDatasets } from "./components/CuratedDatasets";
+import { DatasetPreview } from "./components/DatasetPreview";
 import { HubRow } from "./components/HubRow";
 
 interface HubBrowserProps {
@@ -42,19 +45,28 @@ export function HubBrowser({
 }: HubBrowserProps) {
 	const { t } = useLingui();
 	const { formatNumber } = useFormat();
-	const { activeHostUrl, client } = useAnvilHost();
-	const cache = useQueryClient();
+	const { data: compute } = useTrainingCompute({ enabled: kind === "models" });
+	const fits = fitParameters(compute);
 	const [text, setText] = useState(initialQuery);
 	const [query, setQuery] = useState(initialQuery);
 	const [sort, setSort] = useState<"downloads" | "trendingScore">("downloads");
 	const [task, setTask] = useState<HubTask | "all">();
 	const [author, setAuthor] = useState(initialProvider);
-	const [maxParameters, setMaxParameters] = useState<number>();
+	const [size, setSize] = useState<string>();
+	const [previewed, setPreviewed] = useState<string | null>(null);
 	const provider = MODEL_PROVIDERS.find((entry) => entry.author === author);
 	const shownTask =
 		task ?? (provider?.search || query ? "all" : "text-generation");
 	const searchLabel = kind === "models" ? t`Search models` : t`Search`;
-	const downloadKey = ["anvil-model-downloads", activeHostUrl];
+	// A search or a provider asks for certain models, so nothing is left out.
+	const shownSize =
+		size ?? (fits !== null && !query && !provider ? "fits" : "any");
+	const maxParameters =
+		shownSize === "fits"
+			? (fits ?? undefined)
+			: shownSize === "any"
+				? undefined
+				: Number(shownSize);
 
 	useEffect(() => {
 		const timer = setTimeout(() => setQuery(text.trim()), 250);
@@ -69,32 +81,9 @@ export function HubBrowser({
 		author: provider?.author,
 		maxParameters,
 	});
-	const downloads = useQuery({
-		queryKey: downloadKey,
-		queryFn: () => client?.anvilRuns.modelDownloads.query() ?? [],
-		enabled: !!client && kind === "models",
-		refetchInterval: (entry) =>
-			entry.state.data?.some(({ status }) => status === "downloading")
-				? 1000
-				: false,
-		retry: false,
+	const { downloads, active, problem, download, cancel } = useModelDownloads({
+		enabled: kind === "models",
 	});
-	const download = useMutation({
-		mutationFn: async (id: string) => {
-			if (!client) throw new Error(t`The host service is not running`);
-			return client.anvilRuns.downloadModel.mutate({ id });
-		},
-		onSuccess: (data) => cache.setQueryData(downloadKey, data),
-	});
-	const cancel = useMutation({
-		mutationFn: async (id: string) => {
-			if (!client) throw new Error(t`The host service is not running`);
-			return client.anvilRuns.cancelModelDownload.mutate({ id });
-		},
-		onSuccess: (data) => cache.setQueryData(downloadKey, data),
-	});
-	const active = downloads.data?.find(({ status }) => status === "downloading");
-	const problem = download.error ?? cancel.error;
 
 	return (
 		<div className="@container min-w-0 space-y-4">
@@ -148,16 +137,16 @@ export function HubBrowser({
 					</Select>
 				)}
 				{kind === "models" && (
-					<Select
-						value={String(maxParameters ?? "any")}
-						onValueChange={(value) =>
-							setMaxParameters(value === "any" ? undefined : Number(value))
-						}
-					>
+					<Select value={shownSize} onValueChange={setSize}>
 						<SelectTrigger aria-label={t`Model size`}>
 							<SelectValue />
 						</SelectTrigger>
 						<SelectContent>
+							{fits !== null && (
+								<SelectItem value="fits">
+									<Trans>Fits this machine</Trans>
+								</SelectItem>
+							)}
 							<SelectItem value="any">
 								<Trans>Any size</Trans>
 							</SelectItem>
@@ -211,6 +200,13 @@ export function HubBrowser({
 					{errorMessage(problem)}
 				</p>
 			)}
+			{kind === "datasets" && !query && (
+				<CuratedDatasets
+					onPreview={setPreviewed}
+					onSelect={onSelect}
+					selectLabel={selectLabel}
+				/>
+			)}
 			{catalog.isPending ? (
 				<div aria-busy="true" className="space-y-2">
 					<span className="sr-only">
@@ -240,10 +236,12 @@ export function HubBrowser({
 				</p>
 			) : (
 				<div className="space-y-3">
-					{kind === "models" && !query && (
+					{!query && (
 						<h2 className="font-medium text-base">
 							{provider ? (
 								provider.name
+							) : kind === "datasets" ? (
+								<Trans>More on Hugging Face</Trans>
 							) : sort === "downloads" ? (
 								<Trans>Popular models</Trans>
 							) : (
@@ -262,14 +260,15 @@ export function HubBrowser({
 								key={entry.id}
 								kind={kind}
 								entry={entry}
-								status={
-									downloads.data?.find(({ id }) => id === entry.id)?.status
-								}
+								status={downloads.find(({ id }) => id === entry.id)?.status}
 								canDownload={!active && !download.isPending}
 								onDownload={
 									kind === "models"
 										? () => download.mutate(entry.id)
 										: undefined
+								}
+								onPreview={
+									kind === "datasets" ? () => setPreviewed(entry.id) : undefined
 								}
 								onSelect={onSelect && (() => onSelect(entry.id))}
 								selectLabel={selectLabel}
@@ -291,13 +290,20 @@ export function HubBrowser({
 					{kind === "models" && (
 						<p className="text-muted-foreground text-xs">
 							<Trans>
-								Size is the number of parameters. Memory is what the model needs
-								to load in 16-bit precision. Training needs more.
+								Size is the number of parameters. Memory to load is for the
+								weights in 16-bit precision. Training needs more, and Anvil
+								leaves room for it when it shows what fits this machine.
 							</Trans>
 						</p>
 					)}
 				</div>
 			)}
+			<DatasetPreview
+				id={previewed}
+				onClose={() => setPreviewed(null)}
+				onSelect={onSelect}
+				selectLabel={selectLabel}
+			/>
 		</div>
 	);
 }

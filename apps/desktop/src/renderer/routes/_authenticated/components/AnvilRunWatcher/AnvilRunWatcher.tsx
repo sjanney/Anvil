@@ -1,4 +1,5 @@
 import type { RunStatus } from "@anvil/core";
+import { plural } from "@lingui/core/macro";
 import { useLingui } from "@lingui/react/macro";
 import { useFormat } from "@superset/i18n/use-format";
 import { toast } from "@superset/ui/sonner";
@@ -8,6 +9,7 @@ import { useEffect, useRef } from "react";
 import { useAnvilHost } from "renderer/lib/anvil-demo/useAnvilHost";
 import { electronTrpc } from "renderer/lib/electron-trpc";
 import { electronTrpcClient } from "renderer/lib/trpc-client";
+import { RUNS_PAGE } from "renderer/routes/_authenticated/_dashboard/training/hooks/useTrainingRuns";
 import {
 	headlineMetric,
 	metricLabel,
@@ -30,7 +32,8 @@ export function AnvilRunWatcher() {
 	const { activeHostUrl, client } = useAnvilHost();
 	const { data: runs } = useQuery({
 		queryKey: ["anvil-training", activeHostUrl, "list"],
-		queryFn: () => client?.anvilRuns.list.query() ?? Promise.resolve([]),
+		queryFn: () =>
+			client?.anvilRuns.list.query({ limit: RUNS_PAGE }) ?? Promise.resolve([]),
 		enabled: !!client,
 		retry: false,
 		refetchInterval: (query) =>
@@ -47,14 +50,40 @@ export function AnvilRunWatcher() {
 		onData: (event) => {
 			if (
 				event.type === NOTIFICATION_EVENTS.OPEN_ROUTE &&
-				event.data?.path.startsWith("/training/")
+				event.data?.path.startsWith("/training")
 			)
 				void navigate({ href: event.data.path });
 		},
 	});
 
-	const announce = (run: WatchedRun) => {
-		const path = runPath(run.id);
+	const describe = (ended: WatchedRun[]) => {
+		const [run] = ended;
+		if (!run) return null;
+		if (ended.length > 1) {
+			const failed = ended.filter(({ status }) => status !== "succeeded");
+			return {
+				id: `anvil-runs:${run.id}`,
+				path: "/training",
+				failed: failed.length > 0,
+				title: t({
+					message: plural(ended.length, {
+						one: "# run ended",
+						other: "# runs ended",
+					}),
+				}),
+				lines: [
+					failed.length > 0
+						? t({
+								message: plural(failed.length, {
+									one: "# did not finish",
+									other: "# did not finish",
+								}),
+							})
+						: ended.map(({ spec }) => spec.name).join(", "),
+				],
+				action: t`Open runs`,
+			};
+		}
 		const metric = headlineMetric(run.metrics);
 		const failed = run.status !== "succeeded";
 		const title =
@@ -67,24 +96,37 @@ export function AnvilRunWatcher() {
 			!failed && metric
 				? `${metricLabel(metric.key)} ${formatNumber(metric.value, { maximumSignificantDigits: 4 })}`
 				: null;
+		return {
+			id: `anvil-run:${run.id}`,
+			path: runPath(run.id),
+			failed,
+			title,
+			lines: result ? [run.spec.name, result] : [run.spec.name],
+			action: t`Open run`,
+		};
+	};
+
+	const announce = (ended: WatchedRun[]) => {
+		const news = describe(ended);
+		if (!news) return;
 		if (document.hasFocus()) {
-			if (pathname.startsWith(path)) return;
-			const show = failed ? toast.error : toast.success;
-			show(title, {
-				description: result ? `${run.spec.name} · ${result}` : run.spec.name,
+			if (pathname.replace(/\/$/, "") === news.path) return;
+			const show = news.failed ? toast.error : toast.success;
+			show(news.title, {
+				description: news.lines.join(" · "),
 				action: {
-					label: t`Open run`,
-					onClick: () => void navigate({ href: path }),
+					label: news.action,
+					onClick: () => void navigate({ href: news.path }),
 				},
 			});
 			return;
 		}
 		void electronTrpcClient.notifications.showNative
 			.mutate({
-				id: `anvil-run:${run.id}`,
-				title,
-				body: result ? `${run.spec.name}\n${result}` : run.spec.name,
-				clickPath: path,
+				id: news.id,
+				title: news.title,
+				body: news.lines.join("\n"),
+				clickPath: news.path,
 			})
 			.catch((error: unknown) =>
 				console.warn("[AnvilRunWatcher] notification failed:", error),
@@ -97,8 +139,7 @@ export function AnvilRunWatcher() {
 		if (!runs) return;
 		const last = seen.current;
 		if (last?.host === activeHostUrl)
-			for (const run of runEvents(last.statuses, runs, last.since))
-				announceRef.current(run);
+			announceRef.current(runEvents(last.statuses, runs, last.since));
 		seen.current = {
 			host: activeHostUrl,
 			since: last?.host === activeHostUrl ? last.since : Date.now(),

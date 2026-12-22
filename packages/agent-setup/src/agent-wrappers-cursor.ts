@@ -88,7 +88,11 @@ function cursorHooksSpec(
 		),
 		cleanEntry: (entry) =>
 			entry.command?.includes(hookScriptPath) ||
-			isSupersetManagedHookCommand(entry.command, CURSOR_HOOK_SCRIPT_NAME)
+			isSupersetManagedHookCommand(
+				entry.command,
+				CURSOR_HOOK_SCRIPT_NAME,
+				hookScriptPath,
+			)
 				? null
 				: entry,
 		applyRootDefaults: (root) => {

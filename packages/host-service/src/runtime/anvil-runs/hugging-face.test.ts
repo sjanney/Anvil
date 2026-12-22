@@ -1,5 +1,8 @@
 import { expect, spyOn, test } from "bun:test";
-import { hubSearchInput, searchHub } from "./hugging-face";
+import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from "node:fs";
+import { tmpdir } from "node:os";
+import { join } from "node:path";
+import { hubSearchInput, listCachedModels, searchHub } from "./hugging-face";
 
 test("searches one provider by size and reads each model's size and license", async () => {
 	const fetched = spyOn(globalThis, "fetch").mockResolvedValue(
@@ -30,5 +33,36 @@ test("searches one provider by size and reads each model's size and license", as
 		]);
 	} finally {
 		fetched.mockRestore();
+	}
+});
+
+test("lists only the models whose weights are complete", async () => {
+	const cache = mkdtempSync(join(tmpdir(), "anvil-hub-"));
+	const add = (name: string, files: Record<string, string>) => {
+		const snapshot = join(cache, `models--${name}`, "snapshots", "abc");
+		mkdirSync(snapshot, { recursive: true });
+		mkdirSync(join(cache, `models--${name}`, "refs"));
+		writeFileSync(join(cache, `models--${name}`, "refs", "main"), "abc");
+		for (const [file, content] of Object.entries(files))
+			writeFileSync(join(snapshot, file), content);
+	};
+	const config = JSON.stringify({ architectures: ["LlamaForCausalLM"] });
+	try {
+		add("org--ready", { "config.json": config, "model.safetensors": "1234" });
+		add("org--empty", { "config.json": config });
+		add("org--partial", {
+			"config.json": config,
+			"model-00001-of-00002.safetensors": "1",
+		});
+		expect(await listCachedModels(cache)).toEqual([
+			{
+				id: "org/ready",
+				status: "downloaded",
+				sizeBytes: config.length + 4,
+				textGeneration: true,
+			},
+		]);
+	} finally {
+		rmSync(cache, { recursive: true, force: true });
 	}
 });

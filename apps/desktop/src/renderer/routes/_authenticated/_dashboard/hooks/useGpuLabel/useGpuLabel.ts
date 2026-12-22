@@ -1,6 +1,7 @@
 import type { RunSpec } from "@anvil/core";
 import { useLingui } from "@lingui/react/macro";
 import { useFormat } from "@superset/i18n/use-format";
+import { PLATFORM } from "renderer/hotkeys";
 
 /** The GPUs that a run got, or the ones it asks for until it starts. */
 export function useGpuLabel() {
@@ -24,6 +25,7 @@ export function useGpuLabel() {
 				message: `GPU × ${formatNumber(spec.gpuCount)}`,
 				context: "how many GPUs a training run uses",
 			});
-		return t`CPU`;
+		// A script on a Mac can use the processor or the Apple GPU. Anvil cannot tell which.
+		return PLATFORM === "mac" ? t`This Mac` : t`CPU`;
 	};
 }

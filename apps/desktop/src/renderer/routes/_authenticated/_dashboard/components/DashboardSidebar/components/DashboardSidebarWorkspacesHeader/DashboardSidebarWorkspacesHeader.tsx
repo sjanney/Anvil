@@ -16,7 +16,6 @@ import {
 	VscNewFolder,
 } from "react-icons/vsc";
 import { useOpenNewWorkspaceForLocalProject } from "renderer/hooks/useOpenNewWorkspace";
-import { useParadevShell } from "renderer/hooks/useParadevShell";
 import { useFolderFirstImport } from "renderer/routes/_authenticated/_dashboard/components/AddRepositoryModals/hooks/useFolderFirstImport";
 import type {
 	SidebarProjectHostFilter,
@@ -52,8 +51,7 @@ export function DashboardSidebarWorkspacesHeader({
 	onFilterQueryChange,
 }: DashboardSidebarWorkspacesHeaderProps) {
 	const { t } = useLingui();
-	const isParadevShell = useParadevShell();
-	const addLabel = isParadevShell ? t`Add repository` : t`Add project`;
+	const addLabel = t`Add project`;
 	const isSectionCollapsed = useSidebarSectionsCollapseStore(
 		(s) => s.collapsed.workspaces,
 	);
@@ -129,7 +127,7 @@ export function DashboardSidebarWorkspacesHeader({
 
 	return (
 		<DashboardSidebarSectionHeader
-			label={isParadevShell ? t`Repositories` : t`Projects`}
+			label={t`Projects`}
 			section="workspaces"
 			labelHidden={isFilterExpanded}
 		>

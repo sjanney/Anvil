@@ -5,8 +5,11 @@ import { useNavigate } from "@tanstack/react-router";
 import { type ReactNode, useState } from "react";
 import { useNow } from "renderer/hooks/useNow";
 import { AnvilDisclosure } from "renderer/routes/_authenticated/_dashboard/components/AnvilDisclosure";
+import { DiskLimitButton } from "renderer/routes/_authenticated/_dashboard/components/DiskLimitButton";
 import { useAnvilRun } from "renderer/routes/_authenticated/_dashboard/hooks/useAnvilRun";
+import { useRunWaits } from "renderer/routes/_authenticated/_dashboard/hooks/useRunWaits";
 import { useRunHistory } from "renderer/routes/_authenticated/_dashboard/training/hooks/useRunHistory";
+import { newestOpenCheckpoint } from "renderer/routes/_authenticated/_dashboard/training/utils/newestOpenCheckpoint";
 import { previousBest } from "renderer/routes/_authenticated/_dashboard/training/utils/runMetrics";
 import {
 	fixRunPrompt,
@@ -14,7 +17,6 @@ import {
 } from "renderer/routes/_authenticated/_dashboard/training/utils/runPrompts";
 import { AnvilRunCardView } from "./components/AnvilRunCardView";
 import { AnvilRunRowView } from "./components/AnvilRunRowView";
-import { useNeededDiskSpace } from "./hooks/useNeededDiskSpace";
 
 const CLOCK_TICK_MS = 1000;
 
@@ -39,7 +41,7 @@ export function AnvilRunCard({
 		run?.status === "queued" ||
 		run?.status === "running" ||
 		run?.status === "canceling";
-	const neededDiskSpace = useNeededDiskSpace(run?.status === "queued");
+	const waits = useRunWaits(run?.status === "queued");
 	const now = useNow(CLOCK_TICK_MS, active);
 	if (active && !expanded) setExpanded(true);
 	const commandDetails = command ? (
@@ -52,6 +54,7 @@ export function AnvilRunCard({
 	) : null;
 	if (!run) return commandDetails;
 	const { metrics, checkpoints } = run.artifacts;
+	const newest = newestOpenCheckpoint(run.progress?.checkpoints);
 	const best = previousBest({ ...run, metrics }, history);
 	if (!expanded)
 		return (
@@ -84,18 +87,19 @@ export function AnvilRunCard({
 							wantsGpu(spec) === wantsGpu(run.spec),
 					)?.spec.name
 				}
-				neededDiskSpace={neededDiskSpace}
+				wait={waits.get(runId)}
+				waitAction={<DiskLimitButton />}
 				now={now.getTime()}
 				onCancel={() => {
 					if (!cancel.isPending) cancel.mutate();
 				}}
 				onOpen={() => navigate({ to: "/training/$runId", params: { runId } })}
 				onTry={
-					run.status === "succeeded" && checkpoints.includes("bigram.json")
+					newest && !active
 						? () =>
 								navigate({
 									to: "/training/playground",
-									search: { model: "anvil/tiny-text", checkpointRunId: runId },
+									search: { run: runId, checkpoint: newest.name },
 								})
 						: undefined
 				}

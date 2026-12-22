@@ -1,14 +1,17 @@
 import { useFormat } from "@superset/i18n/use-format";
 import { animate, useReducedMotion } from "framer-motion";
 import { useLayoutEffect, useRef } from "react";
+import { metricFormat } from "../../training/utils/runMetrics";
 
 const COUNT_SECONDS = 0.6;
 
 /** A result that counts to its next value. The first value shows at once. */
 export function AnvilMetricNumber({
+	metric,
 	value,
 	className,
 }: {
+	metric: string;
 	value: number;
 	className?: string;
 }) {
@@ -26,7 +29,7 @@ export function AnvilMetricNumber({
 		}
 		const show = (next: number) => {
 			shown.current = next;
-			element.textContent = formatNumber(next, { maximumSignificantDigits: 4 });
+			element.textContent = formatNumber(next, metricFormat(metric, next));
 		};
 		show(shown.current);
 		const count = animate(shown.current, value, {
@@ -36,11 +39,11 @@ export function AnvilMetricNumber({
 			onComplete: () => show(value),
 		});
 		return () => count.stop();
-	}, [value, reducedMotion, formatNumber]);
+	}, [metric, value, reducedMotion, formatNumber]);
 
 	return (
 		<span ref={ref} className={className}>
-			{formatNumber(value, { maximumSignificantDigits: 4 })}
+			{formatNumber(value, metricFormat(metric, value))}
 		</span>
 	);
 }

@@ -119,7 +119,7 @@ export class AnvilExperiments {
 				runs.map(({ row, metrics }) => ({
 					id: row.id,
 					spec: row.spec,
-					code: row.provenance?.tree ?? null,
+					code: row.provenance?.code ?? row.provenance?.tree ?? null,
 					status: row.status,
 					metrics,
 				})),

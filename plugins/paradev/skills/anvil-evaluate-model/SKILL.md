@@ -39,10 +39,10 @@ For a language model, also test empty input, very long input, and a request outs
 ## Tools in Anvil
 
 - **Playground** compares one or two models on the same prompt. Use it to find problems, not to prove quality.
-- **Evals** scores exact matches on up to 16 examples. Use it as a smoke check.
-- For a real evaluation, write a script and launch it as a run. Write its scores to `metrics.json` and its outputs to `$ANVIL_RUN_DIR`.
+- **Evals** scores up to 1,000 examples. An answer counts if it is exactly the expected answer, or if it contains it. It can score the base model in the same step, and the page of the run shows each answer. Use it for short, clear answers, such as labels.
+- For other scores, write a script and launch it as a run. Write its scores to `metrics.json` and its outputs to `$ANVIL_RUN_DIR`.
 
-Playground and Evals open checkpoints from the starter model and downloaded Safetensors text models. For other formats, use a script.
+Playground and Evals open LoRA adapters, downloaded Safetensors text models, and the starter model. The user can open them from a checkpoint with **Try it** and **Evaluate**. For other formats, use a script.
 
 For speed, keep the hardware, input length, output length, and concurrency the same. Skip the first requests, and report throughput, p95 latency, and peak memory with the quality score.
 

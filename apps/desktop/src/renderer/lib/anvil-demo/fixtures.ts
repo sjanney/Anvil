@@ -170,6 +170,9 @@ const RUNS: DemoRunSpec[] = [
 	},
 ];
 
+export const DEMO_EXPERIMENT_ID = "00000000-0000-4000-a000-000000000001";
+const RANK_RUNS = ["rank-8", "rank-16", "rank-32"];
+
 export function makeDemoRuns(now: number): RunRecord[] {
 	return RUNS.map<RunRecord>(
 		({
@@ -249,7 +252,17 @@ export function makeDemoRuns(now: number): RunRecord[] {
 								? "Validation finished\nRun artifacts saved"
 								: ""),
 				logTruncated: false,
-				progress: { samples, checkpoints: [] },
+				experimentId: RANK_RUNS.includes(id) ? DEMO_EXPERIMENT_ID : null,
+				progress: {
+					samples,
+					checkpoints: checkpoints.map((name) => ({
+						name,
+						sizeBytes: 132_000_000,
+						updatedAt: finishedAt ?? now,
+						format: project === "support" ? "adapter" : null,
+						baseModel: project === "support" ? (model ?? null) : null,
+					})),
+				},
 				artifacts: {
 					path: `/demo/runs/${id}`,
 					metrics:
@@ -376,6 +389,77 @@ export const DEMO_MODELS = [
 		gated: false,
 		parameters: 22_713_728,
 		license: "apache-2.0",
+	},
+];
+
+const setup = (id: string, mean: number) => ({
+	runIds: [demoRunId(id)],
+	seeds: 1,
+	mean,
+	best: mean,
+	worst: mean,
+});
+
+export function makeDemoExperiment(runs: RunRecord[], now: number) {
+	const members = runs.filter(
+		({ experimentId }) => experimentId === DEMO_EXPERIMENT_ID,
+	);
+	return {
+		id: DEMO_EXPERIMENT_ID,
+		projectId: "support",
+		workspaceId: null,
+		goal: "Find the smallest adapter that keeps the support answers right",
+		metric: "validation_loss",
+		direction: "min" as const,
+		target: 0.65,
+		maxRuns: 10,
+		maxMinutes: 240,
+		status: "active" as const,
+		conclusion: null,
+		createdAt: now - 2 * 60 * MINUTE,
+		finishedAt: null,
+		budget: { runsLeft: 7, msLeft: 162 * MINUTE, active: true },
+		results: {
+			best: setup("rank-16", 0.64),
+			baseline: setup("rank-8", 0.72),
+			verdict: "unproven" as const,
+			targetMet: false,
+			candidates: [
+				setup("rank-16", 0.64),
+				setup("rank-32", 0.66),
+				setup("rank-8", 0.72),
+			],
+		},
+		runs: members.map((run) => ({
+			id: run.id,
+			name: run.spec.name,
+			seed: 0,
+			status: run.status,
+			value: run.artifacts.metrics?.validation_loss ?? null,
+			hypothesis: null,
+			conclusion: null,
+		})),
+	};
+}
+
+export const DEMO_ANSWERS = [
+	{
+		prompt: "A customer cannot sign in after changing their phone.",
+		expected: "team: login",
+		answer: "team: login",
+		correct: true,
+	},
+	{
+		prompt: "The invoice for December is there two times.",
+		expected: "team: billing",
+		answer: "team: billing",
+		correct: true,
+	},
+	{
+		prompt: "I sent the parcel back but the refund did not arrive.",
+		expected: "team: returns",
+		answer: "team: billing",
+		correct: false,
 	},
 ];
 

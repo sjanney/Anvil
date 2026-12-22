@@ -59,6 +59,8 @@ export function TrainingSetup({
 						)}
 						{compute.data?.gpus[0] ? (
 							<> · {compute.data.gpus[0].name}</>
+						) : compute.data?.appleGpu ? (
+							<> · {compute.data.appleGpu.name}</>
 						) : compute.data?.python ? (
 							<>
 								{" "}

@@ -1,1 +1,1 @@
-export { useTrainingRuns } from "./useTrainingRuns";
+export { RUNS_PAGE, useTrainingRuns } from "./useTrainingRuns";

@@ -37,6 +37,7 @@ describe("withRailOrder", () => {
 		expect(order).toEqual([
 			"training",
 			"models",
+			"test",
 			"compute",
 			"tasks",
 			"workspaces",
@@ -50,7 +51,7 @@ describe("withRailOrder", () => {
 
 	test("stores nothing when the order is the default again", () => {
 		const moved = withRailOrder([], ["chat", "workspaces"]);
-		expect(resolveRailOrder(moved).slice(3, 6)).toEqual([
+		expect(resolveRailOrder(moved).slice(4, 7)).toEqual([
 			"chat",
 			"automations",
 			"workspaces",

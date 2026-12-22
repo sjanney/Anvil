@@ -129,7 +129,12 @@ export const SAMPLE_PROMPT_TIERS = {
 		"explain-training-code",
 		"fine-tune-lora",
 	],
-	returning: ["fine-tune-lora", "debug-last-run", "sweep-learning-rate"],
+	returning: [
+		"debug-last-run",
+		"sweep-learning-rate",
+		"explain-training-code",
+		"check-training-setup",
+	],
 } satisfies Record<string, string[]>;
 
 export type SamplePromptTier = keyof typeof SAMPLE_PROMPT_TIERS;
@@ -145,9 +150,11 @@ export function selectSamplePrompts(
 	tier: SamplePromptTier,
 	needsSetup: boolean,
 	count: number,
+	hasFailedRun: boolean,
 ): SamplePrompt[] {
 	return SAMPLE_PROMPT_TIERS[tier]
 		.filter((id) => id !== "set-up-project" || needsSetup)
+		.filter((id) => id !== "debug-last-run" || hasFailedRun)
 		.slice(0, count)
 		.map((id) => SAMPLE_PROMPTS[id] as SamplePrompt);
 }
@@ -156,20 +163,48 @@ export function selectSamplePrompts(
  * Composer ghost text: one is picked per screen-open so the empty state
  * suggests a concrete next action instead of a static question.
  */
-export const PROMPT_PLACEHOLDERS: MessageDescriptor[] = [
-	msg({
-		message: "What do you want to train?",
-	}),
-	msg({
-		message: "Fine-tune a small model on my data…",
-	}),
-	msg({
-		message: "Find out why my last run failed…",
-	}),
-	msg({
-		message: "Compare my last two runs…",
-	}),
-	msg({
-		message: "Add an evaluation for my model…",
-	}),
+const PROMPT_PLACEHOLDERS: {
+	text: MessageDescriptor;
+	minRuns?: number;
+	needsFailedRun?: true;
+}[] = [
+	{
+		text: msg({
+			message: "What do you want to train?",
+		}),
+	},
+	{
+		text: msg({
+			message: "Fine-tune a small model on my data…",
+		}),
+	},
+	{
+		text: msg({
+			message: "Find out why my last run failed…",
+		}),
+		needsFailedRun: true,
+	},
+	{
+		text: msg({
+			message: "Compare my last two runs…",
+		}),
+		minRuns: 2,
+	},
+	{
+		text: msg({
+			message: "Add an evaluation for my model…",
+		}),
+		minRuns: 1,
+	},
 ];
+
+/** Leaves out the suggestions about runs that do not exist. */
+export function selectPlaceholders(
+	runCount: number,
+	hasFailedRun: boolean,
+): MessageDescriptor[] {
+	return PROMPT_PLACEHOLDERS.filter(
+		({ minRuns = 0, needsFailedRun }) =>
+			runCount >= minRuns && (!needsFailedRun || hasFailedRun),
+	).map(({ text }) => text);
+}

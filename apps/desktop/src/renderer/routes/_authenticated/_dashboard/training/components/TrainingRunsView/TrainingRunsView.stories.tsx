@@ -62,7 +62,7 @@ export const SearchWithNoMatch: Story = {
 	play: async ({ canvasElement }) => {
 		const canvas = within(canvasElement);
 		await userEvent.type(
-			canvas.getByRole("searchbox", { name: "Search training runs" }),
+			canvas.getByRole("searchbox", { name: "Search runs" }),
 			"mistral",
 		);
 		await expect(canvas.getByText("No matching runs")).toBeVisible();
@@ -109,6 +109,23 @@ export const Empty: Story = {
 
 export const Loading: Story = {
 	args: { isLoading: true },
+};
+
+export const GroupedByExperiment: Story = {
+	args: {
+		runs: RUNS.map((run, index) => ({
+			...run,
+			experimentId: index === 0 || index === 3 ? "exp" : null,
+		})),
+		experiments: new Map([["exp", "Lower the validation loss"]]),
+		onOpenExperiment: fn(),
+	},
+	play: async ({ canvas, args }) => {
+		await userEvent.click(
+			canvas.getByRole("button", { name: /Lower the validation loss/ }),
+		);
+		await expect(args.onOpenExperiment).toHaveBeenCalledWith("exp");
+	},
 };
 
 export const LoadError: Story = {

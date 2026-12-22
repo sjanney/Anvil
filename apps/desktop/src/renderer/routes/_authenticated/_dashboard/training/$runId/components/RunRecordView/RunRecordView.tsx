@@ -1,13 +1,13 @@
 import { Trans } from "@lingui/react/macro";
 import { useFormat } from "@superset/i18n/use-format";
 import { Button } from "@superset/ui/button";
-import { Link } from "@tanstack/react-router";
-import { LuBot, LuChevronRight, LuPackage } from "react-icons/lu";
+import type { ReactNode } from "react";
+import { LuBot, LuChevronRight } from "react-icons/lu";
 import { AnvilDisclosure } from "renderer/routes/_authenticated/_dashboard/components/AnvilDisclosure";
 import { RecordLayout } from "renderer/routes/_authenticated/_dashboard/components/RecordLayout";
 import { RecordSection } from "renderer/routes/_authenticated/_dashboard/components/RecordSection";
 import { AnvilRunDelta } from "../../../../components/AnvilRunDelta";
-import { AnvilRunFailure } from "../../../../components/AnvilRunFailure";
+import type { RunWait } from "../../../../hooks/useRunWaits";
 import { RunProgressChart } from "../../../components/RunProgressChart";
 import type { RunRecord } from "../../../types";
 import {
@@ -15,14 +15,19 @@ import {
 	metricFormat,
 	metricLabel,
 } from "../../../utils/runMetrics";
+import { MissingMetrics } from "./components/MissingMetrics";
+import { RunCheckpoints } from "./components/RunCheckpoints";
+import { RunMenu } from "./components/RunMenu";
 import { RunOutput } from "./components/RunOutput";
 import { RunRecordSide } from "./components/RunRecordSide";
-import { scaleBytes } from "./utils/scaleBytes";
+import { RunStatusNote } from "./components/RunStatusNote";
 
 export interface RunRecordViewProps {
 	run: RunRecord;
 	projectName: string | null;
 	previousBest?: number | null;
+	wait?: RunWait;
+	waitAction?: ReactNode;
 	now: number;
 	isCanceling: boolean;
 	isRelaunching: boolean;
@@ -32,12 +37,18 @@ export interface RunRecordViewProps {
 	onResume: () => void;
 	onRunAgain: () => void;
 	onAskAgent: () => void;
+	/** Without a name, opens the folder of the run. */
+	onOpenFolder: (checkpoint?: string) => void;
+	onDelete: (checkpoint?: string) => void;
+	children?: ReactNode;
 }
 
 export function RunRecordView({
 	run,
 	projectName,
 	previousBest = null,
+	wait,
+	waitAction,
 	now,
 	isCanceling,
 	isRelaunching,
@@ -47,24 +58,15 @@ export function RunRecordView({
 	onResume,
 	onRunAgain,
 	onAskAgent,
+	onOpenFolder,
+	onDelete,
+	children,
 }: RunRecordViewProps) {
 	const { formatNumber } = useFormat();
-	const formatSize = (bytes: number | null | undefined) => {
-		if (bytes == null) return null;
-		const { value, unit } = scaleBytes(bytes);
-		return formatNumber(value, {
-			style: "unit",
-			unit,
-			maximumSignificantDigits: 3,
-		});
-	};
 	const command = [run.spec.command, ...run.spec.args].join(" ");
 	const headline = headlineMetric(run.artifacts.metrics);
 	const metrics = Object.entries(run.artifacts.metrics ?? {}).toSorted(
 		([a], [b]) => Number(b === headline?.key) - Number(a === headline?.key),
-	);
-	const checkpoints = new Map(
-		run.progress?.checkpoints.map((entry) => [entry.name, entry]),
 	);
 	const canCancel = run.status === "queued" || run.status === "running";
 	const isActive = canCancel || run.status === "canceling";
@@ -114,18 +116,31 @@ export function RunRecordView({
 							<Trans>Cancel run</Trans>
 						</Button>
 					)}
+					{canResume && (
+						<Button
+							size="sm"
+							variant={run.status === "failed" ? "outline" : "default"}
+							onClick={onResume}
+							disabled={isRelaunching}
+						>
+							<Trans>Resume</Trans>
+						</Button>
+					)}
 					{!isActive && (
 						<Button
 							size="sm"
-							variant={
-								canResume && run.status !== "failed" ? "default" : "outline"
-							}
-							onClick={canResume ? onResume : onRunAgain}
+							variant="outline"
+							onClick={onRunAgain}
 							disabled={isRelaunching}
 						>
-							{canResume ? <Trans>Resume</Trans> : <Trans>Run again</Trans>}
+							<Trans>Run again</Trans>
 						</Button>
 					)}
+					<RunMenu
+						canDelete={!isActive}
+						onOpenFolder={() => onOpenFolder()}
+						onDelete={() => onDelete()}
+					/>
 				</>
 			}
 			sideTitle={<Trans>Properties</Trans>}
@@ -135,15 +150,7 @@ export function RunRecordView({
 				{run.spec.name}
 			</h1>
 
-			{run.status === "failed" && (
-				<div className="mt-4 rounded-xl border border-destructive/30 px-4 py-3.5">
-					<AnvilRunFailure
-						logTail={run.logTail}
-						exitCode={run.exitCode}
-						stopReason={run.stopReason}
-					/>
-				</div>
-			)}
+			<RunStatusNote run={run} wait={wait} waitAction={waitAction} />
 			{run.progress?.samples.length ? (
 				<div className="mt-4">
 					<RunProgressChart
@@ -176,7 +183,7 @@ export function RunRecordView({
 									className="mt-1 truncate font-medium text-2xl tabular-nums leading-tight"
 									title={formatNumber(value)}
 								>
-									{formatNumber(value, metricFormat(value))}
+									{formatNumber(value, metricFormat(key, value))}
 								</dd>
 								{key === headline?.key && (
 									<dd>
@@ -192,56 +199,16 @@ export function RunRecordView({
 				</RecordSection>
 			)}
 
-			{run.artifacts.checkpoints.length > 0 && (
-				<RecordSection
-					title={<Trans>Checkpoints</Trans>}
-					className="mt-6 max-w-none"
-				>
-					<ul className="divide-y divide-border rounded-lg border border-border">
-						{run.artifacts.checkpoints.map((name) => (
-							<li
-								key={name}
-								className="flex min-w-0 flex-wrap items-center gap-2.5 px-3.5 py-2 text-sm motion-safe:animate-in motion-safe:fade-in-0 motion-safe:duration-300"
-							>
-								<LuPackage className="size-3.5 shrink-0 text-muted-foreground" />
-								<span className="min-w-0 flex-1 cursor-text select-text truncate text-sm">
-									{name}
-								</span>
-								{name === "bigram.json" && run.status === "succeeded" && (
-									<div className="flex flex-wrap gap-1">
-										<Button type="button" asChild variant="ghost" size="sm">
-											<Link
-												to="/training/playground"
-												search={{
-													model: "anvil/tiny-text",
-													checkpointRunId: run.id,
-												}}
-											>
-												<Trans>Playground</Trans>
-											</Link>
-										</Button>
-										<Button type="button" asChild variant="ghost" size="sm">
-											<Link
-												to="/training/evals"
-												search={{
-													model: "anvil/tiny-text",
-													checkpointRunId: run.id,
-													projectId: run.projectId,
-												}}
-											>
-												<Trans>Run eval</Trans>
-											</Link>
-										</Button>
-									</div>
-								)}
-								<span className="ml-auto shrink-0 text-muted-foreground text-xs">
-									{formatSize(checkpoints.get(name)?.sizeBytes)}
-								</span>
-							</li>
-						))}
-					</ul>
-				</RecordSection>
-			)}
+			{run.status === "succeeded" &&
+				metrics.length === 0 &&
+				!run.progress?.samples.length && <MissingMetrics />}
+			{children}
+			<RunCheckpoints
+				run={run}
+				isActive={isActive}
+				onOpenFolder={onOpenFolder}
+				onDelete={onDelete}
+			/>
 			<AnvilDisclosure
 				label={<Trans>Output</Trans>}
 				defaultOpen={run.status === "failed" || isActive}

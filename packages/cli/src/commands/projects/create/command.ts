@@ -1,8 +1,10 @@
+import { resolve } from "node:path";
 import { boolean, CLIError, string } from "@superset/cli-framework";
 import { projectsCreate } from "@superset/tools/operations/projects/create";
 import { command } from "../../../lib/command";
 import { requireHostTarget } from "../../../lib/host-target";
 import { createCliToolContext, runOperation } from "../../../lib/tool-context";
+import { localRunClient } from "../../run/local";
 
 export default command({
 	description: "Create a project on a host",
@@ -43,6 +45,25 @@ export default command({
 				"--parent-dir cannot be used with --import",
 				"--import takes the full repo path",
 			);
+		}
+
+		// ANVIL: Anvil's local host works without an account.
+		if (options.local && ctx.authSource === "signed_out") {
+			const mode = options.clone
+				? {
+						kind: "clone" as const,
+						parentDir: resolve(options.parentDir ?? "."),
+						url: options.clone,
+					}
+				: {
+						kind: "importLocal" as const,
+						repoPath: resolve(options.import ?? "."),
+					};
+			const { project } = localRunClient();
+			return {
+				data: await project.create.mutate({ name: options.name, mode }),
+				message: `Created project "${options.name}"`,
+			};
 		}
 
 		const hostId = requireHostTarget({

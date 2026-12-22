@@ -44,6 +44,7 @@ import { showHostServiceUnavailableToast } from "renderer/lib/host-service-unava
 import { PageHeader } from "renderer/routes/_authenticated/_dashboard/components/PageHeader";
 import { RecentRunLinks } from "renderer/routes/_authenticated/_dashboard/components/RecentRunLinks";
 import { TrainingTemplates } from "renderer/routes/_authenticated/_dashboard/components/TrainingTemplates";
+import { useTrainingRuns } from "renderer/routes/_authenticated/_dashboard/training/hooks/useTrainingRuns";
 import { AgentComposer } from "renderer/routes/_authenticated/components/AgentComposer";
 import {
 	type AgentSwitcher,
@@ -97,7 +98,7 @@ import {
 } from "../DashboardNewWorkspaceForm/PromptGroup/types";
 import { CloudSetupHint } from "./components/CloudSetupHint";
 import { SamplePrompts } from "./components/SamplePrompts";
-import { PROMPT_PLACEHOLDERS } from "./components/SamplePrompts/constants";
+import { selectPlaceholders } from "./components/SamplePrompts/constants";
 import { TrainingBaseModelPicker } from "./components/TrainingBaseModelPicker";
 import { TrainingSetup } from "./components/TrainingSetup";
 import { useBaseBranchReset } from "./hooks/useBaseBranchReset";
@@ -368,12 +369,12 @@ export function NewWorkspaceScreen({
 		}
 		wasOpenRef.current = isOpen;
 	}, [isOpen]);
+	const { runs: trainingRuns } = useTrainingRuns();
+	const hasFailedRun = trainingRuns.some(({ status }) => status === "failed");
 	// biome-ignore lint/correctness/useExhaustiveDependencies: re-roll per draft reset and per open
 	const promptPlaceholder = useMemo(() => {
-		const descriptor =
-			PROMPT_PLACEHOLDERS[
-				Math.floor(Math.random() * PROMPT_PLACEHOLDERS.length)
-			];
+		const choices = selectPlaceholders(trainingRuns.length, hasFailedRun);
+		const descriptor = choices[Math.floor(Math.random() * choices.length)];
 		return descriptor
 			? t(descriptor)
 			: t({
@@ -596,6 +597,7 @@ export function NewWorkspaceScreen({
 			launchHostUrl,
 			projectId,
 			SAMPLE_PROMPT_COUNT,
+			hasFailedRun,
 		);
 
 	const handleDismissSamplePrompts = useCallback(() => {
@@ -1400,13 +1402,13 @@ export function NewWorkspaceScreen({
 								</h1>
 							)}
 						</div>
-						{preSelectedSession && (
+						{!isCloudHost && (
 							<div className="grid min-w-0 items-start gap-4 @min-[720px]:grid-cols-[minmax(0,3fr)_minmax(15rem,2fr)]">
 								<div className="min-w-0 space-y-4">
 									<TrainingTemplates onSelect={applyPrompt} />
-									{!isCloudHost && hostId === machineId && <RecentRunLinks />}
+									{hostId === machineId && <RecentRunLinks />}
 								</div>
-								{!isCloudHost && hostId === machineId && (
+								{hostId === machineId && (
 									<TrainingSetup
 										selectedPresetId={selectedPresetId}
 										onSelect={(preset) => {
@@ -1479,6 +1481,7 @@ export function NewWorkspaceScreen({
 						{setupButton}
 						<AnimatePresence initial={false}>
 							{!preSelectedSession &&
+								hasRealWorkspace &&
 								isPromptEmpty &&
 								!samplePromptsPending &&
 								!samplePromptsDismissed && (

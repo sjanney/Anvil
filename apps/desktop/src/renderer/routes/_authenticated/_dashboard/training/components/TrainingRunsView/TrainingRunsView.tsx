@@ -29,7 +29,8 @@ import {
 	LuTriangleAlert,
 } from "react-icons/lu";
 import { AnvilSectionIntro } from "../../../components/AnvilSectionIntro";
-import { bestRunIds } from "../../utils/runMetrics";
+import type { RunWait } from "../../../hooks/useRunWaits";
+import { bestRuns } from "../../utils/runMetrics";
 import { TrainingEmptyState } from "./components/TrainingEmptyState";
 import { TrainingRunsTable } from "./components/TrainingRunsTable";
 import type { TrainingRunRow, TrainingRunsFilter } from "./types";
@@ -63,11 +64,19 @@ export interface TrainingRunsViewProps {
 	onAskAgent: (prompt?: string) => void;
 	onCompare: (runIds: string[]) => void;
 	proposals?: ReactNode;
+	waits?: ReadonlyMap<string, RunWait>;
+	waitAction?: ReactNode;
+	/** Goals by experiment id. Runs of one experiment stay together. */
+	experiments?: ReadonlyMap<string, string>;
+	onOpenExperiment?: (experimentId: string) => void;
+	/** Set when this machine has older runs than the ones shown. */
+	onLoadMore?: () => void;
 	initialFilter?: TrainingRunsFilter;
 	initialProjectId?: string;
 }
 
 const MAX_COMPARED = 6;
+const NONE: ReadonlyMap<string, never> = new Map<string, never>();
 
 export function TrainingRunsView({
 	runs,
@@ -81,6 +90,11 @@ export function TrainingRunsView({
 	onAskAgent,
 	onCompare,
 	proposals,
+	waits = NONE,
+	waitAction,
+	experiments = NONE,
+	onOpenExperiment = () => {},
+	onLoadMore,
 	initialFilter = "all",
 	initialProjectId,
 }: TrainingRunsViewProps) {
@@ -113,7 +127,6 @@ export function TrainingRunsView({
 					.includes(query)),
 	);
 	const hasRuns = runs.length > 0;
-	const bestIds = bestRunIds(runs);
 	const tabs: { value: TrainingRunsFilter; label: string }[] = [
 		{ value: "all", label: t({ message: "All", context: "training runs" }) },
 		{
@@ -167,7 +180,7 @@ export function TrainingRunsView({
 							<LuTriangleAlert />
 						</EmptyMedia>
 						<EmptyTitle>
-							<Trans>Couldn't load training runs</Trans>
+							<Trans>Couldn't load runs</Trans>
 						</EmptyTitle>
 						<EmptyDescription className="cursor-text select-text">
 							{errorMessage}
@@ -195,8 +208,8 @@ export function TrainingRunsView({
 									type="search"
 									value={search}
 									onChange={(event) => setSearch(event.target.value)}
-									placeholder={t`Search training runs`}
-									aria-label={t`Search training runs`}
+									placeholder={t`Search runs`}
+									aria-label={t`Search runs`}
 									className="h-9 w-full rounded-lg border-transparent bg-muted/50 pl-8"
 								/>
 							</div>
@@ -282,7 +295,11 @@ export function TrainingRunsView({
 						{visible.length > 0 ? (
 							<TrainingRunsTable
 								runs={visible}
-								bestIds={bestIds}
+								best={bestRuns(runs)}
+								waits={waits}
+								waitAction={waitAction}
+								experiments={experiments}
+								onOpenExperiment={onOpenExperiment}
 								projectNames={projectNames}
 								now={now}
 								onOpenRun={onOpenRun}
@@ -303,6 +320,13 @@ export function TrainingRunsView({
 									</EmptyTitle>
 								</EmptyHeader>
 							</Empty>
+						)}
+						{onLoadMore && (
+							<div className="flex justify-center pt-4">
+								<Button variant="outline" size="sm" onClick={onLoadMore}>
+									<Trans>Load older runs</Trans>
+								</Button>
+							</div>
 						)}
 					</div>
 				</>

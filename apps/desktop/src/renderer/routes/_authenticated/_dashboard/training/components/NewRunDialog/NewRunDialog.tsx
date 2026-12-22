@@ -28,11 +28,15 @@ import {
 import { Textarea } from "@superset/ui/textarea";
 import { type FormEvent, useState } from "react";
 import { LuBot, LuFolderPlus } from "react-icons/lu";
-import { AnvilDisclosure } from "renderer/routes/_authenticated/_dashboard/components/AnvilDisclosure";
+import {
+	FINE_TUNE_DEFAULTS,
+	type FineTuneDraft,
+} from "./components/FineTuneFields";
 import {
 	GuidedRunFields,
 	type TrainingRecipe,
 } from "./components/GuidedRunFields";
+import { RunReview } from "./components/RunReview";
 
 export const EXAMPLE_SPEC = JSON.stringify(
 	{
@@ -49,6 +53,10 @@ interface NewRunDialogProps {
 	open: boolean;
 	onOpenChange: (open: boolean) => void;
 	projects: { id: string; name: string }[];
+	defaultProjectId?: string;
+	/** Fills the fine-tuning form, for example from the dataset list. */
+	initialFineTune?: Partial<FineTuneDraft>;
+	downloadedModels?: string[];
 	isLaunching: boolean;
 	launchError: string | null;
 	compute?: (TrainingCompute & { interpreter?: string | null }) | null;
@@ -83,6 +91,9 @@ export function NewRunDialog({
 	open,
 	onOpenChange,
 	projects,
+	defaultProjectId,
+	initialFineTune,
+	downloadedModels = [],
 	isLaunching,
 	launchError,
 	compute,
@@ -96,15 +107,21 @@ export function NewRunDialog({
 	const [spec, setSpec] = useState("");
 	const [problem, setProblem] = useState<string | null>(null);
 	const [advanced, setAdvanced] = useState(false);
-	const [recipe, setRecipe] = useState<TrainingRecipe>("linear-regression");
+	const [recipe, setRecipe] = useState<TrainingRecipe>("lora");
+	const [fineTune, setFineTune] = useState<FineTuneDraft>({
+		...FINE_TUNE_DEFAULTS,
+		...initialFineTune,
+	});
 	const [draft, setDraft] = useState<GuidedRun | null>(null);
 	const isTinyText = recipe === "tiny-text";
 	const [reviewing, setReviewing] = useState(false);
 	const showSpec = advanced || !guidedAvailable;
 	const projectId =
-		(projects.some(({ id }) => id === chosenProjectId)
-			? chosenProjectId
-			: "") || (projects.length === 1 ? (projects[0]?.id ?? "") : "");
+		[chosenProjectId, defaultProjectId].find((id) =>
+			projects.some((project) => project.id === id),
+		) ??
+		projects[0]?.id ??
+		"";
 
 	function submit(event: FormEvent<HTMLFormElement>) {
 		event.preventDefault();
@@ -123,6 +140,12 @@ export function NewRunDialog({
 					)
 				: null;
 			const parsed = guidedRunSchema.safeParse({
+				...(recipe === "lora"
+					? fineTune
+					: {
+							model: String(form.get("model") ?? "").trim() || undefined,
+							dataset: String(form.get("dataset") ?? "").trim() || undefined,
+						}),
 				recipe: isTinyText ? "project-script" : recipe,
 				name: form.get("name"),
 				command: isTinyText
@@ -137,8 +160,6 @@ export function NewRunDialog({
 					typeof device === "string" && device !== "cpu"
 						? [Number(device)]
 						: [],
-				model: String(form.get("model") ?? "").trim() || undefined,
-				dataset: String(form.get("dataset") ?? "").trim() || undefined,
 			});
 			setProblem(
 				parsed.success
@@ -173,12 +194,12 @@ export function NewRunDialog({
 				<form onSubmit={submit} className="flex flex-col gap-5">
 					<DialogHeader>
 						<DialogTitle>
-							<Trans>New training run</Trans>
+							<Trans>New run</Trans>
 						</DialogTitle>
 						<DialogDescription>
 							<Trans>
-								Choose a project and review the run before adding it to the
-								local queue.
+								Fine-tune an open model on your data, or run your own training
+								script on this machine.
 							</Trans>
 						</DialogDescription>
 					</DialogHeader>
@@ -274,71 +295,17 @@ export function NewRunDialog({
 							/>
 						</div>
 					) : reviewing && draft ? (
-						<section className="space-y-3 rounded-xl border border-border bg-muted/30 p-4">
-							<h2 className="font-medium">
-								<Trans>Review</Trans>
-							</h2>
-							<dl className="grid grid-cols-[auto_minmax(0,1fr)] gap-x-5 gap-y-2 text-sm">
-								<dt className="text-muted-foreground">
-									<Trans>Name</Trans>
-								</dt>
-								<dd className="break-words">{draft.name}</dd>
-								<dt className="text-muted-foreground">
-									<Trans>Recipe</Trans>
-								</dt>
-								<dd>
-									{isTinyText ? (
-										<Trans>Tiny text model</Trans>
-									) : draft.recipe === "linear-regression" ? (
-										<Trans>Linear regression</Trans>
-									) : (
-										<Trans>Project script</Trans>
-									)}
-								</dd>
-								<dt className="text-muted-foreground">
-									<Trans>Device</Trans>
-								</dt>
-								<dd>
-									{draft.recipe === "project-script" &&
-									draft.gpuIds.length > 0 ? (
-										(compute?.gpus.find(({ id }) => id === draft.gpuIds[0])
-											?.name ?? draft.gpuIds.join(", "))
-									) : (
-										<Trans>CPU</Trans>
-									)}
-								</dd>
-								{draft.recipe === "project-script" && draft.model && (
-									<>
-										<dt className="text-muted-foreground">
-											<Trans>Model</Trans>
-										</dt>
-										<dd className="break-words">{draft.model}</dd>
-									</>
-								)}
-								{draft.recipe === "project-script" && draft.dataset && (
-									<>
-										<dt className="text-muted-foreground">
-											<Trans>Dataset</Trans>
-										</dt>
-										<dd className="break-words">{draft.dataset}</dd>
-									</>
-								)}
-							</dl>
-							{draft.recipe === "project-script" && (
-								<AnvilDisclosure
-									label={<Trans>Command</Trans>}
-									className="text-muted-foreground text-sm"
-								>
-									<pre className="mt-2 whitespace-pre-wrap break-words font-mono text-xs">
-										{[draft.command, ...draft.args].join("\n")}
-									</pre>
-								</AnvilDisclosure>
-							)}
-						</section>
+						<RunReview draft={draft} recipe={recipe} compute={compute} />
 					) : (
 						<GuidedRunFields
 							recipe={recipe}
-							onRecipe={setRecipe}
+							onRecipe={(next) => {
+								setRecipe(next);
+								setDraft(null);
+							}}
+							fineTune={fineTune}
+							onFineTune={setFineTune}
+							downloadedModels={downloadedModels}
 							compute={compute}
 							draft={draft}
 						/>

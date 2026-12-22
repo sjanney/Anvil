@@ -1,0 +1,77 @@
+import { Trans } from "@lingui/react/macro";
+import { LuPackage } from "react-icons/lu";
+import { ModelIcon } from "../../../../components/ModelIcon";
+import type { TestModel } from "../../../hooks/useTestModels";
+
+export interface PlaygroundResult {
+	model: TestModel;
+	text?: string;
+	error?: string;
+}
+
+export function PlaygroundResults({
+	prompt,
+	results,
+	pending,
+}: {
+	prompt: string;
+	results: PlaygroundResult[];
+	/** The model that is answering now. */
+	pending: TestModel | null;
+}) {
+	const cards = [...results, ...(pending ? [{ model: pending }] : [])];
+	return (
+		<div className="space-y-3">
+			<p className="line-clamp-3 select-text whitespace-pre-wrap break-words text-muted-foreground text-sm">
+				{prompt}
+			</p>
+			<div className="grid gap-3 @min-[620px]:grid-cols-[repeat(auto-fit,minmax(min(100%,16rem),1fr))]">
+				{cards.map(({ model, text, error }: PlaygroundResult) => (
+					<section
+						key={model.key}
+						className="min-w-0 rounded-lg border border-border bg-background"
+					>
+						<div className="flex min-w-0 items-center gap-2 border-border border-b px-3.5 py-2.5">
+							{model.kind === "checkpoint" ? (
+								<LuPackage
+									aria-hidden
+									className="size-4 shrink-0 text-[var(--anvil-ink-blue)]"
+								/>
+							) : (
+								<ModelIcon id={model.name} className="size-6 shrink-0" />
+							)}
+							<h3 className="min-w-0 truncate font-medium text-sm">
+								{model.name}
+							</h3>
+							{model.checkpoint && (
+								<span className="ml-auto shrink-0 text-muted-foreground text-xs">
+									{model.checkpoint}
+								</span>
+							)}
+						</div>
+						{error !== undefined ? (
+							<p
+								role="alert"
+								className="select-text break-words p-4 text-destructive text-sm"
+							>
+								{error}
+							</p>
+						) : text !== undefined ? (
+							<p className="select-text whitespace-pre-wrap break-words p-4 text-sm leading-relaxed">
+								{text || (
+									<span className="text-muted-foreground">
+										<Trans>The model gave an empty answer.</Trans>
+									</span>
+								)}
+							</p>
+						) : (
+							<output className="block p-4 text-muted-foreground text-sm">
+								<Trans>Loading the model and generating…</Trans>
+							</output>
+						)}
+					</section>
+				))}
+			</div>
+		</div>
+	);
+}

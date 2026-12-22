@@ -14,6 +14,13 @@ const HOSTED_ONLY_SECTIONS = new Set([
 	"billing",
 	"cloudUsage",
 	"agentUsage",
+	"environments",
+	"organization",
+	"teams",
+	"hosts",
+	"integrations",
+	"apikeys",
+	"security",
 ]);
 const allowedSections = new Set(
 	[...getOfferedSections()].filter(

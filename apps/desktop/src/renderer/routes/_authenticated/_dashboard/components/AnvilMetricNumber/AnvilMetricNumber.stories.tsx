@@ -6,7 +6,11 @@ import { AnvilMetricNumber } from "./AnvilMetricNumber";
 
 const meta = {
 	component: AnvilMetricNumber,
-	args: { value: 1.331, className: "p-6 text-2xl tabular-nums" },
+	args: {
+		metric: "loss",
+		value: 1.331,
+		className: "p-6 text-2xl tabular-nums",
+	},
 } satisfies Meta<typeof AnvilMetricNumber>;
 export default meta;
 
@@ -24,7 +28,7 @@ export const CountsToTheNextValue: Story = {
 		return (
 			<div className="flex items-center gap-3 p-6">
 				<span data-testid="number">
-					<AnvilMetricNumber value={value} />
+					<AnvilMetricNumber metric="loss" value={value} />
 				</span>
 				<Button size="sm" onClick={() => setValue(1.5)}>
 					Next

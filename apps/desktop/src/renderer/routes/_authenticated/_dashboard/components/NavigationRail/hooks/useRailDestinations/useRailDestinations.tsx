@@ -2,7 +2,7 @@ import { useLingui } from "@lingui/react/macro";
 import { FEATURE_FLAGS } from "@superset/shared/constants";
 import { useFeatureFlagEnabled } from "posthog-js/react";
 import type { ComponentType } from "react";
-import { LuActivity, LuBoxes, LuServer } from "react-icons/lu";
+import { LuActivity, LuBoxes, LuFlaskConical, LuServer } from "react-icons/lu";
 import { PiChatsCircle, PiClockClockwise } from "react-icons/pi";
 import { TbGitPullRequest, TbNote, TbStack2 } from "react-icons/tb";
 import { VscExtensions } from "react-icons/vsc";
@@ -70,6 +70,13 @@ export function useRailDestinations(
 			icon: LuBoxes,
 			isActive: navigation.isModelsOpen,
 			onClick: navigation.openModels,
+		},
+		{
+			id: "test",
+			label: t({ message: "Test", context: "training section" }),
+			icon: LuFlaskConical,
+			isActive: navigation.isTestOpen,
+			onClick: navigation.openTest,
 		},
 		{
 			id: "compute",

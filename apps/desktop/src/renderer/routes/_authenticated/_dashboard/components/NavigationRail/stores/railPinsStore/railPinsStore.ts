@@ -7,6 +7,7 @@ export const RAIL_PINS_STORAGE_KEY = "rail-pins";
 export const DEFAULT_RAIL_PINS = {
 	training: true,
 	models: true,
+	test: true,
 	compute: true,
 	workspaces: false,
 	automations: false,

@@ -27,3 +27,12 @@ export const compareRunsPrompt = (runs: readonly PromptRun[]) =>
 /** The chat adds the chosen model to the prompt itself. */
 export const BASE_MODEL_PROMPT =
 	"Help me fine-tune the base model I chose. Ask what I want it to do and which data to use, check that this machine can train it, then run a short training with validation metrics and a checkpoint. Report the results.";
+
+export const runExperimentPrompt = ({
+	id,
+	goal,
+}: {
+	id: string;
+	goal: string;
+}) =>
+	`Work on Anvil experiment ${id}. Goal: ${goal}\nUse the bundled Anvil experiment skill. Read the goal, metric and budget with \`anvil run experiment get ${id}\`. Start with a baseline, change one thing at a time, and repeat promising setups with 2 or more seeds. Launch each run with \`--experiment ${id}\` and write down what you expect. When the goal is met or the budget is used, finish the experiment with a conclusion and tell me what worked.`;

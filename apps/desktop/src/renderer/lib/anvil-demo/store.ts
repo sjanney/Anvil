@@ -1,3 +1,4 @@
+import { DEFAULT_TRAINING_LIMITS, type TrainingLimits } from "@anvil/core";
 import type { SessionClient } from "@superset/chat/client";
 import type { RunRecord } from "renderer/routes/_authenticated/_dashboard/training/types";
 import { create } from "zustand";
@@ -11,6 +12,7 @@ interface DemoData {
 	downloads: string[];
 	chat: SessionClient;
 	python: string | null;
+	limits: TrainingLimits;
 }
 
 export const useAnvilDemoStore = create<{
@@ -31,6 +33,7 @@ export const useAnvilDemoStore = create<{
 				runs: makeDemoRuns(now),
 				downloads: [DEMO_MODELS[0].id, DEMO_MODELS[2].id],
 				python: "/usr/bin/python3",
+				limits: DEFAULT_TRAINING_LIMITS,
 			},
 		});
 	},

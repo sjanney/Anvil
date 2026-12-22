@@ -1464,6 +1464,28 @@ exit 0
 		expect(JSON.parse(content2)).toEqual(JSON.parse(content));
 	});
 
+	it("Anvil and Paradev leave each other's Cursor hooks in place", () => {
+		const cursorHooksPath = path.join(TEST_HOME_DIR, ".cursor", "hooks.json");
+		const paradev = "/Users/u/.paradev/hooks/cursor-hook.sh";
+		const oldAnvil = "/tmp/worktree/data/desktop/hooks/cursor-hook.sh";
+		const anvil = "/Users/u/.anvil/local/desktop/hooks/cursor-hook.sh";
+		mkdirSync(path.dirname(cursorHooksPath), { recursive: true });
+		const save = (hookPath: string) =>
+			writeFileSync(
+				cursorHooksPath,
+				requireContent(getCursorHooksJsonContent(hookPath)),
+			);
+		writeFileSync(cursorHooksPath, "{}");
+		for (const hookPath of [oldAnvil, paradev, anvil, paradev]) save(hookPath);
+		const { hooks } = JSON.parse(readFileSync(cursorHooksPath, "utf-8")) as {
+			hooks: Record<string, Array<{ command: string }>>;
+		};
+		expect(hooks.stop.map(({ command }) => command).sort()).toEqual([
+			`${anvil} Stop`,
+			`${paradev} Stop`,
+		]);
+	});
+
 	it("replaces stale Gemini hook commands from old superset paths", () => {
 		const geminiSettingsPath = path.join(
 			TEST_HOME_DIR,

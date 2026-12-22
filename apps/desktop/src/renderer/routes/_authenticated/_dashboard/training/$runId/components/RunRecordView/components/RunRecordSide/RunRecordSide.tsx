@@ -16,7 +16,7 @@ interface RunRecordSideProps {
 
 export function RunRecordSide({ run, projectName, now }: RunRecordSideProps) {
 	const gpuLabel = useGpuLabel();
-	const { formatDateTime } = useFormat();
+	const { formatDateTime, formatNumber } = useFormat();
 	const empty = <span className="text-muted-foreground">—</span>;
 	return (
 		<aside className="space-y-1 px-3 py-[18px] text-[13px]">
@@ -45,6 +45,22 @@ export function RunRecordSide({ run, projectName, now }: RunRecordSideProps) {
 					>
 						<Trans>Open workspace</Trans>
 					</Link>
+				</PropertyRow>
+			)}
+			{run.experimentId && (
+				<PropertyRow label={<Trans>Experiment</Trans>}>
+					<Link
+						className="text-link hover:underline"
+						to="/training/experiments/$experimentId"
+						params={{ experimentId: run.experimentId }}
+					>
+						<Trans>Open experiment</Trans>
+					</Link>
+				</PropertyRow>
+			)}
+			{run.spec.seed !== undefined && (
+				<PropertyRow label={<Trans>Seed</Trans>}>
+					<span className="tabular-nums">{formatNumber(run.spec.seed)}</span>
 				</PropertyRow>
 			)}
 			<PropertyRow label={<Trans>Compute</Trans>}>{gpuLabel(run)}</PropertyRow>

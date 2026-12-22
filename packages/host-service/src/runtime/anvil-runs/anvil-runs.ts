@@ -6,9 +6,11 @@ import {
 	statfsSync,
 	writeFileSync,
 } from "node:fs";
+import { rm } from "node:fs/promises";
 import { dirname, join, resolve } from "node:path";
 import {
 	DEFAULT_TRAINING_LIMITS,
+	minFreeDiskGiB,
 	type RunConfiguration,
 	type RunProvenance,
 	type RunSpec,
@@ -38,25 +40,39 @@ import {
 	workspaces,
 } from "../../db";
 import type { TerminalAgentBinding } from "../../terminal-agents/types";
-import { readRunArtifacts, readRunMetrics, readRunProgress } from "./artifacts";
+import {
+	readAnswers,
+	readRunArtifacts,
+	readRunMetrics,
+	readRunProgress,
+} from "./artifacts";
 import { pythonVersion, readTrainingCompute } from "./compute";
 import {
 	AnvilExperiments,
 	assertExperimentAccepts,
 	experimentBudget,
 } from "./experiments";
+import {
+	type FoundCheckpoint,
+	findCheckpoints,
+	keepCheckpoints,
+} from "./found-checkpoints";
 import { discoverGpus, type GpuLease, reserveGpus } from "./gpu";
 import { HubDownloads } from "./hugging-face";
-import { LocalPlayground } from "./local-model";
+import { LocalPlayground, type ModelSource } from "./local-model";
 import { STOP_GRACE_MS, startRunProcess } from "./local-process";
+import { LogMetrics } from "./log-metrics";
 import type { FinishedRun } from "./notify-agent";
 import {
+	deleteSnapshot,
 	extractSnapshot,
 	findDifferences,
 	fingerprintData,
 	readCode,
 	readEnvironment,
 } from "./reproducibility";
+import { folderBytes } from "./storage";
+import { readTinyTextCheckpoint } from "./tiny-text-checkpoint";
 import { TrainingError } from "./training-error";
 import {
 	findDivergence,
@@ -98,6 +114,13 @@ interface RunOptions extends RunLinks {
 	provenance?: RunProvenance;
 }
 
+export interface WaitingRun {
+	id: string;
+	reason: "disk" | "gpu" | "run";
+	/** The free space that this run needs, when it waits for the disk. */
+	neededBytes: number | null;
+}
+
 export interface AnvilRunsDependencies {
 	freeDiskBytes?: (path: string) => number | null;
 	watchdogMs?: number;
@@ -134,6 +157,11 @@ interface ActiveRun {
 	firstLoss?: number;
 	usesGpu: boolean;
 	lease?: GpuLease;
+	logMetrics: LogMetrics;
+	/** Where to look for checkpoints that the script saved outside its run folder. */
+	cwd: string;
+	startedAt: number;
+	keeping?: boolean;
 }
 
 export class AnvilRuns {
@@ -176,7 +204,7 @@ export class AnvilRuns {
 		}
 	}
 
-	list() {
+	list(limit = 100) {
 		return this.db
 			.select({
 				id: anvilTrainingRuns.id,
@@ -195,17 +223,39 @@ export class AnvilRuns {
 			})
 			.from(anvilTrainingRuns)
 			.orderBy(desc(anvilTrainingRuns.createdAt), desc(anvilTrainingRuns.id))
-			.limit(100)
+			.limit(limit)
 			.all();
 	}
 
-	async listWithMetrics() {
+	async listWithMetrics(limit?: number) {
 		return Promise.all(
-			this.list().map(async (run) => ({
+			this.list(limit).map(async (run) => ({
 				...run,
 				metrics: await this.metrics(run.id, run.finishedAt !== null),
 			})),
 		);
+	}
+
+	/** Saved checkpoints that the playground and evals can open, newest first. */
+	async openCheckpoints() {
+		const runs = this.list().filter(({ finishedAt }) => finishedAt !== null);
+		const saved = await Promise.all(
+			runs.map(async (run) =>
+				(await this.progress(run.id)).checkpoints
+					.filter(({ format }) => format !== null)
+					.map((checkpoint) => ({
+						...checkpoint,
+						runId: run.id,
+						runName: run.spec.name,
+						projectId: run.projectId,
+					})),
+			),
+		);
+		return saved.flat().sort((a, b) => b.updatedAt - a.updatedAt);
+	}
+
+	answers(id: string) {
+		return readAnswers(join(this.outputRoot, this.require(id).id));
 	}
 
 	private async metrics(id: string, finished: boolean) {
@@ -264,9 +314,10 @@ export class AnvilRuns {
 		if (this.find(id)) return this.find(id);
 		this.assertAccepts(projectId, options.experimentId);
 		if (spec.resume) await this.assertResumable(spec.resume);
+		await this.assertHasGpus(spec);
 		return this.enqueue(projectId, spec, id, {
 			...options,
-			provenance: await this.provenance(projectId, workspaceId, id),
+			provenance: await this.provenance(projectId, workspaceId, spec, id),
 		});
 	}
 
@@ -291,6 +342,7 @@ export class AnvilRuns {
 		const options = this.inherit(original, links);
 		this.assertAccepts(original.projectId, options.experimentId);
 		if (spec.resume) await this.assertResumable(spec.resume);
+		await this.assertHasGpus(spec);
 		const recorded = original.provenance;
 		const differences = await findDifferences(spec, recorded ?? {}, cwd);
 		if (!exact) {
@@ -316,6 +368,7 @@ export class AnvilRuns {
 				commit: recorded.commit,
 				dirty: recorded.dirty,
 				tree: recorded.tree,
+				code: recorded.code,
 				snapshot: recorded.snapshot,
 				exact: true,
 			},
@@ -406,6 +459,28 @@ export class AnvilRuns {
 				`The queue already holds ${maxQueuedRuns} runs, the limit on this host. Wait for a run to finish.`,
 			);
 		if (experimentId) assertExperimentAccepts(this.db, experimentId, projectId);
+	}
+
+	private async assertHasGpus(spec: RunSpec) {
+		if (!wantsGpu(spec)) return;
+		const gpus = await (this.dependencies.discoverGpus ?? discoverGpus)().catch(
+			() => null,
+		);
+		if (!gpus) return;
+		const missing = spec.gpuIds.filter(
+			(id) => !gpus.some(({ index }) => index === id),
+		);
+		if (missing.length === 0 && (spec.gpuCount ?? 0) <= gpus.length) return;
+		const found =
+			gpus.length === 0
+				? "This machine has no NVIDIA GPU."
+				: `This machine has ${gpus.length} NVIDIA GPU(s): ${gpus.map(({ index }) => index).join(", ")}.`;
+		throw new TrainingError(
+			"PRECONDITION_FAILED",
+			process.platform === "darwin"
+				? `${found} Start the run without a GPU request: scripts can use the Apple GPU directly.`
+				: `${found} Change the GPU request and start the run again.`,
+		);
 	}
 
 	private async assertResumable({
@@ -501,10 +576,150 @@ export class AnvilRuns {
 			.all();
 		return {
 			blocked: this.diskRetry ? ("disk_low" as const) : null,
+			waiting: this.waiting(),
 			queued: counts.find(({ status }) => status === "queued")?.total ?? 0,
 			active: counts
 				.filter(({ status }) => status !== "queued")
 				.reduce((sum, entry) => sum + entry.total, 0),
+		};
+	}
+
+	/** Why each queued run has not started yet. */
+	private waiting(): WaitingRun[] {
+		const queued = this.queuedRuns();
+		if (queued.length === 0) return [];
+		const free = this.freeDiskBytes();
+		const limits = this.limits();
+		return queued.map(({ id, spec }) => {
+			const neededBytes = minFreeDiskGiB(spec, limits) * GIB;
+			return free !== null && free < neededBytes
+				? { id, reason: "disk", neededBytes }
+				: { id, reason: wantsGpu(spec) ? "gpu" : "run", neededBytes: null };
+		});
+	}
+
+	private queuedRuns() {
+		return this.db
+			.select()
+			.from(anvilTrainingRuns)
+			.where(eq(anvilTrainingRuns.status, "queued"))
+			.orderBy(asc(anvilTrainingRuns.createdAt), sql`rowid`)
+			.all();
+	}
+
+	/** Turns a run and one of its checkpoints into something that a script can open. */
+	async modelSource({
+		model,
+		checkpointRunId,
+		checkpoint = "bigram.json",
+	}: {
+		model?: string;
+		checkpointRunId?: string;
+		checkpoint?: string;
+	}): Promise<ModelSource> {
+		if (!checkpointRunId) {
+			if (model) return { model };
+			throw new TrainingError("PRECONDITION_FAILED", "Choose a model.");
+		}
+		const run = this.require(checkpointRunId);
+		const { path } = await this.artifacts(checkpointRunId);
+		const saved = (await this.progress(checkpointRunId)).checkpoints.find(
+			({ name }) => name === checkpoint,
+		);
+		const folder = join(path, "checkpoints", checkpoint);
+		if (saved?.format === "tiny-text")
+			return { tiny: await readTinyTextCheckpoint(path) };
+		if (saved?.format === "adapter" && saved.baseModel)
+			return { model: saved.baseModel, adapter: folder };
+		if (saved?.format === "model")
+			return { model: folder, tokenizer: model ?? run.configuration?.model };
+		throw new TrainingError(
+			"PRECONDITION_FAILED",
+			"Anvil cannot open this checkpoint. Save the model and its tokenizer with save_pretrained().",
+		);
+	}
+
+	/** Removes an ended run with its files and its code snapshot. */
+	async remove(id: string) {
+		const run = this.require(id);
+		if (["queued", "running", "canceling"].includes(run.status))
+			throw new TrainingError(
+				"PRECONDITION_FAILED",
+				"Wait for the run to end before you delete it.",
+			);
+		if (run.experimentId && experimentBudget(this.db, run.experimentId).active)
+			throw new TrainingError(
+				"PRECONDITION_FAILED",
+				"This run is part of an active experiment. End the experiment first.",
+			);
+		this.assertNotResumed(id);
+		await rm(join(this.outputRoot, id), { recursive: true, force: true });
+		const cwd = this.projectPath(run.projectId);
+		if (cwd) await deleteSnapshot(cwd, id);
+		this.db.delete(anvilTrainingRuns).where(eq(anvilTrainingRuns.id, id)).run();
+		this.finishedMetrics.delete(id);
+		this.advance();
+	}
+
+	async removeCheckpoint(id: string, name: string) {
+		const run = this.require(id);
+		if (["running", "canceling"].includes(run.status))
+			throw new TrainingError(
+				"PRECONDITION_FAILED",
+				"Wait for the run to end before you delete its checkpoints.",
+			);
+		const { checkpoints } = await this.progress(id);
+		if (!checkpoints.some((checkpoint) => checkpoint.name === name))
+			throw new TrainingError("NOT_FOUND", "The checkpoint does not exist.");
+		this.assertNotResumed(id, name);
+		await rm(join(this.outputRoot, id, "checkpoints", name), {
+			recursive: true,
+			force: true,
+		});
+		this.advance();
+	}
+
+	private assertNotResumed(id: string, checkpoint?: string) {
+		const unfinished = this.db
+			.select({ spec: anvilTrainingRuns.spec })
+			.from(anvilTrainingRuns)
+			.where(
+				inArray(anvilTrainingRuns.status, ["queued", "running", "canceling"]),
+			)
+			.all();
+		if (
+			unfinished.some(
+				({ spec: { resume } }) =>
+					resume?.runId === id &&
+					(!checkpoint || resume.checkpoint === checkpoint),
+			)
+		)
+			throw new TrainingError(
+				"PRECONDITION_FAILED",
+				"Another run continues from this checkpoint. Wait for it to end.",
+			);
+	}
+
+	/** The disk space of each run, largest first. */
+	async storage() {
+		const runs = this.db
+			.select({ id: anvilTrainingRuns.id, spec: anvilTrainingRuns.spec })
+			.from(anvilTrainingRuns)
+			.all();
+		const sizes = [];
+		for (const { id, spec } of runs) {
+			sizes.push({
+				id,
+				name: spec.name,
+				seed: spec.seed ?? null,
+				bytes: await folderBytes(join(this.outputRoot, id)),
+			});
+		}
+		sizes.sort((a, b) => b.bytes - a.bytes);
+		return {
+			freeBytes: this.freeDiskBytes(),
+			runsBytes: sizes.reduce((sum, { bytes }) => sum + bytes, 0),
+			runs: sizes.filter(({ bytes }) => bytes > 0).slice(0, 20),
 		};
 	}
 
@@ -571,9 +786,11 @@ export class AnvilRuns {
 		this.assertAccepts(proposal.projectId, undefined);
 		const spec = editedSpec ?? proposal.spec;
 		if (spec.resume) await this.assertResumable(spec.resume);
+		await this.assertHasGpus(spec);
 		const provenance = await this.provenance(
 			proposal.projectId,
 			proposal.workspaceId ?? undefined,
+			spec,
 			id,
 		);
 		const approved = this.db.transaction((transaction) => {
@@ -729,6 +946,7 @@ export class AnvilRuns {
 	async provenance(
 		projectId: string,
 		workspaceId: string | undefined,
+		spec: RunSpec,
 		runId: string,
 	): Promise<RunProvenance> {
 		const cwd = workspaceId
@@ -737,8 +955,14 @@ export class AnvilRuns {
 		return {
 			workspaceId: workspaceId ?? null,
 			...(cwd
-				? await readCode(cwd, runId)
-				: { commit: null, dirty: null, tree: null, snapshot: null }),
+				? await readCode(cwd, spec.args, runId)
+				: {
+						commit: null,
+						dirty: null,
+						tree: null,
+						code: null,
+						snapshot: null,
+					}),
 		};
 	}
 
@@ -762,22 +986,20 @@ export class AnvilRuns {
 
 	private nextQueued(gpu: boolean) {
 		if (!this.ready || this.stopped) return;
-		const queued = this.db
-			.select()
-			.from(anvilTrainingRuns)
-			.where(eq(anvilTrainingRuns.status, "queued"))
-			.orderBy(asc(anvilTrainingRuns.createdAt), sql`rowid`)
-			.all();
+		const queued = this.queuedRuns();
 		clearTimeout(this.diskRetry);
 		this.diskRetry = undefined;
 		if (queued.length === 0) return;
 		const free = this.freeDiskBytes();
-		if (free !== null && free < this.limits().minFreeDiskGiB * GIB) {
+		const limits = this.limits();
+		const fits = queued.filter(
+			({ spec }) => free === null || free >= minFreeDiskGiB(spec, limits) * GIB,
+		);
+		if (fits.length < queued.length) {
 			this.diskRetry = setTimeout(() => this.advance(), DISK_RETRY_MS);
 			this.diskRetry.unref();
-			return;
 		}
-		return queued.find(({ spec }) => wantsGpu(spec) === gpu);
+		return fits.find(({ spec }) => wantsGpu(spec) === gpu);
 	}
 
 	private async advanceGpuRuns() {
@@ -885,7 +1107,7 @@ export class AnvilRuns {
 					}),
 				},
 			);
-			this.watch(next, child, lease);
+			this.watch(next, child, source, lease);
 			const recorded = this.recordStart(next, cwd)
 				.catch((error) =>
 					console.warn("[anvil-runs] could not record the run inputs:", error),
@@ -906,19 +1128,24 @@ export class AnvilRuns {
 
 	private async recordStart(run: StoredRun, cwd: string) {
 		if (!run.provenance) return;
-		const { exact, tree } = run.provenance;
+		const { exact, tree, code: launched } = run.provenance;
 		// Code can change while the run waits. Record the code that the run used.
 		const waited = Date.now() - run.createdAt > QUEUE_WAIT_MS;
 		const [environment, data, code] = await Promise.all([
 			readEnvironment(run.spec.command, cwd),
 			fingerprintData(run.spec.data ?? [], cwd),
-			waited && !exact ? readCode(cwd, run.id) : null,
+			waited && !exact ? readCode(cwd, run.spec.args, run.id) : null,
 		]);
 		if (this.stopped) return;
 		this.update(run.id, {
 			provenance: {
 				...run.provenance,
-				...(code && { ...code, changedSinceLaunch: code.tree !== tree }),
+				...(code && {
+					...code,
+					changedSinceLaunch: launched
+						? code.code !== launched
+						: code.tree !== tree,
+				}),
 				environment,
 				data,
 			},
@@ -928,6 +1155,7 @@ export class AnvilRuns {
 	private watch(
 		{ id, spec }: StoredRun,
 		child: ActiveRun["child"],
+		cwd: string,
 		lease: GpuLease | undefined,
 	) {
 		const active: ActiveRun = {
@@ -942,10 +1170,14 @@ export class AnvilRuns {
 			hadOutput: false,
 			usesGpu: wantsGpu(spec),
 			lease,
+			logMetrics: new LogMetrics(join(this.outputRoot, id)),
+			cwd,
+			startedAt: Date.now(),
 		};
 		const append = (chunk: string) => {
 			if (this.active.get(id) !== active) return;
 			active.hadOutput = true;
+			active.logMetrics.read(chunk);
 			active.logTail += chunk;
 			if (active.logTail.length > LOG_TAIL_CHARS) {
 				active.logTail = active.logTail.slice(-LOG_TAIL_CHARS);
@@ -953,6 +1185,7 @@ export class AnvilRuns {
 			}
 			active.logTimer ??= setTimeout(() => {
 				active.logTimer = undefined;
+				active.logMetrics.flush();
 				this.update(id, {
 					logTail: active.logTail,
 					logTruncated: active.logTruncated,
@@ -965,10 +1198,10 @@ export class AnvilRuns {
 		child.stdout.setEncoding("utf8").on("data", append);
 		child.stderr.setEncoding("utf8").on("data", append);
 		child.stdin.on("error", () => {});
-		child.once("close", (exitCode) => this.finish(active, exitCode));
+		child.once("close", (exitCode) => this.end(active, exitCode));
 		// A detached grandchild can hold the output pipes open after the run ends.
 		child.once("exit", (exitCode) => {
-			setTimeout(() => this.finish(active, exitCode), OUTPUT_DRAIN_MS).unref();
+			setTimeout(() => this.end(active, exitCode), OUTPUT_DRAIN_MS).unref();
 		});
 		this.active.set(id, active);
 		lease?.compromised.addEventListener(
@@ -1054,7 +1287,7 @@ export class AnvilRuns {
 			stallMs: (spec.limits?.stallMinutes ?? limits.stallMinutes) * MINUTE_MS,
 			divergence: findDivergence(losses, active.firstLoss),
 			freeDiskBytes: this.freeDiskBytes(),
-			minFreeDiskBytes: limits.minFreeDiskGiB * GIB,
+			minFreeDiskBytes: minFreeDiskGiB(spec, limits) * GIB,
 		});
 		if (stop) this.stopActive(active, stop.reason, stop.message);
 	}
@@ -1068,6 +1301,50 @@ export class AnvilRuns {
 		active.cancelStatus = "failed";
 		this.update(active.id, { status: "canceling", stopReason });
 		active.child.stdin.end();
+	}
+
+	/** Keeps the checkpoints of the script before the next run can write over them. */
+	private end(active: ActiveRun, exitCode: number | null) {
+		if (this.active.get(active.id) !== active || active.keeping) return;
+		active.keeping = true;
+		active.logMetrics.end();
+		const runDir = join(this.outputRoot, active.id);
+		const isKept = (path: string) =>
+			["checkpoints", "source"].some((name) =>
+				path.startsWith(join(runDir, name)),
+			);
+		const found = [
+			...findCheckpoints(active.cwd, active.startedAt),
+			...findCheckpoints(runDir, active.startedAt).filter(
+				({ path }) => !isKept(path),
+			),
+		];
+		const finishedAt = Date.now();
+		if (found.length === 0) {
+			this.finish(active, exitCode, finishedAt);
+			return;
+		}
+		void this.keep(active, runDir, found).finally(() =>
+			this.finish(active, exitCode, finishedAt),
+		);
+	}
+
+	private async keep(
+		active: ActiveRun,
+		runDir: string,
+		found: FoundCheckpoint[],
+	) {
+		const free = this.freeDiskBytes();
+		const reserve = (this.limits().minFreeDiskGiB * GIB) / 2;
+		const kept = await keepCheckpoints(
+			runDir,
+			found,
+			free === null ? null : free - reserve,
+		);
+		active.logTail +=
+			kept.length === found.length
+				? `[anvil] Saved ${kept.length} checkpoint(s) with the run.\n`
+				: `[anvil] Saved ${kept.length} of ${found.length} checkpoints with the run. The others stay in the project folder because the disk is almost full.\n`;
 	}
 
 	private finish(

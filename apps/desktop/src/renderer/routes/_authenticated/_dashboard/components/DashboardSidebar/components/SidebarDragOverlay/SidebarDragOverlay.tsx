@@ -31,7 +31,7 @@ export function SidebarDragOverlay({
 	if (activeItem.type === "lane") {
 		const labels: Record<SidebarLaneKey, string> = {
 			pinned: t({ message: "Pinned" }),
-			workspaces: isParadevShell ? t`Repositories` : t`Projects`,
+			workspaces: t`Projects`,
 			sessions: isParadevShell ? t`Chats` : t`Sessions`,
 		};
 		return (

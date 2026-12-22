@@ -27,7 +27,6 @@ import { navigateToWorkspaceAndThen } from "renderer/routes/_authenticated/_dash
 import { DaemonAutoUpdateFailureDialog } from "renderer/routes/_authenticated/components/DaemonAutoUpdateFailureDialog";
 import { DiffThemeSync } from "renderer/routes/_authenticated/components/DiffThemeSync";
 import { InterruptedChatsDialog } from "renderer/routes/_authenticated/components/InterruptedChatsDialog";
-import { LeaderboardAutoPublish } from "renderer/routes/_authenticated/components/LeaderboardAutoPublish";
 import { Onboarding } from "renderer/routes/_authenticated/components/Onboarding";
 import { OrganizationPluginSync } from "renderer/routes/_authenticated/components/OrganizationPluginSync";
 import { ParadevShellSync } from "renderer/routes/_authenticated/components/ParadevShellSync";
@@ -291,8 +290,7 @@ function AuthenticatedLayout() {
 									<NotificationController />
 									<ChatsStoreBridge />
 									<DockBadgeController />
-									{/* ANVIL: no Paradev GitHub star toast */}
-									<LeaderboardAutoPublish />
+									{/* ANVIL: no Paradev GitHub star toast, no usage leaderboard */}
 									{isOnboarded && (
 										<>
 											<PostOnboardingSetup />

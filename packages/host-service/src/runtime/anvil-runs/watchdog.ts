@@ -2,6 +2,7 @@ import { constants } from "node:fs";
 import { open, stat } from "node:fs/promises";
 import { join } from "node:path";
 import type { RunStopReason } from "@anvil/core";
+import { LOG_METRICS_FILE } from "./log-metrics";
 
 const TAIL_BYTES = 64 * 1024;
 const NON_FINITE_SAMPLES = 3;
@@ -11,9 +12,16 @@ const TRAIN_LOSS =
 	/"(?:train_|training_)?loss"\s*:\s*(NaN|-?Infinity|-?\d[\d.eE+-]*)/;
 
 export async function readTrainingLosses(runDir: string): Promise<number[]> {
+	const losses = await readLosses(join(runDir, "metrics.jsonl"));
+	return losses.length > 0
+		? losses
+		: readLosses(join(runDir, LOG_METRICS_FILE));
+}
+
+async function readLosses(path: string): Promise<number[]> {
 	try {
 		const file = await open(
-			join(runDir, "metrics.jsonl"),
+			path,
 			constants.O_RDONLY | constants.O_NOFOLLOW | constants.O_NONBLOCK,
 		);
 		try {

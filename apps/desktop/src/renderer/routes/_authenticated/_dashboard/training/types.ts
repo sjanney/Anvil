@@ -18,6 +18,7 @@ export interface RunRecord {
 	finishedAt: number | null;
 	exitCode: number | null;
 	stopReason?: RunStopReason | null;
+	experimentId?: string | null;
 	assignedGpuIds?: number[] | null;
 	configuration?: RunConfiguration | null;
 	provenance?: RunProvenance | null;

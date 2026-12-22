@@ -1,18 +1,33 @@
 import type { GuidedRun, RunSpec } from "@anvil/core";
 import { useLingui } from "@lingui/react/macro";
-import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
+import {
+	keepPreviousData,
+	useMutation,
+	useQuery,
+	useQueryClient,
+} from "@tanstack/react-query";
 import { useAnvilHost } from "renderer/lib/anvil-demo/useAnvilHost";
 
 const LIST_POLL_MS = 3000;
 
-export function useTrainingRuns(loadCompute = false, loadProposals = false) {
+export const RUNS_PAGE = 100;
+
+export function useTrainingRuns(
+	loadCompute = false,
+	loadProposals = false,
+	limit = RUNS_PAGE,
+) {
 	const { t } = useLingui();
 	const { activeHostUrl, client } = useAnvilHost();
 	const cache = useQueryClient();
 	const runsKey = ["anvil-training", activeHostUrl];
 	const runs = useQuery({
-		queryKey: [...runsKey, "list"],
-		queryFn: () => client?.anvilRuns.list.query() ?? Promise.resolve([]),
+		// The first page shares its key with the run watcher.
+		queryKey:
+			limit === RUNS_PAGE ? [...runsKey, "list"] : [...runsKey, "list", limit],
+		queryFn: () =>
+			client?.anvilRuns.list.query({ limit }) ?? Promise.resolve([]),
+		placeholderData: keepPreviousData,
 		enabled: !!client,
 		retry: false,
 		refetchInterval: (query) =>

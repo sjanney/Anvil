@@ -6,6 +6,7 @@ import { AnvilRunDelta } from "renderer/routes/_authenticated/_dashboard/compone
 import { AnvilRunStatusBadge } from "renderer/routes/_authenticated/_dashboard/components/AnvilRunStatusBadge";
 import {
 	headlineMetric,
+	metricFormat,
 	metricLabel,
 } from "renderer/routes/_authenticated/_dashboard/training/utils/runMetrics";
 
@@ -45,7 +46,10 @@ export function AnvilRunRowView({
 							{metricLabel(headline.key)}
 						</span>
 						<span className="shrink-0 font-medium tabular-nums">
-							{formatNumber(headline.value, { maximumSignificantDigits: 4 })}
+							{formatNumber(
+								headline.value,
+								metricFormat(headline.key, headline.value),
+							)}
 						</span>
 					</>
 				) : (

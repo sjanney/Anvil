@@ -1,4 +1,5 @@
-import type { RunSpec } from "@anvil/core";
+import type { RunCheckpoint, RunSpec } from "@anvil/core";
+import type { ExperimentRecord } from "./experiments/$experimentId/components/ExperimentRecordView";
 
 export const NOW = Date.UTC(2026, 11, 20, 16, 30, 0);
 const MINUTE = 60_000;
@@ -89,6 +90,14 @@ export const RUNNING_RECORD = {
 	},
 };
 
+const savedModel = (name: string): RunCheckpoint => ({
+	name,
+	sizeBytes: 61_000_000,
+	updatedAt: NOW - 22 * HOUR,
+	format: "model",
+	baseModel: null,
+});
+
 export const COMPLETED_RECORD = {
 	...SUCCEEDED_RUN,
 	logTail: "epoch 3/3  val_loss 1.842\nsaved checkpoints/final",
@@ -103,6 +112,10 @@ export const COMPLETED_RECORD = {
 			epoch: 3,
 		},
 		checkpoints: ["epoch-1", "epoch-2", "final"],
+	},
+	progress: {
+		samples: [],
+		checkpoints: ["epoch-1", "epoch-2", "final"].map(savedModel),
 	},
 };
 
@@ -158,4 +171,48 @@ export const LORA_RANK_16_RECORD = {
 		metrics: { eval_loss: 1.1842, eval_accuracy: 0.8731, train_loss: 1.0517 },
 		checkpoints: ["step-200", "step-400", "final"],
 	},
+};
+
+const setup = (runIds: string[], mean: number, spread: number) => ({
+	runIds,
+	seeds: runIds.length,
+	mean,
+	best: mean - spread,
+	worst: mean + spread,
+});
+
+const RANK_16 = setup(["rank-16-a", "rank-16-b"], 0.642, 0.004);
+const RANK_8 = setup(["rank-8-a", "rank-8-b"], 0.721, 0.006);
+
+export const EXPERIMENT: ExperimentRecord = {
+	id: "00000000-0000-4000-a000-000000000001",
+	goal: "Lower the validation loss without a larger model",
+	metric: "validation_loss",
+	direction: "min",
+	target: 0.65,
+	maxRuns: 10,
+	maxMinutes: 240,
+	status: "active",
+	conclusion: null,
+	budget: { runsLeft: 6, msLeft: 150 * MINUTE },
+	results: {
+		best: RANK_16,
+		baseline: RANK_8,
+		verdict: "better",
+		targetMet: true,
+		candidates: [RANK_16, RANK_8],
+	},
+	runs: [
+		{ id: "rank-16-b", rank: 16, seed: 1, value: 0.646 },
+		{ id: "rank-16-a", rank: 16, seed: 0, value: 0.638 },
+		{ id: "rank-8-b", rank: 8, seed: 1, value: 0.727 },
+		{ id: "rank-8-a", rank: 8, seed: 0, value: 0.715 },
+	].map(({ rank, ...run }) => ({
+		...run,
+		name: `LoRA rank ${rank}`,
+		status: "succeeded",
+		hypothesis:
+			run.id === "rank-16-a" ? "A larger adapter keeps more detail" : null,
+		conclusion: null,
+	})),
 };

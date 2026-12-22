@@ -1,52 +1,102 @@
 import { execFile } from "node:child_process";
 import { promisify } from "node:util";
-import { runSpecSchema } from "@anvil/core";
+import { deflateSync } from "node:zlib";
+import { runSpecSchema, SMALL_RUN_DISK_GIB } from "@anvil/core";
 import { z } from "zod";
 import { hubRepoId } from "./hugging-face";
 import type { TinyTextCheckpoint } from "./tiny-text-checkpoint";
+import { TrainingError } from "./training-error";
 
 const execute = promisify(execFile);
 
-export const playgroundInput = z.object({
-	model: hubRepoId,
+const checkpointChoice = {
+	model: hubRepoId.optional(),
 	checkpointRunId: z.uuid().optional(),
+	/** A checkpoint of that run. Without it, the run's tiny text checkpoint. */
+	checkpoint: z.string().min(1).max(255).optional(),
+};
+
+export const playgroundInput = z.object({
+	...checkpointChoice,
 	prompt: z.string().trim().min(1).max(4096),
-	maxTokens: z.number().int().min(1).max(256).default(96),
+	maxTokens: z.number().int().min(1).max(1024).default(96),
 });
 
+export const evaluationScoring = z.enum(["exact", "contains"]);
+
 export const evaluationInput = z.object({
-	model: hubRepoId,
-	checkpointRunId: z.uuid().optional(),
+	...checkpointChoice,
 	name: runSpecSchema.shape.name,
+	scoring: evaluationScoring.default("exact"),
 	examples: z
 		.array(
 			z.object({
-				prompt: z.string().trim().min(1).max(1024),
-				expected: z.string().trim().min(1).max(1024),
+				prompt: z.string().trim().min(1).max(4096),
+				expected: z.string().trim().min(1).max(4096),
 			}),
 		)
 		.min(1)
-		.max(16),
+		.max(1000),
 });
 
+/** What a script opens: a downloaded model, a saved folder, or both for an adapter. */
+export interface ModelSource {
+	model?: string;
+	adapter?: string;
+	/** Where to find the tokenizer when the checkpoint does not include one. */
+	tokenizer?: string;
+	tiny?: TinyTextCheckpoint;
+}
+
 const loadModel = `
-import torch
-from transformers import AutoModelForCausalLM, AutoTokenizer
+import os
+os.environ["HF_HUB_OFFLINE"] = "1"
+from pathlib import Path
 
-tokenizer = AutoTokenizer.from_pretrained(request["model"], local_files_only=True, trust_remote_code=False)
-model = AutoModelForCausalLM.from_pretrained(request["model"], local_files_only=True, trust_remote_code=False, use_safetensors=True)
-model.eval()
+def read_config(source):
+    if Path(source).is_dir():
+        path = Path(source) / "config.json"
+    else:
+        from huggingface_hub import hf_hub_download
+        path = hf_hub_download(source, "config.json", local_files_only=True)
+    return json.loads(Path(path).read_text())
 
-def complete(prompt, max_tokens):
-    inputs = tokenizer(prompt, return_tensors="pt", truncation=True, max_length=512)
-    with torch.inference_mode():
-        output = model.generate(**inputs, max_new_tokens=max_tokens, do_sample=False, pad_token_id=tokenizer.eos_token_id)
-    return tokenizer.decode(output[0][inputs.input_ids.shape[1]:], skip_special_tokens=True)
+def with_template(tokenizer, prompt):
+    if not getattr(tokenizer, "chat_template", None):
+        return None
+    messages = [{"role": "user", "content": prompt}]
+    return tokenizer.apply_chat_template(messages, add_generation_prompt=True, enable_thinking=False, return_dict=False)
+
+adapter = source.get("adapter")
+if (adapter and (Path(adapter) / "adapters.safetensors").exists()) or "quantization" in read_config(source["model"]):
+    from mlx_lm import generate, load
+    model, tokenizer = load(source["model"], adapter_path=adapter)
+
+    def complete(prompt, max_tokens):
+        return generate(model, tokenizer, with_template(tokenizer, prompt) or prompt, max_tokens=max_tokens)
+else:
+    import torch
+    from transformers import AutoModelForCausalLM, AutoTokenizer
+    device = "cuda" if torch.cuda.is_available() else "mps" if torch.backends.mps.is_available() else "cpu"
+    has_tokenizer = not Path(source["model"]).is_dir() or (Path(source["model"]) / "tokenizer_config.json").exists()
+    tokenizer = AutoTokenizer.from_pretrained(source["model"] if has_tokenizer else source.get("tokenizer") or source["model"], local_files_only=True, trust_remote_code=False)
+    model = AutoModelForCausalLM.from_pretrained(source["model"], local_files_only=True, trust_remote_code=False, use_safetensors=True, dtype="auto")
+    if adapter:
+        from peft import PeftModel
+        model = PeftModel.from_pretrained(model, adapter)
+    model.to(device).eval()
+
+    def complete(prompt, max_tokens):
+        tokens = with_template(tokenizer, prompt) or tokenizer(prompt, truncation=True, max_length=4096).input_ids
+        inputs = torch.tensor([tokens], device=device)
+        with torch.inference_mode():
+            output = model.generate(inputs, attention_mask=torch.ones_like(inputs), max_new_tokens=max_tokens, do_sample=False, pad_token_id=tokenizer.eos_token_id)
+        return tokenizer.decode(output[0][len(tokens):], skip_special_tokens=True)
 `.trim();
 
 const loadTinyTextModel = `
-alphabet = request["checkpoint"]["alphabet"]
-weights = request["checkpoint"]["weights"]
+alphabet = source["tiny"]["alphabet"]
+weights = source["tiny"]["weights"]
 tokens = {character: index for index, character in enumerate(alphabet)}
 next_tokens = [max(range(len(row)), key=row.__getitem__) for row in weights]
 
@@ -59,72 +109,105 @@ def complete(prompt, max_tokens):
     return "".join(result)
 `.trim();
 
-function playgroundScript(checkpoint?: TinyTextCheckpoint) {
+const RESULT_MARK = "anvil-result:";
+
+function playgroundScript(source: ModelSource) {
 	return `
 import json
 import sys
 request = json.loads(sys.argv[1])
-${checkpoint ? loadTinyTextModel : loadModel}
-print(json.dumps({"text": complete(request["prompt"], request["maxTokens"])}))
+source = request["source"]
+${source.tiny ? loadTinyTextModel : loadModel}
+print("${RESULT_MARK}" + json.dumps({"text": complete(request["prompt"], request["maxTokens"])}))
 `.trim();
 }
 
-function evaluationScript(checkpoint?: TinyTextCheckpoint) {
+function evaluationScript(source: ModelSource) {
 	return `
 import base64
 import json
 import sys
-request = json.loads(base64.b64decode("".join(sys.argv[1:])))
-${checkpoint ? loadTinyTextModel : loadModel}
+import zlib
+request = json.loads(zlib.decompress(base64.b64decode("".join(sys.argv[1:]))))
+source = request["source"]
+${source.tiny ? loadTinyTextModel : loadModel}
 import os
 from pathlib import Path
 
 directory = Path(os.environ["ANVIL_RUN_DIR"])
+metric = {"exact": "exact_match", "contains": "contains_match"}[request["scoring"]]
 matched = 0
-with (directory / "metrics.jsonl").open("w") as history:
+with (directory / "metrics.jsonl").open("w") as history, (directory / "answers.jsonl").open("w") as answers:
     for step, example in enumerate(request["examples"], start=1):
-        length = min(64, len(example["expected"])) if "checkpoint" in request else 64
+        expected = example["expected"].strip()
+        length = min(64, len(expected)) if "tiny" in source else max(64, 2 * len(expected))
         answer = complete(example["prompt"], length).strip()
-        matched += int(answer == example["expected"].strip())
-        history.write(json.dumps({"step": step, "exact_match": matched / step}) + "\\n")
+        correct = answer == expected if request["scoring"] == "exact" else expected.lower() in answer.lower()
+        matched += int(correct)
+        answers.write(json.dumps({**example, "answer": answer, "correct": correct}) + "\\n")
+        answers.flush()
+        history.write(json.dumps({"step": step, metric: matched / step}) + "\\n")
         history.flush()
         print(f"Evaluated {step} / {len(request['examples'])}")
-(directory / "metrics.json").write_text(json.dumps({"exact_match": matched / len(request["examples"]), "examples": len(request["examples"])}))
+(directory / "metrics.json").write_text(json.dumps({metric: matched / len(request["examples"]), "examples": len(request["examples"])}))
 `.trim();
 }
 
+// Linux limits one argument to 128 KiB, and the supervisor passes the command as one.
+const MAX_PAYLOAD = 80 * 1024;
+
 export function evaluationSpec(
 	input: z.output<typeof evaluationInput>,
+	source: ModelSource,
 	interpreter = "python3",
-	checkpoint?: TinyTextCheckpoint,
 ) {
-	const payload = Buffer.from(
+	const payload = deflateSync(
 		JSON.stringify({
-			model: input.model,
+			source,
 			examples: input.examples,
-			checkpoint,
+			scoring: input.scoring,
 		}),
 	).toString("base64");
-	const chunkedPayload = [];
-	for (let offset = 0; offset < payload.length; offset += 4096) {
-		chunkedPayload.push(payload.slice(offset, offset + 4096));
-	}
+	if (payload.length > MAX_PAYLOAD)
+		throw new TrainingError(
+			"PRECONDITION_FAILED",
+			"The examples are too long for one evaluation. Use fewer or shorter examples.",
+		);
 	return runSpecSchema.parse({
 		version: 1,
 		name: input.name,
 		command: interpreter,
-		args: ["-u", "-c", evaluationScript(checkpoint), ...chunkedPayload],
+		args: [
+			"-u",
+			"-c",
+			evaluationScript(source),
+			...(payload.match(/.{1,4096}/g) ?? []),
+		],
+		limits: { minFreeDiskGiB: SMALL_RUN_DISK_GIB },
 	});
+}
+
+/** The last line of a traceback says what went wrong. */
+function pythonProblem(error: unknown) {
+	const failure = error as Error & {
+		stderr?: string;
+		code?: string | number;
+		killed?: boolean;
+	};
+	if (failure.code === "ENOENT") return "Python was not found.";
+	if (failure.killed) return "The model took too long to answer.";
+	const lines = (failure.stderr ?? "").trim().split("\n").filter(Boolean);
+	return (lines.at(-1) ?? failure.message).slice(0, 600);
 }
 
 export class LocalPlayground {
 	private active = false;
 
 	async generate(
-		input: z.output<typeof playgroundInput>,
+		input: Pick<z.output<typeof playgroundInput>, "prompt" | "maxTokens">,
+		source: ModelSource,
 		signal?: AbortSignal,
 		interpreter = "python3",
-		checkpoint?: TinyTextCheckpoint,
 	) {
 		if (this.active) return null;
 		this.active = true;
@@ -133,21 +216,25 @@ export class LocalPlayground {
 				interpreter,
 				[
 					"-c",
-					playgroundScript(checkpoint),
-					JSON.stringify({ ...input, checkpoint }),
+					playgroundScript(source),
+					JSON.stringify({
+						prompt: input.prompt,
+						maxTokens: input.maxTokens,
+						source,
+					}),
 				],
-				{
-					signal,
-					timeout: 90_000,
-					maxBuffer: 64 * 1024,
-					env: {
-						...process.env,
-						HF_HUB_OFFLINE: "1",
-						TRANSFORMERS_OFFLINE: "1",
-					},
-				},
+				{ signal, timeout: 180_000, maxBuffer: 1024 * 1024 },
 			);
-			return z.object({ text: z.string() }).parse(JSON.parse(stdout.trim()));
+			const result = stdout.slice(
+				stdout.lastIndexOf(RESULT_MARK) + RESULT_MARK.length,
+			);
+			return z.object({ text: z.string() }).parse(JSON.parse(result.trim()));
+		} catch (error) {
+			if (signal?.aborted) throw error;
+			throw new TrainingError(
+				"PRECONDITION_FAILED",
+				`${interpreter} could not run this model. ${pythonProblem(error)}`,
+			);
 		} finally {
 			this.active = false;
 		}

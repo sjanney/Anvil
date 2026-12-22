@@ -19,7 +19,7 @@ export interface ComparableRun {
 
 const HEADLINE_ORDER = [
 	/^(eval|val|valid|validation|test|held_?out).*loss$/i,
-	/exact_match|accuracy|(^|_)acc$|(^|_)f1$/i,
+	/(exact|contains)_match|accuracy|(^|_)acc$|(^|_)f1$/i,
 	/loss$/i,
 ];
 
@@ -61,7 +61,18 @@ export function metricLabel(key: string): string {
 
 const COMPACT_FROM = 1_000_000;
 
-export function metricFormat(value: number): Intl.NumberFormatOptions {
+/** Anvil's own evals write these as a share of the examples. */
+const SHARE = /(exact|contains)_match$/i;
+
+export function isShare(key: string) {
+	return SHARE.test(key);
+}
+
+export function metricFormat(
+	key: string,
+	value: number,
+): Intl.NumberFormatOptions {
+	if (isShare(key)) return { style: "percent", maximumFractionDigits: 1 };
 	return {
 		maximumSignificantDigits: 4,
 		notation: Math.abs(value) >= COMPACT_FROM ? "compact" : "standard",
@@ -84,6 +95,11 @@ export function latestSample(
 	return sample && value !== undefined
 		? { key, value, step: sample.step }
 		: null;
+}
+
+function scriptName({ args }: ComparableRun["spec"]): string | null {
+	const script = args.find((arg) => /\.(py|sh)$/.test(arg));
+	return script?.split("/").at(-1) ?? null;
 }
 
 function comparisonGroup(run: ComparableRun, key: string): string {
@@ -127,10 +143,13 @@ export function previousBest(
 	return direction === "lower" ? Math.min(...values) : Math.max(...values);
 }
 
-/** The runs with the best headline result among finished runs with the same script, model and data. */
-export function bestRunIds(
+/**
+ * The runs with the best headline result among finished runs with the same script, model and data.
+ * Each maps to the name of that script, or to null for a built-in recipe.
+ */
+export function bestRuns(
 	runs: readonly ComparableRun[],
-): ReadonlySet<string> {
+): ReadonlyMap<string, string | null> {
 	const groups = new Map<
 		string,
 		{ key: string; values: { runId: string; value: number }[] }
@@ -143,9 +162,11 @@ export function bestRunIds(
 		group.values.push({ runId: run.id, value: headline.value });
 		groups.set(id, group);
 	}
-	return new Set(
-		[...groups.values()].flatMap(
-			({ key, values }) => bestRunByMetric(key, values) ?? [],
-		),
+	const scripts = new Map(runs.map(({ id, spec }) => [id, scriptName(spec)]));
+	return new Map(
+		[...groups.values()].flatMap(({ key, values }) => {
+			const best = bestRunByMetric(key, values);
+			return best ? [[best, scripts.get(best) ?? null] as const] : [];
+		}),
 	);
 }

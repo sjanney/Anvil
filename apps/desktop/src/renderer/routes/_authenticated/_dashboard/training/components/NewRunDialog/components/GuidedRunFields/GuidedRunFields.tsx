@@ -1,13 +1,6 @@
 import type { GuidedRun, TrainingCompute } from "@anvil/core";
-import { Trans } from "@lingui/react/macro";
+import { Trans, useLingui } from "@lingui/react/macro";
 import { Button } from "@superset/ui/button";
-import {
-	Dialog,
-	DialogContent,
-	DialogDescription,
-	DialogHeader,
-	DialogTitle,
-} from "@superset/ui/dialog";
 import { Input } from "@superset/ui/input";
 import { Label } from "@superset/ui/label";
 import {
@@ -19,13 +12,26 @@ import {
 } from "@superset/ui/select";
 import { Textarea } from "@superset/ui/textarea";
 import { useState } from "react";
-import { HubBrowser } from "../../../HubBrowser";
+import { suggestRunName } from "../../utils/suggestRunName";
+import { type FineTuneDraft, FineTuneFields } from "../FineTuneFields";
+import { HubDialog } from "../HubDialog";
+import { RecipeName } from "../RecipeName";
 
 export type TrainingRecipe = GuidedRun["recipe"] | "tiny-text";
+
+const RECIPES: TrainingRecipe[] = [
+	"lora",
+	"project-script",
+	"tiny-text",
+	"linear-regression",
+];
 
 interface GuidedRunFieldsProps {
 	recipe: TrainingRecipe;
 	onRecipe: (recipe: TrainingRecipe) => void;
+	fineTune: FineTuneDraft;
+	onFineTune: (value: FineTuneDraft) => void;
+	downloadedModels: string[];
 	compute?: TrainingCompute | null;
 	draft: GuidedRun | null;
 }
@@ -33,14 +39,27 @@ interface GuidedRunFieldsProps {
 export function GuidedRunFields({
 	recipe,
 	onRecipe,
+	fineTune,
+	onFineTune,
+	downloadedModels,
 	compute,
 	draft,
 }: GuidedRunFieldsProps) {
+	const { t } = useLingui();
 	const custom = recipe === "project-script";
 	const previous = draft?.recipe === "project-script" ? draft : null;
 	const [model, setModel] = useState(previous?.model ?? "");
 	const [dataset, setDataset] = useState(previous?.dataset ?? "");
 	const [catalog, setCatalog] = useState<"models" | "datasets" | null>(null);
+	const [typedName, setTypedName] = useState<string | null>(
+		draft?.name ?? null,
+	);
+	const suggestedName = {
+		lora: suggestRunName(fineTune.model, fineTune.dataset),
+		"project-script": suggestRunName(model, dataset),
+		"tiny-text": t`Tiny text model`,
+		"linear-regression": t`Linear regression`,
+	}[recipe].slice(0, 120);
 
 	return (
 		<div className="grid gap-4 sm:grid-cols-2">
@@ -56,15 +75,17 @@ export function GuidedRunFields({
 						<SelectValue />
 					</SelectTrigger>
 					<SelectContent>
-						<SelectItem value="linear-regression">
-							<Trans>Linear regression</Trans>
-						</SelectItem>
-						<SelectItem value="tiny-text" disabled={compute?.python === null}>
-							<Trans>Tiny text model</Trans>
-						</SelectItem>
-						<SelectItem value="project-script">
-							<Trans>Project script</Trans>
-						</SelectItem>
+						{RECIPES.map((value) => (
+							<SelectItem
+								key={value}
+								value={value}
+								disabled={
+									value !== "project-script" && compute?.python === null
+								}
+							>
+								<RecipeName recipe={value} />
+							</SelectItem>
+						))}
 					</SelectContent>
 				</Select>
 			</div>
@@ -75,67 +96,21 @@ export function GuidedRunFields({
 				<Input
 					id="anvil-name"
 					name="name"
-					key={recipe}
-					defaultValue={
-						draft?.recipe === recipe ||
-						(recipe === "tiny-text" && draft?.recipe === "project-script")
-							? draft.name
-							: ""
-					}
+					value={typedName ?? suggestedName}
+					onChange={(event) => setTypedName(event.target.value)}
 					maxLength={120}
 					required
 				/>
 			</div>
+			{recipe === "lora" && (
+				<FineTuneFields
+					value={fineTune}
+					onChange={onFineTune}
+					downloadedModels={downloadedModels}
+				/>
+			)}
 			{custom && (
 				<>
-					<div className="space-y-2">
-						<Label htmlFor="anvil-model">
-							<Trans>Model</Trans>
-						</Label>
-						<Input
-							id="anvil-model"
-							name="model"
-							value={model}
-							onChange={(event) => setModel(event.target.value)}
-							maxLength={512}
-						/>
-						<Button
-							type="button"
-							variant="outline"
-							size="sm"
-							onClick={() => setCatalog("models")}
-						>
-							<Trans>Browse</Trans>
-						</Button>
-					</div>
-					<div className="space-y-2">
-						<Label htmlFor="anvil-dataset">
-							<Trans>Dataset</Trans>
-						</Label>
-						<Input
-							id="anvil-dataset"
-							name="dataset"
-							value={dataset}
-							onChange={(event) => setDataset(event.target.value)}
-							maxLength={512}
-						/>
-						<Button
-							type="button"
-							variant="outline"
-							size="sm"
-							onClick={() => setCatalog("datasets")}
-						>
-							<Trans>Browse</Trans>
-						</Button>
-					</div>
-					<div className="space-y-2 sm:col-span-2">
-						<p className="text-muted-foreground text-xs">
-							<Trans>
-								Model and dataset are optional and passed to your script as
-								environment variables.
-							</Trans>
-						</p>
-					</div>
 					<div className="space-y-2">
 						<Label htmlFor="anvil-command">
 							<Trans>Command</Trans>
@@ -163,7 +138,7 @@ export function GuidedRunFields({
 							</SelectTrigger>
 							<SelectContent>
 								<SelectItem value="cpu">
-									<Trans>CPU</Trans>
+									{compute?.appleGpu?.name ?? <Trans>CPU</Trans>}
 								</SelectItem>
 								{compute?.gpus
 									.filter(({ id }) => id <= 255)
@@ -183,6 +158,7 @@ export function GuidedRunFields({
 							id="anvil-args"
 							name="args"
 							defaultValue={previous?.args.join("\n")}
+							placeholder={"train.py\n--epochs=3"}
 							rows={3}
 							spellCheck={false}
 						/>
@@ -190,38 +166,68 @@ export function GuidedRunFields({
 							<Trans>Enter one argument per line.</Trans>
 						</p>
 					</div>
+					<div className="space-y-2">
+						<Label htmlFor="anvil-model">
+							<Trans>Model</Trans>
+						</Label>
+						<div className="flex gap-2">
+							<Input
+								id="anvil-model"
+								name="model"
+								value={model}
+								onChange={(event) => setModel(event.target.value)}
+								placeholder={t`Optional`}
+								maxLength={512}
+							/>
+							<Button
+								type="button"
+								variant="outline"
+								aria-label={t`Browse models`}
+								onClick={() => setCatalog("models")}
+							>
+								<Trans>Browse</Trans>
+							</Button>
+						</div>
+					</div>
+					<div className="space-y-2">
+						<Label htmlFor="anvil-dataset">
+							<Trans>Dataset</Trans>
+						</Label>
+						<div className="flex gap-2">
+							<Input
+								id="anvil-dataset"
+								name="dataset"
+								value={dataset}
+								onChange={(event) => setDataset(event.target.value)}
+								placeholder={t`Optional`}
+								maxLength={512}
+							/>
+							<Button
+								type="button"
+								variant="outline"
+								aria-label={t`Browse datasets`}
+								onClick={() => setCatalog("datasets")}
+							>
+								<Trans>Browse</Trans>
+							</Button>
+						</div>
+					</div>
+					<p className="text-muted-foreground text-xs sm:col-span-2">
+						<Trans>
+							Your script gets the model and dataset as ANVIL_MODEL and
+							ANVIL_DATASET.
+						</Trans>
+					</p>
+					<HubDialog
+						catalog={catalog}
+						onClose={() => setCatalog(null)}
+						onSelect={(kind, id) =>
+							kind === "models" ? setModel(id) : setDataset(id)
+						}
+					/>
 				</>
 			)}
-			<Dialog
-				open={catalog !== null}
-				onOpenChange={(open) => {
-					if (!open) setCatalog(null);
-				}}
-			>
-				<DialogContent className="max-h-[85vh] overflow-y-auto rounded-2xl sm:max-w-4xl">
-					<DialogHeader>
-						<DialogTitle>
-							{catalog === "datasets" ? (
-								<Trans>Dataset</Trans>
-							) : (
-								<Trans>Pick a model</Trans>
-							)}
-						</DialogTitle>
-						<DialogDescription>Hugging Face</DialogDescription>
-					</DialogHeader>
-					{catalog && (
-						<HubBrowser
-							kind={catalog}
-							onSelect={(id) => {
-								if (catalog === "models") setModel(id);
-								else setDataset(id);
-								setCatalog(null);
-							}}
-						/>
-					)}
-				</DialogContent>
-			</Dialog>
-			{!custom && (
+			{(recipe === "tiny-text" || recipe === "linear-regression") && (
 				<p className="text-muted-foreground text-sm sm:col-span-2">
 					{recipe === "tiny-text" ? (
 						<Trans>

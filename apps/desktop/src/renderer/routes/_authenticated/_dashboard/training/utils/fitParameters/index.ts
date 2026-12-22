@@ -1,0 +1,1 @@
+export { fitParameters } from "./fitParameters";

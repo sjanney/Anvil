@@ -214,7 +214,7 @@ const INTEGRATION_SEARCH_ITEMS: SettingsItem[] = INTEGRATIONS.map(
 	}),
 );
 
-const SETTINGS_ITEMS: SettingsItem[] = [
+const ALL_SETTINGS_ITEMS: SettingsItem[] = [
 	{
 		id: SETTING_ITEM_ID.MOBILE_APP,
 		section: "mobile",
@@ -2040,6 +2040,16 @@ const SETTINGS_ITEMS: SettingsItem[] = [
 		],
 	},
 ];
+
+// ANVIL: the local account cannot sign out, be deleted or join a leaderboard
+const HOSTED_ONLY_ITEMS = new Set<SettingItemId>([
+	SETTING_ITEM_ID.ACCOUNT_SIGNOUT,
+	SETTING_ITEM_ID.ACCOUNT_DELETE,
+	SETTING_ITEM_ID.ACCOUNT_LEADERBOARD,
+]);
+const SETTINGS_ITEMS = ALL_SETTINGS_ITEMS.filter(
+	(item) => !HOSTED_ONLY_ITEMS.has(item.id),
+);
 
 export function splitSearchTerms(query: string): string[] {
 	return query.trim().toLowerCase().split(/\s+/).filter(Boolean);

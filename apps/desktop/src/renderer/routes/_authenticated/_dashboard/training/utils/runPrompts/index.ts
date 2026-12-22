@@ -4,4 +4,5 @@ export {
 	fixRunPrompt,
 	nextRunPrompt,
 	reviewRunPrompt,
+	runExperimentPrompt,
 } from "./runPrompts";

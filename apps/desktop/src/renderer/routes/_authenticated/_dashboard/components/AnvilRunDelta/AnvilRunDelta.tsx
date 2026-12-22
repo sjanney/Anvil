@@ -2,6 +2,7 @@ import { Trans } from "@lingui/react/macro";
 import { useFormat } from "@superset/i18n/use-format";
 import { cn } from "@superset/ui/utils";
 import { metricDirection } from "../../training/utils/bestRunByMetric";
+import { isShare, metricFormat } from "../../training/utils/runMetrics";
 
 /** How a result compares with the best earlier run of the same experiment. */
 export function AnvilRunDelta({
@@ -31,7 +32,12 @@ export function AnvilRunDelta({
 				className,
 			)}
 		>
-			{gain > 0 ? (
+			{gain !== 0 && isShare(metric.key) ? (
+				<Trans>
+					Previous best:{" "}
+					{formatNumber(previousBest, metricFormat(metric.key, previousBest))}
+				</Trans>
+			) : gain > 0 ? (
 				<Trans>{amount} better than the previous best</Trans>
 			) : gain < 0 ? (
 				<Trans>{amount} short of the previous best</Trans>

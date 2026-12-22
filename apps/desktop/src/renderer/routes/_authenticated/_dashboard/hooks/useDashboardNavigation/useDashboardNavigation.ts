@@ -12,11 +12,8 @@ import {
 	useTasksFilterStore,
 } from "renderer/routes/_authenticated/_dashboard/tasks/stores/tasks-filter-state";
 
-const MODEL_PATHS = [
-	"/training/models",
-	"/training/playground",
-	"/training/evals",
-];
+const MODELS_PATH = "/training/models";
+const TEST_PATHS = ["/training/playground", "/training/evals"];
 const COMPUTE_PATH = "/training/compute";
 
 /** The rail's destinations. Each list screen reopens with the filters it last showed. */
@@ -68,11 +65,15 @@ export function useDashboardNavigation() {
 			pathname === "/training" ||
 			(pathname.startsWith("/training/") &&
 				pathname !== COMPUTE_PATH &&
-				!MODEL_PATHS.includes(pathname)),
+				pathname !== MODELS_PATH &&
+				!TEST_PATHS.includes(pathname)),
 		openTraining: () => navigate({ to: "/training" }),
 
-		isModelsOpen: MODEL_PATHS.includes(pathname),
-		openModels: () => navigate({ to: "/training/models" }),
+		isModelsOpen: pathname === MODELS_PATH,
+		openModels: () => navigate({ to: MODELS_PATH }),
+
+		isTestOpen: TEST_PATHS.includes(pathname),
+		openTest: () => navigate({ to: "/training/playground" }),
 
 		isComputeOpen: pathname === COMPUTE_PATH,
 		openCompute: () => navigate({ to: COMPUTE_PATH }),

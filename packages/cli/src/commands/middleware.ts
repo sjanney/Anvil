@@ -10,14 +10,16 @@ const COMMANDS_NEEDING_OWN_LOGIN = new Set(["start"]);
 const COMMANDS_RUNNING_SIGNED_OUT = new Set(["pages pull"]);
 
 export default middleware(async (opts) => {
-	const options = opts.options as { apiKey?: string };
+	const options = opts.options as { apiKey?: string; local?: boolean };
 	const { config, api, bearer, authSource } = await resolveAuth(
 		options.apiKey,
 		{
 			useHostToken: !COMMANDS_NEEDING_OWN_LOGIN.has(opts.commandPath[0] ?? ""),
-			allowSignedOut: COMMANDS_RUNNING_SIGNED_OUT.has(
-				opts.commandPath.join(" "),
-			),
+			allowSignedOut:
+				COMMANDS_RUNNING_SIGNED_OUT.has(opts.commandPath.join(" ")) ||
+				// ANVIL: a local project needs no account.
+				(options.local === true &&
+					opts.commandPath.join(" ") === "projects create"),
 		},
 	);
 

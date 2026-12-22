@@ -26,7 +26,11 @@ import {
 	YAxis,
 } from "recharts";
 import { AnvilMetricNumber } from "../../../components/AnvilMetricNumber";
-import { defaultMetric, metricLabel } from "../../utils/runMetrics";
+import {
+	defaultMetric,
+	metricFormat,
+	metricLabel,
+} from "../../utils/runMetrics";
 import { CurveEndPoint } from "./components/CurveEndPoint";
 
 interface RunProgressChartProps {
@@ -89,8 +93,10 @@ export function RunProgressChart({
 	);
 	if (!points.length) return null;
 	const last = series.length === 1 ? points.at(-1) : undefined;
-	const shortNumber = (value: number) =>
-		formatNumber(value, { maximumSignificantDigits: 4 });
+	const shortStep = (step: number) =>
+		formatNumber(step, { maximumSignificantDigits: 4 });
+	const shortValue = (value: number) =>
+		formatNumber(value, metricFormat(metric, value));
 
 	return (
 		<section
@@ -112,6 +118,7 @@ export function RunProgressChart({
 					{!compact && last?.run0 !== undefined && (
 						<AnvilMetricNumber
 							key={metric}
+							metric={metric}
 							value={last.run0}
 							className="text-muted-foreground text-sm tabular-nums"
 						/>
@@ -159,7 +166,7 @@ export function RunProgressChart({
 							allowDecimals={false}
 							domain={["dataMin", "dataMax"]}
 							hide={compact}
-							tickFormatter={shortNumber}
+							tickFormatter={shortStep}
 							tickLine={false}
 							axisLine={false}
 							tickMargin={8}
@@ -168,7 +175,7 @@ export function RunProgressChart({
 							hide={compact}
 							width={52}
 							domain={["auto", "auto"]}
-							tickFormatter={shortNumber}
+							tickFormatter={shortValue}
 							tickLine={false}
 							axisLine={false}
 							tickMargin={8}

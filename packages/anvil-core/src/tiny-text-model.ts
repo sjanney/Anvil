@@ -1,4 +1,4 @@
-import { type RunSpec, runSpecSchema } from "./run-spec";
+import { type RunSpec, runSpecSchema, SMALL_RUN_DISK_GIB } from "./run-spec";
 
 const tinyTextModel = String.raw`
 import json
@@ -73,6 +73,7 @@ export function tinyTextModelSpec(name: string, interpreter = "python3") {
 		name,
 		command: interpreter,
 		args: ["-u", "-c", tinyTextModel],
+		limits: { minFreeDiskGiB: SMALL_RUN_DISK_GIB },
 	});
 }
 

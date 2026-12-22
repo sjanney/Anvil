@@ -1,14 +1,22 @@
-import { Trans } from "@lingui/react/macro";
+import { Trans, useLingui } from "@lingui/react/macro";
+import { errorMessage } from "@superset/i18n/errors";
+import { alert } from "@superset/ui/atoms/Alert";
+import { toast } from "@superset/ui/sonner";
 import { useQuery } from "@tanstack/react-query";
 import { createFileRoute, useNavigate } from "@tanstack/react-router";
 import { useCreateAgentSession } from "renderer/hooks/useCreateAgentSession";
 import { useNow } from "renderer/hooks/useNow";
 import { useAnvilHost } from "renderer/lib/anvil-demo/useAnvilHost";
+import { electronTrpc } from "renderer/lib/electron-trpc";
+import { DiskLimitButton } from "renderer/routes/_authenticated/_dashboard/components/DiskLimitButton";
 import { StateScreenShell } from "renderer/routes/_authenticated/_dashboard/components/StateScreenShell";
 import { useAnvilRun } from "renderer/routes/_authenticated/_dashboard/hooks/useAnvilRun";
+import { useRunWaits } from "renderer/routes/_authenticated/_dashboard/hooks/useRunWaits";
+import { useDeleteRun } from "../hooks/useDeleteRun";
 import { useRunHistory } from "../hooks/useRunHistory";
 import { previousBest } from "../utils/runMetrics";
 import { fixRunPrompt, reviewRunPrompt } from "../utils/runPrompts";
+import { EvalAnswers } from "./components/EvalAnswers";
 import { RunRecordView } from "./components/RunRecordView";
 import { useRelaunchRun } from "./hooks/useRelaunchRun";
 
@@ -21,17 +29,31 @@ export const Route = createFileRoute(
 });
 
 function RunPage() {
+	const { t } = useLingui();
 	const { runId } = Route.useParams();
 	const navigate = useNavigate();
 	const { activeHostUrl, client } = useAnvilHost();
 	const { run, cancel, isLoading } = useAnvilRun(runId);
 	const relaunch = useRelaunchRun(runId);
 	const history = useRunHistory();
+	const waits = useRunWaits(run?.status === "queued");
+	const remove = useDeleteRun();
+	const openFolder = electronTrpc.external.openFolderInFinder.useMutation({
+		onError: (error) => toast.error(errorMessage(error)),
+	});
 	const { createSession, isPending: isAskingAgent } = useCreateAgentSession();
 	const projects = useQuery({
 		queryKey: ["anvil-training", activeHostUrl, "projects"],
 		queryFn: () => client?.project.list.query() ?? [],
 		enabled: !!activeHostUrl,
+	});
+	const answers = useQuery({
+		queryKey: ["anvil-training", activeHostUrl, "answers", runId, run?.status],
+		queryFn: () => client?.anvilRuns.answers.query({ id: runId }) ?? [],
+		enabled:
+			!!client &&
+			run?.configuration?.recipe === "evaluation" &&
+			run.finishedAt !== null,
 	});
 	const active =
 		run?.status === "queued" ||
@@ -51,9 +73,51 @@ function RunPage() {
 		);
 	}
 
+	const confirmDelete = (checkpoint?: string) =>
+		alert({
+			title: checkpoint ? t`Delete this checkpoint?` : t`Delete this run?`,
+			description: checkpoint
+				? t`${checkpoint} will be removed from this machine. You cannot undo this.`
+				: t`${run.spec.name}, its metrics, logs and checkpoints will be removed from this machine. You cannot undo this.`,
+			actions: [
+				{ label: t`Cancel`, variant: "outline", onClick: () => {} },
+				{
+					label: t`Delete`,
+					variant: "destructive",
+					onClick: () =>
+						remove.mutate(
+							{ id: run.id, checkpoint },
+							{
+								onSuccess: () => {
+									if (!checkpoint) void navigate({ to: "/training" });
+								},
+							},
+						),
+				},
+			],
+		});
+
 	return (
 		<RunRecordView
 			run={run}
+			wait={waits.get(runId)}
+			waitAction={<DiskLimitButton />}
+			onDelete={confirmDelete}
+			onOpenFolder={(checkpoint) => {
+				const isFolder = run.progress?.checkpoints.some(
+					({ name, format }) =>
+						name === checkpoint && format !== "tiny-text" && format !== null,
+				);
+				openFolder.mutate(
+					checkpoint
+						? [
+								run.artifacts.path,
+								"checkpoints",
+								...(isFolder ? [checkpoint] : []),
+							].join("/")
+						: run.artifacts.path,
+				);
+			}}
 			projectName={
 				projects.data?.find((project) => project.id === run.projectId)?.name ??
 				null
@@ -76,6 +140,8 @@ function RunPage() {
 					{ preferChat: true },
 				)
 			}
-		/>
+		>
+			{!!answers.data?.length && <EvalAnswers answers={answers.data} />}
+		</RunRecordView>
 	);
 }

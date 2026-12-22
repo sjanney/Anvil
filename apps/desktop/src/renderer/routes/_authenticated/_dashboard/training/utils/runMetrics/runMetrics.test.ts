@@ -1,9 +1,10 @@
 import { describe, expect, test } from "bun:test";
 import {
-	bestRunIds,
+	bestRuns,
 	type ComparableRun,
 	headlineMetric,
 	latestSample,
+	metricFormat,
 	metricLabel,
 	previousBest,
 } from "./runMetrics";
@@ -24,6 +25,11 @@ function run(
 		...extra,
 	};
 }
+
+test("an eval score reads as a share, other metrics as plain numbers", () => {
+	expect(metricFormat("exact_match", 0.8).style).toBe("percent");
+	expect(metricFormat("eval_loss", 0.8).style).toBeUndefined();
+});
 
 describe("headlineMetric", () => {
 	test("prefers held-out loss, then accuracy, then any known metric", () => {
@@ -86,14 +92,14 @@ describe("previousBest", () => {
 	});
 });
 
-test("bestRunIds marks one run in each comparable group", () => {
+test("bestRuns names the script of the best run in each comparable group", () => {
 	expect([
-		...bestRunIds([
+		...bestRuns([
 			run("a", 1, { val_loss: 0.7 }),
 			run("b", 2, { val_loss: 0.6 }),
 			run("alone", 3, { exact_match: 0.8 }),
 		]),
-	]).toEqual(["b"]);
+	]).toEqual([["b", "train.py"]]);
 });
 
 test("latestSample reads the newest value of the main metric", () => {

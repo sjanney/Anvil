@@ -6,13 +6,7 @@ import { ComputeQueue } from "./ComputeQueue";
 
 const meta = {
 	component: ComputeQueue,
-	args: {
-		runs: [],
-		active: 0,
-		queued: 0,
-		isLoading: false,
-		hasError: false,
-	},
+	args: { runs: [], waits: new Map(), isLoading: false, hasError: false },
 	decorators: [
 		(Story) => (
 			<StoryRouter initialPath="/training/compute">
@@ -29,23 +23,24 @@ type Story = StoryObj<typeof meta>;
 
 export const Idle: Story = {
 	play: async ({ canvas }) => {
-		await expect(canvas.getByText("Idle")).toBeVisible();
+		await expect(canvas.getByText(/Nothing is running/)).toBeVisible();
 	},
 };
 
 export const Active: Story = {
 	args: {
-		active: 1,
-		queued: 1,
 		runs: [RUNS[1], RUNS[0], RUNS[2]],
+		waits: new Map([
+			[RUNS[1].id, { reason: "gpu", neededBytes: null, freeBytes: null }],
+		]),
 	},
 	play: async ({ canvas }) => {
 		const rows = within(
-			canvas.getByRole("list", { name: "Queue" }),
+			canvas.getByRole("list", { name: "Running and queued" }),
 		).getAllByRole("listitem");
 		await expect(rows).toHaveLength(2);
 		await expect(rows[0]).toHaveTextContent(RUNS[0].spec.name);
-		await expect(rows[1]).toHaveTextContent(RUNS[1].spec.name);
+		await expect(rows[1]).toHaveTextContent("Starts when a GPU is free");
 	},
 };
 

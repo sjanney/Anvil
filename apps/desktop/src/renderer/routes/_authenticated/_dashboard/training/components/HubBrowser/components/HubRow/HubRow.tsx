@@ -22,6 +22,7 @@ interface HubRowProps {
 	status?: HubDownloadStatus;
 	canDownload?: boolean;
 	onDownload?: () => void;
+	onPreview?: () => void;
 	onSelect?: () => void;
 	selectLabel?: ReactNode;
 	/** Shown once the model is on this machine. */
@@ -34,6 +35,7 @@ export function HubRow({
 	status,
 	canDownload = true,
 	onDownload,
+	onPreview,
 	onSelect,
 	selectLabel = <Trans>Select</Trans>,
 	readyAction,
@@ -53,7 +55,7 @@ export function HubRow({
 		},
 		{
 			key: "memory",
-			label: <Trans>Memory</Trans>,
+			label: <Trans>Memory to load</Trans>,
 			value: parameters
 				? formatNumber(loadedBytes(parameters) / 1e9, {
 						style: "unit",
@@ -126,7 +128,7 @@ export function HubRow({
 			</div>
 			<dl className="flex min-w-0 flex-wrap gap-x-5 gap-y-2">
 				{facts.map(({ key, label, value }) => (
-					<div key={key} className="w-20">
+					<div key={key} className="w-24">
 						<dt className="text-muted-foreground text-xs">{label}</dt>
 						<dd
 							className="truncate text-sm tabular-nums"
@@ -159,6 +161,11 @@ export function HubRow({
 						)}
 					</Button>
 				) : null}
+				{onPreview && (
+					<Button type="button" variant="ghost" size="sm" onClick={onPreview}>
+						<Trans>Preview</Trans>
+					</Button>
+				)}
 				{onSelect && (
 					<Button type="button" variant="outline" size="sm" onClick={onSelect}>
 						{selectLabel}

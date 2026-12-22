@@ -35,20 +35,31 @@ const CODE_PATHS = [
 	].map((pattern) => `:(exclude,top,glob)**/${pattern}`),
 ];
 
-async function git(cwd: string, args: string[], env?: Record<string, string>) {
-	const { stdout } = await execute("git", args, {
+// An untracked file of another type is usually something that a script wrote.
+const SOURCE_FILE =
+	/\.(py|pyi|pyx|ipynb|sh|bash|r|jl|lua|c|cc|cpp|h|hpp|cu|cuda|rs|go|js|ts|toml|ya?ml|cfg|ini|gin|jinja2?)$|(^|\/)(Makefile|Dockerfile|requirements[^/]*\.txt)$/i;
+
+async function git(
+	cwd: string,
+	args: string[],
+	env?: Record<string, string>,
+	input?: string,
+) {
+	const result = execute("git", args, {
 		cwd,
 		env: { ...process.env, ...env },
 		timeout: 20_000,
 		maxBuffer: 32 * 1024 * 1024,
 	});
-	return stdout;
+	if (input !== undefined) result.child.stdin?.end(input);
+	return (await result).stdout;
 }
 
 export interface CodeState {
 	commit: string | null;
 	dirty: boolean | null;
 	tree: string | null;
+	code: string | null;
 	snapshot: string | null;
 }
 
@@ -56,15 +67,18 @@ export interface CodeState {
  * Reads the exact code in a checkout, uncommitted and untracked files included,
  * and never touches its index. With `runId`, keeps it under refs/anvil/runs.
  * Environment files stay out, because Git objects outlive the file.
+ * `args` names files that count as code whatever their type.
  */
 export async function readCode(
 	cwd: string,
+	args: readonly string[],
 	runId?: string,
 ): Promise<CodeState> {
 	const state: CodeState = {
 		commit: null,
 		dirty: null,
 		tree: null,
+		code: null,
 		snapshot: null,
 	};
 	let scratch: string | undefined;
@@ -102,6 +116,31 @@ export async function readCode(
 			await git(cwd, ["update-ref", `refs/anvil/runs/${runId}`, commit]);
 			state.snapshot = commit;
 		}
+		const root = (await git(cwd, ["rev-parse", "--show-toplevel"])).trim();
+		const untracked = await git(root, [
+			"ls-files",
+			"-z",
+			"--others",
+			"--exclude-standard",
+			"--",
+			...CODE_PATHS,
+		]);
+		const written = untracked
+			.split("\0")
+			.filter(
+				(file) =>
+					file &&
+					!SOURCE_FILE.test(file) &&
+					!args.some((argument) => argument.includes(basename(file))),
+			);
+		if (written.length > 0)
+			await git(
+				root,
+				["update-index", "-z", "--force-remove", "--stdin"],
+				env,
+				`${written.join("\0")}\0`,
+			);
+		state.code = (await git(cwd, ["write-tree"], env)).trim();
 	} catch {
 		// Not a Git checkout, or Git refused: the run still works without a snapshot.
 	} finally {
@@ -132,6 +171,12 @@ async function changesAreSmall(cwd: string) {
 		if (bytes > MAX_SNAPSHOT_BYTES) return false;
 	}
 	return true;
+}
+
+export async function deleteSnapshot(cwd: string, runId: string) {
+	await git(cwd, ["update-ref", "-d", `refs/anvil/runs/${runId}`]).catch(
+		() => {},
+	);
 }
 
 export async function extractSnapshot(
@@ -235,19 +280,23 @@ export async function findDifferences(
 	spec: RunSpec,
 	recorded: {
 		tree?: string | null;
+		code?: string | null;
 		environment?: RunEnvironment | null;
 		data?: DataFingerprint[];
 	},
 	cwd: string,
 ): Promise<RunDifferences> {
 	const [code, environment, data] = await Promise.all([
-		readCode(cwd),
+		readCode(cwd, spec.args),
 		readEnvironment(spec.command, cwd),
 		fingerprintData(spec.data ?? [], cwd),
 	]);
 	const was = recorded.environment;
+	const [codeWas, codeNow] = recorded.code
+		? [recorded.code, code.code]
+		: [recorded.tree, code.tree];
 	return {
-		code: recorded.tree && code.tree ? recorded.tree !== code.tree : null,
+		code: codeWas && codeNow ? codeWas !== codeNow : null,
 		packages:
 			was && environment
 				? [

@@ -52,10 +52,13 @@ export const Queued: Story = {
 };
 
 export const WaitsForDiskSpace: Story = {
-	args: { run: QUEUED_RUN, neededDiskSpace: 10 },
+	args: {
+		run: QUEUED_RUN,
+		wait: { reason: "disk", neededBytes: 1e10, freeBytes: 5.4e9 },
+	},
 	play: async ({ canvas }) => {
 		await expect(
-			canvas.getByText("Starts when 10 GB of disk space is free"),
+			canvas.getByText(/Needs 10 GB of free disk space/),
 		).toBeVisible();
 	},
 };

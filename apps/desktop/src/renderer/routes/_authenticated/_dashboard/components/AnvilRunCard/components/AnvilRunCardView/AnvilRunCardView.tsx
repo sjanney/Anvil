@@ -17,11 +17,14 @@ import { AnvilMetricNumber } from "renderer/routes/_authenticated/_dashboard/com
 import { AnvilRunDelta } from "renderer/routes/_authenticated/_dashboard/components/AnvilRunDelta";
 import { AnvilRunFailure } from "renderer/routes/_authenticated/_dashboard/components/AnvilRunFailure";
 import { AnvilRunStatusBadge } from "renderer/routes/_authenticated/_dashboard/components/AnvilRunStatusBadge";
+import { AnvilRunWait } from "renderer/routes/_authenticated/_dashboard/components/AnvilRunWait";
 import { useGpuLabel } from "renderer/routes/_authenticated/_dashboard/hooks/useGpuLabel";
+import type { RunWait } from "renderer/routes/_authenticated/_dashboard/hooks/useRunWaits";
 import { RunProgressChart } from "renderer/routes/_authenticated/_dashboard/training/components/RunProgressChart";
 import {
 	headlineMetric,
 	latestSample,
+	metricFormat,
 	metricLabel,
 } from "renderer/routes/_authenticated/_dashboard/training/utils/runMetrics";
 
@@ -47,8 +50,9 @@ export interface AnvilRunCardViewProps {
 	previousBest?: number | null;
 	/** The run that holds the machine while this one is queued. */
 	waitingFor?: string;
-	/** The free disk space in GB this queued run waits for. */
-	neededDiskSpace?: number | null;
+	/** Why the queued run has not started. */
+	wait?: RunWait;
+	waitAction?: ReactNode;
 	now: number;
 	onCancel?: () => void;
 	onOpen?: () => void;
@@ -73,7 +77,8 @@ export function AnvilRunCardView({
 	samples,
 	previousBest = null,
 	waitingFor,
-	neededDiskSpace = null,
+	wait,
+	waitAction,
 	now,
 	onCancel,
 	onOpen,
@@ -94,8 +99,6 @@ export function AnvilRunCardView({
 	);
 	const shownOthers = others.slice(0, MAX_OTHER_METRICS);
 	const hiddenCount = others.length - shownOthers.length;
-	const number = (value: number) =>
-		formatNumber(value, { maximumSignificantDigits: 4 });
 	const facts: { key: string; text: ReactNode }[] = [
 		{ key: "model", text: run.configuration?.model },
 		{ key: "dataset", text: run.configuration?.dataset },
@@ -138,23 +141,13 @@ export function AnvilRunCardView({
 			</header>
 
 			<AnvilCollapse open={status === "queued"} className="-mt-3">
-				<p className="pt-3 text-muted-foreground text-sm">
-					{waitingFor ? (
-						<Trans>Starts after {waitingFor}</Trans>
-					) : neededDiskSpace !== null ? (
-						<Trans>
-							Starts when{" "}
-							{formatNumber(neededDiskSpace, {
-								style: "unit",
-								unit: "gigabyte",
-								maximumFractionDigits: 1,
-							})}{" "}
-							of disk space is free
-						</Trans>
-					) : (
-						<Trans>Starts when this machine is free</Trans>
-					)}
-				</p>
+				<div className="pt-3 text-muted-foreground text-sm">
+					<AnvilRunWait
+						wait={wait}
+						waitingFor={waitingFor}
+						action={waitAction}
+					/>
+				</div>
 			</AnvilCollapse>
 			<AnvilCollapse open={status === "canceling"} className="-mt-3">
 				<p className="pt-3 text-muted-foreground text-sm">
@@ -189,6 +182,7 @@ export function AnvilRunCardView({
 							<p className="font-medium text-2xl tabular-nums leading-tight">
 								<AnvilMetricNumber
 									key={`${figure === live}:${figure.key}`}
+									metric={figure.key}
 									value={figure.value}
 								/>
 							</p>
@@ -216,7 +210,9 @@ export function AnvilRunCardView({
 							<dt className="truncate text-muted-foreground" title={key}>
 								{metricLabel(key)}
 							</dt>
-							<dd className="tabular-nums">{number(value)}</dd>
+							<dd className="tabular-nums">
+								{formatNumber(value, metricFormat(key, value))}
+							</dd>
 						</div>
 					))}
 					{hiddenCount > 0 && (

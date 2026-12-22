@@ -2,7 +2,7 @@ import { z } from "zod";
 
 const argumentSchema = z
 	.string()
-	.max(4096)
+	.max(32_768)
 	.refine((value) => !value.includes("\0"));
 
 export const runSpecSchema = z
@@ -48,10 +48,11 @@ export const runSpecSchema = z
 				maxMinutes: z.number().int().min(1).optional(),
 				stallMinutes: z.number().int().min(1).optional(),
 				stopOnDivergence: z.boolean().optional(),
+				minFreeDiskGiB: z.number().min(0).max(100_000).optional(),
 			})
 			.optional()
 			.describe(
-				"Limits for this run. maxMinutes can only shorten the host's limit.",
+				"Limits for this run. maxMinutes and minFreeDiskGiB can only lower the host's values.",
 			),
 		resume: z
 			.strictObject({
@@ -101,10 +102,16 @@ export interface RunCheckpoint {
 	name: string;
 	sizeBytes: number | null;
 	updatedAt: number;
+	/** What Anvil can open here. Null when it only knows that the files exist. */
+	format: CheckpointFormat | null;
+	/** The model that an adapter changes. */
+	baseModel: string | null;
 }
 
+export type CheckpointFormat = "tiny-text" | "adapter" | "model";
+
 export interface RunConfiguration {
-	recipe: "linear-regression" | "project-script" | "evaluation";
+	recipe: "linear-regression" | "project-script" | "evaluation" | "lora";
 	model?: string;
 	dataset?: string;
 }
@@ -115,6 +122,8 @@ export interface RunProvenance {
 	dirty: boolean | null;
 	/** Git tree of the code, uncommitted changes included. Equal trees are equal code. */
 	tree?: string | null;
+	/** Like `tree`, without the files that scripts write. Decides if runs are repeats. */
+	code?: string | null;
 	/** Git commit that holds the exact code, uncommitted changes included. */
 	snapshot?: string | null;
 	/** The code changed between the launch and the start of the run. */
@@ -165,8 +174,22 @@ export const DEFAULT_TRAINING_LIMITS: TrainingLimits = {
 	stallMinutes: 30,
 };
 
+/** For built-in runs that save a few kilobytes. */
+export const SMALL_RUN_DISK_GIB = 0.5;
+
+export function minFreeDiskGiB(spec: RunSpec, limits: TrainingLimits) {
+	return Math.min(
+		spec.limits?.minFreeDiskGiB ?? limits.minFreeDiskGiB,
+		limits.minFreeDiskGiB,
+	);
+}
+
 export interface TrainingCompute {
 	python: string | null;
+	processor: { name: string; cores: number } | null;
+	/** The GPU of an Apple chip. It shares the system memory. */
+	appleGpu: { name: string } | null;
+	memoryBytes: number;
 	gpus: {
 		id: number;
 		name: string;

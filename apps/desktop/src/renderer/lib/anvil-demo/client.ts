@@ -1,14 +1,21 @@
-import { guidedRunSchema, guidedRunSpec, runSpecSchema } from "@anvil/core";
+import {
+	guidedRunSchema,
+	guidedRunSpec,
+	runSpecSchema,
+	trainingLimitsSchema,
+} from "@anvil/core";
 import type { AppRouter } from "@superset/host-service";
 import { createTRPCClient, TRPCClientError } from "@trpc/client";
 import { observable } from "@trpc/server/observable";
 import type { RunRecord } from "renderer/routes/_authenticated/_dashboard/training/types";
 import {
+	DEMO_ANSWERS,
 	DEMO_MODELS,
 	DEMO_PROJECTS,
 	DEMO_WORKSPACE_ID,
 	DEMO_WORKSPACE_NAME,
 	demoRunId,
+	makeDemoExperiment,
 } from "./fixtures";
 import { useAnvilDemoStore } from "./store";
 
@@ -44,6 +51,10 @@ function respond(path: string, input: Record<string, unknown>) {
 				python: "Python 3.12.8",
 				interpreter: demo.python,
 				freeDiskBytes: 682_000_000_000,
+				processor: { name: "AMD Ryzen 9 7950X", cores: 32 },
+				appleGpu: null,
+				memoryBytes: 128 * 1024 ** 3,
+				limits: demo.limits,
 				gpus: [
 					{
 						id: 0,
@@ -63,6 +74,9 @@ function respond(path: string, input: Record<string, unknown>) {
 				queue: {
 					active: active.length,
 					queued: demo.runs.filter(({ status }) => status === "queued").length,
+					waiting: demo.runs
+						.filter(({ status }) => status === "queued")
+						.map(({ id }) => ({ id, reason: "run", neededBytes: null })),
 				},
 			};
 		case "anvilRuns.setTrainingPython": {
@@ -112,8 +126,107 @@ function respond(path: string, input: Record<string, unknown>) {
 					: demo.downloads;
 			if (downloads !== demo.downloads)
 				update((state) => ({ ...state, downloads }));
-			return downloads.map((id) => ({ id, status: "downloaded" }));
+			return downloads.map((id) => {
+				const model = DEMO_MODELS.find((entry) => entry.id === id);
+				return {
+					id,
+					status: "downloaded",
+					sizeBytes: (model?.parameters ?? 0) * 2,
+					textGeneration: model?.task !== "feature-extraction",
+				};
+			});
 		}
+		case "anvilRuns.modelSize":
+			return {
+				bytes:
+					(DEMO_MODELS.find(({ id }) => id === input.id)?.parameters ?? 0) * 2,
+			};
+		case "anvilRuns.removeModel":
+			update((state) => ({
+				...state,
+				downloads: state.downloads.filter((id) => id !== input.id),
+			}));
+			return respond("anvilRuns.modelDownloads", {});
+		case "anvilRuns.datasetPreview":
+			return {
+				config: "default",
+				split: "train",
+				columns: ["prompt", "completion"],
+				rows: DEMO_ANSWERS.map(({ prompt, expected }) => [prompt, expected]),
+			};
+		case "anvilRuns.setLimits": {
+			const limits = {
+				...demo.limits,
+				...trainingLimitsSchema.partial().parse(input),
+			};
+			update((state) => ({ ...state, limits }));
+			return limits;
+		}
+		case "anvilRuns.storage": {
+			const runs = demo.runs
+				.filter(({ artifacts }) => artifacts.checkpoints.length > 0)
+				.map(({ id, spec }) => ({
+					id,
+					name: spec.name,
+					seed: spec.seed ?? null,
+					bytes: 132_000_000,
+				}));
+			return {
+				freeBytes: 682_000_000_000,
+				runsBytes: runs.reduce((sum, { bytes }) => sum + bytes, 0),
+				modelsBytes: DEMO_MODELS.filter(({ id }) =>
+					demo.downloads.includes(id),
+				).reduce((sum, { parameters }) => sum + parameters * 2, 0),
+				runs,
+			};
+		}
+		case "anvilRuns.checkpoints":
+			return demo.runs.flatMap((run) =>
+				(run.progress?.checkpoints ?? [])
+					.filter(({ format }) => format !== null)
+					.map((checkpoint) => ({
+						...checkpoint,
+						runId: run.id,
+						runName: run.spec.name,
+						projectId: run.projectId,
+					})),
+			);
+		case "anvilRuns.answers":
+			return DEMO_ANSWERS;
+		case "anvilRuns.remove":
+			update((state) => ({
+				...state,
+				runs: state.runs.filter(({ id }) => id !== input.id),
+			}));
+			return null;
+		case "anvilRuns.removeCheckpoint":
+			update((state) => ({
+				...state,
+				runs: state.runs.map((run) =>
+					run.id !== input.id
+						? run
+						: {
+								...run,
+								progress: run.progress && {
+									...run.progress,
+									checkpoints: run.progress.checkpoints.filter(
+										({ name }) => name !== input.name,
+									),
+								},
+								artifacts: {
+									...run.artifacts,
+									checkpoints: run.artifacts.checkpoints.filter(
+										(name) => name !== input.name,
+									),
+								},
+							},
+				),
+			}));
+			return null;
+		case "anvilRuns.experiments.list":
+			return [makeDemoExperiment(demo.runs, demo.now)];
+		case "anvilRuns.experiments.get":
+			return makeDemoExperiment(demo.runs, demo.now);
 		case "anvilRuns.cancel": {
 			const run = demo.runs.find(({ id }) => id === input.id);
 			if (!run || (run.status !== "running" && run.status !== "queued"))
@@ -169,7 +282,7 @@ function respond(path: string, input: Record<string, unknown>) {
 		}
 		case "anvilRuns.playground":
 			return {
-				text: String(input.model).startsWith("Qwen/")
+				text: input.checkpointRunId
 					? "The benchmark holds prompts, output length, and concurrency fixed. After a warm-up, record p50 and p95 latency alongside tokens per second and peak VRAM."
 					: "Warm up the model, use an identical prompt set, and record median and 95th-percentile latency. Check output quality before interpreting a speedup.",
 			};

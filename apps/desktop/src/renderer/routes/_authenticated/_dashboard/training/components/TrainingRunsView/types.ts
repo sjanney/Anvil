@@ -9,6 +9,7 @@ export interface TrainingRunRow {
 	startedAt: number | null;
 	finishedAt: number | null;
 	exitCode: number | null;
+	experimentId?: string | null;
 	configuration?: RunConfiguration | null;
 	/** Absent from a host older than this field. */
 	metrics?: Record<string, number> | null;

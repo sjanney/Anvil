@@ -1,7 +1,7 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { useMemo } from "react";
 import { useSettingsSearchQuery } from "renderer/stores/settings-state";
-import { getMatchingItemsForSection } from "../utils/settings-search";
+import { getVisibleItemsForSection } from "../utils/settings-search";
 import { AccountSettings } from "./components/AccountSettings";
 
 export const Route = createFileRoute("/_authenticated/settings/account/")({
@@ -11,12 +11,10 @@ export const Route = createFileRoute("/_authenticated/settings/account/")({
 function AccountSettingsPage() {
 	const searchQuery = useSettingsSearchQuery();
 
-	const visibleItems = useMemo(() => {
-		if (!searchQuery) return null;
-		return getMatchingItemsForSection(searchQuery, "account").map(
-			(item) => item.id,
-		);
-	}, [searchQuery]);
+	const visibleItems = useMemo(
+		() => getVisibleItemsForSection({ section: "account", searchQuery }),
+		[searchQuery],
+	);
 
 	return <AccountSettings visibleItems={visibleItems} />;
 }
