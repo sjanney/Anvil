@@ -179,10 +179,7 @@ function SignInPage() {
 			<div className="flex flex-1 items-center justify-center pb-[8vh]">
 				<div className="flex w-full max-w-xs flex-col items-center px-4">
 					<h1 className="mb-3">
-						<SupersetLogo
-							className="h-6 w-auto"
-							gradient={isWaitingForBrowser}
-						/>
+						<SupersetLogo className="h-8 w-auto" pulse={isWaitingForBrowser} />
 					</h1>
 
 					{isWaitingForBrowser ? (

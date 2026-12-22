@@ -1,0 +1,201 @@
+import { z } from "zod";
+
+const argumentSchema = z
+	.string()
+	.max(32_768)
+	.refine((value) => !value.includes("\0"));
+
+export const runSpecSchema = z
+	.strictObject({
+		version: z.literal(1),
+		name: z.string().trim().min(1).max(120),
+		command: argumentSchema.pipe(z.string().min(1)),
+		args: z.array(argumentSchema).max(128).default([]),
+		gpuIds: z
+			.array(z.number().int().min(0).max(255))
+			.max(16)
+			.refine(
+				(ids) => new Set(ids).size === ids.length,
+				"GPU IDs must be unique",
+			)
+			.default([])
+			.describe(
+				"Specific GPUs to use. The run waits until all of them are free.",
+			),
+		gpuCount: z
+			.number()
+			.int()
+			.min(1)
+			.max(16)
+			.optional()
+			.describe("Number of GPUs to use. Anvil picks free ones."),
+		seed: z
+			.number()
+			.int()
+			.min(0)
+			.max(2 ** 32 - 1)
+			.optional()
+			.describe("Random seed. The script reads it from ANVIL_SEED."),
+		data: z
+			.array(argumentSchema.pipe(z.string().min(1)))
+			.max(16)
+			.optional()
+			.describe(
+				"Dataset files or folders, relative to the project. Anvil fingerprints them.",
+			),
+		limits: z
+			.strictObject({
+				maxMinutes: z.number().int().min(1).optional(),
+				stallMinutes: z.number().int().min(1).optional(),
+				stopOnDivergence: z.boolean().optional(),
+				minFreeDiskGiB: z.number().min(0).max(100_000).optional(),
+			})
+			.optional()
+			.describe(
+				"Limits for this run. maxMinutes and minFreeDiskGiB can only lower the host's values.",
+			),
+		resume: z
+			.strictObject({
+				runId: z.uuid(),
+				checkpoint: z
+					.string()
+					.min(1)
+					.max(255)
+					.refine((name) => !/[\\/\0]/.test(name) && !/^\.+$/.test(name)),
+			})
+			.optional()
+			.describe(
+				"Checkpoint to continue from. The script reads its path from ANVIL_RESUME_FROM.",
+			),
+	})
+	.refine((spec) => !spec.gpuCount || spec.gpuIds.length === 0, {
+		path: ["gpuCount"],
+		message: "Choose a GPU count or specific GPU IDs",
+	});
+
+export type RunSpec = z.output<typeof runSpecSchema>;
+
+export function wantsGpu(spec: RunSpec) {
+	return !!spec.gpuCount || spec.gpuIds.length > 0;
+}
+
+export const runStatuses = [
+	"queued",
+	"running",
+	"canceling",
+	"succeeded",
+	"failed",
+	"canceled",
+	"interrupted",
+] as const;
+
+export type RunStatus = (typeof runStatuses)[number];
+
+export const runMetricsSchema = z.record(z.string().max(100), z.number());
+
+export interface RunMetricSample {
+	step: number;
+	values: Record<string, number>;
+}
+
+export interface RunCheckpoint {
+	name: string;
+	sizeBytes: number | null;
+	updatedAt: number;
+	/** What Anvil can open here. Null when it only knows that the files exist. */
+	format: CheckpointFormat | null;
+	/** The model that an adapter changes. */
+	baseModel: string | null;
+}
+
+export type CheckpointFormat = "tiny-text" | "adapter" | "model";
+
+export interface RunConfiguration {
+	recipe: "linear-regression" | "project-script" | "evaluation" | "lora";
+	model?: string;
+	dataset?: string;
+}
+
+export interface RunProvenance {
+	workspaceId: string | null;
+	commit: string | null;
+	dirty: boolean | null;
+	/** Git tree of the code, uncommitted changes included. Equal trees are equal code. */
+	tree?: string | null;
+	/** Like `tree`, without the files that scripts write. Decides if runs are repeats. */
+	code?: string | null;
+	/** Git commit that holds the exact code, uncommitted changes included. */
+	snapshot?: string | null;
+	/** The code changed between the launch and the start of the run. */
+	changedSinceLaunch?: boolean;
+	/** The run used a copy of a saved snapshot, not the live checkout. */
+	exact?: boolean;
+	environment?: RunEnvironment | null;
+	data?: DataFingerprint[];
+}
+
+export interface RunEnvironment {
+	python: string;
+	platform: string;
+	packages: Record<string, string>;
+}
+
+export interface DataFingerprint {
+	path: string;
+	/** `metadata` covers names, sizes and times only, for data too large to read. */
+	kind: "content" | "metadata" | "missing";
+	hash: string | null;
+	bytes: number;
+}
+
+export const runStopReasons = [
+	"time_limit",
+	"stalled",
+	"diverged",
+	"disk_low",
+	"budget",
+] as const;
+
+export type RunStopReason = (typeof runStopReasons)[number];
+
+export const trainingLimitsSchema = z.strictObject({
+	maxRunMinutes: z.number().int().min(1).max(43_200),
+	maxQueuedRuns: z.number().int().min(1).max(1000),
+	minFreeDiskGiB: z.number().min(0).max(100_000),
+	stallMinutes: z.number().int().min(1).max(43_200),
+});
+
+export type TrainingLimits = z.output<typeof trainingLimitsSchema>;
+
+export const DEFAULT_TRAINING_LIMITS: TrainingLimits = {
+	maxRunMinutes: 360,
+	maxQueuedRuns: 20,
+	minFreeDiskGiB: 10,
+	stallMinutes: 30,
+};
+
+/** For built-in runs that save a few kilobytes. */
+export const SMALL_RUN_DISK_GIB = 0.5;
+
+export function minFreeDiskGiB(spec: RunSpec, limits: TrainingLimits) {
+	return Math.min(
+		spec.limits?.minFreeDiskGiB ?? limits.minFreeDiskGiB,
+		limits.minFreeDiskGiB,
+	);
+}
+
+export interface TrainingCompute {
+	python: string | null;
+	processor: { name: string; cores: number } | null;
+	/** The GPU of an Apple chip. It shares the system memory. */
+	appleGpu: { name: string } | null;
+	memoryBytes: number;
+	gpus: {
+		id: number;
+		name: string;
+		memoryMiB: number | null;
+		usedMiB: number | null;
+		utilization: number | null;
+	}[];
+	freeDiskBytes: number | null;
+}

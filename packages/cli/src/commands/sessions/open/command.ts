@@ -6,7 +6,7 @@ import { sessionWorkspaceOptions } from "../../../lib/sessions";
 import { createCliToolContext } from "../../../lib/tool-context";
 
 export default command({
-	description: "Open a chat session in the Paradev desktop app",
+	description: "Open a chat session in the Anvil desktop app",
 	options: {
 		...sessionWorkspaceOptions,
 		session: string().required().desc("Chat session ID to open"),
@@ -60,7 +60,7 @@ export default command({
 			},
 			message: options.print
 				? url
-				: `Opening session ${found.session.sessionId} in Paradev desktop`,
+				: `Opening session ${found.session.sessionId} in Anvil desktop`,
 		};
 	},
 });

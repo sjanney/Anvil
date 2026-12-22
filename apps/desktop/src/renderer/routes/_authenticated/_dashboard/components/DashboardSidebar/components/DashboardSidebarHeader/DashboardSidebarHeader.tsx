@@ -164,7 +164,7 @@ export function DashboardSidebarHeader({
 						<TooltipTrigger asChild>
 							<Link
 								to="/training"
-								aria-label={t`Training runs`}
+								aria-label={t({ message: "Runs", context: "training section" })}
 								className="flex size-7 items-center justify-center rounded-md text-muted-foreground hover:bg-fill-hover"
 								activeProps={{ className: "bg-fill-selected" }}
 							>
@@ -172,7 +172,7 @@ export function DashboardSidebarHeader({
 							</Link>
 						</TooltipTrigger>
 						<TooltipContent side="right">
-							<Trans>Training runs</Trans>
+							<Trans context="training section">Runs</Trans>
 						</TooltipContent>
 					</Tooltip>
 

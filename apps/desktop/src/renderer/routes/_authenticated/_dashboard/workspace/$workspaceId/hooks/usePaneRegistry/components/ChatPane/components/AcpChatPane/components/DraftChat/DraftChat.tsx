@@ -1,6 +1,7 @@
 import type { UserContent } from "@superset/chat/protocol";
 import { ComposerDropZone } from "@superset/chat-ui/ComposerDropZone";
 import { type ReactNode, useCallback, useMemo, useRef } from "react";
+import { TrainingChatStarter } from "renderer/routes/_authenticated/_dashboard/components/TrainingChatStarter";
 import {
 	Composer,
 	type ComposerHandle,
@@ -65,7 +66,9 @@ export function DraftChat({
 					(prompts.length > 0 || status ? (
 						<PendingPromptsView prompts={prompts} status={status} />
 					) : (
-						<div className="min-h-0 flex-1" />
+						<TrainingChatStarter
+							onSelect={(prompt) => composerRef.current?.insertPrompt(prompt)}
+						/>
 					))}
 				{!transcript && prompts.length === 0 && (
 					<EnvironmentSetupNotice

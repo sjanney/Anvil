@@ -36,7 +36,7 @@ export async function fetchOk(
 	options: { signal?: AbortSignal; headers?: Record<string, string> } = {},
 ): Promise<Response> {
 	const response = await fetcher(url, {
-		headers: { "User-Agent": "Paradev-Desktop", ...options.headers },
+		headers: { "User-Agent": "Anvil-Desktop", ...options.headers },
 		signal: options.signal,
 	}).catch((cause) => {
 		throw new InstallError("offline", { cause });

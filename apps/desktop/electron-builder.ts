@@ -71,11 +71,7 @@ const config: Configuration = {
 	generateUpdatesFilesForAllChannels: true,
 
 	// Generate latest-mac.yml for auto-update (workflow handles actual upload)
-	publish: {
-		provider: "github",
-		owner: "paradevai",
-		repo: "paradev",
-	},
+	publish: null, // ANVIL: no release feed yet
 
 	// Directories
 	directories: {
@@ -192,7 +188,7 @@ const config: Configuration = {
 		fpm: ["--provides", "anvil", "--conflicts", "anvil", "--replaces", "anvil"],
 		afterInstall: "linux/after-install.tpl",
 		afterRemove: "linux/after-remove.tpl",
-		maintainer: "Paradev <support@paradev.com>",
+		maintainer: "Anvil contributors <noreply@localhost>", // ANVIL
 		depends: [
 			"libgtk-3-0",
 			"libnotify4",

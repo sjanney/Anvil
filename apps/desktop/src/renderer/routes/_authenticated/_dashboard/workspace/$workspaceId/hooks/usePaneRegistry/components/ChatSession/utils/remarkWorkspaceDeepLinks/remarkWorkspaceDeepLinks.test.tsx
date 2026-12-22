@@ -25,19 +25,19 @@ function hrefs(markdown: string): string[] {
 test("a workspace deep link becomes the workspace's web link", () => {
 	expect(
 		hrefs(
-			`[open](superset://v2-workspace/${ID}) [new](paradev://workspace/${ID})`,
+			`[open](anvil://v2-workspace/${ID}) [new](anvil-dev://workspace/${ID})`,
 		),
 	).toEqual([`${WEB_URL}/workspaces/${ID}`, `${WEB_URL}/workspaces/${ID}`]);
 });
 
 test("a bare deep link in prose is linked", () => {
-	expect(hrefs(`See superset://v2-workspace/${ID}.`)).toEqual([
+	expect(hrefs(`See anvil://v2-workspace/${ID}.`)).toEqual([
 		`${WEB_URL}/workspaces/${ID}`,
 	]);
 });
 
 test("a deep link to one chat keeps its session", () => {
-	expect(hrefs(`superset://v2-workspace/${ID}?sessionId=abc123`)).toEqual([
+	expect(hrefs(`anvil://v2-workspace/${ID}?sessionId=abc123`)).toEqual([
 		`${WEB_URL}/workspaces/${ID}?sessionId=abc123`,
 	]);
 });
@@ -45,13 +45,13 @@ test("a deep link to one chat keeps its session", () => {
 test("a deep link in code and other deep links stay as they are", () => {
 	expect(
 		hrefs(
-			`\`superset://v2-workspace/${ID}\` [auth](superset://auth/callback) superset://tasks/x`,
+			`\`anvil://v2-workspace/${ID}\` [auth](anvil://auth/callback) anvil://tasks/x`,
 		),
 	).toEqual([]);
 });
 
 test("an autolink shows the web link, so the chat can name the workspace", () => {
-	const html = render(`<superset://v2-workspace/${ID}>`);
+	const html = render(`<anvil://v2-workspace/${ID}>`);
 	expect(html).toContain(`>${WEB_URL}/workspaces/${ID}</a>`);
-	expect(html).not.toContain("superset://");
+	expect(html).not.toContain("anvil://");
 });

@@ -79,9 +79,8 @@ const IS_AUTO_UPDATE_PLATFORM = PLATFORM.IS_MAC || PLATFORM.IS_LINUX;
 // (for example latest-mac.yml and latest-linux.yml) from the correct release.
 // - Stable: fetches from /releases/latest/download/ (latest non-prerelease)
 // - Canary: fetches from /releases/download/desktop-canary/ (rolling canary tag)
-const UPDATE_FEED_URL = IS_PRERELEASE
-	? "https://github.com/paradevai/paradev/releases/download/desktop-canary"
-	: "https://github.com/paradevai/paradev/releases/latest/download";
+// ANVIL: no Anvil feed exists yet, and upstream's feed would replace Anvil with Paradev.
+const UPDATE_FEED_URL: string = "";
 
 export type { AutoUpdateStatusEvent } from "shared/auto-update";
 
@@ -327,7 +326,11 @@ function showUpdateStagedDialog(): void {
 }
 
 export function checkForUpdates(): void {
-	if (env.NODE_ENV === "development" || !IS_AUTO_UPDATE_PLATFORM) {
+	if (
+		env.NODE_ENV === "development" ||
+		!IS_AUTO_UPDATE_PLATFORM ||
+		!UPDATE_FEED_URL
+	) {
 		return;
 	}
 	if (isUpdateCheckDisabledByEnvironment()) {
@@ -384,6 +387,18 @@ export function checkForUpdatesInteractive(): void {
 				msg({
 					message: "Auto-updates are only available on macOS and Linux.",
 				}),
+			),
+		});
+		return;
+	}
+
+	// ANVIL
+	if (!UPDATE_FEED_URL) {
+		dialog.showMessageBox({
+			type: "info",
+			title: i18n._(msg({ message: "Updates" })),
+			message: i18n._(
+				msg({ message: "This build doesn't update automatically yet." }),
 			),
 		});
 		return;
@@ -540,7 +555,11 @@ export function simulateError(): void {
 }
 
 export function setupAutoUpdater(): void {
-	if (env.NODE_ENV === "development" || !IS_AUTO_UPDATE_PLATFORM) {
+	if (
+		env.NODE_ENV === "development" ||
+		!IS_AUTO_UPDATE_PLATFORM ||
+		!UPDATE_FEED_URL
+	) {
 		return;
 	}
 

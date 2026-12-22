@@ -6,7 +6,7 @@ import { createCliToolContext, runOperation } from "../../../lib/tool-context";
 
 export default command({
 	description:
-		"Adopt a session the agent started outside Paradev into a new chat session",
+		"Adopt a session the agent started outside Anvil into a new chat session",
 	options: {
 		...sessionWorkspaceOptions,
 		agent: string()

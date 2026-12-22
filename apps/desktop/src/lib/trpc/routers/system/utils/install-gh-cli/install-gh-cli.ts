@@ -77,7 +77,7 @@ async function latestVersion(
 ): Promise<string> {
 	const get = (url: string) =>
 		fetcher(url, {
-			headers: { "User-Agent": "Paradev-Desktop", ...GITHUB_API_HEADERS },
+			headers: { "User-Agent": "Anvil-Desktop", ...GITHUB_API_HEADERS },
 			signal,
 		}).catch(() => {
 			throw new InstallError("offline");

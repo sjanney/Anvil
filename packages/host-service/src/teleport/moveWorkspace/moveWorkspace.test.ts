@@ -235,7 +235,7 @@ describe("beginWorkspaceMove", () => {
 				name: "a computer on a release without the lookup",
 				options: { destinationProject: "old-host" },
 				destination: { kind: "computer", hostId: "other-host" },
-				message: "Update Paradev on that device to move workspaces to it",
+				message: "Update Anvil on that device to move workspaces to it",
 			},
 		] as const;
 		for (const refusal of refusals) {

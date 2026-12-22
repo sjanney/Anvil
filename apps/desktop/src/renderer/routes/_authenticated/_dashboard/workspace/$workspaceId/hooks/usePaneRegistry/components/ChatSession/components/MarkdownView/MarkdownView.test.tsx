@@ -93,7 +93,7 @@ test("a workspace deep link opens the workspace in the app, with or without a mo
 	const view = render(
 		<RouterContextProvider router={router}>
 			<ChatPaneActionsProvider openLink={openLink}>
-				<MarkdownView text="[open it](superset://v2-workspace/workspace-2)" />
+				<MarkdownView text="[open it](anvil://v2-workspace/workspace-2)" />
 			</ChatPaneActionsProvider>
 		</RouterContextProvider>,
 	);

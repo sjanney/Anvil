@@ -7,9 +7,10 @@ body:
     attributes:
       label: Where did this happen?
       options:
-        - Desktop app (macOS)
-        - Web app (app.paradev.com)
-        - CLI
+        - Training, evals or the Playground
+        - Agent chat or terminal
+        - Rest of the desktop app
+        - CLI or MCP server
         - Building from source
         - Other
     validations:
@@ -17,9 +18,17 @@ body:
   - type: input
     id: version
     attributes:
-      label: Version
-      description: "Desktop: Paradev > About Paradev. CLI: superset --version. Source builds: the commit SHA."
-      placeholder: "e.g. 1.15.0"
+      label: Commit
+      description: "The output of: git rev-parse --short HEAD"
+      placeholder: "e.g. 987a8027e"
+    validations:
+      required: true
+  - type: input
+    id: machine
+    attributes:
+      label: Machine
+      description: Operating system, GPU and memory. Add the Python version for a training problem.
+      placeholder: "e.g. macOS 26, M4 Pro, 24 GB, Python 3.13"
     validations:
       required: true
   - type: textarea
@@ -35,7 +44,7 @@ body:
       label: Steps to reproduce
       description: If you can't reproduce it reliably, describe what you were doing when it happened.
       placeholder: |
-        1. Open a workspace
+        1. Open Runs and choose New run
         2. ...
         3. See error
     validations:
@@ -44,6 +53,6 @@ body:
     id: extra
     attributes:
       label: Logs, screenshots, or recordings
-      description: Anything that shows the problem. Drag and drop files here.
+      description: Anything that shows the problem, for example the output of a run. Remove tokens and private data first.
     validations:
       required: false

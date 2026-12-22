@@ -153,6 +153,18 @@ msgstr "{0, plural, one {# komentář} few {# komentáře} many {# komentáře} 
 msgid "{0, plural, one {# Commit} other {# Commits}}"
 msgstr "{0, plural, one {# commit} few {# commity} many {# commitu} other {# commitů}}"
 
+#. placeholder {0}: processor.cores
+msgid "{0, plural, one {# core} other {# cores}}"
+msgstr "{0, plural, one {# jádro} few {# jádra} many {# jádra} other {# jader}}"
+
+#. placeholder {0}: failed.length
+msgid "{0, plural, one {# did not finish} other {# did not finish}}"
+msgstr "{0, plural, one {# se nedokončil} few {# se nedokončily} many {# se nedokončilo} other {# se nedokončilo}}"
+
+#. placeholder {0}: loaded.examples.length
+msgid "{0, plural, one {# example} other {# examples}}"
+msgstr "{0, plural, one {# příklad} few {# příklady} many {# příkladu} other {# příkladů}}"
+
 #. placeholder {0}: summary.updated
 msgid "{0, plural, one {# existing theme updated} other {# existing themes updated}}"
 msgstr "{0, plural, one {# existující motiv aktualizován} few {# existující motivy aktualizovány} many {# existujícího motivu aktualizováno} other {# existujících motivů aktualizováno}}"
@@ -196,6 +208,10 @@ msgstr "{0, plural, one {# štítek} few {# štítky} many {# štítku} other {#
 #. placeholder {0}: result.imported
 msgid "{0, plural, one {# login} other {# logins}}"
 msgstr "{0, plural, one {# přihlášení} few {# přihlášení} many {# přihlášení} other {# přihlášení}}"
+
+#. placeholder {0}: gpus.length
+msgid "{0, plural, one {# NVIDIA GPU} other {# NVIDIA GPUs}}"
+msgstr "{0, plural, one {# GPU NVIDIA} few {# GPU NVIDIA} many {# GPU NVIDIA} other {# GPU NVIDIA}}"
 
 #. placeholder {0}: summary.passed
 msgid "{0, plural, one {# passed} other {# passed}}"
@@ -247,6 +263,15 @@ msgstr "{0, plural, one {# výsledek na tomto hostu} few {# výsledky na tomto h
 #. placeholder {0}: results.length
 msgid "{0, plural, one {# result} other {# results}}"
 msgstr "{0, plural, one {# výsledek} few {# výsledky} many {# výsledku} other {# výsledků}}"
+
+#. placeholder {0}: ended.length
+msgid "{0, plural, one {# run ended} other {# runs ended}}"
+msgstr "{0, plural, one {# běh skončil} few {# běhy skončily} many {# běhu skončilo} other {# běhů skončilo}}"
+
+#. placeholder {0}: group.runs.length
+#. placeholder {0}: runs.length
+msgid "{0, plural, one {# run} other {# runs}}"
+msgstr "{0, plural, one {# běh} few {# běhy} many {# běhu} other {# běhů}}"
 
 #. placeholder {0}: agents.length
 msgid "{0, plural, one {# running agent: hide details} other {# running agents: hide details}}"
@@ -423,10 +448,20 @@ msgstr "{0} · využito {1}"
 msgid "{0} · behind"
 msgstr "{0} · zastaralý"
 
+#. placeholder {0}: appleGpu.name
+msgid "{0} (shares the main memory)"
+msgstr "{0} (sdílí hlavní paměť)"
+
 #. placeholder {0}: creator.name
 #. placeholder {0}: option.name
 msgid "{0} (you)"
 msgstr "{0} (vy)"
+
+#. placeholder {0}: metricLabel(live.key)
+#. placeholder {1}: formatNumber(live.value, { maximumSignificantDigits: 4 })
+#. placeholder {2}: formatNumber(live.step)
+msgid "{0} {1} at step {2}"
+msgstr "{0} {1} v kroku {2}"
 
 #. placeholder {0}: actor.login
 msgid "{0} {actorVerb}"
@@ -444,6 +479,11 @@ msgstr "Akce {0}"
 #. placeholder {0}: account.provider
 msgid "{0} API key"
 msgstr "API klíč {0}"
+
+#. placeholder {0}: metricLabel(live.key)
+#. placeholder {1}: formatNumber(live.step)
+msgid "{0} at step {1}"
+msgstr "{0} v kroku {1}"
 
 #. placeholder {0}: formatTokens(belowGap > 0n ? belowGap : 0n)
 msgid "{0} behind you"
@@ -487,6 +527,10 @@ msgstr "{0} končící na {1}"
 #. placeholder {0}: collisions.length
 msgid "{0} files already exist in {where}. Do you want to replace them?"
 msgstr "V {where} už existuje {0} souborů. Chcete je nahradit?"
+
+#. placeholder {0}: formatBytes(total)
+msgid "{0} in the Hugging Face cache"
+msgstr "{0} v mezipaměti Hugging Face"
 
 #. placeholder {0}: displayName(variables.name)
 msgid "{0} installed"
@@ -588,6 +632,10 @@ msgid "{0} Running"
 msgstr "Běží {0}"
 
 #. placeholder {0}: selected.length
+msgid "{0} runs selected"
+msgstr "Vybrané běhy: {0}"
+
+#. placeholder {0}: selected.length
 msgid "{0} selected"
 msgstr "Vybráno: {0}"
 
@@ -649,6 +697,11 @@ msgstr "{0} vítězí na poškození po {1} kolech"
 #. placeholder {1}: took ? `, ${took}` : ""
 msgid "{0}, {outcome}{1}"
 msgstr "{0}, {outcome}{1}"
+
+#. placeholder {0}: run.name
+#. placeholder {0}: run.spec.name
+msgid "{0}, its metrics, logs and checkpoints will be removed from this machine. You cannot undo this."
+msgstr "{0} včetně metrik, protokolů a kontrolních bodů bude z tohoto počítače odstraněn. Tuto akci nelze vrátit zpět."
 
 #. placeholder {0}: workspace.hostName
 msgid "{0}: device offline"
@@ -826,6 +879,12 @@ msgstr "{agentLabel} potřebuje účet, aby mohl běžet v cloudu."
 msgid "{agents} sessions resume when you open their workspace."
 msgstr "Relace {agents} se obnoví, když otevřete jejich pracovní prostor."
 
+msgid "{amount} better than the previous best"
+msgstr "O {amount} lepší než předchozí nejlepší výsledek"
+
+msgid "{amount} short of the previous best"
+msgstr "O {amount} horší než předchozí nejlepší výsledek"
+
 msgid "{appName} may be closed"
 msgstr "{appName} může být zavřený"
 
@@ -849,6 +908,12 @@ msgstr "Volání za 30 dní: {calls}"
 
 msgid "{changedCount, plural, one {Changes · # file} other {Changes · # files}}"
 msgstr "{changedCount, plural, one {Změny · # soubor} few {Změny · # soubory} many {Změny · # souboru} other {Změny · # souborů}}"
+
+msgid "{checkpoint} will be removed from this machine. You cannot undo this."
+msgstr "{checkpoint} bude z tohoto počítače odstraněn. Tuto akci nelze vrátit zpět."
+
+msgid "{checkpointCount} checkpoints saved"
+msgstr "Uložené kontrolní body: {checkpointCount}"
 
 msgid "{closedCount, plural, one {Closed # port} other {Closed # ports}}"
 msgstr "{closedCount, plural, one {Zavřen # port} few {Zavřeny # porty} many {Zavřeno # portu} other {Zavřeno # portů}}"
@@ -928,6 +993,9 @@ msgstr "{count, plural, one {# terminál zůstal v původním pracovním prostor
 
 msgid "{count, plural, one {# terminal stopped and could not start again.} other {# terminals stopped and could not start again.}}"
 msgstr "{count, plural, one {# terminál se zastavil a nešel znovu spustit.} few {# terminály se zastavily a nešly znovu spustit.} many {# terminálu se zastavilo a nešlo znovu spustit.} other {# terminálů se zastavilo a nešlo znovu spustit.}}"
+
+msgid "{count, plural, one {# training run is active} other {# training runs are active}}"
+msgstr "{count, plural, one {# trénovací běh je aktivní} few {# trénovací běhy jsou aktivní} many {# trénovacího běhu je aktivních} other {# trénovacích běhů je aktivních}}"
 
 msgid "{count, plural, one {# workspace} other {# workspaces}}"
 msgstr "{count, plural, one {# pracovní prostor} few {# pracovní prostory} many {# pracovního prostoru} other {# pracovních prostorů}}"
@@ -1173,6 +1241,24 @@ msgstr "{hours} h"
 msgid "{hours}h {minutes}m"
 msgstr "{hours} h {minutes} m"
 
+#. placeholder {0}: formatBytes(free)
+msgid "{id} does not fit. Only {0} is free on this disk."
+msgstr "{id} se nevejde. Na tomto disku je volných jen {0}."
+
+msgid "{id} is a large model."
+msgstr "{id} je velký model."
+
+#. placeholder {0}: formatBytes(free)
+msgid "{id} is a large model. {0} is free on this disk."
+msgstr "{id} je velký model. Na tomto disku je volných {0}."
+
+#. placeholder {0}: formatBytes(sizeBytes)
+msgid "{id} will be removed from the Hugging Face cache on this machine, which frees {0}. Other tools that use it must download it again."
+msgstr "{id} bude odstraněn z mezipaměti Hugging Face v tomto počítači, čímž se uvolní {0}. Ostatní nástroje, které ho používají, ho budou muset stáhnout znovu."
+
+msgid "{id} will be removed from the Hugging Face cache on this machine. Other tools that use it must download it again."
+msgstr "{id} bude odstraněn z mezipaměti Hugging Face v tomto počítači. Ostatní nástroje, které ho používají, ho budou muset stáhnout znovu."
+
 msgid "{imported, plural, one {Imported # worktree as a workspace} other {Imported # worktrees as workspaces}}"
 msgstr "{imported, plural, one {Importován # worktree jako pracovní prostor} few {Importovány # worktree jako pracovní prostory} many {Importováno # worktree jako pracovní prostory} other {Importováno # worktree jako pracovní prostory}}"
 
@@ -1241,6 +1327,12 @@ msgstr "{messageCount, plural, one {Kopírování konverzace (# zpráva)} few {K
 msgid "{met} of {0} objectives carrying for {nextLabel} — {laggingLabels} furthest behind."
 msgstr "Na {nextLabel} táhne {met} z {0} cílů — nejvíc zaostává {laggingLabels}."
 
+msgid "{metric} of {target} or less"
+msgstr "{metric} {target} nebo méně"
+
+msgid "{metric} of {target} or more"
+msgstr "{metric} {target} nebo více"
+
 msgid "{minimumContrast}:1 contrast"
 msgstr "kontrast {minimumContrast}:1"
 
@@ -1252,6 +1344,9 @@ msgstr "{minutes} m {rest} s"
 
 msgid "{myFailedCount} of your automations failed their last run"
 msgstr "Vaše automatizace s neúspěšným posledním během: {myFailedCount}"
+
+msgid "{name} (base model)"
+msgstr "{name} (základní model)"
 
 msgid "{name} {version} is too old for chat"
 msgstr "{name} {version} je pro chat příliš starý"
@@ -1283,6 +1378,11 @@ msgstr "Skupina {name}, {count, plural, one {# pracovní prostor} few {# pracovn
 msgid "{name} is at position {position} of {total}."
 msgstr "{name} je na pozici {position} z {total}."
 
+#. placeholder {0}: number(best.mean)
+#. placeholder {1}: number(baseline.mean)
+msgid "{name} is better than the baseline with every seed: {metric} {0} instead of {1}"
+msgstr "{name} je lepší než výchozí varianta s každým seedem: {metric} {0} místo {1}"
+
 #. js-lingui-explicit-id
 msgid "serverError.plugins.marketplaceBuiltinRemove"
 msgstr "{name} je vestavěný a nelze jej odebrat"
@@ -1304,6 +1404,10 @@ msgstr "{name} překračuje limit {MAX_ATTACHMENT_MB} MB"
 msgid "{name} is still working on this turn."
 msgstr "{name} na tomto tahu stále pracuje."
 
+#. placeholder {0}: number(best.mean)
+msgid "{name} is the best setup so far: {metric} {0}"
+msgstr "{name} je zatím nejlepší nastavení: {metric} {0}"
+
 msgid "{name} is unchanged. If an agent was working, it may have been stopped."
 msgstr "{name} zůstává beze změny. Pokud pracoval agent, mohl být zastaven."
 
@@ -1318,6 +1422,9 @@ msgstr "{name} pracuje"
 
 msgid "{name} isn't installed yet"
 msgstr "{name} zatím není nainstalovaný"
+
+msgid "{name} looks better than the baseline, but this is not proven. Repeat both with 2 or more seeds."
+msgstr "{name} vypadá lépe než výchozí varianta, ale není to prokázané. Zopakujte obě se 2 nebo více seedy."
 
 msgid "{name} plugin"
 msgstr "Plugin {name}"
@@ -1760,6 +1867,19 @@ msgstr "+{hiddenCount}"
 msgid "+{hiddenCount} earlier"
 msgstr "+{hiddenCount} dřívějších"
 
+msgid "+{hiddenCount} more"
+msgstr "+{hiddenCount} dalších"
+
+#. placeholder {0}: best.name
+#. placeholder {1}: number(best.mean)
+msgid "<0>{0}</0> has the best result: {metric} {1}"
+msgstr "Nejlepší výsledek má <0>{0}</0>: {metric} {1}"
+
+#. placeholder {0}: best.name
+#. placeholder {1}: number(best.mean)
+msgid "<0>{0}</0> has the best result: {metric} {1} on average"
+msgstr "<0>{0}</0> má nejlepší výsledek: {metric} v průměru {1}"
+
 #. placeholder {0}: remoteHost.name
 msgid "<0>{0}</0> isn't connected to the Paradev relay, so its runs will be skipped. Check its <1>host settings</1>, and make sure relay access is on in Settings > Remote Access on that device."
 msgstr "<0>{0}</0> není připojen k Paradev relay, takže jeho běhy budou přeskočeny. Zkontrolujte jeho <1>nastavení hosta</1> a ujistěte se, že je na tom zařízení zapnutý přístup přes relay v Nastavení > Vzdálený přístup."
@@ -1819,6 +1939,9 @@ msgstr "0 $"
 
 msgid "$11.5M seed led by Union Square Ventures"
 msgstr "Seed kolo 11,5 mil. USD pod vedením Union Square Ventures"
+
+msgid "1 checkpoint saved"
+msgstr "Uložen 1 kontrolní bod"
 
 msgid "1 cookie · Forget this site"
 msgstr "1 cookie · zapomenout tento web"
@@ -1969,6 +2092,9 @@ msgstr "Přítel nebo kolega"
 msgid "A gateway is signed in with an API key."
 msgstr "Brána se přihlašuje pomocí API klíče."
 
+msgid "A goal, a budget, and the runs that try to reach it. Anvil compares seeds before it calls a result better."
+msgstr "Cíl, rozpočet a běhy, které se ho snaží dosáhnout. Anvil porovná seedy, než výsledek označí za lepší."
+
 msgid "A group comes with a Dev of its own. People in the group ask it with an @."
 msgstr "Skupina má vlastního Dev. Lidé ve skupině se ho ptají pomocí @."
 
@@ -2016,6 +2142,12 @@ msgstr "Prompt, pár spouštěčů a pracovní prostor pro každý běh"
 
 msgid "A pull request always gets its own worktree"
 msgstr "Pull request má vždy vlastní worktree"
+
+msgid "A Python package is missing."
+msgstr "Chybí balíček Pythonu."
+
+msgid "A quick first run on built-in text. No GPU needed."
+msgstr "Rychlý první běh na vestavěném textu. GPU není potřeba."
 
 msgid "A quote can be up to {limit} characters"
 msgstr "Citace může mít nejvýše {limit} znaků"
@@ -2158,7 +2290,15 @@ msgctxt "cloud workspace status"
 msgid "Active"
 msgstr "Aktivní"
 
+msgctxt "experiment status"
+msgid "Active"
+msgstr "Aktivní"
+
 msgctxt "presence"
+msgid "Active"
+msgstr "Aktivní"
+
+msgctxt "training runs"
 msgid "Active"
 msgstr "Aktivní"
 
@@ -2182,6 +2322,13 @@ msgstr "Aktivní relace"
 
 msgid "Activity"
 msgstr "Aktivita"
+
+#. placeholder {0}: entry.baseModel
+msgid "Adapter for {0}"
+msgstr "Adaptér pro {0}"
+
+msgid "Adapter size (rank)"
+msgstr "Velikost adaptéru (rank)"
 
 msgid "Adaptive layout mapping"
 msgstr "Mapování podle rozložení klávesnice"
@@ -2278,6 +2425,9 @@ msgstr "přidat agenta"
 msgid "Add an environment in Settings before creating a cloud workspace"
 msgstr "Před vytvořením cloudového pracovního prostoru přidejte prostředí v Nastavení"
 
+msgid "Add an evaluation for my model…"
+msgstr "Přidat vyhodnocení mého modelu…"
+
 msgid "Add Another"
 msgstr "Přidat další"
 
@@ -2310,6 +2460,9 @@ msgstr "Přidat popis..."
 
 msgid "Add environment variables"
 msgstr "Přidat proměnné prostředí"
+
+msgid "Add example"
+msgstr "Přidat příklad"
 
 msgid "Add extension"
 msgstr "Přidat rozšíření"
@@ -2369,6 +2522,9 @@ msgstr "Přidat port"
 msgid "Add project"
 msgstr "Přidat projekt"
 
+msgid "Add project folder"
+msgstr "Přidat složku projektu"
+
 msgid "Add Project from Folder"
 msgstr "Přidat projekt ze složky"
 
@@ -2407,9 +2563,6 @@ msgstr "Přidat člena týmu..."
 
 msgid "Add terminal"
 msgstr "Přidat terminál"
-
-msgid "Add tests for the riskiest untested code…"
-msgstr "Doplň testy pro nejrizikovější netestovaný kód…"
 
 msgid "Add tests where they're missing"
 msgstr "Doplnit testy tam, kde chybí"
@@ -2711,6 +2864,9 @@ msgstr "alias:"
 msgid "aliases: {0}"
 msgstr "aliasy: {0}"
 
+msgid "Align with preference data"
+msgstr "Sladit model pomocí dat o preferencích"
+
 msgid "Alive"
 msgstr "Běží"
 
@@ -2720,6 +2876,14 @@ msgstr "Vše"
 msgctxt "log scope"
 msgid "All"
 msgstr "Vše"
+
+msgctxt "training runs"
+msgid "All"
+msgstr "Všechny"
+
+#. placeholder {0}: formatNumber(answers.length)
+msgid "All ({0})"
+msgstr "Vše ({0})"
 
 #. placeholder {0}: history.projects.length
 msgid "All {0} →"
@@ -2869,6 +3033,9 @@ msgstr "celkově"
 msgid "All time"
 msgstr "Celkově"
 
+msgid "All types"
+msgstr "Všechny typy"
+
 msgid "All updates"
 msgstr "Všechny novinky"
 
@@ -2938,6 +3105,10 @@ msgstr "Smazat i lokální větev"
 msgid "Also delete local branches"
 msgstr "Smazat i lokální větve"
 
+#. placeholder {0}: base.name
+msgid "Also score {0}"
+msgstr "Vyhodnotit také {0}"
+
 msgid "Also viewing this page"
 msgstr "Tuto stránku si také prohlížejí"
 
@@ -2973,6 +3144,9 @@ msgstr "Agent sleduje"
 
 msgid "An agent writes whole functions and files while a human watches every step and approves every command. One agent, one human. Faster, but still serial."
 msgstr "Agent píše celé funkce a soubory, zatímco člověk sleduje každý krok a schvaluje každý příkaz. Jeden agent, jeden člověk. Rychlejší, ale pořád sériové."
+
+msgid "An answer is correct when it"
+msgstr "Odpověď je správná, když"
 
 msgid "An Anthropic API key."
 msgstr "Klíč API od Anthropic."
@@ -3050,11 +3224,35 @@ msgstr "Odpověď: {0}"
 msgid "Answered"
 msgstr "Zodpovězeno"
 
+msgid "Answers"
+msgstr "Odpovědi"
+
 msgid "Anthropic rejected this API key."
 msgstr "Anthropic tento API klíč odmítl."
 
 msgid "Anthropic rejected this token."
 msgstr "Anthropic tento token odmítl."
+
+msgid "Anvil reads Hugging Face Trainer logs, and lines such as \"step 10 loss 0.5\". For any other script, write one line for each step:"
+msgstr "Anvil čte protokoly Hugging Face Trainer a řádky jako \"step 10 loss 0.5\". U jiného skriptu zapište pro každý krok jeden řádek:"
+
+msgid "Anvil stopped this run at its time limit."
+msgstr "Anvil zastavil tento běh při dosažení časového limitu."
+
+msgid "Anvil stopped this run because it made no progress."
+msgstr "Anvil zastavil tento běh, protože nepostupoval."
+
+msgid "Anvil stopped this run because its experiment ran out of time."
+msgstr "Anvil zastavil tento běh, protože vypršel čas experimentu."
+
+msgid "Anvil stopped this run because its loss grew too much or was no longer a number."
+msgstr "Anvil zastavil tento běh, protože ztráta příliš vzrostla nebo přestala být číslem."
+
+msgid "Anvil stopped this run because the disk was almost full."
+msgstr "Anvil zastavil tento běh, protože disk byl téměř plný."
+
+msgid "Anvil stops a run that takes longer."
+msgstr "Anvil zastaví běh, který trvá déle."
 
 msgid "any account"
 msgstr "libovolný účet"
@@ -3419,6 +3617,15 @@ msgstr "Požádat {0} o restart"
 msgid "Ask a member to add you to this channel"
 msgstr "Požádejte člena, aby vás do kanálu přidal"
 
+msgid "Ask a model something, and compare your checkpoint with the model it came from."
+msgstr "Zeptejte se modelu a porovnejte svůj kontrolní bod s modelem, ze kterého vznikl."
+
+msgid "Ask agent"
+msgstr "Zeptat se agenta"
+
+msgid "Ask agent which is better"
+msgstr "Zeptat se agenta, který běh je lepší"
+
 msgid "Ask an agent for a design doc or a report. It builds the page and publishes it."
 msgstr "Požádejte agenta o designový dokument nebo report. Vytvoří stránku a publikuje ji."
 
@@ -3433,6 +3640,9 @@ msgstr "Žádat o schválení"
 
 msgid "Ask for this to be removed"
 msgstr "Požádat o odstranění"
+
+msgid "Ask the agent instead"
+msgstr "Místo toho se zeptat agenta"
 
 msgid "Ask the agent, @mention files, run /commands"
 msgstr "Zeptejte se agenta, @zmiňte soubory, spusťte /příkazy"
@@ -3731,6 +3941,9 @@ msgstr "Avatar (atom)"
 msgid "Avatar updated!"
 msgstr "Avatar aktualizován!"
 
+msgid "Average"
+msgstr "Průměr"
+
 msgid "Avi Peltz, Satya Patel, and Kiet Ho at YC Demo Day"
 msgstr "Avi Peltz, Satya Patel a Kiet Ho na YC Demo Day"
 
@@ -3836,6 +4049,9 @@ msgstr "Základní adresář pro nové pracovní prostory s worktree na tomto ho
 msgid "Base directory for new worktrees on {selectedHostName}."
 msgstr "Základní adresář pro nové worktree na {selectedHostName}."
 
+msgid "Base model"
+msgstr "Základní model"
+
 #. placeholder {0}: linkedPR.prNumber
 msgid "based off PR #{0}"
 msgstr "na základě PR #{0}"
@@ -3844,6 +4060,9 @@ msgstr "na základě PR #{0}"
 #. placeholder {1}: preview.providers.join(" and ")
 msgid "Based on {0} tokens in the last 30 days, counting {1}."
 msgstr "Na základě {0} tokenů za posledních 30 dní, počítáno z {1}."
+
+msgid "Baseline"
+msgstr "Výchozí varianta"
 
 msgid "Before"
 msgstr "Před"
@@ -3862,6 +4081,18 @@ msgstr "Zaostává za main o ? commitů, je potřeba rebase"
 
 msgid "Being built right now."
 msgstr "Právě se staví."
+
+msgid "Best"
+msgstr "Nejlepší"
+
+msgid "Best of {script}"
+msgstr "Nejlepší z {script}"
+
+msgid "Best to worst"
+msgstr "Od nejlepšího po nejhorší"
+
+msgid "Better is"
+msgstr "Lepší je"
 
 msgid "Beyond: F5 is not a near-term claim"
 msgstr "Za obzorem: F5 není tvrzení o blízké budoucnosti"
@@ -4063,14 +4294,23 @@ msgstr "Přineste si vlastní předplatné"
 msgid "Bringing over your v1 projects"
 msgstr "Přenášíme vaše projekty z v1"
 
+msgid "Browse"
+msgstr "Procházet"
+
 msgid "Browse and install skills, MCP servers, and agent configs shared by the community."
 msgstr "Procházejte a instalujte skills, MCP servery a konfigurace agentů sdílené komunitou."
+
+msgid "Browse datasets"
+msgstr "Procházet datové sady"
 
 msgid "Browse Devs…"
 msgstr "Procházet Devy…"
 
 msgid "Browse for directory"
 msgstr "Procházet adresáře"
+
+msgid "Browse models"
+msgstr "Procházet modely"
 
 msgid "Browse Paradev theme files shared by the community, including GitHub Dark Colorblind, Catppuccin, Ember, and One Dark Pro. Preview each palette."
 msgstr "Procházejte soubory motivů pro Paradev sdílené komunitou, včetně GitHub Dark Colorblind, Catppuccin, Ember a One Dark Pro. Prohlédněte si každou paletu."
@@ -4364,6 +4604,9 @@ msgstr "Zrušit tarif"
 msgid "Cancel reply"
 msgstr "Zrušit odpověď"
 
+msgid "Cancel run"
+msgstr "Zrušit běh"
+
 msgid "Cancel the automatic resume"
 msgstr "Zrušit automatické pokračování"
 
@@ -4374,8 +4617,9 @@ msgctxt "project state"
 msgid "Canceled"
 msgstr "Zrušeno"
 
-msgid "Canceling"
-msgstr "Rušení"
+msgctxt "training run status"
+msgid "Canceled"
+msgstr "Zrušeno"
 
 msgid "Canceling..."
 msgstr "Ruším..."
@@ -4449,6 +4693,9 @@ msgstr "Změnit avatar"
 
 msgid "Change icon"
 msgstr "Změnit ikonu"
+
+msgid "Change limit"
+msgstr "Změnit limit"
 
 msgid "Change location"
 msgstr "Změnit umístění"
@@ -4638,6 +4885,9 @@ msgstr "Zkontrolovat aktualizace..."
 msgid "Check in on your agents from anywhere with our mobile app. Start work on your computer, cloud or remote machine. Comes with native PR, diff, and page viewer."
 msgstr "Sledujte své agenty odkudkoli v naší mobilní aplikaci. Práci spusťte na svém počítači, v cloudu nebo na vzdáleném stroji. S nativním prohlížečem PR, diffů a stránek."
 
+msgid "Check my setup"
+msgstr "Zkontrolovat mé nastavení"
+
 msgid "Check on agents and review their work from iPhone, iPad, or Android."
 msgstr "Sledujte agenty a kontrolujte jejich práci z iPhonu, iPadu nebo Androidu."
 
@@ -4652,6 +4902,9 @@ msgstr "Zkontrolovat prostředky"
 
 msgid "Check Resources"
 msgstr "Zkontrolovat prostředky"
+
+msgid "Check this machine for training"
+msgstr "Ověřit, zda je tento počítač připraven k trénování"
 
 msgid "Check your access under Settings > Security on that device."
 msgstr "Zkontrolujte svůj přístup v Nastavení > Zabezpečení na daném zařízení."
@@ -4776,6 +5029,9 @@ msgstr "Vyberte bojovníka"
 msgid "Choose a folder"
 msgstr "Vyberte složku"
 
+msgid "Choose a model"
+msgstr "Vyberte model"
+
 msgid "Choose a parent directory"
 msgstr "Vyberte nadřazený adresář"
 
@@ -4862,9 +5118,6 @@ msgstr "Claude Code, Codex, Cursor, OpenCode, Grok Build, Antigravity, Kiro, Pi,
 
 msgid "Claude is now running in workspace component-showcase."
 msgstr "Claude teď běží v pracovním prostoru component-showcase."
-
-msgid "Clean up stale TODOs…"
-msgstr "Ukliď zastaralé TODO…"
 
 msgid "Clear"
 msgstr "Čirý"
@@ -5508,6 +5761,9 @@ msgstr "Firemní e-mail"
 msgid "Compare"
 msgstr "Srovnání"
 
+msgid "Compare my last two runs…"
+msgstr "Porovnat mé dva poslední běhy…"
+
 msgid "Compare Paradev | AI Coding Comparisons and Guides"
 msgstr "Porovnat Paradev | Srovnání a průvodci AI kódováním"
 
@@ -5516,6 +5772,15 @@ msgstr "Porovnejte Paradev s Cursor, Claude Code, Codex, Windsurf, Devin, GitHub
 
 msgid "Compare plans"
 msgstr "Porovnat tarify"
+
+msgid "Compare runs"
+msgstr "Porovnat běhy"
+
+msgid "Compare these {count} runs"
+msgstr "Porovnat tyto běhy ({count})"
+
+msgid "Compare with"
+msgstr "Porovnat s"
 
 msgid "Compared against the default style"
 msgstr "Porovnáno s výchozím stylem"
@@ -5540,11 +5805,25 @@ msgctxt "project state"
 msgid "Completed"
 msgstr "Dokončeno"
 
+msgctxt "training run status"
+msgid "Completed"
+msgstr "Dokončené"
+
+msgctxt "training runs"
+msgid "Completed"
+msgstr "Dokončené"
+
 msgid "component-showcase"
 msgstr "component-showcase"
 
 msgid "Composable form layout — pairs with @superset/ui/form for react-hook-form"
 msgstr "Skládatelné rozvržení formuláře — funguje s @superset/ui/form pro react-hook-form"
+
+msgid "Compute"
+msgstr "Výpočetní prostředky"
+
+msgid "Conclusion"
+msgstr "Závěr"
 
 msgid "Conductor chat history. Export it in Conductor under Settings → Account"
 msgstr "Historie chatů z Conductor. Exportujte ji v Conductor v Settings → Account"
@@ -5870,8 +6149,8 @@ msgstr "Kontaktujte tým {companyName} s dotazy, zpětnou vazbou nebo žádostí
 msgid "Contact us"
 msgstr "Kontaktujte nás"
 
-msgid "Contact Us"
-msgstr "Kontaktujte nás"
+msgid "Contains the expected answer"
+msgstr "Obsahuje očekávanou odpověď"
 
 msgid "Contains this text..."
 msgstr "Obsahuje tento text..."
@@ -5918,6 +6197,9 @@ msgstr "Pokračovat v aktualizaci"
 msgid "Continue with {0}"
 msgstr "Pokračovat přes {0}"
 
+msgid "Continue with an agent"
+msgstr "Pokračovat s agentem"
+
 msgid "Continue with another agent"
 msgstr "Pokračovat s jiným agentem"
 
@@ -5956,6 +6238,9 @@ msgstr "Konverzace"
 
 msgid "Conversation · Message"
 msgstr "Konverzace · Zpráva"
+
+msgid "Conversations with more than one turn"
+msgstr "Konverzace s více než jednou výměnou"
 
 msgid "Convert to config.toml"
 msgstr "Převést na config.toml"
@@ -6503,9 +6788,6 @@ msgstr "Agenta se nepodařilo zastavit"
 msgid "Could not stop watching"
 msgstr "Nepodařilo se přestat sledovat"
 
-msgid "Could not submit prompt. Try again."
-msgstr "Prompt se nepodařilo odeslat. Zkuste to znovu."
-
 msgid "Could not sync"
 msgstr "Synchronizace se nezdařila"
 
@@ -6698,6 +6980,9 @@ msgstr "Tohoto Deva se nepodařilo načíst."
 
 msgid "Couldn't load this run's payload."
 msgstr "Data tohoto běhu se nepodařilo načíst."
+
+msgid "Couldn't load training runs"
+msgstr "Tréninkové běhy se nepodařilo načíst"
 
 msgid "Couldn't load your chats. Trying again…"
 msgstr "Vaše chaty se nepodařilo načíst. Zkoušíme to znovu…"
@@ -7348,6 +7633,9 @@ msgstr "Vlastní rozsah…"
 msgid "Custom themes"
 msgstr "Vlastní motivy"
 
+msgid "Customer support answers"
+msgstr "Odpovědi zákaznické podpory"
+
 msgid "Customize"
 msgstr "Přizpůsobit"
 
@@ -7408,6 +7696,12 @@ msgstr "Data a API"
 
 msgid "Data display"
 msgstr "Zobrazení dat"
+
+msgid "Dataset"
+msgstr "Datová sada"
+
+msgid "Datasets"
+msgstr "Datové sady"
 
 msgid "Date"
 msgstr "Datum"
@@ -7513,10 +7807,17 @@ msgstr "Smazat „{title}“?"
 msgid "Delete “{title}”?"
 msgstr "Smazat „{title}“?"
 
+#. placeholder {0}: run.name
+msgid "Delete {0}"
+msgstr "Smazat {0}"
+
 #. placeholder {0}: organization.name
 #. placeholder {0}: secret.key
 msgid "Delete {0}?"
 msgstr "Smazat {0}?"
+
+msgid "Delete {id}"
+msgstr "Smazat {id}"
 
 msgid "Delete {name}?"
 msgstr "Smazat {name}?"
@@ -7547,6 +7848,9 @@ msgstr "„Přesto smazat“ teardown skript úplně přeskočí."
 
 msgid "Delete archived workspaces"
 msgstr "Smazat archivované pracovní prostory"
+
+msgid "Delete checkpoint"
+msgstr "Smazat kontrolní bod"
 
 #. placeholder {0}: index + 1
 msgid "Delete command {0}"
@@ -7595,6 +7899,9 @@ msgstr "Smazat projekt"
 msgid "Delete Project…"
 msgstr "Smazat projekt…"
 
+msgid "Delete run"
+msgstr "Smazat běh"
+
 msgid "Delete script"
 msgstr "Smazat skript"
 
@@ -7614,8 +7921,17 @@ msgctxt "quick reply button"
 msgid "Delete this"
 msgstr "Smazat toto"
 
+msgid "Delete this checkpoint?"
+msgstr "Smazat tento kontrolní bod?"
+
 msgid "Delete this comment?"
 msgstr "Smazat tento komentář?"
+
+msgid "Delete this model?"
+msgstr "Smazat tento model?"
+
+msgid "Delete this run?"
+msgstr "Smazat tento běh?"
 
 msgid "Delete this task?"
 msgstr "Smazat tento úkol?"
@@ -7782,6 +8098,9 @@ msgstr "Mažu..."
 msgid "Deleting…"
 msgstr "Mažu…"
 
+msgid "Demo mode"
+msgstr "Ukázkový režim"
+
 msgid "Demote yourself?"
 msgstr "Degradovat sami sebe?"
 
@@ -7817,9 +8136,6 @@ msgstr "Popište práci svému agentovi"
 
 msgid "Describe what you need. Paradev creates a workspace with its own worktree and branch for the task."
 msgstr "Popište, co potřebujete. Paradev pro úkol vytvoří pracovní prostor s vlastním worktree a větví."
-
-msgid "Describe what you'd like to see built…"
-msgstr "Popište, co byste chtěli vidět hotové…"
 
 msgid "Description"
 msgstr "Popis"
@@ -7895,6 +8211,9 @@ msgstr "Vývojáři"
 
 msgid "Development build"
 msgstr "Vývojové sestavení"
+
+msgid "Device"
+msgstr "Zařízení"
 
 msgid "Device: {selectedLabel}"
 msgstr "Zařízení: {selectedLabel}"
@@ -8077,9 +8396,6 @@ msgstr "Odpojeno"
 msgid "Disconnecting..."
 msgstr "Odpojuji..."
 
-msgid "Discord"
-msgstr "Discord"
-
 msgid "Discord and GitHub"
 msgstr "Discord a GitHub"
 
@@ -8136,9 +8452,6 @@ msgstr "Zobrazí mobilní postranní panel."
 
 msgid "Do anything"
 msgstr "Zadejte cokoli"
-
-msgid "Do anything in Paradev"
-msgstr "Zadejte cokoli v Paradev"
 
 msgid "Do I need my own coding agent subscriptions?"
 msgstr "Potřebuji vlastní předplatné kódovacích agentů?"
@@ -8227,6 +8540,12 @@ msgstr "Stáhnout {companyName}"
 msgid "Download {name}"
 msgstr "Stáhnout {name}"
 
+msgid "Download {size}?"
+msgstr "Stáhnout {size}?"
+
+msgid "Download a model or finish a training run, then try it here."
+msgstr "Stáhněte si model nebo dokončete trénovací běh a pak ho zde vyzkoušejte."
+
 msgid "Download again"
 msgstr "Stáhnout znovu"
 
@@ -8283,6 +8602,9 @@ msgstr "Stáhnout soubor motivu"
 
 msgid "downloaded"
 msgstr "staženo"
+
+msgid "Downloaded models"
+msgstr "Stažené modely"
 
 msgctxt "Paradev tool"
 msgid "Downloaded page"
@@ -8450,9 +8772,6 @@ msgstr "Každá plocha má vlastní typografii. Změny se okamžitě projeví v 
 msgid "Each workspace gets its own cloud machine and keeps working when your laptop is closed. Check in from your desktop or phone."
 msgstr "Každý pracovní prostor dostane vlastní cloudový stroj a pracuje dál i se zavřeným notebookem. Stav sledujte na počítači nebo telefonu."
 
-msgid "Earlier log output was truncated."
-msgstr "Dřívější výstup protokolu byl zkrácen."
-
 msgid "Early 2024"
 msgstr "Zač. 2024"
 
@@ -8607,9 +8926,6 @@ msgstr "Poslat mi odkaz e-mailem"
 msgid "Email received in Gmail"
 msgstr "Přijat e-mail v Gmailu"
 
-msgid "Email Support"
-msgstr "Podpora e-mailem"
-
 msgid "Embedded browser improvements"
 msgstr "Vylepšení vestavěného prohlížeče"
 
@@ -8691,6 +9007,9 @@ msgstr "Zadejte částku od {minimum} do {maximum}."
 msgid "Enter new value"
 msgstr "Zadejte novou hodnotu"
 
+msgid "Enter one argument per line."
+msgstr "Na každý řádek zadejte jeden argument."
+
 msgid "Enter this code on the ChatGPT sign-in page:"
 msgstr "Zadejte tento kód na přihlašovací stránce ChatGPT:"
 
@@ -8753,6 +9072,16 @@ msgstr "esc pro ukončení"
 
 msgid "estimated cost"
 msgstr "odhadované náklady"
+
+#. placeholder {0}: model.name.split("/").at(-1)
+msgid "Eval of {0}"
+msgstr "Vyhodnocení {0}"
+
+msgid "Evals"
+msgstr "Vyhodnocení"
+
+msgid "Evaluate"
+msgstr "Vyhodnotit"
 
 msgid "Event log"
 msgstr "Protokol událostí"
@@ -8865,6 +9194,9 @@ msgstr "Vše, co potřebujete k psaní o {productName}: popis společnosti, novi
 msgid "Everything you've published is deleted, not hidden. You can rejoin later and it will rebuild from the transcripts still on this machine."
 msgstr "Všechno, co jste zveřejnili, se smaže, ne jen skryje. Můžete se později vrátit a znovu se to sestaví z přepisů, které na tomto počítači zůstaly."
 
+msgid "Examples"
+msgstr "Příklady"
+
 msgid "Executable"
 msgstr "Spustitelný soubor"
 
@@ -8884,6 +9216,9 @@ msgstr "Stávající worktree pod původní cestou osiří. Můžete je znovu na
 msgid "exit {0}"
 msgstr "exit {0}"
 
+msgid "Exit code"
+msgstr "Návratový kód"
+
 msgid "Exit design mode"
 msgstr "Ukončit režim designu"
 
@@ -8898,6 +9233,9 @@ msgstr "Ukončit celou obrazovku"
 
 msgid "Exited"
 msgstr "Ukončeno"
+
+msgid "Exited with code {exitCode}"
+msgstr "Ukončeno s kódem {exitCode}"
 
 msgid "Expand"
 msgstr "Rozbalit"
@@ -8936,17 +9274,30 @@ msgstr "Rozbalit hlas"
 msgid "Expand workspace"
 msgstr "Rozbalit pracovní prostor"
 
+msgid "Expected answer"
+msgstr "Očekávaná odpověď"
+
+#. placeholder {0}: entry.expected
+msgid "Expected: {0}"
+msgstr "Očekáváno: {0}"
+
+msgid "Experiment"
+msgstr "Experiment"
+
 msgid "Experimental"
 msgstr "Experimentální"
 
 msgid "Experimental cloud VMs on your own provider"
 msgstr "Experimentální cloudové VM u vašeho vlastního poskytovatele"
 
+msgid "Experiments"
+msgstr "Experimenty"
+
 msgid "Expired"
 msgstr "Vypršelo"
 
-msgid "Explain how this repository works…"
-msgstr "Vysvětli, jak tento repozitář funguje…"
+msgid "Explain how training works in this repository"
+msgstr "Vysvětlit, jak se v tomto repozitáři trénují modely"
 
 msgid "Explain to me how this repository works"
 msgstr "Vysvětlit mi, jak tento repozitář funguje"
@@ -9037,6 +9388,14 @@ msgstr "Selhalo"
 msgctxt "tool call status"
 msgid "Failed"
 msgstr "Selhalo"
+
+msgctxt "training run status"
+msgid "Failed"
+msgstr "Selhalo"
+
+msgctxt "training runs"
+msgid "Failed or stopped"
+msgstr "Selhalo nebo zastaveno"
 
 msgid "Failed runs <0>· 7d</0>"
 msgstr "Neúspěšná spuštění <0>· 7 d</0>"
@@ -9510,6 +9869,9 @@ msgstr "Oblíbené"
 msgid "Feature"
 msgstr "Funkce"
 
+msgid "Feature extraction"
+msgstr "Extrakce příznaků"
+
 msgid "Featured"
 msgstr "Doporučené"
 
@@ -9666,9 +10028,6 @@ msgstr "Najít"
 msgid "Find a person…"
 msgstr "Najít osobu…"
 
-msgid "Find a small bug and fix it…"
-msgstr "Najdi malou chybu a oprav ji…"
-
 msgid "Find a team…"
 msgstr "Najít tým…"
 
@@ -9699,8 +10058,29 @@ msgstr "Najít v tomto chatu"
 msgid "Find is not available for this page"
 msgstr "Hledání není pro tuto stránku k dispozici"
 
+msgid "Find out why my last run failed"
+msgstr "Zjistit, proč můj poslední běh selhal"
+
+msgid "Find out why my last run failed…"
+msgstr "Zjistit, proč můj poslední běh selhal…"
+
 msgid "Finder"
 msgstr "Finder"
+
+msgid "Fine-tune a language model"
+msgstr "Doladit jazykový model"
+
+msgid "Fine-tune a small model on my data…"
+msgstr "Doladit malý model na mých datech…"
+
+msgid "Fine-tune a small model with LoRA"
+msgstr "Doladit malý model pomocí LoRA"
+
+msgid "Fine-tune an open model on your data, or run your own training script on this machine."
+msgstr "Dolaďte otevřený model na svých datech nebo spusťte vlastní trénovací skript v tomto počítači."
+
+msgid "Fine-tune with LoRA"
+msgstr "Doladit pomocí LoRA"
 
 msgid "Finish review"
 msgstr "Dokončit revizi"
@@ -9711,6 +10091,10 @@ msgstr "Dokončete přihlášení k {account} v prohlížeči. Agent pak sám po
 msgid "Finish signing in to {agentLabel} in your browser"
 msgstr "Dokončete přihlášení do {agentLabel} v prohlížeči"
 
+msgid "Finished"
+msgstr "Dokončeno"
+
+msgctxt "experiment status"
 msgid "Finished"
 msgstr "Dokončeno"
 
@@ -9729,8 +10113,14 @@ msgstr "Poprvé? Zapněte přihlášení kódem zařízení v <0>nastavení Chat
 msgid "Fit"
 msgstr "Přizpůsobit"
 
+msgid "Fits this machine"
+msgstr "Vejde se do tohoto počítače"
+
 msgid "Fix all failing checks"
 msgstr "Opravit všechny selhávající kontroly"
+
+msgid "Fix and rerun"
+msgstr "Opravit a spustit znovu"
 
 msgid "Fix bugs the moment they're filed"
 msgstr "Opravujte chyby ve chvíli, kdy jsou nahlášeny"
@@ -9837,6 +10227,9 @@ msgstr "Složky, které se mají vytáhnout do nových worktree, jedna na řáde
 msgid "FOLLOW ON X"
 msgstr "SLEDOVAT NA X"
 
+msgid "Follow short instructions"
+msgstr "Plnění krátkých pokynů"
+
 msgid "FOLLOW US"
 msgstr "SLEDUJTE NÁS"
 
@@ -9861,8 +10254,20 @@ msgstr "Tloušťka písma"
 msgid "For a project, open the importer to link it."
 msgstr "U projektu otevřete importér a propojte ho."
 
+msgid "For a run that prints nothing and saves no new metrics."
+msgstr "Pro běh, který nic nevypisuje a neukládá nové metriky."
+
 msgid "For bug reports and feature requests, the fastest path is a GitHub issue at <0>{githubHandle}</0>. Our community lives on <1>Discord</1>, and we post updates on <2>X ({xHandle})</2> and <3>LinkedIn</3>."
 msgstr "Pro hlášení chyb a náměty na funkce je nejrychlejší cestou GitHub issue na <0>{githubHandle}</0>. Naše komunita žije na <1>Discordu</1> a novinky zveřejňujeme na <2>X ({xHandle})</2> a <3>LinkedInu</3>."
+
+msgid "For example data/train.jsonl"
+msgstr "Například data/train.jsonl"
+
+msgid "For example Qwen/Qwen3-0.6B"
+msgstr "Například Qwen/Qwen3-0.6B"
+
+msgid "For example: lower the validation loss without a larger model"
+msgstr "Například: snížit validační ztrátu bez většího modelu"
 
 msgid "For groups"
 msgstr "Pro skupiny"
@@ -9875,6 +10280,9 @@ msgstr "Pro jednotlivce, kteří začínají"
 
 msgid "For macOS on Apple Silicon and Intel, and Linux (AppImage)."
 msgstr "Pro macOS na Apple Silicon i Intel a pro Linux (AppImage)."
+
+msgid "For many examples, open a file or paste JSON lines into a prompt."
+msgstr "Pokud máte mnoho příkladů, otevřete soubor nebo vložte řádky JSON do promptu."
 
 msgid "For Orca users"
 msgstr "Pro uživatele Orca"
@@ -9997,6 +10405,12 @@ msgstr "Free"
 msgid "Free credits"
 msgstr "Kredity zdarma"
 
+msgid "Free disk space"
+msgstr "Volné místo na disku"
+
+msgid "Free disk space to keep (GiB)"
+msgstr "Volné místo na disku, které se má zachovat (GiB)"
+
 msgid "Free for everyone"
 msgstr "Zdarma pro všechny"
 
@@ -10099,6 +10513,9 @@ msgstr "Obecné"
 msgid "General access"
 msgstr "Obecný přístup"
 
+msgid "General chat, good for a small assistant"
+msgstr "Obecný chat, vhodný pro malého asistenta"
+
 msgid "Generate"
 msgstr "Vygenerovat"
 
@@ -10163,9 +10580,6 @@ msgstr "Začít"
 
 msgid "Get started with cloud"
 msgstr "Začněte s cloudem"
-
-msgid "Get support"
-msgstr "Získat podporu"
 
 msgid "Get the best out of Pro"
 msgstr "Využijte Pro naplno"
@@ -10288,6 +10702,9 @@ msgstr "Uživatelské jméno GitHub..."
 msgid "GitHub username…"
 msgstr "GitHub uživatelské jméno…"
 
+msgid "Give an agent a goal and a budget. It tries changes, repeats the good ones with other seeds, and stops when the budget is used."
+msgstr "Dejte agentovi cíl a rozpočet. Zkouší změny, dobré zopakuje s jinými seedy a skončí, když se rozpočet vyčerpá."
+
 msgid "Give Claude Code, Codex, or any CLI agent its own workspace and branch, then review every change in one place."
 msgstr "Dejte Claude Code, Codexu nebo jakémukoli CLI agentovi vlastní workspace a větev a pak zkontrolujte každou změnu na jednom místě."
 
@@ -10327,6 +10744,9 @@ msgstr "Vraťte se a napište hlavnímu agentovi."
 msgid "Go back to the previous page in history"
 msgstr "Přejít zpět na předchozí stránku v historii"
 
+msgid "Go forward"
+msgstr "Přejít vpřed"
+
 msgid "Go forward to the next page in history"
 msgstr "Přejít vpřed na další stránku v historii"
 
@@ -10357,6 +10777,16 @@ msgstr "Přejít do nastavení integrace Slacku"
 msgid "Go to workspace"
 msgstr "Přejít do pracovního prostoru"
 
+msgid "Goal"
+msgstr "Cíl"
+
+msgctxt "experiment status"
+msgid "Goal met"
+msgstr "Cíl splněn"
+
+msgid "Good for a first fine-tune"
+msgstr "Vhodné pro první doladění"
+
 msgid "Google did not grant lasting access. Remove Paradev from your Google account's third-party access and try again."
 msgstr "Google neudělil trvalý přístup. Odeberte Paradev z přístupu třetích stran ve svém účtu Google a zkuste to znovu."
 
@@ -10369,6 +10799,20 @@ msgstr "Rozumím"
 msgctxt "Paradev tool"
 msgid "Got workspace link"
 msgstr "Odkaz na pracovní prostor získán"
+
+msgid "GPU"
+msgstr "GPU"
+
+#. placeholder {0}: String(gpu.id)
+#. placeholder {0}: formatList(ids.map(String))
+msgctxt "which GPUs a training run uses"
+msgid "GPU {0}"
+msgstr "GPU {0}"
+
+#. placeholder {0}: formatNumber(spec.gpuCount)
+msgctxt "how many GPUs a training run uses"
+msgid "GPU × {0}"
+msgstr "GPU × {0}"
 
 msgid "Grant the OS permissions Paradev needs."
 msgstr "Udělte systémová oprávnění, která Paradev potřebuje."
@@ -10423,6 +10867,9 @@ msgstr "Host {number}"
 
 msgid "Guide"
 msgstr "Průvodce"
+
+msgid "Guided setup"
+msgstr "Nastavení s průvodcem"
 
 msgid "Guides"
 msgstr "Průvodci"
@@ -10583,6 +11030,9 @@ msgstr "Vysoká závažnost"
 
 msgid "High usage"
 msgstr "Vysoké využití"
+
+msgid "Higher"
+msgstr "Vyšší"
 
 msgid "history"
 msgstr "historie"
@@ -10869,6 +11319,9 @@ msgstr "Nelegální obsah"
 
 msgid "Image"
 msgstr "Obrázek"
+
+msgid "Image and text to text"
+msgstr "Převod obrázku a textu na text"
 
 msgid "Image attachment"
 msgstr "Obrázková příloha"
@@ -11371,9 +11824,6 @@ msgstr "Neplatná odpověď OAuth. Zkuste to prosím znovu."
 msgid "Invalid Request"
 msgstr "Neplatný požadavek"
 
-msgid "Invalid run spec"
-msgstr "Neplatná specifikace běhu"
-
 msgid "Invalid state parameter. Please try again."
 msgstr "Neplatný parametr state. Zkuste to prosím znovu."
 
@@ -11448,6 +11898,9 @@ msgstr "iPhone, iPad a Android"
 
 msgid "Is {companyName} open source?"
 msgstr "Je {companyName} open source?"
+
+msgid "Is exactly the expected answer"
+msgstr "Je přesně očekávaná odpověď"
 
 msgid "Is my data secure?"
 msgstr "Jsou moje data v bezpečí?"
@@ -11605,9 +12058,6 @@ msgstr "Její pracovní prostory a terminály nebudou dostupné, dokud se nerest
 msgid "Its workspaces and their worktrees are removed from disk now instead of after 30 days. The repository folder and worktrees with uncommitted changes are kept."
 msgstr "Jeho pracovní prostory a jejich worktree se odstraní z disku hned, ne až za 30 dní. Složka repozitáře a worktree s necommitnutými změnami zůstanou zachovány."
 
-msgid "Jane Doe"
-msgstr "Jan Novák"
-
 msgid "Japan is its second-largest market after the US, with over 13,000 developers, and Asia as a whole now accounts for more users than the US."
 msgstr "Japonsko je po USA druhým největším trhem s více než 13 000 vývojáři a Asie jako celek má nyní více uživatelů než USA."
 
@@ -11616,9 +12066,6 @@ msgstr "JetBrains"
 
 msgid "Join"
 msgstr "Připojit se"
-
-msgid "Join Discord"
-msgstr "Připojit se na Discord"
 
 msgid "Join our Discord"
 msgstr "Přidejte se na náš Discord"
@@ -11698,6 +12145,9 @@ msgstr "Ponechat pozastavené"
 msgid "Keep the worktrees you already have, and run your agents as a chat or in a terminal. Review, cloud and mobile are built in."
 msgstr "Nechte si worktree, které už máte, a spouštějte agenty jako chat nebo v terminálu. Review, cloud i mobil jsou součástí."
 
+msgid "Keep training"
+msgstr "Pokračovat v trénování"
+
 msgid "Keep typing an email to invite"
 msgstr "Pokračujte v psaní e-mailu pro pozvání"
 
@@ -11774,6 +12224,9 @@ msgstr "Velký"
 
 msgid "Largest machine"
 msgstr "Největší stroj"
+
+msgid "Largest runs"
+msgstr "Největší běhy"
 
 msgid "Last 3 months"
 msgstr "Poslední 3 měsíce"
@@ -11863,6 +12316,9 @@ msgstr "Nejnovější (v{latestVersion})"
 msgid "Latest news"
 msgstr "Novinky"
 
+msgid "Latest results"
+msgstr "Nejnovější výsledky"
+
 msgid "Launch"
 msgstr "Spuštění"
 
@@ -11906,6 +12362,9 @@ msgstr "Učte se"
 
 msgid "Learn more"
 msgstr "Další informace"
+
+msgid "Learning rate"
+msgstr "Rychlost učení"
 
 msgid "Leave a comment"
 msgstr "Napsat komentář"
@@ -12078,6 +12537,9 @@ msgstr "Linear omezuje počet požadavků. Zkuste to za pár minut znovu."
 
 msgid "Linear issues"
 msgstr "Linear issues"
+
+msgid "Linear regression"
+msgstr "Lineární regrese"
 
 #. placeholder {0}: m.startLine
 #. placeholder {0}: metadata.startLine
@@ -12378,6 +12840,9 @@ msgstr "Načíst starší zprávy"
 msgid "Load more"
 msgstr "Načíst další"
 
+msgid "Load older runs"
+msgstr "Načíst starší běhy"
+
 msgid "Loader"
 msgstr "Načítání"
 
@@ -12467,6 +12932,9 @@ msgstr "Načítám revizi..."
 
 msgid "Loading terminal scripts..."
 msgstr "Načítám terminálové skripty..."
+
+msgid "Loading the model and generating…"
+msgstr "Načítání modelu a generování…"
 
 msgid "Loading usage history…"
 msgstr "Načítám historii využití…"
@@ -12560,6 +13028,9 @@ msgstr "Tooltip jen se zkratkou při dlouhém najetí; jeho styl čipu je nyní 
 msgid "Long-running commands, such as a dev server. Each workspace opens the default one when it starts."
 msgstr "Dlouho běžící příkazy, například vývojový server. Každý pracovní prostor při spuštění otevře výchozí terminál."
 
+msgid "Longest run (hours)"
+msgstr "Nejdelší běh (hodiny)"
+
 msgid "Looking at {what}"
 msgstr "Prohlížím {what}"
 
@@ -12590,6 +13061,12 @@ msgstr "Nízká"
 
 msgid "Low severity"
 msgstr "Nízká závažnost"
+
+msgid "Lower"
+msgstr "Nižší"
+
+msgid "Lower {metric}"
+msgstr "Snížit {metric}"
 
 msgid "Machine resources"
 msgstr "Prostředky počítače"
@@ -12851,6 +13328,9 @@ msgstr "Paměť"
 msgid "Memory share"
 msgstr "Podíl paměti"
 
+msgid "Memory to load"
+msgstr "Paměť pro načtení"
+
 msgctxt "machine pressure"
 msgid "Memory-bound"
 msgstr "Omezeno pamětí"
@@ -12961,8 +13441,8 @@ msgstr "Zprávy"
 msgid "Messages you send go to {name}."
 msgstr "Zprávy, které pošlete, dostane {name}."
 
-msgid "Metrics"
-msgstr "Metriky"
+msgid "Metric"
+msgstr "Metrika"
 
 msgid "Microphone"
 msgstr "Mikrofon"
@@ -13062,6 +13542,12 @@ msgstr "Model"
 msgid "Model context usage"
 msgstr "Využití kontextu modelu"
 
+msgid "Model downloads require Python 3 and huggingface_hub."
+msgstr "Stahování modelů vyžaduje Python 3 a huggingface_hub."
+
+msgid "Model size"
+msgstr "Velikost modelu"
+
 msgid "Model trends"
 msgstr "Trendy modelů"
 
@@ -13142,8 +13628,14 @@ msgstr "Další akce"
 msgid "More actions for {0}"
 msgstr "Další akce pro {0}"
 
+msgid "More actions for {name}"
+msgstr "Další akce pro {name}"
+
 msgid "More create options"
 msgstr "Další možnosti vytvoření"
+
+msgid "More on Hugging Face"
+msgstr "Další na Hugging Face"
 
 msgid "More options"
 msgstr "Další možnosti"
@@ -13153,6 +13645,9 @@ msgstr "Další možnosti pro {name}"
 
 msgid "More pages"
 msgstr "Další stránky"
+
+msgid "More run actions"
+msgstr "Další akce běhu"
 
 msgid "More than 25 named agents"
 msgstr "Více než 25 jmenovaných agentů"
@@ -13173,8 +13668,17 @@ msgstr "Další způsoby vytvoření"
 msgid "most developers"
 msgstr "většina vývojářů"
 
+msgid "Most examples to use"
+msgstr "Nejvyšší počet příkladů"
+
 msgid "Most of software history"
 msgstr "Většina historie softwaru"
+
+msgid "Most runs"
+msgstr "Nejvyšší počet běhů"
+
+msgid "Most training time (hours)"
+msgstr "Nejdelší doba trénování (hodiny)"
 
 msgid "Move"
 msgstr "Přesunout"
@@ -13371,8 +13875,20 @@ msgstr "Potřebuje živý stav chatu/volání nástrojů (ToolUIPart, streamy) n
 msgid "Needs"
 msgstr "Potřebuje"
 
+#. placeholder {0}: formatBytes(wait.neededBytes)
+msgid "Needs {0} of free disk space"
+msgstr "Potřebuje {0} volného místa na disku"
+
+#. placeholder {0}: formatBytes(wait.neededBytes)
+#. placeholder {1}: formatBytes(wait.freeBytes)
+msgid "Needs {0} of free disk space. {1} is free."
+msgstr "Potřebuje {0} volného místa na disku. Volných je {1}."
+
 msgid "Needs Action"
 msgstr "Vyžaduje akci"
+
+msgid "Needs approval"
+msgstr "Vyžaduje schválení"
 
 msgid "Needs attention"
 msgstr "Vyžaduje pozornost"
@@ -13394,6 +13910,9 @@ msgstr "vyžaduje aktualizaci"
 
 msgid "Needs update"
 msgstr "Vyžaduje aktualizaci"
+
+msgid "Needs you"
+msgstr "Čeká na vás"
 
 msgctxt "agent status"
 msgid "Needs you"
@@ -13473,6 +13992,9 @@ msgstr "Nový Dev"
 msgid "New environment"
 msgstr "Nové prostředí"
 
+msgid "New experiment"
+msgstr "Nový experiment"
+
 msgid "New File"
 msgstr "Nový soubor"
 
@@ -13514,6 +14036,9 @@ msgstr "Nový projekt"
 
 msgid "New push to branch"
 msgstr "Nový push do větve"
+
+msgid "New run"
+msgstr "Nový běh"
 
 msgid "New section"
 msgstr "Nová sekce"
@@ -13874,8 +14399,17 @@ msgstr "S tímto projektem není propojeno žádné prostředí."
 msgid "No environments yet."
 msgstr "Zatím žádná prostředí. Vytvořte jedno a spusťte z něj cloudový pracovní prostor."
 
+msgid "No evals yet"
+msgstr "Zatím žádná vyhodnocení"
+
 msgid "No events yet"
 msgstr "Zatím žádné události"
+
+msgid "No examples found. Use JSON lines with a prompt and an expected answer."
+msgstr "Nenalezeny žádné příklady. Použijte řádky JSON s promptem a očekávanou odpovědí."
+
+msgid "No experiments yet"
+msgstr "Zatím žádné experimenty"
 
 msgid "No extended thinking"
 msgstr "Bez rozšířeného přemýšlení"
@@ -14015,6 +14549,9 @@ msgstr "Žádné odpovídající stránky"
 msgid "No matching pull requests"
 msgstr "Žádné odpovídající pull requesty"
 
+msgid "No matching runs"
+msgstr "Žádné odpovídající běhy"
+
 msgid "No matching tasks"
 msgstr "Žádné odpovídající úkoly"
 
@@ -14039,8 +14576,14 @@ msgstr "Žádné sloučené pull requesty."
 msgid "No messages yet"
 msgstr "Zatím žádné zprávy"
 
+msgid "No metrics found"
+msgstr "Nenalezeny žádné metriky"
+
 msgid "No mobile simulator available here. This needs either an EAS simulator on a cloud sandbox or a local iOS/Android toolchain."
 msgstr "Zde není k dispozici žádný mobilní simulátor. Je potřeba simulátor EAS v cloudovém sandboxu nebo místní sada nástrojů iOS/Android."
+
+msgid "No models on this machine yet."
+msgstr "V tomto počítači zatím nejsou žádné modely."
 
 msgid "No name on file"
 msgstr "Není uloženo žádné jméno"
@@ -14163,6 +14706,9 @@ msgstr "Žádný projekt neodpovídá."
 msgid "No projects on this host yet"
 msgstr "Na tomto hostu zatím nejsou žádné projekty"
 
+msgid "No projects on this machine yet."
+msgstr "Na tomto počítači zatím nejsou žádné projekty."
+
 msgid "No projects to link."
 msgstr "Žádné projekty k propojení."
 
@@ -14216,6 +14762,12 @@ msgstr "Žádné revize"
 
 msgid "No role fits me. Should I still reach out?"
 msgstr "Žádná pozice mi nesedí. Mám se i tak ozvat?"
+
+msgid "No run has finished with a result yet."
+msgstr "Žádný běh zatím neskončil s výsledkem."
+
+msgid "No run is clearly best on the results so far."
+msgstr "Podle dosavadních výsledků není žádný běh jednoznačně nejlepší."
 
 msgid "No runs yet"
 msgstr "Zatím žádné běhy"
@@ -14382,6 +14934,12 @@ msgstr "Nikdo kvůli tomu nereviduje jinak."
 msgid "None"
 msgstr "Žádný"
 
+msgid "None found. Runs use the processor."
+msgstr "Nenalezeno. Běhy používají procesor."
+
+msgid "None of these runs wrote metrics.json yet."
+msgstr "Žádný z těchto běhů zatím nezapsal metrics.json."
+
 msgid "None of this turn's files have changes here"
 msgstr "Žádný ze souborů tohoto tahu tu nemá změny"
 
@@ -14396,6 +14954,9 @@ msgstr "Ne tvrzení pro rok 2026"
 
 msgid "Not a member of this organization"
 msgstr "Nejste členem této organizace"
+
+msgid "Not all of these runs finished."
+msgstr "Ne všechny tyto běhy byly dokončeny."
 
 msgid "Not authenticated. Please sign in."
 msgstr "Nejste přihlášeni. Přihlaste se prosím."
@@ -14539,6 +15100,9 @@ msgstr "Zatím nic není nainstalované. Spusťte agenta později nebo napište 
 
 msgid "Nothing is running. Archive it and create a new one."
 msgstr "Nic neběží. Archivujte ho a vytvořte nový."
+
+msgid "Nothing is running. This machine is free."
+msgstr "Nic neběží. Tento počítač je volný."
 
 msgid "Nothing lives at {pathname}."
 msgstr "Na {pathname} nic není."
@@ -14695,6 +15259,9 @@ msgstr "při žádosti o revizi"
 msgid "on the board"
 msgstr "v žebříčku"
 
+msgid "On this machine"
+msgstr "V tomto počítači"
+
 msgid "On this pace"
 msgstr "Tímto tempem"
 
@@ -14815,6 +15382,9 @@ msgstr "Jen já"
 msgid "Only on this machine: gitignored, and applied to every worktree of this repository. Any key set here replaces the shared one."
 msgstr "Jen na tomto počítači: ignorováno gitem a použito pro každý worktree tohoto repozitáře. Každý zde nastavený klíč nahradí sdílený."
 
+msgid "Only one of these runs has a result."
+msgstr "Výsledek má jen jeden z těchto běhů."
+
 msgid "Only organization owners and admins can connect GitHub accounts. Ask one of them to connect it."
 msgstr "GitHub účty mohou připojovat jen vlastníci a správci organizace. Požádejte některého z nich, aby účet připojil."
 
@@ -14871,6 +15441,9 @@ msgstr "Cloudovým pracovním prostorům může přístup povolit jen vlastník 
 
 msgid "Only the host owner can set its wake command"
 msgstr "Příkaz k probuzení může nastavit jen vlastník hosta"
+
+msgid "Only the latest output is kept."
+msgstr "Uchovává se pouze nejnovější výstup."
 
 msgid "Only the owner can change this"
 msgstr "Změnit to může jen vlastník"
@@ -14968,6 +15541,12 @@ msgstr "Otevřít {path} v panelu souboru"
 
 msgid "Open <0>Paradev</0> from your <1>Applications</1> folder"
 msgstr "Otevřete <0>Paradev</0> ze složky <1>Aplikace</1>"
+
+msgid "Open a file"
+msgstr "Otevřít soubor"
+
+msgid "Open a file with examples"
+msgstr "Otevřít soubor s příklady"
 
 msgid "Open a folder"
 msgstr "Otevřít složku"
@@ -15068,6 +15647,9 @@ msgstr "Otevřít drawer"
 msgid "Open existing PR or create a new one on GitHub"
 msgstr "Otevřít existující PR nebo vytvořit nový na GitHubu"
 
+msgid "Open experiment"
+msgstr "Otevřít experiment"
+
 msgid "open file"
 msgstr "otevřít soubor"
 
@@ -15079,6 +15661,9 @@ msgstr "Otevřít soubor"
 
 msgid "Open File in New Tab"
 msgstr "Otevřít soubor na nové kartě"
+
+msgid "Open folder"
+msgstr "Otevřít složku"
 
 msgid "Open folder in editor"
 msgstr "Otevřít složku v editoru"
@@ -15284,6 +15869,12 @@ msgstr "Otevřít nedávné"
 
 msgid "Open roles"
 msgstr "Otevřené pozice"
+
+msgid "Open run"
+msgstr "Otevřít běh"
+
+msgid "Open runs"
+msgstr "Otevřít běhy"
 
 msgid "Open settings"
 msgstr "Otevřít nastavení"
@@ -15639,6 +16230,9 @@ msgstr "Výstup"
 
 msgid "Output · merged PRs per week"
 msgstr "Výstup · sloučené PR za týden"
+
+msgid "Output folder"
+msgstr "Výstupní složka"
 
 msgid "Output Schema"
 msgstr "Výstupní schéma"
@@ -16206,6 +16800,9 @@ msgstr "Fotky"
 msgid "Pick {name} from the theme grid to apply it."
 msgstr "Vyberte {name} z mřížky motivů a použijte ho."
 
+msgid "Pick a dataset"
+msgstr "Vyberte datovou sadu"
+
 msgid "Pick a different element"
 msgstr "Vybrat jiný prvek"
 
@@ -16253,6 +16850,9 @@ msgstr "Vyberte prostředí"
 
 msgid "Pick an icon and a color, or upload a custom image. Defaults to the linked GitHub owner's avatar."
 msgstr "Vyberte ikonu a barvu nebo nahrajte vlastní obrázek. Ve výchozím stavu se použije avatar propojeného vlastníka na GitHubu."
+
+msgid "Pick an open model as your base, then train it on your data in a chat."
+msgstr "Vyberte otevřený model jako základ a pak ho v chatu natrénujte na svých datech."
 
 msgid "Pick any"
 msgstr "Vyberte libovolné"
@@ -16374,6 +16974,9 @@ msgstr "Přehrát animaci"
 
 msgid "Play the Paradev Pages demo"
 msgstr "Přehrát ukázku Paradev Stránky"
+
+msgid "Playground"
+msgstr "Testovací prostor"
 
 msgid "Please check your internet connection and try again."
 msgstr "Zkontrolujte připojení k internetu a zkuste to znovu."
@@ -16522,6 +17125,9 @@ msgstr "URL PR"
 msgid "PR URL must match {repoMismatch}."
 msgstr "URL pull requestu musí odpovídat {repoMismatch}."
 
+msgid "Predict a number from columns of data."
+msgstr "Předpovězte číslo ze sloupců dat."
+
 msgid "Prediction progress"
 msgstr "Průběh předpovědi"
 
@@ -16605,6 +17211,10 @@ msgstr "Předchozí"
 
 msgid "Previous (Shift+Enter)"
 msgstr "Předchozí (Shift+Enter)"
+
+#. placeholder {0}: formatNumber(previousBest, metricFormat(metric.key, previousBest))
+msgid "Previous best: {0}"
+msgstr "Předchozí nejlepší: {0}"
 
 msgid "Previous branch"
 msgstr "Předchozí větev"
@@ -16710,6 +17320,9 @@ msgstr "Zpracované tokeny"
 
 msgid "Processing..."
 msgstr "Zpracovávám..."
+
+msgid "Processor"
+msgstr "Procesor"
 
 msgid "Product"
 msgstr "Produkt"
@@ -16827,9 +17440,6 @@ msgstr "Projekty"
 msgid "Prompt"
 msgstr "Prompt"
 
-msgid "Prompt a coding agent to build what you want to see in Paradev. If we like your prompt, we'll run it and merge the result."
-msgstr "Zadejte kódovacímu agentovi prompt na to, co chcete v Paradev vidět. Pokud se nám prompt bude líbit, spustíme ho a výsledek sloučíme."
-
 msgid "Prompt history"
 msgstr "Historie promptů"
 
@@ -16841,9 +17451,6 @@ msgstr "Náhled promptu"
 
 msgid "Prompt restored"
 msgstr "Prompt obnoven"
-
-msgid "Prompt submitted. Thanks!"
-msgstr "Prompt odeslán. Díky!"
 
 msgid "Prompt transport"
 msgstr "Přenos promptu"
@@ -16999,6 +17606,15 @@ msgstr "Uspávám pracovní prostor"
 msgid "px"
 msgstr "px"
 
+msgid "Python"
+msgstr "Python"
+
+msgid "Python 3"
+msgstr "Python 3"
+
+msgid "Python executable"
+msgstr "Spustitelný soubor Pythonu"
+
 msgid "Query events and feature flags"
 msgstr "Dotazy na události a feature flagy"
 
@@ -17041,6 +17657,10 @@ msgstr "Fronta práce pro agenty"
 msgid "Queue; ⌘↩ to steer the running turn"
 msgstr "Zařadit do fronty; ⌘↩ usměrní běžící tah"
 
+msgid "Queued"
+msgstr "Ve frontě"
+
+msgctxt "training run status"
 msgid "Queued"
 msgstr "Ve frontě"
 
@@ -17091,6 +17711,9 @@ msgstr "Ukončit {displayName} a zastavit všechny služby na pozadí?"
 msgid "Quit {displayName} Completely"
 msgstr "Úplně ukončit {displayName}"
 
+msgid "Quit and stop training"
+msgstr "Ukončit a zastavit trénování"
+
 msgid "Quit Completely"
 msgstr "Úplně ukončit"
 
@@ -17108,6 +17731,9 @@ msgstr "Radix otáčí obal šipky tooltipu podle strany,"
 
 msgid "Radix Tooltip docs"
 msgstr "Dokumentace Radix Tooltip"
+
+msgid "Raise {metric}"
+msgstr "Zvýšit {metric}"
 
 msgid "Ran <0>bun test settings</0> · 14 passed · 1 failed"
 msgstr "Spuštěno <0>bun test settings</0> · 14 prošlo · 1 selhal"
@@ -17359,6 +17985,9 @@ msgstr "Čtu aktivitu pracovního prostoru"
 msgid "Reading your local usage…"
 msgstr "Načítám vaše lokální využití…"
 
+msgid "Ready"
+msgstr "Připraveno"
+
 msgctxt "cloud workspace status"
 msgid "Ready"
 msgstr "Připraveno"
@@ -17430,6 +18059,9 @@ msgstr "Nedávné aplikace"
 msgid "Recent chats"
 msgstr "Nedávné chaty"
 
+msgid "Recent evals"
+msgstr "Nedávná vyhodnocení"
+
 msgid "Recent invoices"
 msgstr "Poslední faktury"
 
@@ -17450,6 +18082,9 @@ msgstr "Nedávné"
 
 msgid "Recharts container + tooltip themed via --chart-1…5 tokens"
 msgstr "Kontejner Recharts a nápověda se stylem z tokenů --chart-1…5"
+
+msgid "Recipe"
+msgstr "Recept"
 
 msgid "Recommended size 256×256."
 msgstr "Doporučená velikost 256×256."
@@ -17693,6 +18328,9 @@ msgstr "Odebrat #{prNumber} z fronty sloučení?"
 
 msgid "Remove attachment"
 msgstr "Odebrat přílohu"
+
+msgid "Remove example"
+msgstr "Odebrat příklad"
 
 msgid "Remove filter"
 msgstr "Odebrat filtr"
@@ -17994,9 +18632,6 @@ msgstr "repo"
 
 msgid "Report"
 msgstr "Nahlásit"
-
-msgid "Report Issue"
-msgstr "Nahlásit problém"
 
 msgid "Report not found"
 msgstr "Hlášení nenalezeno"
@@ -18369,6 +19004,9 @@ msgstr "Výsledek"
 msgid "Results"
 msgstr "Výsledky"
 
+msgid "Results by setup"
+msgstr "Výsledky podle nastavení"
+
 msgid "Resume"
 msgstr "Pokračovat"
 
@@ -18632,6 +19270,12 @@ msgstr "Spouštějte na svém počítači více než 10 programovacích agentů 
 msgid "Run 10+ parallel coding agents on your machine."
 msgstr "Spusťte na svém stroji 10+ paralelních programovacích agentů."
 
+msgid "Run a project script"
+msgstr "Spustit skript projektu"
+
+msgid "Run a small CPU training job on synthetic data using Python 3."
+msgstr "Spusťte malý trénink na CPU se syntetickými daty a Pythonem 3."
+
 msgid "Run again"
 msgstr "Spustit znovu"
 
@@ -18675,11 +19319,26 @@ msgstr "Spouštějte kódovací agenty v cloudových pracovních prostorech Para
 msgid "Run commands and navigate the application."
 msgstr "Spouštějte příkazy a procházejte aplikaci."
 
+msgid "Run each setup with 2 or more seeds to be sure of the winner."
+msgstr "Spusťte každé nastavení se 2 nebo více seedy, abyste měli jistotu, které vítězí."
+
+msgid "Run eval"
+msgstr "Spustit vyhodnocení"
+
+msgid "Run failed"
+msgstr "Běh selhal"
+
+msgid "Run finished"
+msgstr "Běh dokončen"
+
 msgid "Run history"
 msgstr "Historie běhů"
 
 msgid "Run History"
 msgstr "Historie běhů"
+
+msgid "Run ID"
+msgstr "ID běhu"
 
 msgid "Run in Workspace"
 msgstr "Spustit v pracovním prostoru"
@@ -18713,6 +19372,9 @@ msgstr "Spustit setup skript v každém importovaném pracovním prostoru"
 
 msgid "Run spec"
 msgstr "Specifikace běhu"
+
+msgid "Run stopped"
+msgstr "Běh zastaven"
 
 msgid "run tasks in workspaces"
 msgstr "spustit úkoly v pracovních prostorech"
@@ -18767,11 +19429,18 @@ msgctxt "tool call status"
 msgid "Running"
 msgstr "Běží"
 
+msgctxt "training run status"
+msgid "Running"
+msgstr "Probíhá"
+
 msgid "Running \"{name}\" now"
 msgstr "Spouštím „{name}“"
 
 msgid "Running agents on this profile lose access."
 msgstr "Běžící agenti na tomto profilu ztratí přístup."
+
+msgid "Running and queued"
+msgstr "Běžící a ve frontě"
 
 msgctxt "Paradev tool"
 msgid "Running automation"
@@ -18786,8 +19455,15 @@ msgstr "Spouštím"
 msgid "Running…"
 msgstr "Běží…"
 
+msgctxt "training section"
+msgid "Runs"
+msgstr "Běhy"
+
 msgid "Runs a local command on your machine"
 msgstr "Spouští lokální příkaz na vašem počítači"
+
+msgid "Runs and checkpoints"
+msgstr "Běhy a kontrolní body"
 
 msgid "Runs appear here once an automation fires."
 msgstr "Běhy se zde objeví, jakmile se automatizace spustí."
@@ -18813,11 +19489,17 @@ msgstr "Spuštění, která v posledních 7 dnech spustila svůj workspace"
 msgid "Runs the tests and reviews each pull request you're asked to review."
 msgstr "Spustí testy a zreviduje každý pull request, ke kterému vás požádají o review."
 
+msgid "Runs wait until this much space is free, so a checkpoint cannot fill your disk."
+msgstr "Běhy čekají, dokud nebude tolik místa volného, aby kontrolní bod nemohl zaplnit disk."
+
 msgid "Runs while you sleep"
 msgstr "Běží, i když spíte"
 
 msgid "Same as Switch Workspace"
 msgstr "Stejné jako „Přepnout pracovní prostor“"
+
+msgid "Same as the previous best"
+msgstr "Stejné jako předchozí nejlepší výsledek"
 
 msgid "Same session"
 msgstr "Stejná relace"
@@ -18933,6 +19615,9 @@ msgstr "Uloží tento pracovní prostor tak, jak je teď, se vším, co je v ně
 msgid "Saving a checkpoint to {name}..."
 msgstr "Ukládání checkpointu do {name}..."
 
+msgid "Saving a checkpoint, then stopping. This can take 30 seconds."
+msgstr "Ukládá se kontrolní bod, potom se běh zastaví. Může to trvat 30 sekund."
+
 msgid "Saving as an environment..."
 msgstr "Ukládání jako prostředí..."
 
@@ -18995,11 +19680,17 @@ msgstr "Plány se opakují — odeberte COUNT nebo UNTIL."
 msgid "Schematic, by autonomy level. Hover for values."
 msgstr "Schematicky, podle úrovně autonomie. Hodnoty zobrazíte najetím myší."
 
+msgid "School math, step by step"
+msgstr "Školní matematika krok za krokem"
+
 msgid "SCIM provisioning"
 msgstr "Provisioning přes SCIM"
 
 msgid "Scope"
 msgstr "Rozsah"
+
+msgid "Score a model on your own examples. Use examples that the model did not see in training."
+msgstr "Vyhodnoťte model na vlastních příkladech. Použijte příklady, které model při trénování neviděl."
 
 #. placeholder {0}: String(MIN_ACTIVE_DAYS)
 msgid "Scoring starts once the board can see {0} days of usage."
@@ -19186,6 +19877,9 @@ msgstr "Hledat repozitáře..."
 msgid "Search reviewers…"
 msgstr "Hledat recenzenty…"
 
+msgid "Search runs"
+msgstr "Hledat běhy"
+
 msgid "Search settings..."
 msgstr "Hledat v nastavení..."
 
@@ -19363,10 +20057,22 @@ msgstr "Sledujte, na čem agenti vašich kolegů pracují, co dodávají a kde s
 msgid "See where your last 30 days land on the public leaderboard. Token counts and model names only, no repo names, file paths or prompts."
 msgstr "Podívejte se, kde se vašich posledních 30 dní umístí ve veřejném žebříčku. Pouze počty tokenů a názvy modelů, žádné názvy repozitářů, cesty k souborům ani prompty."
 
+msgid "Seed"
+msgstr "Seed"
+
+#. placeholder {0}: formatNumber(run.seed)
+#. placeholder {0}: formatNumber(run.spec.seed)
+msgid "Seed {0}"
+msgstr "Seed {0}"
+
+msgid "Seeds"
+msgstr "Seedy"
+
 msgid "Select"
 msgstr "Výběr"
 
 #. placeholder {0}: automation.name
+#. placeholder {0}: run.spec.name
 msgid "Select {0}"
 msgstr "Vybrat {0}"
 
@@ -19411,6 +20117,9 @@ msgstr "Vyberte editor z nabídky"
 
 msgid "Select an organization"
 msgstr "Vyberte organizaci"
+
+msgid "Select another run to compare"
+msgstr "Vyberte další běh k porovnání"
 
 msgid "Select at least one repository"
 msgstr "Vyberte alespoň jeden repozitář"
@@ -19495,6 +20204,9 @@ msgstr "Vyberte týmy"
 
 msgid "Select terminal script directory"
 msgstr "Vyberte adresář terminálového skriptu"
+
+msgid "Select two or more runs on this machine to compare."
+msgstr "Vyberte nejméně dva běhy na tomto počítači k porovnání."
 
 msgid "Select worktree location"
 msgstr "Vyberte umístění worktree"
@@ -19717,6 +20429,9 @@ msgstr "Relace"
 msgid "Sessions · top {0} by cost"
 msgstr "Relace · top {0} podle nákladů"
 
+msgid "Set a goal such as a lower validation loss. An agent runs the trials and reports what worked."
+msgstr "Stanovte cíl, například nižší validační ztrátu. Agent provede pokusy a oznámí, co fungovalo."
+
 msgctxt "Paradev tool"
 msgid "Set automation prompt"
 msgstr "Prompt automatizace nastaven"
@@ -19827,6 +20542,9 @@ msgstr "Nastavení → Vzdálený přístup → „Povolit vzdálený přístup 
 
 msgid "Settings are not available for this device"
 msgstr "Nastavení nejsou pro toto zařízení dostupná"
+
+msgid "Settings that stayed the same"
+msgstr "Nastavení beze změny"
 
 msgid "Settings..."
 msgstr "Nastavení..."
@@ -19959,6 +20677,9 @@ msgstr "Vydáváme každý týden"
 
 msgid "Ship It"
 msgstr "Dodáno"
+
+msgid "Short stories in simple English"
+msgstr "Krátké příběhy v jednoduché angličtině"
 
 msgid "Short walkthroughs"
 msgstr "Krátké návody"
@@ -20117,6 +20838,9 @@ msgstr "Zobrazit komentáře z revize"
 msgid "Show running agents under each workspace in the sidebar, with their live status."
 msgstr "Zobrazovat běžící agenty pod každým pracovním prostorem v postranním panelu, včetně jejich aktuálního stavu."
 
+msgid "Show sample performance data in Anvil."
+msgstr "Zobrazit v Anvilu ukázková data o výkonu."
+
 msgid "Show Scripts Bar"
 msgstr "Zobrazit lištu skriptů"
 
@@ -20262,6 +20986,9 @@ msgstr "Přihlásit se přes GitHub"
 
 msgid "Sign in with Google"
 msgstr "Přihlásit se přes Google"
+
+msgid "Sign in with Hugging Face and request access to this model."
+msgstr "Přihlaste se do Hugging Face a požádejte o přístup k tomuto modelu."
 
 msgid "Sign out"
 msgstr "Odhlásit se"
@@ -20423,6 +21150,13 @@ msgstr "Šest úrovní autonomie továrny, brány mezi nimi a naše předpověď
 
 msgid "Size"
 msgstr "Velikost"
+
+msgctxt "number of model parameters"
+msgid "Size"
+msgstr "Velikost"
+
+msgid "Size is the number of parameters. Memory to load is for the weights in 16-bit precision. Training needs more, and Anvil leaves room for it when it shows what fits this machine."
+msgstr "Velikost je počet parametrů. Paměť pro načtení platí pro váhy v 16bitové přesnosti. Trénování jí potřebuje víc a Anvil s tím počítá, když ukazuje, co se vejde do tohoto počítače."
 
 msgid "Skeleton"
 msgstr "Skeleton"
@@ -20902,17 +21636,26 @@ msgstr "Začít znovu"
 msgid "Start from a template"
 msgstr "Začít ze šablony"
 
+msgid "Start from an open model"
+msgstr "Začít s otevřeným modelem"
+
 msgid "Start new session"
 msgstr "Spustit novou relaci"
 
 msgid "Start or stop the workspace run command"
 msgstr "Spustit nebo zastavit spouštěcí příkaz pracovního prostoru"
 
+msgid "Start run"
+msgstr "Spustit běh"
+
 msgid "Start script"
 msgstr "Spouštěcí skript"
 
 msgid "Start voice mode"
 msgstr "Spustit hlasový režim"
+
+msgid "Start with an agent"
+msgstr "Začít s agentem"
 
 msgid "Start with the work."
 msgstr "Začněte prací."
@@ -20992,8 +21735,17 @@ msgstr "začíná {date}"
 msgid "Starts a fresh session in this workspace"
 msgstr "Spustí v tomto pracovním prostoru novou relaci"
 
+msgid "Starts after {waitingFor}"
+msgstr "Spustí se po {waitingFor}"
+
 msgid "Starts at {label} when it next wakes"
 msgstr "Při příštím probuzení se spustí ve velikosti {label}"
+
+msgid "Starts when a GPU is free"
+msgstr "Spustí se, až se uvolní GPU"
+
+msgid "Starts when this machine is free"
+msgstr "Spustí se, až bude tento počítač volný"
 
 msgid "State"
 msgstr "Stav"
@@ -21032,6 +21784,10 @@ msgstr "„Usměrnit“ pošle navazující zprávu do právě probíhajícího 
 msgid "Steer the running turn; ⌘↩ to queue"
 msgstr "Usměrnit běžící tah; ⌘↩ zařadí do fronty"
 
+#. placeholder {0}: formatNumber(Number(payload[0]?.payload.step))
+msgid "Step {0}"
+msgstr "Krok {0}"
+
 msgid "Steps 3 and 4 repeat until the page is right."
 msgstr "Kroky 3 a 4 se opakují, dokud stránka není správně."
 
@@ -21060,8 +21816,14 @@ msgstr "Zastavit {label}"
 msgid "Stop {name}"
 msgstr "Zastavit {name}"
 
+msgid "Stop a silent run after (minutes)"
+msgstr "Zastavit nečinný běh po (minuty)"
+
 msgid "Stop dictation"
 msgstr "Zastavit diktování"
+
+msgid "Stop experiment"
+msgstr "Zastavit experiment"
 
 #. placeholder {0}: owner.processName
 msgid "Stop local {0}"
@@ -21098,6 +21860,20 @@ msgctxt "cloud workspace boot"
 msgid "Stopped"
 msgstr "Zastaveno"
 
+msgctxt "experiment status"
+msgid "Stopped"
+msgstr "Zastaveno"
+
+msgctxt "training run status"
+msgid "Stopped"
+msgstr "Zastaveno"
+
+msgid "Stopped because Anvil closed. Resume continues from the last checkpoint."
+msgstr "Zastaveno, protože se Anvil ukončil. Pokračovat naváže na poslední kontrolní bod."
+
+msgid "Stopped because Anvil closed. The run saved no checkpoint, so it has to start again."
+msgstr "Zastaveno, protože se Anvil ukončil. Běh neuložil žádný kontrolní bod, takže musí začít znovu."
+
 msgid "Stopped by the usage limit"
 msgstr "Zastaveno limitem využití"
 
@@ -21111,6 +21887,10 @@ msgstr "Sledování stránky zastaveno"
 msgid "Stopped."
 msgstr "Zastaveno."
 
+msgctxt "training run status"
+msgid "Stopping"
+msgstr "Zastavuje se"
+
 msgid "Stopping an agent"
 msgstr "Zastavuje se agent"
 
@@ -21123,6 +21903,9 @@ msgstr "Zastavuje se agent v {what}"
 
 msgid "Stops the agent and sends this now"
 msgstr "Zastaví agenta a odešle toto hned"
+
+msgid "Storage"
+msgstr "Úložiště"
 
 msgid "Stored only on this host."
 msgstr "Uloženo pouze na tomto hostiteli."
@@ -21154,23 +21937,14 @@ msgstr "Předmět obsahuje..."
 msgid "Submit"
 msgstr "Odeslat"
 
-msgid "Submit a prompt"
-msgstr "Odeslat prompt"
-
 msgid "Submit an agent idea"
 msgstr "Poslat nápad na agenta"
-
-msgid "Submit prompt"
-msgstr "Odeslat prompt"
 
 msgid "Submit prompt rate limiting is not configured"
 msgstr "Omezení počtu odeslaných promptů není nastavené"
 
 msgid "Submit your plugin"
 msgstr "Odeslat plugin"
-
-msgid "Submitting…"
-msgstr "Odesílám…"
 
 msgid "SUBSCRIBE"
 msgstr "ODEBÍRAT"
@@ -21189,6 +21963,9 @@ msgstr "Hotovo!"
 
 msgid "Successful runs <0>· 7d</0>"
 msgstr "Úspěšná spuštění <0>· 7 d</0>"
+
+msgid "Suggest next run"
+msgstr "Navrhnout další běh"
 
 msgid "Suggested"
 msgstr "Návrhy"
@@ -21498,6 +22275,9 @@ msgctxt "project date"
 msgid "Target"
 msgstr "Cíl"
 
+msgid "Target (optional)"
+msgstr "Cílová hodnota (nepovinné)"
+
 msgid "Target agent"
 msgstr "Cílový agent"
 
@@ -21506,6 +22286,14 @@ msgstr "Cílové datum"
 
 msgid "Target host is offline"
 msgstr "Cílový host je offline"
+
+#. placeholder {0}: number(target)
+msgid "Target: {metric} of {0} or less"
+msgstr "Cílová hodnota: {metric} {0} nebo méně"
+
+#. placeholder {0}: number(target)
+msgid "Target: {metric} of {0} or more"
+msgstr "Cílová hodnota: {metric} {0} nebo více"
 
 msgid "targetHostId does not match the workspace's host"
 msgstr "targetHostId neodpovídá hostu pracovního prostoru"
@@ -21551,6 +22339,9 @@ msgstr "Řídí se tím úkoly, CLI i agenti. Každý člen používá svůj vla
 
 msgid "Tax ID"
 msgstr "DIČ"
+
+msgid "Teach an open model your style or task from examples."
+msgstr "Naučte otevřený model svůj styl nebo úkol na příkladech."
 
 msgid "Teal"
 msgstr "Modrozelená"
@@ -21684,11 +22475,18 @@ msgstr "Podmínky"
 msgid "Terms of Service"
 msgstr "Podmínky služby"
 
+msgctxt "training section"
+msgid "Test"
+msgstr "Testování"
+
 msgid "test the signup flow on my dev server"
 msgstr "otestuj registraci na mém vývojovém serveru"
 
 msgid "Text"
 msgstr "Text"
+
+msgid "Text generation"
+msgstr "Generování textu"
 
 msgid "Text input with emoji picker support"
 msgstr "Textové pole s podporou výběru emoji"
@@ -21698,6 +22496,9 @@ msgstr "Velikost textu"
 
 msgid "Text style"
 msgstr "Styl textu"
+
+msgid "Text to image"
+msgstr "Převod textu na obrázek"
 
 msgid "Textarea"
 msgstr "Textové pole"
@@ -21979,6 +22780,9 @@ msgstr "Soubor neobsahoval žádné importovatelné motivy."
 msgid "The first F4 teams"
 msgstr "První týmy na úrovni F4"
 
+msgid "The first rows of this dataset."
+msgstr "První řádky této datové sady."
+
 msgid "The first run makes one, later runs reuse it"
 msgstr "První spuštění ho vytvoří, další ho znovu použijí"
 
@@ -22003,6 +22807,9 @@ msgstr "Kompletní pracovní prostor. Spouštějte agenty paralelně, každého 
 msgid "The funds and angels who back our team."
 msgstr "Fondy a andělští investoři, kteří podporují náš tým."
 
+msgid "The GPU ran out of memory."
+msgstr "GPU došla paměť."
+
 #. placeholder {0}: info.version
 msgid "The host came back on {0}, not {targetVersion}."
 msgstr "Hostitel se vrátil s verzí {0}, ne {targetVersion}."
@@ -22024,6 +22831,9 @@ msgstr "Host je online. Vyberte ho při vytváření pracovního prostoru."
 
 msgid "The host reported a failed update."
 msgstr "Hostitel nahlásil neúspěšnou aktualizaci."
+
+msgid "The host service is not running"
+msgstr "Služba hostitele neběží"
 
 msgid "The host service on this computer is not running."
 msgstr "Služba hostitele na tomto počítači neběží."
@@ -22081,6 +22891,9 @@ msgstr "Většina sloučených PR od agentů potřebuje jen revizi, bez jediné 
 
 msgid "The model declined to continue"
 msgstr "Model odmítl pokračovat"
+
+msgid "The model gave an empty answer."
+msgstr "Model vrátil prázdnou odpověď."
 
 msgid "The move service couldn't be reached."
 msgstr "Službu pro přesun se nepodařilo zastihnout."
@@ -22186,6 +22999,9 @@ msgstr "Checkout projektu tak, jak je: soubory a větev jsou sdílené"
 msgid "The provider answered {0}."
 msgstr "Poskytovatel odpověděl {0}."
 
+msgid "The recorded settings are the same. The difference may be in the code."
+msgstr "Zaznamenaná nastavení jsou stejná. Rozdíl může být v kódu."
+
 msgid "The recovery period has ended. Contact support@paradev.com."
 msgstr "Lhůta pro obnovení skončila. Napište na support@paradev.com."
 
@@ -22204,6 +23020,18 @@ msgstr "Zbytek byl vynechán: tento tah udělal víc, než se uchovává."
 msgid "The rubric"
 msgstr "Hodnoticí tabulka"
 
+msgid "The run could not find a file it needs."
+msgstr "Běh nenašel soubor, který potřebuje."
+
+msgid "The run has not printed anything yet."
+msgstr "Běh zatím nevytvořil žádný výstup."
+
+msgid "The run spec is not valid JSON."
+msgstr "Specifikace běhu není platný JSON."
+
+msgid "The run stopped with an error."
+msgstr "Běh se zastavil s chybou."
+
 #. placeholder {0}: remoteHost?.name ?? t({ message: "the target host", })
 msgid "The run was skipped because <0>{0}</0> isn't connected to the Paradev relay. Make sure relay access is on in Settings > Remote Access on that device, then run it again."
 msgstr "Běh byl přeskočen, protože <0>{0}</0> není připojen k Paradev relay. Zkontrolujte, že je na tom zařízení zapnutý přístup přes relay v Nastavení > Vzdálený přístup, a spusťte ji znovu."
@@ -22213,6 +23041,12 @@ msgstr "Běh byl přeskočen, protože toto zařízení není připojené k Para
 
 msgid "The same app runs natively on iPad, in portrait and landscape."
 msgstr "Stejná aplikace běží na iPadu nativně, na výšku i na šířku."
+
+#. placeholder {0}: number(best.mean)
+#. placeholder {1}: number(best.best)
+#. placeholder {2}: number(best.worst)
+msgid "The same setup with different seeds: {metric} {0} on average, from {1} to {2}"
+msgstr "Stejné nastavení s různými seedy: {metric} v průměru {0}, od {1} do {2}"
 
 msgid "The scorecard"
 msgstr "Hodnocení"
@@ -22247,8 +23081,15 @@ msgstr "Stackované pull requesty nad ním frontu také opustí. Každý se mus�
 msgid "The starting point a cloud workspace boots from. Variables set here reach every sandbox started from it."
 msgstr "Výchozí bod, ze kterého se spouští cloudový pracovní prostor — základní image nebo sandbox, který jste nakonfigurovali a chcete forknout."
 
+msgid "The system stopped the process. It may have run out of memory."
+msgstr "Systém proces zastavil. Možná došla paměť."
+
 msgid "the target host"
 msgstr "cílový host"
+
+#. placeholder {0}: number(target)
+msgid "The target is met with every seed: {metric} {0}"
+msgstr "Cílová hodnota je splněna s každým seedem: {metric} {0}"
 
 msgid "The team"
 msgstr "Tým"
@@ -22339,6 +23180,9 @@ msgstr "Tyto složky stále obsahují vaše soubory, ale do nového Paradevu se 
 msgid "These ports are still in use"
 msgstr "Tyto porty se stále používají"
 
+msgid "These runs used different data, so their results may not compare fairly."
+msgstr "Tyto běhy použily různá data, takže výsledky nemusí být srovnatelné."
+
 msgid "They run on the subscriptions and keys you already have."
 msgstr "Běží na předplatných a klíčích, které už máte."
 
@@ -22419,6 +23263,9 @@ msgstr "Tato automatizace je v jiné organizaci"
 
 msgid "This browser is not signed in to Paradev. Sign in to continue to {connectorName}."
 msgstr "Tento prohlížeč není přihlášen do Paradevu. Přihlaste se a pokračujte do {connectorName}."
+
+msgid "This build doesn't update automatically yet."
+msgstr "Toto sestavení se zatím neaktualizuje automaticky."
 
 msgid "This build has no snapshot to restore"
 msgstr "Toto sestavení nemá snímek k obnovení"
@@ -22526,6 +23373,9 @@ msgstr "Toto prostředí otevírá {environmentRepository}, ne {repository}"
 
 msgid "This environment's current build has no template for new workspaces. Restore an earlier build in the environment's history, then start the workspace again"
 msgstr "Aktuální sestavení tohoto prostředí nemá šablonu pro nové pracovní prostory. Obnovte dřívější sestavení v historii prostředí a pak pracovní prostor spusťte znovu"
+
+msgid "This experiment is not on this machine."
+msgstr "Tento experiment není v tomto počítači."
 
 msgid "this file"
 msgstr "tento soubor"
@@ -22770,6 +23620,9 @@ msgstr "V tomto vlákně není komentář, na který by šlo odpovědět."
 msgid "This thread is not open to agents. A person has to comment on it before an agent can reply."
 msgstr "Toto vlákno nebylo předáno agentovi. Nejprve ho někdo musí ze stránky předat."
 
+msgid "This training run is not on this machine."
+msgstr "Tento tréninkový běh není na tomto počítači."
+
 msgid "This turn"
 msgstr "Tento tah"
 
@@ -22906,6 +23759,9 @@ msgstr "Čas do prvního pracovního prostoru"
 msgid "Tinted"
 msgstr "Tónovaný"
 
+msgid "Tiny text model"
+msgstr "Drobný textový model"
+
 msgid "Tip"
 msgstr "Tip"
 
@@ -23033,6 +23889,14 @@ msgstr "Tokeny zůstávají mimo váš počítač"
 msgid "Tomorrow"
 msgstr "Zítra"
 
+msgid "Too close to call: the results of {name} and the baseline overlap between seeds."
+msgstr "Příliš těsné: výsledky {name} a výchozí varianty se mezi seedy překrývají."
+
+#. placeholder {0}: best.name
+#. placeholder {1}: number(best.mean)
+msgid "Too close to call. <0>{0}</0> is slightly ahead ({metric} {1}), but the difference can come from the seed."
+msgstr "Příliš těsné. <0>{0}</0> je mírně napřed ({metric} {1}), ale rozdíl může způsobovat seed."
+
 msgid "Too large to expand"
 msgstr "Příliš velký na rozbalení"
 
@@ -23135,9 +23999,6 @@ msgstr "Sledujte a spravujte úkoly synchronizované z Linearu. Mějte práci po
 msgid "Track budgets and spending"
 msgstr "Sledování rozpočtů a výdajů"
 
-msgid "Track down that flaky test…"
-msgstr "Vypátrej ten nestabilní test…"
-
 msgid "Track file changes per turn"
 msgstr "Sledovat změny souborů po každém tahu"
 
@@ -23150,8 +24011,32 @@ msgstr "Sledujte svou značku ve vyhledávání s AI"
 msgid "Tracking"
 msgstr "Sleduji"
 
-msgid "Training runs"
-msgstr "Trénovací běhy"
+msgid "Train a character model on sample text using Python 3."
+msgstr "Natrénujte znakový model na ukázkovém textu pomocí Pythonu 3."
+
+msgid "Train a tiny model from scratch"
+msgstr "Trénovat drobný model od začátku"
+
+msgid "Train from scratch on sample text for 60 steps. Saves validation loss and a checkpoint."
+msgstr "Trénink od začátku na ukázkovém textu v 60 krocích. Uloží validační ztrátu a kontrolní bod."
+
+msgid "Training minutes"
+msgstr "Minuty trénování"
+
+msgid "Training now"
+msgstr "Právě se trénuje"
+
+msgid "Training settings"
+msgstr "Nastavení trénování"
+
+msgid "Training setup"
+msgstr "Nastavení tréninku"
+
+msgid "Training steps"
+msgstr "Kroky trénování"
+
+msgid "Training stops when you quit. You can resume a run later from its last checkpoint."
+msgstr "Po ukončení se trénování zastaví. Běh můžete později obnovit z posledního kontrolního bodu."
 
 msgid "Transcribing"
 msgstr "Přepisování"
@@ -23167,6 +24052,9 @@ msgstr "Stromové zobrazení"
 
 msgid "Trend"
 msgstr "Trend"
+
+msgid "Trending"
+msgstr "Trendy"
 
 msgid "Triage issues and failing CI"
 msgstr "Třídění issues a padající CI"
@@ -23212,6 +24100,9 @@ msgstr "Zkuste jiné hledání nebo filtr."
 
 msgid "Try a different search term or another place."
 msgstr "Zkuste jiný hledaný výraz nebo jiné místo."
+
+msgid "Try a few learning rates and compare"
+msgstr "Vyzkoušet a porovnat několik rychlostí učení"
 
 msgid "Try again"
 msgstr "Zkusit znovu"
@@ -23596,6 +24487,10 @@ msgstr "Další na řadě"
 msgid "Up Next"
 msgstr "Další na řadě"
 
+#. placeholder {0}: formatNumber(limit, { notation: "compact" })
+msgid "Up to {0}"
+msgstr "Do {0}"
+
 msgctxt "members"
 msgid "Up to {count}"
 msgstr "Až {count}"
@@ -23768,9 +24663,6 @@ msgstr "Aktualizuji…"
 msgid "Upgrade"
 msgstr "Přejít výš"
 
-msgid "Upgrade a dependency and fix what breaks…"
-msgstr "Aktualizuj závislost a oprav, co se rozbije…"
-
 msgid "Upgrade to {planName}"
 msgstr "Přejít na {planName}"
 
@@ -23847,6 +24739,9 @@ msgstr "Použití: /{name} {hint}"
 msgid "Use “{0}”"
 msgstr "Použít „{0}“"
 
+msgid "Use a JSONL, CSV or Parquet file in the project, or a dataset on Hugging Face. Each row needs a prompt and an answer, a list of messages, or text. Anvil keeps a part of the rows to measure the validation loss."
+msgstr "Použijte soubor JSONL, CSV nebo Parquet z projektu nebo datovou sadu na Hugging Face. Každý řádek potřebuje prompt a odpověď, seznam zpráv nebo text. Anvil si část řádků ponechá k měření validační ztráty."
+
 msgid "Use a workspace-relative path or an absolute folder."
 msgstr "Použijte cestu relativní k pracovnímu prostoru nebo absolutní složku."
 
@@ -23868,6 +24763,9 @@ msgstr "Použít jiný port"
 msgid "Use Any Agents"
 msgstr "Používejte libovolné agenty"
 
+msgid "Use as base"
+msgstr "Použít jako základ"
+
 msgid "Use as workspace run"
 msgstr "Použít jako spuštění pracovního prostoru"
 
@@ -23876,6 +24774,9 @@ msgstr "Případy použití"
 
 msgid "Use Claude Code, Codex, or any coding agent. Choose per task or run several side by side."
 msgstr "Použijte Claude Code, Codex nebo libovolného kódovacího agenta. Vyberte podle úkolu nebo jich spusťte několik vedle sebe."
+
+msgid "Use example"
+msgstr "Použít příklad"
 
 msgid "Use global default"
 msgstr "Použít globální výchozí"
@@ -23888,6 +24789,9 @@ msgstr "Použijte malá písmena, číslice, pomlčky a podtržítka"
 
 msgid "Use more browser features: {features}"
 msgstr "Používat další funkce prohlížeče: {features}"
+
+msgid "Use pairs of better and worse answers."
+msgstr "Použijte dvojice lepších a horších odpovědí."
 
 msgid "Use Paradev anywhere"
 msgstr "Používejte Paradev kdekoli"
@@ -23916,11 +24820,17 @@ msgstr "Pro spouštění paralelních kódovacích agentů použijte desktopovou
 msgid "Use the Paradev tray menu > Host Service > Restart, then retry."
 msgstr "Použijte nabídku Paradev na liště > Host Service > Restart a zkuste to znovu."
 
+msgid "Use the Python that has your training packages, for example the one in your virtual environment."
+msgstr "Použijte Python, ve kterém máte trénovací balíčky, například ten z virtuálního prostředí."
+
 msgid "Use the redesigned window layout: an icon rail, tabs in the title bar, and panes as cards."
 msgstr "Použít přepracované rozvržení okna: lištu ikon, karty v záhlaví okna a panely jako karty."
 
 msgid "Use this account"
 msgstr "Použít tento účet"
+
+msgid "Use this dataset"
+msgstr "Použít tuto datovou sadu"
 
 msgid "Use this folder"
 msgstr "Použít tuto složku"
@@ -24422,6 +25332,9 @@ msgstr "Jaké jsou benefity?"
 msgid "What builders say about Paradev"
 msgstr "Co o Paradev říkají tvůrci"
 
+msgid "What changed"
+msgstr "Co se změnilo"
+
 msgid "What comes with you"
 msgstr "Co jde s vámi"
 
@@ -24430,6 +25343,9 @@ msgstr "Co jste na stránce viděli?"
 
 msgid "What do you want to do?"
 msgstr "Co chcete udělat?"
+
+msgid "What do you want to train?"
+msgstr "Co chcete trénovat?"
 
 msgid "What early users say"
 msgstr "Co říkají první uživatelé"
@@ -24491,11 +25407,11 @@ msgstr "Co bylo vydáno"
 msgid "What should run automatically?"
 msgstr "Co by mělo běžet automaticky?"
 
+msgid "What should the models answer?"
+msgstr "Na co mají modely odpovědět?"
+
 msgid "What should the page show?"
 msgstr "Co má stránka zobrazovat?"
-
-msgid "What should we build next?"
-msgstr "Co postavíme dál?"
 
 msgid "What teams automate"
 msgstr "Co týmy automatizují"
@@ -24505,6 +25421,9 @@ msgstr "To, k čemu byly napsané, už na stránce není, takže nemají značku
 
 msgid "What this environment's builds and cloud workspaces run. Without one, the cloud reads the primary repository's .paradev/config.toml."
 msgstr "Co spouštějí sestavení a cloudové pracovní prostory tohoto prostředí. Bez něj cloud čte .paradev/config.toml hlavního repozitáře."
+
+msgid "What this machine has for training, and what uses it now."
+msgstr "Co má tento počítač pro trénování a co ho právě používá."
 
 msgid "What we believe"
 msgstr "Čemu věříme"
@@ -24845,14 +25764,17 @@ msgstr "Napište poznámku a vyberte agenta. Poznámka dorazí spolu s kódem pr
 msgid "Write a PR description"
 msgstr "Napsat popis PR"
 
+msgid "Write a prompt to see how the models answer."
+msgstr "Napište prompt a podívejte se, jak modely odpovídají."
+
 msgid "Write a reply"
 msgstr "Napište odpověď"
 
 msgid "Write a reply…"
 msgstr "Napište odpověď…"
 
-msgid "Write docs for the part everyone asks about…"
-msgstr "Napiš dokumentaci k části, na kterou se všichni ptají…"
+msgid "Write a run spec"
+msgstr "Napsat specifikaci běhu"
 
 msgid "Write once. Runs in every agent."
 msgstr "Napište jednou. Běží v každém agentovi."
@@ -24866,6 +25788,10 @@ msgstr "Psaní kódu už není to, kam jdou hodiny inženýrů. Jde do jeho čte
 
 msgid "Writing file..."
 msgstr "Zapisuji soubor..."
+
+#. placeholder {0}: formatNumber(wrong.length)
+msgid "Wrong ({0})"
+msgstr "Špatně ({0})"
 
 msgid "Wrote"
 msgstr "Zapsáno"
@@ -25177,6 +26103,9 @@ msgstr "Pokud změny neuložíte, budou ztraceny."
 msgid "Your chat history stays. Only the agent restarts."
 msgstr "Historie chatu zůstane. Restartuje se jen agent."
 
+msgid "Your checkpoints"
+msgstr "Vaše kontrolní body"
+
 msgid "Your cloud usage"
 msgstr "Vaše využití cloudu"
 
@@ -25210,9 +26139,6 @@ msgstr "Poslední platba se nezdařila."
 
 msgid "Your name"
 msgstr "Vaše jméno"
-
-msgid "Your name <0>(if we use your prompt, we'll credit you in the changelog)</0>"
-msgstr "Vaše jméno <0>(pokud váš prompt použijeme, uvedeme vás v changelogu)</0>"
 
 msgid "Your organization"
 msgstr "Vaše organizace"
@@ -25276,6 +26202,9 @@ msgstr "Tvůj stupeň je vážené skóre z cílů, kterých bylo změřeno {0},
 
 msgid "Your running app, in a browser your agents can drive."
 msgstr "Vaše běžící aplikace v prohlížeči, který mohou ovládat vaši agenti."
+
+msgid "Your script gets the model and dataset as ANVIL_MODEL and ANVIL_DATASET."
+msgstr "Váš skript dostane model a datovou sadu jako ANVIL_MODEL a ANVIL_DATASET."
 
 msgid "Your sign-in couldn't be refreshed. Check your connection, then try again."
 msgstr "Přihlášení se nepodařilo obnovit. Zkontrolujte připojení a zkuste to znovu."

@@ -18,6 +18,7 @@ export function useSamplePromptSelection(
 	hostUrl: string | null,
 	projectId: string | null,
 	count: number,
+	hasFailedRun: boolean,
 ): SamplePromptSelection {
 	const canCheckSetup = Boolean(hostUrl && projectId);
 
@@ -36,7 +37,12 @@ export function useSamplePromptSelection(
 	if (canCheckSetup && isPending) return { prompts: [], isPending: true };
 
 	return {
-		prompts: selectSamplePrompts(tier, needsSetupScripts === true, count),
+		prompts: selectSamplePrompts(
+			tier,
+			needsSetupScripts === true,
+			count,
+			hasFailedRun,
+		),
 		isPending: false,
 	};
 }

@@ -5,7 +5,7 @@ import { resolveScreenshotsDir } from "./screenshots-dir";
 describe("resolveScreenshotsDir", () => {
 	test("a machine with no screenshots folder gets the Paradev one", () => {
 		expect(resolveScreenshotsDir("/pics", () => false)).toBe(
-			join("/pics", "Paradev Screenshots"),
+			join("/pics", "Anvil Screenshots"),
 		);
 	});
 

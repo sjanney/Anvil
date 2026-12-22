@@ -1,45 +1,40 @@
 # Security Policy
 
-We take the security of Paradev seriously. Thank you for helping keep our users safe by reporting vulnerabilities responsibly.
+Thank you for helping keep Anvil's users safe by reporting vulnerabilities responsibly.
 
 ## Reporting a vulnerability
 
-Please do not report security vulnerabilities through public GitHub issues, Discord, or social media.
+Please do not report security vulnerabilities through public GitHub issues or social media.
 
-Report privately through one of these channels:
-
-1. **GitHub private vulnerability reporting (preferred):** use the ["Report a vulnerability"](https://github.com/paradevai/paradev/security/advisories/new) button under the Security tab of this repository.
-2. **Email:** send details to [support@paradev.com](mailto:support@paradev.com) with "Security" in the subject line.
+Use GitHub's private vulnerability reporting: the ["Report a vulnerability"](https://github.com/sjanney/Anvil/security/advisories/new) button under the Security tab of this repository.
 
 Please include as much of the following as you can:
 
 - A description of the issue and its impact
 - Steps to reproduce, or a proof of concept
-- Affected component (desktop app, CLI, host service, API, web app, marketing site) and version
+- Affected component (desktop app, CLI, host service, training runs) and the commit you tested
 - Any suggested remediation
 
-## What to expect
+Anvil is maintained by volunteers. We will answer as soon as we can, keep you informed while we work on a fix, and credit you if you would like. Please give us a reasonable window to fix the issue before you disclose it, and avoid accessing other people's data.
 
-- We will acknowledge your report within 3 business days.
-- We will keep you informed as we investigate and work on a fix.
-- We will credit you in the fix's release notes if you would like (tell us how you want to be credited).
+## What to know about training runs
 
-We ask that you give us a reasonable window to remediate before disclosing publicly, and that you avoid accessing other users' data, degrading the service, or pivoting beyond what is needed to demonstrate the issue.
+A run executes a command on your machine with your user's permissions. This is by design, and there is no sandbox:
+
+- Only run specs, scripts and models that you trust. Model repositories and pickle checkpoints can contain code.
+- An agent can start runs without an approval step. Ask it to propose the run if you want to review it first.
+- Run specs are saved in the run history. Do not put tokens or passwords in them.
 
 ## Scope
 
-In scope:
-
-- The Paradev desktop app, CLI, and host service (this repository)
-- The Paradev API and web app (paradev.com, app.paradev.com, api.paradev.com, relay.superset.sh, and the superset.sh hosts that still serve the app and API)
+In scope: the Anvil desktop app, CLI, local API, and host service in this repository.
 
 Out of scope:
 
-- Denial of service and volumetric attacks
-- Social engineering of Paradev employees or users
+- Paradev's hosted services, such as paradev.com and its API. Report those [to Paradev](https://github.com/paradevai/paradev/security/policy). If a bug is in code that Anvil shares with Paradev, please tell both projects.
 - Findings that require a compromised device or physical access
-- Third-party services we integrate with (report those to the vendor)
+- Third-party services and models (report those to the vendor)
 
 ## Supported versions
 
-Only the latest released version of the desktop app and CLI receives security fixes. Please verify findings against the current release when possible.
+Only the latest commit on `main` receives security fixes.

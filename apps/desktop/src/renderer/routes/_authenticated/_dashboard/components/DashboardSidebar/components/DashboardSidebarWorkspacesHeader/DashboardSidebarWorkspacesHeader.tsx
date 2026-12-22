@@ -51,6 +51,7 @@ export function DashboardSidebarWorkspacesHeader({
 	onFilterQueryChange,
 }: DashboardSidebarWorkspacesHeaderProps) {
 	const { t } = useLingui();
+	const addLabel = t`Add project`;
 	const isSectionCollapsed = useSidebarSectionsCollapseStore(
 		(s) => s.collapsed.workspaces,
 	);
@@ -126,9 +127,7 @@ export function DashboardSidebarWorkspacesHeader({
 
 	return (
 		<DashboardSidebarSectionHeader
-			label={t({
-				message: "Projects",
-			})}
+			label={t`Projects`}
 			section="workspaces"
 			labelHidden={isFilterExpanded}
 		>
@@ -150,9 +149,7 @@ export function DashboardSidebarWorkspacesHeader({
 						<DropdownMenuTrigger asChild>
 							<button
 								type="button"
-								aria-label={t({
-									message: "Add project",
-								})}
+								aria-label={addLabel}
 								onClick={(event) => event.stopPropagation()}
 								onKeyDown={(event) => event.stopPropagation()}
 								className="group/addrepo flex size-6 shrink-0 items-center justify-center rounded-md text-muted-foreground transition-colors hover:bg-fill-hover hover:text-foreground"
@@ -162,9 +159,7 @@ export function DashboardSidebarWorkspacesHeader({
 							</button>
 						</DropdownMenuTrigger>
 					</TooltipTrigger>
-					<TooltipContent side="bottom">
-						<Trans>Add project</Trans>
-					</TooltipContent>
+					<TooltipContent side="bottom">{addLabel}</TooltipContent>
 				</Tooltip>
 				<DropdownMenuContent
 					align="end"

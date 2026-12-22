@@ -1,0 +1,66 @@
+import { expect, test } from "bun:test";
+import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from "node:fs";
+import { tmpdir } from "node:os";
+import { join } from "node:path";
+import { fingerprintData, readCode } from "./reproducibility";
+
+test("a snapshot keeps uncommitted code but no environment file or index change", async () => {
+	const repo = mkdtempSync(join(tmpdir(), "anvil-snapshot-"));
+	const git = (...args: string[]) =>
+		Bun.$`git ${args}`.cwd(repo).quiet().text();
+	try {
+		await git("init", "-q");
+		writeFileSync(join(repo, "train.py"), "one");
+		writeFileSync(join(repo, ".env"), "TOKEN=secret");
+		const status = await git("status", "--porcelain");
+		const code = await readCode(repo, [], "run");
+		expect(code).toMatchObject({ commit: null, dirty: true });
+		expect(code.snapshot).not.toBeNull();
+		expect(
+			await git("ls-tree", "-r", "--name-only", "refs/anvil/runs/run"),
+		).toBe("train.py\n");
+		expect(await git("status", "--porcelain")).toBe(status);
+		mkdirSync(join(repo, "lib", "__pycache__"), { recursive: true });
+		writeFileSync(join(repo, "lib", "__pycache__", "a.pyc"), "cache");
+		expect((await readCode(repo, [])).tree).toBe(code.tree);
+		writeFileSync(join(repo, "train.py"), "two");
+		expect((await readCode(repo, [])).tree).not.toBe(code.tree);
+	} finally {
+		rmSync(repo, { recursive: true, force: true });
+	}
+});
+
+test("a data fingerprint follows the content", async () => {
+	const root = mkdtempSync(join(tmpdir(), "anvil-data-"));
+	try {
+		writeFileSync(join(root, "a.txt"), "one");
+		const [before] = await fingerprintData(["a.txt"], root);
+		writeFileSync(join(root, "a.txt"), "two");
+		const [after, missing] = await fingerprintData(["a.txt", "b.txt"], root);
+		expect(before).toMatchObject({ kind: "content", bytes: 3 });
+		expect(after?.hash).not.toBe(before?.hash);
+		expect(missing).toMatchObject({ kind: "missing", hash: null });
+	} finally {
+		rmSync(root, { recursive: true, force: true });
+	}
+});
+
+test("files that a script writes do not make the code different", async () => {
+	const repo = mkdtempSync(join(tmpdir(), "anvil-code-"));
+	try {
+		await Bun.$`git init -q`.cwd(repo).quiet();
+		writeFileSync(join(repo, "train.py"), "one");
+		const before = await readCode(repo, []);
+		mkdirSync(join(repo, "out"));
+		writeFileSync(join(repo, "out", "results.json"), "{}");
+		const after = await readCode(repo, []);
+		expect(after.tree).not.toBe(before.tree);
+		expect(after.code).toBe(before.code);
+		const named = await readCode(repo, ["--config=out/results.json"]);
+		expect(named.code).not.toBe(before.code);
+		writeFileSync(join(repo, "model.py"), "new");
+		expect((await readCode(repo, [])).code).not.toBe(before.code);
+	} finally {
+		rmSync(repo, { recursive: true, force: true });
+	}
+});

@@ -249,7 +249,7 @@ export const WorkspaceRow = memo(function WorkspaceRow({
 					onBlur={handleRowBlur}
 					title={rowTitle || undefined}
 					className={cn(
-						"group flex items-center gap-3 border-b border-border/40 px-6 py-3 text-sm outline-none transition-colors",
+						"group flex items-center gap-3 border-b border-border/60 bg-card/40 px-4 py-3.5 text-sm sm:px-5 outline-none transition-colors",
 						"focus-visible:ring-2 focus-visible:ring-ring/40 focus-visible:ring-inset",
 						isArchived ? "cursor-default" : "cursor-pointer",
 						isCurrentRoute || isOpening
@@ -360,7 +360,7 @@ export const WorkspaceRow = memo(function WorkspaceRow({
 					) : null}
 
 					<span
-						className="flex max-w-32 shrink-0 items-center gap-1.5 text-xs text-muted-foreground @max-3xl:hidden"
+						className="hidden w-32 shrink-0 items-center gap-1.5 text-xs text-muted-foreground @min-[505px]:flex"
 						title={workspace.projectName ?? t({ message: "Session" })}
 					>
 						<WorkspaceProjectIcon
@@ -376,7 +376,7 @@ export const WorkspaceRow = memo(function WorkspaceRow({
 
 					{/* Hover swaps the row's actions in over the age, so the slot
 					    keeps one width. */}
-					<span className="grid w-[3.25rem] shrink-0 items-center justify-items-end [&>*]:col-start-1 [&>*]:row-start-1">
+					<span className="grid w-20 shrink-0 items-center justify-items-end [&>*]:col-start-1 [&>*]:row-start-1">
 						<span
 							className={cn(
 								"flex items-center whitespace-nowrap text-xs tabular-nums text-muted-foreground",

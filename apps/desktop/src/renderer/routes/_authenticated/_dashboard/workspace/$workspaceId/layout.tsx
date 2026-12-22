@@ -2,12 +2,15 @@ import { eq } from "@tanstack/db";
 import { useLiveQuery } from "@tanstack/react-db";
 import { createFileRoute, Outlet } from "@tanstack/react-router";
 import { useCallback, useEffect, useMemo, useRef } from "react";
+import { Redirect } from "renderer/components/Redirect";
 import type { HostShapedWorkspace } from "renderer/hooks/host-workspaces/useHostWorkspaces";
 import {
 	type CloudWorkspaceRow,
 	useCloudWorkspaces,
 } from "renderer/hooks/useCloudWorkspaces";
 import { useUserPreferences } from "renderer/hooks/useUserPreferences";
+import { DEMO_WORKSPACE_ID } from "renderer/lib/anvil-demo/fixtures";
+import { useAnvilDemoStore } from "renderer/lib/anvil-demo/store";
 import { cloudTrpc } from "renderer/lib/cloud-trpc";
 import { electronTrpc } from "renderer/lib/electron-trpc";
 import { useArchiveWorkspaceFlow } from "renderer/lib/workspaces/useArchiveWorkspaceFlow";
@@ -39,6 +42,22 @@ export const Route = createFileRoute(
 });
 
 function WorkspaceLayout() {
+	const { workspaceId } = Route.useParams();
+	const isDemo = useAnvilDemoStore((state) => state.demo !== null);
+	if (workspaceId === DEMO_WORKSPACE_ID)
+		return isDemo ? <Outlet /> : <Redirect to="/home" replace />;
+	if (isDemo)
+		return (
+			<Redirect
+				to="/workspace/$workspaceId"
+				params={{ workspaceId: DEMO_WORKSPACE_ID }}
+				replace
+			/>
+		);
+	return <LiveWorkspaceLayout />;
+}
+
+function LiveWorkspaceLayout() {
 	// Owned by this segment, so the param is available by definition. This used
 	// to live on the parent route, which had to match its own child to recover
 	// the id and then render an empty shell for the "no id" case that route

@@ -69,7 +69,7 @@ _superset_configure_router() {
   fi
   _superset_codex_args+=(
     "-c" "model_provider=\"paradev-router\""
-    "-c" "model_providers.paradev-router={name=\"Paradev router\",base_url=\"$(_superset_toml_escape "$_superset_router_url")/codex\",wire_api=\"responses\",supports_websockets=false,requires_openai_auth=false$_superset_router_headers$_superset_router_auth}"
+    "-c" "model_providers.paradev-router={name=\"Anvil router\",base_url=\"$(_superset_toml_escape "$_superset_router_url")/codex\",wire_api=\"responses\",supports_websockets=false,requires_openai_auth=false$_superset_router_headers$_superset_router_auth}"
   )
   _superset_debug "routing Codex through $_superset_router_url"
 }

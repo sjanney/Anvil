@@ -43,14 +43,12 @@ export function WorkspacesHeader({
 	const openNewWorkspace = useOpenNewWorkspace();
 
 	return (
-		<div
-			data-workspaces-toolbar
-			className="@container shrink-0 border-b border-border"
-		>
+		<div data-workspaces-toolbar className="@container shrink-0">
 			<PageHeader
-				contentClassName="gap-3 px-6"
+				className="h-14"
+				contentClassName="anvil-page gap-3 px-[clamp(1rem,3cqw,2rem)]"
 				start={
-					<h1 className="text-lg font-semibold">
+					<h1 className="min-w-0 truncate font-medium text-[clamp(1.25rem,3cqw,1.875rem)] tracking-tight">
 						<Trans>Workspaces</Trans>
 					</h1>
 				}
@@ -61,28 +59,34 @@ export function WorkspacesHeader({
 							onChange={setSearchQuery}
 							placeholder={t({ message: "Search workspaces…" })}
 							label={t({ message: "Search workspaces" })}
-							containerClassName="w-56 @max-3xl:w-40"
+							containerClassName="w-56 @max-3xl:w-40 @max-[480px]:w-28"
 						/>
 						<Button
 							size="sm"
-							className="shrink-0"
+							className="shrink-0 rounded-full"
 							onClick={() => openNewWorkspace()}
 						>
 							<LuPlus className="size-3.5" />
-							<Trans>Create workspace</Trans>
+							<span className="@max-[450px]:sr-only">
+								<Trans>Create workspace</Trans>
+							</span>
 						</Button>
 					</div>
 				}
 			/>
-			<V2WorkspacesViewsBar cloudEnabled={cloudEnabled} />
-			<V2WorkspacesFilterBar
-				hostOptions={hostOptions}
-				projectOptions={projectOptions}
-				creatorOptions={creatorOptions}
-				hostsById={hostsById}
-				projectsById={projectsById}
-				cloudEnabled={cloudEnabled}
-			/>
+			<div className="anvil-page">
+				<div className="overflow-hidden rounded-xl border border-border bg-card">
+					<V2WorkspacesViewsBar cloudEnabled={cloudEnabled} />
+					<V2WorkspacesFilterBar
+						hostOptions={hostOptions}
+						projectOptions={projectOptions}
+						creatorOptions={creatorOptions}
+						hostsById={hostsById}
+						projectsById={projectsById}
+						cloudEnabled={cloudEnabled}
+					/>
+				</div>
+			</div>
 		</div>
 	);
 }

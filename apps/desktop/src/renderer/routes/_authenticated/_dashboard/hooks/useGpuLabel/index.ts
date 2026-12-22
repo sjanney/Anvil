@@ -1,0 +1,1 @@
+export { useGpuLabel } from "./useGpuLabel";

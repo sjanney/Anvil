@@ -22,7 +22,8 @@ permissions:
 jobs:
   tag-matching-cli:
     name: Tag matching cli-v release
-    if: startsWith(github.event.release.tag_name, 'desktop-v')
+    # ANVIL: Paradev only
+    if: github.repository == 'paradevai/paradev' && (startsWith(github.event.release.tag_name, 'desktop-v'))
     runs-on: ubuntu-latest
     timeout-minutes: 10
     env:

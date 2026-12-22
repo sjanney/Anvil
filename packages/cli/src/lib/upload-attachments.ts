@@ -61,7 +61,7 @@ export async function uploadAttachments({
 		if (target.kind !== "cloud") {
 			throw new CLIError(
 				`Attachment ${file.filename} is ${megabytes(file.sizeBytes)}; a workspace on a host takes at most ${megabytes(MAX_INLINE_ATTACHMENT_BYTES)} a file`,
-				"Files for a host go straight to it, not through Paradev's storage. Send a smaller file, or copy it into the workspace",
+				"Files for a host go straight to it, not through Anvil's storage. Send a smaller file, or copy it into the workspace",
 			);
 		}
 		assertCloudSize(file);

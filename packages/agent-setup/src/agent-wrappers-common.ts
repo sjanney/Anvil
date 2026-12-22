@@ -68,6 +68,10 @@ export function getManagedArtifactGuardHookCommand(): string {
 const SUPERSET_MANAGED_HOOK_PATH_PATTERN =
 	/\/(?:\.(?:superset|paradev)(?:-[^/'"\s\\]+)?|(?:paradev|superset)-dev-data)\//;
 
+// ANVIL: Anvil keeps its hooks in <data dir>/desktop, by default ~/.anvil/local/desktop.
+const ANVIL_MANAGED_HOOK_PATH_PATTERN =
+	/\/\.anvil(?:-[^/'"\s\\]+)?\/|\/desktop\/hooks\//;
+
 import { writeFileIfChanged } from "./write-file-if-changed";
 
 export { writeFileIfChanged };
@@ -92,14 +96,23 @@ export function removeOwnedFileIfMarked(
 	}
 }
 
+/**
+ * ANVIL: Anvil and Paradev can be installed side by side, so each app removes
+ * only its own stale hooks. `currentPath` is this app's own hook script.
+ */
 export function isSupersetManagedHookCommand(
 	command: string | undefined,
 	scriptName: string,
+	currentPath: string,
 ): boolean {
 	if (!command) return false;
 	const normalized = command.replaceAll("\\", "/");
 	if (!normalized.includes(`/hooks/${scriptName}`)) return false;
-	return SUPERSET_MANAGED_HOOK_PATH_PATTERN.test(normalized);
+	const isAnvil = (path: string) => ANVIL_MANAGED_HOOK_PATH_PATTERN.test(path);
+	return isAnvil(currentPath.replaceAll("\\", "/"))
+		? isAnvil(normalized)
+		: SUPERSET_MANAGED_HOOK_PATH_PATTERN.test(normalized) &&
+				!isAnvil(normalized);
 }
 
 /**
@@ -114,7 +127,11 @@ export function isManagedNotifyCommand(
 	return Boolean(
 		command?.includes(notifyScriptPath) ||
 			command?.includes(DYNAMIC_NOTIFY_PATH_MARKER) ||
-			isSupersetManagedHookCommand(command, NOTIFY_SCRIPT_NAME),
+			isSupersetManagedHookCommand(
+				command,
+				NOTIFY_SCRIPT_NAME,
+				notifyScriptPath,
+			),
 	);
 }
 
@@ -125,7 +142,11 @@ export function isManagedArtifactGuardCommand(
 	return Boolean(
 		command?.includes(artifactGuardScriptPath) ||
 			command?.includes(DYNAMIC_ARTIFACT_GUARD_PATH_MARKER) ||
-			isSupersetManagedHookCommand(command, ARTIFACT_GUARD_SCRIPT_NAME),
+			isSupersetManagedHookCommand(
+				command,
+				ARTIFACT_GUARD_SCRIPT_NAME,
+				artifactGuardScriptPath,
+			),
 	);
 }
 
@@ -173,7 +194,7 @@ function buildLoopGuard(binaryName: string): string {
 	return `_superset_depth="\${${depthVar}:-0}"
 case "$_superset_depth" in *[!0-9]*) _superset_depth=0 ;; esac
 if [ "$_superset_depth" -ge ${MAX_WRAPPER_NESTING} ]; then
-  echo "Paradev: ${binaryName} wrapper started ${MAX_WRAPPER_NESTING} times in one process tree. Either a PATH entry leads back to this wrapper ($0), or ${binaryName} is nested more than ${MAX_WRAPPER_NESTING} levels deep. Run 'type -a ${binaryName}' to see each ${binaryName} on PATH." >&2
+  echo "Anvil: ${binaryName} wrapper started ${MAX_WRAPPER_NESTING} times in one process tree. Either a PATH entry leads back to this wrapper ($0), or ${binaryName} is nested more than ${MAX_WRAPPER_NESTING} levels deep. Run 'type -a ${binaryName}' to see each ${binaryName} on PATH." >&2
   exit ${WRAPPER_LOOP_EXIT_STATUS}
 fi
 export ${depthVar}=$((10#$_superset_depth + 1))
@@ -297,7 +318,7 @@ fi
 }
 
 function getMissingBinaryMessage(name: string): string {
-	return `Paradev: ${name} not found in PATH. Install it and ensure it is on PATH, then retry.`;
+	return `Anvil: ${name} not found in PATH. Install it and ensure it is on PATH, then retry.`;
 }
 
 export function getWrapperPath(binaryName: string): string {

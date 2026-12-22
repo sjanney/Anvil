@@ -109,7 +109,7 @@ export function V2WorkspacesViewsBar({
 	};
 
 	return (
-		<div className="flex h-11 items-center gap-1 border-t border-border/60 px-6 overflow-x-auto hide-scrollbar">
+		<div className="flex h-10 items-center gap-1 overflow-x-auto border-border border-b px-3 hide-scrollbar">
 			{/* Only tabs live in the tablist; delete and "New view" sit beside it. */}
 			<div
 				role="tablist"

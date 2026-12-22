@@ -3,7 +3,7 @@ import { command } from "../../../lib/command";
 
 export default command({
 	description:
-		"Print the bearer token Claude Code and Codex send to Paradev's router",
+		"Print the bearer token Claude Code and Codex send to Anvil's router",
 	audience: "public",
 	hidden: true,
 	// A box holds no credential; its firewall adds one for the router host.

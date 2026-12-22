@@ -14,7 +14,6 @@ import {
 } from "@superset/ui/dropdown-menu";
 import { toast } from "@superset/ui/sonner";
 import { useNavigate } from "@tanstack/react-router";
-import { useState } from "react";
 import { FiUsers } from "react-icons/fi";
 import {
 	HiCheck,
@@ -36,12 +35,13 @@ import {
 	OrganizationDropdownTrigger,
 	type OrganizationDropdownVariant,
 } from "./components/OrganizationDropdownTrigger";
-import { SubmitPromptDialog } from "./components/SubmitPromptDialog";
 
 export function OrganizationDropdown({
 	variant = "topbar",
+	showUser = false,
 }: {
 	variant?: OrganizationDropdownVariant;
+	showUser?: boolean;
 }) {
 	const { t } = useLingui();
 	const { data: session } = authClient.useSession();
@@ -49,7 +49,6 @@ export function OrganizationDropdown({
 	const collections = useCollections();
 	const signOut = useSignOut();
 	const navigate = useNavigate();
-	const [submitPromptOpen, setSubmitPromptOpen] = useState(false);
 	const openNewWindow = electronTrpc.window.openNew.useMutation({
 		onError: (error) =>
 			toast.error(
@@ -97,6 +96,7 @@ export function OrganizationDropdown({
 			userName={userName}
 			userImage={session?.user?.image}
 			planLabel={isPaid ? planLabel : null}
+			showUser={showUser}
 		/>
 	);
 
@@ -104,117 +104,109 @@ export function OrganizationDropdown({
 		variant === "topbar" || variant === "rail" ? "end" : "start";
 
 	return (
-		<>
-			<DropdownMenu>
-				<DropdownMenuTrigger asChild>{triggerButton}</DropdownMenuTrigger>
-				<DropdownMenuContent
-					align={contentAlign}
-					side={variant === "rail" ? "right" : undefined}
-					className={
-						variant === "expanded"
-							? "w-[var(--radix-dropdown-menu-trigger-width)] min-w-56"
-							: "w-56"
-					}
+		<DropdownMenu>
+			<DropdownMenuTrigger asChild>{triggerButton}</DropdownMenuTrigger>
+			<DropdownMenuContent
+				align={contentAlign}
+				side={variant === "rail" ? "right" : undefined}
+				className={
+					variant === "expanded"
+						? "w-[var(--radix-dropdown-menu-trigger-width)] min-w-56"
+						: "w-56"
+				}
+			>
+				{variant === "rail" && (
+					<>
+						<DropdownMenuItem
+							onSelect={() => navigate({ to: "/settings/account" })}
+						>
+							<HiOutlineCog6Tooth className="h-4 w-4" />
+							<span>
+								<Trans>Settings</Trans>
+							</span>
+							{settingsShortcut !== "Unassigned" && (
+								<DropdownMenuShortcut>{settingsShortcut}</DropdownMenuShortcut>
+							)}
+						</DropdownMenuItem>
+						<DropdownMenuSeparator />
+					</>
+				)}
+
+				{/* Organization */}
+				<DropdownMenuItem
+					onSelect={() => navigate({ to: "/settings/organization" })}
 				>
-					{variant === "rail" && (
-						<>
-							<DropdownMenuItem
-								onSelect={() => navigate({ to: "/settings/account" })}
-							>
-								<HiOutlineCog6Tooth className="h-4 w-4" />
-								<span>
-									<Trans>Settings</Trans>
-								</span>
-								{settingsShortcut !== "Unassigned" && (
-									<DropdownMenuShortcut>
-										{settingsShortcut}
-									</DropdownMenuShortcut>
-								)}
-							</DropdownMenuItem>
-							<DropdownMenuSeparator />
-						</>
-					)}
-
-					{/* Organization */}
-					<DropdownMenuItem
-						onSelect={() => navigate({ to: "/settings/organization" })}
-					>
-						<FiUsers className="h-4 w-4" />
-						<span>
-							<Trans>Manage members</Trans>
-						</span>
-					</DropdownMenuItem>
-					{organizations && organizations.length > 0 && (
-						<DropdownMenuSub>
-							<DropdownMenuSubTrigger className="gap-2">
-								<HiOutlineArrowsRightLeft className="h-4 w-4" />
-								<span>
-									<Trans>Switch organization</Trans>
-								</span>
-							</DropdownMenuSubTrigger>
-							<DropdownMenuSubContent>
-								{userEmail && (
-									<DropdownMenuLabel className="font-normal text-muted-foreground text-xs">
-										{userEmail}
-									</DropdownMenuLabel>
-								)}
-								{organizations.map((organization) => (
-									<DropdownMenuItem
-										key={organization.id}
-										onSelect={() =>
-											collections.switchOrganization(organization.id)
-										}
-										className="gap-2"
-									>
-										<Avatar
-											size="xs"
-											fullName={organization.name}
-											image={organization.logo}
-											className="rounded-md"
-										/>
-										<span className="flex-1 truncate">{organization.name}</span>
-										{organization.id === activeOrganization?.id && (
-											<HiCheck className="h-4 w-4 text-primary" />
-										)}
-									</DropdownMenuItem>
-								))}
-								<DropdownMenuSeparator />
+					<FiUsers className="h-4 w-4" />
+					<span>
+						<Trans>Manage members</Trans>
+					</span>
+				</DropdownMenuItem>
+				{organizations && organizations.length > 0 && (
+					<DropdownMenuSub>
+						<DropdownMenuSubTrigger className="gap-2">
+							<HiOutlineArrowsRightLeft className="h-4 w-4" />
+							<span>
+								<Trans>Switch organization</Trans>
+							</span>
+						</DropdownMenuSubTrigger>
+						<DropdownMenuSubContent>
+							{userEmail && (
+								<DropdownMenuLabel className="font-normal text-muted-foreground text-xs">
+									{userEmail}
+								</DropdownMenuLabel>
+							)}
+							{organizations.map((organization) => (
 								<DropdownMenuItem
-									onSelect={() => navigate({ to: "/create-organization" })}
+									key={organization.id}
+									onSelect={() =>
+										collections.switchOrganization(organization.id)
+									}
+									className="gap-2"
 								>
-									<HiOutlinePlus className="h-4 w-4" />
-									<span>
-										<Trans>Create organization</Trans>
-									</span>
+									<Avatar
+										size="xs"
+										fullName={organization.name}
+										image={organization.logo}
+										className="rounded-md"
+									/>
+									<span className="flex-1 truncate">{organization.name}</span>
+									{organization.id === activeOrganization?.id && (
+										<HiCheck className="h-4 w-4 text-primary" />
+									)}
 								</DropdownMenuItem>
-							</DropdownMenuSubContent>
-						</DropdownMenuSub>
-					)}
+							))}
+							<DropdownMenuSeparator />
+							<DropdownMenuItem
+								onSelect={() => navigate({ to: "/create-organization" })}
+							>
+								<HiOutlinePlus className="h-4 w-4" />
+								<span>
+									<Trans>Create organization</Trans>
+								</span>
+							</DropdownMenuItem>
+						</DropdownMenuSubContent>
+					</DropdownMenuSub>
+				)}
 
-					<DropdownMenuItem onSelect={() => openNewWindow.mutate()}>
-						<HiOutlineWindow className="h-4 w-4" />
-						<span>
-							<Trans>New window</Trans>
-						</span>
-					</DropdownMenuItem>
+				<DropdownMenuItem onSelect={() => openNewWindow.mutate()}>
+					<HiOutlineWindow className="h-4 w-4" />
+					<span>
+						<Trans>New window</Trans>
+					</span>
+				</DropdownMenuItem>
 
-					<HelpSubMenu onSubmitPrompt={() => setSubmitPromptOpen(true)} />
+				<HelpSubMenu />
 
-					<DropdownMenuSeparator />
+				<DropdownMenuSeparator />
 
-					{/* Account */}
-					<DropdownMenuItem onSelect={handleSignOut} className="gap-2">
-						<HiOutlineArrowRightOnRectangle className="h-4 w-4" />
-						<span>
-							<Trans>Log out</Trans>
-						</span>
-					</DropdownMenuItem>
-				</DropdownMenuContent>
-			</DropdownMenu>
-			<SubmitPromptDialog
-				open={submitPromptOpen}
-				onOpenChange={setSubmitPromptOpen}
-			/>
-		</>
+				{/* Account */}
+				<DropdownMenuItem onSelect={handleSignOut} className="gap-2">
+					<HiOutlineArrowRightOnRectangle className="h-4 w-4" />
+					<span>
+						<Trans>Log out</Trans>
+					</span>
+				</DropdownMenuItem>
+			</DropdownMenuContent>
+		</DropdownMenu>
 	);
 }

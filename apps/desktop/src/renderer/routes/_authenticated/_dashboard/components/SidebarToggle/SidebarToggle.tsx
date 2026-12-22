@@ -1,3 +1,4 @@
+import { useLingui } from "@lingui/react/macro";
 import {
 	HEADER_ICON_BUTTON_CLASS,
 	HEADER_ICON_STROKE_WIDTH,
@@ -10,6 +11,7 @@ import { HotkeyLabel } from "renderer/hotkeys";
 import { useWorkspaceSidebarStore } from "renderer/stores";
 
 export function SidebarToggle() {
+	const { t } = useLingui();
 	const collapsed = useWorkspaceSidebarStore((state) => state.isCollapsed());
 	const toggleCollapsed = useWorkspaceSidebarStore(
 		(state) => state.toggleCollapsed,
@@ -37,6 +39,8 @@ export function SidebarToggle() {
 			<TooltipTrigger asChild>
 				<button
 					type="button"
+					aria-label={t({ message: "Toggle sidebar" })}
+					aria-expanded={!collapsed}
 					onClick={toggleCollapsed}
 					className={
 						isParadevShell

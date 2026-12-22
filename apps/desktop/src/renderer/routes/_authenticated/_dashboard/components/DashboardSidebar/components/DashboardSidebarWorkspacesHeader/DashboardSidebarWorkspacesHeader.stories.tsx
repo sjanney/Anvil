@@ -53,13 +53,9 @@ export const CloudWorkspacesOnly: Story = {
 export const OpeningTheFilterDoesNotCollapseTheLane: Story = {
 	play: async ({ canvasElement }) => {
 		const canvas = within(canvasElement);
-		await userEvent.click(
-			canvas.getByRole("button", { name: "Filter projects" }),
-		);
+		await userEvent.click(canvas.getByRole("button", { name: "Filter" }));
 		await waitFor(() =>
-			expect(
-				canvas.getByRole("textbox", { name: "Filter projects" }),
-			).toHaveFocus(),
+			expect(canvas.getByRole("textbox", { name: "Filter" })).toHaveFocus(),
 		);
 		await expect(
 			useSidebarSectionsCollapseStore.getState().collapsed.workspaces,
@@ -67,10 +63,10 @@ export const OpeningTheFilterDoesNotCollapseTheLane: Story = {
 	},
 };
 
-export const AddProjectMenuOpen: Story = {
+export const AddRepositoryMenuOpen: Story = {
 	play: async ({ canvasElement }) => {
 		await userEvent.click(
-			within(canvasElement).getByRole("button", { name: "Add project" }),
+			within(canvasElement).getByRole("button", { name: "Add repository" }),
 		);
 		await waitFor(() =>
 			expect(

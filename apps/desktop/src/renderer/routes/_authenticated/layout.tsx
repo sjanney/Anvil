@@ -27,7 +27,6 @@ import { navigateToWorkspaceAndThen } from "renderer/routes/_authenticated/_dash
 import { DaemonAutoUpdateFailureDialog } from "renderer/routes/_authenticated/components/DaemonAutoUpdateFailureDialog";
 import { DiffThemeSync } from "renderer/routes/_authenticated/components/DiffThemeSync";
 import { InterruptedChatsDialog } from "renderer/routes/_authenticated/components/InterruptedChatsDialog";
-import { LeaderboardAutoPublish } from "renderer/routes/_authenticated/components/LeaderboardAutoPublish";
 import { Onboarding } from "renderer/routes/_authenticated/components/Onboarding";
 import { OrganizationPluginSync } from "renderer/routes/_authenticated/components/OrganizationPluginSync";
 import { ParadevShellSync } from "renderer/routes/_authenticated/components/ParadevShellSync";
@@ -35,7 +34,6 @@ import { PendingDeletionScreen } from "renderer/routes/_authenticated/components
 import { PostHogPlanFlags } from "renderer/routes/_authenticated/components/PostHogPlanFlags";
 import { PostOnboardingSetup } from "renderer/routes/_authenticated/components/PostOnboardingSetup";
 import { RealtimeNudges } from "renderer/routes/_authenticated/components/RealtimeNudges";
-import { StarNagObserver } from "renderer/routes/_authenticated/components/StarNagObserver";
 import {
 	V1AutoMigration,
 	V1MigrationContinuity,
@@ -52,6 +50,7 @@ import { useSettingsStore } from "renderer/stores/settings-state";
 import { MOCK_ORG_ID, NOTIFICATION_EVENTS } from "shared/constants";
 import { ChatsStoreBridge } from "./_dashboard/chats/components/ChatsStoreBridge";
 import { AgentHooks } from "./components/AgentHooks";
+import { AnvilRunWatcher } from "./components/AnvilRunWatcher";
 import { DockBadgeController } from "./components/DockBadgeController";
 import { FileAutoSave } from "./components/FileAutoSave";
 import { FileMenuListener } from "./components/FileMenuListener";
@@ -291,8 +290,7 @@ function AuthenticatedLayout() {
 									<NotificationController />
 									<ChatsStoreBridge />
 									<DockBadgeController />
-									<StarNagObserver />
-									<LeaderboardAutoPublish />
+									{/* ANVIL: no Paradev GitHub star toast, no usage leaderboard */}
 									{isOnboarded && (
 										<>
 											<PostOnboardingSetup />
@@ -301,6 +299,8 @@ function AuthenticatedLayout() {
 										</>
 									)}
 									<RealtimeNudges />
+									{/* ANVIL */}
+									<AnvilRunWatcher />
 									<DaemonAutoUpdateFailureDialog />
 									<InterruptedChatsDialog />
 									<Outlet />

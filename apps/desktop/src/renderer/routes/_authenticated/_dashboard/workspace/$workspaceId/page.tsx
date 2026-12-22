@@ -1,19 +1,23 @@
+import { Trans } from "@lingui/react/macro";
 import { Workspace } from "@superset/panes";
 import { FEATURE_FLAGS } from "@superset/shared/constants";
+import { Button } from "@superset/ui/button";
 import { cn } from "@superset/ui/utils";
 import {
 	useMaybeWorkspaceClient,
 	workspaceTrpc,
 } from "@superset/workspace-client";
-import { createFileRoute } from "@tanstack/react-router";
+import { createFileRoute, Link } from "@tanstack/react-router";
 import { useFeatureFlagEnabled } from "posthog-js/react";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import { LuActivity, LuFolder, LuGitBranch } from "react-icons/lu";
 import { openQuickOpen } from "renderer/commandPalette";
 import { useQuickOpenStore } from "renderer/commandPalette/ui/QuickOpen";
 import { useWorkspaceHostTarget } from "renderer/hooks/host-service/useWorkspaceHostUrl";
 import { useParadevShell } from "renderer/hooks/useParadevShell";
 import { useUserPreferences } from "renderer/hooks/useUserPreferences";
 import { useHotkey } from "renderer/hotkeys";
+import { useAnvilDemoStore } from "renderer/lib/anvil-demo/store";
 import { electronTrpc } from "renderer/lib/electron-trpc";
 import { reportRendererError } from "renderer/lib/report-renderer-error";
 import { useBareContentCard } from "renderer/routes/_authenticated/_dashboard/components/ContentCard";
@@ -38,6 +42,7 @@ import { useWorkspace } from "../providers/WorkspaceProvider";
 import { AddTabMenu } from "./components/AddTabMenu";
 import { ChangesControl } from "./components/ChangesControl";
 import { CloudWorkspaceTabBarControls } from "./components/CloudWorkspaceTabBarControls";
+import { DemoSessionBinding } from "./components/DemoSessionBinding";
 import { HostConnectionPill } from "./components/HostConnectionPill";
 import { renderTabStatus } from "./components/NotificationStatusIndicator";
 import { PresetsBar } from "./components/PresetsBar";
@@ -168,6 +173,12 @@ export const Route = createFileRoute(
 });
 
 function WorkspacePage() {
+	const demo = useAnvilDemoStore((state) => state.demo);
+	if (demo) return <DemoSessionBinding client={demo.chat} />;
+	return <LiveWorkspacePage />;
+}
+
+function LiveWorkspacePage() {
 	const { workspace } = useWorkspace();
 	const isCloud = useSandboxAccess().targets.some(
 		(target) => target.workspaceId === workspace.id,
@@ -761,6 +772,49 @@ function WorkspaceContent() {
 							>
 								{rightPaneMode !== "expanded" && <HostConnectionPill />}
 								<WorkspaceMoveBanner workspaceId={workspaceId} />
+								{workspace.projectId && rightPaneMode !== "expanded" && (
+									<div className="@container flex min-h-11 shrink-0 items-center justify-between gap-2 border-border border-b bg-card/60 px-3">
+										<div className="flex min-w-0 items-center gap-2">
+											<LuFolder
+												aria-hidden
+												className="size-4 shrink-0 text-muted-foreground"
+											/>
+											<h1
+												className="truncate font-medium text-sm"
+												title={workspace.name}
+											>
+												{workspace.name}
+											</h1>
+											{workspace.branch && (
+												<span
+													title={workspace.branch}
+													className="hidden min-w-0 max-w-44 items-center gap-1 rounded-md bg-muted px-2 py-1 text-muted-foreground text-xs @min-[420px]:flex"
+												>
+													<LuGitBranch
+														aria-hidden
+														className="size-3 shrink-0"
+													/>
+													<span className="truncate">{workspace.branch}</span>
+												</span>
+											)}
+										</div>
+										<Button
+											asChild
+											size="sm"
+											variant="ghost"
+											className="shrink-0 rounded-full"
+										>
+											<Link
+												to="/training"
+												search={{ projectId: workspace.projectId }}
+											>
+												<LuActivity aria-hidden className="size-4" />
+												<Trans context="training section">Runs</Trans>
+											</Link>
+										</Button>
+									</div>
+								)}
+
 								{
 									<Workspace<PaneViewerData>
 										key={workspaceId}

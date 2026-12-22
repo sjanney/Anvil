@@ -2,6 +2,7 @@ import { Trans, useLingui } from "@lingui/react/macro";
 import { Tooltip, TooltipContent, TooltipTrigger } from "@superset/ui/tooltip";
 import { LuPlus } from "react-icons/lu";
 import { useOpenNewSession } from "renderer/hooks/useOpenNewWorkspace";
+import { useParadevShell } from "renderer/hooks/useParadevShell";
 import { useSidebarSectionsCollapseStore } from "renderer/stores/sidebar-sections-collapse";
 import {
 	dropZoneId,
@@ -27,10 +28,8 @@ interface DashboardSidebarSessionsSectionProps {
 }
 
 /**
- * Top-level "Sessions" lane. The
- * header (and its "+", which opens the create surface with "No project"
- * preselected) always renders in expanded mode — like the Projects header —
- * so sessions stay discoverable at zero, and toggles a persisted section
+ * The header always renders in expanded mode so chats stay discoverable at
+ * zero, and toggles a persisted section
  * collapse that hides the rows. The rows are the Sessions DnD lane, rendered
  * by the same list as a project: sessions reorder, file into and out of tag
  * folders, folders drag as units, and rows cross into the Pinned section
@@ -46,6 +45,7 @@ export function DashboardSidebarSessionsSection({
 	onToggleSectionCollapse,
 }: DashboardSidebarSessionsSectionProps) {
 	const { t } = useLingui();
+	const isParadevShell = useParadevShell();
 	const openNewSession = useOpenNewSession();
 	const { sessionItems, activeWorkspaceHome } = useDashboardSidebarDnd();
 	const isSectionCollapsed = useSidebarSectionsCollapseStore(
@@ -78,32 +78,32 @@ export function DashboardSidebarSessionsSection({
 	return (
 		<>
 			<DashboardSidebarSectionHeader
-				label={t({
-					message: "Sessions",
-				})}
+				label={isParadevShell ? t`Chats` : t`Sessions`}
 				section="sessions"
 			>
-				<Tooltip delayDuration={700}>
-					<TooltipTrigger asChild>
-						<button
-							type="button"
-							aria-label={t({
-								message: "New session",
-							})}
-							onClick={(event) => {
-								event.stopPropagation();
-								openNewSession();
-							}}
-							onKeyDown={(event) => event.stopPropagation()}
-							className="flex size-6 shrink-0 items-center justify-center rounded-md text-muted-foreground transition-colors hover:bg-fill-hover hover:text-foreground"
-						>
-							<LuPlus className="size-3.5" />
-						</button>
-					</TooltipTrigger>
-					<TooltipContent side="bottom">
-						<Trans>New session</Trans>
-					</TooltipContent>
-				</Tooltip>
+				{!isParadevShell && (
+					<Tooltip delayDuration={700}>
+						<TooltipTrigger asChild>
+							<button
+								type="button"
+								aria-label={t({
+									message: "New session",
+								})}
+								onClick={(event) => {
+									event.stopPropagation();
+									openNewSession();
+								}}
+								onKeyDown={(event) => event.stopPropagation()}
+								className="flex size-6 shrink-0 items-center justify-center rounded-md text-muted-foreground transition-colors hover:bg-fill-hover hover:text-foreground"
+							>
+								<LuPlus className="size-3.5" />
+							</button>
+						</TooltipTrigger>
+						<TooltipContent side="bottom">
+							<Trans>New session</Trans>
+						</TooltipContent>
+					</Tooltip>
+				)}
 			</DashboardSidebarSectionHeader>
 			<DashboardSidebarLaneBody isCollapsed={isSectionCollapsed}>
 				<DashboardSidebarExpandedProjectContent

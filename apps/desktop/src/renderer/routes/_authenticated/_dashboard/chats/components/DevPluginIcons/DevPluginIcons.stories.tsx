@@ -55,7 +55,7 @@ export const OverflowHovered: Story = {
 		await userEvent.hover(within(canvasElement).getByText("+7"));
 		const body = within(document.body);
 		await waitFor(() => {
-			expect(body.getByText("Paradev")).toBeVisible();
+			expect(body.getByText("Anvil")).toBeVisible();
 			expect(body.getByText("GitHub")).toBeVisible();
 		});
 		expect(body.getAllByRole("listitem")).toHaveLength(MANY_PLUGINS.length);

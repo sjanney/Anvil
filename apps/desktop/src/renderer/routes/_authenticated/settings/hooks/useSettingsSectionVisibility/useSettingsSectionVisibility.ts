@@ -8,7 +8,25 @@ import { electronTrpc } from "renderer/lib/electron-trpc";
 import { getOfferedSections } from "../../utils/settings-search";
 import type { SettingsSectionVisibility } from "../../utils/settingsSections";
 
-const allowedSections = getOfferedSections();
+// ANVIL: these sections need Paradev's hosted service
+const HOSTED_ONLY_SECTIONS = new Set([
+	"mobile",
+	"billing",
+	"cloudUsage",
+	"agentUsage",
+	"environments",
+	"organization",
+	"teams",
+	"hosts",
+	"integrations",
+	"apikeys",
+	"security",
+]);
+const allowedSections = new Set(
+	[...getOfferedSections()].filter(
+		(section) => !HOSTED_ONLY_SECTIONS.has(section),
+	),
+);
 
 export function useSettingsSectionVisibility(): SettingsSectionVisibility {
 	const pluginsFlag = useFeatureFlagEnabled(FEATURE_FLAGS.PLUGINS);

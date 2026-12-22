@@ -1,13 +1,7 @@
 import { Trans, useLingui } from "@lingui/react/macro";
-import { COMPANY } from "@superset/shared/constants";
 import { recordingUnmaskProps } from "@superset/shared/posthog-privacy";
 import { Link } from "@tanstack/react-router";
-import {
-	HiArrowLeft,
-	HiArrowTopRightOnSquare,
-	HiMagnifyingGlass,
-	HiXMark,
-} from "react-icons/hi2";
+import { HiArrowLeft, HiMagnifyingGlass, HiXMark } from "react-icons/hi2";
 import { electronTrpc } from "renderer/lib/electron-trpc";
 import { AppMenuButton } from "renderer/routes/_authenticated/_dashboard/components/AppMenuButton";
 import { NavigationControls } from "renderer/routes/_authenticated/_dashboard/components/NavigationControls";
@@ -78,7 +72,10 @@ export function SettingsSidebar() {
 			</Link>
 
 			{/* Settings title */}
-			<h1 {...recordingUnmaskProps} className="text-lg font-semibold px-3 mb-4">
+			<h1
+				{...recordingUnmaskProps}
+				className="text-[1.375rem] font-medium tracking-tight px-3 mb-4"
+			>
 				<Trans>Settings</Trans>
 			</h1>
 
@@ -92,7 +89,7 @@ export function SettingsSidebar() {
 					})}
 					value={searchQuery}
 					onChange={(e) => setSearchQuery(e.target.value)}
-					className="w-full h-8 pl-8 pr-8 text-sm bg-accent/50 rounded-md border-0 outline-none focus:bg-accent placeholder:text-muted-foreground"
+					className="w-full h-8 pl-8 pr-8 text-sm bg-background rounded-full border border-border outline-none focus-visible:ring-1 focus-visible:ring-ring placeholder:text-muted-foreground"
 				/>
 				{searchQuery && (
 					<button
@@ -107,20 +104,6 @@ export function SettingsSidebar() {
 
 			<div className="flex-1 overflow-y-auto min-h-0 border-t border-border pt-4 pb-4 px-3">
 				<GeneralSettings matchCounts={matchCounts} />
-			</div>
-
-			<div className="pt-3 border-t border-border px-3">
-				<a
-					href={COMPANY.DOCS_URL}
-					target="_blank"
-					rel="noopener noreferrer"
-					className="flex items-center gap-2 px-3 py-1.5 text-sm rounded-md text-muted-foreground hover:bg-fill-hover hover:text-foreground transition-colors"
-				>
-					<HiArrowTopRightOnSquare className="h-4 w-4" />
-					<span {...recordingUnmaskProps}>
-						<Trans>Documentation</Trans>
-					</span>
-				</a>
 			</div>
 		</div>
 	);

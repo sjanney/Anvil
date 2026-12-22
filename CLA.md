@@ -1,3 +1,7 @@
+> [!NOTE]
+> This agreement is for contributions to Paradev, the project that Anvil is a fork of.
+> Anvil does not use it. See [CONTRIBUTING.md](CONTRIBUTING.md).
+
 # Superset Individual Contributor License Agreement
 
 Adapted from the [Apache Software Foundation Individual Contributor License Agreement V2.2](https://www.apache.org/licenses/icla.pdf).

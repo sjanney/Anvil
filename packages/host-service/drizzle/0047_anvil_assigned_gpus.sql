@@ -1,0 +1,1 @@
+ALTER TABLE `anvil_training_runs` ADD `assigned_gpu_ids` text;

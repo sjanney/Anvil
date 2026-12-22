@@ -1,0 +1,192 @@
+import { Plural, Trans, useLingui } from "@lingui/react/macro";
+import { Button } from "@superset/ui/button";
+import { Label } from "@superset/ui/label";
+import { toast } from "@superset/ui/sonner";
+import { Textarea } from "@superset/ui/textarea";
+import { type ClipboardEvent, useRef, useState } from "react";
+import { LuFileUp, LuPlus, LuTrash2 } from "react-icons/lu";
+import { type EvalExample, parseExamples } from "../../../utils/parseExamples";
+
+const PREVIEW_ROWS = 3;
+const MAX_ROWS = 16;
+const MAX_FILE_BYTES = 20 * 1024 * 1024;
+
+export interface LoadedExamples {
+	fileName: string | null;
+	examples: EvalExample[];
+}
+
+/** Examples come from a file or a paste, or from rows that the form reads by name. */
+export function ExampleEditor({
+	rows,
+	onRowsChange,
+	loaded,
+	onLoad,
+}: {
+	rows: string[];
+	onRowsChange: (rows: string[]) => void;
+	loaded: LoadedExamples | null;
+	onLoad: (loaded: LoadedExamples | null) => void;
+}) {
+	const { t } = useLingui();
+	const file = useRef<HTMLInputElement>(null);
+	const [isReading, setIsReading] = useState(false);
+
+	async function open(chosen: File | undefined) {
+		if (!chosen) return;
+		setIsReading(true);
+		const examples =
+			chosen.size > MAX_FILE_BYTES ? [] : parseExamples(await chosen.text());
+		setIsReading(false);
+		if (examples.length) onLoad({ fileName: chosen.name, examples });
+		else
+			toast.error(
+				t`No examples found. Use JSON lines with a prompt and an expected answer.`,
+			);
+	}
+
+	function pasteLines(event: ClipboardEvent) {
+		const examples = parseExamples(event.clipboardData.getData("text"));
+		if (!examples.length) return;
+		event.preventDefault();
+		onLoad({ fileName: null, examples });
+	}
+
+	return (
+		<fieldset className="min-w-0 space-y-3">
+			<div className="flex flex-wrap items-center justify-between gap-2">
+				<legend className="font-medium text-sm">
+					<Trans>Examples</Trans>
+				</legend>
+				<input
+					ref={file}
+					type="file"
+					accept=".jsonl,.json,.ndjson"
+					aria-label={t`Open a file with examples`}
+					className="hidden"
+					onChange={(event) => {
+						void open(event.target.files?.[0]);
+						event.target.value = "";
+					}}
+				/>
+				<Button
+					type="button"
+					variant="outline"
+					size="sm"
+					disabled={isReading}
+					onClick={() => file.current?.click()}
+				>
+					<LuFileUp aria-hidden className="size-3.5" />
+					<Trans>Open a file</Trans>
+				</Button>
+			</div>
+			{loaded ? (
+				<div className="overflow-hidden rounded-lg border border-border">
+					<div className="flex items-center justify-between gap-2 px-3 py-2 text-sm">
+						<span className="min-w-0 truncate">
+							<Plural
+								value={loaded.examples.length}
+								one="# example"
+								other="# examples"
+							/>
+							{loaded.fileName && (
+								<span className="text-muted-foreground">
+									{" "}
+									· {loaded.fileName}
+								</span>
+							)}
+						</span>
+						<Button
+							type="button"
+							variant="ghost"
+							size="sm"
+							onClick={() => onLoad(null)}
+						>
+							<Trans>Remove</Trans>
+						</Button>
+					</div>
+					<ul className="divide-y divide-border border-border border-t text-xs">
+						{loaded.examples
+							.slice(0, PREVIEW_ROWS)
+							.map(({ prompt, expected }) => (
+								<li
+									key={`${prompt}\n${expected}`}
+									className="grid grid-cols-2 gap-3 px-3 py-2"
+								>
+									<span className="line-clamp-2 text-muted-foreground">
+										{prompt}
+									</span>
+									<span className="line-clamp-2 whitespace-pre-wrap">
+										{expected}
+									</span>
+								</li>
+							))}
+					</ul>
+				</div>
+			) : (
+				<>
+					{rows.map((id) => (
+						<div
+							key={id}
+							className="grid items-end gap-3 rounded-lg bg-muted/30 p-3 @min-[530px]:grid-cols-[1fr_1fr_auto]"
+						>
+							<div className="space-y-2">
+								<Label htmlFor={`eval-prompt-${id}`}>
+									<Trans>Prompt</Trans>
+								</Label>
+								<Textarea
+									id={`eval-prompt-${id}`}
+									name={`prompt-${id}`}
+									rows={2}
+									required
+									maxLength={4096}
+									onPaste={pasteLines}
+								/>
+							</div>
+							<div className="space-y-2">
+								<Label htmlFor={`eval-expected-${id}`}>
+									<Trans>Expected answer</Trans>
+								</Label>
+								<Textarea
+									id={`eval-expected-${id}`}
+									name={`expected-${id}`}
+									rows={2}
+									required
+									maxLength={4096}
+								/>
+							</div>
+							<Button
+								type="button"
+								variant="ghost"
+								size="icon-sm"
+								aria-label={t`Remove example`}
+								disabled={rows.length === 1}
+								onClick={() => onRowsChange(rows.filter((row) => row !== id))}
+							>
+								<LuTrash2 aria-hidden />
+							</Button>
+						</div>
+					))}
+					<div className="flex flex-wrap items-center gap-3">
+						<Button
+							type="button"
+							variant="outline"
+							size="sm"
+							disabled={rows.length >= MAX_ROWS}
+							onClick={() => onRowsChange([...rows, crypto.randomUUID()])}
+						>
+							<LuPlus aria-hidden className="size-3.5" />
+							<Trans>Add example</Trans>
+						</Button>
+						<p className="text-muted-foreground text-xs">
+							<Trans>
+								For many examples, open a file or paste JSON lines into a
+								prompt.
+							</Trans>
+						</p>
+					</div>
+				</>
+			)}
+		</fieldset>
+	);
+}

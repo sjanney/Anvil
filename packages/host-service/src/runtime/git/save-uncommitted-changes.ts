@@ -5,9 +5,9 @@ import { isMissingPath } from "../path-state";
 import { createUserSimpleGit } from "./simple-git";
 
 const FALLBACK_IDENTITY = {
-	GIT_AUTHOR_NAME: "Paradev",
+	GIT_AUTHOR_NAME: "Anvil",
 	GIT_AUTHOR_EMAIL: "noreply@paradev.sh",
-	GIT_COMMITTER_NAME: "Paradev",
+	GIT_COMMITTER_NAME: "Anvil",
 	GIT_COMMITTER_EMAIL: "noreply@paradev.sh",
 };
 

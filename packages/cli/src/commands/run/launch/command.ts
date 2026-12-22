@@ -2,13 +2,22 @@ import { readFile } from "node:fs/promises";
 import { runSpecSchema } from "@anvil/core";
 import { CLIError, positional, string } from "@superset/cli-framework";
 import { command } from "../../../lib/command";
-import { localRunClient, runOptions, runOverSsh } from "../local";
+import {
+	localRunClient,
+	runLinkOptions,
+	runLinks,
+	runOptions,
+	runOverSsh,
+	toFlags,
+} from "../local";
+import { resolveRunTarget } from "../target";
 
 export default command({
 	description: "Queue a training run from a JSON spec",
 	args: [positional("spec").required().desc("Path to a run spec JSON file")],
 	options: {
 		...runOptions,
+		...runLinkOptions,
 		project: string().desc("Project name, path, or ID on this host"),
 	},
 	skipMiddleware: true,
@@ -33,35 +42,27 @@ export default command({
 			);
 		}
 		if (options.ssh) {
-			const project = options.project ? [`--project=${options.project}`] : [];
 			return runOverSsh(
 				options.ssh,
-				["launch", "-", ...project],
+				[
+					"launch",
+					"-",
+					...toFlags({
+						project: options.project,
+						experiment: options.experiment,
+						hypothesis: options.hypothesis,
+					}),
+				],
 				options.dataDir,
 				JSON.stringify(parsed.data),
 			);
 		}
 		const client = localRunClient(options.dataDir);
-		const projects = await client.project.list.query();
-		const target = options.project;
-		const project = target
-			? (projects.find((p) => p.id === target || p.repoPath === target) ??
-				(projects.filter((p) => p.name === target).length === 1
-					? projects.find((p) => p.name === target)
-					: undefined))
-			: projects.length === 1
-				? projects[0]
-				: undefined;
-		if (!project) {
-			throw new CLIError(
-				"Choose a local project with --project",
-				projects.map((p) => `${p.name} (${p.id})`).join("\n") ||
-					"Add a project in Anvil first",
-			);
-		}
+		const target = await resolveRunTarget(client, options.project);
 		const data = await client.anvilRuns.launch.mutate({
-			projectId: project.id,
+			...target,
 			spec: parsed.data,
+			...runLinks(options),
 		});
 		return { data, message: data ? `${data.id} (${data.status})` : undefined };
 	},

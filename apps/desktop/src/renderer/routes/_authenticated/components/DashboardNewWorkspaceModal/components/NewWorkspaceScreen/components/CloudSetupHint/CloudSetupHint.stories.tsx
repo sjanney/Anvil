@@ -25,7 +25,7 @@ export const GitHubAndAccount: Story = {
 	play: async ({ canvasElement }) => {
 		await expect(
 			within(canvasElement).getByText(
-				/install the Paradev GitHub App and add an account/,
+				/install the Anvil GitHub App and add an account/,
 			),
 		).toBeVisible();
 	},

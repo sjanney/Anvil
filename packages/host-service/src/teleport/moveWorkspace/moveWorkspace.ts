@@ -100,7 +100,7 @@ async function resolveTarget(
 		.catch((error: unknown) => {
 			if (isMissingProcedureError(error)) {
 				throw cannotMove(
-					"Update Paradev on that device to move workspaces to it",
+					"Update Anvil on that device to move workspaces to it",
 				);
 			}
 			throw error;

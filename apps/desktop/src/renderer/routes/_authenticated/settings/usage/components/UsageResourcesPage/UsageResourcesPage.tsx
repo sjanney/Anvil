@@ -2,6 +2,7 @@ import type { MessageDescriptor } from "@lingui/core";
 import { msg } from "@lingui/core/macro";
 import { Trans, useLingui } from "@lingui/react/macro";
 import { i18n } from "@superset/i18n";
+import { BRAND } from "@superset/shared/brand";
 import { SpinningIcon } from "@superset/ui/atoms/SpinningIcon";
 import { Button } from "@superset/ui/button";
 import {
@@ -221,7 +222,7 @@ function SystemOverview({ snapshot }: { snapshot: ResourceMetricsSnapshot }) {
 			<div className="flex flex-wrap items-center gap-x-4 gap-y-1 text-[10px] text-muted-foreground">
 				<MemoryLegendItem
 					colorClass={trackedBarColorClass}
-					label="Paradev"
+					label={BRAND.NAME}
 					value={formatMemory(snapshot.totalMemory)}
 				/>
 				<MemoryLegendItem

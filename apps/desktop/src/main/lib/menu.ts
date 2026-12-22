@@ -1,9 +1,7 @@
 import { msg } from "@lingui/core/macro";
 import { i18n } from "@superset/i18n";
-import { COMPANY } from "@superset/shared/constants";
 import { app, BrowserWindow, Menu } from "electron";
 import { env } from "main/env.main";
-import { safeOpenExternal } from "main/lib/safe-url";
 import { resetTerminalStateDev } from "main/lib/terminal/dev-reset";
 import { getAppDisplayName } from "./app-display-name";
 import {
@@ -194,48 +192,7 @@ export function createApplicationMenu() {
 		{
 			label: i18n._(msg({ message: "Help" })),
 			submenu: [
-				{
-					label: i18n._(
-						msg({
-							message: "Documentation",
-						}),
-					),
-					click: () => {
-						void safeOpenExternal(COMPANY.DOCS_URL);
-					},
-				},
-				{ type: "separator" },
-				{
-					label: i18n._(
-						msg({
-							message: "Contact Us",
-						}),
-					),
-					click: () => {
-						void safeOpenExternal(COMPANY.MAIL_TO);
-					},
-				},
-				{
-					label: i18n._(
-						msg({
-							message: "Report Issue",
-						}),
-					),
-					click: () => {
-						void safeOpenExternal(COMPANY.REPORT_ISSUE_URL);
-					},
-				},
-				{
-					label: i18n._(
-						msg({
-							message: "Join Discord",
-						}),
-					),
-					click: () => {
-						void safeOpenExternal(COMPANY.DISCORD_URL);
-					},
-				},
-				{ type: "separator" },
+				// ANVIL: no links to Paradev support, docs or community.
 				{
 					label: i18n._(
 						msg({

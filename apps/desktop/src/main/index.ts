@@ -3,7 +3,7 @@
 import { mkdirSync } from "node:fs";
 import path from "node:path";
 import { pathToFileURL } from "node:url";
-import { msg } from "@lingui/core/macro";
+import { msg, plural } from "@lingui/core/macro";
 import {
 	serializePluginChange,
 	setAgentSetupTemplatesDir,
@@ -43,6 +43,7 @@ import {
 	REGISTERED_PROTOCOL_SCHEMES,
 } from "shared/constants";
 import { sweepDevAppProfiles } from "./dev-app-profile-sweep";
+import { countActiveRuns } from "./lib/active-training";
 import { registerTelemetryIpc } from "./lib/analytics";
 import { installAnvilLocalSession } from "./lib/anvil-local-session";
 import { getAppDisplayName } from "./lib/app-display-name";
@@ -266,6 +267,7 @@ let skipQuitConfirmation = false;
 // dialog on top of the first — the overlay close button on Linux makes that
 // easy to trigger.
 let quitConfirmationOpen = false;
+let trainingChecked = false;
 let forceFullCleanup = false;
 let holdingQuitForCleanup = false;
 
@@ -318,11 +320,65 @@ app.on("window-all-closed", () => {
 	app.quit();
 });
 
+/** ANVIL: training runs are children of the host service, so they stop with the app. */
+async function confirmStopTraining(): Promise<boolean> {
+	const count = await countActiveRuns(
+		getHostServiceCoordinator().getConnections(),
+	);
+	if (count === 0) return true;
+	const { response } = await dialog.showMessageBox({
+		type: "warning",
+		buttons: [
+			i18n._(msg({ message: "Keep training" })),
+			i18n._(msg({ message: "Quit and stop training" })),
+		],
+		defaultId: 0,
+		cancelId: 0,
+		message: i18n._(
+			msg({
+				message: plural(count, {
+					one: "# training run is active",
+					other: "# training runs are active",
+				}),
+			}),
+		),
+		detail: i18n._(
+			msg({
+				message:
+					"Training stops when you quit. You can resume a run later from its last checkpoint.",
+			}),
+		),
+	});
+	skipQuitConfirmation = response === 1;
+	return response === 1;
+}
+
 app.on("before-quit", async (event) => {
 	if (isQuitting) {
 		if (holdingQuitForCleanup) event.preventDefault();
 		return;
 	}
+
+	const canStayOpen =
+		process.platform === "darwin" || BrowserWindow.getAllWindows().length > 0;
+	if (!trainingChecked && canStayOpen) {
+		event.preventDefault();
+		if (quitConfirmationOpen) return;
+		quitConfirmationOpen = true;
+		const canQuit = await confirmStopTraining().catch((error) => {
+			console.error("[main] Training check before quit failed:", error);
+			return true;
+		});
+		quitConfirmationOpen = false;
+		if (!canQuit) {
+			forceFullCleanup = false;
+			return;
+		}
+		trainingChecked = true;
+		app.quit();
+		return;
+	}
+	trainingChecked = false;
 
 	const isDev = process.env.NODE_ENV === "development";
 	if (!skipQuitConfirmation && !isDev && getConfirmOnQuitSetting()) {

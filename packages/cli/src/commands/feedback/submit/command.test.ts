@@ -258,6 +258,6 @@ describe("desktopAppLogPaths", () => {
 	test("names the new log folder when neither exists", () => {
 		const paths = desktopAppLogPaths(() => false);
 		expect(paths).toHaveLength(1);
-		expect(paths[0]).toMatch(/[\\/]Paradev[\\/]/);
+		expect(paths[0]).toMatch(/[\\/]Anvil[\\/]/);
 	});
 });

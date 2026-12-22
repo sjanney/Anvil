@@ -61,7 +61,7 @@ step_install_dependencies() {
     return 1
   fi
 
-  if ! bun install; then
+  if ! bun install --frozen-lockfile; then
     error "Failed to install dependencies"
     return 1
   fi

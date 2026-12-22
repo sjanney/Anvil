@@ -1,0 +1,262 @@
+import { Trans, useLingui } from "@lingui/react/macro";
+import { errorMessage } from "@superset/i18n/errors";
+import { Button } from "@superset/ui/button";
+import { Checkbox } from "@superset/ui/checkbox";
+import { Input } from "@superset/ui/input";
+import { Label } from "@superset/ui/label";
+import {
+	Select,
+	SelectContent,
+	SelectItem,
+	SelectTrigger,
+	SelectValue,
+} from "@superset/ui/select";
+import { useMutation, useQueryClient } from "@tanstack/react-query";
+import { createFileRoute, useNavigate } from "@tanstack/react-router";
+import { type FormEvent, useState } from "react";
+import { useAnvilHost } from "renderer/lib/anvil-demo/useAnvilHost";
+import { AnvilSectionIntro } from "../../components/AnvilSectionIntro";
+import { ModelPicker } from "../components/ModelPicker";
+import { TestNavigation } from "../components/TestNavigation";
+import { TrainingWorkspace } from "../components/TrainingWorkspace";
+import { type TestModel, useTestModels } from "../hooks/useTestModels";
+import { useTrainingRuns } from "../hooks/useTrainingRuns";
+import type { EvalExample } from "../utils/parseExamples";
+import { EvalHistory } from "./components/EvalHistory";
+import { ExampleEditor, type LoadedExamples } from "./components/ExampleEditor";
+
+export const Route = createFileRoute(
+	"/_authenticated/_dashboard/training/evals/",
+)({
+	validateSearch: (
+		search: Record<string, unknown>,
+	): {
+		model?: string;
+		run?: string;
+		checkpoint?: string;
+		projectId?: string;
+	} => ({
+		model: typeof search.model === "string" ? search.model : undefined,
+		run: typeof search.run === "string" ? search.run : undefined,
+		checkpoint:
+			typeof search.checkpoint === "string" ? search.checkpoint : undefined,
+		projectId:
+			typeof search.projectId === "string" ? search.projectId : undefined,
+	}),
+	component: TrainingEvalsPage,
+});
+
+function TrainingEvalsPage() {
+	const { t } = useLingui();
+	const navigate = useNavigate();
+	const cache = useQueryClient();
+	const search = Route.useSearch();
+	const { activeHostUrl, client } = useAnvilHost();
+	const { projects, runs } = useTrainingRuns();
+	const { models, initial, baseOf } = useTestModels(search);
+	const [chosen, setChosen] = useState<TestModel>();
+	const [rows, setRows] = useState(["first"]);
+	const [loaded, setLoaded] = useState<LoadedExamples | null>(null);
+	const [withBase, setWithBase] = useState(true);
+	const [projectId, setProjectId] = useState("");
+	const model = chosen ?? initial;
+	const base = baseOf(model);
+	const selectedProject =
+		[projectId, search.projectId, runs[0]?.projectId].find((id) =>
+			projects.some((project) => project.id === id),
+		) ?? projects[0]?.id;
+	const evaluate = useMutation({
+		mutationFn: async ({
+			projectId,
+			scoring,
+			examples,
+			targets,
+		}: {
+			projectId: string;
+			scoring: "exact" | "contains";
+			examples: EvalExample[];
+			targets: { model: TestModel; name: string }[];
+		}) => {
+			if (!client) throw new Error(t`The host service is not running`);
+			const started = [];
+			for (const target of targets)
+				started.push(
+					await client.anvilRuns.evaluate.mutate({
+						id: crypto.randomUUID(),
+						projectId,
+						name: target.name,
+						scoring,
+						examples,
+						...target.model.input,
+					}),
+				);
+			return started;
+		},
+		onSuccess: (started) => {
+			void cache.invalidateQueries({
+				queryKey: ["anvil-training", activeHostUrl],
+			});
+			const ids = started.flatMap((run) => (run ? [run.id] : []));
+			if (ids.length === 1 && ids[0])
+				void navigate({ to: "/training/$runId", params: { runId: ids[0] } });
+			else if (ids.length > 1)
+				void navigate({
+					to: "/training/compare",
+					search: { runs: ids.join(",") },
+				});
+		},
+	});
+	const evals = runs
+		.filter((run) => run.configuration?.recipe === "evaluation")
+		.toSorted((a, b) => b.createdAt - a.createdAt);
+
+	function submit(event: FormEvent<HTMLFormElement>) {
+		event.preventDefault();
+		if (!selectedProject || !model || evaluate.isPending) return;
+		const form = new FormData(event.currentTarget);
+		const examples =
+			loaded?.examples ??
+			rows
+				.map((id) => ({
+					prompt: String(form.get(`prompt-${id}`) ?? "").trim(),
+					expected: String(form.get(`expected-${id}`) ?? "").trim(),
+				}))
+				.filter(({ prompt, expected }) => prompt && expected);
+		if (!examples.length) return;
+		const name = String(form.get("name") ?? "").trim();
+		evaluate.mutate({
+			projectId: selectedProject,
+			scoring: form.get("scoring") === "contains" ? "contains" : "exact",
+			examples,
+			targets: [
+				{ model, name },
+				...(base && withBase
+					? [{ model: base, name: t`${name} (base model)` }]
+					: []),
+			],
+		});
+	}
+
+	return (
+		<TrainingWorkspace tabs={<TestNavigation />}>
+			<AnvilSectionIntro
+				title={<Trans>Evals</Trans>}
+				description={
+					<Trans>
+						Score a model on your own examples. Use examples that the model did
+						not see in training.
+					</Trans>
+				}
+			/>
+			<div className="grid items-start gap-4 @min-[830px]:grid-cols-[minmax(0,2fr)_minmax(14rem,1fr)]">
+				<form
+					onSubmit={submit}
+					className="@container space-y-5 rounded-xl border border-border bg-card p-4"
+				>
+					<div className="grid gap-4 @min-[530px]:grid-cols-2">
+						<div className="min-w-0 space-y-2">
+							<Label htmlFor="eval-model">
+								<Trans>Model</Trans>
+							</Label>
+							<ModelPicker
+								id="eval-model"
+								models={models}
+								value={model}
+								onSelect={setChosen}
+							/>
+						</div>
+						<div className="space-y-2">
+							<Label htmlFor="eval-name">
+								<Trans>Name</Trans>
+							</Label>
+							<Input
+								id="eval-name"
+								name="name"
+								maxLength={100}
+								required
+								key={model?.key}
+								defaultValue={
+									model
+										? t`Eval of ${model.name.split("/").at(-1)}`.slice(0, 100)
+										: ""
+								}
+							/>
+						</div>
+						<div className="space-y-2">
+							<Label htmlFor="eval-scoring">
+								<Trans>An answer is correct when it</Trans>
+							</Label>
+							<Select name="scoring" defaultValue="exact">
+								<SelectTrigger id="eval-scoring" className="w-full">
+									<SelectValue />
+								</SelectTrigger>
+								<SelectContent>
+									<SelectItem value="exact">
+										<Trans>Is exactly the expected answer</Trans>
+									</SelectItem>
+									<SelectItem value="contains">
+										<Trans>Contains the expected answer</Trans>
+									</SelectItem>
+								</SelectContent>
+							</Select>
+						</div>
+						<div className="space-y-2">
+							<Label htmlFor="eval-project">
+								<Trans>Project</Trans>
+							</Label>
+							<Select
+								value={selectedProject ?? ""}
+								onValueChange={setProjectId}
+							>
+								<SelectTrigger id="eval-project" className="w-full">
+									<SelectValue placeholder={t`Select a project`} />
+								</SelectTrigger>
+								<SelectContent>
+									{projects.map(({ id, name }) => (
+										<SelectItem value={id} key={id}>
+											{name}
+										</SelectItem>
+									))}
+								</SelectContent>
+							</Select>
+						</div>
+					</div>
+					<ExampleEditor
+						rows={rows}
+						onRowsChange={setRows}
+						loaded={loaded}
+						onLoad={setLoaded}
+					/>
+					{evaluate.error && (
+						<p role="alert" className="text-destructive text-sm">
+							{errorMessage(evaluate.error)}
+						</p>
+					)}
+					<div className="flex flex-wrap items-center justify-between gap-3">
+						{base ? (
+							<Label className="flex items-center gap-2 font-normal text-sm">
+								<Checkbox
+									checked={withBase}
+									onCheckedChange={(checked) => setWithBase(checked === true)}
+								/>
+								<Trans>Also score {base.name}</Trans>
+							</Label>
+						) : (
+							<span />
+						)}
+						<Button
+							type="submit"
+							size="sm"
+							disabled={
+								!client || !model || !selectedProject || evaluate.isPending
+							}
+						>
+							<Trans>Run eval</Trans>
+						</Button>
+					</div>
+				</form>
+				<EvalHistory runs={evals} />
+			</div>
+		</TrainingWorkspace>
+	);
+}

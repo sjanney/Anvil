@@ -16,7 +16,10 @@ const TEST_HOME = path.join(
 );
 const TEST_ORG = "org-manifest-test";
 
+let originalHome: string | undefined;
+
 beforeEach(() => {
+	originalHome = process.env.SUPERSET_HOME_DIR;
 	process.env.SUPERSET_HOME_DIR = TEST_HOME;
 	fs.mkdirSync(TEST_HOME, { recursive: true });
 });
@@ -24,7 +27,8 @@ beforeEach(() => {
 afterEach(() => {
 	removePtyDaemonManifest(TEST_ORG);
 	fs.rmSync(TEST_HOME, { recursive: true, force: true });
-	process.env.SUPERSET_HOME_DIR = undefined;
+	if (originalHome === undefined) delete process.env.SUPERSET_HOME_DIR;
+	else process.env.SUPERSET_HOME_DIR = originalHome;
 });
 
 function baseManifest(): PtyDaemonManifest {
@@ -107,25 +111,20 @@ describe("assertIsolatedDaemonNamespaceInTests", () => {
 		expect(() =>
 			assertIsolatedDaemonNamespaceInTests({
 				NODE_ENV: "test",
-				SUPERSET_HOME_DIR: path.join(os.homedir(), ".paradev"),
+				SUPERSET_HOME_DIR: path.join(os.homedir(), ".anvil"),
 			}),
 		).toThrow(/isolated temp dir/);
 		// Aliases of the default home must not slip past the guard.
 		expect(() =>
 			assertIsolatedDaemonNamespaceInTests({
 				NODE_ENV: "test",
-				SUPERSET_HOME_DIR: `${path.join(os.homedir(), ".paradev")}${path.sep}`,
+				SUPERSET_HOME_DIR: `${path.join(os.homedir(), ".anvil")}${path.sep}`,
 			}),
 		).toThrow(/isolated temp dir/);
 		expect(() =>
 			assertIsolatedDaemonNamespaceInTests({
 				NODE_ENV: "test",
-				SUPERSET_HOME_DIR: path.join(
-					os.homedir(),
-					"somewhere",
-					"..",
-					".paradev",
-				),
+				SUPERSET_HOME_DIR: path.join(os.homedir(), "somewhere", "..", ".anvil"),
 			}),
 		).toThrow(/isolated temp dir/);
 	});

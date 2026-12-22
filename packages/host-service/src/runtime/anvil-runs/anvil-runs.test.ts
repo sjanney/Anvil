@@ -1,7 +1,14 @@
 import { Database } from "bun:sqlite";
-import { expect, test } from "bun:test";
+import { expect, mock, spyOn, test } from "bun:test";
 import { EventEmitter } from "node:events";
-import { mkdtempSync, rmSync } from "node:fs";
+import {
+	mkdirSync,
+	mkdtempSync,
+	readFileSync,
+	rmSync,
+	utimesSync,
+	writeFileSync,
+} from "node:fs";
 import { tmpdir } from "node:os";
 import { join, resolve } from "node:path";
 import { PassThrough } from "node:stream";
@@ -10,7 +17,10 @@ import { runMigrations } from "@superset/shared/sqlite-migrations";
 import { drizzle } from "drizzle-orm/bun-sqlite";
 import type { HostDb } from "../../db";
 import * as schema from "../../db/schema";
-import { AnvilRuns } from "./anvil-runs";
+import { AnvilRuns, type AnvilRunsDependencies } from "./anvil-runs";
+import { reserveGpus } from "./gpu";
+
+const roomyDisk = { freeDiskBytes: () => null };
 
 function trainingProcess() {
 	return Object.assign(new EventEmitter(), {
@@ -28,11 +38,17 @@ test("serializes runs, cancels the active process, and retains its output", asyn
 		runMigrations(db, resolve(import.meta.dir, "../../../drizzle"));
 		db.insert(schema.projects).values({ id: "project", repoPath: root }).run();
 		const children: ReturnType<typeof trainingProcess>[] = [];
-		const runs = new AnvilRuns(db as unknown as HostDb, root, () => {
-			const process = trainingProcess();
-			children.push(process);
-			return process;
-		});
+		const runs = new AnvilRuns(
+			db as unknown as HostDb,
+			root,
+			() => {
+				const process = trainingProcess();
+				children.push(process);
+				return process;
+			},
+			undefined,
+			roomyDisk,
+		);
 		const spec = runSpecSchema.parse({
 			version: 1,
 			name: "Regression",
@@ -66,5 +82,563 @@ test("serializes runs, cancels the active process, and retains its output", asyn
 	} finally {
 		sqlite.close();
 		rmSync(root, { recursive: true, force: true });
+	}
+});
+
+function setup(repoPath?: string) {
+	const root = mkdtempSync(join(tmpdir(), "anvil-runs-"));
+	const sqlite = new Database(":memory:");
+	const db = drizzle(sqlite, { schema });
+	runMigrations(db, resolve(import.meta.dir, "../../../drizzle"));
+	db.insert(schema.projects)
+		.values({ id: "project", repoPath: repoPath ?? root })
+		.run();
+	const children: ReturnType<typeof trainingProcess>[] = [];
+	const starts: { cwd: string; env: Record<string, string> | undefined }[] = [];
+	const open = (
+		ready?: Promise<unknown>,
+		dependencies?: AnvilRunsDependencies,
+	) =>
+		new AnvilRuns(
+			db as unknown as HostDb,
+			root,
+			(_spec, cwd, _directory, _configuration, env) => {
+				const child = trainingProcess();
+				children.push(child);
+				starts.push({ cwd, env });
+				return child;
+			},
+			ready,
+			{ ...roomyDisk, ...dependencies },
+		);
+	return {
+		root,
+		db,
+		sqlite,
+		children,
+		starts,
+		open,
+		[Symbol.dispose]() {
+			sqlite.close();
+			rmSync(root, { recursive: true, force: true });
+		},
+	};
+}
+
+const spec = (name: string) =>
+	runSpecSchema.parse({ version: 1, name, command: "python3" });
+
+test("starts runs in launch order when they share a timestamp", () => {
+	using host = setup();
+	const now = spyOn(Date, "now").mockReturnValue(1);
+	try {
+		const runs = host.open();
+		const ids = ["d", "c", "b", "a"];
+		for (const id of ids) runs.enqueue("project", spec(id), id);
+		for (const [index, id] of ids.entries()) {
+			expect(runs.find(id)?.status).toBe("running");
+			host.children[index]?.emit("close", 0);
+		}
+	} finally {
+		now.mockRestore();
+	}
+});
+
+test("finishes a run when a detached process keeps its output open", async () => {
+	using host = setup();
+	const runs = host.open();
+	runs.enqueue("project", spec("first"), "first");
+	runs.enqueue("project", spec("second"), "second");
+	host.children[0]?.emit("exit", 0);
+	await Bun.sleep(600);
+	expect(runs.find("first")?.status).toBe("succeeded");
+	expect(runs.find("second")?.status).toBe("running");
+});
+
+test("shutdown records the interruption without waiting for the trainer", async () => {
+	using host = setup();
+	const runs = host.open();
+	runs.enqueue("project", spec("run"), "run");
+	host.children[0]?.stdout.write("epoch 1\n");
+	await runs.stop();
+	expect(host.children[0]?.stdin.writableEnded).toBe(true);
+	expect(runs.find("run")).toMatchObject({
+		status: "interrupted",
+		logTail: "epoch 1\n",
+	});
+});
+
+test("waits for the previous supervisor and the environment after a restart", async () => {
+	using host = setup();
+	const previous = Bun.spawn(["sleep", "30"]);
+	writeFileSync(join(host.root, "supervisor.pid"), String(previous.pid));
+	const row = { projectId: "project", spec: spec("run"), createdAt: 1 };
+	host.db
+		.insert(schema.anvilTrainingRuns)
+		.values([
+			{ ...row, id: "running", status: "running" },
+			{ ...row, id: "canceling", status: "canceling" },
+			{ ...row, id: "queued", status: "queued" },
+		])
+		.run();
+	const environment = Promise.withResolvers<void>();
+	const runs = host.open(environment.promise);
+	expect(runs.find("running")?.status).toBe("interrupted");
+	expect(runs.find("canceling")?.status).toBe("canceled");
+	environment.resolve();
+	await Bun.sleep(150);
+	expect(host.children).toHaveLength(0);
+	previous.kill("SIGKILL");
+	await previous.exited;
+	await Bun.sleep(150);
+	expect(runs.find("queued")?.status).toBe("running");
+});
+
+test("a project removal cancels its unfinished runs and proposals", () => {
+	using host = setup();
+	const runs = host.open();
+	runs.enqueue("project", spec("active"), "active");
+	runs.enqueue("project", spec("queued"), "queued");
+	const proposal = runs.propose("project", undefined, spec("proposed"));
+	runs.cancelProject("project");
+	expect(runs.proposal(proposal.id)?.status).toBe("declined");
+	expect(runs.find("active")?.status).toBe("canceling");
+	expect(runs.find("queued")?.status).toBe("canceled");
+});
+
+test("a missing project folder fails the run with a clear message", () => {
+	using host = setup("/anvil/missing");
+	const run = host.open().enqueue("project", spec("run"));
+	expect(run).toMatchObject({
+		status: "failed",
+		logTail: "The project folder does not exist: /anvil/missing",
+	});
+});
+
+test("an approved proposal starts once and preserves the approved specification", async () => {
+	const root = mkdtempSync(join(tmpdir(), "anvil-proposals-"));
+	const sqlite = new Database(":memory:");
+	try {
+		const db = drizzle(sqlite, { schema });
+		runMigrations(db, resolve(import.meta.dir, "../../../drizzle"));
+		db.insert(schema.projects).values({ id: "project", repoPath: root }).run();
+		const process = trainingProcess();
+		const started: string[] = [];
+		const runs = new AnvilRuns(
+			db as unknown as HostDb,
+			root,
+			(spec) => {
+				started.push(spec.name);
+				return process;
+			},
+			undefined,
+			roomyDisk,
+		);
+		const spec = runSpecSchema.parse({
+			version: 1,
+			name: "Proposed",
+			command: "python3",
+		});
+		const first = runs.propose("project", undefined, spec);
+		expect(runs.find(first.id)).toBeUndefined();
+		const approvedSpec = { ...spec, name: "Approved with edits" };
+		await Promise.all([
+			runs.approve(first.id, approvedSpec),
+			runs.approve(first.id, approvedSpec),
+		]);
+		expect(started).toEqual(["Approved with edits"]);
+		expect(runs.proposal(first.id)?.status).toBe("approved");
+		expect(runs.find(first.id)?.spec).toEqual(approvedSpec);
+		const second = runs.propose("project", undefined, spec);
+		runs.decline(second.id);
+		await runs.approve(second.id);
+		expect(runs.find(second.id)).toBeUndefined();
+		process.emit("close", 0);
+		await runs.stop();
+	} finally {
+		sqlite.close();
+		rmSync(root, { recursive: true, force: true });
+	}
+});
+
+test("lists each run with the results it saved", async () => {
+	using host = setup();
+	const runs = host.open();
+	runs.enqueue("project", spec("scored"), "scored");
+	runs.enqueue("project", spec("silent"), "silent");
+	mkdirSync(join(host.root, "scored"), { recursive: true });
+	writeFileSync(
+		join(host.root, "scored", "metrics.json"),
+		JSON.stringify({ val_loss: 0.5 }),
+	);
+	host.children[0]?.emit("close", 0);
+	const metrics = new Map(
+		(await runs.listWithMetrics()).map((run) => [run.id, run.metrics]),
+	);
+	expect(metrics.get("scored")).toEqual({ val_loss: 0.5 });
+	expect(metrics.get("silent")).toBeNull();
+});
+
+const GIB = 1024 ** 3;
+
+async function until(check: () => boolean) {
+	const deadline = Date.now() + 3000;
+	while (!check() && Date.now() < deadline) await Bun.sleep(5);
+	expect(check()).toBe(true);
+}
+
+test("the queue limit refuses new runs but still answers a repeated launch", () => {
+	using host = setup();
+	const runs = host.open();
+	runs.setLimits({ maxQueuedRuns: 1 });
+	runs.enqueue("project", spec("active"), "active");
+	runs.enqueue("project", spec("queued"), "queued");
+	expect(() => runs.enqueue("project", spec("extra"), "extra")).toThrow(
+		"already holds 1 runs",
+	);
+	expect(runs.enqueue("project", spec("queued"), "queued")?.status).toBe(
+		"queued",
+	);
+});
+
+test("a low disk holds the queue until there is space", () => {
+	using host = setup();
+	let free = GIB;
+	const runs = host.open(undefined, { freeDiskBytes: () => free });
+	expect(runs.enqueue("project", spec("run"), "run")?.status).toBe("queued");
+	expect(runs.queue().blocked).toBe("disk_low");
+	free = 100 * GIB;
+	runs.setLimits({});
+	expect(runs.find("run")?.status).toBe("running");
+	expect(runs.queue().blocked).toBeNull();
+});
+
+test("a diverged run stops, keeps the reason, and wakes its agent", async () => {
+	using host = setup();
+	const agent = {
+		terminalId: "terminal",
+		workspaceId: "workspace",
+		agentId: "claude" as const,
+		startedAt: 1,
+		lastEventAt: 1,
+		lastEventType: "Start",
+	};
+	const woken: unknown[] = [];
+	const runs = host.open(undefined, {
+		watchdogMs: 5,
+		notifyAgent: async (...message) => woken.push(message),
+	});
+	runs.enqueue("project", spec("run"), "run", { notify: agent });
+	writeFileSync(
+		join(host.root, "run", "metrics.jsonl"),
+		'{"step":1,"loss":2.5}\n{"step":2,"loss":NaN}\n{"step":3,"loss":NaN}\n{"step":4,"loss":NaN}\n',
+	);
+	await until(() => runs.find("run")?.status === "canceling");
+	expect(host.children[0]?.stdin.writableEnded).toBe(true);
+	host.children[0]?.emit("close", 0);
+	const run = runs.find("run");
+	expect(run).toMatchObject({ status: "failed", stopReason: "diverged" });
+	expect(run?.logTail).toContain("not a finite number");
+	expect(run).not.toHaveProperty("notify");
+	expect(woken).toEqual([
+		[
+			agent,
+			{ id: "run", name: "run", status: "failed", stopReason: "diverged" },
+		],
+	]);
+});
+
+test("a run that Anvil was stopping stays failed after a restart", () => {
+	using host = setup();
+	host.db
+		.insert(schema.anvilTrainingRuns)
+		.values({
+			id: "run",
+			projectId: "project",
+			spec: spec("run"),
+			status: "canceling",
+			stopReason: "time_limit",
+			createdAt: 1,
+		})
+		.run();
+	expect(host.open().find("run")?.status).toBe("failed");
+});
+
+test("resume continues from the newest complete checkpoint", async () => {
+	using host = setup();
+	const runs = host.open();
+	const id = crypto.randomUUID();
+	runs.enqueue("project", spec("run"), id);
+	const checkpoints = join(host.root, id, "checkpoints");
+	mkdirSync(checkpoints);
+	for (const [index, name] of [
+		"step-2.pt",
+		"step-10.pt",
+		"step-20.pt.tmp",
+	].entries()) {
+		writeFileSync(join(checkpoints, name), "");
+		utimesSync(join(checkpoints, name), index, index);
+	}
+	await expect(runs.resume(id)).rejects.toThrow("Wait for the run to end");
+	host.children[0]?.emit("close", 1);
+	const resumed = await runs.resume(id);
+	expect(resumed).toMatchObject({ parentRunId: id, status: "running" });
+	expect(host.starts[1]?.env?.ANVIL_RESUME_FROM).toBe(
+		join(checkpoints, "step-10.pt"),
+	);
+	await expect(runs.resume(id, { checkpoint: "missing" })).rejects.toThrow(
+		"does not exist",
+	);
+});
+
+test("an experiment enforces its budget and decides itself if the goal is met", async () => {
+	using host = setup();
+	const runs = host.open();
+	const { id } = runs.experiments.start("project", undefined, {
+		goal: "Lower the loss",
+		metric: "loss",
+		direction: "min",
+		target: 0.5,
+		maxRuns: 2,
+		maxMinutes: 60,
+	});
+	const options = { experimentId: id };
+	runs.enqueue("project", spec("first"), "first", options);
+	writeFileSync(join(host.root, "first", "metrics.json"), '{"loss":0.9}');
+	host.children[0]?.emit("close", 0);
+	runs.enqueue("project", spec("second"), "second", options);
+	expect(() =>
+		runs.enqueue("project", spec("third"), "third", options),
+	).toThrow("used all of its runs");
+	expect(await runs.experiments.finish(id, "Not there yet")).toMatchObject({
+		status: "finished",
+		conclusion: "Not there yet",
+		budget: { runsLeft: 0 },
+		results: { best: { mean: 0.9 }, targetMet: false },
+	});
+	expect(runs.find("second")?.status).toBe("canceling");
+	expect(() => runs.enqueue("project", spec("late"), "late", options)).toThrow(
+		"has ended",
+	);
+});
+
+test("an exact rerun uses the saved code, and a normal rerun reports the change", async () => {
+	const repo = mkdtempSync(join(tmpdir(), "anvil-repo-"));
+	try {
+		using host = setup(repo);
+		await Bun.$`git init -q && echo old > train.py && echo old > data.txt`
+			.cwd(repo)
+			.quiet();
+		const runs = host.open();
+		const shell = runSpecSchema.parse({
+			version: 1,
+			name: "run",
+			command: "./train.sh",
+			seed: 1,
+			data: ["data.txt"],
+		});
+		const first = await runs.launch("project", undefined, shell);
+		if (!first) throw new Error("Could not launch the run");
+		await until(() => runs.find(first.id)?.provenance?.data !== undefined);
+		host.children[0]?.emit("close", 0);
+		writeFileSync(join(repo, "train.py"), "new\n");
+		writeFileSync(join(repo, "data.txt"), "new\n");
+		const normal = await runs.rerun(first.id, { seed: 2 });
+		expect(normal.differences).toMatchObject({
+			code: true,
+			data: ["data.txt"],
+		});
+		expect(normal.run?.spec.seed).toBe(2);
+		expect(host.starts[1]?.cwd).toBe(repo);
+		host.children[1]?.emit("close", 0);
+		const exact = await runs.rerun(first.id, { exact: true });
+		expect(exact.run?.parentRunId).toBe(first.id);
+		const source = host.starts[2]?.cwd ?? "";
+		expect(readFileSync(join(source, "train.py"), "utf8")).toBe("old\n");
+		expect(host.starts[2]?.env?.ANVIL_PROJECT_DIR).toBe(repo);
+		await runs.stop();
+	} finally {
+		rmSync(repo, { recursive: true, force: true });
+	}
+});
+
+const twoGpus = async () => [
+	{ index: 0, uuid: "GPU-a", name: "First" },
+	{ index: 1, uuid: "GPU-b", name: "Second" },
+];
+
+test("GPU runs share the machine, even between two hosts, and wait for a free GPU", async () => {
+	using first = setup();
+	using second = setup();
+	const gpus: AnvilRunsDependencies = {
+		discoverGpus: twoGpus,
+		reserveGpus: (spec, inventory) =>
+			reserveGpus(spec, inventory, join(first.root, "leases")),
+	};
+	const [a, b] = [first.open(undefined, gpus), second.open(undefined, gpus)];
+	const oneGpu = { ...spec("gpu"), gpuCount: 1 };
+	a.enqueue("project", spec("cpu"), "cpu");
+	a.enqueue("project", oneGpu, "gpu");
+	expect(a.find("cpu")?.status).toBe("running");
+	await until(() => a.find("gpu")?.status === "running");
+	b.enqueue("project", oneGpu, "gpu");
+	await until(() => b.find("gpu")?.status === "running");
+	expect(a.find("gpu")?.assignedGpuIds).toEqual([0]);
+	expect(b.find("gpu")?.assignedGpuIds).toEqual([1]);
+	expect(first.starts[0]?.env?.CUDA_VISIBLE_DEVICES).toBe("");
+	expect(first.starts[1]?.env?.CUDA_VISIBLE_DEVICES).toBe("GPU-a");
+
+	b.enqueue("project", { ...spec("fixed"), gpuIds: [1] }, "fixed");
+	await Bun.sleep(50);
+	expect(b.find("fixed")?.status).toBe("queued");
+	second.children[0]?.emit("close", 0);
+	await until(() => {
+		b.setLimits({});
+		return b.find("fixed")?.status === "running";
+	});
+	await Promise.all([a.stop(), b.stop()]);
+	expect(a.find("cpu")?.status).toBe("interrupted");
+	expect(a.find("gpu")?.status).toBe("interrupted");
+});
+
+test("a GPU run fails with a clear message when the machine has no such GPU", async () => {
+	using host = setup();
+	const runs = host.open(undefined, { discoverGpus: twoGpus });
+	runs.enqueue("project", { ...spec("run"), gpuCount: 3 }, "run");
+	await until(() => runs.find("run")?.status === "failed");
+	expect(runs.find("run")?.logTail).toContain("GPUs are unavailable");
+	expect(host.children).toHaveLength(0);
+});
+
+test("a run whose GPU reservation is lost stops and fails", async () => {
+	using host = setup();
+	const lost = new AbortController();
+	const release = mock(async () => {});
+	const runs = host.open(undefined, {
+		discoverGpus: twoGpus,
+		reserveGpus: async () => ({
+			devices: await twoGpus(),
+			compromised: lost.signal,
+			release,
+		}),
+	});
+	runs.enqueue("project", { ...spec("run"), gpuCount: 2 }, "run");
+	await until(() => runs.find("run")?.status === "running");
+	lost.abort();
+	expect(runs.find("run")?.status).toBe("canceling");
+	host.children[0]?.emit("close", 0);
+	expect(runs.find("run")?.status).toBe("failed");
+	expect(release).toHaveBeenCalledTimes(1);
+});
+
+test("overlapping runs of one experiment share its time budget", async () => {
+	using host = setup();
+	const runs = host.open(undefined, {
+		watchdogMs: 5,
+		discoverGpus: twoGpus,
+		reserveGpus: (spec, inventory) =>
+			reserveGpus(spec, inventory, join(host.root, "leases")),
+	});
+	const { id: experimentId } = runs.experiments.start("project", undefined, {
+		goal: "Lower the loss",
+		metric: "loss",
+		direction: "min",
+		maxRuns: 5,
+		maxMinutes: 1,
+	});
+	for (const id of ["one", "two"])
+		runs.enqueue("project", { ...spec(id), gpuCount: 1 }, id, { experimentId });
+	await until(() => runs.find("two")?.status === "running");
+	host.db
+		.insert(schema.anvilTrainingRuns)
+		.values({
+			id: "earlier",
+			projectId: "project",
+			spec: spec("earlier"),
+			status: "succeeded",
+			createdAt: 1,
+			startedAt: 1,
+			activeMs: 60_000,
+			experimentId,
+		})
+		.run();
+	await until(() => runs.find("one")?.stopReason === "budget");
+	await until(() => runs.find("two")?.stopReason === "budget");
+});
+
+test("a run waits only for the disk space that it needs, and says so", () => {
+	using host = setup();
+	const runs = host.open(undefined, { freeDiskBytes: () => 2 * 1024 ** 3 });
+	runs.enqueue("project", spec("large"), "large");
+	runs.enqueue(
+		"project",
+		{ ...spec("small"), limits: { minFreeDiskGiB: 1 } },
+		"small",
+	);
+	expect(runs.find("small")?.status).toBe("running");
+	expect(runs.queue().waiting).toEqual([
+		{ id: "large", reason: "disk", neededBytes: 10 * 1024 ** 3 },
+	]);
+	runs.enqueue(
+		"project",
+		{ ...spec("own limit"), limits: { minFreeDiskGiB: 5 } },
+		"own-limit",
+	);
+	runs.setLimits({ minFreeDiskGiB: 1 });
+	expect(runs.queue().waiting).toEqual([
+		{ id: "large", reason: "run", neededBytes: null },
+		{ id: "own-limit", reason: "run", neededBytes: null },
+	]);
+});
+
+test("a launch that asks for a missing GPU is refused at once", async () => {
+	using host = setup();
+	const runs = host.open(undefined, { discoverGpus: async () => [] });
+	await expect(
+		runs.launch("project", undefined, { ...spec("gpu"), gpuCount: 1 }),
+	).rejects.toThrow("no NVIDIA GPU");
+	expect(runs.list()).toHaveLength(0);
+});
+
+test("keeps the checkpoints and history that Trainer saved in the project", async () => {
+	const repo = mkdtempSync(join(tmpdir(), "anvil-trainer-"));
+	try {
+		using host = setup(repo);
+		const runs = host.open();
+		const id = runs.enqueue("project", spec("trainer"))?.id ?? "";
+		const folder = join(repo, "out", "checkpoint-2");
+		mkdirSync(folder, { recursive: true });
+		writeFileSync(join(folder, "config.json"), "{}");
+		writeFileSync(join(folder, "model.safetensors"), "weights");
+		writeFileSync(
+			join(folder, "trainer_state.json"),
+			JSON.stringify({
+				global_step: 2,
+				log_history: [
+					{ step: 1, epoch: 0.5, loss: 2 },
+					{ step: 2, epoch: 1, eval_loss: 1.5, eval_runtime: 3 },
+				],
+			}),
+		);
+		host.children[0]?.emit("close", 0);
+		await until(() => runs.find(id)?.status === "succeeded");
+		rmSync(join(repo, "out"), { recursive: true });
+		const { samples, checkpoints } = await runs.progress(id);
+		expect(samples).toEqual([
+			{ step: 1, values: { loss: 2 } },
+			{ step: 2, values: { eval_loss: 1.5 } },
+		]);
+		expect(checkpoints).toMatchObject([
+			{ name: "out-checkpoint-2", format: "model" },
+		]);
+		expect(await runs.listWithMetrics()).toMatchObject([
+			{ metrics: { loss: 2, eval_loss: 1.5 } },
+		]);
+
+		await runs.remove(id);
+		expect(runs.find(id)).toBeUndefined();
+		expect((await runs.progress(id)).checkpoints).toEqual([]);
+	} finally {
+		rmSync(repo, { recursive: true, force: true });
 	}
 });

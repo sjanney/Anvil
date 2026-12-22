@@ -10,6 +10,8 @@ env:
 
 jobs:
   deploy-database:
+    # ANVIL: Paradev only
+    if: github.repository == 'paradevai/paradev'
     name: Deploy Database Migrations
     runs-on: ubuntu-latest
     timeout-minutes: 20
@@ -66,6 +68,8 @@ jobs:
         run: bun run src/verify-migrations-applied.ts
 
   deploy-api:
+    # ANVIL: Paradev only
+    if: github.repository == 'paradevai/paradev'
     name: Deploy API to Vercel
     runs-on: blacksmith-4vcpu-ubuntu-2404
     timeout-minutes: 10
@@ -320,6 +324,8 @@ jobs:
             --env GH_APP_SLUG=$GH_APP_SLUG
 
   deploy-web:
+    # ANVIL: Paradev only
+    if: github.repository == 'paradevai/paradev'
     name: Deploy Web to Vercel
     runs-on: blacksmith-4vcpu-ubuntu-2404
     timeout-minutes: 10
@@ -434,6 +440,8 @@ jobs:
             --env SERVER_ANTHROPIC_API_KEY=$SERVER_ANTHROPIC_API_KEY
 
   deploy-paradev:
+    # ANVIL: Paradev only
+    if: github.repository == 'paradevai/paradev'
     name: Deploy Paradev
     needs: deploy-database
     uses: ./.github/workflows/deploy-paradev-staging.yml
@@ -442,6 +450,8 @@ jobs:
     secrets: inherit
 
   deploy-agents:
+    # ANVIL: Paradev only
+    if: github.repository == 'paradevai/paradev'
     name: Deploy Agents Web to Vercel
     runs-on: blacksmith-4vcpu-ubuntu-2404
     timeout-minutes: 15
@@ -504,6 +514,8 @@ jobs:
           vercel deploy --prod --prebuilt --archive=tgz --token=$VERCEL_TOKEN
 
   deploy-marketing:
+    # ANVIL: Paradev only
+    if: github.repository == 'paradevai/paradev'
     name: Deploy Marketing to Vercel
     runs-on: blacksmith-4vcpu-ubuntu-2404
     timeout-minutes: 10
@@ -605,7 +617,8 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 5
     needs: deploy-marketing
-    if: github.ref == 'refs/heads/main'
+    # ANVIL: Paradev only
+    if: github.repository == 'paradevai/paradev' && (github.ref == 'refs/heads/main')
     continue-on-error: true
     # One at a time: each run submits what changed since the state the last
     # one saved.
@@ -655,6 +668,8 @@ jobs:
   # socket of every connected host at once. Only deploy when the push touches
   # something the relay bundle is built from.
   relay-changes:
+    # ANVIL: Paradev only
+    if: github.repository == 'paradevai/paradev'
     name: Detect Relay Changes
     runs-on: ubuntu-latest
     timeout-minutes: 10
@@ -688,11 +703,14 @@ jobs:
     environment: production
     needs: relay-changes
     # Fail open: a broken detector must not leave a stale relay in production.
+    # ANVIL: Paradev only
     if: >-
+      github.repository == 'paradevai/paradev' && (
       !cancelled() && (
         github.event_name == 'workflow_dispatch'
         || needs.relay-changes.result != 'success'
         || needs.relay-changes.outputs.relay == 'true'
+      )
       )
 
     steps:
@@ -722,6 +740,8 @@ jobs:
         run: bunx wrangler deploy
 
   agent-worker-changes:
+    # ANVIL: Paradev only
+    if: github.repository == 'paradevai/paradev'
     name: Detect Agent Worker Changes
     runs-on: ubuntu-latest
     timeout-minutes: 10
@@ -753,11 +773,14 @@ jobs:
     permissions:
       contents: read
     needs: [agent-worker-changes, deploy-api]
+    # ANVIL: Paradev only
     if: >-
+      github.repository == 'paradevai/paradev' && (
       !cancelled() && needs.deploy-api.result == 'success' && (
         github.event_name == 'workflow_dispatch'
         || needs.agent-worker-changes.result != 'success'
         || needs.agent-worker-changes.outputs.worker == 'true'
+      )
       )
 
     steps:
@@ -811,6 +834,8 @@ jobs:
           bunx wrangler deploy --secrets-file "$secrets"
 
   realtime-changes:
+    # ANVIL: Paradev only
+    if: github.repository == 'paradevai/paradev'
     name: Detect Realtime Changes
     runs-on: ubuntu-latest
     timeout-minutes: 10
@@ -851,11 +876,14 @@ jobs:
     timeout-minutes: 10
     environment: production
     needs: realtime-changes
+    # ANVIL: Paradev only
     if: >-
+      github.repository == 'paradevai/paradev' && (
       !cancelled() && (
         github.event_name == 'workflow_dispatch'
         || needs.realtime-changes.result != 'success'
         || needs.realtime-changes.outputs.realtime == 'true'
+      )
       )
 
     steps:
@@ -892,10 +920,13 @@ jobs:
     timeout-minutes: 10
     environment: production
     needs: deploy-realtime
+    # ANVIL: Paradev only
     if: >-
+      github.repository == 'paradevai/paradev' && (
       !cancelled() && (
         needs.deploy-realtime.result == 'success'
         || needs.deploy-realtime.result == 'skipped'
+      )
       )
 
     steps:
@@ -925,6 +956,8 @@ jobs:
         run: bunx wrangler deploy
 
   deploy-sandbox-gate:
+    # ANVIL: Paradev only
+    if: github.repository == 'paradevai/paradev'
     name: Deploy Gate Worker to Cloudflare
     runs-on: ubuntu-latest
     timeout-minutes: 10
@@ -957,6 +990,8 @@ jobs:
         run: bunx wrangler deploy
 
   deploy-log-intake:
+    # ANVIL: Paradev only
+    if: github.repository == 'paradevai/paradev'
     name: Deploy Log Intake Worker to Cloudflare
     runs-on: ubuntu-latest
     timeout-minutes: 10
@@ -1002,6 +1037,8 @@ jobs:
           bunx wrangler deploy --secrets-file "$secrets"
 
   deploy-docs:
+    # ANVIL: Paradev only
+    if: github.repository == 'paradevai/paradev'
     name: Deploy Docs to Vercel
     runs-on: blacksmith-4vcpu-ubuntu-2404
     timeout-minutes: 10

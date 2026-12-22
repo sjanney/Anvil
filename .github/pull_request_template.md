@@ -1,7 +1,7 @@
 <!--
 PR titles become the squash-merge commit subject, so use conventional commit format:
-  feat(desktop): add copy-logs button to failed CI checks
-  fix(web): guard against missing PR in workspace header
+  feat(anvil): show the seed of a run
+  fix(anvil): keep the newest checkpoint
 -->
 
 ## What & why
@@ -21,4 +21,4 @@ via CDP" in CONTRIBUTING.md for how to capture them from the dev app.
 - [ ] PR title follows conventional commits (`type(scope): subject`)
 - [ ] `bun run lint` and `bun run typecheck` pass (CI fails on lint warnings too)
 - [ ] "Allow edits from maintainers" is checked on fork PRs
-- [ ] I have signed the [CLA](https://github.com/paradevai/paradev/blob/main/CLA.md) (the bot asks on your first PR)
+- [ ] Edits to files that come from Paradev are small and marked with `ANVIL:`

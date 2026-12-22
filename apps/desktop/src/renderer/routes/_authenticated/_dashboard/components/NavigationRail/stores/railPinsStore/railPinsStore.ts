@@ -3,15 +3,19 @@ import { persist } from "zustand/middleware";
 
 export const RAIL_PINS_STORAGE_KEY = "rail-pins";
 
+// ANVIL: training first; code review destinations live in the More menu
 export const DEFAULT_RAIL_PINS = {
-	workspaces: true,
 	training: true,
+	models: true,
+	test: true,
+	compute: true,
+	workspaces: false,
+	automations: false,
 	chat: false,
-	pages: true,
-	plugins: true,
-	automations: true,
-	tasks: true,
-	pullRequests: true,
+	pages: false,
+	plugins: false,
+	tasks: false,
+	pullRequests: false,
 } as const satisfies Record<string, boolean>;
 
 export type RailDestinationId = keyof typeof DEFAULT_RAIL_PINS;

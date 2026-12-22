@@ -60,9 +60,7 @@ describe("link preview fetch", () => {
 			image: null,
 		});
 		expect(sent[0]?.redirect).toBe("manual");
-		expect(new Headers(sent[0]?.headers).get("user-agent")).toContain(
-			"Paradev",
-		);
+		expect(new Headers(sent[0]?.headers).get("user-agent")).toContain("Anvil");
 	});
 
 	it("falls back to /favicon.ico and trusts the bytes over the declared type", async () => {

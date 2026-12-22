@@ -15,12 +15,53 @@ export interface SamplePrompt {
  * below decide what appears and in what order.
  */
 const SAMPLE_PROMPTS: Record<string, SamplePrompt> = {
+	// ANVIL: training prompts; the Paradev coding prompts below are unused.
+	"check-training-setup": {
+		id: "check-training-setup",
+		label: msg({
+			message: "Check this machine for training",
+		}),
+		prompt:
+			"Check whether this machine is ready to train models: Python version, PyTorch, CUDA or Apple MPS, GPU model and free memory, and free disk space. Report what is missing and how to fix it. Then launch a tiny smoke run with `anvil run launch` and report its result.",
+	},
+	"explain-training-code": {
+		id: "explain-training-code",
+		label: msg({
+			message: "Explain how training works in this repository",
+		}),
+		prompt:
+			"Explain how training works in this repository: the entry points, where the data comes from, the model and its configuration, where checkpoints and metrics go, and how to start a run. Keep it practical and point me to the files to read first.",
+	},
+	"fine-tune-lora": {
+		id: "fine-tune-lora",
+		label: msg({
+			message: "Fine-tune a small model with LoRA",
+		}),
+		prompt:
+			"Help me fine-tune a small open model with LoRA in this repository. Ask me for the base model and my dataset, check my GPU memory, write the training script, and choose settings that fit. Write metrics.json and checkpoints to $ANVIL_RUN_DIR. Launch it with `anvil run launch`, follow it with `anvil run get` and `anvil run logs`, and tell me how it goes.",
+	},
+	"debug-last-run": {
+		id: "debug-last-run",
+		label: msg({
+			message: "Find out why my last run failed",
+		}),
+		prompt:
+			"Find my most recent failed training run with `anvil run list`, read its output with `anvil run logs`, and find the cause. Explain it, fix it, and launch the run again with `anvil run launch`.",
+	},
+	"sweep-learning-rate": {
+		id: "sweep-learning-rate",
+		label: msg({
+			message: "Try a few learning rates and compare",
+		}),
+		prompt:
+			"Take the training script in this repository and run a small learning-rate sweep: three to five values, short runs, launched with `anvil run launch`. Compare the final metrics, tell me which value is best and why, and suggest the next experiment.",
+	},
 	"set-up-project": {
 		id: "set-up-project",
 		label: msg({
 			message: "Set up this project for Paradev",
 		}),
-		prompt: `Set up this repository to work well with Paradev workspaces. Read ${CANONICAL_URLS.DOCS}/setup-teardown-scripts and create a .paradev/config.json (if .superset/ already has a config.json or config.toml and .paradev/ has neither, edit that config and keep its scripts in .superset/ instead) with: setup commands that install dependencies and copy untracked files (like .env) from "$SUPERSET_ROOT_PATH" into new workspaces, teardown commands that stop anything setup starts, and a run command that launches the dev server. If parallel workspaces would collide on dev-server ports, make the scripts pick a free port per workspace (see ${CANONICAL_URLS.DOCS}/ports). When you're done, summarize what you configured and how to use it.`,
+		prompt: `Set up this repository to work well with Anvil workspaces. Read ${CANONICAL_URLS.DOCS}/setup-teardown-scripts and create a .paradev/config.json (if .superset/ already has a config.json or config.toml and .paradev/ has neither, edit that config and keep its scripts in .superset/ instead) with: setup commands that install dependencies and copy untracked files (like .env) from "$SUPERSET_ROOT_PATH" into new workspaces, teardown commands that stop anything setup starts, and a run command that launches the dev server. If parallel workspaces would collide on dev-server ports, make the scripts pick a free port per workspace (see ${CANONICAL_URLS.DOCS}/ports). When you're done, summarize what you configured and how to use it.`,
 	},
 	"explain-repo": {
 		id: "explain-repo",
@@ -67,7 +108,7 @@ const SAMPLE_PROMPTS: Record<string, SamplePrompt> = {
 		label: msg({
 			message: "Get more out of Paradev",
 		}),
-		prompt: `Read ${CANONICAL_URLS.DOCS} and figure out how I should be using Paradev for this specific repository. Cover how to run several workspaces in parallel without them colliding, what belongs in the repository's Paradev config (.paradev/, or .superset/ in older setups), and which agent settings suit this codebase. Be concrete about this repo rather than generic, and end with the two or three changes worth making first.`,
+		prompt: `Read ${CANONICAL_URLS.DOCS} and figure out how I should be using Anvil for this specific repository. Cover how to run several workspaces in parallel without them colliding, what belongs in the repository's Anvil config (.paradev/, or .superset/ in older setups), and which agent settings suit this codebase. Be concrete about this repo rather than generic, and end with the two or three changes worth making first.`,
 	},
 };
 
@@ -84,18 +125,15 @@ const SAMPLE_PROMPTS: Record<string, SamplePrompt> = {
  */
 export const SAMPLE_PROMPT_TIERS = {
 	"first-run": [
-		"set-up-project",
-		"explain-repo",
-		"fix-small-bug",
-		"add-missing-tests",
-		"improve-agent-docs",
+		"check-training-setup",
+		"explain-training-code",
+		"fine-tune-lora",
 	],
 	returning: [
-		"set-up-project",
-		"explain-superset",
-		"improve-agent-docs",
-		"add-missing-tests",
-		"clean-up-todos",
+		"debug-last-run",
+		"sweep-learning-rate",
+		"explain-training-code",
+		"check-training-setup",
 	],
 } satisfies Record<string, string[]>;
 
@@ -112,9 +150,11 @@ export function selectSamplePrompts(
 	tier: SamplePromptTier,
 	needsSetup: boolean,
 	count: number,
+	hasFailedRun: boolean,
 ): SamplePrompt[] {
 	return SAMPLE_PROMPT_TIERS[tier]
 		.filter((id) => id !== "set-up-project" || needsSetup)
+		.filter((id) => id !== "debug-last-run" || hasFailedRun)
 		.slice(0, count)
 		.map((id) => SAMPLE_PROMPTS[id] as SamplePrompt);
 }
@@ -123,29 +163,48 @@ export function selectSamplePrompts(
  * Composer ghost text: one is picked per screen-open so the empty state
  * suggests a concrete next action instead of a static question.
  */
-export const PROMPT_PLACEHOLDERS: MessageDescriptor[] = [
-	msg({
-		message: "What do you want to do?",
-	}),
-	msg({
-		message: "Find a small bug and fix it…",
-	}),
-	msg({
-		message: "Add tests for the riskiest untested code…",
-	}),
-	msg({
-		message: "Explain how this repository works…",
-	}),
-	msg({
-		message: "Track down that flaky test…",
-	}),
-	msg({
-		message: "Upgrade a dependency and fix what breaks…",
-	}),
-	msg({
-		message: "Clean up stale TODOs…",
-	}),
-	msg({
-		message: "Write docs for the part everyone asks about…",
-	}),
+const PROMPT_PLACEHOLDERS: {
+	text: MessageDescriptor;
+	minRuns?: number;
+	needsFailedRun?: true;
+}[] = [
+	{
+		text: msg({
+			message: "What do you want to train?",
+		}),
+	},
+	{
+		text: msg({
+			message: "Fine-tune a small model on my data…",
+		}),
+	},
+	{
+		text: msg({
+			message: "Find out why my last run failed…",
+		}),
+		needsFailedRun: true,
+	},
+	{
+		text: msg({
+			message: "Compare my last two runs…",
+		}),
+		minRuns: 2,
+	},
+	{
+		text: msg({
+			message: "Add an evaluation for my model…",
+		}),
+		minRuns: 1,
+	},
 ];
+
+/** Leaves out the suggestions about runs that do not exist. */
+export function selectPlaceholders(
+	runCount: number,
+	hasFailedRun: boolean,
+): MessageDescriptor[] {
+	return PROMPT_PLACEHOLDERS.filter(
+		({ minRuns = 0, needsFailedRun }) =>
+			runCount >= minRuns && (!needsFailedRun || hasFailedRun),
+	).map(({ text }) => text);
+}

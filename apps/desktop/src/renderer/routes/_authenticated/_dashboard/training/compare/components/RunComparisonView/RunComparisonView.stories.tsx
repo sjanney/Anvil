@@ -1,0 +1,54 @@
+import type { Meta, StoryObj } from "@storybook/react-vite";
+import { expect, fn, within } from "storybook/test";
+import {
+	FAILED_RECORD,
+	LORA_RANK_16_RECORD,
+	LORA_RANK_32_RECORD,
+	NOW,
+	PROJECT_NAMES,
+} from "../../../fixtures";
+import { RunComparisonView } from "./RunComparisonView";
+
+const meta = {
+	component: RunComparisonView,
+	parameters: { layout: "fullscreen" },
+	decorators: [
+		(Story) => (
+			<div className="fixed inset-0 bg-background">
+				<Story />
+			</div>
+		),
+	],
+	args: {
+		runs: [LORA_RANK_16_RECORD, LORA_RANK_32_RECORD],
+		projectNames: PROJECT_NAMES,
+		now: NOW,
+		isAskingAgent: false,
+		onBack: fn(),
+		onOpenRun: fn(),
+		onAskAgent: fn(),
+	},
+} satisfies Meta<typeof RunComparisonView>;
+export default meta;
+
+type Story = StoryObj<typeof meta>;
+
+export const TwoFinishedRuns: Story = {
+	play: async ({ canvasElement }) => {
+		const canvas = within(canvasElement);
+		const lossRow = canvas.getByRole("rowheader", { name: "Eval loss" })
+			.parentElement as HTMLElement;
+		await expect(
+			within(lossRow).getByRole("img", { name: "Best" }),
+		).toBeVisible();
+		await expect(within(lossRow).getByText("1.121")).toBeVisible();
+		await expect(canvas.getByText(/has the best result/)).toBeVisible();
+		await expect(
+			canvas.getByRole("rowheader", { name: "--rank" }),
+		).toBeVisible();
+	},
+};
+
+export const WithFailedRun: Story = {
+	args: { runs: [LORA_RANK_16_RECORD, LORA_RANK_32_RECORD, FAILED_RECORD] },
+};

@@ -1,5 +1,5 @@
 import { Trans, useLingui } from "@lingui/react/macro";
-import { acpStartModes } from "@superset/chat/core";
+import { acpHarnessForPreset, acpStartModes } from "@superset/chat/core";
 import { ComposerDropZone } from "@superset/chat-ui/ComposerDropZone";
 import { draftText } from "@superset/chat-ui/PromptInput";
 import { errorMessage } from "@superset/i18n/errors";
@@ -22,7 +22,7 @@ import { AnimatePresence, motion } from "framer-motion";
 import { HistoryIcon, Settings2Icon } from "lucide-react";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { LuGitPullRequest } from "react-icons/lu";
-import { GitHubStarPill } from "renderer/components/GitHubStarPill";
+import { AnvilMark } from "renderer/components/AnvilMark";
 import { GATED_FEATURES, paywall } from "renderer/components/Paywall";
 import { env } from "renderer/env.renderer";
 import { useHostProjects } from "renderer/hooks/host-projects/useHostProjects";
@@ -33,7 +33,6 @@ import { useActiveOrganizationId } from "renderer/hooks/useActiveOrganizationId"
 import { useAgentChoices } from "renderer/hooks/useAgentChoices";
 import { useAgentLaunchPreferences } from "renderer/hooks/useAgentLaunchPreferences";
 import { useCloudAgentChoices } from "renderer/hooks/useCloudAgentChoices";
-import { useNewWorkspacePage } from "renderer/hooks/useNewWorkspacePage";
 import { useParadevShell } from "renderer/hooks/useParadevShell";
 import { usePresetChoice } from "renderer/hooks/usePresetChoice";
 import { useRelayUrl } from "renderer/hooks/useRelayUrl";
@@ -43,6 +42,9 @@ import { authClient } from "renderer/lib/auth-client";
 import { cloudTrpc } from "renderer/lib/cloud-trpc";
 import { showHostServiceUnavailableToast } from "renderer/lib/host-service-unavailable";
 import { PageHeader } from "renderer/routes/_authenticated/_dashboard/components/PageHeader";
+import { RecentRunLinks } from "renderer/routes/_authenticated/_dashboard/components/RecentRunLinks";
+import { TrainingTemplates } from "renderer/routes/_authenticated/_dashboard/components/TrainingTemplates";
+import { useTrainingRuns } from "renderer/routes/_authenticated/_dashboard/training/hooks/useTrainingRuns";
 import { AgentComposer } from "renderer/routes/_authenticated/components/AgentComposer";
 import {
 	type AgentSwitcher,
@@ -96,8 +98,9 @@ import {
 } from "../DashboardNewWorkspaceForm/PromptGroup/types";
 import { CloudSetupHint } from "./components/CloudSetupHint";
 import { SamplePrompts } from "./components/SamplePrompts";
-import { PROMPT_PLACEHOLDERS } from "./components/SamplePrompts/constants";
-import { SupersetIcon } from "./components/SupersetIcon";
+import { selectPlaceholders } from "./components/SamplePrompts/constants";
+import { TrainingBaseModelPicker } from "./components/TrainingBaseModelPicker";
+import { TrainingSetup } from "./components/TrainingSetup";
 import { useBaseBranchReset } from "./hooks/useBaseBranchReset";
 import { useConsumeHostIntent } from "./hooks/useConsumeHostIntent";
 import { useCreateProjectEnvironment } from "./hooks/useCreateProjectEnvironment";
@@ -150,7 +153,6 @@ export function NewWorkspaceScreen({
 }: NewWorkspaceScreenProps) {
 	const { t } = useLingui();
 	const isParadevShell = useParadevShell();
-	const isNewPage = useNewWorkspacePage();
 	const navigate = useNavigate();
 	const [promptSeed, setPromptSeed] = useState(0);
 	const {
@@ -367,12 +369,12 @@ export function NewWorkspaceScreen({
 		}
 		wasOpenRef.current = isOpen;
 	}, [isOpen]);
+	const { runs: trainingRuns } = useTrainingRuns();
+	const hasFailedRun = trainingRuns.some(({ status }) => status === "failed");
 	// biome-ignore lint/correctness/useExhaustiveDependencies: re-roll per draft reset and per open
 	const promptPlaceholder = useMemo(() => {
-		const descriptor =
-			PROMPT_PLACEHOLDERS[
-				Math.floor(Math.random() * PROMPT_PLACEHOLDERS.length)
-			];
+		const choices = selectPlaceholders(trainingRuns.length, hasFailedRun);
+		const descriptor = choices[Math.floor(Math.random() * choices.length)];
 		return descriptor
 			? t(descriptor)
 			: t({
@@ -595,6 +597,7 @@ export function NewWorkspaceScreen({
 			launchHostUrl,
 			projectId,
 			SAMPLE_PROMPT_COUNT,
+			hasFailedRun,
 		);
 
 	const handleDismissSamplePrompts = useCallback(() => {
@@ -656,9 +659,11 @@ export function NewWorkspaceScreen({
 	const modeSupport = selectedPresetId
 		? getAgentModeSupport(selectedPresetId)
 		: undefined;
-	const startModes = acpChatEnabled
-		? acpStartModes(selectedPresetId)
-		: undefined;
+	const startModes =
+		(preSelectedSession && acpHarnessForPreset(selectedPresetId)) ||
+		acpChatEnabled
+			? acpStartModes(selectedPresetId)
+			: undefined;
 	const pickerModes = useMemo(
 		() =>
 			startModes?.modes ??
@@ -804,6 +809,7 @@ export function NewWorkspaceScreen({
 		hostUrl: uploadTarget,
 	});
 	const promptContext = useNewWorkspacePromptContext({
+		trainingBaseModel: draft.trainingBaseModel,
 		projectId,
 		hostId,
 		linkedPR,
@@ -987,7 +993,11 @@ export function NewWorkspaceScreen({
 	const isStarting = isCreating || isCreatingProjectEnvironment;
 	const handleSubmit = useCallback(
 		({ fromOnboarding = firstTaskFromOnboarding && isCloudHost } = {}) => {
-			if (isStarting) return;
+			if (
+				isStarting ||
+				(preSelectedSession && isPromptEmpty && !draft.promptAttachments.length)
+			)
+				return;
 			if (needsSetup) {
 				handleGoToSetup();
 				return;
@@ -1036,7 +1046,10 @@ export function NewWorkspaceScreen({
 				});
 				return;
 			}
-			void createWorkspace({ fromOnboarding }).then((started) => {
+			void createWorkspace({
+				fromOnboarding,
+				preferChat: preSelectedSession,
+			}).then((started) => {
 				if (started && fromOnboarding) dropFirstTask();
 			});
 		},
@@ -1048,6 +1061,9 @@ export function NewWorkspaceScreen({
 			onboarding.isWaiting,
 			heldSend,
 			draft.promptDraft,
+			draft.promptAttachments.length,
+			isPromptEmpty,
+			preSelectedSession,
 			isCloudTargetLoading,
 			createWorkspace,
 			isStarting,
@@ -1349,77 +1365,93 @@ export function NewWorkspaceScreen({
 		</Button>
 	);
 
-	if (isNewPage) {
-		return (
-			<ComposerDropZone
-				data-theme-surface="new-workspace"
-				className="absolute inset-0 z-40 flex flex-col overflow-y-auto bg-background"
-			>
-				{onboardingModal}
-				{isParadevShell ? (
-					<div className="absolute top-2 right-2 z-10 flex items-center gap-0.5">
-						{headerActions}
-					</div>
-				) : (
-					<PageHeader
-						className="sticky top-0 z-10 w-full bg-background"
-						end={
-							<div className="flex items-center gap-0.5">{headerActions}</div>
-						}
-					/>
-				)}
-				<div className="flex flex-1 flex-col items-center justify-center px-6 py-10">
-					<h1 className="sr-only">
-						<Trans>What should we build next?</Trans>
-					</h1>
-					<GitHubStarPill
-						surface="new_workspace"
-						className="mb-6"
-						reserveSpace
-					/>
-					<div className="relative flex w-full max-w-[592px] flex-col gap-2.5">
-						{/* Out of flow, below the block: the composer is centred on
-						the screen and must not move when the suggestions go. */}
-						<div className="absolute inset-x-0 top-full mt-3 flex flex-col items-start gap-2">
-							{cloudSetupHint}
-							{setUpEnvironmentButton}
-							<AnimatePresence initial={false}>
-								{isPromptEmpty &&
-									!samplePromptsPending &&
-									!samplePromptsDismissed && (
-										<motion.div
-											key="sample-prompts"
-											initial={{ opacity: 0, y: 12 }}
-											animate={{ opacity: 1, y: 0 }}
-											exit={{ opacity: 0, transition: { duration: 0 } }}
-											transition={{
-												type: "tween",
-												duration: 0.15,
-												ease: "easeOut",
-											}}
-											className="w-full"
-										>
-											{samplePromptsList}
-										</motion.div>
-									)}
-							</AnimatePresence>
+	// ── Render ───────────────────────────────────────────────────────
+	return (
+		<ComposerDropZone
+			data-theme-surface="new-workspace"
+			className="absolute inset-0 z-40 flex flex-col items-center overflow-hidden bg-background"
+		>
+			{onboardingModal}
+			{isParadevShell ? (
+				<div className="absolute top-2 right-2 z-10 flex items-center gap-0.5">
+					{headerActions}
+				</div>
+			) : (
+				<PageHeader
+					className="sticky top-0 z-10 w-full bg-background"
+					end={<div className="flex items-center gap-0.5">{headerActions}</div>}
+				/>
+			)}
+			<div className="@container flex min-h-0 w-full flex-1 flex-col">
+				<div className="flex min-h-0 flex-1 flex-col overflow-y-auto">
+					<div className="anvil-page my-auto grid max-w-6xl gap-5 py-8 @min-[720px]:py-12">
+						<div className="min-w-0 space-y-2">
+							<AnvilMark className="mb-4 size-11" />
+							{preSelectedSession ? (
+								<>
+									<h1 className="font-medium text-sm text-muted-foreground">
+										<Trans>New chat</Trans>
+									</h1>
+									<p className="font-medium text-[clamp(1.875rem,4.5cqw,3rem)] leading-tight tracking-tight">
+										<Trans>What do you want to train?</Trans>
+									</p>
+								</>
+							) : (
+								<h1 className="font-medium text-[clamp(1.875rem,4.5cqw,3rem)] leading-tight tracking-tight">
+									<Trans>What do you want to train?</Trans>
+								</h1>
+							)}
 						</div>
-						<div className="flex flex-wrap items-center justify-between gap-x-3 gap-y-1 px-1">
-							<div className="flex min-w-0 flex-1 flex-wrap items-center gap-1.5">
+						{!isCloudHost && (
+							<div className="grid min-w-0 items-start gap-4 @min-[720px]:grid-cols-[minmax(0,3fr)_minmax(15rem,2fr)]">
+								<div className="min-w-0 space-y-4">
+									<TrainingTemplates onSelect={applyPrompt} />
+									{hostId === machineId && <RecentRunLinks />}
+								</div>
+								{hostId === machineId && (
+									<TrainingSetup
+										selectedPresetId={selectedPresetId}
+										onSelect={(preset) => {
+											const agent = agentConfigs.find(
+												(choice) => launchPresetIdOf(choice) === preset,
+											);
+											if (agent) setSelectedAgent(agent.id);
+										}}
+									/>
+								)}
+							</div>
+						)}
+					</div>
+				</div>
+				<div className="z-10 shrink-0 border-border border-t bg-background">
+					<div className="anvil-page max-w-6xl min-w-0 space-y-2 py-3 [--prompt-input-max-height:32vh] [&_.prompt-input-editor]:min-h-12">
+						{cloudSetupHint && (
+							<div className="mb-2 flex">{cloudSetupHint}</div>
+						)}
+						{setUpEnvironmentButton && (
+							<div className="mb-2 flex">{setUpEnvironmentButton}</div>
+						)}
+						<div className="flex flex-wrap items-center justify-between gap-2">
+							<div className="flex min-w-0 flex-wrap items-center gap-1.5">
 								{contextPickers}
+								<TrainingBaseModelPicker
+									model={draft.trainingBaseModel}
+									onChange={(trainingBaseModel) =>
+										updateDraft({ trainingBaseModel })
+									}
+								/>
 							</div>
 							{devicePicker}
 						</div>
 						<AgentComposer
-							layout="inline"
-							allowEmptySubmit
+							allowEmptySubmit={!preSelectedSession}
 							autoFocus
 							draft={{
 								segments: draft.promptDraft,
 								attachments: draft.promptAttachments,
 							}}
 							disabled={needsSetup}
-							key={`${resetKey}-${promptSeed}`}
+							key={`${resetKey}-${promptSeed}-${placeholderRoll}`}
 							onDraftChange={({ segments, attachments }) =>
 								updateDraft({
 									promptDraft: segments,
@@ -1432,15 +1464,10 @@ export function NewWorkspaceScreen({
 							}}
 							mentionProviders={mentionProviders}
 							pending={isStarting}
-							placeholder={t({ message: "Do anything in Paradev" })}
-						/>
-						<div className="flex flex-wrap items-center justify-between gap-x-3 gap-y-1 px-1">
-							<div className="flex min-w-0 flex-1 flex-wrap items-center gap-1.5">
-								{modePicker}
-							</div>
-							<div className="flex shrink-0 items-center gap-1.5">
-								{setupButton}
-								{agentSwitcher && (
+							placeholder={promptPlaceholder}
+							toolbar={modePicker}
+							toolbarEnd={
+								agentSwitcher && (
 									<ModelPicker
 										agentSwitcher={agentSwitcher}
 										configOptions={launchOptions}
@@ -1448,109 +1475,36 @@ export function NewWorkspaceScreen({
 										onSelect={selectLaunchOption}
 										open={modelPickerOpen}
 									/>
-								)}
-							</div>
-						</div>
-					</div>
-				</div>
-			</ComposerDropZone>
-		);
-	}
-
-	// ── Render ───────────────────────────────────────────────────────
-	return (
-		<ComposerDropZone
-			data-theme-surface="new-workspace"
-			className="absolute inset-0 z-40 flex flex-col items-center overflow-y-auto bg-background"
-		>
-			{onboardingModal}
-			<PageHeader
-				className="sticky top-0 z-10 w-full bg-background"
-				end={<div className="flex items-center gap-0.5">{headerActions}</div>}
-			/>
-			<div className="pointer-events-none absolute inset-x-0 top-1/2 flex -translate-y-1/2 flex-col items-center gap-8 [@media(max-height:640px)]:hidden">
-				<SupersetIcon className="h-10 w-auto text-muted-foreground/70" />
-				<h1 className="text-center text-3xl font-medium text-foreground/90">
-					<Trans>What should we build next?</Trans>
-				</h1>
-				<GitHubStarPill
-					surface="new_workspace"
-					className="pointer-events-auto"
-					reserveSpace
-				/>
-			</div>
-			<div className="flex w-full flex-1 flex-col items-center justify-end px-6 pb-8">
-				{/* On short windows the editor stops before the centred heading. */}
-				<div className="relative flex w-full max-w-[592px] flex-col [--prompt-input-max-height:max(4.5rem,calc(50vh-16rem))]">
-					<AnimatePresence initial={false}>
-						{isPromptEmpty &&
-							!samplePromptsPending &&
-							!samplePromptsDismissed && (
-								<motion.div
-									key="sample-prompts"
-									initial={{ opacity: 0, y: 12 }}
-									animate={{ opacity: 1, y: 0 }}
-									exit={{ opacity: 0, transition: { duration: 0 } }}
-									transition={{
-										type: "tween",
-										duration: 0.15,
-										ease: "easeOut",
-									}}
-									// In flow, not absolute: the heading above is the flex-1
-									// spacer, so it absorbs this block's height and the composer
-									// stays put. Positioning it out of flow let tall suggestion
-									// sets overlap the heading instead.
-									className="mb-1"
-								>
-									{samplePromptsList}
-								</motion.div>
-							)}
-					</AnimatePresence>
-					{cloudSetupHint && <div className="mb-2 flex">{cloudSetupHint}</div>}
-					{setUpEnvironmentButton && (
-						<div className="mb-2 flex">{setUpEnvironmentButton}</div>
-					)}
-					<AgentComposer
-						allowEmptySubmit
-						autoFocus
-						draft={{
-							segments: draft.promptDraft,
-							attachments: draft.promptAttachments,
-						}}
-						disabled={needsSetup}
-						key={`${resetKey}-${promptSeed}-${placeholderRoll}`}
-						onDraftChange={({ segments, attachments }) =>
-							updateDraft({
-								promptDraft: segments,
-								promptAttachments: attachments,
-							})
-						}
-						onSubmit={() => {
-							handleSubmit();
-							return false;
-						}}
-						mentionProviders={mentionProviders}
-						pending={isStarting}
-						placeholder={promptPlaceholder}
-						toolbar={modePicker}
-						toolbarEnd={
-							agentSwitcher && (
-								<ModelPicker
-									agentSwitcher={agentSwitcher}
-									configOptions={launchOptions}
-									onOpenChange={setModelPickerOpen}
-									onSelect={selectLaunchOption}
-									open={modelPickerOpen}
-								/>
-							)
-						}
-					/>
-					<div className="mt-2 flex items-center justify-between gap-2">
-						<div className="flex min-w-0 flex-1 items-center gap-2">
-							{devicePicker}
-							{contextPickers}
-						</div>
+								)
+							}
+						/>
 						{setupButton}
+						<AnimatePresence initial={false}>
+							{!preSelectedSession &&
+								hasRealWorkspace &&
+								isPromptEmpty &&
+								!samplePromptsPending &&
+								!samplePromptsDismissed && (
+									<motion.div
+										key="sample-prompts"
+										initial={{ opacity: 0, y: 12 }}
+										animate={{ opacity: 1, y: 0 }}
+										exit={{ opacity: 0, transition: { duration: 0 } }}
+										transition={{
+											type: "tween",
+											duration: 0.15,
+											ease: "easeOut",
+										}}
+										// In flow, not absolute: the heading above is the flex-1
+										// spacer, so it absorbs this block's height and the composer
+										// stays put. Positioning it out of flow let tall suggestion
+										// sets overlap the heading instead.
+										className="mb-1"
+									>
+										{samplePromptsList}
+									</motion.div>
+								)}
+						</AnimatePresence>
 					</div>
 				</div>
 			</div>

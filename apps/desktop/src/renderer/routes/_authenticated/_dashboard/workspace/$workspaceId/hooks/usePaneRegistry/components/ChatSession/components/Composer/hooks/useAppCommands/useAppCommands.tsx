@@ -81,7 +81,7 @@ export function useAppCommands({
 	runTyped: (text: string, withAttachments: boolean) => TypedCommandOutcome;
 } {
 	const { t, i18n } = useLingui();
-	const { workspace } = useWorkspace();
+	const { workspace, hostUrl } = useWorkspace();
 	const { create: createAutomation } = useCreateAutomation();
 	const projectId = workspace.projectId;
 
@@ -169,26 +169,36 @@ export function useAppCommands({
 			...(onOpenHistory ? { openHistory: leaveComposer(onOpenHistory) } : {}),
 			...(onOpenFind ? { openFind: leaveComposer(onOpenFind) } : {}),
 			...(openStatus ? { openStatus: leaveComposer(openStatus) } : {}),
-			createAutomation: (prompt: string) => {
-				void createAutomation({
-					prompt,
-					...(presetId ? { agent: presetId } : {}),
-					projectId,
-				}).then((created) => {
-					if (created) return;
-					restoreCommand(inputRef, `/automation ${prompt}`.trim(), (restore) =>
-						toast(
-							t({
-								message: "Add the /automation prompt back to your message?",
-							}),
-							{
-								action: { label: t({ message: "Add back" }), onClick: restore },
-								duration: 15_000,
-							},
-						),
-					);
-				});
-			},
+			createAutomation:
+				hostUrl === "demo:"
+					? undefined
+					: (prompt: string) => {
+							void createAutomation({
+								prompt,
+								...(presetId ? { agent: presetId } : {}),
+								projectId,
+							}).then((created) => {
+								if (created) return;
+								restoreCommand(
+									inputRef,
+									`/automation ${prompt}`.trim(),
+									(restore) =>
+										toast(
+											t({
+												message:
+													"Add the /automation prompt back to your message?",
+											}),
+											{
+												action: {
+													label: t({ message: "Add back" }),
+													onClick: restore,
+												},
+												duration: 15_000,
+											},
+										),
+								);
+							});
+						},
 		};
 	}, [
 		availableCommands,
@@ -197,6 +207,7 @@ export function useAppCommands({
 		createAutomation,
 		currentModeId,
 		inputRef,
+		hostUrl,
 		modeBeforePlan,
 		modes,
 		onFork,

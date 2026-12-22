@@ -1,4 +1,4 @@
-import { useNavigate } from "@tanstack/react-router";
+import { useNavigate, useRouterState } from "@tanstack/react-router";
 import { GATED_FEATURES, usePaywall } from "renderer/components/Paywall";
 import { useMatchRoute } from "renderer/hooks/useMatchRoute";
 import { cloudTrpc } from "renderer/lib/cloud-trpc";
@@ -12,9 +12,16 @@ import {
 	useTasksFilterStore,
 } from "renderer/routes/_authenticated/_dashboard/tasks/stores/tasks-filter-state";
 
+const MODELS_PATH = "/training/models";
+const TEST_PATHS = ["/training/playground", "/training/evals"];
+const COMPUTE_PATH = "/training/compute";
+
 /** The rail's destinations. Each list screen reopens with the filters it last showed. */
 export function useDashboardNavigation() {
 	const navigate = useNavigate();
+	const pathname = useRouterState({
+		select: (state) => state.location.pathname.replace(/\/$/, ""),
+	});
 	const matchRoute = useMatchRoute();
 	const { gateFeature, hasAccess } = usePaywall();
 	const cloudUtils = cloudTrpc.useUtils();
@@ -44,8 +51,9 @@ export function useDashboardNavigation() {
 	};
 
 	return {
-		isHomeOpen: !!matchRoute({ to: "/new-workspace" }),
-		openHome: () => navigate({ to: "/new-workspace" }),
+		isHomeOpen: pathname === "/home",
+		isNewChatOpen: pathname === "/new-workspace",
+		openHome: () => navigate({ to: "/home" }),
 
 		isChannelsOpen: isChatSection,
 		openChannels: () => navigate({ to: "/chats" }),
@@ -53,8 +61,22 @@ export function useDashboardNavigation() {
 		isWorkspacesOpen: !!matchRoute({ to: "/workspaces" }),
 		openWorkspaces: () => navigate({ to: "/workspaces" }),
 
-		isTrainingOpen: !!matchRoute({ to: "/training" }),
+		isTrainingOpen:
+			pathname === "/training" ||
+			(pathname.startsWith("/training/") &&
+				pathname !== COMPUTE_PATH &&
+				pathname !== MODELS_PATH &&
+				!TEST_PATHS.includes(pathname)),
 		openTraining: () => navigate({ to: "/training" }),
+
+		isModelsOpen: pathname === MODELS_PATH,
+		openModels: () => navigate({ to: MODELS_PATH }),
+
+		isTestOpen: TEST_PATHS.includes(pathname),
+		openTest: () => navigate({ to: "/training/playground" }),
+
+		isComputeOpen: pathname === COMPUTE_PATH,
+		openCompute: () => navigate({ to: COMPUTE_PATH }),
 
 		isAutomationsOpen: !!matchRoute({ to: "/automations", fuzzy: true }),
 		openAutomations,

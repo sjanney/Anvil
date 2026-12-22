@@ -60,7 +60,11 @@ function geminiHooksSpec(
 ): ManagedJsonHooksSpec<GeminiHookDefinition> {
 	const isManagedCommand = (command: string | undefined) =>
 		command?.includes(hookScriptPath) ||
-		isSupersetManagedHookCommand(command, GEMINI_HOOK_SCRIPT_NAME);
+		isSupersetManagedHookCommand(
+			command,
+			GEMINI_HOOK_SCRIPT_NAME,
+			hookScriptPath,
+		);
 	return {
 		fileLabel: "Gemini settings.json",
 		agentLabel: "Gemini",
@@ -79,6 +83,7 @@ function geminiHooksSpec(
 			isSupersetManagedHookCommand(
 				definition.command,
 				GEMINI_HOOK_SCRIPT_NAME,
+				hookScriptPath,
 			) || definition.hooks?.some((hook) => isManagedCommand(hook.command))
 				? null
 				: definition,

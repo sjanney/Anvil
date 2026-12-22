@@ -2,7 +2,7 @@ import type { Meta, StoryObj } from "@storybook/react-vite";
 import { expect, fn, userEvent, waitFor, within } from "storybook/test";
 import { AcquisitionSourceRow } from "./AcquisitionSourceRow";
 
-const QUESTION = "How did you hear about Paradev?";
+const QUESTION = "How did you hear about Anvil?";
 
 const meta = {
 	component: AcquisitionSourceRow,
@@ -75,7 +75,7 @@ export const OtherEmpty: Story = {
 	args: { value: { source: "other", otherText: "" } },
 	play: async ({ args, canvasElement }) => {
 		const input = within(canvasElement).getByRole("textbox", {
-			name: "Where did you hear about Paradev?",
+			name: "Where did you hear about Anvil?",
 		});
 		await expect(input).toHaveFocus();
 		await expect(input).toHaveAttribute("placeholder", "Where? (optional)");
@@ -97,7 +97,7 @@ export const OtherFilled: Story = {
 	play: async ({ canvasElement }) => {
 		await expect(
 			within(canvasElement).getByRole("textbox", {
-				name: "Where did you hear about Paradev?",
+				name: "Where did you hear about Anvil?",
 			}),
 		).toHaveValue("A talk at the Rust meetup in Berlin");
 	},

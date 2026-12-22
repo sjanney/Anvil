@@ -153,7 +153,7 @@ export function PageWatcherPopover({
 			const result = await onCreateNewAgentSession({
 				configId,
 				placement,
-				prompt: `Watch the Paradev Page with ID ${page.id} for reader comments. Read it with paradev pages get ${page.id}. ${PARADEV_CLI_FALLBACK} Load the Paradev Pages skill (paradev-page or paradev:page) and follow it when handling comments. The app will register this terminal as the page watcher. Do not republish or change the page until a reader requests a change. After reading, wait for comments to be delivered to this session.`,
+				prompt: `Watch the Anvil Page with ID ${page.id} for reader comments. Read it with paradev pages get ${page.id}. ${PARADEV_CLI_FALLBACK} Load the Anvil Pages skill (paradev-page or paradev:page) and follow it when handling comments. The app will register this terminal as the page watcher. Do not republish or change the page until a reader requests a change. After reading, wait for comments to be delivered to this session.`,
 			});
 			if (!result) return;
 			const binding = await waitForPageAgent({

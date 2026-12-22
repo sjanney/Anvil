@@ -1,36 +1,51 @@
 import { spawn } from "node:child_process";
-import type { RunSpec } from "@anvil/core";
+import type { RunConfiguration, RunSpec } from "@anvil/core";
 import { stripTerminalRuntimeEnv } from "../../terminal/env-strip";
 
+export const STOP_GRACE_MS = 30_000;
+
 // The pipe closes even if the host crashes. Keep it out of the trainer's fd table.
+// Do not use process.stdout or console here: Node makes the shared pipe non-blocking.
 const supervise = `
 const { spawn } = require("node:child_process");
+const { writeSync } = require("node:fs");
+const { signals } = require("node:os").constants;
 const [command, ...args] = JSON.parse(process.argv[1]);
 const { ELECTRON_RUN_AS_NODE, ...env } = process.env;
-const child = spawn(command, args, { env, detached: true, stdio: ["ignore", "inherit", "inherit"] });
+for (const signal of ["SIGTERM", "SIGINT", "SIGHUP"]) process.on(signal, stop);
 let timer;
+const child = spawn(command, args, { env, detached: true, stdio: ["ignore", "inherit", "inherit"] });
+function report(message) {
+  try { writeSync(2, message + "\\n"); } catch {}
+}
 function signalGroup(signal) {
   if (!child.pid) return;
   try { process.kill(-child.pid, signal); }
-  catch (error) { if (error.code !== "ESRCH") console.error(error.message); }
+  catch (error) { if (error.code !== "ESRCH") report(error.message); }
 }
 function stop() {
   if (timer) return;
   signalGroup("SIGTERM");
-  timer = setTimeout(() => signalGroup("SIGKILL"), 2000);
+  timer = setTimeout(() => signalGroup("SIGKILL"), ${STOP_GRACE_MS});
 }
 process.stdin.on("end", stop).resume();
-process.on("SIGTERM", stop);
-child.on("error", (error) => console.error(error.message));
-child.on("close", (code) => {
+child.on("error", (error) => report(error.message));
+child.on("close", (code, signal) => {
+  if (signal && !timer) report("The training process was stopped by " + signal + "." + (signal === "SIGKILL" ? " The system may be out of memory." : ""));
   clearTimeout(timer);
   signalGroup("SIGKILL");
   process.stdin.destroy();
-  process.exitCode = code ?? 1;
+  process.exitCode = code ?? 128 + (signals[signal] ?? 0);
 });
 `;
 
-export function startRunProcess(spec: RunSpec, cwd: string, outputDir: string) {
+export function startRunProcess(
+	spec: RunSpec,
+	cwd: string,
+	outputDir: string,
+	configuration: RunConfiguration | null = null,
+	anvilEnv: Record<string, string> = {},
+) {
 	const shellEnv = stripTerminalRuntimeEnv(
 		Object.fromEntries(
 			Object.entries(process.env).filter(
@@ -44,10 +59,20 @@ export function startRunProcess(spec: RunSpec, cwd: string, outputDir: string) {
 		{
 			cwd,
 			env: {
+				PYTHONUNBUFFERED: "1",
 				...shellEnv,
 				ELECTRON_RUN_AS_NODE: "1",
+				...(spec.seed !== undefined && {
+					ANVIL_SEED: String(spec.seed),
+					PYTHONHASHSEED: String(spec.seed),
+				}),
+				ANVIL_PROJECT_DIR: cwd,
+				ANVIL_RESUME_FROM: "",
+				CUDA_VISIBLE_DEVICES: "",
+				...anvilEnv,
 				ANVIL_RUN_DIR: outputDir,
-				CUDA_VISIBLE_DEVICES: spec.gpuIds.join(","),
+				ANVIL_MODEL: configuration?.model ?? "",
+				ANVIL_DATASET: configuration?.dataset ?? "",
 			},
 			stdio: ["pipe", "pipe", "pipe"],
 		},

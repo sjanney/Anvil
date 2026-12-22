@@ -16,9 +16,9 @@ export const BUILTIN_CLI_PRESET_ID =
 // namespaces can't collide.
 export const BUILTIN_CLI_PRESET: TerminalPresetRow = {
 	id: BUILTIN_CLI_PRESET_ID,
-	name: "Paradev CLI",
+	name: "Anvil CLI",
 	description:
-		"Script workspaces, agents, and automations from any terminal. Agents in Paradev terminals can use it too.",
+		"Script workspaces, agents, and automations from any terminal. Agents in Anvil terminals can use it too.",
 	cwd: "",
 	commands: ["paradev --help"],
 	projectIds: null,

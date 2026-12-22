@@ -55,6 +55,7 @@ export function useDashboardNewWorkspaceDraft() {
 			isSession: store.isSession,
 			checkout: store.checkout,
 			promptDraft: store.promptDraft,
+			trainingBaseModel: store.trainingBaseModel,
 			baseBranch: store.baseBranch,
 			baseBranchSource: store.baseBranchSource,
 			workspaceName: store.workspaceName,

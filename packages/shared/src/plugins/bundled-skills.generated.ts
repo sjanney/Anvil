@@ -6,6 +6,18 @@ export const BUNDLED_SKILLS = [
 		description: "Audit your Paradev usage and set up the features you're missing",
 	},
 	{
+		name: "anvil-evaluate-model",
+		description: "Compare runs and judge if a result is real",
+	},
+	{
+		name: "anvil-run-experiments",
+		description: "Improve a model toward a goal within a budget",
+	},
+	{
+		name: "anvil-train-model",
+		description: "Launch, monitor, repeat, and fix training runs",
+	},
+	{
 		name: "automate",
 		description: "Turn a recurring chore into a scheduled Paradev automation",
 	},

@@ -1,0 +1,38 @@
+interface PromptRun {
+	id: string;
+	spec: { name: string };
+}
+
+const describe = ({ id, spec }: PromptRun) =>
+	`Anvil training run ${id} ("${spec.name}")`;
+const read = ({ id }: PromptRun) =>
+	`Read it with \`anvil run get ${id}\` and \`anvil run logs ${id}\`.`;
+
+export const fixRunPrompt = (run: PromptRun) =>
+	`${describe(run)} failed. ${read(run)} Find the cause, fix it in the code or the run spec, and launch it again with \`anvil run launch\`. Tell me what you changed.`;
+
+export const reviewRunPrompt = (run: PromptRun) =>
+	`Look at ${describe(run)}. ${read(run)} Tell me how it is going and what you would change for the next run.`;
+
+export const nextRunPrompt = (run: PromptRun) =>
+	`${describe(run)} is finished. ${read(run)} Compare it with earlier runs in the same project, then suggest the one change most likely to improve the result. Explain it in a few sentences before you launch anything.`;
+
+export const compareRunsPrompt = (runs: readonly PromptRun[]) =>
+	`Compare these Anvil training runs: ${runs
+		.map(({ id, spec }) => `${id} ("${spec.name}")`)
+		.join(
+			", ",
+		)}. Read each with \`anvil run get <id>\` and \`anvil run logs <id>\`. Tell me which one is better and why, and what to try next.`;
+
+/** The chat adds the chosen model to the prompt itself. */
+export const BASE_MODEL_PROMPT =
+	"Help me fine-tune the base model I chose. Ask what I want it to do and which data to use, check that this machine can train it, then run a short training with validation metrics and a checkpoint. Report the results.";
+
+export const runExperimentPrompt = ({
+	id,
+	goal,
+}: {
+	id: string;
+	goal: string;
+}) =>
+	`Work on Anvil experiment ${id}. Goal: ${goal}\nUse the bundled Anvil experiment skill. Read the goal, metric and budget with \`anvil run experiment get ${id}\`. Start with a baseline, change one thing at a time, and repeat promising setups with 2 or more seeds. Launch each run with \`--experiment ${id}\` and write down what you expect. When the goal is met or the budget is used, finish the experiment with a conclusion and tell me what worked.`;

@@ -12,8 +12,7 @@ export default command({
 		if (ctx.authSource === "oauth") {
 			authLine = "Session";
 		} else if (ctx.authSource === "host") {
-			authLine =
-				"Paradev app (the account that runs this terminal's workspace)";
+			authLine = "Anvil app (the account that runs this terminal's workspace)";
 		} else if (ctx.authSource === "override") {
 			authLine =
 				"API key (from --api-key flag or SUPERSET_API_KEY/PARADEV_API_KEY env)";

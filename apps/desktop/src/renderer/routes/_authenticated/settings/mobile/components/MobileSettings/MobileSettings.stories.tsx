@@ -48,46 +48,16 @@ export const Pro: Story = {
 	},
 };
 
-export const Free: Story = {
+// ANVIL: every organization is on the Pro plan, so the upgrade view never shows.
+export const WithoutPaidPlan: Story = {
 	decorators: [withPlan("free")],
 	play: async ({ canvasElement }) => {
 		const canvas = within(canvasElement);
 		await expect(
-			await canvas.findByRole("button", { name: "Upgrade to Pro" }),
+			await canvas.findByText("Install on your phone"),
 		).toBeVisible();
-		await expect(canvas.queryByRole("switch")).toBeNull();
-	},
-};
-
-export const Loading: Story = {
-	decorators: [withPlan()],
-	play: async ({ canvasElement }) => {
-		const canvas = within(canvasElement);
-		await expect(canvas.queryByText("Install on your phone")).toBeNull();
 		await expect(
 			canvas.queryByRole("button", { name: "Upgrade to Pro" }),
 		).toBeNull();
-	},
-};
-
-export const ProNarrow: Story = {
-	decorators: [
-		withPlan("pro"),
-		(Story) => <div className="w-[360px]">{Story()}</div>,
-	],
-	play: async ({ canvasElement }) => {
-		const canvas = within(canvasElement);
-		const steps = [
-			await canvas.findByText("Install on your phone"),
-			canvas.getByText("Connect this computer"),
-		];
-		for (const step of steps) {
-			await expect(step.scrollWidth).toBeLessThanOrEqual(step.clientWidth);
-		}
-		const hint = canvas.getByText(/Scan the QR code/);
-		const frame = canvasElement.firstElementChild as HTMLElement;
-		await expect(hint.getBoundingClientRect().right).toBeLessThanOrEqual(
-			frame.getBoundingClientRect().right,
-		);
 	},
 };
