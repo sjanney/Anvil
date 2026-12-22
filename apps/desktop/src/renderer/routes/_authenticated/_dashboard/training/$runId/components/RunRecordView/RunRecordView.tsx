@@ -10,11 +10,14 @@ import { AnvilRunDelta } from "../../../../components/AnvilRunDelta";
 import { AnvilRunFailure } from "../../../../components/AnvilRunFailure";
 import { RunProgressChart } from "../../../components/RunProgressChart";
 import type { RunRecord } from "../../../types";
-import { headlineMetric, metricLabel } from "../../../utils/runMetrics";
+import {
+	headlineMetric,
+	metricFormat,
+	metricLabel,
+} from "../../../utils/runMetrics";
 import { RunOutput } from "./components/RunOutput";
 import { RunRecordSide } from "./components/RunRecordSide";
-
-const COMPACT_FROM = 1_000_000;
+import { scaleBytes } from "./utils/scaleBytes";
 
 export interface RunRecordViewProps {
 	run: RunRecord;
@@ -46,6 +49,15 @@ export function RunRecordView({
 	onAskAgent,
 }: RunRecordViewProps) {
 	const { formatNumber } = useFormat();
+	const formatSize = (bytes: number | null | undefined) => {
+		if (bytes == null) return null;
+		const { value, unit } = scaleBytes(bytes);
+		return formatNumber(value, {
+			style: "unit",
+			unit,
+			maximumSignificantDigits: 3,
+		});
+	};
 	const command = [run.spec.command, ...run.spec.args].join(" ");
 	const headline = headlineMetric(run.artifacts.metrics);
 	const metrics = Object.entries(run.artifacts.metrics ?? {}).toSorted(
@@ -164,11 +176,7 @@ export function RunRecordView({
 									className="mt-1 truncate font-medium text-2xl tabular-nums leading-tight"
 									title={formatNumber(value)}
 								>
-									{formatNumber(value, {
-										maximumSignificantDigits: 4,
-										notation:
-											Math.abs(value) >= COMPACT_FROM ? "compact" : "standard",
-									})}
+									{formatNumber(value, metricFormat(value))}
 								</dd>
 								{key === headline?.key && (
 									<dd>
@@ -227,13 +235,7 @@ export function RunRecordView({
 									</div>
 								)}
 								<span className="ml-auto shrink-0 text-muted-foreground text-xs">
-									{checkpoints.get(name)?.sizeBytes != null
-										? formatNumber(checkpoints.get(name)?.sizeBytes ?? 0, {
-												style: "unit",
-												unit: "byte",
-												unitDisplay: "short",
-											})
-										: null}
+									{formatSize(checkpoints.get(name)?.sizeBytes)}
 								</span>
 							</li>
 						))}

@@ -59,6 +59,15 @@ export function metricLabel(key: string): string {
 	return unit ? `${sentence} (${unit})` : sentence;
 }
 
+const COMPACT_FROM = 1_000_000;
+
+export function metricFormat(value: number): Intl.NumberFormatOptions {
+	return {
+		maximumSignificantDigits: 4,
+		notation: Math.abs(value) >= COMPACT_FROM ? "compact" : "standard",
+	};
+}
+
 export function defaultMetric(keys: readonly string[]): string | undefined {
 	return keys.includes("loss") ? "loss" : [...keys].sort()[0];
 }

@@ -1638,7 +1638,7 @@ describe("GitHub rejected-credential errors map to actionable UNAUTHORIZED", () 
 		);
 		expect(error.data?.code).toBe("UNAUTHORIZED");
 		expect(error.message).toBe(
-			"GitHub rejected this machine's gh CLI login (not the Paradev integration). Run `gh auth login`, then restart Paradev.",
+			"GitHub rejected this machine's gh CLI login (not the Anvil integration). Run `gh auth login`, then restart Anvil.",
 		);
 	});
 

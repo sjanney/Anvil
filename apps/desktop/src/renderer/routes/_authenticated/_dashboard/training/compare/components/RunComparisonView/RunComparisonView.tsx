@@ -12,7 +12,7 @@ import { RunProgressChart } from "../../../components/RunProgressChart";
 import type { RunRecord } from "../../../types";
 import { bestRunByMetric } from "../../../utils/bestRunByMetric";
 import { runArguments } from "../../../utils/runArguments";
-import { metricLabel } from "../../../utils/runMetrics";
+import { metricFormat, metricLabel } from "../../../utils/runMetrics";
 import { ComparisonSummary } from "./components/ComparisonSummary";
 
 export interface RunComparisonViewProps {
@@ -293,9 +293,7 @@ export function RunComparisonView({
 															<span className="inline-flex items-center gap-1">
 																{value === undefined
 																	? none
-																	: formatNumber(value, {
-																			maximumSignificantDigits: 4,
-																		})}
+																	: formatNumber(value, metricFormat(value))}
 																{isBest && (
 																	<LuCheck
 																		role="img"
