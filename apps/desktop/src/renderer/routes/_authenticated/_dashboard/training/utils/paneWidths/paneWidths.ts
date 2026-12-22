@@ -1,7 +1,4 @@
-import {
-	AGENT_PANE_WIDTH,
-	RUN_LIST_WIDTH,
-} from "../../../../stores/workbenchStore";
+import { AGENT_PANE_WIDTH, RUN_LIST_WIDTH } from "../../stores/workbenchStore";
 
 const MIN_PAGE_WIDTH = 440;
 

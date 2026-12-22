@@ -3,12 +3,15 @@ import { LuChevronRight } from "react-icons/lu";
 import { PageHeader } from "renderer/routes/_authenticated/_dashboard/components/PageHeader";
 import { useWindowChromeEnabled } from "renderer/routes/_authenticated/_dashboard/components/WindowChromeScope";
 
-/** The header of the page beside the runs list: where you are, and what you can do. */
+/** The header of the page beside a list: where you are, and what you can do. */
 export function TrainingPaneHeader({
+	back,
 	parent,
 	title,
 	actions,
 }: {
+	/** Goes to the list when the window has no room to show both. */
+	back?: ReactNode;
 	parent?: ReactNode;
 	title: ReactNode;
 	actions?: ReactNode;
@@ -21,6 +24,7 @@ export function TrainingPaneHeader({
 			contentClassName="gap-1.5 text-[13px]"
 			start={
 				<div className="flex min-w-0 items-center gap-1.5">
+					{back}
 					{parent && (
 						<>
 							<span className="hidden max-w-40 shrink-0 truncate text-muted-foreground @min-[560px]:inline">

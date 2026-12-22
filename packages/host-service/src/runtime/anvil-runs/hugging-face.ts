@@ -2,6 +2,7 @@ import { type ChildProcess, spawn } from "node:child_process";
 import { readdir, readFile, rm, stat } from "node:fs/promises";
 import { homedir } from "node:os";
 import { join } from "node:path";
+import { datasetFormat } from "@anvil/core";
 import { z } from "zod";
 
 const HUB = "https://huggingface.co";
@@ -37,15 +38,49 @@ const catalogEntry = z.object({
 	likes: z.number().nonnegative().optional(),
 	pipeline_tag: z.string().optional(),
 	gated: z.union([z.boolean(), z.string()]).optional(),
-	safetensors: z.object({ total: z.number().positive() }).nullish().catch(null),
+	safetensors: z
+		.object({
+			total: z.number().positive(),
+			parameters: z.record(z.string(), z.number()).optional(),
+			totalFileSize: z.number().positive().optional(),
+		})
+		.nullish()
+		.catch(null),
 	tags: z.array(z.string()).optional(),
 });
 
+type CatalogEntry = z.output<typeof catalogEntry>;
+
+/** `total` can miss most of the weights, while the count for each number type is complete. */
+function countParameters({ safetensors }: CatalogEntry) {
+	if (!safetensors) return null;
+	const counts = Object.values(safetensors.parameters ?? {});
+	return Math.max(
+		safetensors.total,
+		counts.reduce((sum, count) => sum + count, 0),
+	);
+}
+
+function toHubEntry(entry: CatalogEntry) {
+	const { id, downloads, likes, pipeline_tag: task, gated, tags } = entry;
+	return {
+		id,
+		downloads: downloads ?? 0,
+		likes: likes ?? 0,
+		task: task ?? null,
+		gated: !!gated,
+		parameters: countParameters(entry),
+		/** The size of the weight files, which is small for a quantized model. */
+		fileBytes: entry.safetensors?.totalFileSize ?? null,
+		license:
+			tags
+				?.find((tag) => tag.startsWith("license:"))
+				?.slice("license:".length) ?? null,
+	};
+}
+
 /** GGUF files only run in llama.cpp, so such a repository can be neither trained nor opened here. */
-function isQuantizedOnly({
-	tags,
-	safetensors,
-}: z.output<typeof catalogEntry>): boolean {
+function isQuantizedOnly({ tags, safetensors }: CatalogEntry): boolean {
 	return !!tags?.includes("gguf") && !safetensors;
 }
 
@@ -78,34 +113,26 @@ export async function searchHub(
 	if (!result.ok)
 		throw new Error(`Hugging Face returned HTTP ${result.status}.`);
 	const entries = z.array(z.unknown()).parse(await result.json());
-	const found = entries.flatMap((entry) => {
-		const parsed = catalogEntry.safeParse(entry);
-		if (!parsed.success || isQuantizedOnly(parsed.data)) return [];
-		const {
-			id,
-			downloads,
-			likes,
-			pipeline_tag: task,
-			gated,
-			safetensors,
-			tags,
-		} = parsed.data;
-		return [
-			{
-				id,
-				downloads: downloads ?? 0,
-				likes: likes ?? 0,
-				task: task ?? null,
-				gated: !!gated,
-				parameters: safetensors?.total ?? null,
-				license:
-					tags
-						?.find((tag) => tag.startsWith("license:"))
-						?.slice("license:".length) ?? null,
-			},
-		];
+	const { maxParameters = Number.POSITIVE_INFINITY } = input;
+	return entries
+		.flatMap((entry) => {
+			const parsed = catalogEntry.safeParse(entry);
+			return parsed.success && !isQuantizedOnly(parsed.data)
+				? [toHubEntry(parsed.data)]
+				: [];
+		})
+		.filter(({ parameters }) => (parameters ?? 0) <= maxParameters)
+		.slice(0, 24);
+}
+
+/** One model by its exact name, for a page that did not come from a search. */
+export async function readHubModel(id: string) {
+	const result = await fetch(new URL(`/api/models/${id}`, HUB), {
+		signal: AbortSignal.timeout(8000),
 	});
-	return found.slice(0, 24);
+	if (!result.ok)
+		throw new Error(`Hugging Face returned HTTP ${result.status}.`);
+	return toHubEntry(catalogEntry.parse(await result.json()));
 }
 
 function hubCache() {
@@ -198,9 +225,43 @@ const datasetPreview = z.object({
 	features: z.array(z.object({ name: z.string() })),
 	rows: z.array(z.object({ row: z.record(z.string(), z.unknown()) })),
 });
+const datasetSize = z.object({
+	size: z.object({
+		splits: z.array(
+			z.object({
+				config: z.string(),
+				split: z.string(),
+				num_rows: z.number(),
+			}),
+		),
+	}),
+});
 const datasetSplits = z.object({
 	splits: z.array(z.object({ config: z.string(), split: z.string() })),
 });
+
+const chatMessages = z
+	.array(
+		z.union([
+			z
+				.object({ role: z.string(), content: z.string() })
+				.transform(({ role, content }) => `${role}: ${content}`),
+			z
+				.object({ from: z.string(), value: z.string() })
+				.transform(({ from, value }) => `${from}: ${value}`),
+		]),
+	)
+	.min(1);
+
+function previewCell(value: unknown) {
+	const messages = chatMessages.safeParse(value);
+	const text = messages.success
+		? messages.data.join("\n\n")
+		: typeof value === "string"
+			? value
+			: (JSON.stringify(value) ?? "");
+	return text.slice(0, 400);
+}
 
 /** The first rows, from the same viewer that the dataset page on Hugging Face uses. */
 export async function previewDataset(id: string) {
@@ -218,22 +279,30 @@ export async function previewDataset(id: string) {
 	);
 	const chosen = splits.find(({ split }) => split === "train") ?? splits[0];
 	if (!chosen) throw new Error("Hugging Face has no preview for this dataset.");
-	const { features, rows } = datasetPreview.parse(
-		await read("/first-rows", { dataset: id, ...chosen }),
-	);
-	const cell = (value: unknown) =>
-		(typeof value === "string" ? value : (JSON.stringify(value) ?? "")).slice(
-			0,
-			400,
-		);
+	const [{ features, rows }, size] = await Promise.all([
+		read("/first-rows", { dataset: id, ...chosen }).then((data) =>
+			datasetPreview.parse(data),
+		),
+		read("/size", { dataset: id })
+			.then((data) => datasetSize.parse(data).size.splits)
+			.catch(() => []),
+	]);
 	const columns = features.map(({ name }) => name).slice(0, 8);
 	return {
 		config: chosen.config,
 		split: chosen.split,
+		/** Null when the fine-tuning recipe cannot read this dataset as it is. */
+		format:
+			chosen.split === "train" && rows[0] ? datasetFormat(rows[0].row) : null,
+		totalRows:
+			size.find(
+				({ config, split }) =>
+					config === chosen.config && split === chosen.split,
+			)?.num_rows ?? null,
 		columns,
 		rows: rows
 			.slice(0, 5)
-			.map(({ row }) => columns.map((column) => cell(row[column]))),
+			.map(({ row }) => columns.map((column) => previewCell(row[column]))),
 	};
 }
 

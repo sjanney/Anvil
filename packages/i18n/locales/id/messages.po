@@ -527,9 +527,9 @@ msgstr "{0} berakhiran {1}"
 msgid "{0} files already exist in {where}. Do you want to replace them?"
 msgstr "{0} file sudah ada di {where}. Ingin menggantinya?"
 
-#. placeholder {0}: formatBytes(total)
-msgid "{0} in the Hugging Face cache"
-msgstr "{0} di cache Hugging Face"
+#. placeholder {0}: formatBytes(free)
+msgid "{0} free"
+msgstr "{0} kosong"
 
 #. placeholder {0}: displayName(variables.name)
 msgid "{0} installed"
@@ -630,6 +630,10 @@ msgstr "Opsi {0}"
 #. placeholder {0}: normalizedProjectIds.length
 msgid "{0} projects"
 msgstr "{0} proyek"
+
+#. placeholder {0}: formatNumber(totalRows)
+msgid "{0} rows."
+msgstr "{0} baris."
 
 #. placeholder {0}: tally.running
 msgid "{0} Running"
@@ -971,6 +975,9 @@ msgstr "{count, plural, one {# Check Gagal} other {# Check Gagal}}"
 msgid "{count, plural, one {# Check Needs Action} other {# Checks Need Action}}"
 msgstr "{count, plural, one {# Check Perlu Tindakan} other {# Check Perlu Tindakan}}"
 
+msgid "{count, plural, one {# checkpoint} other {# checkpoints}}"
+msgstr "{count, plural, other {# checkpoint}}"
+
 msgid "{count, plural, one {# comment, new replies} other {# comments, new replies}}"
 msgstr "{count, plural, one {# komentar, balasan baru} other {# komentar, balasan baru}}"
 
@@ -1259,7 +1266,7 @@ msgstr "{id} adalah model besar."
 msgid "{id} is a large model. {0} is free on this disk."
 msgstr "{id} adalah model besar. Ruang kosong di disk ini {0}."
 
-#. placeholder {0}: formatBytes(sizeBytes)
+#. placeholder {0}: formatBytes(size)
 msgid "{id} will be removed from the Hugging Face cache on this machine, which frees {0}. Other tools that use it must download it again."
 msgstr "{id} akan dihapus dari cache Hugging Face di komputer ini, sehingga membebaskan {0}. Alat lain yang memakainya harus mengunduhnya lagi."
 
@@ -1775,6 +1782,9 @@ msgstr "{vendor} sedang membatasi unduhan. Tunggu sebentar, lalu coba lagi."
 msgid "{waiting} Waiting"
 msgstr "{waiting} Menunggu"
 
+msgid "{weights} plus your batch"
+msgstr "{weights} ditambah batch Anda"
+
 msgid "{windowLabel} limit {percent} used"
 msgstr "Batas {windowLabel}: {percent} terpakai"
 
@@ -2208,6 +2218,10 @@ msgstr "Aa"
 msgid "About"
 msgstr "Tentang"
 
+#. placeholder {0}: formatBytes(fit.fullTrainingBytes)
+msgid "about {0}"
+msgstr "sekitar {0}"
+
 msgid "About {displayName}"
 msgstr "Tentang {displayName}"
 
@@ -2237,6 +2251,10 @@ msgstr "Terima undangan"
 
 msgid "Accept terms"
 msgstr "Terima ketentuan"
+
+msgctxt "who can download a model"
+msgid "Access"
+msgstr "Akses"
 
 msgid "Access denied"
 msgstr "Akses ditolak"
@@ -3262,6 +3280,9 @@ msgstr "Anthropic menolak token ini."
 
 msgid "Anvil has no saved code for this run. It saves the code of each run in a Git project."
 msgstr "Anvil tidak memiliki kode tersimpan untuk proses ini. Anvil menyimpan kode setiap proses di proyek Git."
+
+msgid "Anvil holds some rows back to measure the validation loss."
+msgstr "Anvil menyisihkan beberapa baris untuk mengukur loss validasi."
 
 msgid "Anvil reads Hugging Face Trainer logs, and lines such as \"step 10 loss 0.5\". For any other script, write one line for each step:"
 msgstr "Anvil membaca log Hugging Face Trainer dan baris seperti \"step 10 loss 0.5\". Untuk skrip lain, tulis satu baris untuk setiap langkah:"
@@ -8676,6 +8697,10 @@ msgstr "Halaman diunduh"
 msgid "Downloading"
 msgstr "Mengunduh"
 
+#. placeholder {0}: shortName(models.active.id)
+msgid "Downloading {0}"
+msgstr "Mengunduh {0}"
+
 msgid "Downloading {name}…"
 msgstr "Mengunduh {name}…"
 
@@ -8810,6 +8835,15 @@ msgstr "Masing-masing di tab barunya sendiri"
 
 msgid "Each morning at 8am, look at yesterday's failed CI runs, diagnose the most common failure, and open a fix PR."
 msgstr "Tiap pagi jam 8, lihat run CI yang gagal kemarin, diagnosis kegagalan paling umum, dan buka PR perbaikan."
+
+msgid "Each row has a prompt and an answer."
+msgstr "Setiap baris berisi prompt dan jawaban."
+
+msgid "Each row is a conversation."
+msgstr "Setiap baris adalah percakapan."
+
+msgid "Each row is a piece of text."
+msgstr "Setiap baris adalah potongan teks."
 
 msgid "Each run makes its own"
 msgstr "Setiap run membuat miliknya sendiri"
@@ -10143,6 +10177,9 @@ msgstr "Temukan penyebabnya, perbaiki, lalu jalankan lagi"
 msgid "Finder"
 msgstr "Finder"
 
+msgid "Fine-tune"
+msgstr "Fine-tune"
+
 msgid "Fine-tune a language model"
 msgstr "Sesuaikan model bahasa"
 
@@ -10151,6 +10188,9 @@ msgstr "Setel halus model kecil dengan data saya…"
 
 msgid "Fine-tune a small model with LoRA"
 msgstr "Setel halus model kecil dengan LoRA"
+
+msgid "Fine-tune an adapter (LoRA)"
+msgstr "Fine-tune adapter (LoRA)"
 
 msgid "Fine-tune an open model on your data, or run your own training script on this machine."
 msgstr "Sesuaikan model terbuka dengan data Anda, atau jalankan skrip pelatihan Anda sendiri di komputer ini."
@@ -10183,11 +10223,20 @@ msgstr "Menyelesaikan pemindahan…"
 msgid "First page"
 msgstr "Halaman pertama"
 
+msgid "First rows"
+msgstr "Baris pertama"
+
 msgid "First time? Turn on device code sign-in in <0>ChatGPT settings</0>."
 msgstr "Pertama kali? Aktifkan masuk dengan kode perangkat di <0>pengaturan ChatGPT</0>."
 
 msgid "Fit"
 msgstr "Sesuaikan"
+
+msgid "Fits on one GPU with {room} of room to train"
+msgstr "Muat di satu GPU dengan ruang {room} untuk pelatihan"
+
+msgid "Fits on this machine with {room} of room to train"
+msgstr "Muat di mesin ini dengan ruang {room} untuk pelatihan"
 
 msgid "Fits this machine"
 msgstr "Muat di komputer ini"
@@ -10540,6 +10589,9 @@ msgstr "Dari snapshot worktree sebelum dan sesudah giliran ini. Chat lain bekerj
 
 msgid "From snapshots of the worktree before and after this turn. Another chat worked here at the same time, so this list has only the files this chat edited with its file tools. Other changes are listed apart."
 msgstr "Dari snapshot worktree sebelum dan sesudah giliran ini. Chat lain bekerja di sini pada saat yang sama, jadi daftar ini hanya berisi file yang diedit chat ini dengan alat filenya. Perubahan lain dicantumkan terpisah."
+
+msgid "From your runs"
+msgstr "Dari run Anda"
 
 msgid "Front matter hidden. Switch to Markdown to edit it"
 msgstr "Front matter disembunyikan. Beralih ke Markdown untuk mengeditnya"
@@ -11320,6 +11372,9 @@ msgstr "https://"
 msgid "https://github.com/owner/repo.git or /path/to/repo"
 msgstr "https://github.com/owner/repo.git atau /path/to/repo"
 
+msgid "Hugging Face lists no size for its weights."
+msgstr "Hugging Face tidak mencantumkan ukuran bobotnya."
+
 msgid "Human"
 msgstr "Manusia"
 
@@ -12059,6 +12114,16 @@ msgstr "Langganan ini sudah terhubung ke organisasi yang bukan tempat Anda menja
 msgid "It is linked to {organization}."
 msgstr "Terhubung ke {organization}."
 
+msgid "It is not on this machine yet."
+msgstr "Belum ada di mesin ini."
+
+#. placeholder {0}: formatBytes(freeDiskBytes)
+msgid "It is not on this machine yet. You have {0} of free disk space."
+msgstr "Belum ada di mesin ini. Ruang disk kosong Anda {0}."
+
+msgid "It is on this machine and ready to use."
+msgstr "Sudah ada di mesin ini dan siap digunakan."
+
 msgid "It is yours alone. Talk to it here, and add it to groups when you want its help there."
 msgstr "Agen ini milik Anda sendiri. Bicaralah dengannya di sini, dan tambahkan ke grup saat Anda ingin bantuannya di sana."
 
@@ -12242,6 +12307,9 @@ msgstr "Tunggu saja"
 
 msgid "Keep working"
 msgstr "Lanjut bekerja"
+
+msgid "Kept for the system"
+msgstr "Disisihkan untuk sistem"
 
 msgid "Kept the new file because it changed after it was created"
 msgstr "File baru dipertahankan, isinya berubah setelah dibuat"
@@ -12516,6 +12584,10 @@ msgstr "Keluar..."
 msgid "Left alone, changed since this turn: {skippedNames}"
 msgstr "Dibiarkan, berubah sejak giliran ini: {skippedNames}"
 
+msgctxt "memory that the model does not use"
+msgid "Left free"
+msgstr "Sisa kosong"
+
 msgid "Left organization"
 msgstr "Sudah keluar dari organisasi"
 
@@ -12569,6 +12641,9 @@ msgstr "Tema terang"
 
 msgid "Like building with Paradev?"
 msgstr "Suka membangun dengan Paradev?"
+
+msgid "Likes"
+msgstr "Suka"
 
 msgid "Lime"
 msgstr "Limau"
@@ -13032,6 +13107,9 @@ msgstr "Memuat..."
 msgid "Loading…"
 msgstr "Memuat…"
 
+msgid "Loads, but leaves too little room to train"
+msgstr "Bisa dimuat, tetapi ruang untuk pelatihan terlalu sedikit"
+
 msgctxt "MCP server scope"
 msgid "local"
 msgstr "lokal"
@@ -13417,6 +13495,9 @@ msgstr "Porsi memori"
 
 msgid "Memory to load"
 msgstr "Memori untuk memuat"
+
+msgid "Memory to load the weights"
+msgstr "Memori untuk memuat bobot"
 
 msgctxt "machine pressure"
 msgid "Memory-bound"
@@ -13975,11 +14056,17 @@ msgstr "Memerlukan ruang disk kosong {0}"
 msgid "Needs {0} of free disk space. {1} is free."
 msgstr "Memerlukan ruang disk kosong {0}. Tersedia {1}."
 
+msgid "Needs {weights} to load"
+msgstr "Perlu {weights} untuk dimuat"
+
 msgid "Needs Action"
 msgstr "Perlu Tindakan"
 
 msgid "Needs approval"
 msgstr "Perlu persetujuan"
+
+msgid "Needs approval on Hugging Face"
+msgstr "Perlu persetujuan di Hugging Face"
 
 msgid "Needs attention"
 msgstr "Perlu perhatian"
@@ -13992,6 +14079,9 @@ msgstr "Butuh saya"
 
 msgid "Needs retry"
 msgstr "Perlu dicoba ulang"
+
+msgid "Needs some work before fine-tuning"
+msgstr "Perlu disiapkan sebelum fine-tuning"
 
 msgid "Needs tests"
 msgstr "Butuh tes"
@@ -15355,8 +15445,16 @@ msgstr "Saat fokus berubah"
 msgid "On GitHub, it has 15k+ stars, 1,000+ forks, and 100+ contributors. It also hit #1 on Product Hunt."
 msgstr "Di GitHub, Paradev memiliki lebih dari 15k bintang, lebih dari 1.000 fork, dan lebih dari 100 kontributor. Paradev juga meraih peringkat #1 di Product Hunt."
 
+msgid "On Hugging Face"
+msgstr "Di Hugging Face"
+
 msgid "On iPhone and iPad, requires iOS 26 or iPadOS 26 or later. Included with Paradev Pro."
 msgstr "Di iPhone dan iPad, memerlukan iOS 26 atau iPadOS 26 atau lebih baru. Termasuk dalam Paradev Pro."
+
+#. placeholder {0}: memory.name
+msgctxt "on one GPU of this model"
+msgid "On one {0}"
+msgstr "Di satu {0}"
 
 msgid "On our radar. Order and scope may change."
 msgstr "Ada di radar kami. Urutan dan cakupannya bisa berubah."
@@ -15405,6 +15503,9 @@ msgstr "Satu engineer menjalankan 10 atau lebih alur kerja bersamaan, dan penyel
 
 msgid "One engineer sustains 3 or more agent workstreams through a workday."
 msgstr "Satu engineer menjalankan 3 atau lebih alur kerja agen sepanjang hari kerja."
+
+msgid "One GPU has"
+msgstr "Satu GPU punya"
 
 msgid "One human drives at most one agent at a time."
 msgstr "Satu manusia mengendalikan paling banyak satu agen sekaligus."
@@ -15612,6 +15713,10 @@ msgstr "buka"
 
 msgid "Open"
 msgstr "Buka"
+
+msgctxt "anyone can download the model"
+msgid "Open"
+msgstr "Terbuka"
 
 msgctxt "pull request or issue state"
 msgid "Open"
@@ -15931,6 +16036,9 @@ msgstr "Buka navigasi"
 
 msgid "Open on GitHub"
 msgstr "Buka di GitHub"
+
+msgid "Open on Hugging Face"
+msgstr "Buka di Hugging Face"
 
 msgid "Open page"
 msgstr "Buka halaman"
@@ -16378,6 +16486,9 @@ msgstr "Akses pemilik diperlukan"
 
 msgid "Owns every PTY session and survives app restarts."
 msgstr "Memiliki setiap sesi PTY dan bertahan saat aplikasi dimulai ulang."
+
+msgid "p95 latency"
+msgstr "Latensi p95"
 
 msgid "Package"
 msgstr "Paket"
@@ -16829,6 +16940,12 @@ msgstr "Pembayaran Berhasil"
 msgid "PDF"
 msgstr "PDF"
 
+msgid "Peak in your runs"
+msgstr "Puncak di run Anda"
+
+msgid "Peak memory"
+msgstr "Memori puncak"
+
 msgid "Peak pace"
 msgstr "Laju puncak"
 
@@ -16961,9 +17078,6 @@ msgstr "Pilih lingkungan"
 
 msgid "Pick an icon and a color, or upload a custom image. Defaults to the linked GitHub owner's avatar."
 msgstr "Pilih ikon dan warna, atau unggah gambar kustom. Bawaannya memakai avatar pemilik GitHub yang ditautkan."
-
-msgid "Pick an open model as your base, then train it on your data in a chat."
-msgstr "Pilih model terbuka sebagai dasar, lalu latih dengan data Anda dalam chat."
 
 msgid "Pick any"
 msgstr "Pilih berapa pun"
@@ -17253,6 +17367,9 @@ msgstr "Prefix"
 
 msgid "Prefix of this team's task IDs. Changing it renames every task in the team."
 msgstr "Awalan ID tugas tim ini. Mengubahnya akan mengganti nama semua tugas dalam tim."
+
+msgid "Prepare with an agent"
+msgstr "Siapkan dengan agen"
 
 msgid "Preparing"
 msgstr "Menyiapkan"
@@ -17580,6 +17697,9 @@ msgstr "Properti"
 
 msgid "Provide either id or slug"
 msgstr "Berikan id atau slug"
+
+msgid "Provider"
+msgstr "Penyedia"
 
 msgid "Providers"
 msgstr "Penyedia"
@@ -18102,6 +18222,9 @@ msgstr "Siap"
 msgctxt "cloud workspace status"
 msgid "Ready"
 msgstr "Siap"
+
+msgid "Ready for fine-tuning as it is"
+msgstr "Siap untuk fine-tuning apa adanya"
 
 msgid "Ready for review"
 msgstr "Siap direview"
@@ -19337,6 +19460,9 @@ msgstr "Peran diperbarui"
 msgid "Roll back an agent session to any checkpoint, conversation and file changes together."
 msgstr "Kembalikan sesi agen ke checkpoint mana pun, percakapan dan perubahan file sekaligus."
 
+msgid "Room to train"
+msgstr "Ruang untuk pelatihan"
+
 msgid "Rotate"
 msgstr "Putar"
 
@@ -19465,6 +19591,9 @@ msgstr "Jalankan di Workspace"
 
 msgid "run issues in workspaces"
 msgstr "menjalankan issue di workspace"
+
+msgid "Run it"
+msgstr "Jalankan"
 
 msgid "Run more seeds"
 msgstr "Jalankan lebih banyak seed"
@@ -19611,6 +19740,9 @@ msgstr "Run yang tidak menemukan host online"
 
 msgid "Runs that started their workspace in the last 7 days"
 msgstr "Eksekusi yang memulai workspace-nya dalam 7 hari terakhir"
+
+msgid "Runs that used it"
+msgstr "Run yang menggunakannya"
 
 msgid "Runs the tests and reviews each pull request you're asked to review."
 msgstr "Menjalankan tes dan meninjau setiap pull request yang diminta untuk Anda review."
@@ -19907,6 +20039,9 @@ msgstr "Cari file yang berubah"
 msgid "Search chats..."
 msgstr "Cari obrolan..."
 
+msgid "Search datasets"
+msgstr "Cari dataset"
+
 msgid "Search developers"
 msgstr "Cari pengembang"
 
@@ -20044,6 +20179,9 @@ msgstr "Cari lawan di papan peringkat"
 
 msgid "Search the web"
 msgstr "Cari di web"
+
+msgid "Search this machine"
+msgstr "Cari di mesin ini"
 
 msgid "Search triggers..."
 msgstr "Cari pemicu..."
@@ -20192,6 +20330,7 @@ msgstr "Lihat posisi 30 hari terakhir Anda di papan peringkat publik. Hanya juml
 msgid "Seed"
 msgstr "Seed"
 
+#. placeholder {0}: formatNumber(result.seed)
 #. placeholder {0}: formatNumber(run.seed)
 #. placeholder {0}: formatNumber(run.spec.seed)
 msgid "seed {0}"
@@ -21933,6 +22072,9 @@ msgstr "Langkah {0}"
 msgid "Steps 3 and 4 repeat until the page is right."
 msgstr "Langkah 3 dan 4 diulang sampai halamannya pas."
 
+msgid "Steps/min"
+msgstr "Langkah/mnt"
+
 msgid "Still asks in Full access mode"
 msgstr "Tetap bertanya dalam mode Akses penuh"
 
@@ -22799,6 +22941,12 @@ msgstr "Build berjalan lebih dari {BUILD_LIMIT_MINUTES} menit dan dihentikan"
 msgid "The build stopped unexpectedly"
 msgstr "Build berhenti secara tak terduga"
 
+msgid "The built-in fine-tuning cannot read these columns, or there is no split named train."
+msgstr "Fine-tuning bawaan tidak dapat membaca kolom ini, atau tidak ada split bernama train."
+
+msgid "The built-in fine-tuning trains text models. An agent can write a script for this one."
+msgstr "Fine-tuning bawaan melatih model teks. Agen dapat menulis skrip untuk model ini."
+
 msgid "The button now stands out. I checked it in your pane."
 msgstr "Tombolnya kini menonjol. Saya sudah memeriksanya di panel Anda."
 
@@ -23223,6 +23371,9 @@ msgstr "Sertifikat situs ini sudah kedaluwarsa"
 msgid "The site's certificate is invalid"
 msgstr "Sertifikat situs ini tidak valid"
 
+msgid "The size of this model is not known"
+msgstr "Ukuran model ini tidak diketahui"
+
 msgid "The stack changed while this was open. Check it and try again."
 msgstr "Stack berubah saat ini terbuka. Periksa lalu coba lagi."
 
@@ -23270,6 +23421,18 @@ msgstr "Pengguna ingin tooltip hanya menampilkan pintasan.\n"
 "1. Temukan tempat tooltip dipanggil.\n"
 "2. Hapus label, pertahankan tombol `HotkeyLabel`.\n"
 "3. Pastikan gaya Kbd tetap terlihat di latar belakang chip."
+
+msgid "The weights are downloading to this machine."
+msgstr "Bobot sedang diunduh ke mesin ini."
+
+#. placeholder {0}: formatBytes(memory.totalBytes)
+#. placeholder {1}: formatBytes(fit.reservedBytes)
+msgid "The weights need {weights} of {0}. Anvil keeps {1} free for the system."
+msgstr "Bobot memerlukan {weights} dari {0}. Anvil menyisakan {1} untuk sistem."
+
+#. placeholder {0}: formatBytes(memory.totalBytes)
+msgid "The weights need {weights}, and the most that one run gets here is {0}."
+msgstr "Bobot memerlukan {weights}, sedangkan satu run di sini mendapat paling banyak {0}."
 
 msgid "The workspace could not be created."
 msgstr "Workspace tidak dapat dibuat."
@@ -23479,6 +23642,9 @@ msgstr "Konfigurasi ini tidak valid: {0}"
 msgid "This conversation is too long for the model"
 msgstr "Percakapan ini terlalu panjang untuk model"
 
+msgid "This data is not on Hugging Face, so Anvil cannot show its rows here. Open a run to see the project that has it."
+msgstr "Data ini tidak ada di Hugging Face, jadi Anvil tidak dapat menampilkan barisnya di sini. Buka run untuk melihat proyek yang memilikinya."
+
 msgid "This deletes the Dev and your chat with it, and takes it out of every group. It cannot be undone."
 msgstr "Tindakan ini menghapus Dev dan chat Anda dengannya, serta mengeluarkannya dari semua grup. Tindakan ini tidak dapat dibatalkan."
 
@@ -23596,6 +23762,9 @@ msgstr "Mac ini"
 
 msgid "This machine"
 msgstr "Mesin ini"
+
+msgid "This machine has"
+msgstr "Mesin ini punya"
 
 msgid "This machine size is not available for your organization. Pick another size"
 msgstr "Ukuran mesin ini tidak tersedia untuk organisasi Anda. Pilih ukuran lain"
@@ -23910,6 +24079,10 @@ msgstr "Tiket ke produksi di bawah satu hari, median"
 msgid "Tier"
 msgstr "Tingkat"
 
+msgctxt "the model barely fits in memory"
+msgid "Tight"
+msgstr "Pas-pasan"
+
 msgid "Time"
 msgstr "Waktu"
 
@@ -24050,6 +24223,9 @@ msgstr "token per sesi, 30 hari terakhir"
 msgid "Tokens stay off your machine"
 msgstr "Token tidak tersimpan di mesin Anda"
 
+msgid "Tokens/s"
+msgstr "Token/dtk"
+
 msgid "Tomorrow"
 msgstr "Besok"
 
@@ -24060,6 +24236,16 @@ msgstr "Terlalu tipis untuk diputuskan: hasil {name} dan acuan tumpang tindih an
 #. placeholder {1}: number(best.mean)
 msgid "Too close to call. <0>{0}</0> is slightly ahead ({metric} {1}), but the difference can come from the seed."
 msgstr "Terlalu tipis untuk diputuskan. <0>{0}</0> sedikit unggul ({metric} {1}), tetapi selisihnya bisa berasal dari seed."
+
+msgctxt "the model does not fit in memory"
+msgid "Too large"
+msgstr "Terlalu besar"
+
+msgid "Too large for one of your GPUs"
+msgstr "Terlalu besar untuk salah satu GPU Anda"
+
+msgid "Too large for this machine"
+msgstr "Terlalu besar untuk mesin ini"
 
 msgid "Too large to expand"
 msgstr "Terlalu besar untuk diperluas"
@@ -24180,6 +24366,9 @@ msgstr "Latih model karakter dengan teks contoh menggunakan Python 3."
 
 msgid "Train a tiny model from scratch"
 msgstr "Latih model sangat kecil dari awal"
+
+msgid "Train every weight"
+msgstr "Latih semua bobot"
 
 msgid "Train from scratch on sample text for 60 steps. Saves validation loss and a checkpoint."
 msgstr "Latih dari awal dengan teks contoh selama 60 langkah. Menyimpan nilai loss validasi dan checkpoint."
@@ -24346,6 +24535,10 @@ msgstr "Dua tangan"
 
 msgid "Type"
 msgstr "Tipe"
+
+msgctxt "kind of model"
+msgid "Type"
+msgstr "Jenis"
 
 msgctxt "sort order"
 msgid "Type"
@@ -24927,9 +25120,6 @@ msgstr "Gunakan port lain"
 msgid "Use Any Agents"
 msgstr "Pakai Agen Apa Pun"
 
-msgid "Use as base"
-msgstr "Gunakan sebagai dasar"
-
 msgid "Use as workspace run"
 msgstr "Pakai sebagai run workspace"
 
@@ -24941,6 +25131,9 @@ msgstr "Pakai Claude Code, Codex, atau agen coding apa pun. Pilih per tugas atau
 
 msgid "Use example"
 msgstr "Gunakan contoh"
+
+msgid "Use for a new run"
+msgstr "Gunakan untuk run baru"
 
 msgid "Use global default"
 msgstr "Pakai bawaan global"
@@ -24992,9 +25185,6 @@ msgstr "Gunakan tata letak jendela yang didesain ulang: bilah ikon, tab di bilah
 
 msgid "Use this account"
 msgstr "Gunakan akun ini"
-
-msgid "Use this dataset"
-msgstr "Gunakan set data ini"
 
 msgid "Use this folder"
 msgstr "Pakai folder ini"
@@ -25483,6 +25673,9 @@ msgstr "Penyelesaian pendaftaran mingguan"
 msgid "Weekly Sonnet limit reached"
 msgstr "Batas mingguan Sonnet tercapai"
 
+msgid "Weights"
+msgstr "Bobot"
+
 msgid "Welcome back"
 msgstr "Selamat datang kembali"
 
@@ -25630,6 +25823,9 @@ msgstr "Yang sudah kami rilis"
 
 msgid "What would you like to know?"
 msgstr "Apa yang ingin Anda ketahui?"
+
+msgid "What you can do with it"
+msgstr "Yang dapat Anda lakukan dengannya"
 
 msgid "What you get"
 msgstr "Yang Anda dapatkan"
@@ -26026,6 +26222,10 @@ msgstr "Kuning"
 msgid "Yes"
 msgstr "Ya"
 
+msgctxt "the model fits in memory"
+msgid "Yes"
+msgstr "Ya"
+
 msgid "Yes, demote me"
 msgstr "Ya, turunkan peran saya"
 
@@ -26194,6 +26394,9 @@ msgstr "Ada variabel environment yang belum disimpan. Yakin ingin menutup?"
 
 msgid "You install and connect once per account."
 msgstr "Anda menginstal dan menghubungkan sekali per akun."
+
+msgid "You need to accept its license on Hugging Face before you download it."
+msgstr "Anda perlu menyetujui lisensinya di Hugging Face sebelum mengunduhnya."
 
 msgid "You need to be part of an organization to connect accounts."
 msgstr "Anda harus menjadi bagian dari organisasi untuk menghubungkan akun."
@@ -26399,6 +26602,9 @@ msgstr "Prompt Anda"
 
 msgid "Your rank"
 msgstr "Peringkat Anda"
+
+msgid "Your results with this model"
+msgstr "Hasil Anda dengan model ini"
 
 #. placeholder {0}: String(gaps.length)
 msgid "Your rung is a weighted score across the {0} objectives measured for you, so a strong one offsets a weak one. Measured over the trailing 30 days."

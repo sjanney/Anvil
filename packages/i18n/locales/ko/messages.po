@@ -527,9 +527,9 @@ msgstr "{0} 끝자리 {1}"
 msgid "{0} files already exist in {where}. Do you want to replace them?"
 msgstr "{where}에 파일 {0}개가 이미 있습니다. 바꿀까요?"
 
-#. placeholder {0}: formatBytes(total)
-msgid "{0} in the Hugging Face cache"
-msgstr "Hugging Face 캐시에 {0}"
+#. placeholder {0}: formatBytes(free)
+msgid "{0} free"
+msgstr "{0} 남음"
 
 #. placeholder {0}: displayName(variables.name)
 msgid "{0} installed"
@@ -630,6 +630,10 @@ msgstr "{0} 옵션"
 #. placeholder {0}: normalizedProjectIds.length
 msgid "{0} projects"
 msgstr "프로젝트 {0}개"
+
+#. placeholder {0}: formatNumber(totalRows)
+msgid "{0} rows."
+msgstr "{0}개 행."
 
 #. placeholder {0}: tally.running
 msgid "{0} Running"
@@ -971,6 +975,9 @@ msgstr "{count, plural, one {검사 #개 실패} other {검사 #개 실패}}"
 msgid "{count, plural, one {# Check Needs Action} other {# Checks Need Action}}"
 msgstr "{count, plural, one {검사 #개에 조치 필요} other {검사 #개에 조치 필요}}"
 
+msgid "{count, plural, one {# checkpoint} other {# checkpoints}}"
+msgstr "{count, plural, other {체크포인트 #개}}"
+
 msgid "{count, plural, one {# comment, new replies} other {# comments, new replies}}"
 msgstr "{count, plural, one {댓글 #개, 새 답글 있음} other {댓글 #개, 새 답글 있음}}"
 
@@ -1259,7 +1266,7 @@ msgstr "{id}은(는) 큰 모델입니다."
 msgid "{id} is a large model. {0} is free on this disk."
 msgstr "{id}은(는) 큰 모델입니다. 이 디스크의 여유 공간은 {0}입니다."
 
-#. placeholder {0}: formatBytes(sizeBytes)
+#. placeholder {0}: formatBytes(size)
 msgid "{id} will be removed from the Hugging Face cache on this machine, which frees {0}. Other tools that use it must download it again."
 msgstr "{id}이(가) 이 컴퓨터의 Hugging Face 캐시에서 삭제되어 {0}이(가) 확보됩니다. 이 모델을 쓰는 다른 도구는 다시 다운로드해야 합니다."
 
@@ -1775,6 +1782,9 @@ msgstr "{vendor}에서 지금 다운로드를 제한하고 있습니다. 잠시 
 msgid "{waiting} Waiting"
 msgstr "{waiting}명 대기 중"
 
+msgid "{weights} plus your batch"
+msgstr "{weights} + 배치"
+
 msgid "{windowLabel} limit {percent} used"
 msgstr "{windowLabel} 한도: {percent} 사용됨"
 
@@ -2208,6 +2218,10 @@ msgstr "Aa"
 msgid "About"
 msgstr "회사 소개"
 
+#. placeholder {0}: formatBytes(fit.fullTrainingBytes)
+msgid "about {0}"
+msgstr "약 {0}"
+
 msgid "About {displayName}"
 msgstr "{displayName}에 관하여"
 
@@ -2237,6 +2251,10 @@ msgstr "초대 수락"
 
 msgid "Accept terms"
 msgstr "약관 동의"
+
+msgctxt "who can download a model"
+msgid "Access"
+msgstr "접근"
 
 msgid "Access denied"
 msgstr "접근이 거부되었습니다"
@@ -3262,6 +3280,9 @@ msgstr "Anthropic이 이 토큰을 거부했습니다."
 
 msgid "Anvil has no saved code for this run. It saves the code of each run in a Git project."
 msgstr "이 실행에 저장된 코드가 없습니다. Anvil은 Git 프로젝트에서 각 실행의 코드를 저장합니다."
+
+msgid "Anvil holds some rows back to measure the validation loss."
+msgstr "Anvil은 검증 손실을 측정하기 위해 일부 행을 따로 둡니다."
 
 msgid "Anvil reads Hugging Face Trainer logs, and lines such as \"step 10 loss 0.5\". For any other script, write one line for each step:"
 msgstr "Anvil은 Hugging Face Trainer 로그와 \"step 10 loss 0.5\" 같은 줄을 읽습니다. 다른 스크립트에서는 단계마다 한 줄씩 기록하세요:"
@@ -8676,6 +8697,10 @@ msgstr "페이지 다운로드 완료"
 msgid "Downloading"
 msgstr "다운로드 중"
 
+#. placeholder {0}: shortName(models.active.id)
+msgid "Downloading {0}"
+msgstr "{0} 다운로드 중"
+
 msgid "Downloading {name}…"
 msgstr "{name} 다운로드 중…"
 
@@ -8810,6 +8835,15 @@ msgstr "각각 새 탭에서"
 
 msgid "Each morning at 8am, look at yesterday's failed CI runs, diagnose the most common failure, and open a fix PR."
 msgstr "매일 오전 8시에 어제 실패한 CI 실행을 살펴보고, 가장 흔한 실패 원인을 진단해 수정 PR을 엽니다."
+
+msgid "Each row has a prompt and an answer."
+msgstr "각 행에 프롬프트와 답변이 있습니다."
+
+msgid "Each row is a conversation."
+msgstr "각 행은 하나의 대화입니다."
+
+msgid "Each row is a piece of text."
+msgstr "각 행은 하나의 텍스트입니다."
 
 msgid "Each run makes its own"
 msgstr "실행마다 새로 만듭니다"
@@ -10143,6 +10177,9 @@ msgstr "원인을 찾아 고치고 다시 실행해 줘"
 msgid "Finder"
 msgstr "Finder"
 
+msgid "Fine-tune"
+msgstr "파인튜닝"
+
 msgid "Fine-tune a language model"
 msgstr "언어 모델 파인튜닝"
 
@@ -10151,6 +10188,9 @@ msgstr "내 데이터로 소규모 모델 미세 조정…"
 
 msgid "Fine-tune a small model with LoRA"
 msgstr "LoRA로 소규모 모델 미세 조정"
+
+msgid "Fine-tune an adapter (LoRA)"
+msgstr "어댑터 파인튜닝(LoRA)"
 
 msgid "Fine-tune an open model on your data, or run your own training script on this machine."
 msgstr "내 데이터로 공개 모델을 파인튜닝하거나 이 컴퓨터에서 직접 만든 학습 스크립트를 실행하세요."
@@ -10183,11 +10223,20 @@ msgstr "이동을 마무리하는 중…"
 msgid "First page"
 msgstr "첫 페이지"
 
+msgid "First rows"
+msgstr "첫 행"
+
 msgid "First time? Turn on device code sign-in in <0>ChatGPT settings</0>."
 msgstr "처음이신가요? <0>ChatGPT 설정</0>에서 기기 코드 로그인을 켜세요."
 
 msgid "Fit"
 msgstr "맞춤"
+
+msgid "Fits on one GPU with {room} of room to train"
+msgstr "GPU 하나에 들어가며 학습용으로 {room}가 남습니다"
+
+msgid "Fits on this machine with {room} of room to train"
+msgstr "이 컴퓨터에 들어가며 학습용으로 {room}가 남습니다"
 
 msgid "Fits this machine"
 msgstr "이 컴퓨터에 맞음"
@@ -10540,6 +10589,9 @@ msgstr "이 턴 전후의 worktree 스냅샷을 기준으로 합니다. 같은 �
 
 msgid "From snapshots of the worktree before and after this turn. Another chat worked here at the same time, so this list has only the files this chat edited with its file tools. Other changes are listed apart."
 msgstr "이 턴 전후의 worktree 스냅샷을 기준으로 합니다. 같은 시간에 다른 채팅이 여기서 작업했으므로, 이 목록에는 이 채팅이 파일 도구로 편집한 파일만 표시됩니다. 다른 변경은 따로 표시됩니다."
+
+msgid "From your runs"
+msgstr "내 실행에서"
 
 msgid "Front matter hidden. Switch to Markdown to edit it"
 msgstr "프런트매터 숨김. 편집하려면 Markdown으로 전환하세요"
@@ -11320,6 +11372,9 @@ msgstr "https://"
 msgid "https://github.com/owner/repo.git or /path/to/repo"
 msgstr "https://github.com/owner/repo.git 또는 /path/to/repo"
 
+msgid "Hugging Face lists no size for its weights."
+msgstr "Hugging Face에 가중치 크기가 나와 있지 않습니다."
+
 msgid "Human"
 msgstr "사람"
 
@@ -12059,6 +12114,16 @@ msgstr "이 구독은 회원이 아닌 조직에 이미 연결되어 있습니�
 msgid "It is linked to {organization}."
 msgstr "{organization}에 연결되어 있습니다."
 
+msgid "It is not on this machine yet."
+msgstr "아직 이 컴퓨터에 없습니다."
+
+#. placeholder {0}: formatBytes(freeDiskBytes)
+msgid "It is not on this machine yet. You have {0} of free disk space."
+msgstr "아직 이 컴퓨터에 없습니다. 디스크 여유 공간은 {0}입니다."
+
+msgid "It is on this machine and ready to use."
+msgstr "이 컴퓨터에 있으며 바로 사용할 수 있습니다."
+
 msgid "It is yours alone. Talk to it here, and add it to groups when you want its help there."
 msgstr "오직 나만의 에이전트입니다. 여기에서 대화하고, 도움이 필요할 때 그룹에 추가하세요."
 
@@ -12242,6 +12307,9 @@ msgstr "계속 기다리기"
 
 msgid "Keep working"
 msgstr "계속 작업"
+
+msgid "Kept for the system"
+msgstr "시스템용으로 남겨 둠"
 
 msgid "Kept the new file because it changed after it was created"
 msgstr "새 파일을 유지했습니다, 생성 후 내용이 바뀌었습니다"
@@ -12516,6 +12584,10 @@ msgstr "나가는 중..."
 msgid "Left alone, changed since this turn: {skippedNames}"
 msgstr "그대로 둠, 이 턴 이후 변경됨: {skippedNames}"
 
+msgctxt "memory that the model does not use"
+msgid "Left free"
+msgstr "남는 공간"
+
 msgid "Left organization"
 msgstr "조직에서 나갔습니다"
 
@@ -12569,6 +12641,9 @@ msgstr "라이트 테마"
 
 msgid "Like building with Paradev?"
 msgstr "Paradev로 만드는 게 즐거우신가요?"
+
+msgid "Likes"
+msgstr "좋아요"
 
 msgid "Lime"
 msgstr "라임"
@@ -13032,6 +13107,9 @@ msgstr "불러오는 중..."
 msgid "Loading…"
 msgstr "불러오는 중…"
 
+msgid "Loads, but leaves too little room to train"
+msgstr "로드되지만 학습할 공간이 너무 적습니다"
+
 msgctxt "MCP server scope"
 msgid "local"
 msgstr "로컬"
@@ -13417,6 +13495,9 @@ msgstr "메모리 점유율"
 
 msgid "Memory to load"
 msgstr "불러올 때 필요한 메모리"
+
+msgid "Memory to load the weights"
+msgstr "가중치를 로드하는 데 필요한 메모리"
 
 msgctxt "machine pressure"
 msgid "Memory-bound"
@@ -13975,11 +14056,17 @@ msgstr "여유 디스크 공간 {0}이(가) 필요합니다"
 msgid "Needs {0} of free disk space. {1} is free."
 msgstr "여유 디스크 공간 {0}이(가) 필요합니다. 현재 {1} 남았습니다."
 
+msgid "Needs {weights} to load"
+msgstr "로드하는 데 {weights} 필요"
+
 msgid "Needs Action"
 msgstr "조치 필요"
 
 msgid "Needs approval"
 msgstr "승인 필요"
+
+msgid "Needs approval on Hugging Face"
+msgstr "Hugging Face에서 승인 필요"
 
 msgid "Needs attention"
 msgstr "확인 필요"
@@ -13992,6 +14079,9 @@ msgstr "내 확인 필요"
 
 msgid "Needs retry"
 msgstr "재시도 필요"
+
+msgid "Needs some work before fine-tuning"
+msgstr "파인튜닝 전에 준비가 필요합니다"
 
 msgid "Needs tests"
 msgstr "테스트 필요"
@@ -15355,8 +15445,16 @@ msgstr "포커스 변경 시"
 msgid "On GitHub, it has 15k+ stars, 1,000+ forks, and 100+ contributors. It also hit #1 on Product Hunt."
 msgstr "GitHub에서 스타 15k+, 포크 1,000+, 기여자 100명 이상을 보유하고 있습니다. Product Hunt에서도 1위를 차지했습니다."
 
+msgid "On Hugging Face"
+msgstr "Hugging Face"
+
 msgid "On iPhone and iPad, requires iOS 26 or iPadOS 26 or later. Included with Paradev Pro."
 msgstr "iPhone 및 iPad에서는 iOS 26 또는 iPadOS 26 이상이 필요합니다. Paradev Pro에 포함되어 있습니다."
+
+#. placeholder {0}: memory.name
+msgctxt "on one GPU of this model"
+msgid "On one {0}"
+msgstr "{0} 하나에서"
 
 msgid "On our radar. Order and scope may change."
 msgstr "지켜보고 있습니다. 순서와 범위는 바뀔 수 있습니다."
@@ -15405,6 +15503,9 @@ msgstr "엔지니어 한 명이 10개 이상의 작업 흐름을 동시에 유�
 
 msgid "One engineer sustains 3 or more agent workstreams through a workday."
 msgstr "엔지니어 한 명이 하루 근무 내내 3개 이상의 에이전트 작업 흐름을 유지합니다."
+
+msgid "One GPU has"
+msgstr "GPU 하나의 용량"
 
 msgid "One human drives at most one agent at a time."
 msgstr "사람 한 명이 한 번에 최대 한 개의 에이전트를 다룹니다."
@@ -15612,6 +15713,10 @@ msgstr "열기"
 
 msgid "Open"
 msgstr "열기"
+
+msgctxt "anyone can download the model"
+msgid "Open"
+msgstr "공개"
 
 msgctxt "pull request or issue state"
 msgid "Open"
@@ -15931,6 +16036,9 @@ msgstr "내비게이션 열기"
 
 msgid "Open on GitHub"
 msgstr "GitHub에서 열기"
+
+msgid "Open on Hugging Face"
+msgstr "Hugging Face에서 열기"
 
 msgid "Open page"
 msgstr "페이지 열기"
@@ -16378,6 +16486,9 @@ msgstr "소유자 권한 필요"
 
 msgid "Owns every PTY session and survives app restarts."
 msgstr "모든 PTY 세션을 소유하며 앱을 다시 시작해도 살아 있습니다."
+
+msgid "p95 latency"
+msgstr "p95 지연 시간"
 
 msgid "Package"
 msgstr "패키지"
@@ -16829,6 +16940,12 @@ msgstr "결제 완료"
 msgid "PDF"
 msgstr "PDF"
 
+msgid "Peak in your runs"
+msgstr "내 실행의 최대치"
+
+msgid "Peak memory"
+msgstr "최대 메모리"
+
 msgid "Peak pace"
 msgstr "최고 속도"
 
@@ -16961,9 +17078,6 @@ msgstr "환경 선택"
 
 msgid "Pick an icon and a color, or upload a custom image. Defaults to the linked GitHub owner's avatar."
 msgstr "아이콘과 색상을 고르거나 직접 만든 이미지를 업로드하세요. 기본값은 연결된 GitHub 소유자의 아바타입니다."
-
-msgid "Pick an open model as your base, then train it on your data in a chat."
-msgstr "공개 모델을 기본으로 고른 다음 채팅에서 내 데이터로 학습시키세요."
 
 msgid "Pick any"
 msgstr "원하는 만큼 선택"
@@ -17253,6 +17367,9 @@ msgstr "접두사"
 
 msgid "Prefix of this team's task IDs. Changing it renames every task in the team."
 msgstr "이 팀 작업 ID의 접두사입니다. 변경하면 팀의 모든 작업 ID가 바뀝니다."
+
+msgid "Prepare with an agent"
+msgstr "에이전트와 함께 준비"
 
 msgid "Preparing"
 msgstr "준비 중"
@@ -17580,6 +17697,9 @@ msgstr "속성"
 
 msgid "Provide either id or slug"
 msgstr "id 또는 슬러그 중 하나를 제공하세요"
+
+msgid "Provider"
+msgstr "제공자"
 
 msgid "Providers"
 msgstr "제공업체"
@@ -18102,6 +18222,9 @@ msgstr "준비됨"
 msgctxt "cloud workspace status"
 msgid "Ready"
 msgstr "준비됨"
+
+msgid "Ready for fine-tuning as it is"
+msgstr "그대로 파인튜닝할 수 있습니다"
 
 msgid "Ready for review"
 msgstr "리뷰 준비됨"
@@ -19337,6 +19460,9 @@ msgstr "역할을 변경했습니다"
 msgid "Roll back an agent session to any checkpoint, conversation and file changes together."
 msgstr "에이전트 세션을 어떤 체크포인트로든 되돌립니다. 대화와 파일 변경을 함께 되돌립니다."
 
+msgid "Room to train"
+msgstr "학습용 공간"
+
 msgid "Rotate"
 msgstr "회전"
 
@@ -19465,6 +19591,9 @@ msgstr "워크스페이스에서 실행"
 
 msgid "run issues in workspaces"
 msgstr "워크스페이스에서 이슈를 실행할"
+
+msgid "Run it"
+msgstr "실행하기"
 
 msgid "Run more seeds"
 msgstr "시드 더 실행"
@@ -19611,6 +19740,9 @@ msgstr "온라인 호스트를 찾지 못한 실행"
 
 msgid "Runs that started their workspace in the last 7 days"
 msgstr "지난 7일 동안 워크스페이스를 시작한 실행"
+
+msgid "Runs that used it"
+msgstr "이 데이터를 사용한 실행"
 
 msgid "Runs the tests and reviews each pull request you're asked to review."
 msgstr "테스트를 실행하고 리뷰를 요청받은 모든 풀 리퀘스트를 리뷰합니다."
@@ -19907,6 +20039,9 @@ msgstr "변경된 파일 검색"
 msgid "Search chats..."
 msgstr "채팅 검색..."
 
+msgid "Search datasets"
+msgstr "데이터세트 검색"
+
 msgid "Search developers"
 msgstr "개발자 검색"
 
@@ -20044,6 +20179,9 @@ msgstr "순위표에서 대결 상대 검색"
 
 msgid "Search the web"
 msgstr "웹 검색"
+
+msgid "Search this machine"
+msgstr "이 컴퓨터에서 검색"
 
 msgid "Search triggers..."
 msgstr "트리거 검색..."
@@ -20192,6 +20330,7 @@ msgstr "최근 30일 사용량이 공개 리더보드에서 어디쯤인지 확�
 msgid "Seed"
 msgstr "시드"
 
+#. placeholder {0}: formatNumber(result.seed)
 #. placeholder {0}: formatNumber(run.seed)
 #. placeholder {0}: formatNumber(run.spec.seed)
 msgid "seed {0}"
@@ -21933,6 +22072,9 @@ msgstr "{0}단계"
 msgid "Steps 3 and 4 repeat until the page is right."
 msgstr "페이지가 완성될 때까지 3단계와 4단계를 반복합니다."
 
+msgid "Steps/min"
+msgstr "단계/분"
+
 msgid "Still asks in Full access mode"
 msgstr "전체 액세스 모드에서도 확인을 요청합니다"
 
@@ -22799,6 +22941,12 @@ msgstr "빌드가 {BUILD_LIMIT_MINUTES}분 넘게 실행되어 중지되었습�
 msgid "The build stopped unexpectedly"
 msgstr "빌드가 예기치 않게 중지되었습니다"
 
+msgid "The built-in fine-tuning cannot read these columns, or there is no split named train."
+msgstr "기본 제공 파인튜닝이 이 열을 읽을 수 없거나 train이라는 분할이 없습니다."
+
+msgid "The built-in fine-tuning trains text models. An agent can write a script for this one."
+msgstr "기본 제공 파인튜닝은 텍스트 모델을 학습합니다. 이 모델은 에이전트가 스크립트를 작성할 수 있습니다."
+
 msgid "The button now stands out. I checked it in your pane."
 msgstr "버튼이 이제 눈에 띕니다. 패널에서 확인했습니다."
 
@@ -23223,6 +23371,9 @@ msgstr "사이트의 인증서가 만료되었습니다"
 msgid "The site's certificate is invalid"
 msgstr "사이트의 인증서가 올바르지 않습니다"
 
+msgid "The size of this model is not known"
+msgstr "이 모델의 크기를 알 수 없습니다"
+
 msgid "The stack changed while this was open. Check it and try again."
 msgstr "열려 있는 동안 스택이 바뀌었습니다. 확인한 뒤 다시 시도하세요."
 
@@ -23270,6 +23421,18 @@ msgstr "사용자는 툴팁에 단축키만 표시하기를 원합니다.\n"
 "1. 툴팁 호출 위치를 찾습니다.\n"
 "2. 레이블을 제거하고 `HotkeyLabel` 키캡은 유지합니다.\n"
 "3. Kbd 스타일이 칩 배경에서도 보이는지 확인합니다."
+
+msgid "The weights are downloading to this machine."
+msgstr "가중치를 이 컴퓨터로 다운로드하고 있습니다."
+
+#. placeholder {0}: formatBytes(memory.totalBytes)
+#. placeholder {1}: formatBytes(fit.reservedBytes)
+msgid "The weights need {weights} of {0}. Anvil keeps {1} free for the system."
+msgstr "가중치에 {0} 중 {weights}가 필요합니다. Anvil은 시스템용으로 {1}를 비워 둡니다."
+
+#. placeholder {0}: formatBytes(memory.totalBytes)
+msgid "The weights need {weights}, and the most that one run gets here is {0}."
+msgstr "가중치에 {weights}가 필요하지만, 여기서 실행 하나가 쓸 수 있는 최대치는 {0}입니다."
 
 msgid "The workspace could not be created."
 msgstr "워크스페이스를 만들 수 없습니다."
@@ -23479,6 +23642,9 @@ msgstr "이 구성이 올바르지 않습니다: {0}"
 msgid "This conversation is too long for the model"
 msgstr "이 대화는 모델이 처리하기에 너무 깁니다"
 
+msgid "This data is not on Hugging Face, so Anvil cannot show its rows here. Open a run to see the project that has it."
+msgstr "이 데이터는 Hugging Face에 없어서 Anvil이 여기에 행을 표시할 수 없습니다. 실행을 열면 데이터가 있는 프로젝트를 볼 수 있습니다."
+
 msgid "This deletes the Dev and your chat with it, and takes it out of every group. It cannot be undone."
 msgstr "Dev와 해당 채팅이 삭제되고 모든 그룹에서 제거됩니다. 이 작업은 되돌릴 수 없습니다."
 
@@ -23596,6 +23762,9 @@ msgstr "이 Mac"
 
 msgid "This machine"
 msgstr "이 컴퓨터"
+
+msgid "This machine has"
+msgstr "이 컴퓨터의 용량"
 
 msgid "This machine size is not available for your organization. Pick another size"
 msgstr "이 머신 크기는 조직에서 사용할 수 없습니다. 다른 크기를 선택하세요"
@@ -23910,6 +24079,10 @@ msgstr "티켓부터 프로덕션까지 중앙값 하루 미만"
 msgid "Tier"
 msgstr "등급"
 
+msgctxt "the model barely fits in memory"
+msgid "Tight"
+msgstr "빠듯함"
+
 msgid "Time"
 msgstr "시간"
 
@@ -24050,6 +24223,9 @@ msgstr "세션당 토큰, 최근 30일"
 msgid "Tokens stay off your machine"
 msgstr "토큰은 내 머신에 남지 않습니다"
 
+msgid "Tokens/s"
+msgstr "토큰/초"
+
 msgid "Tomorrow"
 msgstr "내일"
 
@@ -24060,6 +24236,16 @@ msgstr "차이가 작아 판단할 수 없습니다: {name}와(과) 기준선의
 #. placeholder {1}: number(best.mean)
 msgid "Too close to call. <0>{0}</0> is slightly ahead ({metric} {1}), but the difference can come from the seed."
 msgstr "차이가 작아 판단할 수 없습니다. <0>{0}</0>이(가) 조금 앞서지만({metric} {1}) 시드에 따른 차이일 수 있습니다."
+
+msgctxt "the model does not fit in memory"
+msgid "Too large"
+msgstr "너무 큼"
+
+msgid "Too large for one of your GPUs"
+msgstr "GPU 하나에 비해 너무 큽니다"
+
+msgid "Too large for this machine"
+msgstr "이 컴퓨터에 비해 너무 큽니다"
 
 msgid "Too large to expand"
 msgstr "너무 커서 펼칠 수 없음"
@@ -24180,6 +24366,9 @@ msgstr "Python 3으로 예제 텍스트에서 문자 단위 모델을 학습합�
 
 msgid "Train a tiny model from scratch"
 msgstr "아주 작은 모델을 처음부터 학습"
+
+msgid "Train every weight"
+msgstr "모든 가중치 학습"
 
 msgid "Train from scratch on sample text for 60 steps. Saves validation loss and a checkpoint."
 msgstr "예제 텍스트를 사용해 처음부터 60단계 동안 학습합니다. 검증 손실과 체크포인트를 저장합니다."
@@ -24346,6 +24535,10 @@ msgstr "양손"
 
 msgid "Type"
 msgstr "타입"
+
+msgctxt "kind of model"
+msgid "Type"
+msgstr "유형"
 
 msgctxt "sort order"
 msgid "Type"
@@ -24927,9 +25120,6 @@ msgstr "다른 포트 사용"
 msgid "Use Any Agents"
 msgstr "어떤 에이전트든 사용"
 
-msgid "Use as base"
-msgstr "기본으로 사용"
-
 msgid "Use as workspace run"
 msgstr "워크스페이스 실행으로 사용"
 
@@ -24941,6 +25131,9 @@ msgstr "Claude Code, Codex 등 어떤 코딩 에이전트든 사용하세요. �
 
 msgid "Use example"
 msgstr "예제 사용"
+
+msgid "Use for a new run"
+msgstr "새 실행에 사용"
 
 msgid "Use global default"
 msgstr "전역 기본값 사용"
@@ -24992,9 +25185,6 @@ msgstr "새롭게 디자인된 창 레이아웃을 사용합니다: 아이콘 �
 
 msgid "Use this account"
 msgstr "이 계정 사용"
-
-msgid "Use this dataset"
-msgstr "이 데이터셋 사용"
 
 msgid "Use this folder"
 msgstr "이 폴더 사용"
@@ -25483,6 +25673,9 @@ msgstr "주간 가입 완료율"
 msgid "Weekly Sonnet limit reached"
 msgstr "Sonnet 주간 한도에 도달했습니다"
 
+msgid "Weights"
+msgstr "가중치"
+
 msgid "Welcome back"
 msgstr "다시 오신 것을 환영합니다"
 
@@ -25630,6 +25823,9 @@ msgstr "지금까지 출시한 것"
 
 msgid "What would you like to know?"
 msgstr "무엇을 알고 싶으신가요?"
+
+msgid "What you can do with it"
+msgstr "이 모델로 할 수 있는 일"
 
 msgid "What you get"
 msgstr "제공되는 기능"
@@ -26026,6 +26222,10 @@ msgstr "노랑"
 msgid "Yes"
 msgstr "예"
 
+msgctxt "the model fits in memory"
+msgid "Yes"
+msgstr "예"
+
 msgid "Yes, demote me"
 msgstr "네, 강등하겠습니다"
 
@@ -26194,6 +26394,9 @@ msgstr "저장하지 않은 환경 변수가 있습니다. 정말 닫을까요?"
 
 msgid "You install and connect once per account."
 msgstr "설치와 연결은 계정당 한 번만 하면 됩니다."
+
+msgid "You need to accept its license on Hugging Face before you download it."
+msgstr "다운로드하기 전에 Hugging Face에서 라이선스에 동의해야 합니다."
 
 msgid "You need to be part of an organization to connect accounts."
 msgstr "계정을 연결하려면 조직에 속해 있어야 합니다."
@@ -26399,6 +26602,9 @@ msgstr "입력한 프롬프트"
 
 msgid "Your rank"
 msgstr "내 순위"
+
+msgid "Your results with this model"
+msgstr "이 모델로 얻은 내 결과"
 
 #. placeholder {0}: String(gaps.length)
 msgid "Your rung is a weighted score across the {0} objectives measured for you, so a strong one offsets a weak one. Measured over the trailing 30 days."
