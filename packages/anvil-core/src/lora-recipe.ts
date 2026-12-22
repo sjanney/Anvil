@@ -251,19 +251,19 @@ def train_with_peft():
 
     optimizer = torch.optim.AdamW([p for p in model.parameters() if p.requires_grad], lr=args.learning_rate)
     validate(0)
-    recent, step = [], 0
+    recent, step, gradient_norm = [], 0, 0.0
     started = time.monotonic()
     for step in range(1, args.steps + 1):
         at = (step - 1) * args.batch_size
         loss = loss_of([train[(at + offset) % len(train)] for offset in range(args.batch_size)])
         if loss is not None:
             loss.backward()
-            torch.nn.utils.clip_grad_norm_(model.parameters(), 1.0)
+            gradient_norm = torch.nn.utils.clip_grad_norm_(model.parameters(), 1.0).item()
             optimizer.step()
             optimizer.zero_grad()
             recent.append(loss.item())
         if step % report_every == 0 and recent:
-            log(step, loss=sum(recent) / len(recent))
+            log(step, loss=sum(recent) / len(recent), gradient_norm=gradient_norm)
             recent = []
         if stopping:
             print("Stopping: saving the adapter first.")

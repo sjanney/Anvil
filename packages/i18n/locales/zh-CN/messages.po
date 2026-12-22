@@ -209,10 +209,6 @@ msgstr "{0, plural, other {# 个标签}}"
 msgid "{0, plural, one {# login} other {# logins}}"
 msgstr "{0, plural, one {#项登录信息} other {#项登录信息}}"
 
-#. placeholder {0}: gpus.length
-msgid "{0, plural, one {# NVIDIA GPU} other {# NVIDIA GPUs}}"
-msgstr "{0, plural, other {# 块 NVIDIA GPU}}"
-
 #. placeholder {0}: summary.passed
 msgid "{0, plural, one {# passed} other {# passed}}"
 msgstr "{0, plural, one {#项通过} other {#项通过}}"
@@ -267,6 +263,10 @@ msgstr "{0, plural, one {#个结果} other {#个结果}}"
 #. placeholder {0}: ended.length
 msgid "{0, plural, one {# run ended} other {# runs ended}}"
 msgstr "{0, plural, other {# 次运行已结束}}"
+
+#. placeholder {0}: queue.length
+msgid "{0, plural, one {# run is waiting.} other {# runs are waiting.}}"
+msgstr "{0, plural, other {# 个运行正在等待。}}"
 
 #. placeholder {0}: agents.length
 msgid "{0, plural, one {# running agent: hide details} other {# running agents: hide details}}"
@@ -421,6 +421,14 @@ msgstr "{0, plural, one {运行#个工作区} other {运行#个工作区}}"
 msgid "{0, plural, one {Show # more line} other {Show # more lines}}"
 msgstr "{0, plural, one {再显示#行} other {再显示#行}}"
 
+#. placeholder {0}: gpus.length
+msgid "{0, plural, one {The GPU can take a run} other {All # GPUs can take a run}}"
+msgstr "{0, plural, other {全部 # 块 GPU 都可以接受运行}}"
+
+#. placeholder {0}: gpus.length
+msgid "{0, plural, one {The GPU is training} other {All # GPUs are training}}"
+msgstr "{0, plural, other {全部 # 块 GPU 都在训练}}"
+
 #. placeholder {0}: move.chats.total - move.chats.ready
 msgid "{0, plural, one {This workspace moved. Its # chat stayed here.} other {This workspace moved. Its # chats stayed here.}}"
 msgstr "{0, plural, one {此工作区已移动。它的 # 个聊天留在了这里。} other {此工作区已移动。它的 # 个聊天留在了这里。}}"
@@ -446,10 +454,6 @@ msgstr "{0} · 已用 {1}"
 #. placeholder {0}: host.version
 msgid "{0} · behind"
 msgstr "{0} · 落后"
-
-#. placeholder {0}: appleGpu.name
-msgid "{0} (shares the main memory)"
-msgstr "{0}（共享主内存）"
 
 #. placeholder {0}: creator.name
 #. placeholder {0}: option.name
@@ -496,6 +500,10 @@ msgstr "{0} 分支"
 msgid "{0} calls"
 msgstr "{0} 次调用"
 
+#. placeholder {0}: formatList(free.map(nameOf), { type: "conjunction" })
+msgid "{0} can take a run"
+msgstr "{0} 可以接受运行"
+
 #. placeholder {0}: params?.agent
 msgid "{0} cannot be signed in this way yet."
 msgstr "{0}还不能用这种方式登录。"
@@ -527,9 +535,15 @@ msgstr "{0}，尾号{1}"
 msgid "{0} files already exist in {where}. Do you want to replace them?"
 msgstr "{where}中已存在{0}个文件。是否要替换它们？"
 
+#. placeholder {0}: formatBytes(data.freeDiskBytes)
 #. placeholder {0}: formatBytes(free)
 msgid "{0} free"
 msgstr "剩余 {0}"
+
+#. placeholder {0}: nameOf(gpu)
+#. placeholder {1}: formatBytes(gpu.totalBytes - gpu.usedBytes)
+msgid "{0} has {1} of free memory."
+msgstr "{0} 有 {1} 可用显存。"
 
 #. placeholder {0}: displayName(variables.name)
 msgid "{0} installed"
@@ -587,7 +601,9 @@ msgstr "{0} 正在处理"
 msgid "{0} more. Refine your search"
 msgstr "还有{0}个。请细化搜索"
 
+#. placeholder {0}: formatBytes(usedBytes)
 #. placeholder {0}: formatNumber(group.runs.length)
+#. placeholder {1}: formatBytes(totalBytes)
 #. placeholder {1}: formatNumber(group.experiment.maxRuns)
 msgid "{0} of {1}"
 msgstr "{0} / {1}"
@@ -613,9 +629,19 @@ msgstr "{1}项检查中有{0}项在运行"
 msgid "{0} of {1} GB"
 msgstr "{0} / {1} GB"
 
+#. placeholder {0}: watts(processor.powerW)
+#. placeholder {1}: watts(processor.powerLimitW)
+msgctxt "watts"
+msgid "{0} of {1} W"
+msgstr "{0} / {1} W"
+
 #. placeholder {0}: issues.length
 msgid "{0} of {totalCount}"
 msgstr "{0}/{totalCount}"
+
+#. placeholder {0}: formatBytes(freeBytes)
+msgid "{0} of memory is free."
+msgstr "可用显存为 {0}。"
 
 #. placeholder {0}: formatCompactNumber(payers.own)
 #. placeholder {1}: formatCompactNumber(payers.company)
@@ -683,6 +709,11 @@ msgstr "{0} 已更新"
 msgid "{0} vs {1}"
 msgstr "{0} 对战 {1}"
 
+#. placeholder {0}: watts(processor.powerW)
+msgctxt "watts"
+msgid "{0} W"
+msgstr "{0} W"
+
 #. placeholder {0}: file.path
 msgid "{0} was deleted in this change."
 msgstr "{0}已在此更改中被删除。"
@@ -706,7 +737,6 @@ msgstr "{1} 回合结束，{0} 以伤害判定获胜"
 msgid "{0}, {outcome}{1}"
 msgstr "{0}，{outcome}{1}"
 
-#. placeholder {0}: run.name
 #. placeholder {0}: run.spec.name
 msgid "{0}, its metrics, logs and checkpoints will be removed from this machine. You cannot undo this."
 msgstr "{0} 及其指标、日志和检查点将从这台机器上移除。此操作无法撤销。"
@@ -1007,6 +1037,9 @@ msgstr "{count, plural, one {# 个终端已停止，无法重新启动。} other
 
 msgid "{count, plural, one {# training run is active} other {# training runs are active}}"
 msgstr "{count, plural, other {有 # 个训练运行正在进行}}"
+
+msgid "{count, plural, one {# waiting} other {# waiting}}"
+msgstr "{count, plural, other {# 个等待中}}"
 
 msgid "{count, plural, one {# workspace} other {# workspaces}}"
 msgstr "{count, plural, one {#个工作区} other {#个工作区}}"
@@ -1471,6 +1504,9 @@ msgstr "{name} 已放回原位。"
 msgid "{name} writes these notes itself, from what it is told. To change one, tell it in the chat."
 msgstr "{name} 会根据别人告诉它的内容自己写下这些笔记。要修改某一条,请在聊天中告诉它。"
 
+msgid "{name}, its metrics, logs and checkpoints will be removed from this machine. You cannot undo this."
+msgstr "{name} 及其指标、日志和检查点将从这台机器上移除。此操作无法撤销。"
+
 msgid "{name}: {hours} hours ({gbHours} GB-hours) per seat"
 msgstr "{name}：每席位 {hours} 小时（{gbHours} GB 小时）"
 
@@ -1663,6 +1699,9 @@ msgstr "{seconds} 秒"
 
 msgid "{selectedCount} selected"
 msgstr "已选择{selectedCount}项"
+
+msgid "{share} busy"
+msgstr "占用 {share}"
 
 msgid "{share}% human"
 msgstr "人类{share}%"
@@ -2146,6 +2185,10 @@ msgstr "多数生产变更在无人阅读差异的情况下合并。"
 msgid "A manifest and a few skill files. Paradev puts it where every agent looks."
 msgstr "一个清单文件加几个技能文件。Paradev 会把它放到每个智能体查找的位置。"
 
+#. placeholder {0}: formatNumber(fits, { notation: "compact", maximumFractionDigits: 1, })
+msgid "A model of up to {0} parameters, with room to fine-tune it."
+msgstr "最多 {0} 参数的模型，并留有微调空间。"
+
 msgid "A new version of Paradev is out. Reload to continue."
 msgstr "Paradev 已有新版本。请重新加载以继续。"
 
@@ -2197,6 +2240,11 @@ msgstr "例行任务需要一个计划或要关注的内容。"
 msgid "A run for this automation is already in progress."
 msgstr "此自动化已有一次运行正在进行中。"
 
+#. placeholder {0}: formatBytes(minFreeDiskBytes)
+#. placeholder {1}: formatBytes(freeDiskBytes)
+msgid "A run starts when {0} is free, and {1} is free now."
+msgstr "有 {0} 可用空间时运行才会开始，当前可用 {1}。"
+
 msgid "A running box restarts. Files and uncommitted changes are kept. The project's start services and agent sessions start again; anything else running in a terminal stops."
 msgstr "正在运行的机器会重启。文件和未提交的更改会保留。项目的启动服务和智能体会话会重新开始；终端中运行的其他内容将停止。"
 
@@ -2219,6 +2267,7 @@ msgid "About"
 msgstr "关于"
 
 #. placeholder {0}: formatBytes(fit.fullTrainingBytes)
+#. placeholder {0}: formatElapsed(0, expectedMs)
 msgid "about {0}"
 msgstr "约 {0}"
 
@@ -3277,6 +3326,12 @@ msgstr "Anthropic拒绝了此API密钥。"
 
 msgid "Anthropic rejected this token."
 msgstr "Anthropic拒绝了此令牌。"
+
+msgid "Anvil also stops a run when its loss explodes or is not a number."
+msgstr "当损失激增或不是数字时，Anvil 也会停止运行。"
+
+msgid "Anvil found no GPU, so runs use the CPU, one at a time."
+msgstr "Anvil 没有找到 GPU，因此运行会逐个使用 CPU。"
 
 msgid "Anvil has no saved code for this run. It saves the code of each run in a Git project."
 msgstr "Anvil 没有保存此运行的代码。在 Git 项目中，它会保存每次运行的代码。"
@@ -7059,9 +7114,6 @@ msgstr "无法加载这个 Dev。"
 msgid "Couldn't load this run's payload."
 msgstr "无法加载此次运行的负载。"
 
-msgid "Couldn't load training runs"
-msgstr "无法加载训练运行"
-
 msgid "Couldn't load your chats. Trying again…"
 msgstr "无法加载你的聊天。正在重试…"
 
@@ -7891,7 +7943,7 @@ msgstr "删除“{title}”？"
 msgid "Delete “{title}”?"
 msgstr "删除“{title}”？"
 
-#. placeholder {0}: run.name
+#. placeholder {0}: row.name
 msgid "Delete {0}"
 msgstr "删除 {0}"
 
@@ -8690,6 +8742,10 @@ msgstr "已下载"
 msgid "Downloaded models"
 msgstr "已下载的模型"
 
+#. placeholder {0}: formatNumber(storage.modelsBytes / usedBytes, { style: "percent", maximumFractionDigits: 0, })
+msgid "Downloaded models take {0} of it."
+msgstr "其中已下载的模型占 {0}。"
+
 msgctxt "Paradev tool"
 msgid "Downloaded page"
 msgstr "已下载页面"
@@ -9380,6 +9436,9 @@ msgstr "展开工作区"
 
 msgid "Expected answer"
 msgstr "预期回答"
+
+msgid "Expected time"
+msgstr "预计时间"
 
 #. placeholder {0}: entry.expected
 msgid "Expected: {0}"
@@ -10132,6 +10191,9 @@ msgstr "筛选，{activeFilterCount}项生效"
 msgid "Find"
 msgstr "查找"
 
+msgid "Find a model"
+msgstr "查找模型"
+
 msgid "Find a person…"
 msgstr "查找成员…"
 
@@ -10529,9 +10591,6 @@ msgstr "免费版"
 
 msgid "Free credits"
 msgstr "免费额度"
-
-msgid "Free disk space"
-msgstr "可用磁盘空间"
 
 msgid "Free disk space to keep (GiB)"
 msgstr "要保留的可用磁盘空间 (GiB)"
@@ -10931,7 +10990,7 @@ msgstr "已获取工作区链接"
 msgid "GPU"
 msgstr "GPU"
 
-#. placeholder {0}: String(gpu.id)
+#. placeholder {0}: String(index)
 #. placeholder {0}: formatList(ids.map(String))
 msgctxt "which GPUs a training run uses"
 msgid "GPU {0}"
@@ -12338,6 +12397,10 @@ msgstr "Kiet Ho、Satya Patel 和 Avi Peltz 在 YC 演讲"
 msgid "Kill Terminal Session"
 msgstr "终止终端会话"
 
+msgctxt "model or run"
+msgid "Kind"
+msgstr "类型"
+
 msgid "Knock out some TODOs"
 msgstr "清掉一些TODO"
 
@@ -12378,9 +12441,6 @@ msgstr "大型"
 
 msgid "Largest machine"
 msgstr "最大机器"
-
-msgid "Largest runs"
-msgstr "占用空间最大的运行"
 
 msgid "Last 3 months"
 msgstr "最近3个月"
@@ -12659,6 +12719,9 @@ msgstr "限制为 {organizationName}？"
 
 msgid "Limit to people invited?"
 msgstr "限制为仅受邀者？"
+
+msgid "Limits"
+msgstr "限制"
 
 #. placeholder {0}: m.startLine
 #. placeholder {0}: metadata.startLine
@@ -13728,6 +13791,13 @@ msgstr "多数新文件中出现了模型建议的代码。"
 msgid "Models"
 msgstr "模型"
 
+msgid "Models and runs use {used}"
+msgstr "模型和运行占用 {used}"
+
+#. placeholder {0}: formatBytes(storage.freeBytes)
+msgid "Models and runs use {used}, and {0} is free"
+msgstr "模型和运行占用 {used}，剩余 {0}"
+
 msgid "Models used"
 msgstr "使用的模型"
 
@@ -14220,6 +14290,9 @@ msgstr "向分支推送了新提交"
 
 msgid "New run"
 msgstr "新建运行"
+
+msgid "New runs wait for disk space"
+msgstr "新运行正在等待磁盘空间"
 
 msgid "New section"
 msgstr "新建分区"
@@ -14911,6 +14984,9 @@ msgstr "暂无公开的智能体配置。此页面已为将来的智能体配置
 msgid "No pull requests found."
 msgstr "未找到拉取请求。"
 
+msgid "No readings in this time."
+msgstr "这段时间没有读数。"
+
 msgid "No release notes at {url}"
 msgstr "{url} 上没有版本说明"
 
@@ -14952,6 +15028,9 @@ msgstr "还没有运行得出结果。"
 
 msgid "No run is clearly best on the results so far."
 msgstr "就目前的结果看，没有明显最好的运行。"
+
+msgid "No runs here yet."
+msgstr "这里还没有运行。"
 
 msgid "No runs yet"
 msgstr "还没有运行过"
@@ -15121,9 +15200,6 @@ msgstr "无"
 
 msgid "None"
 msgstr "无"
-
-msgid "None found. Runs use the processor."
-msgstr "未找到。运行将使用处理器。"
 
 msgid "None of these runs wrote metrics.json yet."
 msgstr "这些运行均未写入 metrics.json。"
@@ -15295,8 +15371,8 @@ msgstr "尚未安装任何内容。稍后启动智能体，或编写安装脚本
 msgid "Nothing is running. Archive it and create a new one."
 msgstr "没有任何东西在运行。归档它，再建一个。"
 
-msgid "Nothing is running. This machine is free."
-msgstr "没有正在运行的任务。这台机器处于空闲状态。"
+msgid "Nothing is waiting."
+msgstr "没有等待中的运行。"
 
 msgid "Nothing lives at {pathname}."
 msgstr "{pathname}下没有任何内容。"
@@ -17308,6 +17384,10 @@ msgstr "发表评论"
 msgid "Post reply"
 msgstr "发表回复"
 
+msgctxt "electric power of a GPU"
+msgid "Power"
+msgstr "功率"
+
 msgid "PR"
 msgstr "PR"
 
@@ -17550,6 +17630,9 @@ msgid "Processing..."
 msgstr "处理中..."
 
 msgid "Processor"
+msgstr "处理器"
+
+msgid "Processors"
 msgstr "处理器"
 
 msgid "Product"
@@ -18223,6 +18306,13 @@ msgctxt "cloud workspace status"
 msgid "Ready"
 msgstr "就绪"
 
+msgid "Ready for a run"
+msgstr "可以开始运行"
+
+#. placeholder {0}: formatBytes(freeBytes ?? 0)
+msgid "Ready for a run, with {0} of memory"
+msgstr "可以开始运行，有 {0} 内存可用"
+
 msgid "Ready for fine-tuning as it is"
 msgstr "无需处理即可微调"
 
@@ -18301,6 +18391,9 @@ msgstr "最近的账单"
 
 msgid "Recent prompts"
 msgstr "最近的提示词"
+
+msgid "Recent runs"
+msgstr "最近的运行"
 
 msgid "Recently deleted"
 msgstr "最近删除"
@@ -19436,6 +19529,9 @@ msgstr "已撤销"
 msgid "Rewrote it and published version 2."
 msgstr "已重写并发布版本 2。"
 
+msgid "Right now"
+msgstr "当前"
+
 msgid "right pane"
 msgstr "右侧面板"
 
@@ -19494,6 +19590,10 @@ msgstr "行有变更"
 msgid "Rows per page"
 msgstr "每页行数"
 
+msgid "Run"
+msgstr "运行"
+
+msgctxt "a training run"
 msgid "Run"
 msgstr "运行"
 
@@ -19694,9 +19794,6 @@ msgstr "正在立即运行“{name}”"
 msgid "Running agents on this profile lose access."
 msgstr "使用此配置文件运行中的智能体将失去访问权限。"
 
-msgid "Running and queued"
-msgstr "正在运行和排队中"
-
 msgctxt "Paradev tool"
 msgid "Running automation"
 msgstr "正在运行自动化"
@@ -19752,6 +19849,9 @@ msgstr "运行会等到有这么多可用空间后再开始，以免检查点占
 
 msgid "Runs while you sleep"
 msgstr "你睡觉时也在运行"
+
+msgid "Runs without a GPU go one at a time. GPU runs do not wait for them."
+msgstr "不使用 GPU 的运行会逐个进行，GPU 运行不需要等待它们。"
 
 msgid "Same as Switch Workspace"
 msgstr "与“切换工作区”相同"
@@ -20331,13 +20431,9 @@ msgid "Seed"
 msgstr "种子"
 
 #. placeholder {0}: formatNumber(result.seed)
+#. placeholder {0}: formatNumber(row.seed)
 #. placeholder {0}: formatNumber(run.seed)
-#. placeholder {0}: formatNumber(run.spec.seed)
 msgid "seed {0}"
-msgstr "种子 {0}"
-
-#. placeholder {0}: formatNumber(run.seed)
-msgid "Seed {0}"
 msgstr "种子 {0}"
 
 msgid "Seeds"
@@ -21611,6 +21707,10 @@ msgstr "还有其他？在此添加"
 msgid "Something else? Type your own answer"
 msgstr "还有其他？输入你自己的回答"
 
+#. placeholder {0}: formatBytes(usedBytes)
+msgid "Something other than a run uses {0} here. A run can be slower until it stops."
+msgstr "运行以外的程序在这里占用了 {0}。在它停止之前，运行可能会变慢。"
+
 msgid "Something went wrong"
 msgstr "出了点问题"
 
@@ -22068,6 +22168,12 @@ msgstr "引导当前轮次；按⌘↩加入队列"
 #. placeholder {0}: formatNumber(Number(payload[0]?.payload.step))
 msgid "Step {0}"
 msgstr "第 {0} 步"
+
+#. placeholder {0}: formatNumber(latest.step)
+#. placeholder {1}: metricLabel(latest.key)
+#. placeholder {2}: formatNumber( latest.value, metricFormat(latest.key, latest.value), )
+msgid "Step {0}. {1} {2}."
+msgstr "第 {0} 步。{1} {2}。"
 
 msgid "Steps 3 and 4 repeat until the page is right."
 msgstr "第 3 步和第 4 步会重复，直到页面满意为止。"
@@ -22684,6 +22790,9 @@ msgstr "让任意智能体用<0>superset</0> CLI来创建工作区、运行任�
 msgid "Tell us what is wrong with it. Reporting does not remove the page on its own."
 msgstr "请告诉我们问题所在。举报本身不会移除该页面。"
 
+msgid "Temperature"
+msgstr "温度"
+
 msgid "Ten parallel workstreams running, each landing merged work"
 msgstr "十条并行工作流同时运行，各自交付已合并的成果"
 
@@ -23109,6 +23218,9 @@ msgstr "支持我们团队的基金和天使投资人。"
 msgid "The GPU ran out of memory."
 msgstr "GPU 内存不足。"
 
+msgid "The GPU shares its memory with the rest of this Mac. Runs go one at a time."
+msgstr "GPU 与这台 Mac 的其他部分共享内存。运行会逐个进行。"
+
 #. placeholder {0}: info.version
 msgid "The host came back on {0}, not {targetVersion}."
 msgstr "主机以 {0} 而非 {targetVersion} 恢复。"
@@ -23491,6 +23603,9 @@ msgstr "它们通过基础分支相连，因此每一个都会合并到它下面
 msgid "These folders still have your files, but they did not come over to the new Paradev on their own."
 msgstr "这些文件夹中仍有你的文件，但没有自动迁移到新版 Paradev。"
 
+msgid "These limits apply to every run on this machine"
+msgstr "这些限制适用于此计算机上的所有运行"
+
 msgid "These ports are still in use"
 msgstr "这些端口仍在使用中"
 
@@ -23762,6 +23877,9 @@ msgstr "这台Mac"
 
 msgid "This machine"
 msgstr "本机"
+
+msgid "This machine can take a run"
+msgstr "此计算机可以接受运行"
 
 msgid "This machine has"
 msgstr "这台机器有"
@@ -24086,6 +24204,13 @@ msgstr "勉强"
 msgid "Time"
 msgstr "时间"
 
+msgctxt "how long a run took"
+msgid "Time"
+msgstr "用时"
+
+msgid "Time shown in the charts"
+msgstr "图表显示的时间"
+
 msgid "Time to first workspace"
 msgstr "到首个工作区的时间"
 
@@ -24372,6 +24497,12 @@ msgstr "训练全部权重"
 
 msgid "Train from scratch on sample text for 60 steps. Saves validation loss and a checkpoint."
 msgstr "使用示例文本从零开始训练 60 步。保存验证损失和一个检查点。"
+
+msgid "Training"
+msgstr "训练中"
+
+msgid "Training {activeName}"
+msgstr "正在训练 {activeName}"
 
 msgid "Training loss"
 msgstr "训练损失"
@@ -25074,6 +25205,9 @@ msgstr "URL友好的标识符，在你的组织内唯一。"
 msgid "Usage"
 msgstr "用量"
 
+msgid "Usage and memory of {name}"
+msgstr "{name} 的用量和内存"
+
 msgid "Usage is out of date"
 msgstr "用量数据已过时"
 
@@ -25464,9 +25598,15 @@ msgctxt "Paradev tool"
 msgid "Waited for terminal output"
 msgstr "已等待终端输出"
 
+msgid "Waiting"
+msgstr "等待中"
+
 #. placeholder {0}: formatNumber(Math.round(resources.cpuWaitingPercent))
 msgid "Waiting {0}% of the last minute"
 msgstr "过去一分钟内 {0}% 的时间在等待 CPU"
+
+msgid "Waiting for"
+msgstr "等待对象"
 
 #. placeholder {0}: names.a
 #. placeholder {1}: names.b
@@ -25731,6 +25871,12 @@ msgstr "你想训练什么？"
 msgid "What early users say"
 msgstr "早期用户怎么说"
 
+msgid "What fits in the free memory"
+msgstr "可用显存能放下的模型"
+
+msgid "What fits in the memory"
+msgstr "内存能放下的模型"
+
 msgid "What general access allows"
 msgstr "通用访问权限允许的操作"
 
@@ -25805,9 +25951,6 @@ msgstr "这些评论所针对的内容已不在页面上，因此没有标记。
 
 msgid "What this environment's builds and cloud workspaces run. Without one, the cloud reads the primary repository's .paradev/config.toml."
 msgstr "此环境的构建和云端工作区运行的内容。没有配置时，云端读取主仓库的 .paradev/config.toml。"
-
-msgid "What this machine has for training, and what uses it now."
-msgstr "这台机器可用于训练的资源，以及当前的使用情况。"
 
 msgid "What we believe"
 msgstr "我们的信念"
@@ -25907,6 +26050,9 @@ msgstr "此环境中云端智能体可使用哪些插件的MCP服务器。"
 
 msgid "Who can open it"
 msgstr "谁可以打开"
+
+msgid "Who used what, last 2 hours"
+msgstr "最近 2 小时的使用情况"
 
 msgid "Who uses Claude Code, Codex and pdev, on whose account, and who is blocked."
 msgstr "谁在使用 Claude Code、Codex 和 pdev，使用谁的账户，以及谁被阻止。"

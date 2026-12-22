@@ -209,10 +209,6 @@ msgstr "{0, plural, other {라벨 #개}}"
 msgid "{0, plural, one {# login} other {# logins}}"
 msgstr "{0, plural, one {로그인 #개} other {로그인 #개}}"
 
-#. placeholder {0}: gpus.length
-msgid "{0, plural, one {# NVIDIA GPU} other {# NVIDIA GPUs}}"
-msgstr "{0, plural, other {NVIDIA GPU #개}}"
-
 #. placeholder {0}: summary.passed
 msgid "{0, plural, one {# passed} other {# passed}}"
 msgstr "{0, plural, one {#개 통과} other {#개 통과}}"
@@ -267,6 +263,10 @@ msgstr "{0, plural, one {결과 #개} other {결과 #개}}"
 #. placeholder {0}: ended.length
 msgid "{0, plural, one {# run ended} other {# runs ended}}"
 msgstr "{0, plural, other {실행 #개 종료됨}}"
+
+#. placeholder {0}: queue.length
+msgid "{0, plural, one {# run is waiting.} other {# runs are waiting.}}"
+msgstr "{0, plural, other {실행 #개가 대기 중입니다.}}"
 
 #. placeholder {0}: agents.length
 msgid "{0, plural, one {# running agent: hide details} other {# running agents: hide details}}"
@@ -421,6 +421,14 @@ msgstr "{0, plural, one {워크스페이스 #개 실행} other {워크스페이�
 msgid "{0, plural, one {Show # more line} other {Show # more lines}}"
 msgstr "{0, plural, one {#줄 더 보기} other {#줄 더 보기}}"
 
+#. placeholder {0}: gpus.length
+msgid "{0, plural, one {The GPU can take a run} other {All # GPUs can take a run}}"
+msgstr "{0, plural, other {GPU #개 모두 실행을 받을 수 있습니다}}"
+
+#. placeholder {0}: gpus.length
+msgid "{0, plural, one {The GPU is training} other {All # GPUs are training}}"
+msgstr "{0, plural, other {GPU #개 모두 학습 중입니다}}"
+
 #. placeholder {0}: move.chats.total - move.chats.ready
 msgid "{0, plural, one {This workspace moved. Its # chat stayed here.} other {This workspace moved. Its # chats stayed here.}}"
 msgstr "{0, plural, one {이 워크스페이스를 옮겼습니다. 채팅 #개는 여기에 남았습니다.} other {이 워크스페이스를 옮겼습니다. 채팅 #개는 여기에 남았습니다.}}"
@@ -446,10 +454,6 @@ msgstr "{0} · {1} 사용됨"
 #. placeholder {0}: host.version
 msgid "{0} · behind"
 msgstr "{0} · 구버전"
-
-#. placeholder {0}: appleGpu.name
-msgid "{0} (shares the main memory)"
-msgstr "{0}(주 메모리 공유)"
 
 #. placeholder {0}: creator.name
 #. placeholder {0}: option.name
@@ -496,6 +500,10 @@ msgstr "{0} 분기"
 msgid "{0} calls"
 msgstr "호출 {0}회"
 
+#. placeholder {0}: formatList(free.map(nameOf), { type: "conjunction" })
+msgid "{0} can take a run"
+msgstr "실행 가능: {0}"
+
 #. placeholder {0}: params?.agent
 msgid "{0} cannot be signed in this way yet."
 msgstr "{0}은(는) 아직 이 방식으로 로그인할 수 없습니다."
@@ -527,9 +535,15 @@ msgstr "{0} 끝자리 {1}"
 msgid "{0} files already exist in {where}. Do you want to replace them?"
 msgstr "{where}에 파일 {0}개가 이미 있습니다. 바꿀까요?"
 
+#. placeholder {0}: formatBytes(data.freeDiskBytes)
 #. placeholder {0}: formatBytes(free)
 msgid "{0} free"
 msgstr "{0} 남음"
+
+#. placeholder {0}: nameOf(gpu)
+#. placeholder {1}: formatBytes(gpu.totalBytes - gpu.usedBytes)
+msgid "{0} has {1} of free memory."
+msgstr "{0}의 여유 메모리는 {1}입니다."
 
 #. placeholder {0}: displayName(variables.name)
 msgid "{0} installed"
@@ -587,7 +601,9 @@ msgstr "{0}이(가) 작업 중입니다"
 msgid "{0} more. Refine your search"
 msgstr "{0}개 더 있습니다. 검색어를 좁혀 보세요"
 
+#. placeholder {0}: formatBytes(usedBytes)
 #. placeholder {0}: formatNumber(group.runs.length)
+#. placeholder {1}: formatBytes(totalBytes)
 #. placeholder {1}: formatNumber(group.experiment.maxRuns)
 msgid "{0} of {1}"
 msgstr "{1}개 중 {0}개"
@@ -613,9 +629,19 @@ msgstr "검사 {1}개 중 {0}개 실행 중"
 msgid "{0} of {1} GB"
 msgstr "{0} / {1} GB"
 
+#. placeholder {0}: watts(processor.powerW)
+#. placeholder {1}: watts(processor.powerLimitW)
+msgctxt "watts"
+msgid "{0} of {1} W"
+msgstr "{0} / {1} W"
+
 #. placeholder {0}: issues.length
 msgid "{0} of {totalCount}"
 msgstr "총 {totalCount}개 중 {0}개"
+
+#. placeholder {0}: formatBytes(freeBytes)
+msgid "{0} of memory is free."
+msgstr "여유 메모리는 {0}입니다."
 
 #. placeholder {0}: formatCompactNumber(payers.own)
 #. placeholder {1}: formatCompactNumber(payers.company)
@@ -683,6 +709,11 @@ msgstr "{0} 업데이트됨"
 msgid "{0} vs {1}"
 msgstr "{0} 대 {1}"
 
+#. placeholder {0}: watts(processor.powerW)
+msgctxt "watts"
+msgid "{0} W"
+msgstr "{0} W"
+
 #. placeholder {0}: file.path
 msgid "{0} was deleted in this change."
 msgstr "{0}은(는) 이 변경에서 삭제되었습니다."
@@ -706,7 +737,6 @@ msgstr "{1}턴 종료, {0}이(가) 누적 데미지로 승리"
 msgid "{0}, {outcome}{1}"
 msgstr "{0}, {outcome}{1}"
 
-#. placeholder {0}: run.name
 #. placeholder {0}: run.spec.name
 msgid "{0}, its metrics, logs and checkpoints will be removed from this machine. You cannot undo this."
 msgstr "{0}의 지표, 로그, 체크포인트가 모두 이 컴퓨터에서 삭제됩니다. 되돌릴 수 없습니다."
@@ -1007,6 +1037,9 @@ msgstr "{count, plural, one {터미널 #개가 중지되었고 다시 시작할 
 
 msgid "{count, plural, one {# training run is active} other {# training runs are active}}"
 msgstr "{count, plural, other {학습 실행 #개가 진행 중입니다}}"
+
+msgid "{count, plural, one {# waiting} other {# waiting}}"
+msgstr "{count, plural, other {#개 대기 중}}"
 
 msgid "{count, plural, one {# workspace} other {# workspaces}}"
 msgstr "{count, plural, one {워크스페이스 #개} other {워크스페이스 #개}}"
@@ -1471,6 +1504,9 @@ msgstr "{name}을(를) 원래 위치로 되돌렸습니다."
 msgid "{name} writes these notes itself, from what it is told. To change one, tell it in the chat."
 msgstr "{name}이(가) 들은 내용을 바탕으로 이 메모를 직접 작성합니다. 바꾸려면 채팅에서 알려 주세요."
 
+msgid "{name}, its metrics, logs and checkpoints will be removed from this machine. You cannot undo this."
+msgstr "{name}의 지표, 로그, 체크포인트가 모두 이 컴퓨터에서 삭제됩니다. 되돌릴 수 없습니다."
+
 msgid "{name}: {hours} hours ({gbHours} GB-hours) per seat"
 msgstr "{name}: 좌석당 {hours}시간({gbHours} GB 시간)"
 
@@ -1663,6 +1699,9 @@ msgstr "{seconds}초"
 
 msgid "{selectedCount} selected"
 msgstr "{selectedCount}개 선택됨"
+
+msgid "{share} busy"
+msgstr "사용 중 {share}"
 
 msgid "{share}% human"
 msgstr "사람 {share}%"
@@ -2146,6 +2185,10 @@ msgstr "프로덕션 변경의 과반이 사람이 차이를 읽지 않은 채 �
 msgid "A manifest and a few skill files. Paradev puts it where every agent looks."
 msgstr "매니페스트와 스킬 파일 몇 개면 됩니다. Paradev가 각 에이전트가 찾는 위치에 배치합니다."
 
+#. placeholder {0}: formatNumber(fits, { notation: "compact", maximumFractionDigits: 1, })
+msgid "A model of up to {0} parameters, with room to fine-tune it."
+msgstr "파인튜닝할 여유를 두고 최대 {0} 파라미터의 모델이 들어갑니다."
+
 msgid "A new version of Paradev is out. Reload to continue."
 msgstr "Paradev 새 버전이 나왔습니다. 계속하려면 새로고침하세요."
 
@@ -2197,6 +2240,11 @@ msgstr "루틴에는 일정이나 지켜볼 대상이 필요합니다."
 msgid "A run for this automation is already in progress."
 msgstr "이 자동화의 실행이 이미 진행 중입니다."
 
+#. placeholder {0}: formatBytes(minFreeDiskBytes)
+#. placeholder {1}: formatBytes(freeDiskBytes)
+msgid "A run starts when {0} is free, and {1} is free now."
+msgstr "{0}가 비면 실행이 시작됩니다. 지금은 {1}가 비어 있습니다."
+
 msgid "A running box restarts. Files and uncommitted changes are kept. The project's start services and agent sessions start again; anything else running in a terminal stops."
 msgstr "실행 중인 머신은 다시 시작됩니다. 파일과 커밋하지 않은 변경 사항은 유지됩니다. 프로젝트의 시작 서비스와 에이전트 세션은 다시 시작되며, 터미널에서 실행 중인 그 밖의 작업은 중지됩니다."
 
@@ -2219,6 +2267,7 @@ msgid "About"
 msgstr "회사 소개"
 
 #. placeholder {0}: formatBytes(fit.fullTrainingBytes)
+#. placeholder {0}: formatElapsed(0, expectedMs)
 msgid "about {0}"
 msgstr "약 {0}"
 
@@ -3277,6 +3326,12 @@ msgstr "Anthropic이 이 API 키를 거부했습니다."
 
 msgid "Anthropic rejected this token."
 msgstr "Anthropic이 이 토큰을 거부했습니다."
+
+msgid "Anvil also stops a run when its loss explodes or is not a number."
+msgstr "손실이 급증하거나 숫자가 아닐 때도 Anvil이 실행을 중지합니다."
+
+msgid "Anvil found no GPU, so runs use the CPU, one at a time."
+msgstr "GPU를 찾지 못해 실행이 CPU에서 하나씩 진행됩니다."
 
 msgid "Anvil has no saved code for this run. It saves the code of each run in a Git project."
 msgstr "이 실행에 저장된 코드가 없습니다. Anvil은 Git 프로젝트에서 각 실행의 코드를 저장합니다."
@@ -7059,9 +7114,6 @@ msgstr "이 Dev를 불러오지 못했습니다."
 msgid "Couldn't load this run's payload."
 msgstr "이 실행의 페이로드를 불러오지 못했습니다."
 
-msgid "Couldn't load training runs"
-msgstr "학습 실행을 불러올 수 없습니다"
-
 msgid "Couldn't load your chats. Trying again…"
 msgstr "채팅을 불러오지 못했습니다. 다시 시도하는 중…"
 
@@ -7891,7 +7943,7 @@ msgstr "“{title}”을(를) 삭제할까요?"
 msgid "Delete “{title}”?"
 msgstr "“{title}”을(를) 삭제할까요?"
 
-#. placeholder {0}: run.name
+#. placeholder {0}: row.name
 msgid "Delete {0}"
 msgstr "{0} 삭제"
 
@@ -8690,6 +8742,10 @@ msgstr "다운로드됨"
 msgid "Downloaded models"
 msgstr "다운로드한 모델"
 
+#. placeholder {0}: formatNumber(storage.modelsBytes / usedBytes, { style: "percent", maximumFractionDigits: 0, })
+msgid "Downloaded models take {0} of it."
+msgstr "그중 {0}는 다운로드한 모델입니다."
+
 msgctxt "Paradev tool"
 msgid "Downloaded page"
 msgstr "페이지 다운로드 완료"
@@ -9380,6 +9436,9 @@ msgstr "워크스페이스 펼치기"
 
 msgid "Expected answer"
 msgstr "기대 답변"
+
+msgid "Expected time"
+msgstr "예상 시간"
 
 #. placeholder {0}: entry.expected
 msgid "Expected: {0}"
@@ -10132,6 +10191,9 @@ msgstr "필터, {activeFilterCount}개 적용됨"
 msgid "Find"
 msgstr "찾기"
 
+msgid "Find a model"
+msgstr "모델 찾기"
+
 msgid "Find a person…"
 msgstr "사람 찾기…"
 
@@ -10529,9 +10591,6 @@ msgstr "무료"
 
 msgid "Free credits"
 msgstr "무료 크레딧"
-
-msgid "Free disk space"
-msgstr "디스크 여유 공간"
 
 msgid "Free disk space to keep (GiB)"
 msgstr "비워 둘 디스크 공간(GiB)"
@@ -10931,7 +10990,7 @@ msgstr "워크스페이스 링크 가져오기 완료"
 msgid "GPU"
 msgstr "GPU"
 
-#. placeholder {0}: String(gpu.id)
+#. placeholder {0}: String(index)
 #. placeholder {0}: formatList(ids.map(String))
 msgctxt "which GPUs a training run uses"
 msgid "GPU {0}"
@@ -12338,6 +12397,10 @@ msgstr "YC에서 발표하는 Kiet Ho, Satya Patel, Avi Peltz"
 msgid "Kill Terminal Session"
 msgstr "터미널 세션 강제 종료"
 
+msgctxt "model or run"
+msgid "Kind"
+msgstr "종류"
+
 msgid "Knock out some TODOs"
 msgstr "TODO 몇 개 해치우기"
 
@@ -12378,9 +12441,6 @@ msgstr "대형"
 
 msgid "Largest machine"
 msgstr "최대 머신"
-
-msgid "Largest runs"
-msgstr "용량이 큰 실행"
 
 msgid "Last 3 months"
 msgstr "최근 3개월"
@@ -12659,6 +12719,9 @@ msgstr "{organizationName}(으)로 제한할까요?"
 
 msgid "Limit to people invited?"
 msgstr "초대된 사람으로 제한할까요?"
+
+msgid "Limits"
+msgstr "제한"
 
 #. placeholder {0}: m.startLine
 #. placeholder {0}: metadata.startLine
@@ -13728,6 +13791,13 @@ msgstr "새로 만드는 파일 대부분에 모델이 제안한 코드가 들�
 msgid "Models"
 msgstr "모델"
 
+msgid "Models and runs use {used}"
+msgstr "모델과 실행이 {used}를 사용합니다"
+
+#. placeholder {0}: formatBytes(storage.freeBytes)
+msgid "Models and runs use {used}, and {0} is free"
+msgstr "모델과 실행이 {used}를 사용하며 {0}가 비어 있습니다"
+
 msgid "Models used"
 msgstr "사용한 모델"
 
@@ -14220,6 +14290,9 @@ msgstr "브랜치에 새 푸시"
 
 msgid "New run"
 msgstr "새 실행"
+
+msgid "New runs wait for disk space"
+msgstr "새 실행이 디스크 공간을 기다립니다"
 
 msgid "New section"
 msgstr "새 섹션"
@@ -14911,6 +14984,9 @@ msgstr "아직 공개된 에이전트 설정이 없습니다. 이 경로는 앞�
 msgid "No pull requests found."
 msgstr "풀 리퀘스트를 찾을 수 없습니다."
 
+msgid "No readings in this time."
+msgstr "이 시간의 측정값이 없습니다."
+
 msgid "No release notes at {url}"
 msgstr "{url}에 릴리스 노트가 없습니다"
 
@@ -14952,6 +15028,9 @@ msgstr "아직 결과를 내고 끝난 실행이 없습니다."
 
 msgid "No run is clearly best on the results so far."
 msgstr "지금까지의 결과로는 확실히 가장 좋은 실행이 없습니다."
+
+msgid "No runs here yet."
+msgstr "아직 여기에서 한 실행이 없습니다."
 
 msgid "No runs yet"
 msgstr "아직 실행 기록이 없습니다"
@@ -15121,9 +15200,6 @@ msgstr "없음"
 
 msgid "None"
 msgstr "없음"
-
-msgid "None found. Runs use the processor."
-msgstr "찾지 못했습니다. 실행은 프로세서를 사용합니다."
 
 msgid "None of these runs wrote metrics.json yet."
 msgstr "이 실행들은 아직 metrics.json을 작성하지 않았습니다."
@@ -15295,8 +15371,8 @@ msgstr "아직 아무것도 설치되지 않았습니다. 나중에 에이전트
 msgid "Nothing is running. Archive it and create a new one."
 msgstr "실행 중인 것이 없습니다. 보관하고 새로 만드세요."
 
-msgid "Nothing is running. This machine is free."
-msgstr "실행 중인 작업이 없습니다. 이 컴퓨터는 비어 있습니다."
+msgid "Nothing is waiting."
+msgstr "대기 중인 항목이 없습니다."
 
 msgid "Nothing lives at {pathname}."
 msgstr "{pathname}에는 아무것도 없습니다."
@@ -17308,6 +17384,10 @@ msgstr "댓글 게시"
 msgid "Post reply"
 msgstr "답글 게시"
 
+msgctxt "electric power of a GPU"
+msgid "Power"
+msgstr "전력"
+
 msgid "PR"
 msgstr "PR"
 
@@ -17550,6 +17630,9 @@ msgid "Processing..."
 msgstr "처리하는 중..."
 
 msgid "Processor"
+msgstr "프로세서"
+
+msgid "Processors"
 msgstr "프로세서"
 
 msgid "Product"
@@ -18223,6 +18306,13 @@ msgctxt "cloud workspace status"
 msgid "Ready"
 msgstr "준비됨"
 
+msgid "Ready for a run"
+msgstr "실행 준비됨"
+
+#. placeholder {0}: formatBytes(freeBytes ?? 0)
+msgid "Ready for a run, with {0} of memory"
+msgstr "실행 준비됨, 사용 가능한 메모리 {0}"
+
 msgid "Ready for fine-tuning as it is"
 msgstr "그대로 파인튜닝할 수 있습니다"
 
@@ -18301,6 +18391,9 @@ msgstr "최근 청구서"
 
 msgid "Recent prompts"
 msgstr "최근 프롬프트"
+
+msgid "Recent runs"
+msgstr "최근 실행"
 
 msgid "Recently deleted"
 msgstr "최근 삭제됨"
@@ -19436,6 +19529,9 @@ msgstr "취소됨"
 msgid "Rewrote it and published version 2."
 msgstr "다시 작성하고 버전 2를 게시했습니다."
 
+msgid "Right now"
+msgstr "지금"
+
 msgid "right pane"
 msgstr "오른쪽 패널"
 
@@ -19494,6 +19590,10 @@ msgstr "행 변경됨"
 msgid "Rows per page"
 msgstr "페이지당 행 수"
 
+msgid "Run"
+msgstr "실행"
+
+msgctxt "a training run"
 msgid "Run"
 msgstr "실행"
 
@@ -19694,9 +19794,6 @@ msgstr "\"{name}\"을(를) 지금 실행 중"
 msgid "Running agents on this profile lose access."
 msgstr "이 프로필에서 실행 중인 에이전트는 접근 권한을 잃습니다."
 
-msgid "Running and queued"
-msgstr "실행 중 및 대기 중"
-
 msgctxt "Paradev tool"
 msgid "Running automation"
 msgstr "자동화 실행 중"
@@ -19752,6 +19849,9 @@ msgstr "체크포인트가 디스크를 가득 채우지 않도록 이만큼 공
 
 msgid "Runs while you sleep"
 msgstr "잠든 사이에도 실행"
+
+msgid "Runs without a GPU go one at a time. GPU runs do not wait for them."
+msgstr "GPU 없는 실행은 하나씩 진행됩니다. GPU 실행은 이를 기다리지 않습니다."
 
 msgid "Same as Switch Workspace"
 msgstr "‘워크스페이스 전환’과(와) 동일"
@@ -20331,13 +20431,9 @@ msgid "Seed"
 msgstr "시드"
 
 #. placeholder {0}: formatNumber(result.seed)
+#. placeholder {0}: formatNumber(row.seed)
 #. placeholder {0}: formatNumber(run.seed)
-#. placeholder {0}: formatNumber(run.spec.seed)
 msgid "seed {0}"
-msgstr "시드 {0}"
-
-#. placeholder {0}: formatNumber(run.seed)
-msgid "Seed {0}"
 msgstr "시드 {0}"
 
 msgid "Seeds"
@@ -21611,6 +21707,10 @@ msgstr "다른 답이 있나요? 여기에 추가하세요"
 msgid "Something else? Type your own answer"
 msgstr "다른 답이 있나요? 직접 입력하세요"
 
+#. placeholder {0}: formatBytes(usedBytes)
+msgid "Something other than a run uses {0} here. A run can be slower until it stops."
+msgstr "실행이 아닌 다른 것이 여기에서 {0}를 사용합니다. 끝날 때까지 실행이 느려질 수 있습니다."
+
 msgid "Something went wrong"
 msgstr "문제가 발생했습니다"
 
@@ -22068,6 +22168,12 @@ msgstr "진행 중인 턴 방향 전환; ⌘↩로 대기열에 추가"
 #. placeholder {0}: formatNumber(Number(payload[0]?.payload.step))
 msgid "Step {0}"
 msgstr "{0}단계"
+
+#. placeholder {0}: formatNumber(latest.step)
+#. placeholder {1}: metricLabel(latest.key)
+#. placeholder {2}: formatNumber( latest.value, metricFormat(latest.key, latest.value), )
+msgid "Step {0}. {1} {2}."
+msgstr "단계 {0}. {1} {2}."
 
 msgid "Steps 3 and 4 repeat until the page is right."
 msgstr "페이지가 완성될 때까지 3단계와 4단계를 반복합니다."
@@ -22684,6 +22790,9 @@ msgstr "어떤 에이전트에게든 <0>superset</0> CLI로 워크스페이스�
 msgid "Tell us what is wrong with it. Reporting does not remove the page on its own."
 msgstr "무엇이 문제인지 알려주세요. 신고만으로 페이지가 삭제되지는 않습니다."
 
+msgid "Temperature"
+msgstr "온도"
+
 msgid "Ten parallel workstreams running, each landing merged work"
 msgstr "10개의 병렬 작업 흐름이 각각 병합된 결과를 만듭니다"
 
@@ -23109,6 +23218,9 @@ msgstr "저희 팀을 후원하는 펀드와 엔젤 투자자입니다."
 msgid "The GPU ran out of memory."
 msgstr "GPU 메모리가 부족합니다."
 
+msgid "The GPU shares its memory with the rest of this Mac. Runs go one at a time."
+msgstr "GPU는 이 Mac의 나머지와 메모리를 공유합니다. 실행은 하나씩 진행됩니다."
+
 #. placeholder {0}: info.version
 msgid "The host came back on {0}, not {targetVersion}."
 msgstr "호스트가 {targetVersion}이(가) 아닌 {0}(으)로 돌아왔습니다."
@@ -23491,6 +23603,9 @@ msgstr "베이스 브랜치로 연결되어 있어 각각 바로 아래 항목�
 msgid "These folders still have your files, but they did not come over to the new Paradev on their own."
 msgstr "이 폴더들에는 아직 파일이 있지만 새 Paradev로 자동으로 옮겨지지 않았습니다."
 
+msgid "These limits apply to every run on this machine"
+msgstr "이 제한은 이 컴퓨터의 모든 실행에 적용됩니다"
+
 msgid "These ports are still in use"
 msgstr "이 포트들은 아직 사용 중입니다"
 
@@ -23762,6 +23877,9 @@ msgstr "이 Mac"
 
 msgid "This machine"
 msgstr "이 컴퓨터"
+
+msgid "This machine can take a run"
+msgstr "이 컴퓨터에서 실행할 수 있습니다"
 
 msgid "This machine has"
 msgstr "이 컴퓨터의 용량"
@@ -24086,6 +24204,13 @@ msgstr "빠듯함"
 msgid "Time"
 msgstr "시간"
 
+msgctxt "how long a run took"
+msgid "Time"
+msgstr "소요 시간"
+
+msgid "Time shown in the charts"
+msgstr "차트에 표시되는 시간"
+
 msgid "Time to first workspace"
 msgstr "첫 워크스페이스까지 걸린 시간"
 
@@ -24372,6 +24497,12 @@ msgstr "모든 가중치 학습"
 
 msgid "Train from scratch on sample text for 60 steps. Saves validation loss and a checkpoint."
 msgstr "예제 텍스트를 사용해 처음부터 60단계 동안 학습합니다. 검증 손실과 체크포인트를 저장합니다."
+
+msgid "Training"
+msgstr "학습 중"
+
+msgid "Training {activeName}"
+msgstr "{activeName} 학습 중"
 
 msgid "Training loss"
 msgstr "학습 손실"
@@ -25074,6 +25205,9 @@ msgstr "URL에 쓰기 좋은 식별자로, 조직 안에서 고유해야 합니�
 msgid "Usage"
 msgstr "사용량"
 
+msgid "Usage and memory of {name}"
+msgstr "{name} 사용량 및 메모리"
+
 msgid "Usage is out of date"
 msgstr "사용량 정보가 오래되었습니다"
 
@@ -25464,9 +25598,15 @@ msgctxt "Paradev tool"
 msgid "Waited for terminal output"
 msgstr "터미널 출력 대기 완료"
 
+msgid "Waiting"
+msgstr "대기 중"
+
 #. placeholder {0}: formatNumber(Math.round(resources.cpuWaitingPercent))
 msgid "Waiting {0}% of the last minute"
 msgstr "지난 1분 중 {0}% 동안 CPU 대기"
+
+msgid "Waiting for"
+msgstr "기다리는 대상"
 
 #. placeholder {0}: names.a
 #. placeholder {1}: names.b
@@ -25731,6 +25871,12 @@ msgstr "어떤 모델을 학습하고 싶으신가요?"
 msgid "What early users say"
 msgstr "초기 사용자들의 이야기"
 
+msgid "What fits in the free memory"
+msgstr "여유 메모리에 들어가는 모델"
+
+msgid "What fits in the memory"
+msgstr "메모리에 들어가는 모델"
+
 msgid "What general access allows"
 msgstr "일반 접근 권한으로 허용되는 작업"
 
@@ -25805,9 +25951,6 @@ msgstr "작성 기준이 된 대상이 페이지에 더 이상 없어 핀이 없
 
 msgid "What this environment's builds and cloud workspaces run. Without one, the cloud reads the primary repository's .paradev/config.toml."
 msgstr "이 환경의 빌드와 클라우드 워크스페이스에서 실행되는 내용입니다. 설정이 없으면 클라우드는 기본 리포지토리의 .paradev/config.toml을 읽습니다."
-
-msgid "What this machine has for training, and what uses it now."
-msgstr "이 컴퓨터가 학습에 쓸 수 있는 자원과 현재 사용 중인 작업입니다."
 
 msgid "What we believe"
 msgstr "우리가 믿는 것"
@@ -25907,6 +26050,9 @@ msgstr "이 환경에서 클라우드 에이전트가 MCP 서버를 사용할 �
 
 msgid "Who can open it"
 msgstr "열 수 있는 사람"
+
+msgid "Who used what, last 2 hours"
+msgstr "최근 2시간의 사용 내역"
 
 msgid "Who uses Claude Code, Codex and pdev, on whose account, and who is blocked."
 msgstr "누가 어떤 계정으로 Claude Code, Codex, pdev를 사용하는지, 누가 차단되었는지 보여 줍니다."

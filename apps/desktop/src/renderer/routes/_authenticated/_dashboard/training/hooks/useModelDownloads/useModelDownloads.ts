@@ -83,6 +83,25 @@ export function useModelDownloads({ enabled = true } = {}) {
 		},
 	});
 
+	function confirmRemove(id: string, onSuccess?: () => void) {
+		const size = list.data?.find((entry) => entry.id === id)?.sizeBytes ?? null;
+		alert({
+			title: t`Delete this model?`,
+			description:
+				size === null
+					? t`${id} will be removed from the Hugging Face cache on this machine. Other tools that use it must download it again.`
+					: t`${id} will be removed from the Hugging Face cache on this machine, which frees ${formatBytes(size)}. Other tools that use it must download it again.`,
+			actions: [
+				{ label: t`Cancel`, variant: "outline", onClick: () => {} },
+				{
+					label: t`Delete`,
+					variant: "destructive",
+					onClick: () => remove.mutate(id, { onSuccess }),
+				},
+			],
+		});
+	}
+
 	return {
 		downloads: list.data ?? [],
 		isLoading: !client || list.isPending,
@@ -91,5 +110,6 @@ export function useModelDownloads({ enabled = true } = {}) {
 		download,
 		cancel,
 		remove,
+		confirmRemove,
 	};
 }

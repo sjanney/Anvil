@@ -209,10 +209,6 @@ msgstr "{0, plural, one {# štítek} few {# štítky} many {# štítku} other {#
 msgid "{0, plural, one {# login} other {# logins}}"
 msgstr "{0, plural, one {# přihlášení} few {# přihlášení} many {# přihlášení} other {# přihlášení}}"
 
-#. placeholder {0}: gpus.length
-msgid "{0, plural, one {# NVIDIA GPU} other {# NVIDIA GPUs}}"
-msgstr "{0, plural, one {# GPU NVIDIA} few {# GPU NVIDIA} many {# GPU NVIDIA} other {# GPU NVIDIA}}"
-
 #. placeholder {0}: summary.passed
 msgid "{0, plural, one {# passed} other {# passed}}"
 msgstr "{0, plural, one {# prošlo} few {# prošlo} many {# prošlo} other {# prošlo}}"
@@ -267,6 +263,10 @@ msgstr "{0, plural, one {# výsledek} few {# výsledky} many {# výsledku} other
 #. placeholder {0}: ended.length
 msgid "{0, plural, one {# run ended} other {# runs ended}}"
 msgstr "{0, plural, one {# běh skončil} few {# běhy skončily} many {# běhu skončilo} other {# běhů skončilo}}"
+
+#. placeholder {0}: queue.length
+msgid "{0, plural, one {# run is waiting.} other {# runs are waiting.}}"
+msgstr "{0, plural, one {Čeká # běh.} few {Čekají # běhy.} many {Čeká # běhu.} other {Čeká # běhů.}}"
 
 #. placeholder {0}: agents.length
 msgid "{0, plural, one {# running agent: hide details} other {# running agents: hide details}}"
@@ -421,6 +421,14 @@ msgstr "{0, plural, one {Spustit # pracovní prostor} few {Spustit # pracovní p
 msgid "{0, plural, one {Show # more line} other {Show # more lines}}"
 msgstr "{0, plural, one {Zobrazit ještě # řádek} few {Zobrazit ještě # řádky} many {Zobrazit ještě # řádku} other {Zobrazit ještě # řádků}}"
 
+#. placeholder {0}: gpus.length
+msgid "{0, plural, one {The GPU can take a run} other {All # GPUs can take a run}}"
+msgstr "{0, plural, one {GPU může přijmout běh} few {Všechny # GPU mohou přijmout běh} many {Všech # GPU může přijmout běh} other {Všech # GPU může přijmout běh}}"
+
+#. placeholder {0}: gpus.length
+msgid "{0, plural, one {The GPU is training} other {All # GPUs are training}}"
+msgstr "{0, plural, one {GPU trénuje} few {Všechny # GPU trénují} many {Všech # GPU trénuje} other {Všech # GPU trénuje}}"
+
 #. placeholder {0}: move.chats.total - move.chats.ready
 msgid "{0, plural, one {This workspace moved. Its # chat stayed here.} other {This workspace moved. Its # chats stayed here.}}"
 msgstr "{0, plural, one {Tento pracovní prostor byl přesunut. Jeho # chat zůstal tady.} few {Tento pracovní prostor byl přesunut. Jeho # chaty zůstaly tady.} many {Tento pracovní prostor byl přesunut. Jeho # chatu zůstalo tady.} other {Tento pracovní prostor byl přesunut. Jeho # chatů zůstalo tady.}}"
@@ -446,10 +454,6 @@ msgstr "{0} · využito {1}"
 #. placeholder {0}: host.version
 msgid "{0} · behind"
 msgstr "{0} · zastaralý"
-
-#. placeholder {0}: appleGpu.name
-msgid "{0} (shares the main memory)"
-msgstr "{0} (sdílí hlavní paměť)"
 
 #. placeholder {0}: creator.name
 #. placeholder {0}: option.name
@@ -496,6 +500,10 @@ msgstr "{0} větev"
 msgid "{0} calls"
 msgstr "Volání: {0}"
 
+#. placeholder {0}: formatList(free.map(nameOf), { type: "conjunction" })
+msgid "{0} can take a run"
+msgstr "Volné pro běh: {0}"
+
 #. placeholder {0}: params?.agent
 msgid "{0} cannot be signed in this way yet."
 msgstr "{0} se zatím nedá přihlásit tímto způsobem."
@@ -527,9 +535,15 @@ msgstr "{0} končící na {1}"
 msgid "{0} files already exist in {where}. Do you want to replace them?"
 msgstr "V {where} už existuje {0} souborů. Chcete je nahradit?"
 
+#. placeholder {0}: formatBytes(data.freeDiskBytes)
 #. placeholder {0}: formatBytes(free)
 msgid "{0} free"
 msgstr "{0} volných"
+
+#. placeholder {0}: nameOf(gpu)
+#. placeholder {1}: formatBytes(gpu.totalBytes - gpu.usedBytes)
+msgid "{0} has {1} of free memory."
+msgstr "{0} má {1} volné paměti."
 
 #. placeholder {0}: displayName(variables.name)
 msgid "{0} installed"
@@ -587,7 +601,9 @@ msgstr "{0} na tom pracuje"
 msgid "{0} more. Refine your search"
 msgstr "Ještě {0}. Upřesněte hledání"
 
+#. placeholder {0}: formatBytes(usedBytes)
 #. placeholder {0}: formatNumber(group.runs.length)
+#. placeholder {1}: formatBytes(totalBytes)
 #. placeholder {1}: formatNumber(group.experiment.maxRuns)
 msgid "{0} of {1}"
 msgstr "{0} z {1}"
@@ -613,9 +629,19 @@ msgstr "Běží {0} z {1} kontrol"
 msgid "{0} of {1} GB"
 msgstr "{0} z {1} GB"
 
+#. placeholder {0}: watts(processor.powerW)
+#. placeholder {1}: watts(processor.powerLimitW)
+msgctxt "watts"
+msgid "{0} of {1} W"
+msgstr "{0} z {1} W"
+
 #. placeholder {0}: issues.length
 msgid "{0} of {totalCount}"
 msgstr "{0} z {totalCount}"
+
+#. placeholder {0}: formatBytes(freeBytes)
+msgid "{0} of memory is free."
+msgstr "Volná paměť: {0}."
 
 #. placeholder {0}: formatCompactNumber(payers.own)
 #. placeholder {1}: formatCompactNumber(payers.company)
@@ -683,6 +709,11 @@ msgstr "{0} aktualizován"
 msgid "{0} vs {1}"
 msgstr "{0} proti {1}"
 
+#. placeholder {0}: watts(processor.powerW)
+msgctxt "watts"
+msgid "{0} W"
+msgstr "{0} W"
+
 #. placeholder {0}: file.path
 msgid "{0} was deleted in this change."
 msgstr "{0} byl v této změně smazán."
@@ -706,7 +737,6 @@ msgstr "{0} vítězí na poškození po {1} kolech"
 msgid "{0}, {outcome}{1}"
 msgstr "{0}, {outcome}{1}"
 
-#. placeholder {0}: run.name
 #. placeholder {0}: run.spec.name
 msgid "{0}, its metrics, logs and checkpoints will be removed from this machine. You cannot undo this."
 msgstr "{0} včetně metrik, protokolů a kontrolních bodů bude z tohoto počítače odstraněn. Tuto akci nelze vrátit zpět."
@@ -1007,6 +1037,9 @@ msgstr "{count, plural, one {# terminál se zastavil a nešel znovu spustit.} fe
 
 msgid "{count, plural, one {# training run is active} other {# training runs are active}}"
 msgstr "{count, plural, one {# trénovací běh je aktivní} few {# trénovací běhy jsou aktivní} many {# trénovacího běhu je aktivních} other {# trénovacích běhů je aktivních}}"
+
+msgid "{count, plural, one {# waiting} other {# waiting}}"
+msgstr "{count, plural, one {# čeká} few {# čekají} many {# čeká} other {# čeká}}"
 
 msgid "{count, plural, one {# workspace} other {# workspaces}}"
 msgstr "{count, plural, one {# pracovní prostor} few {# pracovní prostory} many {# pracovního prostoru} other {# pracovních prostorů}}"
@@ -1471,6 +1504,9 @@ msgstr "{name} se vrátil na původní místo."
 msgid "{name} writes these notes itself, from what it is told. To change one, tell it in the chat."
 msgstr "{name} si tyto poznámky píše samo podle toho, co se dozví. Chcete-li některou změnit, řekněte mu to v chatu."
 
+msgid "{name}, its metrics, logs and checkpoints will be removed from this machine. You cannot undo this."
+msgstr "{name} včetně metrik, protokolů a kontrolních bodů bude z tohoto počítače odstraněn. Tuto akci nelze vrátit zpět."
+
 msgid "{name}: {hours} hours ({gbHours} GB-hours) per seat"
 msgstr "{name}: {hours} hodin ({gbHours} GB-hodin) na místo"
 
@@ -1663,6 +1699,9 @@ msgstr "{seconds} s"
 
 msgid "{selectedCount} selected"
 msgstr "vybráno: {selectedCount}"
+
+msgid "{share} busy"
+msgstr "Vytížení {share}"
 
 msgid "{share}% human"
 msgstr "{share} % člověk"
@@ -2146,6 +2185,10 @@ msgstr "Většina produkčních změn se sloučí, aniž by kdokoli četl diff."
 msgid "A manifest and a few skill files. Paradev puts it where every agent looks."
 msgstr "Manifest a pár souborů se skills. Paradev ho umístí tam, kde ho každý agent hledá."
 
+#. placeholder {0}: formatNumber(fits, { notation: "compact", maximumFractionDigits: 1, })
+msgid "A model of up to {0} parameters, with room to fine-tune it."
+msgstr "Model s až {0} parametry, s místem na doladění."
+
 msgid "A new version of Paradev is out. Reload to continue."
 msgstr "Je k dispozici nová verze Paradevu. Pokračujte po opětovném načtení."
 
@@ -2197,6 +2240,11 @@ msgstr "Rutina potřebuje plán nebo něco, co bude sledovat."
 msgid "A run for this automation is already in progress."
 msgstr "Běh této automatizace už probíhá."
 
+#. placeholder {0}: formatBytes(minFreeDiskBytes)
+#. placeholder {1}: formatBytes(freeDiskBytes)
+msgid "A run starts when {0} is free, and {1} is free now."
+msgstr "Běh se spustí, až bude volných {0}. Teď je volných {1}."
+
 msgid "A running box restarts. Files and uncommitted changes are kept. The project's start services and agent sessions start again; anything else running in a terminal stops."
 msgstr "Běžící stroj se restartuje. Soubory a necommitnuté změny zůstanou zachovány. Spouštěcí služby projektu a relace agentů se spustí znovu; vše ostatní běžící v terminálu se zastaví."
 
@@ -2219,6 +2267,7 @@ msgid "About"
 msgstr "O nás"
 
 #. placeholder {0}: formatBytes(fit.fullTrainingBytes)
+#. placeholder {0}: formatElapsed(0, expectedMs)
 msgid "about {0}"
 msgstr "asi {0}"
 
@@ -3277,6 +3326,12 @@ msgstr "Anthropic tento API klíč odmítl."
 
 msgid "Anthropic rejected this token."
 msgstr "Anthropic tento token odmítl."
+
+msgid "Anvil also stops a run when its loss explodes or is not a number."
+msgstr "Anvil také zastaví běh, když jeho ztráta prudce vzroste nebo není číslo."
+
+msgid "Anvil found no GPU, so runs use the CPU, one at a time."
+msgstr "Anvil nenašel žádnou GPU, takže běhy používají CPU, jeden po druhém."
 
 msgid "Anvil has no saved code for this run. It saves the code of each run in a Git project."
 msgstr "Anvil nemá pro tento běh uložený kód. Kód každého běhu ukládá v projektu Git."
@@ -7059,9 +7114,6 @@ msgstr "Tohoto Deva se nepodařilo načíst."
 msgid "Couldn't load this run's payload."
 msgstr "Data tohoto běhu se nepodařilo načíst."
 
-msgid "Couldn't load training runs"
-msgstr "Tréninkové běhy se nepodařilo načíst"
-
 msgid "Couldn't load your chats. Trying again…"
 msgstr "Vaše chaty se nepodařilo načíst. Zkoušíme to znovu…"
 
@@ -7891,7 +7943,7 @@ msgstr "Smazat „{title}“?"
 msgid "Delete “{title}”?"
 msgstr "Smazat „{title}“?"
 
-#. placeholder {0}: run.name
+#. placeholder {0}: row.name
 msgid "Delete {0}"
 msgstr "Smazat {0}"
 
@@ -8690,6 +8742,10 @@ msgstr "staženo"
 msgid "Downloaded models"
 msgstr "Stažené modely"
 
+#. placeholder {0}: formatNumber(storage.modelsBytes / usedBytes, { style: "percent", maximumFractionDigits: 0, })
+msgid "Downloaded models take {0} of it."
+msgstr "Stažené modely zabírají {0} z toho."
+
 msgctxt "Paradev tool"
 msgid "Downloaded page"
 msgstr "Stránka stažena"
@@ -9380,6 +9436,9 @@ msgstr "Rozbalit pracovní prostor"
 
 msgid "Expected answer"
 msgstr "Očekávaná odpověď"
+
+msgid "Expected time"
+msgstr "Očekávaná doba"
 
 #. placeholder {0}: entry.expected
 msgid "Expected: {0}"
@@ -10132,6 +10191,9 @@ msgstr "Filtry, aktivních: {activeFilterCount}"
 msgid "Find"
 msgstr "Najít"
 
+msgid "Find a model"
+msgstr "Najít model"
+
 msgid "Find a person…"
 msgstr "Najít osobu…"
 
@@ -10529,9 +10591,6 @@ msgstr "Free"
 
 msgid "Free credits"
 msgstr "Kredity zdarma"
-
-msgid "Free disk space"
-msgstr "Volné místo na disku"
 
 msgid "Free disk space to keep (GiB)"
 msgstr "Volné místo na disku, které se má zachovat (GiB)"
@@ -10931,7 +10990,7 @@ msgstr "Odkaz na pracovní prostor získán"
 msgid "GPU"
 msgstr "GPU"
 
-#. placeholder {0}: String(gpu.id)
+#. placeholder {0}: String(index)
 #. placeholder {0}: formatList(ids.map(String))
 msgctxt "which GPUs a training run uses"
 msgid "GPU {0}"
@@ -12338,6 +12397,10 @@ msgstr "Kiet Ho, Satya Patel a Avi Peltz při prezentaci v YC"
 msgid "Kill Terminal Session"
 msgstr "Ukončit relaci terminálu"
 
+msgctxt "model or run"
+msgid "Kind"
+msgstr "Druh"
+
 msgid "Knock out some TODOs"
 msgstr "Vyřídit pár TODO"
 
@@ -12378,9 +12441,6 @@ msgstr "Velký"
 
 msgid "Largest machine"
 msgstr "Největší stroj"
-
-msgid "Largest runs"
-msgstr "Největší běhy"
 
 msgid "Last 3 months"
 msgstr "Poslední 3 měsíce"
@@ -12659,6 +12719,9 @@ msgstr "Omezit na {organizationName}?"
 
 msgid "Limit to people invited?"
 msgstr "Omezit na pozvané lidi?"
+
+msgid "Limits"
+msgstr "Limity"
 
 #. placeholder {0}: m.startLine
 #. placeholder {0}: metadata.startLine
@@ -13728,6 +13791,13 @@ msgstr "Kód navržený modelem se objeví ve většině nových souborů."
 msgid "Models"
 msgstr "Modely"
 
+msgid "Models and runs use {used}"
+msgstr "Modely a běhy zabírají {used}"
+
+#. placeholder {0}: formatBytes(storage.freeBytes)
+msgid "Models and runs use {used}, and {0} is free"
+msgstr "Modely a běhy zabírají {used}, volných je {0}"
+
 msgid "Models used"
 msgstr "Použité modely"
 
@@ -14220,6 +14290,9 @@ msgstr "Nový push do větve"
 
 msgid "New run"
 msgstr "Nový běh"
+
+msgid "New runs wait for disk space"
+msgstr "Nové běhy čekají na místo na disku"
 
 msgid "New section"
 msgstr "Nová sekce"
@@ -14911,6 +14984,9 @@ msgstr "Zatím žádné veřejné konfigurace agentů. Tato adresa je připraven
 msgid "No pull requests found."
 msgstr "Nenalezeny žádné pull requesty."
 
+msgid "No readings in this time."
+msgstr "V této době nejsou žádná měření."
+
 msgid "No release notes at {url}"
 msgstr "Žádné poznámky k vydání na {url}"
 
@@ -14952,6 +15028,9 @@ msgstr "Žádný běh zatím neskončil s výsledkem."
 
 msgid "No run is clearly best on the results so far."
 msgstr "Podle dosavadních výsledků není žádný běh jednoznačně nejlepší."
+
+msgid "No runs here yet."
+msgstr "Zatím tu nejsou žádné běhy."
 
 msgid "No runs yet"
 msgstr "Zatím žádné běhy"
@@ -15121,9 +15200,6 @@ msgstr "žádné"
 
 msgid "None"
 msgstr "Žádný"
-
-msgid "None found. Runs use the processor."
-msgstr "Nenalezeno. Běhy používají procesor."
 
 msgid "None of these runs wrote metrics.json yet."
 msgstr "Žádný z těchto běhů zatím nezapsal metrics.json."
@@ -15295,8 +15371,8 @@ msgstr "Zatím nic není nainstalované. Spusťte agenta později nebo napište 
 msgid "Nothing is running. Archive it and create a new one."
 msgstr "Nic neběží. Archivujte ho a vytvořte nový."
 
-msgid "Nothing is running. This machine is free."
-msgstr "Nic neběží. Tento počítač je volný."
+msgid "Nothing is waiting."
+msgstr "Nic nečeká."
 
 msgid "Nothing lives at {pathname}."
 msgstr "Na {pathname} nic není."
@@ -17308,6 +17384,10 @@ msgstr "Odeslat komentář"
 msgid "Post reply"
 msgstr "Odeslat odpověď"
 
+msgctxt "electric power of a GPU"
+msgid "Power"
+msgstr "Příkon"
+
 msgid "PR"
 msgstr "PR"
 
@@ -17551,6 +17631,9 @@ msgstr "Zpracovávám..."
 
 msgid "Processor"
 msgstr "Procesor"
+
+msgid "Processors"
+msgstr "Procesory"
 
 msgid "Product"
 msgstr "Produkt"
@@ -18223,6 +18306,13 @@ msgctxt "cloud workspace status"
 msgid "Ready"
 msgstr "Připraveno"
 
+msgid "Ready for a run"
+msgstr "Připraveno na běh"
+
+#. placeholder {0}: formatBytes(freeBytes ?? 0)
+msgid "Ready for a run, with {0} of memory"
+msgstr "Připraveno na běh, k dispozici je {0} paměti"
+
 msgid "Ready for fine-tuning as it is"
 msgstr "Připraveno k doladění tak, jak je"
 
@@ -18301,6 +18391,9 @@ msgstr "Poslední faktury"
 
 msgid "Recent prompts"
 msgstr "Nedávné prompty"
+
+msgid "Recent runs"
+msgstr "Poslední běhy"
 
 msgid "Recently deleted"
 msgstr "Nedávno smazané"
@@ -19436,6 +19529,9 @@ msgstr "Odvoláno"
 msgid "Rewrote it and published version 2."
 msgstr "Přepsáno a publikována verze 2."
 
+msgid "Right now"
+msgstr "Právě teď"
+
 msgid "right pane"
 msgstr "pravý panel"
 
@@ -19496,6 +19592,10 @@ msgstr "Řádků na stránku"
 
 msgid "Run"
 msgstr "Spustit"
+
+msgctxt "a training run"
+msgid "Run"
+msgstr "Běh"
 
 msgid "Run \"gh auth login\" or set GITHUB_TOKEN"
 msgstr "Spusťte \"gh auth login\" nebo nastavte GITHUB_TOKEN"
@@ -19694,9 +19794,6 @@ msgstr "Spouštím „{name}“"
 msgid "Running agents on this profile lose access."
 msgstr "Běžící agenti na tomto profilu ztratí přístup."
 
-msgid "Running and queued"
-msgstr "Běžící a ve frontě"
-
 msgctxt "Paradev tool"
 msgid "Running automation"
 msgstr "Spouštím automatizaci"
@@ -19752,6 +19849,9 @@ msgstr "Běhy čekají, dokud nebude tolik místa volného, aby kontrolní bod n
 
 msgid "Runs while you sleep"
 msgstr "Běží, i když spíte"
+
+msgid "Runs without a GPU go one at a time. GPU runs do not wait for them."
+msgstr "Běhy bez GPU jdou jeden po druhém. Běhy na GPU na ně nečekají."
 
 msgid "Same as Switch Workspace"
 msgstr "Stejné jako „Přepnout pracovní prostor“"
@@ -20331,14 +20431,10 @@ msgid "Seed"
 msgstr "Seed"
 
 #. placeholder {0}: formatNumber(result.seed)
+#. placeholder {0}: formatNumber(row.seed)
 #. placeholder {0}: formatNumber(run.seed)
-#. placeholder {0}: formatNumber(run.spec.seed)
 msgid "seed {0}"
 msgstr "seed {0}"
-
-#. placeholder {0}: formatNumber(run.seed)
-msgid "Seed {0}"
-msgstr "Seed {0}"
 
 msgid "Seeds"
 msgstr "Seedy"
@@ -21611,6 +21707,10 @@ msgstr "Něco jiného? Přidejte to sem"
 msgid "Something else? Type your own answer"
 msgstr "Něco jiného? Napište vlastní odpověď"
 
+#. placeholder {0}: formatBytes(usedBytes)
+msgid "Something other than a run uses {0} here. A run can be slower until it stops."
+msgstr "Něco jiného než běh tu používá {0}. Dokud to neskončí, může být běh pomalejší."
+
 msgid "Something went wrong"
 msgstr "Něco se pokazilo"
 
@@ -22068,6 +22168,12 @@ msgstr "Usměrnit běžící tah; ⌘↩ zařadí do fronty"
 #. placeholder {0}: formatNumber(Number(payload[0]?.payload.step))
 msgid "Step {0}"
 msgstr "Krok {0}"
+
+#. placeholder {0}: formatNumber(latest.step)
+#. placeholder {1}: metricLabel(latest.key)
+#. placeholder {2}: formatNumber( latest.value, metricFormat(latest.key, latest.value), )
+msgid "Step {0}. {1} {2}."
+msgstr "Krok {0}. {1} {2}."
 
 msgid "Steps 3 and 4 repeat until the page is right."
 msgstr "Kroky 3 a 4 se opakují, dokud stránka není správně."
@@ -22684,6 +22790,9 @@ msgstr "Řekněte libovolnému agentovi, ať použije CLI <0>superset</0> k vytv
 msgid "Tell us what is wrong with it. Reporting does not remove the page on its own."
 msgstr "Napište nám, co je špatně. Samotné nahlášení stránku neodstraní."
 
+msgid "Temperature"
+msgstr "Teplota"
+
 msgid "Ten parallel workstreams running, each landing merged work"
 msgstr "Deset souběžných pracovních toků, z nichž každý dodává sloučenou práci"
 
@@ -23109,6 +23218,9 @@ msgstr "Fondy a andělští investoři, kteří podporují náš tým."
 msgid "The GPU ran out of memory."
 msgstr "GPU došla paměť."
 
+msgid "The GPU shares its memory with the rest of this Mac. Runs go one at a time."
+msgstr "GPU sdílí paměť se zbytkem tohoto Macu. Běhy jdou jeden po druhém."
+
 #. placeholder {0}: info.version
 msgid "The host came back on {0}, not {targetVersion}."
 msgstr "Hostitel se vrátil s verzí {0}, ne {targetVersion}."
@@ -23491,6 +23603,9 @@ msgstr "Jsou propojeny základní větví, takže se každý sloučí do toho po
 msgid "These folders still have your files, but they did not come over to the new Paradev on their own."
 msgstr "Tyto složky stále obsahují vaše soubory, ale do nového Paradevu se samy nepřenesly."
 
+msgid "These limits apply to every run on this machine"
+msgstr "Tyto limity platí pro každý běh na tomto počítači"
+
 msgid "These ports are still in use"
 msgstr "Tyto porty se stále používají"
 
@@ -23762,6 +23877,9 @@ msgstr "Tento Mac"
 
 msgid "This machine"
 msgstr "Tento počítač"
+
+msgid "This machine can take a run"
+msgstr "Tento počítač může přijmout běh"
 
 msgid "This machine has"
 msgstr "Tento počítač má"
@@ -24086,6 +24204,13 @@ msgstr "Těsně"
 msgid "Time"
 msgstr "Čas"
 
+msgctxt "how long a run took"
+msgid "Time"
+msgstr "Doba"
+
+msgid "Time shown in the charts"
+msgstr "Čas zobrazený v grafech"
+
 msgid "Time to first workspace"
 msgstr "Čas do prvního pracovního prostoru"
 
@@ -24372,6 +24497,12 @@ msgstr "Trénovat všechny váhy"
 
 msgid "Train from scratch on sample text for 60 steps. Saves validation loss and a checkpoint."
 msgstr "Trénink od začátku na ukázkovém textu v 60 krocích. Uloží validační ztrátu a kontrolní bod."
+
+msgid "Training"
+msgstr "Trénuje"
+
+msgid "Training {activeName}"
+msgstr "Trénuje se {activeName}"
 
 msgid "Training loss"
 msgstr "Trénovací ztráta"
@@ -25074,6 +25205,9 @@ msgstr "Identifikátor vhodný do URL, jedinečný v rámci vaší organizace."
 msgid "Usage"
 msgstr "Využití"
 
+msgid "Usage and memory of {name}"
+msgstr "Využití a paměť: {name}"
+
 msgid "Usage is out of date"
 msgstr "Údaje o využití jsou zastaralé"
 
@@ -25464,9 +25598,15 @@ msgctxt "Paradev tool"
 msgid "Waited for terminal output"
 msgstr "Čekání na výstup terminálu dokončeno"
 
+msgid "Waiting"
+msgstr "Čekající"
+
 #. placeholder {0}: formatNumber(Math.round(resources.cpuWaitingPercent))
 msgid "Waiting {0}% of the last minute"
 msgstr "Čekání na CPU {0} % poslední minuty"
+
+msgid "Waiting for"
+msgstr "Čeká na"
 
 #. placeholder {0}: names.a
 #. placeholder {1}: names.b
@@ -25731,6 +25871,12 @@ msgstr "Co chcete trénovat?"
 msgid "What early users say"
 msgstr "Co říkají první uživatelé"
 
+msgid "What fits in the free memory"
+msgstr "Co se vejde do volné paměti"
+
+msgid "What fits in the memory"
+msgstr "Co se vejde do paměti"
+
 msgid "What general access allows"
 msgstr "Co obecný přístup umožňuje"
 
@@ -25805,9 +25951,6 @@ msgstr "To, k čemu byly napsané, už na stránce není, takže nemají značku
 
 msgid "What this environment's builds and cloud workspaces run. Without one, the cloud reads the primary repository's .paradev/config.toml."
 msgstr "Co spouštějí sestavení a cloudové pracovní prostory tohoto prostředí. Bez něj cloud čte .paradev/config.toml hlavního repozitáře."
-
-msgid "What this machine has for training, and what uses it now."
-msgstr "Co má tento počítač pro trénování a co ho právě používá."
 
 msgid "What we believe"
 msgstr "Čemu věříme"
@@ -25907,6 +26050,9 @@ msgstr "Pluginy, jejichž MCP servery mohou cloudoví agenti v tomto prostředí
 
 msgid "Who can open it"
 msgstr "Kdo to může otevřít"
+
+msgid "Who used what, last 2 hours"
+msgstr "Kdo co používal, poslední 2 hodiny"
 
 msgid "Who uses Claude Code, Codex and pdev, on whose account, and who is blocked."
 msgstr "Kdo používá Claude Code, Codex a pdev, na čím účtu a kdo je zablokovaný."

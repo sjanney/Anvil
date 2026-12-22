@@ -58,6 +58,7 @@ import {
 	keepCheckpoints,
 } from "./found-checkpoints";
 import { discoverGpus, type GpuLease, reserveGpus } from "./gpu";
+import { GpuMonitor } from "./gpu-monitor";
 import { HubDownloads } from "./hugging-face";
 import { LocalPlayground, type ModelSource } from "./local-model";
 import { STOP_GRACE_MS, startRunProcess } from "./local-process";
@@ -169,6 +170,7 @@ export class AnvilRuns {
 	readonly modelDownloads = new HubDownloads();
 	readonly playground = new LocalPlayground();
 	readonly experiments: AnvilExperiments;
+	private readonly gpus = new GpuMonitor(() => this.active.size > 0);
 	private readonly recording = new Map<string, Promise<void>>();
 	private diskRetry: NodeJS.Timeout | undefined;
 	private gpuRetry: NodeJS.Timeout | undefined;
@@ -569,10 +571,17 @@ export class AnvilRuns {
 				result: readTrainingCompute(
 					dirname(this.outputRoot),
 					this.pythonPath() ?? "python3",
+					this.gpus.readings(),
 				),
 			};
 		}
 		return this.computeProbe.result;
+	}
+
+	/** What each GPU did in the last minutes. */
+	async gpuHistory(minutes: number) {
+		await this.gpus.readings();
+		return this.gpus.history(minutes);
 	}
 
 	pythonPath() {
@@ -907,6 +916,7 @@ export class AnvilRuns {
 	async stop() {
 		this.stopped = true;
 		this.modelDownloads.stop();
+		this.gpus.stop();
 		clearTimeout(this.diskRetry);
 		clearTimeout(this.gpuRetry);
 		for (const active of [...this.active.values()]) {
@@ -1142,6 +1152,7 @@ export class AnvilRuns {
 				},
 			);
 			this.watch(next, child, source, lease);
+			void this.gpus.readings();
 			const recorded = this.recordStart(next, cwd)
 				.catch((error) =>
 					console.warn("[anvil-runs] could not record the run inputs:", error),
