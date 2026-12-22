@@ -10,6 +10,7 @@ import { useRunHistory } from "../hooks/useRunHistory";
 import { previousBest } from "../utils/runMetrics";
 import { fixRunPrompt, reviewRunPrompt } from "../utils/runPrompts";
 import { RunRecordView } from "./components/RunRecordView";
+import { useRelaunchRun } from "./hooks/useRelaunchRun";
 
 const CLOCK_TICK_MS = 1000;
 
@@ -24,6 +25,7 @@ function RunPage() {
 	const navigate = useNavigate();
 	const { activeHostUrl, client } = useAnvilHost();
 	const { run, cancel, isLoading } = useAnvilRun(runId);
+	const relaunch = useRelaunchRun(runId);
 	const history = useRunHistory();
 	const { createSession, isPending: isAskingAgent } = useCreateAgentSession();
 	const projects = useQuery({
@@ -62,9 +64,12 @@ function RunPage() {
 			)}
 			now={now.getTime()}
 			isCanceling={cancel.isPending}
+			isRelaunching={relaunch.isPending}
 			isAskingAgent={isAskingAgent}
 			onBack={() => navigate({ to: "/training" })}
 			onCancel={() => cancel.mutate()}
+			onResume={() => relaunch.mutate("checkpoint")}
+			onRunAgain={() => relaunch.mutate("start")}
 			onAskAgent={() =>
 				void createSession(
 					run.status === "failed" ? fixRunPrompt(run) : reviewRunPrompt(run),

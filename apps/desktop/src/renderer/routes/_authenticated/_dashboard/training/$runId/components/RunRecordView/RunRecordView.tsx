@@ -22,9 +22,12 @@ export interface RunRecordViewProps {
 	previousBest?: number | null;
 	now: number;
 	isCanceling: boolean;
+	isRelaunching: boolean;
 	isAskingAgent: boolean;
 	onBack: () => void;
 	onCancel: () => void;
+	onResume: () => void;
+	onRunAgain: () => void;
 	onAskAgent: () => void;
 }
 
@@ -34,9 +37,12 @@ export function RunRecordView({
 	previousBest = null,
 	now,
 	isCanceling,
+	isRelaunching,
 	isAskingAgent,
 	onBack,
 	onCancel,
+	onResume,
+	onRunAgain,
 	onAskAgent,
 }: RunRecordViewProps) {
 	const { formatNumber } = useFormat();
@@ -50,6 +56,11 @@ export function RunRecordView({
 	);
 	const canCancel = run.status === "queued" || run.status === "running";
 	const isActive = canCancel || run.status === "canceling";
+	const canResume =
+		!isActive &&
+		run.status !== "succeeded" &&
+		run.stopReason !== "diverged" &&
+		run.artifacts.checkpoints.length > 0;
 
 	return (
 		<RecordLayout
@@ -89,6 +100,18 @@ export function RunRecordView({
 							disabled={isCanceling}
 						>
 							<Trans>Cancel run</Trans>
+						</Button>
+					)}
+					{!isActive && (
+						<Button
+							size="sm"
+							variant={
+								canResume && run.status !== "failed" ? "default" : "outline"
+							}
+							onClick={canResume ? onResume : onRunAgain}
+							disabled={isRelaunching}
+						>
+							{canResume ? <Trans>Resume</Trans> : <Trans>Run again</Trans>}
 						</Button>
 					)}
 				</>
