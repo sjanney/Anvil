@@ -106,6 +106,7 @@ const CLI_ONLY = new Set([
 	"run logs",
 	"run mcp",
 	"run note",
+	"run places",
 	"run propose",
 	"run resume",
 	"run starter",

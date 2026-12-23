@@ -29,6 +29,8 @@ concurrency:
 
 jobs:
   submit:
+    # ANVIL: Paradev only
+    if: github.repository == 'paradevai/paradev'
     name: Submit for App Review
     runs-on: ubuntu-latest
     environment: mobile-release

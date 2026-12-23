@@ -17,6 +17,8 @@ permissions:
 
 jobs:
   import:
+    # ANVIL: Paradev only
+    if: github.repository == 'paradevai/paradev'
     name: Import Subscriptions into Autumn
     runs-on: ubuntu-latest
     timeout-minutes: 20

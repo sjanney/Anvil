@@ -10,6 +10,8 @@ on:
 
 jobs:
   backfill:
+    # ANVIL: Paradev only
+    if: github.repository == 'paradevai/paradev'
     name: Backfill Connections
     runs-on: ubuntu-latest
     timeout-minutes: 10

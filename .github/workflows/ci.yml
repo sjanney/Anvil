@@ -1,10 +1,8 @@
 name: CI
 
+# ANVIL: Anvil's checks are in anvil-ci.yml. This one needs Paradev's own runners.
 on:
-  push:
-    branches: [main]
-  pull_request:
-    types: [opened, synchronize]
+  workflow_dispatch:
 
 jobs:
   sherif:

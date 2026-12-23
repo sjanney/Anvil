@@ -9,3 +9,5 @@ updates:
     directory: "/" # Location of package manifests
     schedule:
       interval: "monthly"
+    # ANVIL: version updates come with each merge from Paradev. Security updates still open.
+    open-pull-requests-limit: 0
