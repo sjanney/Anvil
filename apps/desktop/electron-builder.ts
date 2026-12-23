@@ -71,7 +71,7 @@ const config: Configuration = {
 	generateUpdatesFilesForAllChannels: true,
 
 	// Generate latest-mac.yml for auto-update (workflow handles actual upload)
-	publish: null, // ANVIL: no release feed yet
+	publish: { provider: "github", owner: "sjanney", repo: "Anvil" }, // ANVIL
 
 	// Directories
 	directories: {
@@ -148,9 +148,12 @@ const config: Configuration = {
 		category: "public.app-category.utilities",
 		target: "default",
 		electronLanguages: macElectronLanguages,
-		hardenedRuntime: true,
+		// ANVIL: ad-hoc signed, no Apple account. Hardened runtime would stop
+		// an ad-hoc app from loading the Electron framework.
+		identity: "-",
+		hardenedRuntime: false,
 		gatekeeperAssess: false,
-		notarize: true,
+		notarize: false, // ANVIL
 		entitlements: join(pkg.resources, "build/entitlements.mac.plist"),
 		entitlementsInherit: join(
 			pkg.resources,
