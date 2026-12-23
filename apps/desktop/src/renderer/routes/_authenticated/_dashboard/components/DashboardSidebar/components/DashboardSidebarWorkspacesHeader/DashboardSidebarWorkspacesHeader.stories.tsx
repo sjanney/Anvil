@@ -66,7 +66,7 @@ export const OpeningTheFilterDoesNotCollapseTheLane: Story = {
 export const AddRepositoryMenuOpen: Story = {
 	play: async ({ canvasElement }) => {
 		await userEvent.click(
-			within(canvasElement).getByRole("button", { name: "Add repository" }),
+			within(canvasElement).getByRole("button", { name: "Add project" }),
 		);
 		await waitFor(() =>
 			expect(

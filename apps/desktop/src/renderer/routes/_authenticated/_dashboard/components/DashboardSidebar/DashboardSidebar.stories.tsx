@@ -98,7 +98,7 @@ export const CollapsingTheChatsLaneHidesItsRows: Story = {
 	},
 };
 
-const LANES = ["Pinned", "Chats", "Repositories"];
+const LANES = ["Pinned", "Chats", "Projects"];
 
 function laneHeader(canvasElement: HTMLElement, label: string) {
 	return within(canvasElement).getByRole("button", { name: label });
@@ -116,13 +116,13 @@ export const DraggingChatsAboveRepositoriesPutsItUnderPinned: Story = {
 		await dragWithMouse(laneHeader(canvasElement, "Chats"), {
 			ghostText: "Chats",
 			travel: (ghostTop) =>
-				top(laneHeader(canvasElement, "Repositories")) - 4 - ghostTop,
+				top(laneHeader(canvasElement, "Projects")) - 4 - ghostTop,
 		});
 		await waitFor(() =>
 			expect(laneOrder(canvasElement, LANES)).toEqual([
 				"Pinned",
 				"Chats",
-				"Repositories",
+				"Projects",
 			]),
 		);
 	},
@@ -139,7 +139,7 @@ export const DraggingChatsAbovePinnedPutsItFirst: Story = {
 			expect(laneOrder(canvasElement, LANES)).toEqual([
 				"Chats",
 				"Pinned",
-				"Repositories",
+				"Projects",
 			]),
 		);
 	},
@@ -148,8 +148,8 @@ export const DraggingChatsAbovePinnedPutsItFirst: Story = {
 export const PickingUpALaneAndReleasingItChangesNothing: Story = {
 	play: async ({ canvasElement }) => {
 		const canvas = within(canvasElement);
-		await dragWithMouse(laneHeader(canvasElement, "Repositories"), {
-			ghostText: "Repositories",
+		await dragWithMouse(laneHeader(canvasElement, "Projects"), {
+			ghostText: "Projects",
 			travel: () => 0,
 		});
 		await expectWithinFrames(async () =>
@@ -171,9 +171,7 @@ export const DraggingAProjectOntoAnEmptySectionHeaderMovesItThere: Story = {
 		await waitFor(() => {
 			const project = top(canvas.getByText("Billing service"));
 			expect(project).toBeGreaterThan(top(canvas.getByText("Archive")));
-			expect(project).toBeLessThan(
-				top(laneHeader(canvasElement, "Repositories")),
-			);
+			expect(project).toBeLessThan(top(laneHeader(canvasElement, "Projects")));
 		});
 	},
 };
