@@ -1,4 +1,4 @@
-import { PGlite } from "@electric-sql/pglite";
+import { PGlite, type PGliteOptions } from "@electric-sql/pglite";
 import { pg_trgm } from "@electric-sql/pglite/contrib/pg_trgm";
 import { unaccent } from "@electric-sql/pglite/contrib/unaccent";
 import { readMigrationFiles } from "drizzle-orm/migrator";
@@ -6,16 +6,38 @@ import { readMigrationFiles } from "drizzle-orm/migrator";
 const INSTANCE = Symbol.for("anvil.pglite");
 type GlobalWithPglite = typeof globalThis & { [INSTANCE]?: PGlite };
 
+/** PGlite's own files, for a build where they are not next to its code. */
+export interface AnvilPgliteAssets {
+	runtime: Pick<
+		PGliteOptions,
+		"pgliteWasmModule" | "initdbWasmModule" | "fsBundle"
+	>;
+	extensions: { pg_trgm: URL; unaccent: URL };
+}
+
+function extensionFrom(name: string, bundlePath: URL) {
+	return { name, setup: async () => ({ bundlePath }) };
+}
+
 /** Set by the Anvil local server: the folder that holds the embedded database. */
 export function anvilPgliteDir(): string | undefined {
 	return process.env.ANVIL_PGLITE_DIR?.trim() || undefined;
 }
 
 /** One database per process: PGlite holds the data folder open and allows one connection. */
-export function getAnvilPglite(dataDir: string): PGlite {
+export function getAnvilPglite(
+	dataDir: string,
+	assets?: AnvilPgliteAssets,
+): PGlite {
 	const store = globalThis as GlobalWithPglite;
 	store[INSTANCE] ??= new PGlite(dataDir, {
-		extensions: { pg_trgm, unaccent },
+		extensions: assets
+			? {
+					pg_trgm: extensionFrom("pg_trgm", assets.extensions.pg_trgm),
+					unaccent: extensionFrom("unaccent", assets.extensions.unaccent),
+				}
+			: { pg_trgm, unaccent },
+		...assets?.runtime,
 	});
 	return store[INSTANCE];
 }

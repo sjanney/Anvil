@@ -5,6 +5,19 @@ import { resolveUserHomeDir } from "@superset/agent-setup/paths";
 import { publicEnvPair, readPublicEnv } from "@superset/shared/public-env";
 import { getWorkspaceName } from "shared/env.shared";
 
+// ANVIL: a packaged build never uses Paradev's home, not even one inherited
+// from a Paradev terminal, and always runs against its own backend.
+export const ANVIL_DATA_DIR =
+	process.env.ANVIL_LOCAL_DATA_DIR?.trim() ||
+	join(resolveUserHomeDir(), ".anvil", "local");
+if (process.env.NODE_ENV === "production") {
+	const homeDir = join(ANVIL_DATA_DIR, "desktop");
+	mkdirSync(homeDir, { recursive: true, mode: 0o700 });
+	Object.assign(process.env, publicEnvPair("HOME_DIR", homeDir), {
+		ANVIL_LOCAL: "1",
+	});
+}
+
 const workspace = getWorkspaceName();
 if (workspace && !readPublicEnv("HOME_DIR")?.trim()) {
 	Object.assign(

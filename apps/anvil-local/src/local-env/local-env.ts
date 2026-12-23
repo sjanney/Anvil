@@ -54,10 +54,12 @@ export function buildLocalEnv({
 	dataDir,
 	port,
 	desktopOrigins = [],
+	appOrigin,
 }: {
 	dataDir: string;
 	port: number;
 	desktopOrigins?: string[];
+	appOrigin?: string;
 }) {
 	const secrets = loadOrCreateSecrets(dataDir);
 	const apiUrl = localApiUrl(port);
@@ -77,5 +79,6 @@ export function buildLocalEnv({
 		NEXT_PUBLIC_DOCS_URL: apiUrl,
 		NEXT_PUBLIC_COOKIE_DOMAIN: "localhost",
 		MOBILE_WEB_ORIGINS: desktopOrigins.join(","),
+		...(appOrigin && { NEXT_PUBLIC_DESKTOP_URL: appOrigin }),
 	};
 }

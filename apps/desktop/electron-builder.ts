@@ -41,6 +41,7 @@ const extraResourceDirs = [
 	"host-migrations",
 	"chat-migrations",
 	"bin",
+	"backend", // ANVIL
 ];
 // Chromium names its macOS locale folders zh_CN, zh_CN_FEMININE, and so on.
 const macElectronLanguages = SUPPORTED_LOCALES.flatMap((locale) => {

@@ -45,7 +45,7 @@ import {
 import { sweepDevAppProfiles } from "./dev-app-profile-sweep";
 import { countActiveRuns } from "./lib/active-training";
 import { registerTelemetryIpc } from "./lib/analytics";
-import { installAnvilLocalSession } from "./lib/anvil-local-session";
+import { installAnvilLocalSessionFile } from "./lib/anvil-local-session";
 import { getAppDisplayName } from "./lib/app-display-name";
 import { SUPERSET_HOME_DIR } from "./lib/app-environment";
 import { initAppState } from "./lib/app-state";
@@ -90,6 +90,7 @@ import {
 	adoptDesktopInstalls,
 	finishPendingOrganizationForget,
 } from "./lib/plugin-installs";
+import { openLocalBackend } from "./lib/open-local-backend";
 import { portForwardManager } from "./lib/port-forward";
 import { ensureProjectIconsDir, getProjectIconPath } from "./lib/project-icons";
 import { runQuitCleanup } from "./lib/quit-sequence";
@@ -687,7 +688,7 @@ if (!gotTheLock) {
 		if (IS_DEV && localSessionFile) {
 			delete process.env.ANVIL_LOCAL_DESKTOP_SESSION;
 			try {
-				await installAnvilLocalSession(localSessionFile);
+				await installAnvilLocalSessionFile(localSessionFile);
 			} catch (error) {
 				console.error(
 					"[anvil-local] Could not load the desktop session:",
@@ -696,6 +697,11 @@ if (!gotTheLock) {
 				app.exit(1);
 				return;
 			}
+		}
+
+		if (app.isPackaged && !(await openLocalBackend())) {
+			app.exit(1);
+			return;
 		}
 
 		const hostServiceCoordinator = getHostServiceCoordinator();

@@ -58,11 +58,10 @@ function quoteCmdLiteral(value: string): string {
 }
 
 /**
- * A dev build talks to a dev stack, and the binary defaults to production, so
- * the addresses travel in the shim rather than being compiled into the CLI.
+ * The binary defaults to Paradev's servers, so the addresses of this app's
+ * backend travel in the shim rather than being compiled into the CLI.
  */
 function devStackAddresses(): ShimEnv {
-	if (app.isPackaged) return [];
 	const api = process.env.NEXT_PUBLIC_API_URL;
 	const web = process.env.NEXT_PUBLIC_WEB_URL;
 	const realtime = process.env.REALTIME_URL;
