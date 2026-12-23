@@ -12,8 +12,10 @@ import {
 	DEFAULT_TRAINING_LIMITS,
 	minFreeDiskGiB,
 	type RunConfiguration,
+	type RunPlace,
 	type RunProvenance,
 	type RunSpec,
+	type RunStarter,
 	type RunStatus,
 	type RunStopReason,
 	type TrainingLimits,
@@ -40,6 +42,14 @@ import {
 	workspaces,
 } from "../../db";
 import type { TerminalAgentBinding } from "../../terminal-agents/types";
+import { buildJob } from "../anvil-places/job";
+import {
+	AnvilPlaces,
+	type PlacesDependencies,
+	type RemotePlace,
+	remotePlace,
+} from "../anvil-places/places";
+import { RemoteRun } from "../anvil-places/remote-run";
 import {
 	readAnswers,
 	readRunArtifacts,
@@ -73,7 +83,7 @@ import {
 	readCode,
 	readEnvironment,
 } from "./reproducibility";
-import type { RunProcess } from "./run-process";
+import type { RemoteRunProcess, RunProcess } from "./run-process";
 import { folderBytes } from "./storage";
 import { readTinyTextCheckpoint } from "./tiny-text-checkpoint";
 import { TrainingError } from "./training-error";
@@ -111,6 +121,9 @@ export interface RunLinks {
 	hypothesis?: string;
 	/** The agent to wake when the run ends. */
 	notify?: TerminalAgentBinding;
+	/** Where the run trains. Without it, on this machine. */
+	place?: RunPlace;
+	startedBy?: RunStarter;
 }
 
 interface RunOptions extends RunLinks {
@@ -131,6 +144,7 @@ export interface AnvilRunsDependencies {
 	discoverGpus?: typeof discoverGpus;
 	reserveGpus?: typeof reserveGpus;
 	notifyAgent?: (agent: TerminalAgentBinding, notice: AgentNotice) => void;
+	places?: PlacesDependencies;
 }
 interface ActiveRun {
 	id: string;
@@ -154,13 +168,17 @@ interface ActiveRun {
 	cwd: string;
 	startedAt: number;
 	keeping?: boolean;
+	/** Set for a run on another machine. */
+	remote?: RemoteRunProcess;
+	place: RemotePlace | null;
 }
 
 export class AnvilRuns {
 	readonly modelDownloads = new HubDownloads();
 	readonly playground = new LocalPlayground();
 	readonly experiments: AnvilExperiments;
-	private readonly gpus = new GpuMonitor(() => this.active.size > 0);
+	readonly places: AnvilPlaces;
+	private readonly gpus = new GpuMonitor(() => this.hasLocalActive());
 	private readonly recording = new Map<string, Promise<void>>();
 	private diskRetry: NodeJS.Timeout | undefined;
 	private gpuRetry: NodeJS.Timeout | undefined;
@@ -185,6 +203,7 @@ export class AnvilRuns {
 		this.experiments = new AnvilExperiments(db, outputRoot, (id, by) =>
 			this.cancel(id, by),
 		);
+		this.places = new AnvilPlaces(db, dependencies.places);
 		this.closeAbandonedRuns("running", "interrupted");
 		this.closeAbandonedRuns("canceling", "failed", true);
 		this.closeAbandonedRuns("canceling", "canceled");
@@ -192,9 +211,14 @@ export class AnvilRuns {
 		if (environmentReady || previous.length > 0) {
 			void this.startWhenReady(environmentReady, previous);
 		} else {
-			this.ready = true;
-			this.advance();
+			this.becomeReady();
 		}
+	}
+
+	private becomeReady() {
+		this.ready = true;
+		this.reattach();
+		this.advance();
 	}
 
 	list(limit = 100) {
@@ -299,6 +323,7 @@ export class AnvilRuns {
 				projectId,
 				spec,
 				...options,
+				place: remotePlace(options.place),
 				status: "queued",
 				createdAt: Date.now(),
 			})
@@ -316,11 +341,39 @@ export class AnvilRuns {
 		if (this.find(id)) return this.find(id);
 		this.assertAccepts(projectId, options.experimentId);
 		if (spec.resume) await this.assertResumable(spec.resume);
-		await this.assertHasGpus(spec);
-		return this.enqueue(projectId, spec, id, {
-			...options,
-			provenance: await this.provenance(projectId, workspaceId, spec, id),
-		});
+		await this.assertPlaceCanRun(spec, options);
+		const provenance = await this.provenance(projectId, workspaceId, spec, id);
+		this.assertCopyable(options.place, provenance);
+		return this.enqueue(projectId, spec, id, { ...options, provenance });
+	}
+
+	private async assertPlaceCanRun(
+		spec: RunSpec,
+		{ place, configuration }: RunOptions,
+	) {
+		const remote = remotePlace(place);
+		if (!remote) return this.assertHasGpus(spec);
+		if (remote.kind !== "ssh")
+			throw new TrainingError(
+				"PRECONDITION_FAILED",
+				"Anvil cannot rent a machine yet.",
+			);
+		await this.places.machines.assertCanRun(
+			remote.machineId,
+			spec,
+			configuration?.recipe === "lora",
+		);
+	}
+
+	private assertCopyable(
+		place: RunPlace | undefined,
+		provenance: RunProvenance,
+	) {
+		if (remotePlace(place) && !provenance.snapshot)
+			throw new TrainingError(
+				"PRECONDITION_FAILED",
+				"Training on another machine copies the saved code. Anvil could not save it: the project must be a Git repository, with less than 100 MB of uncommitted files.",
+			);
 	}
 
 	/** Runs the same spec again, with the live code or with the saved snapshot. */
@@ -344,7 +397,7 @@ export class AnvilRuns {
 		const options = this.inherit(original, links);
 		this.assertAccepts(original.projectId, options.experimentId);
 		if (spec.resume) await this.assertResumable(spec.resume);
-		await this.assertHasGpus(spec);
+		await this.assertPlaceCanRun(spec, options);
 		const recorded = original.provenance;
 		const differences = await findDifferences(spec, recorded ?? {}, cwd);
 		if (!exact) {
@@ -361,6 +414,7 @@ export class AnvilRuns {
 				"PRECONDITION_FAILED",
 				"Anvil has no code snapshot for this run. Run it again with the current code.",
 			);
+		this.assertCopyable(options.place, recorded);
 		const newId = randomUUID();
 		await extractSnapshot(cwd, recorded.snapshot, join(this.outputRoot, newId));
 		const run = this.enqueue(original.projectId, spec, newId, {
@@ -552,6 +606,7 @@ export class AnvilRuns {
 				: undefined);
 		return {
 			...links,
+			place: links.place ?? original.place ?? undefined,
 			experimentId,
 			parentRunId: original.id,
 			configuration: original.configuration ?? undefined,
@@ -603,6 +658,10 @@ export class AnvilRuns {
 		return true;
 	}
 
+	hasLocalActive() {
+		return [...this.active.values()].some(({ place }) => !place);
+	}
+
 	queue() {
 		const counts = this.db
 			.select({ status: anvilTrainingRuns.status, total: count() })
@@ -628,11 +687,15 @@ export class AnvilRuns {
 		if (queued.length === 0) return [];
 		const free = this.freeDiskBytes();
 		const limits = this.limits();
-		return queued.map(({ id, spec }) => {
+		return queued.map(({ id, spec, place }) => {
 			const neededBytes = minFreeDiskGiB(spec, limits) * GIB;
 			return free !== null && free < neededBytes
 				? { id, reason: "disk", neededBytes }
-				: { id, reason: wantsGpu(spec) ? "gpu" : "run", neededBytes: null };
+				: {
+						id,
+						reason: wantsGpu(spec) && !place ? "gpu" : "run",
+						neededBytes: null,
+					};
 		});
 	}
 
@@ -696,6 +759,8 @@ export class AnvilRuns {
 		if (cwd) await deleteSnapshot(cwd, id);
 		this.db.delete(anvilTrainingRuns).where(eq(anvilTrainingRuns.id, id)).run();
 		this.finishedMetrics.delete(id);
+		if (run.place?.kind === "ssh")
+			void this.places.machines.deleteRunFolder(run.place.machineId, id);
 		this.advance();
 	}
 
@@ -787,7 +852,12 @@ export class AnvilRuns {
 		projectId: string,
 		workspaceId: string | undefined,
 		spec: RunSpec,
-		{ notify, experimentId, hypothesis }: Omit<RunLinks, "parentRunId"> = {},
+		{
+			notify,
+			experimentId,
+			hypothesis,
+			place,
+		}: Omit<RunLinks, "parentRunId"> = {},
 	) {
 		if (experimentId) assertExperimentAccepts(this.db, experimentId, projectId);
 		return this.db
@@ -800,6 +870,7 @@ export class AnvilRuns {
 				notify,
 				experimentId,
 				hypothesis,
+				place: remotePlace(place),
 				status: "pending",
 				createdAt: Date.now(),
 			})
@@ -834,13 +905,15 @@ export class AnvilRuns {
 		this.assertAccepts(proposal.projectId, proposal.experimentId ?? undefined);
 		const spec = editedSpec ?? proposal.spec;
 		if (spec.resume) await this.assertResumable(spec.resume);
-		await this.assertHasGpus(spec);
+		const place = proposal.place ?? undefined;
+		await this.assertPlaceCanRun(spec, { place });
 		const provenance = await this.provenance(
 			proposal.projectId,
 			proposal.workspaceId ?? undefined,
 			spec,
 			id,
 		);
+		this.assertCopyable(place, provenance);
 		const approved = this.db.transaction((transaction) => {
 			const updated = transaction
 				.update(anvilRunProposals)
@@ -870,6 +943,8 @@ export class AnvilRuns {
 						notify: updated.notify,
 						experimentId: updated.experimentId,
 						hypothesis: updated.hypothesis,
+						place: updated.place,
+						startedBy: "agent",
 						status: "queued",
 						createdAt: Date.now(),
 					})
@@ -909,6 +984,9 @@ export class AnvilRuns {
 			active.cancelStatus = "canceled";
 			this.update(id, { status: "canceling" });
 			active.child.stdin.end();
+		} else if (active?.remote && run?.contactLostAt) {
+			// A second request gives up on a machine that may never answer.
+			active.remote.abandon();
 		}
 		return this.find(id);
 	}
@@ -956,10 +1034,57 @@ export class AnvilRuns {
 		clearTimeout(this.diskRetry);
 		clearTimeout(this.gpuRetry);
 		for (const active of [...this.active.values()]) {
+			if (active.remote) {
+				this.letGo(active, active.remote);
+				continue;
+			}
 			active.cancelStatus ??= "interrupted";
 			clearTimeout(active.logTimer);
 			active.child.stdin.end();
 			this.finish(active, null);
+		}
+	}
+
+	/** A run on another machine goes on. The next start of the host finds it. */
+	private letGo(active: ActiveRun, remote: RemoteRunProcess) {
+		clearTimeout(active.logTimer);
+		clearTimeout(active.watchTimer);
+		remote.detach();
+		active.logMetrics.flush();
+		this.update(active.id, {
+			logTail: active.logTail,
+			logTruncated: active.logTruncated,
+			activeMs: active.activeMs,
+		});
+		this.active.delete(active.id);
+	}
+
+	private reattach() {
+		if (this.stopped) return;
+		const unfinished = this.db
+			.select()
+			.from(anvilTrainingRuns)
+			.where(
+				and(
+					inArray(anvilTrainingRuns.status, ["running", "canceling"]),
+					isNotNull(anvilTrainingRuns.place),
+				),
+			)
+			.all();
+		for (const run of unfinished) {
+			try {
+				// Only a run that has not started yet needs the checkout.
+				const cwd = this.projectPath(run.projectId) ? this.runFolder(run) : "";
+				this.watch(run, this.remoteProcess(run, cwd), cwd, undefined);
+			} catch (error) {
+				this.fail(run.id, error);
+				continue;
+			}
+			const active = this.active.get(run.id);
+			if (active && run.status === "canceling") {
+				active.cancelStatus = run.stopReason ? "failed" : "canceled";
+				active.child.stdin.end();
+			}
 		}
 	}
 
@@ -974,6 +1099,8 @@ export class AnvilRuns {
 			.where(
 				and(
 					eq(anvilTrainingRuns.status, from),
+					// A run on another machine goes on without this host.
+					isNull(anvilTrainingRuns.place),
 					stoppedByAnvil ? isNotNull(anvilTrainingRuns.stopReason) : undefined,
 				),
 			)
@@ -1007,8 +1134,7 @@ export class AnvilRuns {
 		while (previous.some(isAlive) && Date.now() < deadline) {
 			await new Promise((resolve) => setTimeout(resolve, SUPERVISOR_POLL_MS));
 		}
-		this.ready = true;
-		this.advance();
+		if (!this.stopped) this.becomeReady();
 	}
 
 	workspacePath(projectId: string, workspaceId: string) {
@@ -1056,9 +1182,17 @@ export class AnvilRuns {
 			.get()?.repoPath;
 	}
 
-	/** One CPU run at a time. GPU runs start side by side on the GPUs they reserve. */
+	/**
+	 * One CPU run at a time on this machine. GPU runs start side by side on the
+	 * GPUs they reserve. Another machine takes one run at a time.
+	 */
 	private advance() {
-		while (![...this.active.values()].some(({ usesGpu }) => !usesGpu)) {
+		this.advanceRemoteRuns();
+		while (
+			![...this.active.values()].some(
+				({ usesGpu, place }) => !usesGpu && !place,
+			)
+		) {
 			const next = this.nextQueued(false);
 			if (!next) break;
 			this.start(next);
@@ -1066,12 +1200,33 @@ export class AnvilRuns {
 		void this.advanceGpuRuns();
 	}
 
+	private advanceRemoteRuns() {
+		const busy = new Set(
+			[...this.active.values()].flatMap(({ place }) =>
+				place?.kind === "ssh" ? [place.machineId] : [],
+			),
+		);
+		for (const next of this.startable()) {
+			const { place } = next;
+			if (!place || (place.kind === "ssh" && busy.has(place.machineId)))
+				continue;
+			if (this.start(next) && place.kind === "ssh") busy.add(place.machineId);
+		}
+	}
+
 	private nextQueued(gpu: boolean) {
-		if (!this.ready || this.stopped) return;
+		return this.startable().find(
+			({ spec, place }) => !place && wantsGpu(spec) === gpu,
+		);
+	}
+
+	/** The queued runs that the disk of this machine has room for. */
+	private startable() {
+		if (!this.ready || this.stopped) return [];
 		const queued = this.queuedRuns();
 		clearTimeout(this.diskRetry);
 		this.diskRetry = undefined;
-		if (queued.length === 0) return;
+		if (queued.length === 0) return [];
 		const free = this.freeDiskBytes();
 		const limits = this.limits();
 		const fits = queued.filter(
@@ -1081,7 +1236,7 @@ export class AnvilRuns {
 			this.diskRetry = setTimeout(() => this.advance(), DISK_RETRY_MS);
 			this.diskRetry.unref();
 		}
-		return fits.find(({ spec }) => wantsGpu(spec) === gpu);
+		return fits;
 	}
 
 	private async advanceGpuRuns() {
@@ -1145,16 +1300,22 @@ export class AnvilRuns {
 				this.update(next.id, { stopReason: "budget" });
 				throw new Error("The experiment has no time left.");
 			}
-			const workspaceId = next.provenance?.workspaceId ?? null;
-			const cwd = workspaceId
-				? this.workspacePath(next.projectId, workspaceId)
-				: this.projectPath(next.projectId);
-			if (!cwd)
-				throw new Error(
-					"The project or workspace was removed before the run started.",
-				);
-			if (!existsSync(cwd))
-				throw new Error(`The project folder does not exist: ${cwd}`);
+			const cwd = this.runFolder(next);
+			if (next.place) {
+				mkdirSync(join(this.outputRoot, next.id), {
+					recursive: true,
+					mode: 0o700,
+				});
+				this.update(next.id, {
+					status: "running",
+					startedAt: Date.now(),
+					remoteId: next.id,
+					assignedGpuIds: next.spec.gpuIds,
+				});
+				this.watch(next, this.remoteProcess(next, cwd), cwd, undefined);
+				this.record(next, cwd);
+				return true;
+			}
 			const outputDir = join(this.outputRoot, next.id);
 			const source = next.provenance?.exact ? join(outputDir, "source") : cwd;
 			if (!existsSync(source))
@@ -1191,17 +1352,102 @@ export class AnvilRuns {
 			);
 			this.watch(next, child, source, lease);
 			void this.gpus.readings();
-			const recorded = this.recordStart(next, cwd)
-				.catch((error) =>
-					console.warn("[anvil-runs] could not record the run inputs:", error),
-				)
-				.finally(() => this.recording.delete(next.id));
-			this.recording.set(next.id, recorded);
+			this.record(next, cwd);
 			return true;
 		} catch (error) {
 			this.fail(next.id, error);
 			return false;
 		}
+	}
+
+	/** The checkout that a run takes its code from. */
+	private runFolder({ projectId, provenance }: StoredRun) {
+		const workspaceId = provenance?.workspaceId ?? null;
+		const cwd = workspaceId
+			? this.workspacePath(projectId, workspaceId)
+			: this.projectPath(projectId);
+		if (!cwd)
+			throw new Error(
+				"The project or workspace was removed before the run started.",
+			);
+		if (!existsSync(cwd))
+			throw new Error(`The project folder does not exist: ${cwd}`);
+		return cwd;
+	}
+
+	private record(run: StoredRun, cwd: string) {
+		const recorded = this.recordStart(run, cwd)
+			.catch((error) =>
+				console.warn("[anvil-runs] could not record the run inputs:", error),
+			)
+			.finally(() => this.recording.delete(run.id));
+		this.recording.set(run.id, recorded);
+	}
+
+	private remoteProcess(run: StoredRun, cwd: string): RemoteRunProcess {
+		const place = run.place;
+		if (place?.kind !== "ssh")
+			throw new Error("Anvil cannot rent a machine yet.");
+		const { interpreter } = this.places.machines.require(place.machineId);
+		const limits = this.limits();
+		const maxMs = Math.min(
+			Math.min(
+				limits.maxRunMinutes,
+				run.spec.limits?.maxMinutes ?? limits.maxRunMinutes,
+			) * MINUTE_MS,
+			run.experimentId
+				? run.activeMs + experimentBudget(this.db, run.experimentId).msLeft
+				: Number.POSITIVE_INFINITY,
+		);
+		const id = run.id;
+		return new RemoteRun({
+			id,
+			outputDir: join(this.outputRoot, id),
+			machine: this.places.machines.remote(place.machineId),
+			timing: this.places.timing,
+			freeDiskBytes: () => this.freeDiskBytes(),
+			job: (folder) =>
+				buildJob(
+					{
+						runId: id,
+						spec: run.spec,
+						configuration: run.configuration,
+						provenance: run.provenance,
+						cwd,
+						outputRoot: this.outputRoot,
+						interpreter,
+						localPython: this.pythonPath(),
+						maxSeconds: maxMs / 1000,
+						setup: [],
+					},
+					folder,
+				),
+			hooks: {
+				onContact: (lost) =>
+					this.update(id, { contactLostAt: lost ? Date.now() : null }),
+				onStarted: () => {},
+				onElapsed: (ms) => {
+					const active = this.active.get(id);
+					if (active) active.activeMs = Math.max(active.activeMs, ms);
+				},
+				onActivity: () => {
+					const active = this.active.get(id);
+					if (active) active.hadOutput = true;
+				},
+				onTimeLimit: () => {
+					const active = this.active.get(id);
+					if (!active || active.cancelStatus) return;
+					active.cancelStatus = "failed";
+					active.logTail += "[anvil] The run reached its time limit.\n";
+					this.update(id, { stopReason: "time_limit" });
+				},
+				onEnvironment: (environment) => {
+					const provenance = this.find(id)?.provenance;
+					if (provenance)
+						this.update(id, { provenance: { ...provenance, environment } });
+				},
+			},
+		});
 	}
 
 	private freeDiskBytes() {
@@ -1214,40 +1460,47 @@ export class AnvilRuns {
 		const { exact, tree, code: launched } = run.provenance;
 		// Code can change while the run waits. Record the code that the run used.
 		const waited = Date.now() - run.createdAt > QUEUE_WAIT_MS;
+		// Another machine gets the code from the launch and reports its own Python.
 		const [environment, data, code] = await Promise.all([
-			readEnvironment(run.spec.command, cwd),
+			run.place ? undefined : readEnvironment(run.spec.command, cwd),
 			fingerprintData(run.spec.data ?? [], cwd),
-			waited && !exact ? readCode(cwd, run.spec.args, run.id) : null,
+			waited && !exact && !run.place
+				? readCode(cwd, run.spec.args, run.id)
+				: null,
 		]);
 		if (this.stopped) return;
 		this.update(run.id, {
 			provenance: {
-				...run.provenance,
+				...(this.find(run.id)?.provenance ?? run.provenance),
 				...(code && {
 					...code,
 					changedSinceLaunch: launched
 						? code.code !== launched
 						: code.tree !== tree,
 				}),
-				environment,
+				...(environment !== undefined && { environment }),
 				data,
 			},
 		});
 	}
 
 	private watch(
-		{ id, spec }: StoredRun,
-		child: ActiveRun["child"],
+		run: StoredRun,
+		child: RunProcess | RemoteRunProcess,
 		cwd: string,
 		lease: GpuLease | undefined,
 	) {
+		const { id, spec } = run;
+		const place = remotePlace(run.place);
 		const active: ActiveRun = {
 			id,
 			child,
-			logTail: "",
-			logTruncated: false,
+			place,
+			remote: "detach" in child ? child : undefined,
+			logTail: run.logTail,
+			logTruncated: run.logTruncated,
 			lastTick: Date.now(),
-			activeMs: 0,
+			activeMs: run.activeMs,
 			idleMs: 0,
 			activity: "",
 			hadOutput: false,
@@ -1333,6 +1586,8 @@ export class AnvilRuns {
 			Math.min(now - active.lastTick, this.watchdogMs * 2),
 		);
 		active.lastTick = now;
+		// Another machine reports its own time, and a silent one does not count.
+		if (active.remote) return active.remote.live ? elapsed : 0;
 		active.activeMs += elapsed;
 		return elapsed;
 	}
@@ -1396,12 +1651,15 @@ export class AnvilRuns {
 			["checkpoints", "source"].some((name) =>
 				path.startsWith(join(runDir, name)),
 			);
-		const found = [
-			...findCheckpoints(active.cwd, active.startedAt),
-			...findCheckpoints(runDir, active.startedAt).filter(
-				({ path }) => !isKept(path),
-			),
-		];
+		// A remote run brings back its own checkpoints.
+		const found = active.remote
+			? []
+			: [
+					...findCheckpoints(active.cwd, active.startedAt),
+					...findCheckpoints(runDir, active.startedAt).filter(
+						({ path }) => !isKept(path),
+					),
+				];
 		const finishedAt = Date.now();
 		if (found.length === 0) {
 			this.finish(active, exitCode, finishedAt);
@@ -1449,6 +1707,7 @@ export class AnvilRuns {
 				finishedAt,
 				logTail: active.logTail,
 				logTruncated: active.logTruncated,
+				contactLostAt: null,
 			});
 		} catch (error) {
 			console.error("[anvil-runs] could not save the run result:", error);

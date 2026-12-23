@@ -25,19 +25,34 @@ const machineId = z.object({ id: z.uuid() });
 const provider = z.object({ provider: z.enum(providerIds) });
 
 export const anvilPlacesRouter = router({
-	machines: localRun.query((): Machine[] => notBuilt()),
+	machines: localRun.query(({ ctx }): Machine[] =>
+		ctx.anvilRuns.places.machines.list(),
+	),
 	/** Connects and looks at the machine. It saves nothing. */
 	checkMachine: localRun
 		.input(machineInputSchema.omit({ name: true }))
-		.mutation((): Promise<MachineCheck> => notBuilt()),
+		.mutation(
+			({ ctx, input }): Promise<MachineCheck> =>
+				ctx.anvilRuns.places.machines.check(input),
+		),
 	addMachine: localRun
 		.input(machineInputSchema)
-		.mutation((): Promise<Machine> => notBuilt()),
+		.mutation(
+			({ ctx, input }): Promise<Machine> =>
+				ctx.anvilRuns.places.machines.add(input),
+		),
 	/** Checks a saved machine again and saves the result. */
 	refreshMachine: localRun
 		.input(machineId)
-		.mutation((): Promise<Machine> => notBuilt()),
-	removeMachine: localRun.input(machineId).mutation((): void => notBuilt()),
+		.mutation(
+			({ ctx, input }): Promise<Machine> =>
+				ctx.anvilRuns.places.machines.refresh(input.id),
+		),
+	removeMachine: localRun
+		.input(machineId)
+		.mutation(({ ctx, input }): void =>
+			ctx.anvilRuns.places.machines.remove(input.id),
+		),
 	providers: localRun.query((): Promise<ProviderStatus[]> => notBuilt()),
 	/** The key goes to the system keychain. No procedure returns it. */
 	connectProvider: localRun

@@ -18,4 +18,6 @@ export type RemoteRunProcess = RunProcess & {
 	/** False while the training has not started or does not answer. */
 	readonly live: boolean;
 	detach(): void;
+	/** Stops waiting for a machine that does not answer. */
+	abandon(): void;
 };

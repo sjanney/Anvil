@@ -1,0 +1,179 @@
+import { Database } from "bun:sqlite";
+import { afterEach, expect, test } from "bun:test";
+import {
+	existsSync,
+	mkdtempSync,
+	readFileSync,
+	rmSync,
+	writeFileSync,
+} from "node:fs";
+import { tmpdir } from "node:os";
+import { join, resolve } from "node:path";
+import { runSpecSchema } from "@anvil/core";
+import { runMigrations } from "@superset/shared/sqlite-migrations";
+import { drizzle } from "drizzle-orm/bun-sqlite";
+import type { HostDb } from "../../db";
+import * as schema from "../../db/schema";
+import { AnvilRuns } from "../anvil-runs/anvil-runs";
+import { fakeMachine, gitProject, waitFor } from "./fake-ssh.test-helper";
+
+const cleanups: (() => unknown)[] = [];
+afterEach(async () => {
+	for (const cleanup of cleanups.splice(0).reverse()) await cleanup();
+});
+
+const train = `
+import json, os, pathlib, signal, sys, time
+out = pathlib.Path(os.environ["ANVIL_RUN_DIR"])
+(out / "checkpoints").mkdir(exist_ok=True)
+home = pathlib.Path(os.environ["HOME"])
+
+def save(*_):
+    (out / "checkpoints" / "last.txt").write_text("saved")
+    sys.exit(0)
+
+signal.signal(signal.SIGTERM, save)
+print("data", open("data.csv").read().strip())
+print("secret", os.environ.get("ANVIL_TEST_SECRET"), "gpus", os.environ.get("CUDA_VISIBLE_DEVICES"))
+(out / "metrics.jsonl").write_text(json.dumps({"step": 1, "loss": 0.5}) + "\\n")
+print("started", flush=True)
+while not (home / "go").exists():
+    time.sleep(0.02)
+trainer = pathlib.Path("trainer/checkpoint-2")
+trainer.mkdir(parents=True)
+(trainer / "config.json").write_text("{}")
+(trainer / "model.safetensors").write_text("weights")
+(out / "metrics.json").write_text(json.dumps({"loss": 0.25}))
+save()
+`;
+
+async function setup() {
+	const machine = fakeMachine();
+	const project = gitProject({ "train.py": train, ".gitignore": "data.csv\n" });
+	writeFileSync(join(project, "data.csv"), "1,2,3\n");
+	const root = mkdtempSync(join(tmpdir(), "anvil-runs-"));
+	const sqlite = new Database(":memory:");
+	const db = drizzle(sqlite, { schema });
+	runMigrations(db, resolve(import.meta.dir, "../../../drizzle"));
+	db.insert(schema.projects).values({ id: "project", repoPath: project }).run();
+	const hosts: AnvilRuns[] = [];
+	const open = () => {
+		const runs = new AnvilRuns(
+			db as unknown as HostDb,
+			root,
+			undefined,
+			undefined,
+			{
+				freeDiskBytes: () => null,
+				watchdogMs: 20,
+				places: {
+					ssh: { command: machine.command },
+					timing: { pollMs: 20, maxBackoffMs: 50, graceSeconds: 1 },
+				},
+			},
+		);
+		hosts.push(runs);
+		return runs;
+	};
+	cleanups.push(() => {
+		sqlite.close();
+		machine.remove();
+		for (const path of [root, project])
+			rmSync(path, { recursive: true, force: true });
+	});
+	const runs = open();
+	const { id: machineId } = await runs.places.machines.add({
+		name: "Box",
+		target: "box",
+		interpreter: "python3",
+	});
+	cleanups.push(async () => {
+		for (const host of hosts) {
+			for (const run of host.list()) host.cancel(run.id);
+			writeFileSync(join(machine.home, "go"), "");
+			await waitFor(() =>
+				host.list().every((run) => host.find(run.id)?.status !== "canceling"),
+			).catch(() => {});
+			await host.stop();
+		}
+	});
+	const spec = runSpecSchema.parse({
+		version: 1,
+		name: "Remote",
+		command: "python3",
+		args: ["-u", "train.py"],
+		data: ["data.csv"],
+	});
+	const launch = (on = runs) =>
+		on.launch("project", undefined, spec, {
+			place: { kind: "ssh", machineId },
+		});
+	const go = () => writeFileSync(join(machine.home, "go"), "");
+	const output = (id: string, name: string) => join(root, id, name);
+	return { machine, open, runs, launch, go, output, machineId };
+}
+
+test("a run survives a host restart and brings its results back", async () => {
+	const { machine, runs, open, launch, go, output } = await setup();
+	process.env.ANVIL_TEST_SECRET = "from-this-computer";
+	cleanups.push(() => delete process.env.ANVIL_TEST_SECRET);
+	const run = await launch();
+	const id = run?.id ?? "";
+	await waitFor(() => runs.find(id)?.logTail.includes("started"));
+	await runs.stop();
+	expect(runs.find(id)?.status).toBe("running");
+
+	const next = open();
+	expect(next.find(id)?.status).toBe("running");
+	go();
+	await waitFor(() => next.find(id)?.status !== "running");
+	const ended = next.find(id);
+	expect(ended?.logTail).toContain("data 1,2,3\nsecret None gpus None");
+	expect(ended?.logTail.match(/started/g)).toHaveLength(1);
+	expect(ended?.status).toBe("succeeded");
+	expect(ended?.provenance?.environment?.python).toStartWith("3.");
+	expect(readFileSync(output(id, "checkpoints/last.txt"), "utf8")).toBe(
+		"saved",
+	);
+	expect(
+		existsSync(
+			output(id, "checkpoints/trainer-checkpoint-2/model.safetensors"),
+		),
+	).toBe(true);
+	expect((await next.progress(id)).samples).toHaveLength(1);
+	expect(await next.listWithMetrics()).toMatchObject([
+		{ metrics: { loss: 0.25 } },
+	]);
+	expect(existsSync(join(machine.home, ".anvil/remote-runs", id))).toBe(true);
+});
+
+test("lost contact is not a failure, and a cancel still saves", async () => {
+	const { machine, runs, launch, output } = await setup();
+	const id = (await launch())?.id ?? "";
+	await waitFor(() => runs.find(id)?.logTail.includes("started"));
+	machine.disconnect();
+	await waitFor(() => runs.find(id)?.contactLostAt);
+	expect(runs.find(id)?.status).toBe("running");
+	machine.reconnect();
+	await waitFor(() => runs.find(id)?.contactLostAt === null);
+	runs.cancel(id);
+	await waitFor(() => runs.find(id)?.status !== "canceling");
+	expect(runs.find(id)?.status).toBe("canceled");
+	expect(readFileSync(output(id, "checkpoints/last.txt"), "utf8")).toBe(
+		"saved",
+	);
+});
+
+test("a machine takes one run at a time and leaves this computer free", async () => {
+	const { runs, launch, go, machineId } = await setup();
+	const first = (await launch())?.id ?? "";
+	const second = (await launch())?.id ?? "";
+	expect(runs.find(first)?.status).toBe("running");
+	expect(runs.find(second)?.status).toBe("queued");
+	expect(runs.hasLocalActive()).toBe(false);
+	expect(() => runs.places.machines.remove(machineId)).toThrow("Cancel it");
+	go();
+	await waitFor(() => runs.find(second)?.status === "succeeded");
+	runs.places.machines.remove(machineId);
+	expect(runs.places.machines.list()).toEqual([]);
+});
