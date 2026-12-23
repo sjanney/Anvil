@@ -296,6 +296,8 @@ export class Runpod implements CloudProvider {
 						},
 						disk: CONTAINER_DISK_GB,
 						ports: ["22/tcp"],
+						// Runpod's docs say direct SSH needs it, also with our own sshd.
+						startSsh: true,
 						entrypoint: ["/bin/sh", "-c"],
 						cmd: [startScript],
 						env: {
