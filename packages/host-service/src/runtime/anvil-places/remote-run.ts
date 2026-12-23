@@ -109,6 +109,8 @@ interface State {
 	started: boolean;
 	offsets: Record<string, number>;
 	environment: boolean;
+	/** Set when the results are here. The machine can be gone after that. */
+	code?: number;
 }
 
 interface Link {
@@ -244,6 +246,7 @@ export class RemoteRun extends EventEmitter implements RemoteRunProcess {
 
 	/** The exit code when the run is over, or undefined while it goes on. */
 	private async step(): Promise<number | null | undefined> {
+		if (this.state.code !== undefined) return this.state.code;
 		if (this.stopping && !this.state.sent) return null;
 		this.link ??= await this.connect();
 		const link = this.link;
@@ -282,7 +285,9 @@ export class RemoteRun extends EventEmitter implements RemoteRunProcess {
 		if (status.state === "dead")
 			this.note("The process that supervises the run stopped on the machine.");
 		if (status.exit?.reason === "time_limit") this.options.hooks.onTimeLimit();
-		return status.exit?.code ?? 1;
+		this.state.code = status.exit?.code ?? 1;
+		this.save();
+		return this.state.code;
 	}
 
 	private async connect(): Promise<Link> {
@@ -371,7 +376,7 @@ export class RemoteRun extends EventEmitter implements RemoteRunProcess {
 		hooks.onElapsed((status.exit?.elapsed ?? status.elapsed) * 1000);
 		for (const [name, file] of Object.entries(status.files)) {
 			// Only the files that Anvil asked for.
-			if (!(name in MAX_MIRRORED)) continue;
+			if (!Object.hasOwn(MAX_MIRRORED, name)) continue;
 			const data = Buffer.from(file.data, "base64");
 			const offset = file.reset ? 0 : (this.state.offsets[name] ?? 0);
 			this.state.offsets[name] = offset + data.length;

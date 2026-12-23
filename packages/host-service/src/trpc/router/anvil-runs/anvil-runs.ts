@@ -457,16 +457,15 @@ export const anvilRunsRouter = router({
 			assertTarget(ctx.anvilRuns, input);
 			let interpreter = ctx.anvilRuns.pythonPath() ?? undefined;
 			const remote = remotePlace(place);
-			if (remote?.kind === "ssh") {
-				// launch checks that this machine can do the run.
-				const machine = ctx.anvilRuns.places.machines.require(remote.machineId);
-				interpreter = machine.interpreter;
-				if (input.run.recipe === "lora" && machine.lastCheck?.gpus.length)
-					input.run.gpuCount = 1;
-			} else if (remote) {
-				// A rented machine has its own Python and one GPU unless asked.
+			if (remote) {
+				// The spec says python3, and each machine runs its own in its place.
 				interpreter = undefined;
-				if (input.run.recipe === "lora") input.run.gpuCount = 1;
+				// launch checks that the machine can do the run.
+				const hasGpu =
+					remote.kind === "provider" ||
+					!!ctx.anvilRuns.places.machines.require(remote.machineId).lastCheck
+						?.gpus.length;
+				if (input.run.recipe === "lora" && hasGpu) input.run.gpuCount = 1;
 			} else {
 				if (
 					input.run.recipe === "linear-regression" &&

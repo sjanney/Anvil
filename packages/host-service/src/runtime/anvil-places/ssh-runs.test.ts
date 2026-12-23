@@ -16,6 +16,8 @@ import type { HostDb } from "../../db";
 import * as schema from "../../db/schema";
 import { AnvilRuns } from "../anvil-runs/anvil-runs";
 import { fakeMachine, gitProject, waitFor } from "./fake-ssh.test-helper";
+import { RemoteRun } from "./remote-run";
+import { sshShell } from "./shell";
 
 const cleanups: (() => unknown)[] = [];
 afterEach(async () => {
@@ -164,6 +166,20 @@ test("lost contact is not a failure, and a cancel still saves", async () => {
 	);
 });
 
+test("a second cancel gives up on a machine that does not answer", async () => {
+	const { machine, runs, launch } = await setup();
+	const id = (await launch())?.id ?? "";
+	await waitFor(() => runs.find(id)?.logTail.includes("started"));
+	machine.disconnect();
+	await waitFor(() => runs.find(id)?.contactLostAt);
+	runs.cancel(id);
+	expect(runs.find(id)?.status).toBe("canceling");
+	runs.cancel(id);
+	await waitFor(() => runs.find(id)?.status === "canceled");
+	expect(runs.find(id)?.logTail).toContain("can still run there");
+	machine.reconnect();
+});
+
 test("a machine takes one run at a time and leaves this computer free", async () => {
 	const { runs, launch, go, machineId } = await setup();
 	const first = (await launch())?.id ?? "";
@@ -176,4 +192,51 @@ test("a machine takes one run at a time and leaves this computer free", async ()
 	await waitFor(() => runs.find(second)?.status === "succeeded");
 	runs.places.machines.remove(machineId);
 	expect(runs.places.machines.list()).toEqual([]);
+});
+
+test("the machine enforces the time limit by itself", async () => {
+	const machine = fakeMachine();
+	const root = mkdtempSync(join(tmpdir(), "anvil-runs-"));
+	cleanups.push(() => {
+		machine.remove();
+		rmSync(root, { recursive: true, force: true });
+	});
+	let limited = false;
+	const run = new RemoteRun({
+		id: "run",
+		outputDir: root,
+		machine: {
+			rented: false,
+			open: async () => ({
+				shell: sshShell("box", { command: machine.command }),
+				python: "python3",
+			}),
+			gone: async () => null,
+			release: async () => {},
+		},
+		job: async () => ({
+			command: ["sleep", "30"],
+			env: {},
+			setup: [],
+			maxSeconds: 0.2,
+			uploads: [],
+		}),
+		hooks: {
+			onContact: () => {},
+			onStarted: () => {},
+			onElapsed: () => {},
+			onActivity: () => {},
+			onTimeLimit: () => {
+				limited = true;
+			},
+			onEnvironment: () => {},
+		},
+		timing: { pollMs: 20, maxBackoffMs: 50, graceSeconds: 1 },
+		freeDiskBytes: () => null,
+	});
+	run.stdout.resume();
+	run.stderr.resume();
+	const code = await new Promise((resolve) => run.once("close", resolve));
+	expect(code).toBe(128 + 15);
+	expect(limited).toBe(true);
 });
