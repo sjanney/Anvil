@@ -21,8 +21,11 @@ You need [Bun](https://bun.sh/) 1.4.3 or later (pinned in `.bun-version`), Git 2
 The API listens on `127.0.0.1:4791`, and the data is in `~/.anvil/local`. To run a second copy, or to test with empty data, give it its own folder and ports:
 
 ```bash
-ANVIL_LOCAL_DATA_DIR=/tmp/anvil-test ANVIL_LOCAL_PORT=4991 DESKTOP_VITE_PORT=5491 bun run dev:anvil
+HOME=/tmp/anvil-home ANVIL_LOCAL_DATA_DIR=/tmp/anvil-test ANVIL_LOCAL_PORT=4991 DESKTOP_VITE_PORT=5491 bun run dev:anvil
 ```
+
+The other `HOME` keeps the copy away from your agents' settings: Anvil writes its hooks and
+skills there. Agents are signed out in it.
 
 Where to look:
 

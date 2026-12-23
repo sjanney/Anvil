@@ -74,8 +74,8 @@ and sign in on the host with `hf auth login`.
 the first rows, or choose **Use this dataset** to open a new run with it.
 **On this machine** lists the models in your Hugging Face cache and removes them.
 
-**Compute** shows the disk space that each run uses. You can delete a run there,
-or one checkpoint on the page of its run.
+**Compute → Storage** shows the disk space that each run uses. You can delete a run
+there, or one checkpoint on the page of its run.
 
 ## Let an agent run it
 
@@ -243,8 +243,37 @@ or pass `--data-dir`.
 
 ## Other machines
 
-Use `--ssh user@host` on the run commands to target another machine through
-your existing SSH configuration. Anvil's CLI must be on PATH on that machine,
-its local host service must be running, and the project and training script
-must be present there. When launching over SSH, Anvil forwards the JSON spec
-from your machine. The run, logs, and artifacts stay on the remote host.
+A run looks the same wherever it trains: the same chart, log, checkpoints and agent
+messages. Choose the place under **Run on** in **New run**. `anvil run places` lists the places
+and their prices, and `--machine <id>` starts a run on your own machine.
+
+### Your own machine over SSH
+
+Open **Compute → Add machine** and enter `user@host`, or a `Host` name from your SSH
+settings. Anvil uses your own keys. The machine needs Linux or macOS and a Python with
+the training packages. It does not need Anvil.
+
+Anvil copies the saved code to the machine and trains there without needing the
+connection. Lost contact is not a failure, and quitting Anvil does not stop the run.
+Anvil brings the results back when the machine answers.
+
+### Rented GPUs
+
+Connect Runpod in **Compute** with an API key, which Anvil keeps in the system
+keychain. Each run gets its own pod. Anvil terminates it when the run ends, and the pod
+is set to delete itself after its time limit.
+
+Paid runs are off until you set two limits in **Compute → Limits**: the most for one run
+and the most for a month. A paid run from an agent or the command line is a proposal
+that you approve. **Costs** shows each charge. Costs are estimates until the bill of
+Runpod confirms them.
+
+> [!NOTE]
+> SSH machines and Runpod are new, and were tested with simulated machines only. Start
+> with one small run, and check in Runpod that its pod is gone afterwards.
+
+### An Anvil on another machine
+
+`--ssh user@host` runs a command with the Anvil that is installed there. That machine
+needs the `anvil` command on its path, a running Anvil, and the project. The run, logs
+and files stay there.

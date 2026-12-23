@@ -40,6 +40,7 @@ The [codebase map](docs/anvil/CODEBASE_MAP.md) and [`AGENTS.md`](./AGENTS.md) de
    bun run test
    bun run check:i18n  # Only if you touched user-facing strings; commit the catalogs it regenerates.
    ```
+   [Anvil CI](.github/workflows/anvil-ci.yml) runs the same checks, and the Storybook tests, on each pull request.
 3. [Open a PR from your fork](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/proposing-changes-to-your-work-with-pull-requests/creating-a-pull-request-from-a-fork) and fill in the template. Check **"Allow edits from maintainers"** so we can touch up your branch.
 
 You keep the copyright in your work. By opening a pull request, you agree to license it under the [MIT License](LICENSE.md).
