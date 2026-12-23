@@ -25,7 +25,7 @@ function numberOrNull(value: string | undefined) {
 	return value && /^\d+(\.\d+)?$/.test(value) ? Number(value) : null;
 }
 
-const NVIDIA_FIELDS =
+export const NVIDIA_FIELDS =
 	"index,name,memory.total,memory.used,utilization.gpu,temperature.gpu,power.draw,power.limit";
 
 export function parseNvidiaSmi(output: string): GpuReadings["gpus"] {

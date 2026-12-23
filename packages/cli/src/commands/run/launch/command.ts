@@ -4,6 +4,8 @@ import { CLIError, positional, string } from "@superset/cli-framework";
 import { command } from "../../../lib/command";
 import {
 	localRunClient,
+	machineOption,
+	machinePlace,
 	runLinkOptions,
 	runLinks,
 	runOptions,
@@ -18,6 +20,7 @@ export default command({
 	options: {
 		...runOptions,
 		...runLinkOptions,
+		...machineOption,
 		project: string().desc("Project name, path, or ID on this host"),
 	},
 	skipMiddleware: true,
@@ -51,6 +54,7 @@ export default command({
 						project: options.project,
 						experiment: options.experiment,
 						hypothesis: options.hypothesis,
+						machine: options.machine,
 					}),
 				],
 				options.dataDir,
@@ -62,6 +66,7 @@ export default command({
 		const data = await client.anvilRuns.launch.mutate({
 			...target,
 			spec: parsed.data,
+			place: machinePlace(options.machine),
 			...runLinks(options),
 		});
 		return { data, message: data ? `${data.id} (${data.status})` : undefined };

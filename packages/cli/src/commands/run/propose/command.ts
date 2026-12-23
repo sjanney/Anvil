@@ -1,7 +1,13 @@
 import { runSpecSchema } from "@anvil/core";
 import { CLIError, positional, string } from "@superset/cli-framework";
 import { command } from "../../../lib/command";
-import { localRunClient, runLinkOptions, runLinks } from "../local";
+import {
+	localRunClient,
+	machineOption,
+	machinePlace,
+	runLinkOptions,
+	runLinks,
+} from "../local";
 import { resolveRunTarget } from "../target";
 
 export default command({
@@ -14,6 +20,10 @@ export default command({
 	],
 	options: {
 		...runLinkOptions,
+		...machineOption,
+		gpu: string().desc(
+			"GPU type to rent from Runpod, from 'run places'. It costs money",
+		),
 		project: string().desc("Project name, path, or ID on this host"),
 		dataDir: string().desc(
 			"Anvil local data directory used by the desktop launcher",
@@ -33,11 +43,16 @@ export default command({
 		const parsed = runSpecSchema.safeParse(spec);
 		if (!parsed.success)
 			throw new CLIError("The run spec is invalid", parsed.error.message);
+		if (options.gpu && options.machine)
+			throw new CLIError("Choose --machine or --gpu, not both");
 		const client = localRunClient(options.dataDir);
 		const target = await resolveRunTarget(client, options.project);
 		const data = await client.anvilRuns.propose.mutate({
 			...target,
 			spec: parsed.data,
+			place: options.gpu
+				? { kind: "provider", provider: "runpod", gpuType: options.gpu }
+				: machinePlace(options.machine),
 			...runLinks(options),
 		});
 		return { data, message: `anvilProposalId=${data.id}` };

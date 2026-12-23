@@ -39,6 +39,46 @@ export function callingAgent() {
 	return { terminalId: readPublicEnv("TERMINAL_ID") };
 }
 
+export const machineOption = {
+	machine: string().desc(
+		"ID of your own machine to train on, from 'run places'",
+	),
+};
+
+export function machinePlace(machine: string | undefined) {
+	return machine ? { kind: "ssh" as const, machineId: machine } : undefined;
+}
+
+/** What a run can train on, with what paid places cost now. */
+export async function readPlaces(client: ReturnType<typeof localRunClient>) {
+	const { anvilPlaces } = client;
+	const [machines, providers, costs] = await Promise.all([
+		anvilPlaces.machines.query(),
+		anvilPlaces.providers.query(),
+		anvilPlaces.costs.query(),
+	]);
+	const gpus = await Promise.all(
+		providers
+			.filter(({ connected }) => connected)
+			.map(async ({ provider }) => ({
+				provider,
+				gpus: await anvilPlaces.providerGpus
+					.query({ provider })
+					.catch((error: Error) => error.message),
+			})),
+	);
+	return {
+		machines,
+		providers,
+		paidGpus: gpus,
+		spending: {
+			limits: costs.limits,
+			spentUsd: costs.spentUsd,
+			reservedUsd: costs.reservedUsd,
+		},
+	};
+}
+
 export function toFlags(
 	options: Record<string, string | number | boolean | undefined>,
 ) {

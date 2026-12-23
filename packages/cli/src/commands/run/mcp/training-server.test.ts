@@ -206,3 +206,38 @@ test("a lead starts a team with defaults, and a worker reports its task", async 
 	]);
 	await client.close();
 });
+
+test("no agent tool can start a paid run or approve one", async () => {
+	const calls: unknown[] = [];
+	const host = {
+		anvilRuns: {
+			resume: {
+				mutate: async (input: unknown) => {
+					calls.push(input);
+					return { id };
+				},
+			},
+		},
+	} as unknown as ReturnType<typeof localRunClient>;
+	const [serverTransport, clientTransport] =
+		InMemoryTransport.createLinkedPair();
+	const client = new Client({ name: "test", version: "0" });
+	await createTrainingServer(() => host).connect(serverTransport);
+	await client.connect(clientTransport);
+
+	const launched = await client.callTool({
+		name: "run_launch",
+		arguments: {
+			spec: { version: 1, name: "Run", command: "python3" },
+			place: { kind: "provider", provider: "runpod", gpuType: "RTX 4090" },
+		},
+	});
+	expect(launched.isError).toBe(true);
+	await client.callTool({ name: "run_resume", arguments: { id } });
+	expect(calls).toEqual([expect.objectContaining({ freeOnly: true })]);
+	const { tools } = await client.listTools();
+	expect(tools.map(({ name }) => name).join(" ")).not.toMatch(
+		/approve|resolve|limit/i,
+	);
+	await client.close();
+});
