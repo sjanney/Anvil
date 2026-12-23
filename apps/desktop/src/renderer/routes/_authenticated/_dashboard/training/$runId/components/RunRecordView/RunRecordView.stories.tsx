@@ -177,3 +177,37 @@ export const EditNote: Story = {
 		await waitFor(() => expect(field).not.toBeInTheDocument());
 	},
 };
+
+export const LostContact: Story = {
+	args: {
+		run: {
+			...RUNNING_RECORD,
+			place: { kind: "ssh", machineId: "0b8f6a52-1f0d-4d3c-9a57-6b0a2f0e8c11" },
+			startedBy: "user",
+			contactLostAt: Date.UTC(2026, 11, 22, 11, 46),
+		},
+		placeName: "old-server",
+	},
+	play: async ({ canvas }) => {
+		await expect(await canvas.findByRole("status")).toHaveTextContent(
+			"it may still be training",
+		);
+		await expect(canvas.queryByText("Failed")).not.toBeInTheDocument();
+	},
+};
+
+export const RentedGpu: Story = {
+	args: {
+		run: {
+			...COMPLETED_RECORD,
+			place: {
+				kind: "provider",
+				provider: "runpod",
+				gpuType: "NVIDIA A100",
+			},
+			startedBy: "agent",
+		},
+		placeName: "Runpod, A100",
+		cost: { usd: 1.2, isEstimate: true },
+	},
+};

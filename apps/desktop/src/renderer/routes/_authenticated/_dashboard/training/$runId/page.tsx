@@ -10,7 +10,9 @@ import { electronTrpc } from "renderer/lib/electron-trpc";
 import { DiskLimitButton } from "renderer/routes/_authenticated/_dashboard/components/DiskLimitButton";
 import { StateScreenShell } from "renderer/routes/_authenticated/_dashboard/components/StateScreenShell";
 import { useAnvilRun } from "renderer/routes/_authenticated/_dashboard/hooks/useAnvilRun";
+import { useRunPlace } from "renderer/routes/_authenticated/_dashboard/hooks/useRunPlace";
 import { useRunWaits } from "renderer/routes/_authenticated/_dashboard/hooks/useRunWaits";
+import { runCost } from "renderer/routes/_authenticated/_dashboard/utils/runCost";
 import { RunAgentToggle } from "../components/RunAgentToggle";
 import { useDeleteRun } from "../hooks/useDeleteRun";
 import { useRunHistory } from "../hooks/useRunHistory";
@@ -39,6 +41,9 @@ function RunPage() {
 	const { run, cancel, isLoading } = useAnvilRun(runId);
 	const relaunch = useRelaunchRun(runId);
 	const history = useRunHistory();
+	const { placeNameOf, charges } = useRunPlace(run ? [run] : [], {
+		live: true,
+	});
 	const waits = useRunWaits(run?.status === "queued");
 	const remove = useDeleteRun();
 	const openFolder = electronTrpc.external.openFolderInFinder.useMutation({
@@ -105,6 +110,8 @@ function RunPage() {
 	return (
 		<RunRecordView
 			run={run}
+			placeName={placeNameOf(run)}
+			cost={runCost(run, charges, now.getTime())}
 			wait={waits.get(runId)}
 			waitAction={<DiskLimitButton />}
 			onDelete={confirmDelete}

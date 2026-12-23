@@ -64,3 +64,17 @@ describe("groupRuns", () => {
 		).toEqual([["earlier", "orphan"]]);
 	});
 });
+
+test("puts a run that does not answer with the ones that need a person", () => {
+	const lost = {
+		id: "lost",
+		projectId: "project",
+		status: "running" as const,
+		createdAt: 1,
+		finishedAt: null,
+		contactLostAt: 2,
+	};
+	expect(groupRuns([lost], [], 3)).toEqual([
+		{ kind: "needs-you", runs: [lost] },
+	]);
+});

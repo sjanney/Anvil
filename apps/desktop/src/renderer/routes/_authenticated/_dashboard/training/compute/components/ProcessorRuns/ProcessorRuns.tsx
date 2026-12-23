@@ -5,6 +5,7 @@ import { cn } from "@superset/ui/utils";
 import { Link } from "@tanstack/react-router";
 import type { ReactNode } from "react";
 import { useFormatBytes } from "../../../../hooks/useFormatBytes";
+import { isContactLost } from "../../../../utils/runPlace";
 import { RunStatusGlyph } from "../../../components/RunStatusGlyph";
 import { TABLE_CELL, TABLE_HEAD } from "../../../constants";
 import type { TrainingRunRow } from "../../../types";
@@ -118,7 +119,10 @@ export function ProcessorRuns({
 										)}
 									>
 										<span className="flex min-w-0 items-center gap-2">
-											<RunStatusGlyph status={run.status} />
+											<RunStatusGlyph
+												status={run.status}
+												isContactLost={isContactLost(run)}
+											/>
 											<Link
 												to="/training/$runId"
 												params={{ runId: run.id }}

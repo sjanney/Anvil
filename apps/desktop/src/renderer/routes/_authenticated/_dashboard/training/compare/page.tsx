@@ -4,6 +4,7 @@ import { createFileRoute, useNavigate } from "@tanstack/react-router";
 import { useNow } from "renderer/hooks/useNow";
 import { useAnvilHost } from "renderer/lib/anvil-demo/useAnvilHost";
 import { StateScreenShell } from "renderer/routes/_authenticated/_dashboard/components/StateScreenShell";
+import { useRunPlace } from "renderer/routes/_authenticated/_dashboard/hooks/useRunPlace";
 import { RunAgentToggle } from "../components/RunAgentToggle";
 import { useRunAgent } from "../providers/RunAgentProvider";
 import { compareRunsPrompt } from "../utils/runPrompts";
@@ -54,6 +55,7 @@ function ComparePage() {
 	const runs = results
 		.map((result) => result.data)
 		.filter((run) => run != null);
+	const { placeNameOf } = useRunPlace(runs);
 	const settled = results.every((result) => !result.isPending);
 
 	if (runs.length < 2) {
@@ -71,6 +73,7 @@ function ComparePage() {
 	return (
 		<RunComparisonView
 			runs={runs}
+			placeNameOf={placeNameOf}
 			projectNames={
 				new Map((projects.data ?? []).map(({ id, name }) => [id, name]))
 			}

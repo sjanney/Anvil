@@ -8,10 +8,12 @@ import type { RunRecord } from "../../../../../types";
 /** Says why a run is not running or did not finish. */
 export function RunStatusNote({
 	run,
+	placeName,
 	wait,
 	waitAction,
 }: {
 	run: RunRecord;
+	placeName?: string | null;
 	wait?: RunWait;
 	waitAction?: ReactNode;
 }) {
@@ -28,7 +30,11 @@ export function RunStatusNote({
 	const hasCheckpoint = run.artifacts.checkpoints.length > 0;
 	const note =
 		run.status === "queued" ? (
-			<AnvilRunWait wait={wait} action={waitAction} />
+			<AnvilRunWait
+				wait={wait}
+				placeName={placeName ?? undefined}
+				action={waitAction}
+			/>
 		) : run.status === "canceling" ? (
 			<Trans>
 				Saving a checkpoint, then stopping. This can take 30 seconds.

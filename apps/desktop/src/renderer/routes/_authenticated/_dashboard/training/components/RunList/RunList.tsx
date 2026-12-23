@@ -21,6 +21,7 @@ const STEP: Record<string, number> = {
 
 export interface RunListProps {
 	groups: RunListGroup<TrainingRunRow>[];
+	placeNameOf?: (run: TrainingRunRow) => string | null;
 	isLoading: boolean;
 	now: number;
 	openRunId: string | null;
@@ -37,6 +38,7 @@ export interface RunListProps {
 
 export function RunList({
 	groups,
+	placeNameOf,
 	isLoading,
 	now,
 	openRunId,
@@ -164,6 +166,7 @@ export function RunList({
 										<RunListRow
 											key={run.id}
 											run={run}
+											placeName={placeNameOf?.(run)}
 											name={names[index] ?? run.spec.name}
 											now={now}
 											isOpen={openRunId === run.id}

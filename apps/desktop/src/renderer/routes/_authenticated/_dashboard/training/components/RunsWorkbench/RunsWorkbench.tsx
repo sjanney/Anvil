@@ -4,6 +4,7 @@ import { Redirect } from "renderer/components/Redirect";
 import { useNow } from "renderer/hooks/useNow";
 import { WindowChromeScope } from "renderer/routes/_authenticated/_dashboard/components/WindowChromeScope";
 import { useAnvilRun } from "renderer/routes/_authenticated/_dashboard/hooks/useAnvilRun";
+import { useRunPlace } from "renderer/routes/_authenticated/_dashboard/hooks/useRunPlace";
 import { ResizablePanel } from "renderer/screens/main/components/ResizablePanel";
 import { useElementWidth } from "../../hooks/useElementWidth";
 import { useExperiments } from "../../hooks/useExperiments";
@@ -59,6 +60,7 @@ export function RunsWorkbench({ children }: { children: ReactNode }) {
 		limit,
 	);
 	const experiments = useExperiments();
+	const { placeNameOf } = useRunPlace(runs);
 	const { run } = useAnvilRun(location.runId);
 	const projectNames = new Map(projects.map(({ id, name }) => [id, name]));
 	const isFiltered =
@@ -166,6 +168,7 @@ export function RunsWorkbench({ children }: { children: ReactNode }) {
 						/>
 						<RunList
 							groups={groups}
+							placeNameOf={placeNameOf}
 							isLoading={isLoading}
 							now={now}
 							openRunId={location.runId}
