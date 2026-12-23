@@ -1,3 +1,4 @@
+import type { ProviderId, SpendingLimits } from "@anvil/core";
 import { plural } from "@lingui/core/macro";
 import { Trans, useLingui } from "@lingui/react/macro";
 import { errorMessage } from "@superset/i18n/errors";
@@ -45,6 +46,7 @@ import type { TrainingRunRow } from "../../../types";
 import { paneWidths } from "../../../utils/paneWidths";
 import { useMachineActions } from "../../hooks/useMachineActions";
 import { useProcessorName } from "../../hooks/useProcessorName";
+import { useProviderActions } from "../../hooks/useProviderActions";
 import {
 	isBusy,
 	processors as listProcessors,
@@ -56,10 +58,12 @@ import {
 import { runQueue } from "../../utils/runQueue";
 import { AddMachineDialog } from "../AddMachineDialog";
 import { ComputePane } from "../ComputePane";
+import { CostsPane } from "../CostsPane";
 import { LimitsPane, type LimitsValue } from "../LimitsPane";
 import { MachinePane } from "../MachinePane";
 import { OverviewPane } from "../OverviewPane";
 import { ProcessorPane } from "../ProcessorPane";
+import { ProviderPane } from "../ProviderPane";
 import type { Range } from "../RangeToggle";
 import { StoragePane } from "../StoragePane";
 import { MachineFacts } from "./components/MachineFacts";
@@ -85,15 +89,23 @@ export function ComputeWorkbench({ view }: { view: string | undefined }) {
 	const store = useWorkbenchStore();
 	const now = useNow(CLOCK_MS).getTime();
 	const [range, setRange] = useState<Range>(10);
-	const { runs } = useTrainingRuns();
+	const { runs, projects } = useTrainingRuns();
 	const compute = useTrainingCompute({ live: true });
 	const waits = useRunWaits(runs.some(({ status }) => status === "queued"));
+	const providerActions = useProviderActions();
 	const save = useMutation({
-		mutationFn: async ({ interpreter, ...limits }: LimitsValue) => {
+		mutationFn: async ({
+			value: { interpreter, ...limits },
+			spending,
+		}: {
+			value: LimitsValue;
+			spending?: SpendingLimits;
+		}) => {
 			if (!client) throw new Error(t`The host service is not running`);
 			if (interpreter !== compute.data?.interpreter)
 				await client.anvilRuns.setTrainingPython.mutate({ interpreter });
 			await client.anvilRuns.setLimits.mutate(limits);
+			if (spending) await providerActions.setSpendingLimits(spending);
 		},
 		onSettled: () =>
 			cache.invalidateQueries({ queryKey: ["anvil-training", activeHostUrl] }),
@@ -139,6 +151,24 @@ export function ComputeWorkbench({ view }: { view: string | undefined }) {
 		});
 	const open = (id: string) =>
 		id === ADD_MACHINE ? setAdding(true) : show(id, !isNarrow);
+	const openProvider = places.providers.find(
+		({ provider }) => placeKey({ kind: "provider", provider }) === openId,
+	);
+	const confirmDisconnect = (provider: ProviderId) => {
+		const name = PROVIDER_NAMES[provider];
+		alert({
+			title: t`Disconnect ${name}?`,
+			description: t`Anvil removes the API key from the system keychain.`,
+			actions: [
+				{ label: t`Cancel`, variant: "outline", onClick: () => {} },
+				{
+					label: t`Disconnect`,
+					variant: "destructive",
+					onClick: () => providerActions.disconnect.mutate(provider),
+				},
+			],
+		});
+	};
 	const openMachine = places.machines.find(
 		({ id }) => placeKey({ kind: "ssh", machineId: id }) === openId,
 	);
@@ -397,9 +427,45 @@ export function ComputeWorkbench({ view }: { view: string | undefined }) {
 									stallMinutes: data.limits.stallMinutes,
 									minFreeDiskGiB: data.limits.minFreeDiskGiB,
 								}}
+								spending={places.costs?.limits}
 								isSaving={save.isPending}
 								error={save.error ? errorMessage(save.error) : null}
-								onSave={save.mutate}
+								onSave={(value, spending) => save.mutate({ value, spending })}
+							/>
+						) : openId === "costs" ? (
+							<CostsPane
+								back={back}
+								costs={places.costs}
+								error={places.error}
+								projectNames={
+									new Map(projects.map(({ id, name }) => [id, name]))
+								}
+								now={now}
+								onChangeLimits={() => open("limits")}
+							/>
+						) : openProvider ? (
+							<ProviderPane
+								key={openProvider.provider}
+								back={back}
+								status={openProvider}
+								gpus={places.gpus[openProvider.provider]}
+								gpuError={places.gpuErrors[openProvider.provider]}
+								costs={places.costs}
+								runs={runs}
+								now={now}
+								isDisconnecting={providerActions.disconnect.isPending}
+								error={
+									providerActions.disconnect.variables ===
+										openProvider.provider && providerActions.disconnect.error
+										? errorMessage(providerActions.disconnect.error)
+										: null
+								}
+								onConnect={(apiKey) =>
+									providerActions.connect(openProvider.provider, apiKey)
+								}
+								onDisconnect={() => confirmDisconnect(openProvider.provider)}
+								onSeeCosts={() => open("costs")}
+								onChangeLimits={() => open("limits")}
 							/>
 						) : openMachine ? (
 							<MachinePane

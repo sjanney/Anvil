@@ -1,4 +1,4 @@
-import type { TrainingLimits } from "@anvil/core";
+import type { SpendingLimits, TrainingLimits } from "@anvil/core";
 import { Trans } from "@lingui/react/macro";
 import { Button } from "@superset/ui/button";
 import { Input } from "@superset/ui/input";
@@ -6,9 +6,18 @@ import { Label } from "@superset/ui/label";
 import { type FormEvent, type ReactNode, useId, useState } from "react";
 import { ComputePane } from "../ComputePane";
 import { ComputeVerdict } from "../ComputeVerdict";
+import { SpendingFields } from "./components/SpendingFields";
 
 export interface LimitsValue extends Omit<TrainingLimits, "maxQueuedRuns"> {
 	interpreter: string | null;
+}
+
+function readSpending(form: HTMLFormElement): SpendingLimits {
+	const data = new FormData(form);
+	return {
+		maxUsdPerMonth: Number(data.get("usdPerMonth")),
+		maxUsdPerRun: Number(data.get("usdPerRun")),
+	};
 }
 
 function readForm(form: HTMLFormElement): LimitsValue {
@@ -24,23 +33,35 @@ function readForm(form: HTMLFormElement): LimitsValue {
 /** The Python that runs use, and when Anvil stops or holds a run. */
 export function LimitsPane({
 	value,
+	spending,
 	isSaving,
 	error,
 	onSave,
 	back,
 }: {
 	value: LimitsValue;
+	/** Set when this host can rent GPUs. */
+	spending?: SpendingLimits;
 	isSaving: boolean;
 	error: string | null;
-	onSave: (value: LimitsValue) => void;
+	/** The spending limits come only when they changed. */
+	onSave: (value: LimitsValue, spending?: SpendingLimits) => void;
 	back?: ReactNode;
 }) {
 	const id = useId();
 	const [isChanged, setChanged] = useState(false);
-	const [savedValue, setSavedValue] = useState(value);
+	const saved = JSON.stringify([
+		value.interpreter,
+		value.maxRunMinutes,
+		value.stallMinutes,
+		value.minFreeDiskGiB,
+		spending?.maxUsdPerMonth,
+		spending?.maxUsdPerRun,
+	]);
+	const [savedValue, setSavedValue] = useState(saved);
 	const [resets, setResets] = useState(0);
-	if (JSON.stringify(savedValue) !== JSON.stringify(value)) {
-		setSavedValue(value);
+	if (savedValue !== saved) {
+		setSavedValue(saved);
 		setChanged(false);
 	}
 
@@ -87,7 +108,11 @@ export function LimitsPane({
 
 	const submit = (event: FormEvent<HTMLFormElement>) => {
 		event.preventDefault();
-		onSave(readForm(event.currentTarget));
+		const next = spending && readSpending(event.currentTarget);
+		const isNewSpending =
+			next?.maxUsdPerMonth !== spending?.maxUsdPerMonth ||
+			next?.maxUsdPerRun !== spending?.maxUsdPerRun;
+		onSave(readForm(event.currentTarget), isNewSpending ? next : undefined);
 	};
 
 	return (
@@ -129,19 +154,22 @@ export function LimitsPane({
 			</ComputeVerdict>
 			<form
 				id={id}
-				key={`${JSON.stringify(value)}:${resets}`}
+				key={`${saved}:${resets}`}
 				onSubmit={submit}
-				onInput={(event) =>
+				onInput={(event) => {
+					const form = readForm(event.currentTarget);
+					const money = spending && readSpending(event.currentTarget);
 					setChanged(
-						JSON.stringify(readForm(event.currentTarget)) !==
-							JSON.stringify({
-								interpreter: value.interpreter,
-								maxRunMinutes: value.maxRunMinutes,
-								stallMinutes: value.stallMinutes,
-								minFreeDiskGiB: value.minFreeDiskGiB,
-							}),
-					)
-				}
+						JSON.stringify([
+							form.interpreter,
+							form.maxRunMinutes,
+							form.stallMinutes,
+							form.minFreeDiskGiB,
+							money?.maxUsdPerMonth,
+							money?.maxUsdPerRun,
+						]) !== saved,
+					);
+				}}
 				className="grid gap-x-6 gap-y-4 @min-[560px]:grid-cols-[13rem_minmax(0,1fr)]"
 			>
 				<Label
@@ -189,6 +217,7 @@ export function LimitsPane({
 						</div>
 					</div>
 				))}
+				{spending && <SpendingFields id={id} value={spending} />}
 			</form>
 			{error && (
 				<p role="alert" className="text-[13px] text-destructive">
