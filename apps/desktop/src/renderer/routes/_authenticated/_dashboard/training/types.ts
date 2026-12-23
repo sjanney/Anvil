@@ -2,13 +2,26 @@ import type {
 	RunCheckpoint,
 	RunConfiguration,
 	RunMetricSample,
+	RunPlace,
 	RunProvenance,
 	RunSpec,
+	RunStarter,
 	RunStatus,
 	RunStopReason,
 } from "@anvil/core";
 
-export interface RunRecord {
+/** Absent from a host older than remote training. */
+interface RemoteFields {
+	/** Null or absent for a run on this machine. */
+	place?: RunPlace | null;
+	startedBy?: RunStarter | null;
+	usdPerHour?: number | null;
+	billedUsd?: number | null;
+	/** Set while a remote run does not answer. It may still train. */
+	contactLostAt?: number | null;
+}
+
+export interface RunRecord extends RemoteFields {
 	id: string;
 	projectId: string;
 	spec: RunSpec;
@@ -36,7 +49,7 @@ export interface RunRecord {
 	};
 }
 
-export interface TrainingRunRow {
+export interface TrainingRunRow extends RemoteFields {
 	id: string;
 	projectId: string;
 	spec: RunSpec;

@@ -221,6 +221,11 @@ export class AnvilRuns {
 				parentRunId: anvilTrainingRuns.parentRunId,
 				experimentId: anvilTrainingRuns.experimentId,
 				assignedGpuIds: anvilTrainingRuns.assignedGpuIds,
+				place: anvilTrainingRuns.place,
+				startedBy: anvilTrainingRuns.startedBy,
+				usdPerHour: anvilTrainingRuns.usdPerHour,
+				billedUsd: anvilTrainingRuns.billedUsd,
+				contactLostAt: anvilTrainingRuns.contactLostAt,
 				hasSavedCode:
 					sql`json_extract(${anvilTrainingRuns.provenance}, '$.snapshot') is not null`.mapWith(
 						Boolean,

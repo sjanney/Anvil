@@ -3,6 +3,9 @@ import {
 	experimentInputSchema,
 	guidedRunSchema,
 	guidedRunSpec,
+	type RunPlace,
+	type RunSpec,
+	runPlaceSchema,
 	runSpecSchema,
 	trainingLimitsSchema,
 } from "@anvil/core";
@@ -27,7 +30,7 @@ import { TrainingError } from "../../../runtime/anvil-runs/training-error";
 import type { TerminalAgentStore } from "../../../terminal-agents/store";
 import { machineOnlyProcedure, router } from "../../index";
 
-const localRun = machineOnlyProcedure.use(async ({ ctx, next }) => {
+export const localRun = machineOnlyProcedure.use(async ({ ctx, next }) => {
 	if (
 		!ctx.isLocalCaller ||
 		!ctx.runtime.anvilRuns ||
@@ -79,6 +82,20 @@ function assertTarget(
 			code: "NOT_FOUND",
 			message: "The project or workspace is unavailable on this host.",
 		});
+}
+
+function assertLocalPlace(place: RunPlace | undefined) {
+	if (place && place.kind !== "local")
+		throw new TRPCError({
+			code: "NOT_IMPLEMENTED",
+			message: "Anvil cannot train on another machine yet.",
+		});
+}
+
+function withTimeLimit(spec: RunSpec, maxMinutes: number | undefined): RunSpec {
+	return maxMinutes
+		? { ...spec, limits: { ...spec.limits, maxMinutes } }
+		: spec;
 }
 
 export const anvilRunsRouter = router({
@@ -142,10 +159,12 @@ export const anvilRunsRouter = router({
 				projectId: z.string().min(1),
 				workspaceId: z.string().min(1).optional(),
 				spec: runSpecSchema,
+				place: runPlaceSchema.optional(),
 			}),
 		)
 		.mutation(({ ctx, input }) => {
-			const { projectId, workspaceId, spec, ...rest } = input;
+			const { projectId, workspaceId, spec, place, ...rest } = input;
+			assertLocalPlace(place);
 			assertTarget(ctx.anvilRuns, input);
 			const proposal = ctx.anvilRuns.propose(
 				projectId,
@@ -297,10 +316,12 @@ export const anvilRunsRouter = router({
 				projectId: z.string().min(1),
 				spec: runSpecSchema,
 				workspaceId: z.string().min(1).optional(),
+				place: runPlaceSchema.optional(),
 			}),
 		)
 		.mutation(({ ctx, input }) => {
-			const { id, projectId, workspaceId, spec, ...rest } = input;
+			const { id, projectId, workspaceId, spec, place, ...rest } = input;
+			assertLocalPlace(place);
 			assertTarget(ctx.anvilRuns, input);
 			return ctx.anvilRuns.launch(projectId, workspaceId, spec, {
 				...links(rest, ctx.terminalAgentStore),
@@ -404,10 +425,21 @@ export const anvilRunsRouter = router({
 				projectId: z.string().min(1),
 				workspaceId: z.string().min(1).optional(),
 				run: guidedRunSchema,
+				place: runPlaceSchema.optional(),
+				maxMinutes: z.number().int().min(1).optional(),
 			}),
 		)
 		.mutation(async ({ ctx, input }) => {
-			const { id, projectId, workspaceId, run: _, ...rest } = input;
+			const {
+				id,
+				projectId,
+				workspaceId,
+				run: _,
+				place,
+				maxMinutes,
+				...rest
+			} = input;
+			assertLocalPlace(place);
 			assertTarget(ctx.anvilRuns, input);
 			const interpreter = ctx.anvilRuns.pythonPath() ?? undefined;
 			if (
@@ -427,7 +459,7 @@ export const anvilRunsRouter = router({
 			return ctx.anvilRuns.launch(
 				projectId,
 				workspaceId,
-				guidedRunSpec(input.run, interpreter),
+				withTimeLimit(guidedRunSpec(input.run, interpreter), maxMinutes),
 				{
 					...links(rest, ctx.terminalAgentStore),
 					id,
