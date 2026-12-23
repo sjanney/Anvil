@@ -1,4 +1,3 @@
-import type { GuidedRun, RunSpec } from "@anvil/core";
 import { useLingui } from "@lingui/react/macro";
 import {
 	keepPreviousData,
@@ -7,6 +6,7 @@ import {
 	useQueryClient,
 } from "@tanstack/react-query";
 import { useAnvilHost } from "renderer/lib/anvil-demo/useAnvilHost";
+import type { LaunchInput } from "../../components/NewRunDialog";
 
 const LIST_POLL_MS = 3000;
 
@@ -53,9 +53,7 @@ export function useTrainingRuns(
 		retry: false,
 	});
 	const launch = useMutation({
-		mutationFn: (
-			input: { projectId: string } & ({ spec: RunSpec } | { run: GuidedRun }),
-		) => {
+		mutationFn: (input: LaunchInput) => {
 			if (!client) throw new Error(t`The host service is not running`);
 			const id = crypto.randomUUID();
 			if ("run" in input)

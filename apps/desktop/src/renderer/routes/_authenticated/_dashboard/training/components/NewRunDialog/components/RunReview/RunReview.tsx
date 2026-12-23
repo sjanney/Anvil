@@ -2,6 +2,7 @@ import type { GuidedRun, TrainingCompute } from "@anvil/core";
 import { Trans } from "@lingui/react/macro";
 import { useFormat } from "@superset/i18n/use-format";
 import { AnvilDisclosure } from "renderer/routes/_authenticated/_dashboard/components/AnvilDisclosure";
+import type { PlaceOption } from "../../utils/placeOptions";
 import type { TrainingRecipe } from "../GuidedRunFields";
 import { RecipeName } from "../RecipeName";
 
@@ -9,12 +10,21 @@ export function RunReview({
 	draft,
 	recipe,
 	compute,
+	paid,
+	placeName,
+	maxMinutes,
 }: {
 	draft: GuidedRun;
 	recipe: TrainingRecipe;
 	compute?: TrainingCompute | null;
+	/** Set for a run on a rented GPU. */
+	paid?: PlaceOption;
+	/** Set for a run that trains somewhere else. */
+	placeName: string | null;
+	maxMinutes: number | null;
 }) {
-	const { formatNumber } = useFormat();
+	const { formatNumber, formatCurrency } = useFormat();
+	const hourly = formatCurrency(paid?.usdPerHour ?? 0);
 	const processor = <Trans>CPU</Trans>;
 	const device =
 		draft.recipe === "lora"
@@ -32,7 +42,9 @@ export function RunReview({
 			label: <Trans>Recipe</Trans>,
 			value: <RecipeName recipe={recipe} />,
 		},
-		{ key: "device", label: <Trans>Device</Trans>, value: device },
+		placeName
+			? { key: "place", label: <Trans>Runs on</Trans>, value: placeName }
+			: { key: "device", label: <Trans>Device</Trans>, value: device },
 		...(draft.recipe !== "linear-regression"
 			? [
 					{ key: "model", label: <Trans>Model</Trans>, value: draft.model },
@@ -57,6 +69,36 @@ export function RunReview({
 					},
 				]
 			: []),
+		{
+			key: "limit",
+			label: <Trans>Time limit</Trans>,
+			value:
+				maxMinutes === null
+					? null
+					: formatNumber(maxMinutes, {
+							style: "unit",
+							unit: "minute",
+							unitDisplay: "long",
+						}),
+		},
+		...(paid
+			? [
+					{
+						key: "price",
+						label: <Trans>Price</Trans>,
+						value: <Trans context="price for an hour">{hourly}/h</Trans>,
+					},
+					{
+						key: "most",
+						label: <Trans>Most it can cost</Trans>,
+						value: (
+							<strong className="font-semibold">
+								{formatCurrency(paid.maxUsd ?? 0)}
+							</strong>
+						),
+					},
+				]
+			: []),
 	].filter(({ value }) => value);
 
 	return (
@@ -72,6 +114,14 @@ export function RunReview({
 					</div>
 				))}
 			</dl>
+			{placeName && (
+				<p className="text-muted-foreground text-xs">
+					<Trans>
+						Anvil sends your code and dataset to {placeName}, then brings back
+						the logs, metrics and checkpoints.
+					</Trans>
+				</p>
+			)}
 			{draft.recipe === "project-script" && (
 				<AnvilDisclosure
 					label={<Trans>Command</Trans>}

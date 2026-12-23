@@ -168,3 +168,140 @@ export const TinyTextModel: Story = {
 		});
 	},
 };
+
+const PLACES: ComponentProps<typeof NewRunDialog>["places"] = {
+	support: "ready",
+	machines: [
+		{
+			id: "0b8f6a52-1f0d-4d3c-9a57-6b0a2f0e8c11",
+			name: "lab-box",
+			target: "shop@lab-box",
+			interpreter: "python3",
+			createdAt: 0,
+			lastCheck: null,
+		},
+		{
+			id: "6f0c2a9e-2f4b-4b0e-8d2a-1c9e5b7a3d40",
+			name: "old-server",
+			target: "shop@old-server",
+			interpreter: "python3",
+			createdAt: 0,
+			lastCheck: {
+				checkedAt: 0,
+				reachable: false,
+				problem: "Connection timed out",
+				platform: null,
+				python: null,
+				gpus: [],
+				memoryBytes: null,
+				freeDiskBytes: null,
+			},
+		},
+	],
+	providers: [
+		{ provider: "runpod", supported: true, connected: true, problem: null },
+		{ provider: "baseten", supported: false, connected: false, problem: null },
+	],
+	gpus: {
+		runpod: [
+			{
+				gpuType: "NVIDIA GeForce RTX 4090",
+				name: "RTX 4090",
+				memoryGiB: 24,
+				usdPerHour: 0.69,
+				available: true,
+			},
+			{
+				gpuType: "NVIDIA H100 80GB HBM3",
+				name: "H100",
+				memoryGiB: 80,
+				usdPerHour: 2.99,
+				available: true,
+			},
+		],
+	},
+	costs: {
+		monthStart: 0,
+		spentUsd: 8.63,
+		reservedUsd: 0,
+		limits: { maxUsdPerMonth: 20, maxUsdPerRun: 5 },
+		charges: [],
+	},
+};
+
+export const RentedGpu: Story = {
+	args: {
+		guidedAvailable: true,
+		compute: COMPUTE,
+		places: PLACES,
+		initialFineTune: {
+			model: "Qwen/Qwen3-4B",
+			dataset: "data/tickets.jsonl",
+		},
+	},
+	play: async ({ args }) => {
+		const dialog = within(document.body);
+		await expect(
+			await dialog.findByRole("radio", { name: /H100/ }),
+		).toBeDisabled();
+		await expect(
+			dialog.getByRole("radio", { name: /old-server/ }),
+		).toBeDisabled();
+		await userEvent.click(dialog.getByRole("radio", { name: /RTX 4090/ }));
+		await userEvent.click(dialog.getByRole("button", { name: "Review" }));
+		await userEvent.click(
+			dialog.getByRole("button", { name: "Start, up to $1.38" }),
+		);
+		await expect(args.onLaunch).toHaveBeenCalledWith(
+			expect.objectContaining({
+				place: {
+					kind: "provider",
+					provider: "runpod",
+					gpuType: "NVIDIA GeForce RTX 4090",
+				},
+				maxMinutes: 120,
+			}),
+		);
+	},
+};
+
+export const PaidRunsOff: Story = {
+	args: {
+		guidedAvailable: true,
+		compute: COMPUTE,
+		places: {
+			...PLACES,
+			costs: {
+				monthStart: 0,
+				spentUsd: 0,
+				reservedUsd: 0,
+				limits: { maxUsdPerMonth: 0, maxUsdPerRun: 0 },
+				charges: [],
+			},
+		},
+	},
+};
+
+export const OlderHost: Story = {
+	args: {
+		guidedAvailable: true,
+		compute: COMPUTE,
+		places: {
+			support: "old",
+			machines: [],
+			providers: [],
+			gpus: {},
+			costs: undefined,
+		},
+	},
+	play: async () => {
+		const dialog = within(document.body);
+		await dialog.findByRole("button", { name: "Review" });
+		await expect(
+			dialog.queryByRole("group", { name: "Run on" }),
+		).not.toBeInTheDocument();
+		await expect(
+			dialog.queryByRole("combobox", { name: "Time limit" }),
+		).not.toBeInTheDocument();
+	},
+};

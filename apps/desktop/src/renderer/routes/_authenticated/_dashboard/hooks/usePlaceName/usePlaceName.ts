@@ -1,4 +1,4 @@
-import type { Machine, ProviderGpu, RunPlace } from "@anvil/core";
+import type { Machine, ProviderGpu, ProviderId, RunPlace } from "@anvil/core";
 import { useLingui } from "@lingui/react/macro";
 import { PROVIDER_NAMES } from "../../utils/providerNames";
 import { shortGpuName } from "../../utils/shortGpuName";
@@ -10,8 +10,11 @@ export function usePlaceName() {
 		place: RunPlace | null | undefined,
 		{
 			machines = [],
-			gpus = [],
-		}: { machines?: Machine[]; gpus?: ProviderGpu[] } = {},
+			gpus = {},
+		}: {
+			machines?: Machine[];
+			gpus?: Partial<Record<ProviderId, ProviderGpu[]>>;
+		} = {},
 	): string | null => {
 		if (place?.kind === "ssh")
 			return (
@@ -19,7 +22,9 @@ export function usePlaceName() {
 				t`Another machine`
 			);
 		if (place?.kind !== "provider") return null;
-		const gpu = gpus.find(({ gpuType }) => gpuType === place.gpuType);
+		const gpu = gpus[place.provider]?.find(
+			({ gpuType }) => gpuType === place.gpuType,
+		);
 		return `${PROVIDER_NAMES[place.provider]}, ${shortGpuName(gpu?.name ?? place.gpuType)}`;
 	};
 }
