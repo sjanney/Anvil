@@ -38,6 +38,12 @@ function fakeCloud() {
 	return { cloud, provider };
 }
 
+const noKeychain = {
+	get: async () => null,
+	set: async () => {},
+	delete: async () => {},
+};
+
 function setup() {
 	const project = gitProject({ "train.py": "print(1)" });
 	const root = mkdtempSync(join(tmpdir(), "anvil-runs-"));
@@ -51,7 +57,10 @@ function setup() {
 		root,
 		undefined,
 		undefined,
-		{ freeDiskBytes: () => null, places: { runpod: provider } },
+		{
+			freeDiskBytes: () => null,
+			places: { cloud: provider, secrets: noKeychain },
+		},
 	);
 	cleanups.push(async () => {
 		for (const run of runs.list()) runs.cancel(run.id);

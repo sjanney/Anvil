@@ -463,7 +463,11 @@ export const anvilRunsRouter = router({
 				interpreter = machine.interpreter;
 				if (input.run.recipe === "lora" && machine.lastCheck?.gpus.length)
 					input.run.gpuCount = 1;
-			} else if (!remote) {
+			} else if (remote) {
+				// A rented machine has its own Python and one GPU unless asked.
+				interpreter = undefined;
+				if (input.run.recipe === "lora") input.run.gpuCount = 1;
+			} else {
 				if (
 					input.run.recipe === "linear-regression" &&
 					!(await ctx.anvilRuns.compute()).python

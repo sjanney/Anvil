@@ -223,6 +223,7 @@ export class AnvilRuns {
 	private becomeReady() {
 		this.ready = true;
 		this.reattach();
+		this.places.start();
 		this.advance();
 	}
 
@@ -1100,6 +1101,7 @@ export class AnvilRuns {
 		this.stopped = true;
 		this.modelDownloads.stop();
 		this.gpus.stop();
+		this.places.stop();
 		clearTimeout(this.diskRetry);
 		clearTimeout(this.gpuRetry);
 		for (const active of [...this.active.values()]) {
@@ -1536,6 +1538,11 @@ export class AnvilRuns {
 				: Number.POSITIVE_INFINITY,
 		);
 		const id = run.id;
+		// A rented machine numbers its GPUs from zero, whatever the spec names.
+		const spec =
+			run.place?.kind === "provider"
+				? { ...run.spec, gpuIds: [], gpuCount: rentedGpus(run.spec) }
+				: run.spec;
 		return new RemoteRun({
 			id,
 			outputDir,
@@ -1546,7 +1553,7 @@ export class AnvilRuns {
 				buildJob(
 					{
 						runId: id,
-						spec: run.spec,
+						spec,
 						configuration: run.configuration,
 						provenance: run.provenance,
 						cwd,

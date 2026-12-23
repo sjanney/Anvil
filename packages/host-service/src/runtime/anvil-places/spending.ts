@@ -7,7 +7,7 @@ import {
 	type SpendingLimits,
 	spendingProblem,
 } from "@anvil/core";
-import { and, desc, eq, gte, isNotNull, isNull, or } from "drizzle-orm";
+import { and, desc, eq, gte, isNotNull, isNull, lte, or } from "drizzle-orm";
 import {
 	anvilCharges,
 	anvilTrainingRuns,
@@ -182,6 +182,30 @@ export class AnvilSpending {
 			.from(anvilCharges)
 			.where(isNull(anvilCharges.finishedAt))
 			.all();
+	}
+
+	/** Ended rentals that have no confirmed amount yet. */
+	unbilled(endedAfter: number, endedBefore: number) {
+		return this.db
+			.select()
+			.from(anvilCharges)
+			.where(
+				and(
+					isNull(anvilCharges.billedUsd),
+					isNotNull(anvilCharges.remoteId),
+					gte(anvilCharges.finishedAt, endedAfter),
+					lte(anvilCharges.finishedAt, endedBefore),
+				),
+			)
+			.all();
+	}
+
+	hasCharges() {
+		return !!this.db
+			.select({ id: anvilCharges.runId })
+			.from(anvilCharges)
+			.limit(1)
+			.get();
 	}
 
 	/** The provider made the machine. */
