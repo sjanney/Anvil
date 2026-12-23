@@ -12,7 +12,6 @@ import {
 	DEFAULT_TRAINING_LIMITS,
 	isPaidPlace,
 	minFreeDiskGiB,
-	paidMachineMinutes,
 	type RunConfiguration,
 	type RunPlace,
 	type RunProvenance,
@@ -44,7 +43,6 @@ import {
 	workspaces,
 } from "../../db";
 import type { TerminalAgentBinding } from "../../terminal-agents/types";
-import { buildJob } from "../anvil-places/job";
 import {
 	AnvilPlaces,
 	type PlacesDependencies,
@@ -52,7 +50,6 @@ import {
 	remotePlace,
 	rentedGpus,
 } from "../anvil-places/places";
-import { RemoteRun } from "../anvil-places/remote-run";
 import {
 	readAnswers,
 	readRunArtifacts,
@@ -1377,7 +1374,7 @@ export class AnvilRuns {
 					recursive: true,
 					mode: 0o700,
 				});
-				if (next.place.kind === "provider") this.openCharge(next);
+				if (next.place.kind === "provider") this.places.reserve(next);
 				this.update(next.id, {
 					status: "running",
 					startedAt: Date.now(),
@@ -1457,76 +1454,8 @@ export class AnvilRuns {
 		this.recording.set(run.id, recorded);
 	}
 
-	/** Checks the limits again and reserves the money in the same tick. */
-	private openCharge(run: StoredRun) {
-		const { place, spec, usdPerHour, id } = run;
-		const maxMinutes = spec.limits?.maxMinutes;
-		if (place?.kind !== "provider" || usdPerHour === null || !maxMinutes)
-			throw new Error("A paid run needs a price and a time limit.");
-		this.places.spending.assertFits(usdPerHour, maxMinutes, id);
-		this.places.spending.open({
-			runId: id,
-			runName: spec.name,
-			projectId: run.projectId,
-			provider: place.provider,
-			gpuType: place.gpuType,
-			startedBy: run.startedBy ?? "user",
-			startedAt: Date.now(),
-			usdPerHour,
-			maxMinutes: paidMachineMinutes(maxMinutes),
-		});
-	}
-
-	private remoteMachine(run: StoredRun, outputDir: string) {
-		const { place, id } = run;
-		if (place?.kind === "ssh")
-			return {
-				interpreter: this.places.machines.require(place.machineId).interpreter,
-				machine: this.places.machines.remote(place.machineId),
-				setup: [],
-			};
-		if (place?.kind !== "provider")
-			throw new Error("The place of this run is not known.");
-		const { spending } = this.places;
-		const rented = this.places.provider(place.provider).machine({
-			runId: id,
-			gpuType: place.gpuType,
-			gpuCount: rentedGpus(run.spec),
-			usdPerHour: run.usdPerHour ?? 0,
-			maxMinutes: paidMachineMinutes(run.spec.limits?.maxMinutes ?? 0),
-			remoteId: run.remoteId,
-			outputDir,
-			onRented: (remoteId) => spending.rented(id, remoteId),
-		});
-		return {
-			interpreter: "python3",
-			machine: {
-				rented: true,
-				open: (signal: AbortSignal) => rented.open(signal),
-				gone: () => rented.gone(),
-				// A charge stays open until the provider confirms that it is off.
-				release: async () => {
-					await rented.release();
-					spending.close(id);
-				},
-			},
-			// The image of a rented machine has PyTorch but not these.
-			setup:
-				run.configuration?.recipe === "lora"
-					? [
-							[
-								"python3",
-								...["-m", "pip", "install", "--quiet"],
-								...["transformers", "peft", "datasets"],
-							],
-						]
-					: [],
-		};
-	}
-
 	private remoteProcess(run: StoredRun, cwd: string): RemoteRunProcess {
-		const outputDir = join(this.outputRoot, run.id);
-		const { interpreter, machine, setup } = this.remoteMachine(run, outputDir);
+		const { id } = run;
 		const limits = this.limits();
 		const maxMs = Math.min(
 			Math.min(
@@ -1537,34 +1466,12 @@ export class AnvilRuns {
 				? run.activeMs + experimentBudget(this.db, run.experimentId).msLeft
 				: Number.POSITIVE_INFINITY,
 		);
-		const id = run.id;
-		// A rented machine numbers its GPUs from zero, whatever the spec names.
-		const spec =
-			run.place?.kind === "provider"
-				? { ...run.spec, gpuIds: [], gpuCount: rentedGpus(run.spec) }
-				: run.spec;
-		return new RemoteRun({
-			id,
-			outputDir,
-			machine,
-			timing: this.places.timing,
+		return this.places.run(run, {
+			cwd,
+			outputRoot: this.outputRoot,
+			localPython: this.pythonPath(),
+			maxSeconds: maxMs / 1000,
 			freeDiskBytes: () => this.freeDiskBytes(),
-			job: (folder) =>
-				buildJob(
-					{
-						runId: id,
-						spec,
-						configuration: run.configuration,
-						provenance: run.provenance,
-						cwd,
-						outputRoot: this.outputRoot,
-						interpreter,
-						localPython: this.pythonPath(),
-						maxSeconds: maxMs / 1000,
-						setup,
-					},
-					folder,
-				),
 			hooks: {
 				onContact: (lost) =>
 					this.update(id, { contactLostAt: lost ? Date.now() : null }),

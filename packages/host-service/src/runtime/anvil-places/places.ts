@@ -1,15 +1,24 @@
+import { join } from "node:path";
 import type {
 	ProviderId,
 	ProviderStatus,
 	RunPlace,
 	RunSpec,
 } from "@anvil/core";
-import { providerIds } from "@anvil/core";
-import type { HostDb } from "../../db";
+import { paidMachineMinutes, providerIds } from "@anvil/core";
+import type { anvilTrainingRuns, HostDb } from "../../db";
+import type { RemoteRunProcess } from "../anvil-runs/run-process";
 import { TrainingError } from "../anvil-runs/training-error";
+import { buildJob } from "./job";
 import { AnvilMachines } from "./machines";
 import type { CloudProvider } from "./provider";
-import { DEFAULT_REMOTE_TIMING, type RemoteTiming } from "./remote-run";
+import {
+	DEFAULT_REMOTE_TIMING,
+	type RemoteHooks,
+	type RemoteMachine,
+	RemoteRun,
+	type RemoteTiming,
+} from "./remote-run";
 import { Runpod, type RunpodSettings } from "./runpod";
 import { type SecretStore, systemSecrets } from "./secrets";
 import type { SshSettings } from "./shell";
@@ -25,6 +34,8 @@ export interface PlacesDependencies {
 }
 
 const RECONCILE_MS = 5 * 60_000;
+
+type StoredRun = typeof anvilTrainingRuns.$inferSelect;
 
 export type RemotePlace = Exclude<RunPlace, { kind: "local" }>;
 
@@ -68,6 +79,130 @@ export class AnvilPlaces {
 				"Anvil cannot train there yet.",
 			);
 		return this.cloud;
+	}
+
+	/**
+	 * Checks the limits again when a paid run starts, and reserves the money in
+	 * the same tick.
+	 */
+	reserve(run: StoredRun) {
+		const { place, spec, usdPerHour, id } = run;
+		const maxMinutes = spec.limits?.maxMinutes;
+		if (place?.kind !== "provider" || usdPerHour === null || !maxMinutes)
+			throw new Error("A paid run needs a price and a time limit.");
+		this.spending.assertFits(usdPerHour, maxMinutes, id);
+		this.spending.open({
+			runId: id,
+			runName: spec.name,
+			projectId: run.projectId,
+			provider: place.provider,
+			gpuType: place.gpuType,
+			startedBy: run.startedBy ?? "user",
+			startedAt: Date.now(),
+			usdPerHour,
+			maxMinutes: paidMachineMinutes(maxMinutes),
+		});
+	}
+
+	/** Trains a run on its machine, or finds it there again. */
+	run(
+		run: StoredRun,
+		{
+			cwd,
+			outputRoot,
+			localPython,
+			maxSeconds,
+			freeDiskBytes,
+			hooks,
+		}: {
+			cwd: string;
+			outputRoot: string;
+			localPython: string | null;
+			maxSeconds: number;
+			freeDiskBytes: () => number | null;
+			hooks: RemoteHooks;
+		},
+	): RemoteRunProcess {
+		const { id } = run;
+		const outputDir = join(outputRoot, id);
+		const { interpreter, machine, setup, spec } = this.machineFor(
+			run,
+			outputDir,
+		);
+		return new RemoteRun({
+			id,
+			outputDir,
+			machine,
+			hooks,
+			freeDiskBytes,
+			timing: this.timing,
+			job: (folder) =>
+				buildJob(
+					{
+						runId: id,
+						spec,
+						configuration: run.configuration,
+						provenance: run.provenance,
+						cwd,
+						outputRoot,
+						interpreter,
+						localPython,
+						maxSeconds,
+						setup,
+					},
+					folder,
+				),
+		});
+	}
+
+	private machineFor(run: StoredRun, outputDir: string) {
+		const { place, id, spec } = run;
+		if (place?.kind === "ssh")
+			return {
+				interpreter: this.machines.require(place.machineId).interpreter,
+				machine: this.machines.remote(place.machineId),
+				setup: [],
+				spec,
+			};
+		if (place?.kind !== "provider")
+			throw new Error("The place of this run is not known.");
+		const rented = this.provider(place.provider).machine({
+			runId: id,
+			gpuType: place.gpuType,
+			gpuCount: rentedGpus(spec),
+			usdPerHour: run.usdPerHour ?? 0,
+			maxMinutes: paidMachineMinutes(spec.limits?.maxMinutes ?? 0),
+			remoteId: run.remoteId,
+			outputDir,
+			onRented: (remoteId) => this.spending.rented(id, remoteId),
+		});
+		const machine: RemoteMachine = {
+			rented: true,
+			open: (signal) => rented.open(signal),
+			gone: () => rented.gone(),
+			// A charge stays open until the provider confirms that it is off.
+			release: async () => {
+				await rented.release();
+				this.spending.close(id);
+			},
+		};
+		return {
+			interpreter: "python3",
+			machine,
+			// The image of a rented machine has PyTorch but not these.
+			setup:
+				run.configuration?.recipe === "lora"
+					? [
+							[
+								"python3",
+								...["-m", "pip", "install", "--quiet"],
+								...["transformers", "peft", "datasets"],
+							],
+						]
+					: [],
+			// A rented machine numbers its GPUs from zero, whatever the spec names.
+			spec: { ...spec, gpuIds: [], gpuCount: rentedGpus(spec) },
+		};
 	}
 
 	statuses(): Promise<ProviderStatus[]> {
