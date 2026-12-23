@@ -19,6 +19,15 @@ afterEach(async () => {
 	for (const cleanup of cleanups.splice(0).reverse()) await cleanup();
 });
 
+function isAlive(pid: number) {
+	try {
+		process.kill(pid, 0);
+		return true;
+	} catch {
+		return false;
+	}
+}
+
 const train = `
 import json, os, pathlib, signal, sys, time
 out = pathlib.Path(os.environ["ANVIL_RUN_DIR"])
@@ -181,10 +190,13 @@ test("lost contact is not a failure, and a cancel still saves", async () => {
 	);
 });
 
-test("a second cancel gives up on a machine that does not answer", async () => {
+test("a second cancel gives up on a machine, and deleting the run stops it there", async () => {
 	const { machine, runs, launch } = await setup();
 	const id = (await launch())?.id ?? "";
 	await waitFor(() => runs.find(id)?.logTail.includes("started"));
+	const pid = Number(
+		readFileSync(join(machine.home, ".anvil/remote-runs", id, "pid"), "utf8"),
+	);
 	machine.disconnect();
 	await waitFor(() => runs.find(id)?.contactLostAt);
 	runs.cancel(id);
@@ -192,7 +204,10 @@ test("a second cancel gives up on a machine that does not answer", async () => {
 	runs.cancel(id);
 	await waitFor(() => runs.find(id)?.status === "canceled");
 	expect(runs.find(id)?.logTail).toContain("can still run there");
+	expect(isAlive(pid)).toBe(true);
 	await machine.reconnect();
+	await runs.remove(id);
+	await waitFor(() => !isAlive(pid));
 });
 
 test("a machine takes one run at a time and leaves this computer free", async () => {

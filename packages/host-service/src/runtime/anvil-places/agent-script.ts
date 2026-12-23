@@ -94,7 +94,8 @@ def supervise():
             now = time.monotonic()
             if killed_at is None:
                 late = limit is not None and now - began >= limit
-                if late or interrupted or os.path.exists(path("stop")):
+                # A deleted run has no folder, so nothing else can stop it.
+                if late or interrupted or os.path.exists(path("stop")) or not os.path.isdir(ROOT):
                     reason = "time_limit" if late else None
                     killed_at = now
                     kill_group(child.pid, signal.SIGTERM)
