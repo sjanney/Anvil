@@ -10,9 +10,13 @@ import { useState } from "react";
 import {
 	LuActivity,
 	LuArrowLeft,
+	LuChartColumn,
+	LuCloud,
 	LuCpu,
 	LuGauge,
 	LuHardDrive,
+	LuPlus,
+	LuServer,
 	LuSlidersHorizontal,
 } from "react-icons/lu";
 import { useNow } from "renderer/hooks/useNow";
@@ -20,9 +24,12 @@ import { useAnvilHost } from "renderer/lib/anvil-demo/useAnvilHost";
 import { PageHeader } from "renderer/routes/_authenticated/_dashboard/components/PageHeader";
 import { WindowChromeScope } from "renderer/routes/_authenticated/_dashboard/components/WindowChromeScope";
 import { ResizablePanel } from "renderer/screens/main/components/ResizablePanel";
+import { useAnvilPlaces } from "../../../../hooks/useAnvilPlaces";
 import { useFormatBytes } from "../../../../hooks/useFormatBytes";
 import { useRunWaits } from "../../../../hooks/useRunWaits";
 import { useTrainingCompute } from "../../../../hooks/useTrainingCompute";
+import { PROVIDER_NAMES } from "../../../../utils/providerNames";
+import { isContactLost, placeKey } from "../../../../utils/runPlace";
 import {
 	type CatalogEntry,
 	CatalogList,
@@ -39,8 +46,10 @@ import { useProcessorName } from "../../hooks/useProcessorName";
 import {
 	isBusy,
 	processors as listProcessors,
+	machineGpuName,
 	type Processor,
 	processorsOfRun,
+	remoteProcessors,
 } from "../../utils/processors";
 import { runQueue } from "../../utils/runQueue";
 import { ComputePane } from "../ComputePane";
@@ -50,12 +59,14 @@ import { ProcessorPane } from "../ProcessorPane";
 import type { Range } from "../RangeToggle";
 import { StoragePane } from "../StoragePane";
 import { MachineFacts } from "./components/MachineFacts";
+import { PlacesNote } from "./components/PlacesNote";
 import { UsageMeter } from "./components/UsageMeter";
 
 const CLOCK_MS = 10_000;
 const GIB = 1024 ** 3;
 const ICON = "mx-auto size-3.5 text-muted-foreground";
 const OVERVIEW = "overview";
+const ADD_MACHINE = "add-machine";
 
 /** The parts of this machine, with the page of the open one beside the list. */
 export function ComputeWorkbench({ view }: { view: string | undefined }) {
@@ -63,7 +74,7 @@ export function ComputeWorkbench({ view }: { view: string | undefined }) {
 	const navigate = useNavigate();
 	const cache = useQueryClient();
 	const formatBytes = useFormatBytes();
-	const { formatNumber } = useFormat();
+	const { formatNumber, formatCurrency } = useFormat();
 	const nameOf = useProcessorName();
 	const { activeHostUrl, client } = useAnvilHost();
 	const { ref, width } = useElementWidth<HTMLDivElement>();
@@ -84,8 +95,14 @@ export function ComputeWorkbench({ view }: { view: string | undefined }) {
 			cache.invalidateQueries({ queryKey: ["anvil-training", activeHostUrl] }),
 	});
 
+	const places = useAnvilPlaces({ live: true });
 	const { data, error } = compute;
-	const processors = data ? listProcessors(data) : [];
+	const processors = data
+		? [
+				...listProcessors(data),
+				...remoteProcessors(places.machines, places.providers, runs),
+			]
+		: [];
 	const queue = runQueue(runs, waits);
 	const { list: listWidth, isNarrow } = paneWidths({
 		available: width,
@@ -93,10 +110,18 @@ export function ComputeWorkbench({ view }: { view: string | undefined }) {
 		agent: store.agentWidth,
 		isAgentOpen: false,
 	});
+	const isRemote = places.support === "ready";
 	const openId =
-		[OVERVIEW, "storage", "limits", ...processors.map(({ id }) => id)].find(
-			(id) => id === view,
-		) ?? (isNarrow ? null : OVERVIEW);
+		[
+			OVERVIEW,
+			"storage",
+			"limits",
+			...(isRemote ? ["costs"] : []),
+			...places.providers.map(({ provider }) =>
+				placeKey({ kind: "provider", provider }),
+			),
+			...processors.map(({ id }) => id),
+		].find((id) => id === view) ?? (isNarrow ? null : OVERVIEW);
 	const showsList = !isNarrow || openId === null;
 	const openProcessor = processors.find(({ id }) => id === openId);
 
@@ -139,6 +164,55 @@ export function ComputeWorkbench({ view }: { view: string | undefined }) {
 				) : null,
 		};
 	};
+	const noAnswer = (
+		<span className="text-amber-600 dark:text-amber-400">
+			<Trans>No answer</Trans>
+		</span>
+	);
+	const runsAt = (key: string) =>
+		runs.filter((run) => placeKey(run.place) === key);
+	const machineEntries: CatalogEntry[] = places.machines.map((machine) => {
+		const key = placeKey({ kind: "ssh", machineId: machine.id });
+		const here = runsAt(key);
+		const waiting = queue.filter(({ run }) => placeKey(run.place) === key);
+		const isDown =
+			machine.lastCheck?.reachable === false || here.some(isContactLost);
+		return {
+			id: key,
+			name: machine.name,
+			icon: <LuServer aria-hidden className={ICON} />,
+			note: machineGpuName(machine),
+			detail: isDown ? (
+				noAnswer
+			) : here.some(isBusy) ? (
+				<Trans>Training</Trans>
+			) : (
+				waitingLabel(waiting.length)
+			),
+		};
+	});
+	const providerEntries: CatalogEntry[] = places.providers.map(
+		({ provider, supported, connected, problem }) => {
+			const key = placeKey({ kind: "provider", provider });
+			const training = runsAt(key).filter(isBusy).length;
+			return {
+				id: key,
+				name: PROVIDER_NAMES[provider],
+				icon: <LuCloud aria-hidden className={ICON} />,
+				detail: !supported ? (
+					<Trans>Not available yet</Trans>
+				) : !connected ? (
+					<Trans context="a cloud provider of GPUs">Connect</Trans>
+				) : runsAt(key).some(isContactLost) ? (
+					noAnswer
+				) : problem ? (
+					<Trans>Problem</Trans>
+				) : training > 0 ? (
+					t`${plural(training, { one: "# training", other: "# training" })}`
+				) : null,
+			};
+		},
+	);
 	const sections = data
 		? [
 				{
@@ -150,12 +224,26 @@ export function ComputeWorkbench({ view }: { view: string | undefined }) {
 							icon: <LuActivity aria-hidden className={ICON} />,
 							detail: waitingLabel(queue.length),
 						},
+						...(isRemote
+							? [
+									{
+										id: "costs",
+										name: t`Costs`,
+										icon: <LuChartColumn aria-hidden className={ICON} />,
+										detail: places.costs
+											? formatCurrency(places.costs.spentUsd)
+											: null,
+									},
+								]
+							: []),
 					],
 				},
 				{
 					key: "processors",
 					title: <Trans>Processors</Trans>,
-					entries: processors.map(processorEntry),
+					entries: processors
+						.filter(({ place }) => place.kind === "local")
+						.map(processorEntry),
 				},
 				{
 					key: "machine",
@@ -177,6 +265,28 @@ export function ComputeWorkbench({ view }: { view: string | undefined }) {
 						},
 					],
 				},
+				...(isRemote
+					? [
+							{
+								key: "machines",
+								title: <Trans>Other machines</Trans>,
+								entries: [
+									...machineEntries,
+									{
+										id: ADD_MACHINE,
+										name: t`Add machine`,
+										icon: <LuPlus aria-hidden className={ICON} />,
+										isAction: true,
+									},
+								],
+							},
+							{
+								key: "providers",
+								title: <Trans>Providers</Trans>,
+								entries: providerEntries,
+							},
+						]
+					: []),
 			]
 		: [];
 	const back = showsList ? undefined : (
@@ -224,6 +334,7 @@ export function ComputeWorkbench({ view }: { view: string | undefined }) {
 						onOpen={({ id }) => open(id)}
 						onRetry={() => void compute.refetch()}
 					/>
+					{data && <PlacesNote places={places} />}
 					{data && <MachineFacts compute={data} />}
 				</ResizablePanel>
 			)}

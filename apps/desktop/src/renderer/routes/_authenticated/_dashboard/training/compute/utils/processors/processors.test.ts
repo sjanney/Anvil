@@ -1,5 +1,5 @@
 import { expect, test } from "bun:test";
-import { processors, processorsOfRun } from "./processors";
+import { processors, processorsOfRun, remoteProcessors } from "./processors";
 
 const gpu = (id: number) => ({
 	id,
@@ -44,4 +44,44 @@ test("shows a Mac as one processor that shares the main memory", () => {
 		usedBytes: 1024 ** 2,
 		totalBytes: 128e9,
 	});
+});
+
+test("does not count a remote run on this machine", () => {
+	const lab = {
+		id: "lab",
+		name: "lab-box",
+		target: "me@lab",
+		interpreter: "python3",
+		createdAt: 0,
+		lastCheck: null,
+	};
+	const all = [
+		...processors(machine),
+		...remoteProcessors(
+			[lab],
+			[
+				{
+					provider: "runpod",
+					supported: true,
+					connected: true,
+					problem: null,
+				},
+				{
+					provider: "baseten",
+					supported: false,
+					connected: false,
+					problem: null,
+				},
+			],
+			[],
+		),
+	];
+	const at = (place: Parameters<typeof processorsOfRun>[0]["place"]) =>
+		processorsOfRun({ spec: { ...spec, gpuIds: [], gpuCount: 1 }, place }, all);
+	expect(at({ kind: "ssh", machineId: "lab" })).toEqual(["machine-lab"]);
+	expect(at({ kind: "provider", provider: "runpod", gpuType: "A100" })).toEqual(
+		["provider-runpod"],
+	);
+	expect(at({ kind: "ssh", machineId: "removed" })).toEqual([]);
+	expect(at(null)).toEqual(["gpu-0", "gpu-1"]);
 });

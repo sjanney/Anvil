@@ -15,6 +15,7 @@ import {
 	fixRunPrompt,
 	nextRunPrompt,
 } from "renderer/routes/_authenticated/_dashboard/training/utils/runPrompts";
+import { placeKey } from "renderer/routes/_authenticated/_dashboard/utils/runPlace";
 import { AnvilRunCardView } from "./components/AnvilRunCardView";
 import { AnvilRunRowView } from "./components/AnvilRunRowView";
 
@@ -82,8 +83,10 @@ export function AnvilRunCard({
 				previousBest={best}
 				waitingFor={
 					history.find(
-						({ status, spec }) =>
+						({ status, spec, place }) =>
 							(status === "running" || status === "canceling") &&
+							placeKey(place) === "local" &&
+							placeKey(run.place) === "local" &&
 							wantsGpu(spec) === wantsGpu(run.spec),
 					)?.spec.name
 				}

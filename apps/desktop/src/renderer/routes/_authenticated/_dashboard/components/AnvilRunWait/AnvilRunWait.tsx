@@ -7,15 +7,19 @@ import type { RunWait } from "../../hooks/useRunWaits";
 export function AnvilRunWait({
 	wait,
 	waitingFor,
+	placeName,
 	action,
 }: {
 	wait: RunWait | undefined;
 	/** The run that has to end first. */
 	waitingFor?: string;
+	/** Set for a run that trains somewhere else. */
+	placeName?: string;
 	/** Shown when only a person can end the wait. */
 	action?: ReactNode;
 }) {
 	const formatBytes = useFormatBytes();
+	if (placeName) return <Trans>Waiting for {placeName}</Trans>;
 	if (wait?.reason === "disk" && wait.neededBytes !== null)
 		return (
 			<span className="flex min-w-0 flex-wrap items-center gap-x-3 gap-y-1">

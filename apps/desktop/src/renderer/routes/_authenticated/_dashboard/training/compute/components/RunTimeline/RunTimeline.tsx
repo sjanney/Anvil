@@ -3,6 +3,7 @@ import { formatElapsed } from "@superset/i18n/format";
 import { useFormat } from "@superset/i18n/use-format";
 import { cn } from "@superset/ui/utils";
 import { Link } from "@tanstack/react-router";
+import { isContactLost } from "../../../../utils/runPlace";
 import { useRunStatusLabel } from "../../../hooks/useRunStatusLabel";
 import type { TrainingRunRow } from "../../../types";
 import { useProcessorName } from "../../hooks/useProcessorName";
@@ -49,6 +50,7 @@ export function RunTimeline({
 						from,
 						now,
 					);
+					const isLost = spans.some(({ run }) => isContactLost(run));
 					const share = formatNumber(busy, {
 						style: "percent",
 						maximumFractionDigits: 0,
@@ -64,7 +66,10 @@ export function RunTimeline({
 							</button>
 							<div className="relative h-7 rounded-md bg-muted-foreground/10">
 								{spans.map(({ run, start, width }) => {
-									const label = `${run.spec.name}, ${statusLabel(run.status)}, ${formatElapsed(run.startedAt ?? now, run.finishedAt ?? now)}`;
+									const state = isContactLost(run)
+										? t`No answer`
+										: statusLabel(run.status);
+									const label = `${run.spec.name}, ${state}, ${formatElapsed(run.startedAt ?? now, run.finishedAt ?? now)}`;
 									return (
 										<Link
 											key={run.id}
@@ -80,6 +85,8 @@ export function RunTimeline({
 												"absolute inset-y-0.5 flex min-w-1 items-center overflow-hidden rounded-[4px] border border-background bg-muted-foreground/35 text-xs outline-none hover:brightness-110 focus-visible:ring-2 focus-visible:ring-ring/60",
 												isBusy(run) && "bg-[var(--anvil-ink-blue)]/45",
 												run.status === "failed" && "bg-destructive/45",
+												isContactLost(run) &&
+													"border-amber-500 border-dashed bg-transparent",
 											)}
 										>
 											{width >= MIN_LABEL_SHARE && (
@@ -89,8 +96,13 @@ export function RunTimeline({
 									);
 								})}
 							</div>
-							<span className="text-right text-muted-foreground tabular-nums">
-								{t`${share} busy`}
+							<span
+								className={cn(
+									"text-right text-muted-foreground tabular-nums",
+									isLost && "text-amber-600 dark:text-amber-400",
+								)}
+							>
+								{isLost ? t`No answer` : t`${share} busy`}
 							</span>
 						</div>
 					);
