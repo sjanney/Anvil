@@ -60,8 +60,12 @@ jobs:
         with:
           bun-version-file: .bun-version
       - run: bun install --frozen --ignore-scripts
+      # The packages that Anvil runs. Paradev's sites, mobile app and cloud sandbox stay out.
       - name: Test
-        run: bun x turbo test --concurrency=2 --log-order=grouped
+        run: >-
+          bun x turbo test --continue --concurrency=2 --log-order=grouped
+          --filter=!@superset/marketing --filter=!@superset/docs --filter=!@superset/web
+          --filter=!@superset/mobile --filter=!@superset/sandbox
 
   stories:
     name: Stories
