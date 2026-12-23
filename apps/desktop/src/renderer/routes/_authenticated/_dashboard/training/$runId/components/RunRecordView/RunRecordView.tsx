@@ -48,6 +48,8 @@ export interface RunRecordViewProps {
 	isSavingNote: boolean;
 	onBack: () => void;
 	onCancel: () => void;
+	/** Cancels a run whose machine does not answer, without the machine. */
+	onGiveUp?: () => void;
 	onRelaunch: (request: Relaunch) => void;
 	onAskAgent: () => void;
 	onSaveNote: (key: RunNoteKey, text: string) => Promise<unknown>;
@@ -77,6 +79,7 @@ export function RunRecordView({
 	isSavingNote,
 	onBack,
 	onCancel,
+	onGiveUp,
 	onRelaunch,
 	onAskAgent,
 	onSaveNote,
@@ -141,6 +144,16 @@ export function RunRecordView({
 								disabled={isCanceling}
 							>
 								<Trans>Cancel run</Trans>
+							</Button>
+						)}
+						{run.status === "canceling" && lostSince && onGiveUp && (
+							<Button
+								size="xs"
+								variant="outline"
+								onClick={onGiveUp}
+								disabled={isCanceling}
+							>
+								<Trans>Stop waiting</Trans>
 							</Button>
 						)}
 						{canResume && (

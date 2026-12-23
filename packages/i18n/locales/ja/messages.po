@@ -3429,6 +3429,9 @@ msgstr "Anvil は検証損失を測るために一部の行を取り分けます
 msgid "Anvil keeps the key in the system keychain and does not show it again."
 msgstr "Anvil は鍵をシステムのキーチェーンに保存し、再表示しません。"
 
+msgid "Anvil marks the run canceled. The training can still run on that machine."
+msgstr "Anvil はこの実行をキャンセル済みにします。そのマシンではトレーニングが続く可能性があります。"
+
 msgid "Anvil reads Hugging Face Trainer logs, and lines such as \"step 10 loss 0.5\". For any other script, write one line for each step:"
 msgstr "Anvil は Hugging Face Trainer のログと \"step 10 loss 0.5\" のような行を読み取ります。その他のスクリプトでは、ステップごとに 1 行を書き出してください:"
 
@@ -22340,6 +22343,9 @@ msgstr "新しいチャットを開始"
 msgid "Start a new workspace from {branch}"
 msgstr "{branch} から新しいワークスペースを開始"
 
+msgid "Start a paid run?"
+msgstr "有料の実行を開始しますか？"
+
 msgid "Start a session"
 msgstr "セッションを開始"
 
@@ -22620,6 +22626,12 @@ msgstr "メッセージを編集する前にエージェントを停止してく
 
 msgid "Stop this team?"
 msgstr "このチームを停止しますか？"
+
+msgid "Stop waiting"
+msgstr "待つのをやめる"
+
+msgid "Stop waiting for this machine?"
+msgstr "このマシンを待つのをやめますか？"
 
 msgid "Stop watching"
 msgstr "監視を停止"
@@ -23717,6 +23729,9 @@ msgstr "モデルが続行を拒否しました"
 
 msgid "The model gave an empty answer."
 msgstr "モデルの回答は空でした。"
+
+msgid "The most it can cost includes {setup} minutes of setup, to start the machine and to copy the results back."
+msgstr "最大費用には、マシンの起動と結果のコピーにかかる準備時間 {setup} 分が含まれます。"
 
 msgid "The move service couldn't be reached."
 msgstr "移動サービスに接続できませんでした。"

@@ -250,7 +250,7 @@ export const RentedGpu: Story = {
 		await userEvent.click(dialog.getByRole("radio", { name: /RTX 4090/ }));
 		await userEvent.click(dialog.getByRole("button", { name: "Review" }));
 		await userEvent.click(
-			dialog.getByRole("button", { name: "Start, up to $1.38" }),
+			dialog.getByRole("button", { name: "Start, up to $1.61" }),
 		);
 		await expect(args.onLaunch).toHaveBeenCalledWith(
 			expect.objectContaining({

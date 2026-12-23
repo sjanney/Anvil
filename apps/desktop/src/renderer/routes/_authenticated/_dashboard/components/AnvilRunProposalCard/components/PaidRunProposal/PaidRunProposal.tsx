@@ -1,8 +1,10 @@
-import { type Costs, maxRunUsd, spendingProblem } from "@anvil/core";
+import { type Costs, spendingProblem } from "@anvil/core";
 import { Trans } from "@lingui/react/macro";
 import { useFormat } from "@superset/i18n/use-format";
 import { Button } from "@superset/ui/button";
 import { LuCloud } from "react-icons/lu";
+import { paidRunMaxUsd } from "../../../../utils/paidRun";
+import { PaidRunFacts } from "../../../PaidRunFacts";
 
 /** A run on a rented GPU that an agent asks for. Nothing starts until a person approves. */
 export function PaidRunProposal({
@@ -31,64 +33,12 @@ export function PaidRunProposal({
 	onApprove: () => void;
 	onDecline: () => void;
 }) {
-	const { formatCurrency, formatNumber } = useFormat();
+	const { formatCurrency } = useFormat();
 	const maxUsd =
-		usdPerHour && maxMinutes ? maxRunUsd(usdPerHour, maxMinutes) : null;
+		usdPerHour && maxMinutes ? paidRunMaxUsd(usdPerHour, maxMinutes) : null;
 	const problem =
 		maxUsd !== null && costs ? spendingProblem(maxUsd, costs) : null;
-	const price = formatCurrency(usdPerHour ?? 0);
 	const most = formatCurrency(maxUsd ?? 0);
-	const facts = [
-		{ key: "project", label: <Trans>Project</Trans>, value: projectName },
-		{ key: "where", label: <Trans>Where</Trans>, value: placeName },
-		{
-			key: "limit",
-			label: <Trans>Time limit</Trans>,
-			value: maxMinutes
-				? formatNumber(maxMinutes, {
-						style: "unit",
-						unit: "minute",
-						unitDisplay: "long",
-					})
-				: null,
-		},
-		{
-			key: "price",
-			label: <Trans>Price</Trans>,
-			value: usdPerHour ? (
-				<Trans context="price for an hour">{price}/h</Trans>
-			) : null,
-		},
-		{
-			key: "most",
-			label: <Trans>Most it can cost</Trans>,
-			value:
-				maxUsd === null ? null : (
-					<strong className="font-semibold">{most}</strong>
-				),
-		},
-		{
-			key: "left",
-			label: <Trans>Left this month</Trans>,
-			value: costs
-				? formatCurrency(
-						Math.max(
-							0,
-							costs.limits.maxUsdPerMonth - costs.spentUsd - costs.reservedUsd,
-						),
-					)
-				: null,
-		},
-		{
-			key: "command",
-			label: <Trans>Command</Trans>,
-			value: (
-				<span className="select-text break-all font-mono text-xs">
-					{command}
-				</span>
-			),
-		},
-	].filter(({ value }) => value);
 	return (
 		<section
 			aria-label={name}
@@ -106,28 +56,21 @@ export function PaidRunProposal({
 					<Trans>Paid run</Trans>
 				</span>
 			</header>
-			<dl className="grid grid-cols-[auto_minmax(0,1fr)] gap-x-6 gap-y-1 px-3 py-2.5">
-				{facts.map(({ key, label, value }) => (
-					<div key={key} className="contents">
-						<dt className="text-muted-foreground">{label}</dt>
-						<dd className="min-w-0 break-words tabular-nums">{value}</dd>
-					</div>
-				))}
-			</dl>
-			{(maxUsd === null || problem || error) && (
-				<p role="alert" className="px-3 pb-2 text-destructive">
-					{error ??
-						(problem === "no_limit" ? (
-							<Trans>Paid runs are off. Set limits on Compute.</Trans>
-						) : problem === "run_limit" ? (
-							<Trans>This is over your limit for one run.</Trans>
-						) : problem === "month_limit" ? (
-							<Trans>This is over your limit for the month.</Trans>
-						) : (
-							<Trans>No price, so Anvil cannot limit the cost</Trans>
-						))}
-				</p>
-			)}
+			<div className="px-3 py-2.5">
+				<PaidRunFacts
+					projectName={projectName}
+					placeName={placeName}
+					usdPerHour={usdPerHour}
+					maxMinutes={maxMinutes}
+					command={
+						<span className="select-text break-all font-mono text-xs">
+							{command}
+						</span>
+					}
+					costs={costs}
+					error={error}
+				/>
+			</div>
 			<footer className="flex flex-wrap items-center justify-end gap-2 border-border border-t px-3 py-2">
 				<p className="w-full text-muted-foreground text-xs">
 					<Trans>Nothing starts until you approve.</Trans>
@@ -144,7 +87,7 @@ export function PaidRunProposal({
 				<Button
 					type="button"
 					size="sm"
-					disabled={isResolving || maxUsd === null || !!problem}
+					disabled={isResolving || maxUsd === null || !costs || !!problem}
 					onClick={onApprove}
 				>
 					{maxUsd === null ? (

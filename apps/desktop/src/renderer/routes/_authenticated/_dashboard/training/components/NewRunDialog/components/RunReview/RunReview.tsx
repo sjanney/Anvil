@@ -2,6 +2,7 @@ import type { GuidedRun, TrainingCompute } from "@anvil/core";
 import { Trans } from "@lingui/react/macro";
 import { useFormat } from "@superset/i18n/use-format";
 import { AnvilDisclosure } from "renderer/routes/_authenticated/_dashboard/components/AnvilDisclosure";
+import { PaidSetupNote } from "renderer/routes/_authenticated/_dashboard/components/PaidSetupNote";
 import type { PlaceOption } from "../../utils/placeOptions";
 import type { TrainingRecipe } from "../GuidedRunFields";
 import { RecipeName } from "../RecipeName";
@@ -122,6 +123,7 @@ export function RunReview({
 					</Trans>
 				</p>
 			)}
+			{paid && <PaidSetupNote />}
 			{draft.recipe === "project-script" && (
 				<AnvilDisclosure
 					label={<Trans>Command</Trans>}

@@ -97,7 +97,12 @@ export function makeDemoRemoteRuns(now: number): RunRecord[] {
 		return {
 			...template,
 			id: `00000000-0000-4000-8000-${String(900 + index).padStart(12, "0")}`,
-			spec: { ...template.spec, name, gpuIds: [] },
+			spec: {
+				...template.spec,
+				name,
+				gpuIds: [],
+				limits: { maxMinutes: 120 },
+			},
 			createdAt,
 			startedAt: createdAt + 10_000,
 			finishedAt: template.finishedAt === null ? null : createdAt + 38 * MINUTE,

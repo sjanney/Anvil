@@ -2,7 +2,6 @@ import {
 	type Costs,
 	LOCAL_PLACE,
 	type Machine,
-	maxRunUsd,
 	type ProviderGpu,
 	type ProviderId,
 	type ProviderStatus,
@@ -10,6 +9,7 @@ import {
 	type SpendingProblem,
 	spendingProblem,
 } from "@anvil/core";
+import { paidRunMaxUsd } from "../../../../../utils/paidRun";
 
 export type PlaceProblem =
 	| "unreachable"
@@ -51,6 +51,7 @@ export function placeOptions({
 	gpus,
 	costs,
 	maxMinutes,
+	gpuCount = 1,
 }: {
 	machines: readonly Machine[];
 	providers: readonly ProviderStatus[];
@@ -58,6 +59,8 @@ export function placeOptions({
 	costs: Costs | undefined;
 	/** The time limit of a paid run. */
 	maxMinutes: number;
+	/** How many GPUs a paid run rents. */
+	gpuCount?: number;
 }): PlaceOption[] {
 	const rented = providers.flatMap(
 		({ provider, supported, connected }): PlaceOption[] => {
@@ -78,13 +81,14 @@ export function placeOptions({
 				];
 			return offered.map((gpu) => {
 				const hasPrice = Number.isFinite(gpu.usdPerHour) && gpu.usdPerHour > 0;
-				const maxUsd = hasPrice ? maxRunUsd(gpu.usdPerHour, maxMinutes) : null;
+				const usdPerHour = gpu.usdPerHour * gpuCount;
+				const maxUsd = hasPrice ? paidRunMaxUsd(usdPerHour, maxMinutes) : null;
 				return {
 					key: `${provider}:${gpu.gpuType}`,
 					place: { kind: "provider", provider, gpuType: gpu.gpuType },
 					provider,
 					gpu,
-					usdPerHour: hasPrice ? gpu.usdPerHour : null,
+					usdPerHour: hasPrice ? usdPerHour : null,
 					maxUsd,
 					// Without the costs, nothing shows that the run fits a limit.
 					problem:

@@ -33,6 +33,7 @@ import { type FormEvent, useState } from "react";
 import { LuBot, LuFolderPlus } from "react-icons/lu";
 import type { AnvilPlaces } from "../../../hooks/useAnvilPlaces";
 import { usePlaceName } from "../../../hooks/usePlaceName";
+import { rentedGpus } from "../../../utils/paidRun";
 import {
 	FINE_TUNE_DEFAULTS,
 	type FineTuneDraft,
@@ -113,6 +114,14 @@ function specProblem(text: string): string | null {
 				.join("\n");
 }
 
+function parseSpec(text: string) {
+	try {
+		return runSpecSchema.safeParse(JSON.parse(text)).data ?? null;
+	} catch {
+		return null;
+	}
+}
+
 export function NewRunDialog({
 	open,
 	onOpenChange,
@@ -150,11 +159,18 @@ export function NewRunDialog({
 	const hostMinutes = compute?.limits?.maxRunMinutes;
 	const withinHost = (minutes: number) =>
 		Math.min(minutes, hostMinutes ?? minutes);
+	const written = showSpec ? parseSpec(spec) : null;
 	const options =
 		places?.support === "ready"
 			? placeOptions({
 					...places,
-					maxMinutes: withinHost(chosenMinutes ?? PAID_MINUTES),
+					maxMinutes: withinHost(
+						Math.min(
+							chosenMinutes ?? PAID_MINUTES,
+							written?.limits?.maxMinutes ?? Number.POSITIVE_INFINITY,
+						),
+					),
+					gpuCount: written ? rentedGpus(written) : 1,
 				})
 			: [];
 	const selected = options.find(({ key }) => key === chosenPlace);
@@ -238,7 +254,7 @@ export function NewRunDialog({
 		const found = specProblem(spec);
 		setProblem(found);
 		if (found) return;
-		const written = runSpecSchema.parse(JSON.parse(spec));
+		if (!written) return;
 		const limit =
 			minutes === null
 				? null

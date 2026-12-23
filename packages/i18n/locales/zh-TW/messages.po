@@ -3429,6 +3429,9 @@ msgstr "Anvil 會保留一部分資料列來測量驗證損失。"
 msgid "Anvil keeps the key in the system keychain and does not show it again."
 msgstr "Anvil 將金鑰保存在系統鑰匙圈中，且不再顯示。"
 
+msgid "Anvil marks the run canceled. The training can still run on that machine."
+msgstr "Anvil 會將該執行標記為已取消。那台機器上的訓練可能仍在繼續。"
+
 msgid "Anvil reads Hugging Face Trainer logs, and lines such as \"step 10 loss 0.5\". For any other script, write one line for each step:"
 msgstr "Anvil 會讀取 Hugging Face Trainer 記錄以及類似 \"step 10 loss 0.5\" 的行。若是其他指令碼，請每一步寫入一行："
 
@@ -22340,6 +22343,9 @@ msgstr "開始新的聊天"
 msgid "Start a new workspace from {branch}"
 msgstr "從 {branch} 建立新工作區"
 
+msgid "Start a paid run?"
+msgstr "開始付費執行？"
+
 msgid "Start a session"
 msgstr "開始一個會話"
 
@@ -22620,6 +22626,12 @@ msgstr "編輯訊息前請先停止代理程式"
 
 msgid "Stop this team?"
 msgstr "停止此團隊？"
+
+msgid "Stop waiting"
+msgstr "停止等待"
+
+msgid "Stop waiting for this machine?"
+msgstr "停止等待這台機器？"
 
 msgid "Stop watching"
 msgstr "停止關注"
@@ -23717,6 +23729,9 @@ msgstr "模型拒絕繼續"
 
 msgid "The model gave an empty answer."
 msgstr "模型給出了空白回答。"
+
+msgid "The most it can cost includes {setup} minutes of setup, to start the machine and to copy the results back."
+msgstr "最高費用包含 {setup} 分鐘的準備時間，用於啟動機器並將結果複製回來。"
 
 msgid "The move service couldn't be reached."
 msgstr "無法連線到移動服務。"

@@ -3,6 +3,7 @@ import type { ReactNode } from "react";
 import { AnvilRunFailure } from "../../../../../../components/AnvilRunFailure";
 import { AnvilRunWait } from "../../../../../../components/AnvilRunWait";
 import type { RunWait } from "../../../../../../hooks/useRunWaits";
+import { isContactLost } from "../../../../../../utils/runPlace";
 import type { RunRecord } from "../../../../../types";
 
 /** Says why a run is not running or did not finish. */
@@ -35,7 +36,7 @@ export function RunStatusNote({
 				placeName={placeName ?? undefined}
 				action={waitAction}
 			/>
-		) : run.status === "canceling" ? (
+		) : run.status === "canceling" && !isContactLost(run) ? (
 			<Trans>
 				Saving a checkpoint, then stopping. This can take 30 seconds.
 			</Trans>

@@ -18,6 +18,7 @@ import { useAnvilPlaces } from "../../hooks/useAnvilPlaces";
 import { useGpuLabel } from "../../hooks/useGpuLabel";
 import { usePlaceName } from "../../hooks/usePlaceName";
 import { useTrainingCompute } from "../../hooks/useTrainingCompute";
+import { paidTimeLimit } from "../../utils/paidRun";
 import { AnvilRunCard } from "../AnvilRunCard";
 import { PaidRunProposal } from "./components/PaidRunProposal";
 
@@ -85,10 +86,7 @@ export function AnvilRunProposalCard({
 				projectName={projectName}
 				placeName={name ?? ""}
 				usdPerHour={plan.usdPerHour ?? null}
-				maxMinutes={
-					hostMinutes &&
-					Math.min(plan.spec.limits?.maxMinutes ?? hostMinutes, hostMinutes)
-				}
+				maxMinutes={hostMinutes && paidTimeLimit(plan.spec, hostMinutes)}
 				command={[plan.spec.command, ...plan.spec.args].join(" ")}
 				costs={places.costs}
 				isResolving={resolve.isPending}

@@ -41,7 +41,7 @@ type Story = StoryObj<typeof meta>;
 export const Asks: Story = {
 	play: async ({ args, canvas }) => {
 		await userEvent.click(
-			canvas.getByRole("button", { name: "Approve, up to $1.38" }),
+			canvas.getByRole("button", { name: "Approve, up to $1.61" }),
 		);
 		await expect(args.onApprove).toHaveBeenCalled();
 	},
@@ -51,7 +51,7 @@ export const OverTheRunLimit: Story = {
 	args: { placeName: "Runpod, H100", usdPerHour: 2.99 },
 	play: async ({ args, canvas }) => {
 		await expect(
-			canvas.getByRole("button", { name: "Approve, up to $5.98" }),
+			canvas.getByRole("button", { name: "Approve, up to $6.98" }),
 		).toBeDisabled();
 		await userEvent.click(canvas.getByRole("button", { name: "Decline" }));
 		await expect(args.onDecline).toHaveBeenCalled();

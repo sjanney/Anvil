@@ -196,6 +196,25 @@ export const LostContact: Story = {
 	},
 };
 
+export const LostWhileCanceling: Story = {
+	args: {
+		run: {
+			...RUNNING_RECORD,
+			status: "canceling",
+			place: { kind: "ssh", machineId: "0b8f6a52-1f0d-4d3c-9a57-6b0a2f0e8c11" },
+			contactLostAt: Date.UTC(2026, 11, 22, 11, 46),
+		},
+		placeName: "old-server",
+		onGiveUp: fn(),
+	},
+	play: async ({ args, canvas }) => {
+		await userEvent.click(
+			await canvas.findByRole("button", { name: "Stop waiting" }),
+		);
+		await expect(args.onGiveUp).toHaveBeenCalled();
+	},
+};
+
 export const RentedGpu: Story = {
 	args: {
 		run: {
