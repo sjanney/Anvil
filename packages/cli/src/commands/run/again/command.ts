@@ -39,6 +39,8 @@ export default command({
 			seed,
 			name,
 			exact,
+			// A paid run needs a proposal that a person approves.
+			freeOnly: true,
 			...runLinks(options),
 		});
 		return { data };

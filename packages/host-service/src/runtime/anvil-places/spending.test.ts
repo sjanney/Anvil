@@ -44,9 +44,7 @@ function setup() {
 	const sqlite = new Database(":memory:");
 	const db = drizzle(sqlite, { schema });
 	runMigrations(db, resolve(import.meta.dir, "../../../drizzle"));
-	db.insert(schema.projects)
-		.values({ id: "project", repoPath: project })
-		.run();
+	db.insert(schema.projects).values({ id: "project", repoPath: project }).run();
 	const { cloud, provider } = fakeCloud();
 	const runs = new AnvilRuns(
 		db as unknown as HostDb,

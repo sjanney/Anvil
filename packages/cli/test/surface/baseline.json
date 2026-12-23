@@ -3557,6 +3557,12 @@
 					"required": false
 				},
 				{
+					"name": "machine",
+					"aliases": [],
+					"type": "string",
+					"required": false
+				},
+				{
 					"name": "model",
 					"aliases": [],
 					"type": "string",
@@ -3646,6 +3652,12 @@
 				},
 				{
 					"name": "hypothesis",
+					"aliases": [],
+					"type": "string",
+					"required": false
+				},
+				{
+					"name": "machine",
 					"aliases": [],
 					"type": "string",
 					"required": false
@@ -3808,6 +3820,25 @@
 				}
 			]
 		},
+		"run places": {
+			"runnable": true,
+			"sandbox": false,
+			"options": [
+				{
+					"name": "data-dir",
+					"aliases": [],
+					"type": "string",
+					"required": false
+				},
+				{
+					"name": "ssh",
+					"aliases": [],
+					"type": "string",
+					"required": false
+				}
+			],
+			"args": []
+		},
 		"run propose": {
 			"runnable": true,
 			"sandbox": false,
@@ -3825,7 +3856,19 @@
 					"required": false
 				},
 				{
+					"name": "gpu",
+					"aliases": [],
+					"type": "string",
+					"required": false
+				},
+				{
 					"name": "hypothesis",
+					"aliases": [],
+					"type": "string",
+					"required": false
+				},
+				{
+					"name": "machine",
 					"aliases": [],
 					"type": "string",
 					"required": false

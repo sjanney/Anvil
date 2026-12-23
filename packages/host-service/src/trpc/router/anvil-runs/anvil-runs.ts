@@ -85,9 +85,12 @@ function assertTarget(
 }
 
 /** A request with a terminal comes from the agent in it. */
-function startedBy({ terminalId }: { terminalId?: string }) {
-	return terminalId ? ("agent" as const) : ("user" as const);
+function startedBy({ terminalId }: { terminalId?: string }, freeOnly = false) {
+	return terminalId || freeOnly ? ("agent" as const) : ("user" as const);
 }
+
+/** Agent tools and CLI commands set it, so they can never spend money. */
+const freeOnly = z.boolean().optional();
 
 function withTimeLimit(spec: RunSpec, maxMinutes: number | undefined): RunSpec {
 	return maxMinutes
@@ -339,14 +342,15 @@ export const anvilRunsRouter = router({
 				name: runSpecSchema.shape.name.optional(),
 				exact: z.boolean().optional(),
 				place: runPlaceSchema.optional(),
+				freeOnly,
 			}),
 		)
 		.mutation(({ ctx, input }) => {
-			const { id, seed, name, exact, place, ...rest } = input;
+			const { id, seed, name, exact, place, freeOnly, ...rest } = input;
 			return ctx.anvilRuns.rerun(id, {
 				...links(rest, ctx.terminalAgentStore),
 				place,
-				startedBy: startedBy(rest),
+				startedBy: startedBy(rest, freeOnly),
 				seed,
 				name,
 				exact,
@@ -360,14 +364,16 @@ export const anvilRunsRouter = router({
 				name: runSpecSchema.shape.name.optional(),
 				maxMinutes: z.number().int().min(1).optional(),
 				place: runPlaceSchema.optional(),
+				freeOnly,
 			}),
 		)
 		.mutation(({ ctx, input }) => {
-			const { id, checkpoint, name, maxMinutes, place, ...rest } = input;
+			const { id, checkpoint, name, maxMinutes, place, freeOnly, ...rest } =
+				input;
 			return ctx.anvilRuns.resume(id, {
 				...links(rest, ctx.terminalAgentStore),
 				place,
-				startedBy: startedBy(rest),
+				startedBy: startedBy(rest, freeOnly),
 				checkpoint,
 				name,
 				maxMinutes,
