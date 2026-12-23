@@ -30,7 +30,7 @@ jobs:
     needs: build
     runs-on: ubuntu-latest
     timeout-minutes: 10
-    if: github.repository == 'sjanney/Anvil' # ANVIL && (startsWith(github.ref, 'refs/tags/desktop-v'))
+    if: github.repository == 'sjanney/Anvil' && (startsWith(github.ref, 'refs/tags/desktop-v')) # ANVIL
 
     steps:
       - name: Checkout code
