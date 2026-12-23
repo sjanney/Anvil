@@ -13,6 +13,8 @@ export async function emitAppFirstOpened(
 	userId: string,
 	source: string,
 ) {
+	// ANVIL: the local app never contacts Resend.
+	if (process.env.ANVIL_LOCAL === "1") return;
 	try {
 		if (Date.now() - user.createdAt.getTime() >= EVENT_WINDOW_MS) return;
 		const { error } = await resend.events.send({

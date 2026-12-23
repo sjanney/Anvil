@@ -19,7 +19,8 @@ env:
 jobs:
   e2e-mobile:
     name: E2E Mobile (Maestro on EAS)
-    if: github.event.label.name == 'e2e-mobile'
+    # ANVIL: Paradev only
+    if: github.repository == 'paradevai/paradev' && (github.event.label.name == 'e2e-mobile')
     runs-on: ubuntu-latest
     environment: preview
     timeout-minutes: 45

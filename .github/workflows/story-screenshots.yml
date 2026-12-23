@@ -9,7 +9,8 @@ on:
 jobs:
   update:
     name: Update story screenshots
-    if: github.event_name == 'workflow_dispatch' || github.event.label.name == 'update-screenshots'
+    # ANVIL: Paradev only
+    if: github.repository == 'paradevai/paradev' && (github.event_name == 'workflow_dispatch' || github.event.label.name == 'update-screenshots')
     concurrency:
       group: story-screenshots-${{ github.head_ref || github.ref_name }}${{ github.event_name == 'pull_request' && github.event.label.name != 'update-screenshots' && format('-{0}', github.run_id) || '' }}
       cancel-in-progress: false

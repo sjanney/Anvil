@@ -1,7 +1,22 @@
 # Anvil codebase map
 
-What Anvil inherits from Paradev, and where each part lives. Written in Phase 0
-against upstream commit `c3b4bcedc`.
+Where Anvil's own code lives, and what it inherits from Paradev.
+
+## Anvil's own code
+
+| Part | Location |
+|---|---|
+| Run specs, recipes, limits, experiment and team rules | `packages/anvil-core` |
+| Queue, processes, metrics, checkpoints, evals, Hugging Face | `packages/host-service/src/runtime/anvil-runs` |
+| SSH machines, rented GPUs and costs | `packages/host-service/src/runtime/anvil-places` |
+| Agent teams | `packages/host-service/src/runtime/anvil-teams` |
+| Runs, Models, Test, Compute and Teams pages | `apps/desktop/src/renderer/routes/_authenticated/_dashboard/training` |
+| Demo mode | `apps/desktop/src/renderer/lib/anvil-demo` |
+| `anvil run`, `anvil team` and the MCP server | `packages/cli/src/commands/run`, `packages/cli/src/commands/team` |
+| Local API, database and account (`bun run dev:anvil`) | `apps/anvil-local` |
+| Skills that agents read | `plugins/paradev/skills/anvil-*` |
+
+The rest of this page describes what comes from Paradev.
 
 ## Shape of the system
 
@@ -17,8 +32,9 @@ Supporting services: `apps/relay` (tunnels clients to host services that are
 not on this machine), `apps/realtime` (page storage, live updates),
 `apps/web` (web app, sign-in pages), `apps/mobile` (Expo, iOS).
 
-The desktop needs a signed-in session against the cloud API. Local development
-runs that API against Docker Postgres (`.paradev/setup.local.sh`).
+The desktop needs a signed-in session against an API. In Anvil, `apps/anvil-local`
+serves it on this machine with an embedded database. Paradev's own development setup
+runs it against Docker Postgres (`.paradev/setup.local.sh`).
 
 ## Monorepo layout
 
@@ -65,28 +81,11 @@ runs that API against Docker Postgres (`.paradev/setup.local.sh`).
 - Desktop SQLite (`packages/local-db`): app UI state, browser history,
   downloads, legacy v1 rows.
 
-## Open-repo check: Pro features
+## Good to know
 
-Both features named "Pro" are fully in the open MIT repo:
-
-- **Remote hosts**: all code is present (`hosts add`, relay, tunnel,
-  registration). `packages/trpc/src/router/host/host.ts` reads the org plan.
-- **Automations**: all code is present. The create and resume procedures call
-  `planAllowsAutomations(plan)` (`packages/shared/src/billing.ts`) and refuse
-  with "Automations require the Pro plan." on a free org.
-
-The gate is a billing check, not missing code. The local dev seed marks the
-dev account "pro", so both work in development. For Anvil users this check
-must go (Anvil has no paid plans); see FORK_STRATEGY.md.
-
-## Things that bit us in Phase 0
-
-- `docker-compose.yml` pinned Postgres 17, but migration 0122 needs Postgres
-  18's named NOT NULL constraints. Fixed in `7555b103c`.
-- `drizzle-kit migrate` picks the Neon websocket driver unless the `pg`
-  package is installed. `setup.local.sh` worked here only after `pg` was in
-  `node_modules`. Not yet fixed in the repo.
-- Agent terminals set `ELECTRON_RUN_AS_NODE=1`; launch the dev app with
-  `env -u ELECTRON_RUN_AS_NODE bun run dev`.
-- Tests run inside a Paradev terminal inherit `SUPERSET_*`/`PARADEV_*`
-  variables and a few fail for that reason only. Unset them for a clean run.
+- Agent terminals set `ELECTRON_RUN_AS_NODE=1`. `bun run dev:anvil` clears it. For
+  Paradev's full stack, start with `env -u ELECTRON_RUN_AS_NODE bun run dev`.
+- Tests that run inside a Paradev or Anvil terminal inherit `SUPERSET_*` and
+  `PARADEV_*` variables, and a few fail for that reason only. Unset them first.
+- A second copy of the app changes the Cursor and Gemini hooks in your home folder to
+  its own. Start the copy with another `HOME`, or restart your main app after it.

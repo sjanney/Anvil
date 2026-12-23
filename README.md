@@ -1,130 +1,117 @@
 <div align="center">
 
-<a href="docs/anvil/training.md"><img width="100%" alt="Train your own AI model with Anvil: pick an open model and your data, watch the loss fall, and try the result. After 13 seconds of training, the model routes a support ticket to billing with high priority, while the model it came from cannot answer." src="docs/anvil/assets/readme/hero.gif" /></a>
+<img src="docs/anvil/assets/icon.svg" alt="" width="88" />
 
-### Anvil
+<h1>Anvil</h1>
 
-The open-source workspace for training open models with Claude Code, Codex, and any coding agent.
+**Train open models with Claude Code, Codex, and any coding agent.**<br />
+Open source. On your own machine.
 
-[**Get started**](#get-started) &nbsp;&bull;&nbsp; [Documentation](docs/anvil/training.md) &nbsp;&bull;&nbsp; [Contributing](CONTRIBUTING.md) &nbsp;&bull;&nbsp; [Issues](https://github.com/sjanney/Anvil/issues)
+[**Get started**](#get-started) &nbsp;&bull;&nbsp; [Training guide](docs/anvil/training.md) &nbsp;&bull;&nbsp; [Roadmap](#roadmap) &nbsp;&bull;&nbsp; [Contributing](CONTRIBUTING.md)
 
-[![GitHub stars](https://img.shields.io/github/stars/sjanney/Anvil?style=flat&logo=github)](https://github.com/sjanney/Anvil/stargazers)
-[![License](https://img.shields.io/badge/license-MIT-blue?style=flat)](LICENSE.md)
+[![GitHub stars](https://img.shields.io/github/stars/sjanney/Anvil?style=flat&logo=github&color=f26b2b&labelColor=171512)](https://github.com/sjanney/Anvil/stargazers)
+[![CI](https://img.shields.io/github/actions/workflow/status/sjanney/Anvil/anvil-ci.yml?branch=main&style=flat&label=CI&labelColor=171512)](https://github.com/sjanney/Anvil/actions/workflows/anvil-ci.yml)
+[![License: MIT](https://img.shields.io/badge/license-MIT-f26b2b?style=flat&labelColor=171512)](LICENSE.md)
+[![Platforms: macOS and Linux](https://img.shields.io/badge/platform-macOS%20%7C%20Linux-f26b2b?style=flat&labelColor=171512)](#get-started)
+
+<a href="docs/anvil/training.md"><picture><source media="(prefers-reduced-motion: reduce)" srcset="docs/anvil/assets/readme/hero.png" /><img src="docs/anvil/assets/readme/hero.avif" alt="Train your own AI model with Anvil: pick an open model and your data, watch the loss fall, and see whether the result is proven. After 16 seconds of training, the model sends a support ticket to billing with high priority, while the model it came from cannot answer." width="100%" /></picture></a>
+
+<sub>A real run on an M4 Pro. The waiting time is cut.</sub>
 
 </div>
 
 ## Why Anvil
 
-Anvil is the workspace for training open models. You say what you want to improve, and you or your agent does the runs.
+You say what you want to improve. You or your agent does the runs, and Anvil keeps the results honest.
 
 - **From idea to a tested model in one app.** Pick a model and data, train, then try the result next to the model it came from.
-- **Agents can do the work.** They launch runs, read the metrics, and repeat what worked, inside limits that you set.
+- **Agents do the work.** They start runs, read the metrics, and repeat what worked, inside limits that you set.
 - **Results you can trust.** Anvil records the code, data and packages of each run, and does not call a lucky seed a win.
 - **Your machine, your data.** Train on a Mac or your own NVIDIA GPUs. Runs and checkpoints stay on your disk.
 - **Bring your own script.** Anvil runs any command, and reads the logs of Hugging Face Trainer and ordinary training loops.
-- **Use the agents you already have.** Claude Code, Codex, OpenCode, Gemini and any other CLI agent, on your own plans and API keys.
 
 ## Get started
 
-There is no packaged download yet, so you run Anvil from source.
+You run Anvil from source for now. An installer is [on the way](https://github.com/sjanney/Anvil/issues/8).
 
-1. **Install the tools.** You need [Bun](https://bun.sh/) 1.4.3 or later, [Git](https://git-scm.com/), and Python 3.
-2. **Start the app.**
-   ```bash
-   git clone https://github.com/sjanney/Anvil.git
-   cd Anvil
-   bun install --frozen-lockfile
-   bun run dev:anvil
-   ```
-   It opens with a local account, and needs no sign-in, Docker or cloud service.
-3. **Train your first model.** Choose **Train a tiny model from scratch** and send the prompt. It needs only Python and takes a few seconds.
-4. **Fine-tune a real one.** Install the training packages, then open **Runs → New run**.
-   ```bash
-   python3 -m pip install mlx-lm datasets torch transformers    # Apple chips
-   python3 -m pip install torch transformers peft datasets      # NVIDIA GPU or processor
-   ```
-   Using a virtual environment? Select its Python in **Compute**.
-5. **Test it.** Click **Try it** or **Evaluate** on any checkpoint.
+**1. Install the tools.** You need [Bun](https://bun.sh/) 1.4.3 or later, [Git](https://git-scm.com/), Python 3, and a C++ compiler (on a Mac: `xcode-select --install`).
 
-The [training guide](docs/anvil/training.md) has the details. Anvil keeps its data in `~/.anvil/local`.
+**2. Start the app.** It opens with a local account, and needs no sign-in, Docker or cloud service.
+
+```bash
+git clone --depth 1 https://github.com/sjanney/Anvil.git
+cd Anvil
+bun install --frozen-lockfile
+bun run dev:anvil
+```
+
+**3. Train your first model.** Choose **Train a tiny model from scratch** and send the prompt. It needs only Python and takes a few seconds.
+
+**4. Fine-tune a real one.** Install the training packages (up to 5 GB), then open **Runs** and choose **+ → New run**.
+
+```bash
+python3 -m pip install mlx-lm datasets torch transformers    # Apple chips
+python3 -m pip install torch transformers peft datasets      # NVIDIA GPU or processor
+```
+
+Using a virtual environment? Select its Python in **Compute → Limits**. The [training guide](docs/anvil/training.md) has the rest.
+
+> [!TIP]
+> Just looking? Turn on **Demo mode** in **Settings → General** to fill every page with sample data.
 
 ## Features
 
+### Know when a result is real
+
+Set a goal, a metric, and a budget of runs and minutes. Anvil groups the runs that differ only by seed, and calls a setup better only when every seed agrees. If a win can be luck, it says so. [Docs →](docs/anvil/training.md#experiments)
+
+<a href="docs/anvil/training.md#experiments"><picture><source media="(prefers-reduced-motion: reduce)" srcset="docs/anvil/assets/readme/experiment.png" /><img src="docs/anvil/assets/readme/experiment.avif" alt="An experiment with three adapter sizes and two seeds each. Anvil says that rank 16 is better than the baseline with every seed, and shows the curves, each seed and the budget that is left." width="100%" /></picture></a>
+
+### Let an agent run the training
+
+Ask Claude Code or Codex in a chat. It starts runs, reads their logs and metrics, and tells you what to try next. Anvil messages the agent when a run ends, so work goes on while you are away. Prefer to look first? Ask it to propose the run, and nothing starts until you approve it. [Docs →](docs/anvil/training.md#let-an-agent-run-it)
+
+<a href="docs/anvil/training.md#let-an-agent-run-it"><picture><source media="(prefers-reduced-motion: reduce)" srcset="docs/anvil/assets/readme/agent-chat.png" /><img src="docs/anvil/assets/readme/agent-chat.avif" alt="A chat with an agent. Its reply holds live cards of an eval and a training run, and it answers how to benchmark the model." width="100%" /></picture></a>
+
+### See all your compute in one place
+
+Your GPUs, memory, disk and queue are on one page. Add another machine over SSH, or rent a GPU from Runpod with a limit for each run and each month. Paid runs are off until you set those limits, and an agent can only propose one. SSH and Runpod are new, so [start small](docs/anvil/training.md#other-machines). [Docs →](docs/anvil/training.md#other-machines)
+
+<a href="docs/anvil/training.md#other-machines"><picture><source media="(prefers-reduced-motion: reduce)" srcset="docs/anvil/assets/readme/compute.png" /><img src="docs/anvil/assets/readme/compute.avif" alt="The Compute page: two GPUs with their usage, a timeline of who used what, a machine over SSH, Runpod prices, and the costs of the month." width="100%" /></picture></a>
+
+### More in the app
+
 <table>
 <tr>
-<td width="50%" valign="middle">
+<td width="42%" valign="middle">
 
 ### Fine-tune with LoRA
 
-Pick an open model and a dataset, check the settings, and start. Anvil holds back part of your data and measures the model before and after, so you can see what the training changed. It uses MLX on Apple chips, and PEFT on NVIDIA GPUs or the processor.
+Pick an open model and a dataset, and start. Anvil holds back part of your data and measures the model before and after. It uses MLX on Apple chips, and PEFT on NVIDIA GPUs or the processor.
 
 [Docs →](docs/anvil/training.md#fine-tune-a-model)
 
 </td>
-<td width="50%">
-<a href="docs/anvil/training.md#fine-tune-a-model"><img src="docs/anvil/assets/readme/fine-tune.gif" alt="A LoRA fine-tune of SmolLM2-135M starts from a dialog, its loss falls live, and the new checkpoint answers a support ticket next to its base model" width="100%" /></a>
+<td width="58%">
+<picture><source media="(prefers-reduced-motion: reduce)" srcset="docs/anvil/assets/readme/fine-tune.png" /><img src="docs/anvil/assets/readme/fine-tune.avif" alt="A LoRA fine-tune of SmolLM2-135M starts from a dialog, and its loss falls live" width="100%" /></picture>
 </td>
 </tr>
 <tr>
-<td width="50%" valign="middle">
-
-### Agents that run training
-
-Ask Claude Code or Codex in a chat. It can start runs, read their logs and metrics, and tell you what to try next. Anvil messages the agent when a run ends. Prefer to look first? Ask it to propose the run, and nothing starts until you approve it.
-
-For a large job, an agent can lead a [team](docs/anvil/training.md#agent-teams): each worker gets its own workspace, and you follow all of them in **Teams**.
-
-[Docs →](docs/anvil/training.md#let-an-agent-run-it)
-
-</td>
-<td width="50%">
-<a href="docs/anvil/training.md#let-an-agent-run-it"><img src="docs/anvil/assets/readme/agent-chat.gif" alt="Asking an agent how to benchmark a model; it reads two training runs and answers" width="100%" /></a>
-</td>
-</tr>
-<tr>
-<td width="50%" valign="middle">
-
-### Live runs
-
-Follow every run while it trains: loss curves, results, checkpoints and logs. Anvil stops a run that diverges, hangs or fills your disk, and says why. Cancel a run and it can save a checkpoint first, then resume it later.
-
-[Docs →](docs/anvil/training.md#limits)
-
-</td>
-<td width="50%">
-<a href="docs/anvil/training.md#limits"><img src="docs/anvil/assets/readme/home.png" alt="Anvil's Home page with a failed run to fix, a model that is training with its loss curve, a queued run, and the latest results" width="100%" /></a>
-</td>
-</tr>
-<tr>
-<td width="50%" valign="middle">
-
-### Experiments with a budget
-
-Set a goal, a metric, and a limit on runs and minutes. Anvil groups runs that differ only by seed, and calls a setup better only when every seed agrees.
-
-[Docs →](docs/anvil/training.md#experiments)
-
-</td>
-<td width="50%">
-<a href="docs/anvil/training.md#experiments"><img src="docs/anvil/assets/readme/experiment.png" alt="An experiment that compares three LoRA ranks with two seeds each and names the best one" width="100%" /></a>
-</td>
-</tr>
-<tr>
-<td width="50%" valign="middle">
+<td width="42%" valign="middle">
 
 ### Compare runs
 
-Put the curves, results and settings of several runs side by side, with only the settings that changed. Anvil tells you when the difference is too close to call.
+Select runs to put their curves, results and settings side by side. You see only the settings that changed.
 
 [Docs →](docs/anvil/training.md#compare-runs)
 
 </td>
-<td width="50%">
-<a href="docs/anvil/training.md#compare-runs"><img src="docs/anvil/assets/readme/compare.png" alt="Two LoRA runs compared, with overlaid loss curves and a note to repeat them with more seeds" width="100%" /></a>
+<td width="58%">
+<picture><source media="(prefers-reduced-motion: reduce)" srcset="docs/anvil/assets/readme/compare.png" /><img src="docs/anvil/assets/readme/compare.avif" alt="Three runs are selected and compared, with their loss curves, results and the one setting that changed" width="100%" /></picture>
 </td>
 </tr>
 <tr>
-<td width="50%" valign="middle">
+<td width="42%" valign="middle">
 
 ### Playground and evals
 
@@ -133,56 +120,57 @@ Ask your checkpoint and its base model the same question. Then score both on up 
 [Docs →](docs/anvil/training.md#test-a-model)
 
 </td>
-<td width="50%">
-<a href="docs/anvil/training.md#test-a-model"><img src="docs/anvil/assets/readme/playground.gif" alt="A fine-tuned model answers a support ticket in the trained format, next to its base model" width="100%" /></a>
+<td width="58%">
+<picture><source media="(prefers-reduced-motion: reduce)" srcset="docs/anvil/assets/readme/playground.png" /><img src="docs/anvil/assets/readme/playground.avif" alt="A fine-tuned model answers a support ticket in the trained format, next to its base model" width="100%" /></picture>
 </td>
 </tr>
 <tr>
-<td width="50%" valign="middle">
+<td width="42%" valign="middle">
 
 ### Models and datasets
 
-Browse Hugging Face from the app. Filter to models that fit your machine, preview a dataset before you use it, and see what the models on your disk take up.
+Browse Hugging Face and see what fits your machine: whether you can run a model, fine-tune it, or train every weight.
 
 [Docs →](docs/anvil/training.md#models-and-datasets)
 
 </td>
-<td width="50%">
-<a href="docs/anvil/training.md#models-and-datasets"><img src="docs/anvil/assets/readme/models.png" alt="The Models page with providers and a list of open models that fit this machine" width="100%" /></a>
+<td width="58%">
+<picture><source media="(prefers-reduced-motion: reduce)" srcset="docs/anvil/assets/readme/models.png" /><img src="docs/anvil/assets/readme/models.avif" alt="The Models page shows how much memory each open model needs on this machine" width="100%" /></picture>
 </td>
 </tr>
 <tr>
-<td width="50%" valign="middle">
+<td width="42%" valign="middle">
 
-### Your own compute
+### Agent teams
 
-See your GPUs, memory, disk and queue in one place. GPU runs start side by side when their GPUs are free. Reach another machine over SSH.
+For a large job, one agent leads and gives tasks to others. Each worker gets its own workspace and branch, and you follow all of them.
 
-[Docs →](docs/anvil/training.md#other-machines)
+[Docs →](docs/anvil/training.md#agent-teams)
 
 </td>
-<td width="50%">
-<a href="docs/anvil/training.md#other-machines"><img src="docs/anvil/assets/readme/compute.png" alt="The Compute page with two GPUs, the run queue, training settings and storage" width="100%" /></a>
+<td width="58%">
+<img src="docs/anvil/assets/readme/teams.png" alt="A team with four tasks: one is done, one is in work, one is blocked and one waits" width="100%" />
 </td>
 </tr>
 <tr>
-<td width="50%" valign="middle">
+<td width="42%" valign="middle">
 
-### CLI and MCP server
+### Runs that look after themselves
 
-Do the same from a shell, or give any agent the training tools over MCP. The `anvil` command is ready in the app's terminals.
+Anvil stops a run that diverges, hangs or fills your disk, and says why. Cancel a run and it can save a checkpoint first, then resume it later. Repeat a run with its exact code.
 
-[Docs →](docs/anvil/training.md#from-the-command-line)
+[Docs →](docs/anvil/training.md#limits)
 
 </td>
-<td width="50%">
+<td width="58%">
 
 ```bash
-anvil run starter
+# The same from a shell, or over MCP
 anvil run fine-tune --model MODEL --dataset data.jsonl
 anvil run list
 anvil run logs RUN_ID
 anvil run again RUN_ID --seed 2
+anvil run resume RUN_ID
 anvil run compare RUN_ID RUN_ID
 anvil run mcp
 ```
@@ -191,7 +179,7 @@ anvil run mcp
 </tr>
 </table>
 
-The videos of fine-tuning and the Playground, and the experiment, show real runs of a small model (SmolLM2-135M) on an M4 Pro. The videos are sped up. The others use the demo data that comes with the app. To see it, turn on **Demo mode** in **Settings → General**.
+<sub>The videos of training, experiments, comparison, models and the Playground show the real app with real runs of SmolLM2-135M on an M4 Pro. The chat, Compute and Teams pictures use the demo data that comes with the app.</sub>
 
 Anvil also has what Paradev offers on your own machine: a Git worktree for each task, agents in parallel as a chat or in a terminal, a diff viewer, an in-app browser, themes, and 18 languages.
 
@@ -201,9 +189,7 @@ Use the agent plans and API keys you already have. These agents are built in, an
 
 <img height="16" valign="middle" alt="" src="packages/ui/src/assets/icons/preset-icons/amp.svg" />&nbsp;[Amp Code](https://ampcode.com/) &nbsp;·&nbsp; <img height="16" valign="middle" alt="" src="packages/ui/src/assets/icons/preset-icons/antigravity.svg" />&nbsp;[Antigravity CLI](https://antigravity.google/) &nbsp;·&nbsp; <img height="16" valign="middle" alt="" src="packages/ui/src/assets/icons/preset-icons/claude.svg" />&nbsp;[Claude Code](https://github.com/anthropics/claude-code) &nbsp;·&nbsp; <picture><source media="(prefers-color-scheme: dark)" srcset="packages/ui/src/assets/icons/preset-icons/codex-white.svg" /><img height="16" valign="middle" alt="" src="packages/ui/src/assets/icons/preset-icons/codex.svg" /></picture>&nbsp;[OpenAI Codex CLI](https://github.com/openai/codex) &nbsp;·&nbsp; <img height="16" valign="middle" alt="" src="packages/ui/src/assets/icons/preset-icons/cursor.svg" />&nbsp;[Cursor Agent](https://docs.cursor.com/agent) &nbsp;·&nbsp; <picture><source media="(prefers-color-scheme: dark)" srcset="packages/ui/src/assets/icons/preset-icons/droid-white.svg" /><img height="16" valign="middle" alt="" src="packages/ui/src/assets/icons/preset-icons/droid.svg" /></picture>&nbsp;[Droid](https://www.factory.ai/) &nbsp;·&nbsp; <picture><source media="(prefers-color-scheme: dark)" srcset="packages/ui/src/assets/icons/preset-icons/fx-white.svg" /><img height="16" valign="middle" alt="" src="packages/ui/src/assets/icons/preset-icons/fx.svg" /></picture>&nbsp;[fx](https://fx.sh/) &nbsp;·&nbsp; <img height="16" valign="middle" alt="" src="packages/ui/src/assets/icons/preset-icons/gemini.svg" />&nbsp;[Gemini CLI](https://github.com/google-gemini/gemini-cli) &nbsp;·&nbsp; <picture><source media="(prefers-color-scheme: dark)" srcset="packages/ui/src/assets/icons/preset-icons/copilot-white.svg" /><img height="16" valign="middle" alt="" src="packages/ui/src/assets/icons/preset-icons/copilot.svg" /></picture>&nbsp;[GitHub Copilot](https://github.com/features/copilot) &nbsp;·&nbsp; <picture><source media="(prefers-color-scheme: dark)" srcset="packages/ui/src/assets/icons/preset-icons/grok-white.svg" /><img height="16" valign="middle" alt="" src="packages/ui/src/assets/icons/preset-icons/grok.svg" /></picture>&nbsp;[Grok](https://x.ai/) &nbsp;·&nbsp; <picture><source media="(prefers-color-scheme: dark)" srcset="packages/ui/src/assets/icons/preset-icons/hermes-white.svg" /><img height="16" valign="middle" alt="" src="packages/ui/src/assets/icons/preset-icons/hermes.svg" /></picture>&nbsp;[Hermes](https://github.com/NousResearch/hermes-agent) &nbsp;·&nbsp; <picture><source media="(prefers-color-scheme: dark)" srcset="packages/ui/src/assets/icons/preset-icons/muse-white.svg" /><img height="16" valign="middle" alt="" src="packages/ui/src/assets/icons/preset-icons/muse.svg" /></picture>&nbsp;[Muse Code](https://developer.meta.com/ai/products/muse-code/) &nbsp;·&nbsp; <picture><source media="(prefers-color-scheme: dark)" srcset="packages/ui/src/assets/icons/preset-icons/devin-white.svg" /><img height="16" valign="middle" alt="" src="packages/ui/src/assets/icons/preset-icons/devin.svg" /></picture>&nbsp;[Devin](https://devin.ai/cli) &nbsp;·&nbsp; <picture><source media="(prefers-color-scheme: dark)" srcset="packages/ui/src/assets/icons/preset-icons/kimi-white.svg" /><img height="16" valign="middle" alt="" src="packages/ui/src/assets/icons/preset-icons/kimi.svg" /></picture>&nbsp;[Kimi Code](https://www.kimi.com/) &nbsp;·&nbsp; <img height="16" valign="middle" alt="" src="packages/ui/src/assets/icons/preset-icons/kiro.svg" />&nbsp;[Kiro](https://kiro.dev/cli/) &nbsp;·&nbsp; <picture><source media="(prefers-color-scheme: dark)" srcset="packages/ui/src/assets/icons/preset-icons/mastracode-white.svg" /><img height="16" valign="middle" alt="" src="packages/ui/src/assets/icons/preset-icons/mastracode.svg" /></picture>&nbsp;[Mastra Code](https://mastra.ai/) &nbsp;·&nbsp; <img height="16" valign="middle" alt="" src="packages/ui/src/assets/icons/preset-icons/vibe.svg" />&nbsp;[Mistral Vibe](https://mistral.ai/) &nbsp;·&nbsp; <picture><source media="(prefers-color-scheme: dark)" srcset="packages/ui/src/assets/icons/preset-icons/pi-white.svg" /><img height="16" valign="middle" alt="" src="packages/ui/src/assets/icons/preset-icons/pi.svg" /></picture>&nbsp;[Oh My Pi](https://github.com/can1357/oh-my-pi) &nbsp;·&nbsp; <picture><source media="(prefers-color-scheme: dark)" srcset="packages/ui/src/assets/icons/preset-icons/opencode-white.svg" /><img height="16" valign="middle" alt="" src="packages/ui/src/assets/icons/preset-icons/opencode.svg" /></picture>&nbsp;[OpenCode](https://github.com/opencode-ai/opencode) &nbsp;·&nbsp; <picture><source media="(prefers-color-scheme: dark)" srcset="packages/ui/src/assets/icons/preset-icons/pi-white.svg" /><img height="16" valign="middle" alt="" src="packages/ui/src/assets/icons/preset-icons/pi.svg" /></picture>&nbsp;[Pi](https://github.com/badlogic/pi-mono/tree/main/packages/coding-agent) &nbsp;·&nbsp; <picture><source media="(prefers-color-scheme: dark)" srcset="packages/ui/src/assets/icons/preset-icons/polygraph-white.svg" /><img height="16" valign="middle" alt="" src="packages/ui/src/assets/icons/preset-icons/polygraph.svg" /></picture>&nbsp;[Polygraph](https://trypolygraph.com/)
 
-<details>
-<summary><strong>FAQ</strong></summary>
-<br />
+## FAQ
 
 <details>
 <summary>What is Anvil?</summary>
@@ -257,7 +243,7 @@ Yes. Anvil runs any command from your project and reads `metrics.json`, `metrics
 <summary>Does an agent need my approval to start training?</summary>
 <br />
 
-No, an agent starts a run directly when you ask for one. If you want to check it first, ask the agent to propose the run. Limits on time, disk space and queued runs apply to every run.
+No, an agent starts a run directly when you ask for one. If you want to check it first, ask the agent to propose the run. Limits on time, disk space and queued runs apply to every run. A run that costs money always needs your approval.
 
 </details>
 
@@ -265,7 +251,7 @@ No, an agent starts a run directly when you ask for one. If you want to check it
 <summary>What happens to a run when I quit?</summary>
 <br />
 
-Training stops, and Anvil warns you before you quit. The script gets 30 seconds to save a checkpoint, and you can resume the run from it later.
+A run on this machine stops, and Anvil warns you before you quit. The script gets 30 seconds to save a checkpoint, and you can resume the run from it later. A run on an SSH machine or a rented GPU goes on without the app.
 
 </details>
 
@@ -281,11 +267,28 @@ Anvil saves the code of a Git project at launch, with uncommitted changes, and r
 <summary>Does Anvil send my data anywhere?</summary>
 <br />
 
-Training, evals and the Playground run on your machine. Anvil contacts Hugging Face when you search or download, and your coding agent sends what it reads to its own provider.
+Not your training data, and there are no analytics or crash reports when you start it with `bun run dev:anvil`. These connections are part of what the app does:
+
+- **Hugging Face**, when you search for or download a model or dataset.
+- **Your coding agent** sends what it reads to its own provider.
+- **GitHub**, for the pull requests of your projects, if you use the `gh` command.
+- **Your SSH machines and Runpod**, only if you add them. A run there gets a copy of the code and data that it needs.
+
+To make this better, see [issue #13](https://github.com/sjanney/Anvil/issues/13).
 
 </details>
 
-</details>
+## Roadmap
+
+Anvil is young and changes quickly. The plan is public, in three milestones:
+
+| Milestone | What it brings |
+|:--|:--|
+| [Trust](https://github.com/sjanney/Anvil/milestone/1) | Correct, repeatable training, safe checkpoints, and fair verdicts |
+| [Daily use](https://github.com/sjanney/Anvil/milestone/2) | An easy first run, work that survives the night, and better charts |
+| [Big features](https://github.com/sjanney/Anvil/milestone/3) | Overnight research, preference training, and export to Ollama and LM Studio |
+
+[Tell us what you need](https://github.com/sjanney/Anvil/issues/new/choose) if it is not there.
 
 ## Contributing
 
@@ -297,7 +300,7 @@ Bug reports, ideas and pull requests are welcome. Start the app with `bun run de
 
 ## Community
 
-- **[Star this repo](https://github.com/sjanney/Anvil)** to follow along
+- **[Star this repo](https://github.com/sjanney/Anvil)** if Anvil is useful to you. It helps others find it
 - **[GitHub Issues](https://github.com/sjanney/Anvil/issues)**: report bugs, request features, and ask questions
 - **[Security policy](SECURITY.md)**: report a vulnerability privately
 
