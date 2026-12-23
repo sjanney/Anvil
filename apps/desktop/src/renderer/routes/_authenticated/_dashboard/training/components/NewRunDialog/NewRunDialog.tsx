@@ -280,7 +280,11 @@ export function NewRunDialog({
 				onOpenChange(next);
 			}}
 		>
-			<DialogContent className="max-h-[90vh] overflow-y-auto rounded-2xl sm:max-w-2xl">
+			<DialogContent
+				className="max-h-[90vh] overflow-y-auto rounded-2xl sm:max-w-2xl"
+				// The menu that opens this dialog takes the focus back while it closes.
+				onFocusOutside={(event) => event.preventDefault()}
+			>
 				<form onSubmit={submit} className="flex flex-col gap-5">
 					<DialogHeader>
 						<DialogTitle>

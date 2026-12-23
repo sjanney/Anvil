@@ -24,6 +24,24 @@ type Story = StoryObj<typeof meta>;
 
 export const Empty: Story = {};
 
+export const StaysOpenWhenFocusLeaves: Story = {
+	render: (args) => (
+		<>
+			<button type="button">Outside</button>
+			<NewRunDialog {...args} />
+		</>
+	),
+	play: async ({ args }) => {
+		const body = within(document.body);
+		const dialog = await body.findByRole("dialog");
+		await waitFor(() => expect(dialog).toContainElement(focused()));
+		body.getByText("Outside").focus();
+		await expect(args.onOpenChange).not.toHaveBeenCalled();
+	},
+};
+
+const focused = () => document.activeElement as HTMLElement | null;
+
 export const NoProjects: Story = {
 	args: { projects: [] },
 	play: async ({ args }) => {
