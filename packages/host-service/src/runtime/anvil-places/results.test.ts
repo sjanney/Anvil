@@ -62,6 +62,7 @@ test("an unknown host key asks the person, and Anvil never accepts it", async ()
 		const args = await Bun.file(`${command}.args`).text();
 		expect(args).toContain("StrictHostKeyChecking=yes");
 		expect(args).toContain("BatchMode=yes");
+		expect(args).toContain("ForwardAgent=no");
 		expect(args).toContain("-- me@box sh -c");
 	} finally {
 		await rm(root, { recursive: true, force: true });

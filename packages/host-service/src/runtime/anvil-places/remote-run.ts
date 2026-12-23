@@ -14,7 +14,7 @@ import type { RunEnvironment } from "@anvil/core";
 import { z } from "zod";
 import type { RemoteRunProcess } from "../anvil-runs/run-process";
 import { agentScript } from "./agent-script";
-import { fetchResults, RefusedError } from "./results";
+import { fetchResults, NoRoomError, RefusedError } from "./results";
 import { quote, type Shell, UnreachableError } from "./shell";
 
 const LOG = "output.log";
@@ -137,6 +137,7 @@ export class RemoteRun extends EventEmitter implements RemoteRunProcess {
 	private activity = "";
 	private metrics = "";
 	private pending = false;
+	private toldNoRoom = false;
 	private wake: (() => void) | undefined;
 
 	constructor(
@@ -207,6 +208,13 @@ export class RemoteRun extends EventEmitter implements RemoteRunProcess {
 				if (!this.pending) await this.wait(this.options.timing.pollMs);
 			} catch (error) {
 				if (this.done) return;
+				if (error instanceof NoRoomError) {
+					if (this.stopping) return await this.fail(error.message);
+					if (!this.toldNoRoom) this.note(error.message);
+					this.toldNoRoom = true;
+					await this.wait(this.options.timing.maxBackoffMs);
+					continue;
+				}
 				this.link = undefined;
 				const message = error instanceof Error ? error.message : String(error);
 				if (error instanceof RefusedError) return await this.fail(message);

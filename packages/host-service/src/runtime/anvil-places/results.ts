@@ -15,6 +15,9 @@ const FREE_DISK_RESERVE = 1024 ** 3;
 /** The machine returned something that Anvil does not accept. */
 export class RefusedError extends Error {}
 
+/** The results stay on the machine until this computer has room for them. */
+export class NoRoomError extends Error {}
+
 const listSchema = z
 	.array(
 		z.object({
@@ -110,13 +113,14 @@ export async function fetchResults({
 		);
 	if (files.length === 0) return 0;
 	const bytes = files.reduce((sum, { size }) => sum + size, 0);
-	const room = Math.min(
-		MAX_BYTES,
-		freeBytes === null ? MAX_BYTES : freeBytes - FREE_DISK_RESERVE,
-	);
-	if (bytes > room)
+	const size = `${(bytes / 1024 ** 3).toFixed(1)} GiB`;
+	if (bytes > MAX_BYTES)
 		throw new RefusedError(
-			`The results need ${Math.ceil(bytes / 1024 ** 3)} GiB, more than this computer has room for.`,
+			`The results have ${size}, more than Anvil copies from a machine.`,
+		);
+	if (freeBytes !== null && bytes > freeBytes - FREE_DISK_RESERVE)
+		throw new NoRoomError(
+			`The results need ${size}, more than this computer has room for. Free some space and Anvil copies them. Cancel the run to give them up.`,
 		);
 
 	const staging = join(outputDir, "remote", "pull");

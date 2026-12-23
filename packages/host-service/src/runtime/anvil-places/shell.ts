@@ -93,6 +93,10 @@ export function sshShell(
 		...[
 			"BatchMode=yes",
 			"StrictHostKeyChecking=yes",
+			// The other machine must not use the keys of this computer.
+			"ForwardAgent=no",
+			"ForwardX11=no",
+			"ClearAllForwardings=yes",
 			"ConnectTimeout=10",
 			"ServerAliveInterval=15",
 			"ServerAliveCountMax=3",

@@ -57,6 +57,7 @@ async function setup() {
 	runMigrations(db, resolve(import.meta.dir, "../../../drizzle"));
 	db.insert(schema.projects).values({ id: "project", repoPath: project }).run();
 	const hosts: AnvilRuns[] = [];
+	const disk = { free: null as number | null };
 	const open = () => {
 		const runs = new AnvilRuns(
 			db as unknown as HostDb,
@@ -64,7 +65,7 @@ async function setup() {
 			undefined,
 			undefined,
 			{
-				freeDiskBytes: () => null,
+				freeDiskBytes: () => disk.free,
 				watchdogMs: 20,
 				places: {
 					ssh: { command: machine.command },
@@ -110,7 +111,7 @@ async function setup() {
 		});
 	const go = () => writeFileSync(join(machine.home, "go"), "");
 	const output = (id: string, name: string) => join(root, id, name);
-	return { machine, open, runs, launch, go, output, machineId };
+	return { machine, open, runs, launch, go, output, machineId, disk };
 }
 
 test("a run survives a host restart and brings its results back", async () => {
@@ -145,6 +146,22 @@ test("a run survives a host restart and brings its results back", async () => {
 		{ metrics: { loss: 0.25 } },
 	]);
 	expect(existsSync(join(machine.home, ".anvil/remote-runs", id))).toBe(true);
+});
+
+test("results wait on the machine until this computer has room", async () => {
+	const { runs, launch, go, output, disk } = await setup();
+	runs.setLimits({ minFreeDiskGiB: 0 });
+	const id = (await launch())?.id ?? "";
+	await waitFor(() => runs.find(id)?.logTail.includes("started"));
+	disk.free = 1024;
+	go();
+	await waitFor(() => runs.find(id)?.logTail.includes("Free some space"));
+	expect(runs.find(id)?.status).toBe("running");
+	disk.free = null;
+	await waitFor(() => runs.find(id)?.status === "succeeded");
+	expect(readFileSync(output(id, "checkpoints/last.txt"), "utf8")).toBe(
+		"saved",
+	);
 });
 
 test("lost contact is not a failure, and a cancel still saves", async () => {
