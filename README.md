@@ -1,13 +1,6 @@
 <div align="center">
 
-<br />
-
-<picture><source media="(prefers-color-scheme: dark)" srcset="docs/anvil/assets/mark-dark.svg" /><img src="docs/anvil/assets/mark-light.svg" alt="" height="60" /></picture>
-
-<h1>Anvil</h1>
-
-**Train open models with Claude Code, Codex, and any coding agent.**<br />
-Open source. On your own machine.
+<a href="docs/anvil/training.md"><img src="docs/anvil/assets/readme/banner.png" alt="Anvil: train open models with Claude Code, Codex, and any coding agent. The app shows a list of runs, and an open run with its loss curves that is better than every earlier run, but not proven yet." width="100%" /></a>
 
 [**Get started**](#get-started) &nbsp;&bull;&nbsp; [Training guide](docs/anvil/training.md) &nbsp;&bull;&nbsp; [Roadmap](#roadmap) &nbsp;&bull;&nbsp; [Contributing](CONTRIBUTING.md)
 
@@ -15,8 +8,6 @@ Open source. On your own machine.
 [![CI](https://img.shields.io/github/actions/workflow/status/sjanney/Anvil/anvil-ci.yml?branch=main&style=flat&label=CI&labelColor=171512)](https://github.com/sjanney/Anvil/actions/workflows/anvil-ci.yml)
 [![License: MIT](https://img.shields.io/badge/license-MIT-f26b2b?style=flat&labelColor=171512)](LICENSE.md)
 [![Platforms: macOS and Linux](https://img.shields.io/badge/platform-macOS%20%7C%20Linux-f26b2b?style=flat&labelColor=171512)](#get-started)
-
-<a href="docs/anvil/training.md"><img src="docs/anvil/assets/readme/hero.png" alt="Anvil's Runs page: runs that need you, runs in progress, and an experiment on the left. The open run shows its loss curves and says that it is better than every earlier run, but not proven yet." width="100%" /></a>
 
 </div>
 
