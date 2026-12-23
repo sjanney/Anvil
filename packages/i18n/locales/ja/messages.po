@@ -317,6 +317,10 @@ msgstr "{0, plural, one {#件のワークスペースをアーカイブしまし
 msgid "{0, plural, one {# workspace} other {# workspaces}}"
 msgstr "{0, plural, one {#件のワークスペース} other {#件のワークスペース}}"
 
+#. placeholder {0}: lost.length
+msgid "{0, plural, one {Anvil lost contact with # run. It may still be training.} other {Anvil lost contact with # runs. They may still be training.}}"
+msgstr "{0, plural, other {Anvil は # 件の実行と連絡が取れなくなりました。まだトレーニング中の可能性があります。}}"
+
 #. placeholder {0}: targets.length
 msgid "{0, plural, one {Archived # automation} other {Archived # automations}}"
 msgstr "{0, plural, one {#件のオートメーションをアーカイブしました} other {#件のオートメーションをアーカイブしました}}"
@@ -535,6 +539,7 @@ msgstr "{0}(末尾{1})"
 msgid "{0} files already exist in {where}. Do you want to replace them?"
 msgstr "{where}には{0}件のファイルがすでに存在します。置き換えますか?"
 
+#. placeholder {0}: formatBytes(check.freeDiskBytes)
 #. placeholder {0}: formatBytes(data.freeDiskBytes)
 #. placeholder {0}: formatBytes(free)
 msgid "{0} free"
@@ -629,7 +634,9 @@ msgstr "{1}件中{0}件のチェックが実行中です"
 msgid "{0} of {1} GB"
 msgstr "{0} / {1} GB"
 
+#. placeholder {0}: watts(powerW)
 #. placeholder {0}: watts(processor.powerW)
+#. placeholder {1}: watts(powerLimitW)
 #. placeholder {1}: watts(processor.powerLimitW)
 msgctxt "watts"
 msgid "{0} of {1} W"
@@ -709,6 +716,7 @@ msgstr "{0} を更新しました"
 msgid "{0} vs {1}"
 msgstr "{0} 対 {1}"
 
+#. placeholder {0}: watts(powerW)
 #. placeholder {0}: watts(processor.powerW)
 msgctxt "watts"
 msgid "{0} W"
@@ -1276,6 +1284,10 @@ msgstr "{hostName}はオフラインです"
 msgid "{hotkeyText} to hide"
 msgstr "{hotkeyText}で隠す"
 
+msgctxt "price for an hour"
+msgid "{hourly}/h"
+msgstr "{hourly}/時間"
+
 msgid "{hours, plural, one {Deleted # hour after archiving} other {Deleted # hours after archiving}}"
 msgstr "{hours, plural, one {アーカイブから#時間後に削除されます} other {アーカイブから#時間後に削除されます}}"
 
@@ -1333,6 +1345,9 @@ msgstr "{label} の使用済みクォータ: {summary}。使用量の設定を�
 msgid "{label} used"
 msgstr "{label} 使用済み"
 
+msgid "{left} is left for new runs."
+msgstr "新しい実行に使える残りは {left} です。"
+
 msgid "{level} · {gate} · {statusLabel}"
 msgstr "{level} · {gate} · {statusLabel}"
 
@@ -1353,6 +1368,9 @@ msgstr "{lines, plural, =1 {引用} other {引用 · # 行}}"
 
 msgid "{localHostName} (this device)"
 msgstr "{localHostName}（このデバイス）"
+
+msgid "{lost, plural, one {Anvil lost contact with # run. It may still be training.} other {Anvil lost contact with # runs. They may still be training.}}"
+msgstr "{lost, plural, other {Anvil は # 件の実行と連絡が取れなくなりました。まだトレーニング中の可能性があります。}}"
 
 msgid "{machineSize} (not on your plan)"
 msgstr "{machineSize}（ご利用のプランにはありません）"
@@ -1423,6 +1441,9 @@ msgstr "{name} は現在メッセージを受け取れません。"
 msgid "{name} can't take messages. Your text is back in the main chat."
 msgstr "{name} はメッセージを受け取れません。テキストはメインチャットに戻しました。"
 
+msgid "{name} did not answer"
+msgstr "{name} から応答がありません"
+
 msgid "{name} failed"
 msgstr "{name} が失敗しました"
 
@@ -1457,6 +1478,12 @@ msgstr "{name} はインストール済みです"
 #. js-lingui-explicit-id
 msgid "serverError.plugins.marketplaceNotAdded"
 msgstr "{name} は追加されていません"
+
+msgid "{name} is not available yet"
+msgstr "{name} はまだ利用できません"
+
+msgid "{name} is not checked yet"
+msgstr "{name} はまだ確認されていません"
 
 msgid "{name} is over the {MAX_ATTACHMENT_MB} MB limit"
 msgstr "{name} は上限の {MAX_ATTACHMENT_MB} MB を超えています"
@@ -1617,6 +1644,10 @@ msgstr "1ユーザーあたり月額 {price}"
 msgid "{price} per user/month, {gbHours} cloud GB-hours per seat each month"
 msgstr "1ユーザーあたり月額{price}、1席あたり毎月 {gbHours} クラウド GB 時間"
 
+msgctxt "price for an hour"
+msgid "{price}/h"
+msgstr "{price}/時間"
+
 msgid "{price}/user/mo"
 msgstr "{price}/ユーザー/月"
 
@@ -1737,6 +1768,9 @@ msgstr "{skipped, plural, one {#件スキップ} other {#件スキップ}}"
 msgid "{spent} of {limit} used"
 msgstr "{limit} 中 {spent} を使用済み"
 
+msgid "{spent} of {month}, and at most {run} for one run"
+msgstr "{month} は {spent}、1 回の実行は最大 {run}"
+
 msgid "{starCount} stars and counting"
 msgstr "スター{starCount}件、まだ増えています"
 
@@ -1787,6 +1821,12 @@ msgstr "{workspaceCount, plural, one {#件のワークスペース} other {#件�
 
 msgid "{totalWorkspaceCount, plural, one {# workspace} other {# workspaces}}"
 msgstr "{totalWorkspaceCount, plural, one {#件のワークスペース} other {#件のワークスペース}}"
+
+msgid "{training, plural, one {# run is training on {name}} other {# runs are training on {name}}}"
+msgstr "{training, plural, other {# 件の実行が {name} でトレーニング中}}"
+
+msgid "{training, plural, one {# training} other {# training}}"
+msgstr "{training, plural, other {# 件トレーニング中}}"
 
 msgid "{uncommittedCount, plural, one {# file changed} other {# files changed}}"
 msgstr "{uncommittedCount, plural, one {#件のファイルが変更されました} other {#件のファイルが変更されました}}"
@@ -2137,6 +2177,9 @@ msgstr "クラウドオートメーションの指示は最大 {max} 文字ま�
 msgid "serverError.common.cloudWorkspaceCannotCallThis"
 msgstr "クラウドワークスペースからは {path} を呼び出せません。サインイン済みのクライアントから実行してください。"
 
+msgid "A cost is an estimate until the bill of the provider confirms it."
+msgstr "プロバイダーの請求で確定するまで、費用は見積もりです。"
+
 msgid "A delete is already in progress for {workspaceName}."
 msgstr "{workspaceName}の削除はすでに進行中です。"
 
@@ -2276,6 +2319,9 @@ msgstr "会社概要"
 #. placeholder {0}: formatElapsed(0, expectedMs)
 msgid "about {0}"
 msgstr "約 {0}"
+
+msgid "About {amount}, until the bill confirms it"
+msgstr "約 {amount}（請求で確定するまで）"
 
 msgid "About {displayName}"
 msgstr "{displayName}について"
@@ -2588,6 +2634,9 @@ msgstr "ラベルを追加"
 msgid "Add listening agent"
 msgstr "コメントを受け取るエージェントを追加"
 
+msgid "Add machine"
+msgstr "マシンを追加"
+
 msgid "Add member"
 msgstr "メンバーを追加"
 
@@ -2756,6 +2805,9 @@ msgstr "キューに追加中…"
 
 msgid "Adding..."
 msgstr "追加中..."
+
+msgid "Address"
+msgstr "アドレス"
 
 msgid "Address Comments with Agent"
 msgstr "エージェントでコメントに対応"
@@ -3240,6 +3292,10 @@ msgstr "どのエージェントがあなたを必要としているかが常に
 msgid "Amount"
 msgstr "金額"
 
+msgctxt "who started a run"
+msgid "An agent"
+msgstr "エージェント"
+
 msgid "An agent completes multi-file changes end to end."
 msgstr "エージェントが複数ファイルにまたがる変更を最後までやり切る。"
 
@@ -3318,6 +3374,9 @@ msgstr "別の Dev"
 msgid "another device"
 msgstr "別のデバイス"
 
+msgid "Another machine"
+msgstr "別のマシン"
+
 msgid "Another row already uses this name."
 msgstr "この名前はほかの行で使われています。"
 
@@ -3343,8 +3402,23 @@ msgstr "Anthropicがこのトークンを拒否しました。"
 msgid "Anvil also stops a run when its loss explodes or is not a number."
 msgstr "損失が発散した場合や数値でない場合も、Anvil は実行を停止します。"
 
+msgid "Anvil connects with SSH, using your own keys and SSH settings."
+msgstr "Anvil はご自身の鍵と SSH 設定を使って SSH で接続します。"
+
+msgid "Anvil could not load other machines, so this run trains on this machine."
+msgstr "Anvil は他のマシンを読み込めなかったため、この実行はこのマシンでトレーニングします。"
+
+msgid "Anvil could not reach this machine"
+msgstr "Anvil はこのマシンに接続できませんでした"
+
+msgid "Anvil forgets {name}. Files on that machine stay there."
+msgstr "Anvil は {name} を削除します。そのマシンのファイルは残ります。"
+
 msgid "Anvil found no GPU, so runs use the CPU, one at a time."
 msgstr "GPU が見つからないため、実行は CPU で 1 件ずつ行われます。"
+
+msgid "Anvil found no GPU. Runs there use the CPU."
+msgstr "GPU が見つかりませんでした。そこでの実行は CPU を使います。"
 
 msgid "Anvil has no saved code for this run. It saves the code of each run in a Git project."
 msgstr "この実行の保存済みコードはありません。Anvil は Git プロジェクトで各実行のコードを保存します。"
@@ -3352,8 +3426,20 @@ msgstr "この実行の保存済みコードはありません。Anvil は Git �
 msgid "Anvil holds some rows back to measure the validation loss."
 msgstr "Anvil は検証損失を測るために一部の行を取り分けます。"
 
+msgid "Anvil keeps the key in the system keychain and does not show it again."
+msgstr "Anvil は鍵をシステムのキーチェーンに保存し、再表示しません。"
+
 msgid "Anvil reads Hugging Face Trainer logs, and lines such as \"step 10 loss 0.5\". For any other script, write one line for each step:"
 msgstr "Anvil は Hugging Face Trainer のログと \"step 10 loss 0.5\" のような行を読み取ります。その他のスクリプトでは、ステップごとに 1 行を書き出してください:"
+
+msgid "Anvil refuses a run that could cost more than these. 0 turns paid runs off."
+msgstr "これを超える可能性のある実行は拒否されます。0 で有料の実行がオフになります。"
+
+msgid "Anvil removes the API key from the system keychain."
+msgstr "Anvil はシステムのキーチェーンから API キーを削除します。"
+
+msgid "Anvil sends your code and dataset to {placeName}, then brings back the logs, metrics and checkpoints."
+msgstr "Anvil はコードとデータセットを {placeName} に送り、ログ、メトリクス、チェックポイントを持ち帰ります。"
 
 msgid "Anvil stopped this run at its time limit."
 msgstr "制限時間に達したため、Anvil がこの実行を停止しました。"
@@ -3584,11 +3670,17 @@ msgctxt "job application"
 msgid "Apply"
 msgstr "応募"
 
+msgid "Approve"
+msgstr "承認"
+
 msgid "Approve edits"
 msgstr "編集を承認"
 
 msgid "Approve for me"
 msgstr "自動で承認"
+
+msgid "Approve, up to {most}"
+msgstr "承認（最大 {most}）"
 
 msgid "approved"
 msgstr "が承認しました"
@@ -4836,6 +4928,9 @@ msgstr "アイコンを変更"
 msgid "Change limit"
 msgstr "上限を変更"
 
+msgid "Change limits"
+msgstr "制限を変更"
+
 msgid "Change location"
 msgstr "場所を変更"
 
@@ -5006,6 +5101,9 @@ msgstr "チャット"
 msgid "Chats and tasks need {agents}. You can install it later in Settings → Agents, or when you start your first chat."
 msgstr "チャットとタスクには {agents} が必要です。あとで 設定 → エージェント から、または最初のチャットを始めるときにインストールできます。"
 
+msgid "Check"
+msgstr "確認"
+
 msgid "Check again"
 msgstr "再確認"
 
@@ -5023,6 +5121,9 @@ msgstr "アップデートを確認..."
 
 msgid "Check in on your agents from anywhere with our mobile app. Start work on your computer, cloud or remote machine. Comes with native PR, diff, and page viewer."
 msgstr "モバイルアプリで、どこからでもエージェントの様子を確認できます。コンピューター、クラウド、リモートマシンで作業を開始。ネイティブの PR、diff、ページビューアを搭載。"
+
+msgid "Check it to see its GPUs, memory and disk."
+msgstr "確認すると GPU、メモリ、ディスクが表示されます。"
 
 msgid "Check my setup"
 msgstr "環境を確認"
@@ -6048,6 +6149,10 @@ msgstr "{0} とコンフリクトしています"
 msgid "Connect"
 msgstr "接続"
 
+msgctxt "a cloud provider of GPUs"
+msgid "Connect"
+msgstr "接続"
+
 msgid "Connect {account}"
 msgstr "{account} を接続"
 
@@ -6110,6 +6215,9 @@ msgstr "GitHub を接続…"
 
 msgid "Connect Google"
 msgstr "Googleを接続"
+
+msgid "Connect it on the Compute page"
+msgstr "「コンピューティング」ページで接続してください"
 
 msgid "Connect Linear"
 msgstr "Linearを接続"
@@ -6610,11 +6718,26 @@ msgstr "コスト"
 msgid "Cost · $ per merged PR"
 msgstr "コスト · マージされたPRあたりのドル額"
 
+msgid "Cost by day"
+msgstr "日別の費用"
+
+msgid "Cost of each day this month"
+msgstr "今月の日ごとの費用"
+
 msgid "Cost per merged PR"
 msgstr "マージされたPRあたりのコスト"
 
 msgid "Cost to you: $0"
 msgstr "実際のコスト: $0"
+
+msgid "Costs"
+msgstr "費用"
+
+msgid "Could cost {cost}, over your {monthLimit} limit for the month"
+msgstr "{cost} かかる可能性があり、月の上限 {monthLimit} を超えます"
+
+msgid "Could cost {cost}, over your {runLimit} limit for a run"
+msgstr "{cost} かかる可能性があり、1 回の実行の上限 {runLimit} を超えます"
 
 msgid "Could not add agent"
 msgstr "エージェントを追加できませんでした"
@@ -6666,6 +6789,9 @@ msgstr "{plugin} に接続できませんでした。もう一度お試しくだ
 
 msgid "Could not copy the link"
 msgstr "リンクをコピーできませんでした"
+
+msgid "Could not copy to the clipboard"
+msgstr "クリップボードにコピーできませんでした"
 
 msgid "Could not create cloud workspace"
 msgstr "クラウドワークスペースを作成できませんでした"
@@ -8519,6 +8645,9 @@ msgstr "切断"
 msgid "Disconnect {accountLogin}?"
 msgstr "{accountLogin}の接続を解除しますか？"
 
+msgid "Disconnect {name}?"
+msgstr "{name} の接続を解除しますか？"
+
 msgid "Disconnect {title}"
 msgstr "{title} を切断"
 
@@ -9254,6 +9383,9 @@ msgstr "escで閉じる"
 msgid "esc to exit"
 msgstr "escで終了"
 
+msgid "estimate"
+msgstr "見積もり"
+
 msgid "estimated cost"
 msgstr "推定コスト"
 
@@ -9284,6 +9416,9 @@ msgstr "各エージェントは専用の Git worktree とブランチで動作�
 
 msgid "Every axis is carrying its weight for the next tier. Hold it and the tier follows."
 msgstr "すべての軸が次のティアのために働いています。これを維持すればティアは付いてきます。"
+
+msgid "Every charge"
+msgstr "すべての請求"
 
 msgid "Every day at <0>9:00 AM</0>"
 msgstr "毎日 <0>午前9:00</0>"
@@ -10282,8 +10417,8 @@ msgstr "LoRA で小規模モデルをファインチューニングする"
 msgid "Fine-tune an adapter (LoRA)"
 msgstr "アダプターをファインチューニング (LoRA)"
 
-msgid "Fine-tune an open model on your data, or run your own training script on this machine."
-msgstr "オープンモデルを自分のデータでファインチューニングするか、このマシンで自分のトレーニングスクリプトを実行します。"
+msgid "Fine-tune an open model on your data, or run your own training script."
+msgstr "お手持ちのデータでオープンモデルをファインチューニングするか、独自のトレーニングスクリプトを実行します。"
 
 msgid "Fine-tune with LoRA"
 msgstr "LoRA でファインチューニング"
@@ -10476,6 +10611,9 @@ msgstr "プロジェクトの場合は、インポーターを開いてリンク
 msgid "For a run that prints nothing and saves no new metrics."
 msgstr "何も出力せず、新しい指標も保存しない実行が対象です。"
 
+msgid "For all providers together."
+msgstr "すべてのプロバイダーの合計です。"
+
 msgid "For bug reports and feature requests, the fastest path is a GitHub issue at <0>{githubHandle}</0>. Our community lives on <1>Discord</1>, and we post updates on <2>X ({xHandle})</2> and <3>LinkedIn</3>."
 msgstr "バグ報告や機能リクエストは、<0>{githubHandle}</0>にGitHub issueを立てるのが最短です。コミュニティは<1>Discord</1>にあり、アップデートは<2>X({xHandle})</2>と<3>LinkedIn</3>で発信しています。"
 
@@ -10621,8 +10759,19 @@ msgstr "創業エンジニア"
 msgid "Free"
 msgstr "Free"
 
+msgctxt "a GPU that can be rented"
+msgid "Free"
+msgstr "空き"
+
+msgctxt "it costs nothing"
+msgid "Free"
+msgstr "無料"
+
 msgid "Free credits"
 msgstr "無料クレジット"
+
+msgid "Free disk"
+msgstr "空きディスク"
 
 msgid "Free disk space to keep (GiB)"
 msgstr "確保しておくディスクの空き容量 (GiB)"
@@ -11032,6 +11181,12 @@ msgstr "GPU {0}"
 msgctxt "how many GPUs a training run uses"
 msgid "GPU × {0}"
 msgstr "GPU × {0}"
+
+msgid "GPUs and prices"
+msgstr "GPU と料金"
+
+msgid "GPUs at the last check"
+msgstr "前回確認時の GPU"
 
 msgid "Grant the OS permissions Paradev needs."
 msgstr "Paradevに必要なOS権限を許可します。"
@@ -11539,6 +11694,12 @@ msgstr "`paradev` が見つからない場合は、同じコマンドを `supers
 
 msgid "If ChatGPT says device code sign-in is off, turn it on in ChatGPT settings and start again."
 msgstr "ChatGPT でデバイスコードによるサインインがオフと表示された場合は、ChatGPT の設定でオンにしてから、もう一度やり直してください。"
+
+msgid "If every paid run that waits or trains now uses its full time limit, that rises to {atMost}."
+msgstr "待機中やトレーニング中の有料実行がすべて時間制限まで使うと、{atMost} になります。"
+
+msgid "If this computer never connected to it, first run <0>ssh {shownTarget}</0> once in a terminal and accept its host key."
+msgstr "このコンピューターから一度も接続していない場合は、先にターミナルで <0>ssh {shownTarget}</0> を一度実行し、ホスト鍵を承認してください。"
 
 msgid "If you choose to move, save your branches and export the data you want to keep. Exports do not import Conductor chats into {companyName}."
 msgstr "移行する場合は、ブランチを保存し、残したいデータをエクスポートしてください。エクスポートではConductorのチャットを{companyName}にインポートできません。"
@@ -12512,6 +12673,9 @@ msgstr "エージェントの最終アクティビティ {0}"
 msgid "Last agent message"
 msgstr "最後のエージェントメッセージ"
 
+msgid "Last check"
+msgstr "前回の確認"
+
 msgid "Last day of each month"
 msgstr "毎月末日"
 
@@ -12689,6 +12853,9 @@ msgstr "組織から退出しました"
 
 msgid "Left team"
 msgstr "チームから退出しました"
+
+msgid "Left this month"
+msgstr "今月の残り"
 
 msgid "Less"
 msgstr "少ない"
@@ -13292,6 +13459,12 @@ msgstr "長めのホバーでショートカットだけを出すtooltip。そ�
 msgid "Long-running commands, such as a dev server. Each workspace opens the default one when it starts."
 msgstr "開発サーバーなど、実行し続けるコマンドです。各ワークスペースは起動時にデフォルトのターミナルを開きます。"
 
+msgid "Longest allowed"
+msgstr "許可される最長"
+
+msgid "Longest allowed ({longest})"
+msgstr "許可される最長（{longest}）"
+
 msgid "Longest run (hours)"
 msgstr "最長の実行時間 (時間)"
 
@@ -13319,6 +13492,21 @@ msgstr "良さそう"
 msgctxt "quick reply button"
 msgid "Looks good"
 msgstr "良さそう"
+
+msgid "Lost contact {lostSince}. {lostName} may still be training."
+msgstr "{lostSince}に連絡が途切れました。{lostName} はまだトレーニング中の可能性があります。"
+
+msgid "Lost contact since {time}, it may still be training."
+msgstr "{time} から連絡が取れません。まだトレーニング中の可能性があります。"
+
+msgid "Lost contact with {name}"
+msgstr "{name} と連絡が取れません"
+
+msgid "Lost contact with {placeName} since {time}, it may still be training."
+msgstr "{time} から {placeName} と連絡が取れません。まだトレーニング中の可能性があります。"
+
+msgid "Lost contact, it may still be training."
+msgstr "連絡が取れません。まだトレーニング中の可能性があります。"
 
 msgid "Low"
 msgstr "低"
@@ -13945,11 +14133,20 @@ msgstr "大半の開発者"
 msgid "Most examples to use"
 msgstr "使用する例の上限"
 
+msgid "Most it can cost"
+msgstr "最大費用"
+
 msgid "Most of software history"
 msgstr "ソフトウェアの歴史のほとんど"
 
 msgid "Most runs"
 msgstr "実行回数の上限"
+
+msgid "Most to spend in a month (USD)"
+msgstr "1 か月の上限額 （USD）"
+
+msgid "Most to spend on one run (USD)"
+msgstr "1 回の実行の上限額 （USD）"
 
 msgid "Most training time (hours)"
 msgstr "トレーニング時間の上限 (時間)"
@@ -14219,6 +14416,10 @@ msgstr "ネットワークが変更されました"
 
 msgid "Never"
 msgstr "未使用"
+
+msgctxt "a check of a machine"
+msgid "Never"
+msgstr "なし"
 
 msgctxt "changed file badge"
 msgid "new"
@@ -14537,6 +14738,9 @@ msgstr "エージェントはまだありません"
 msgid "No agents yet."
 msgstr "エージェントはまだありません。"
 
+msgid "No answer"
+msgstr "応答なし"
+
 msgid "No API keys yet."
 msgstr "APIキーはまだありません。"
 
@@ -14585,6 +14789,9 @@ msgstr "このブランチにはまだ変更がありません。"
 
 msgid "No changes to display."
 msgstr "表示する変更がありません。"
+
+msgid "No charges this month."
+msgstr "今月の請求はありません。"
 
 msgid "No chats found"
 msgstr "チャットが見つかりません"
@@ -14733,6 +14940,9 @@ msgstr "フォントが見つかりません。"
 
 msgid "No git remote detected"
 msgstr "gitリモートが検出されませんでした"
+
+msgid "No GPU is offered now."
+msgstr "現在提供されている GPU はありません。"
 
 msgid "No group"
 msgstr "グループなし"
@@ -14965,6 +15175,12 @@ msgstr "このブランチのPRはありません"
 
 msgid "No prefix"
 msgstr "プレフィックスなし"
+
+msgid "No price"
+msgstr "料金なし"
+
+msgid "No price, so Anvil cannot limit the cost"
+msgstr "料金がないため、Anvil は費用を制限できません"
 
 msgid "No priority"
 msgstr "優先度なし"
@@ -15243,6 +15459,9 @@ msgstr "なし"
 msgid "None"
 msgstr "なし"
 
+msgid "None is free now"
+msgstr "現在空きはありません"
+
 msgid "None of these runs wrote metrics.json yet."
 msgstr "これらの実行はまだ metrics.json を出力していません。"
 
@@ -15273,11 +15492,17 @@ msgstr "認証されていません。ベアラーJWT、x-api-key、またはセ
 msgid "Not available on this server"
 msgstr "このサーバーでは利用できません"
 
+msgid "Not available yet"
+msgstr "まだ利用できません"
+
 msgid "Not better than the best earlier run"
 msgstr "これまでの最良の実行を上回っていません"
 
 msgid "Not bound · configure in Settings → Links"
 msgstr "未割り当て · 設定 → リンクで設定"
+
+msgid "Not checked yet"
+msgstr "未確認"
 
 msgid "Not configured"
 msgstr "未設定"
@@ -15347,6 +15572,9 @@ msgstr "このバージョンにはありません"
 
 msgid "Not passed to workspaces"
 msgstr "ワークスペースに渡されません"
+
+msgid "Not reachable at the last check"
+msgstr "前回の確認で接続できませんでした"
 
 msgid "Not receiving events yet: Microsoft Graph refused the notification subscriptions. Check the app's admin consent and protected API approval, then reconnect."
 msgstr "まだイベントを受信していません: Microsoft Graphが通知サブスクリプションを拒否しました。アプリの管理者同意と保護されたAPIの承認を確認してから、再接続してください。"
@@ -15431,6 +15659,9 @@ msgstr "再実行が必要なものはありません"
 
 msgid "Nothing published in the last 30 days yet. Your rank appears once usage from this machine syncs, publishing as <0>{handle}</0>."
 msgstr "直近30日に公開された実績はまだありません。このマシンの利用状況が同期されるとランクが表示されます(<0>{handle}</0>として公開)。"
+
+msgid "Nothing starts until you approve."
+msgstr "承認するまで何も開始されません。"
 
 msgid "Nothing to connect: it works on its own."
 msgstr "接続するものはありません。単独で動作します。"
@@ -16529,6 +16760,9 @@ msgstr "その他の環境"
 msgid "Other Hosts"
 msgstr "その他のホスト"
 
+msgid "Other machines"
+msgstr "他のマシン"
+
 msgid "Other people are using this project. Type <0>{projectName}</0> to confirm."
 msgstr "他のユーザーがこのプロジェクトを使用しています。確認のため <0>{projectName}</0> と入力してください。"
 
@@ -16710,6 +16944,24 @@ msgstr "有料プラン"
 
 msgid "Paid plans are priced per user per month and billed for each active seat on your team. {planPrices}."
 msgstr "有料プランは1ユーザーあたりの月額料金で、チームの有効な席ごとに請求されます。{planPrices}。"
+
+msgid "Paid run"
+msgstr "有料の実行"
+
+msgid "Paid runs"
+msgstr "有料の実行"
+
+msgid "Paid runs are off now."
+msgstr "有料の実行は現在オフです。"
+
+msgid "Paid runs are off until both limits are above 0."
+msgstr "両方の上限が 0 を超えるまで、有料の実行はオフです。"
+
+msgid "Paid runs are off. {spent} spent in {month}."
+msgstr "有料の実行はオフです。{month}の支出は {spent} です。"
+
+msgid "Paid runs are off. Set limits on Compute."
+msgstr "有料の実行はオフです。「コンピューティング」で上限を設定してください。"
 
 msgid "Paid work trial"
 msgstr "有給ワークトライアル"
@@ -17100,6 +17352,9 @@ msgstr "{organizationName}外のユーザーはアクセスできなくなり、
 
 msgid "People with access"
 msgstr "アクセスできるユーザー"
+
+msgid "Per hour"
+msgstr "1 時間あたり"
 
 msgid "per merged PR"
 msgstr "マージされたPRあたり"
@@ -17678,6 +17933,9 @@ msgstr "ProとEnterpriseです。Microsoft TeamsトリガーにはEnterpriseが�
 msgid "Pro Features"
 msgstr "Pro機能"
 
+msgid "Problem"
+msgstr "問題"
+
 msgid "Process"
 msgstr "プロセス"
 
@@ -17986,6 +18244,9 @@ msgstr "Python 3"
 
 msgid "Python executable"
 msgstr "Python 実行ファイル"
+
+msgid "Python on that machine"
+msgstr "そのマシンの Python"
 
 msgid "Query events and feature flags"
 msgstr "イベントとフィーチャーフラグを照会"
@@ -18364,6 +18625,9 @@ msgctxt "cloud workspace status"
 msgid "Ready"
 msgstr "準備完了"
 
+msgid "Ready at the last check"
+msgstr "前回の確認では準備完了"
+
 msgid "Ready for a run"
 msgstr "実行を開始できます"
 
@@ -18383,6 +18647,9 @@ msgstr "レビュー待ち"
 #. placeholder {0}: error.message
 msgid "Ready for review failed: {0}"
 msgstr "レビュー準備完了にできませんでした: {0}"
+
+msgid "Ready for runs"
+msgstr "実行の準備ができています"
 
 msgid "Ready in"
 msgstr "対応済み"
@@ -18756,6 +19023,9 @@ msgstr "プラグインからいつでも削除できます。"
 msgid "Remove link"
 msgstr "リンクを削除"
 
+msgid "Remove machine"
+msgstr "マシンを削除"
+
 msgid "Remove member"
 msgstr "メンバーを削除"
 
@@ -18813,6 +19083,9 @@ msgstr "エージェントを削除する"
 msgid "remove the PR link"
 msgstr "PRリンクを削除する"
 
+msgid "Remove this machine?"
+msgstr "このマシンを削除しますか？"
+
 msgid "Remove trigger"
 msgstr "トリガーを削除"
 
@@ -18841,6 +19114,9 @@ msgstr "マージキューから外しました"
 msgctxt "Paradev tool"
 msgid "Removed page storage"
 msgstr "ページのストレージを削除しました"
+
+msgid "Removed project"
+msgstr "削除されたプロジェクト"
 
 msgctxt "Paradev tool"
 msgid "Removed workspace share"
@@ -18937,6 +19213,9 @@ msgstr "ドロップダウンやメニューバーの項目内に登録済みホ
 #. placeholder {0}: unbrokenDate(periodEnd)
 msgid "Renews on {0}"
 msgstr "{0}に更新されます"
+
+msgid "Rent a GPU for one run, and pay {name} for its time."
+msgstr "1 回の実行のために GPU を借り、時間分を {name} に支払います。"
 
 msgid "Reopen"
 msgstr "再オープン"
@@ -19891,11 +20170,20 @@ msgstr "エージェントが起動する前に、新しいクラウドワーク
 msgid "Runs as a bash script when the environment builds. New workspaces start from the result."
 msgstr "環境のビルド時にbashスクリプトとして実行されます。新しいワークスペースはその結果から始まります。"
 
+msgid "Runs cannot train on {name}"
+msgstr "{name} ではトレーニングできません"
+
+msgid "Runs cannot train on this machine"
+msgstr "このマシンではトレーニングできません"
+
 msgid "Runs inside the Paradev app on that device, so updating it means updating the app there."
 msgstr "そのデバイスのParadevアプリ内で動作しているため、更新するにはそのデバイスのアプリを更新する必要があります。"
 
 msgid "Runs land in a workspace. Review the diff, merge what's good."
 msgstr "実行結果はワークスペースに入ります。差分を確認し、良いものをマージしてください。"
+
+msgid "Runs on"
+msgstr "実行場所"
 
 msgid "Runs that found no host online"
 msgstr "オンラインのホストが見つからなかった実行"
@@ -20434,6 +20722,9 @@ msgstr "CI チェックとレビュースレッドを diff の横で確認し、
 
 msgid "See Conductor for current plans and account access"
 msgstr "現在のプランとアカウント利用条件はConductorをご確認ください"
+
+msgid "See costs"
+msgstr "費用を見る"
 
 msgid "See how {companyName}'s GitHub stars have grown over time."
 msgstr "{companyName}のGitHubスター数がどのように伸びてきたかをご覧ください。"
@@ -21032,6 +21323,9 @@ msgstr "開発者の割合"
 
 msgid "Share of listed models"
 msgstr "表示モデルに占める割合"
+
+msgid "Share of the monthly limit that is spent"
+msgstr "月の上限のうち使った割合"
 
 msgid "Share of tokens"
 msgstr "トークンの割合"
@@ -21845,6 +22139,9 @@ msgstr "支出"
 msgid "Spend 5 days in San Francisco building with us as part of the team."
 msgstr "チームの一員として、サンフランシスコで5日間一緒に開発します。"
 
+msgid "Spending this month, all providers"
+msgstr "今月の支出（全プロバイダー）"
+
 msgid "Split"
 msgstr "分割"
 
@@ -21874,6 +22171,9 @@ msgstr "分割ペイン"
 
 msgid "Split Right"
 msgstr "右に分割"
+
+msgid "Split the cost by"
+msgstr "費用の分け方"
 
 msgid "Split the current pane along its longer side"
 msgstr "現在のペインを長い辺に沿って分割する"
@@ -21921,6 +22221,9 @@ msgid "SS"
 msgstr "SS"
 
 msgid "SSH destination"
+msgstr "SSH の接続先"
+
+msgid "SSH target"
 msgstr "SSH の接続先"
 
 msgid "SSO (SAML / OIDC)"
@@ -22118,8 +22421,14 @@ msgstr "タスクビューでLinearやGitHubのIssueから直接ワークスペ�
 msgid "Start your first cloud workspace."
 msgstr "最初のクラウドワークスペースを起動しましょう。"
 
+msgid "Start, up to {cost}"
+msgstr "開始（最大 {cost}）"
+
 msgid "Started"
 msgstr "開始"
+
+msgid "Started by"
+msgstr "開始者"
 
 msgctxt "Paradev tool"
 msgid "Started chat session"
@@ -22667,6 +22976,10 @@ msgstr "@{syncsAs} として同期"
 msgid "System"
 msgstr "システム"
 
+msgctxt "operating system"
+msgid "System"
+msgstr "システム"
+
 msgid "System design"
 msgstr "システム設計"
 
@@ -22737,6 +23050,10 @@ msgstr "スクリーンショットを撮る"
 
 msgid "Taken"
 msgstr "使用済み"
+
+msgctxt "a GPU that can be rented"
+msgid "Taken"
+msgstr "使用中"
 
 msgid "Takes effect in new agent sessions."
 msgstr "新しいエージェントセッションから有効になります。"
@@ -23115,6 +23432,9 @@ msgstr "エージェントがスキルとツールを使い、IssueがLinearに�
 msgid "The agent watching the page reads each comment. It updates the page and replies in the thread."
 msgstr "ページを見ているエージェントが各コメントを読み、ページを更新してスレッドで返信します。"
 
+msgid "The API key is in the system keychain."
+msgstr "API キーはシステムのキーチェーンにあります。"
+
 msgid "The app is on {appVersion} but attached to a host service started by something else, likely an older CLI or another Paradev build. Restarting replaces it with this app's copy."
 msgstr "アプリは{appVersion}ですが、別のもの（古いCLIや別のParadevビルドの可能性）が起動したホストサービスに接続しています。再起動するとこのアプリのコピーに置き換わります。"
 
@@ -23389,6 +23709,9 @@ msgstr "ローカルのホストサービスが起動しました。今すぐ再
 msgid "The majority of merged agent PRs need review only, with zero human edits."
 msgstr "マージされたエージェントのPRの過半数が、レビューのみで済み、人間の編集がゼロである。"
 
+msgid "The metrics and output end there until it answers."
+msgstr "応答があるまで、メトリクスと出力はここで止まります。"
+
 msgid "The model declined to continue"
 msgstr "モデルが続行を拒否しました"
 
@@ -23489,6 +23812,9 @@ msgstr "プラグインの変更が {seconds} 秒以内に完了しませんで�
 msgid "The pool resets every month."
 msgstr "プールは毎月リセットされます。"
 
+msgid "The price for an hour times the time limit of the run."
+msgstr "1 時間の料金に実行の時間制限を掛けた額です。"
+
 msgid "The primary repository must be one of the environment's repositories"
 msgstr "プライマリリポジトリは環境のリポジトリのいずれかである必要があります"
 
@@ -23498,6 +23824,9 @@ msgstr "プロジェクトのチェックアウトをそのまま使用: ファ�
 #. placeholder {0}: params?.status
 msgid "The provider answered {0}."
 msgstr "プロバイダーが{0}を返しました。"
+
+msgid "The Python that has your training packages there."
+msgstr "そのマシンでトレーニング用パッケージがある Python です。"
 
 msgid "The recorded settings are the same. The difference may be in the code."
 msgstr "記録された設定は同じです。違いはコードにあるかもしれません。"
@@ -23925,6 +24254,12 @@ msgstr "この招待はすでに承諾されています。"
 msgid "This invitation link is invalid or has expired."
 msgstr "この招待リンクは無効か、期限切れです。"
 
+msgid "This is over your limit for one run."
+msgstr "1 回の実行の上限を超えます。"
+
+msgid "This is over your limit for the month."
+msgstr "月の上限を超えます。"
+
 msgid "This is taking longer than expected."
 msgstr "想定より時間がかかっています。"
 
@@ -24177,6 +24512,12 @@ msgstr "このユーザーはこのデバイスのホストサービスを実行
 msgid "This user runs the host service for this device and must remain an owner."
 msgstr "このユーザーはこのデバイスのホストサービスを実行しているため、オーナーのままである必要があります。"
 
+msgid "This version of Anvil cannot train there. A machine that you can reach with SSH works under Other machines."
+msgstr "このバージョンの Anvil はそこではトレーニングできません。SSH で接続できるマシンは「他のマシン」で使えます。"
+
+msgid "This version of Anvil trains on this machine only."
+msgstr "このバージョンの Anvil はこのマシンでのみトレーニングします。"
+
 msgid "This view hit an error"
 msgstr "このビューでエラーが発生しました"
 
@@ -24299,6 +24640,9 @@ msgstr "時間"
 msgctxt "how long a run took"
 msgid "Time"
 msgstr "所要時間"
+
+msgid "Time limit"
+msgstr "時間制限"
 
 msgid "Time shown in the charts"
 msgstr "グラフに表示する期間"
@@ -24551,6 +24895,9 @@ msgstr "合計コスト"
 msgid "Total due"
 msgstr "お支払い合計"
 
+msgid "Total shown"
+msgstr "表示分の合計"
+
 msgid "Total spend"
 msgstr "支出合計"
 
@@ -24596,6 +24943,9 @@ msgstr "学習中"
 msgid "Training {activeName}"
 msgstr "{activeName} を学習中"
 
+msgid "Training has cost {spent} of your {limit} limit for {month}"
+msgstr "{month}のトレーニング費用は上限 {limit} のうち {spent} です"
+
 msgid "Training loss"
 msgstr "トレーニング損失"
 
@@ -24613,6 +24963,9 @@ msgstr "トレーニングステップ数"
 
 msgid "Training stops when you quit. You can resume a run later from its last checkpoint."
 msgstr "終了するとトレーニングは停止します。後で最後のチェックポイントから再開できます。"
+
+msgid "Trains here"
+msgstr "ここでトレーニング"
 
 msgid "Transcribing"
 msgstr "文字起こし中"
@@ -25071,6 +25424,9 @@ msgstr "次に着手"
 msgid "Up to {0}"
 msgstr "{0} まで"
 
+msgid "Up to {cost} for this run"
+msgstr "この実行は最大 {cost}"
+
 msgctxt "members"
 msgid "Up to {count}"
 msgstr "最大 {count} 人"
@@ -25089,6 +25445,9 @@ msgstr "更新"
 
 msgid "Update {appName} on this machine to attach files"
 msgstr "ファイルを添付するには、このマシンで{appName}を更新してください"
+
+msgid "Update Anvil on this host to train on other machines and providers."
+msgstr "他のマシンやプロバイダーでトレーニングするには、このホストの Anvil を更新してください。"
 
 msgid "Update available"
 msgstr "アップデートあり"
@@ -25421,6 +25780,9 @@ msgstr "このリポジトリを使用"
 msgid "Use this when calling the Paradev API."
 msgstr "Paradev APIを呼び出すときに使用します。"
 
+msgid "Use user@host or a Host name from your SSH settings, without spaces or options."
+msgstr "user@host か SSH 設定の Host 名を、空白やオプションなしで入力してください。"
+
 msgid "Use voice transcription and push-to-talk features."
 msgstr "音声文字起こしとプッシュトゥトーク機能を使用します。"
 
@@ -25710,6 +26072,9 @@ msgstr "{account} を待機中"
 
 msgid "Waiting for {name}…"
 msgstr "{name} を待っています…"
+
+msgid "Waiting for {placeName}"
+msgstr "{placeName} を待機中"
 
 msgid "Waiting for a free slot…"
 msgstr "空きを待っています…"
@@ -26095,6 +26460,9 @@ msgstr "残高全体（利用枠とクレジット）が {threshold} を下回�
 msgid "When the whole balance falls below"
 msgstr "残高全体が次を下回ったとき"
 
+msgid "Where"
+msgstr "場所"
+
 msgid "Where detected-port badges in the sidebar open when clicked."
 msgstr "サイドバーの検出ポートバッジをクリックしたときの開き方。"
 
@@ -26148,6 +26516,9 @@ msgstr "この環境でクラウドエージェントが使えるプラグイン
 
 msgid "Who can open it"
 msgstr "開ける人"
+
+msgid "Who started it"
+msgstr "開始した人"
 
 msgid "Who used what, last 2 hours"
 msgstr "何がどこを使ったか（過去 2 時間）"
@@ -26531,6 +26902,10 @@ msgstr "昨日"
 msgid "you"
 msgstr "自分"
 
+msgid "You"
+msgstr "あなた"
+
+msgctxt "who started a run"
 msgid "You"
 msgstr "あなた"
 

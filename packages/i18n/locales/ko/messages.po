@@ -317,6 +317,10 @@ msgstr "{0, plural, one {워크스페이스 #개를 보관했습니다} other {�
 msgid "{0, plural, one {# workspace} other {# workspaces}}"
 msgstr "{0, plural, one {워크스페이스 #개} other {워크스페이스 #개}}"
 
+#. placeholder {0}: lost.length
+msgid "{0, plural, one {Anvil lost contact with # run. It may still be training.} other {Anvil lost contact with # runs. They may still be training.}}"
+msgstr "{0, plural, other {Anvil이 실행 #개와 연락이 끊겼습니다. 아직 학습 중일 수 있습니다.}}"
+
 #. placeholder {0}: targets.length
 msgid "{0, plural, one {Archived # automation} other {Archived # automations}}"
 msgstr "{0, plural, one {자동화 #개를 보관했습니다} other {자동화 #개를 보관했습니다}}"
@@ -535,6 +539,7 @@ msgstr "{0} 끝자리 {1}"
 msgid "{0} files already exist in {where}. Do you want to replace them?"
 msgstr "{where}에 파일 {0}개가 이미 있습니다. 바꿀까요?"
 
+#. placeholder {0}: formatBytes(check.freeDiskBytes)
 #. placeholder {0}: formatBytes(data.freeDiskBytes)
 #. placeholder {0}: formatBytes(free)
 msgid "{0} free"
@@ -629,7 +634,9 @@ msgstr "검사 {1}개 중 {0}개 실행 중"
 msgid "{0} of {1} GB"
 msgstr "{0} / {1} GB"
 
+#. placeholder {0}: watts(powerW)
 #. placeholder {0}: watts(processor.powerW)
+#. placeholder {1}: watts(powerLimitW)
 #. placeholder {1}: watts(processor.powerLimitW)
 msgctxt "watts"
 msgid "{0} of {1} W"
@@ -709,6 +716,7 @@ msgstr "{0} 업데이트됨"
 msgid "{0} vs {1}"
 msgstr "{0} 대 {1}"
 
+#. placeholder {0}: watts(powerW)
 #. placeholder {0}: watts(processor.powerW)
 msgctxt "watts"
 msgid "{0} W"
@@ -1276,6 +1284,10 @@ msgstr "{hostName}이(가) 오프라인입니다"
 msgid "{hotkeyText} to hide"
 msgstr "{hotkeyText}로 숨기기"
 
+msgctxt "price for an hour"
+msgid "{hourly}/h"
+msgstr "{hourly}/시간"
+
 msgid "{hours, plural, one {Deleted # hour after archiving} other {Deleted # hours after archiving}}"
 msgstr "{hours, plural, one {보관 후 #시간이 지나면 삭제됩니다} other {보관 후 #시간이 지나면 삭제됩니다}}"
 
@@ -1333,6 +1345,9 @@ msgstr "{label} 사용한 할당량: {summary}. 사용량 설정 열기"
 msgid "{label} used"
 msgstr "{label} 사용됨"
 
+msgid "{left} is left for new runs."
+msgstr "새 실행에 {left}이(가) 남아 있습니다."
+
 msgid "{level} · {gate} · {statusLabel}"
 msgstr "{level} · {gate} · {statusLabel}"
 
@@ -1353,6 +1368,9 @@ msgstr "{lines, plural, =1 {인용} other {인용 · #줄}}"
 
 msgid "{localHostName} (this device)"
 msgstr "{localHostName} (이 기기)"
+
+msgid "{lost, plural, one {Anvil lost contact with # run. It may still be training.} other {Anvil lost contact with # runs. They may still be training.}}"
+msgstr "{lost, plural, other {Anvil이 실행 #개와 연락이 끊겼습니다. 아직 학습 중일 수 있습니다.}}"
 
 msgid "{machineSize} (not on your plan)"
 msgstr "{machineSize} (요금제에 포함되지 않음)"
@@ -1423,6 +1441,9 @@ msgstr "{name}은(는) 지금 메시지를 받을 수 없습니다."
 msgid "{name} can't take messages. Your text is back in the main chat."
 msgstr "{name}은(는) 메시지를 받을 수 없습니다. 입력한 텍스트는 기본 채팅으로 돌아갔습니다."
 
+msgid "{name} did not answer"
+msgstr "{name}이(가) 응답하지 않았습니다"
+
 msgid "{name} failed"
 msgstr "{name} 실패"
 
@@ -1457,6 +1478,12 @@ msgstr "{name}이(가) 설치되었습니다"
 #. js-lingui-explicit-id
 msgid "serverError.plugins.marketplaceNotAdded"
 msgstr "{name}이(가) 추가되지 않았습니다"
+
+msgid "{name} is not available yet"
+msgstr "{name}은(는) 아직 사용할 수 없습니다"
+
+msgid "{name} is not checked yet"
+msgstr "{name}은(는) 아직 확인되지 않았습니다"
 
 msgid "{name} is over the {MAX_ATTACHMENT_MB} MB limit"
 msgstr "{name} 파일이 {MAX_ATTACHMENT_MB}MB 한도를 초과했습니다"
@@ -1617,6 +1644,10 @@ msgstr "사용자당 월 {price}"
 msgid "{price} per user/month, {gbHours} cloud GB-hours per seat each month"
 msgstr "사용자당 월 {price}, 좌석당 매월 클라우드 {gbHours} GB 시간"
 
+msgctxt "price for an hour"
+msgid "{price}/h"
+msgstr "{price}/시간"
+
 msgid "{price}/user/mo"
 msgstr "사용자당 월 {price}"
 
@@ -1737,6 +1768,9 @@ msgstr "{skipped, plural, one {#개 건너뜀} other {#개 건너뜀}}"
 msgid "{spent} of {limit} used"
 msgstr "{limit} 중 {spent} 사용"
 
+msgid "{spent} of {month}, and at most {run} for one run"
+msgstr "{month} {spent}, 실행 1회당 최대 {run}"
+
 msgid "{starCount} stars and counting"
 msgstr "스타 {starCount}개, 계속 늘어나는 중"
 
@@ -1787,6 +1821,12 @@ msgstr "{workspaceCount, plural, one {워크스페이스 #개} other {워크스�
 
 msgid "{totalWorkspaceCount, plural, one {# workspace} other {# workspaces}}"
 msgstr "{totalWorkspaceCount, plural, one {워크스페이스 #개} other {워크스페이스 #개}}"
+
+msgid "{training, plural, one {# run is training on {name}} other {# runs are training on {name}}}"
+msgstr "{training, plural, other {실행 #개가 {name}에서 학습 중}}"
+
+msgid "{training, plural, one {# training} other {# training}}"
+msgstr "{training, plural, other {#개 학습 중}}"
 
 msgid "{uncommittedCount, plural, one {# file changed} other {# files changed}}"
 msgstr "{uncommittedCount, plural, one {파일 #개 변경} other {파일 #개 변경}}"
@@ -2137,6 +2177,9 @@ msgstr "클라우드 자동화의 지침은 최대 {max}자까지 입력할 수 
 msgid "serverError.common.cloudWorkspaceCannotCallThis"
 msgstr "클라우드 워크스페이스에서는 {path}를 호출할 수 없습니다. 로그인한 클라이언트에서 실행하세요."
 
+msgid "A cost is an estimate until the bill of the provider confirms it."
+msgstr "제공업체 청구서로 확정되기 전까지 비용은 추정치입니다."
+
 msgid "A delete is already in progress for {workspaceName}."
 msgstr "{workspaceName}에 대한 삭제가 이미 진행 중입니다."
 
@@ -2276,6 +2319,9 @@ msgstr "회사 소개"
 #. placeholder {0}: formatElapsed(0, expectedMs)
 msgid "about {0}"
 msgstr "약 {0}"
+
+msgid "About {amount}, until the bill confirms it"
+msgstr "약 {amount}, 청구서로 확정되기 전까지"
 
 msgid "About {displayName}"
 msgstr "{displayName}에 관하여"
@@ -2588,6 +2634,9 @@ msgstr "라벨 추가"
 msgid "Add listening agent"
 msgstr "댓글을 수신할 에이전트 추가"
 
+msgid "Add machine"
+msgstr "컴퓨터 추가"
+
 msgid "Add member"
 msgstr "멤버 추가"
 
@@ -2756,6 +2805,9 @@ msgstr "대기열에 추가 중…"
 
 msgid "Adding..."
 msgstr "추가 중..."
+
+msgid "Address"
+msgstr "주소"
 
 msgid "Address Comments with Agent"
 msgstr "에이전트로 코멘트 처리"
@@ -3240,6 +3292,10 @@ msgstr "어떤 에이전트가 나를 필요로 하는지 항상 알 수 있습�
 msgid "Amount"
 msgstr "금액"
 
+msgctxt "who started a run"
+msgid "An agent"
+msgstr "에이전트"
+
 msgid "An agent completes multi-file changes end to end."
 msgstr "에이전트가 여러 파일에 걸친 변경을 처음부터 끝까지 완료합니다."
 
@@ -3318,6 +3374,9 @@ msgstr "다른 Dev"
 msgid "another device"
 msgstr "다른 기기"
 
+msgid "Another machine"
+msgstr "다른 컴퓨터"
+
 msgid "Another row already uses this name."
 msgstr "다른 행에서 이미 이 이름을 사용합니다."
 
@@ -3343,8 +3402,23 @@ msgstr "Anthropic이 이 토큰을 거부했습니다."
 msgid "Anvil also stops a run when its loss explodes or is not a number."
 msgstr "손실이 급증하거나 숫자가 아닐 때도 Anvil이 실행을 중지합니다."
 
+msgid "Anvil connects with SSH, using your own keys and SSH settings."
+msgstr "Anvil은 사용자의 키와 SSH 설정으로 SSH 연결합니다."
+
+msgid "Anvil could not load other machines, so this run trains on this machine."
+msgstr "Anvil이 다른 컴퓨터를 불러오지 못해 이 실행은 이 컴퓨터에서 학습합니다."
+
+msgid "Anvil could not reach this machine"
+msgstr "Anvil이 이 컴퓨터에 연결하지 못했습니다"
+
+msgid "Anvil forgets {name}. Files on that machine stay there."
+msgstr "Anvil이 {name}을(를) 삭제합니다. 해당 컴퓨터의 파일은 그대로 남습니다."
+
 msgid "Anvil found no GPU, so runs use the CPU, one at a time."
 msgstr "GPU를 찾지 못해 실행이 CPU에서 하나씩 진행됩니다."
+
+msgid "Anvil found no GPU. Runs there use the CPU."
+msgstr "GPU를 찾지 못했습니다. 그곳의 실행은 CPU를 사용합니다."
 
 msgid "Anvil has no saved code for this run. It saves the code of each run in a Git project."
 msgstr "이 실행에 저장된 코드가 없습니다. Anvil은 Git 프로젝트에서 각 실행의 코드를 저장합니다."
@@ -3352,8 +3426,20 @@ msgstr "이 실행에 저장된 코드가 없습니다. Anvil은 Git 프로젝�
 msgid "Anvil holds some rows back to measure the validation loss."
 msgstr "Anvil은 검증 손실을 측정하기 위해 일부 행을 따로 둡니다."
 
+msgid "Anvil keeps the key in the system keychain and does not show it again."
+msgstr "Anvil은 키를 시스템 키체인에 보관하며 다시 표시하지 않습니다."
+
 msgid "Anvil reads Hugging Face Trainer logs, and lines such as \"step 10 loss 0.5\". For any other script, write one line for each step:"
 msgstr "Anvil은 Hugging Face Trainer 로그와 \"step 10 loss 0.5\" 같은 줄을 읽습니다. 다른 스크립트에서는 단계마다 한 줄씩 기록하세요:"
+
+msgid "Anvil refuses a run that could cost more than these. 0 turns paid runs off."
+msgstr "이보다 비용이 더 들 수 있는 실행은 거부합니다. 0이면 유료 실행이 꺼집니다."
+
+msgid "Anvil removes the API key from the system keychain."
+msgstr "Anvil이 시스템 키체인에서 API 키를 삭제합니다."
+
+msgid "Anvil sends your code and dataset to {placeName}, then brings back the logs, metrics and checkpoints."
+msgstr "Anvil이 코드와 데이터셋을 {placeName}(으)로 보낸 다음 로그, 지표, 체크포인트를 가져옵니다."
 
 msgid "Anvil stopped this run at its time limit."
 msgstr "제한 시간에 도달하여 Anvil이 이 실행을 중지했습니다."
@@ -3584,11 +3670,17 @@ msgctxt "job application"
 msgid "Apply"
 msgstr "지원"
 
+msgid "Approve"
+msgstr "승인"
+
 msgid "Approve edits"
 msgstr "편집 승인"
 
 msgid "Approve for me"
 msgstr "대신 승인"
+
+msgid "Approve, up to {most}"
+msgstr "승인, 최대 {most}"
 
 msgid "approved"
 msgstr "승인함"
@@ -4836,6 +4928,9 @@ msgstr "아이콘 변경"
 msgid "Change limit"
 msgstr "한도 변경"
 
+msgid "Change limits"
+msgstr "제한 변경"
+
 msgid "Change location"
 msgstr "위치 변경"
 
@@ -5006,6 +5101,9 @@ msgstr "채팅"
 msgid "Chats and tasks need {agents}. You can install it later in Settings → Agents, or when you start your first chat."
 msgstr "채팅과 작업에는 {agents}이(가) 필요합니다. 나중에 설정 → 에이전트에서 설치하거나 첫 채팅을 시작할 때 설치할 수 있습니다."
 
+msgid "Check"
+msgstr "확인"
+
 msgid "Check again"
 msgstr "다시 확인"
 
@@ -5023,6 +5121,9 @@ msgstr "업데이트 확인..."
 
 msgid "Check in on your agents from anywhere with our mobile app. Start work on your computer, cloud or remote machine. Comes with native PR, diff, and page viewer."
 msgstr "모바일 앱으로 어디서나 에이전트를 확인하세요. 내 컴퓨터, 클라우드, 원격 머신에서 작업을 시작할 수 있습니다. 네이티브 PR, diff, 페이지 뷰어를 제공합니다."
+
+msgid "Check it to see its GPUs, memory and disk."
+msgstr "확인하면 GPU, 메모리, 디스크를 볼 수 있습니다."
 
 msgid "Check my setup"
 msgstr "내 환경 확인"
@@ -6048,6 +6149,10 @@ msgstr "{0}과(와) 충돌"
 msgid "Connect"
 msgstr "연결"
 
+msgctxt "a cloud provider of GPUs"
+msgid "Connect"
+msgstr "연결"
+
 msgid "Connect {account}"
 msgstr "{account} 연결"
 
@@ -6110,6 +6215,9 @@ msgstr "GitHub 연결…"
 
 msgid "Connect Google"
 msgstr "Google 연결"
+
+msgid "Connect it on the Compute page"
+msgstr "컴퓨팅 페이지에서 연결하세요"
 
 msgid "Connect Linear"
 msgstr "Linear 연결"
@@ -6610,11 +6718,26 @@ msgstr "비용"
 msgid "Cost · $ per merged PR"
 msgstr "비용 · 병합된 PR당 달러"
 
+msgid "Cost by day"
+msgstr "일별 비용"
+
+msgid "Cost of each day this month"
+msgstr "이번 달 일별 비용"
+
 msgid "Cost per merged PR"
 msgstr "머지된 PR당 비용"
 
 msgid "Cost to you: $0"
 msgstr "실제 비용: $0"
+
+msgid "Costs"
+msgstr "비용"
+
+msgid "Could cost {cost}, over your {monthLimit} limit for the month"
+msgstr "{cost}이(가) 들 수 있어 월 한도 {monthLimit}을(를) 넘습니다"
+
+msgid "Could cost {cost}, over your {runLimit} limit for a run"
+msgstr "{cost}이(가) 들 수 있어 실행당 한도 {runLimit}을(를) 넘습니다"
 
 msgid "Could not add agent"
 msgstr "에이전트를 추가하지 못했습니다"
@@ -6666,6 +6789,9 @@ msgstr "{plugin}을(를) 연결하지 못했습니다. 다시 시도하세요."
 
 msgid "Could not copy the link"
 msgstr "링크를 복사할 수 없습니다"
+
+msgid "Could not copy to the clipboard"
+msgstr "클립보드에 복사하지 못했습니다"
 
 msgid "Could not create cloud workspace"
 msgstr "클라우드 워크스페이스를 만들 수 없습니다"
@@ -8519,6 +8645,9 @@ msgstr "연결 해제"
 msgid "Disconnect {accountLogin}?"
 msgstr "{accountLogin} 연결을 해제할까요?"
 
+msgid "Disconnect {name}?"
+msgstr "{name} 연결을 해제할까요?"
+
 msgid "Disconnect {title}"
 msgstr "{title} 연결 해제"
 
@@ -9254,6 +9383,9 @@ msgstr "esc로 닫기"
 msgid "esc to exit"
 msgstr "esc로 종료"
 
+msgid "estimate"
+msgstr "추정"
+
 msgid "estimated cost"
 msgstr "예상 비용"
 
@@ -9284,6 +9416,9 @@ msgstr "각 에이전트는 자체 Git worktree와 브랜치에서 실행되어 
 
 msgid "Every axis is carrying its weight for the next tier. Hold it and the tier follows."
 msgstr "모든 축이 다음 등급을 향해 제 몫을 하고 있습니다. 이대로 유지하면 등급은 따라옵니다."
+
+msgid "Every charge"
+msgstr "모든 요금"
 
 msgid "Every day at <0>9:00 AM</0>"
 msgstr "매일 <0>오전 9:00</0>"
@@ -10282,8 +10417,8 @@ msgstr "LoRA로 소규모 모델 미세 조정"
 msgid "Fine-tune an adapter (LoRA)"
 msgstr "어댑터 파인튜닝(LoRA)"
 
-msgid "Fine-tune an open model on your data, or run your own training script on this machine."
-msgstr "내 데이터로 공개 모델을 파인튜닝하거나 이 컴퓨터에서 직접 만든 학습 스크립트를 실행하세요."
+msgid "Fine-tune an open model on your data, or run your own training script."
+msgstr "내 데이터로 공개 모델을 미세 조정하거나 직접 만든 학습 스크립트를 실행하세요."
 
 msgid "Fine-tune with LoRA"
 msgstr "LoRA로 미세 조정"
@@ -10476,6 +10611,9 @@ msgstr "프로젝트는 가져오기 도구를 열어 연결하세요."
 msgid "For a run that prints nothing and saves no new metrics."
 msgstr "아무것도 출력하지 않고 새 지표도 저장하지 않는 실행에 적용됩니다."
 
+msgid "For all providers together."
+msgstr "모든 제공업체를 합한 금액입니다."
+
 msgid "For bug reports and feature requests, the fastest path is a GitHub issue at <0>{githubHandle}</0>. Our community lives on <1>Discord</1>, and we post updates on <2>X ({xHandle})</2> and <3>LinkedIn</3>."
 msgstr "버그 신고와 기능 요청은 <0>{githubHandle}</0>에 GitHub 이슈를 남기는 것이 가장 빠릅니다. 커뮤니티는 <1>Discord</1>에 있고, 소식은 <2>X ({xHandle})</2>와 <3>LinkedIn</3>에 올립니다."
 
@@ -10621,8 +10759,19 @@ msgstr "창립 엔지니어"
 msgid "Free"
 msgstr "무료"
 
+msgctxt "a GPU that can be rented"
+msgid "Free"
+msgstr "사용 가능"
+
+msgctxt "it costs nothing"
+msgid "Free"
+msgstr "무료"
+
 msgid "Free credits"
 msgstr "무료 크레딧"
+
+msgid "Free disk"
+msgstr "남은 디스크"
 
 msgid "Free disk space to keep (GiB)"
 msgstr "비워 둘 디스크 공간(GiB)"
@@ -11032,6 +11181,12 @@ msgstr "GPU {0}"
 msgctxt "how many GPUs a training run uses"
 msgid "GPU × {0}"
 msgstr "GPU × {0}"
+
+msgid "GPUs and prices"
+msgstr "GPU 및 가격"
+
+msgid "GPUs at the last check"
+msgstr "마지막 확인 시점의 GPU"
 
 msgid "Grant the OS permissions Paradev needs."
 msgstr "Paradev에 필요한 OS 권한을 허용합니다."
@@ -11539,6 +11694,12 @@ msgstr "`paradev`를 찾을 수 없으면 같은 명령을 `superset`으로 실�
 
 msgid "If ChatGPT says device code sign-in is off, turn it on in ChatGPT settings and start again."
 msgstr "ChatGPT에서 기기 코드 로그인이 꺼져 있다고 표시되면 ChatGPT 설정에서 켠 다음 다시 시작하세요."
+
+msgid "If every paid run that waits or trains now uses its full time limit, that rises to {atMost}."
+msgstr "대기 중이거나 학습 중인 유료 실행이 모두 시간 제한을 다 쓰면 {atMost}까지 늘어납니다."
+
+msgid "If this computer never connected to it, first run <0>ssh {shownTarget}</0> once in a terminal and accept its host key."
+msgstr "이 컴퓨터에서 연결한 적이 없다면 먼저 터미널에서 <0>ssh {shownTarget}</0>을(를) 한 번 실행하고 호스트 키를 수락하세요."
 
 msgid "If you choose to move, save your branches and export the data you want to keep. Exports do not import Conductor chats into {companyName}."
 msgstr "이전하기로 결정하면 브랜치를 저장하고 보관할 데이터를 내보내세요. 내보내기 파일로 Conductor 채팅을 {companyName}에 가져올 수는 없습니다."
@@ -12512,6 +12673,9 @@ msgstr "마지막 에이전트 활동 {0}"
 msgid "Last agent message"
 msgstr "마지막 에이전트 메시지"
 
+msgid "Last check"
+msgstr "마지막 확인"
+
 msgid "Last day of each month"
 msgstr "매월 마지막 날"
 
@@ -12689,6 +12853,9 @@ msgstr "조직에서 나갔습니다"
 
 msgid "Left team"
 msgstr "팀에서 나갔습니다"
+
+msgid "Left this month"
+msgstr "이번 달 남은 금액"
 
 msgid "Less"
 msgstr "적음"
@@ -13292,6 +13459,12 @@ msgstr "오래 호버하면 단축키만 보여 주는 툴팁이며, 그 칩 스
 msgid "Long-running commands, such as a dev server. Each workspace opens the default one when it starts."
 msgstr "개발 서버처럼 계속 실행되는 명령입니다. 각 워크스페이스는 시작할 때 기본 터미널을 엽니다."
 
+msgid "Longest allowed"
+msgstr "허용되는 최대"
+
+msgid "Longest allowed ({longest})"
+msgstr "허용되는 최대({longest})"
+
 msgid "Longest run (hours)"
 msgstr "최대 실행 시간(시간)"
 
@@ -13319,6 +13492,21 @@ msgstr "좋아 보입니다"
 msgctxt "quick reply button"
 msgid "Looks good"
 msgstr "좋아 보입니다"
+
+msgid "Lost contact {lostSince}. {lostName} may still be training."
+msgstr "{lostSince}에 연락이 끊겼습니다. {lostName}은(는) 아직 학습 중일 수 있습니다."
+
+msgid "Lost contact since {time}, it may still be training."
+msgstr "{time}부터 연락 두절, 아직 학습 중일 수 있습니다."
+
+msgid "Lost contact with {name}"
+msgstr "{name}와(과) 연락이 끊겼습니다"
+
+msgid "Lost contact with {placeName} since {time}, it may still be training."
+msgstr "{time}부터 {placeName}와(과) 연락 두절, 아직 학습 중일 수 있습니다."
+
+msgid "Lost contact, it may still be training."
+msgstr "연락이 끊겼습니다. 아직 학습 중일 수 있습니다."
 
 msgid "Low"
 msgstr "낮음"
@@ -13945,11 +14133,20 @@ msgstr "대부분의 개발자"
 msgid "Most examples to use"
 msgstr "최대 예시 수"
 
+msgid "Most it can cost"
+msgstr "최대 비용"
+
 msgid "Most of software history"
 msgstr "소프트웨어 역사의 대부분"
 
 msgid "Most runs"
 msgstr "최대 실행 수"
+
+msgid "Most to spend in a month (USD)"
+msgstr "월 최대 지출(USD)"
+
+msgid "Most to spend on one run (USD)"
+msgstr "실행 1회 최대 지출(USD)"
 
 msgid "Most training time (hours)"
 msgstr "최대 학습 시간(시간)"
@@ -14217,6 +14414,10 @@ msgstr "네트워크"
 msgid "Network Changed"
 msgstr "네트워크 변경됨"
 
+msgid "Never"
+msgstr "없음"
+
+msgctxt "a check of a machine"
 msgid "Never"
 msgstr "없음"
 
@@ -14537,6 +14738,9 @@ msgstr "아직 에이전트가 없습니다"
 msgid "No agents yet."
 msgstr "아직 에이전트가 없습니다."
 
+msgid "No answer"
+msgstr "응답 없음"
+
 msgid "No API keys yet."
 msgstr "아직 API 키가 없습니다."
 
@@ -14585,6 +14789,9 @@ msgstr "아직 이 브랜치에 변경 사항이 없습니다."
 
 msgid "No changes to display."
 msgstr "표시할 변경 사항이 없습니다."
+
+msgid "No charges this month."
+msgstr "이번 달 요금이 없습니다."
 
 msgid "No chats found"
 msgstr "채팅을 찾을 수 없습니다"
@@ -14733,6 +14940,9 @@ msgstr "글꼴을 찾을 수 없습니다."
 
 msgid "No git remote detected"
 msgstr "git 리모트를 찾지 못했습니다"
+
+msgid "No GPU is offered now."
+msgstr "지금 제공되는 GPU가 없습니다."
 
 msgid "No group"
 msgstr "그룹 없음"
@@ -14965,6 +15175,12 @@ msgstr "이 브랜치에 PR 없음"
 
 msgid "No prefix"
 msgstr "접두사 없음"
+
+msgid "No price"
+msgstr "가격 없음"
+
+msgid "No price, so Anvil cannot limit the cost"
+msgstr "가격이 없어 Anvil이 비용을 제한할 수 없습니다"
 
 msgid "No priority"
 msgstr "우선순위 없음"
@@ -15243,6 +15459,9 @@ msgstr "없음"
 msgid "None"
 msgstr "없음"
 
+msgid "None is free now"
+msgstr "지금 사용 가능한 것이 없습니다"
+
 msgid "None of these runs wrote metrics.json yet."
 msgstr "이 실행들은 아직 metrics.json을 작성하지 않았습니다."
 
@@ -15273,11 +15492,17 @@ msgstr "인증되지 않았습니다. bearer JWT, x-api-key 또는 세션을 제
 msgid "Not available on this server"
 msgstr "이 서버에서는 사용할 수 없습니다"
 
+msgid "Not available yet"
+msgstr "아직 사용할 수 없음"
+
 msgid "Not better than the best earlier run"
 msgstr "이전 최고 실행보다 좋지 않음"
 
 msgid "Not bound · configure in Settings → Links"
 msgstr "지정되지 않음 · 설정 → 링크에서 구성하세요"
+
+msgid "Not checked yet"
+msgstr "아직 확인 안 됨"
 
 msgid "Not configured"
 msgstr "구성되지 않음"
@@ -15347,6 +15572,9 @@ msgstr "이 버전에는 없음"
 
 msgid "Not passed to workspaces"
 msgstr "워크스페이스에 전달되지 않음"
+
+msgid "Not reachable at the last check"
+msgstr "마지막 확인 때 연결할 수 없었음"
 
 msgid "Not receiving events yet: Microsoft Graph refused the notification subscriptions. Check the app's admin consent and protected API approval, then reconnect."
 msgstr "아직 이벤트를 받지 못하고 있습니다. Microsoft Graph가 알림 구독을 거부했습니다. 앱의 관리자 동의와 보호된 API 승인을 확인한 뒤 다시 연결하세요."
@@ -15431,6 +15659,9 @@ msgstr "재시도가 필요한 항목이 없습니다"
 
 msgid "Nothing published in the last 30 days yet. Your rank appears once usage from this machine syncs, publishing as <0>{handle}</0>."
 msgstr "최근 30일 동안 게시된 사용량이 아직 없습니다. 이 기기의 사용량이 동기화되면 <0>{handle}</0>(으)로 게시되며 순위가 표시됩니다."
+
+msgid "Nothing starts until you approve."
+msgstr "승인하기 전에는 아무것도 시작되지 않습니다."
 
 msgid "Nothing to connect: it works on its own."
 msgstr "연결할 것이 없습니다. 단독으로 작동합니다."
@@ -16529,6 +16760,9 @@ msgstr "기타 환경"
 msgid "Other Hosts"
 msgstr "다른 호스트"
 
+msgid "Other machines"
+msgstr "다른 컴퓨터"
+
 msgid "Other people are using this project. Type <0>{projectName}</0> to confirm."
 msgstr "다른 사람이 이 프로젝트를 사용 중입니다. 확인하려면 <0>{projectName}</0>을(를) 입력하세요."
 
@@ -16710,6 +16944,24 @@ msgstr "유료 요금제"
 
 msgid "Paid plans are priced per user per month and billed for each active seat on your team. {planPrices}."
 msgstr "유료 플랜은 사용자당 월 요금이며, 팀의 활성 좌석마다 청구됩니다. {planPrices}."
+
+msgid "Paid run"
+msgstr "유료 실행"
+
+msgid "Paid runs"
+msgstr "유료 실행"
+
+msgid "Paid runs are off now."
+msgstr "지금은 유료 실행이 꺼져 있습니다."
+
+msgid "Paid runs are off until both limits are above 0."
+msgstr "두 한도가 모두 0보다 클 때까지 유료 실행은 꺼져 있습니다."
+
+msgid "Paid runs are off. {spent} spent in {month}."
+msgstr "유료 실행이 꺼져 있습니다. {month}에 {spent}을(를) 썼습니다."
+
+msgid "Paid runs are off. Set limits on Compute."
+msgstr "유료 실행이 꺼져 있습니다. 컴퓨팅에서 한도를 설정하세요."
 
 msgid "Paid work trial"
 msgstr "유급 업무 체험"
@@ -17100,6 +17352,9 @@ msgstr "{organizationName} 외부 사람은 접근 권한을 잃고 공개 링�
 
 msgid "People with access"
 msgstr "접근 권한이 있는 사람"
+
+msgid "Per hour"
+msgstr "시간당"
 
 msgid "per merged PR"
 msgstr "머지된 PR당"
@@ -17678,6 +17933,9 @@ msgstr "Pro와 Enterprise입니다. Microsoft Teams 트리거는 Enterprise가 �
 msgid "Pro Features"
 msgstr "Pro 기능"
 
+msgid "Problem"
+msgstr "문제"
+
 msgid "Process"
 msgstr "프로세스"
 
@@ -17986,6 +18244,9 @@ msgstr "Python 3"
 
 msgid "Python executable"
 msgstr "Python 실행 파일"
+
+msgid "Python on that machine"
+msgstr "해당 컴퓨터의 Python"
 
 msgid "Query events and feature flags"
 msgstr "이벤트와 기능 플래그 조회"
@@ -18364,6 +18625,9 @@ msgctxt "cloud workspace status"
 msgid "Ready"
 msgstr "준비됨"
 
+msgid "Ready at the last check"
+msgstr "마지막 확인 때 준비됨"
+
 msgid "Ready for a run"
 msgstr "실행 준비됨"
 
@@ -18383,6 +18647,9 @@ msgstr "리뷰 준비됨"
 #. placeholder {0}: error.message
 msgid "Ready for review failed: {0}"
 msgstr "리뷰 준비 완료 표시 실패: {0}"
+
+msgid "Ready for runs"
+msgstr "실행 준비 완료"
 
 msgid "Ready in"
 msgstr "준비 완료"
@@ -18756,6 +19023,9 @@ msgstr "플러그인에서 언제든지 제거할 수 있습니다."
 msgid "Remove link"
 msgstr "링크 제거"
 
+msgid "Remove machine"
+msgstr "컴퓨터 제거"
+
 msgid "Remove member"
 msgstr "멤버 제거"
 
@@ -18813,6 +19083,9 @@ msgstr "에이전트를 제거할"
 msgid "remove the PR link"
 msgstr "PR 링크를 제거할"
 
+msgid "Remove this machine?"
+msgstr "이 컴퓨터를 제거할까요?"
+
 msgid "Remove trigger"
 msgstr "트리거 제거"
 
@@ -18841,6 +19114,9 @@ msgstr "머지 대기열에서 뺐습니다"
 msgctxt "Paradev tool"
 msgid "Removed page storage"
 msgstr "페이지 저장소 제거 완료"
+
+msgid "Removed project"
+msgstr "삭제된 프로젝트"
 
 msgctxt "Paradev tool"
 msgid "Removed workspace share"
@@ -18937,6 +19213,9 @@ msgstr "드롭다운/메뉴 바 항목 안에 등록된 단축키를 렌더링�
 #. placeholder {0}: unbrokenDate(periodEnd)
 msgid "Renews on {0}"
 msgstr "{0}에 갱신됩니다"
+
+msgid "Rent a GPU for one run, and pay {name} for its time."
+msgstr "실행 1회용 GPU를 빌리고 사용 시간만큼 {name}에 지불합니다."
 
 msgid "Reopen"
 msgstr "다시 열기"
@@ -19891,11 +20170,20 @@ msgstr "에이전트가 시작되기 전에 새 클라우드 워크스페이스�
 msgid "Runs as a bash script when the environment builds. New workspaces start from the result."
 msgstr "환경을 빌드할 때 bash 스크립트로 실행됩니다. 새 워크스페이스는 그 결과에서 시작합니다."
 
+msgid "Runs cannot train on {name}"
+msgstr "{name}에서는 학습할 수 없습니다"
+
+msgid "Runs cannot train on this machine"
+msgstr "이 컴퓨터에서는 학습할 수 없습니다"
+
 msgid "Runs inside the Paradev app on that device, so updating it means updating the app there."
 msgstr "해당 기기의 Paradev 앱 안에서 실행되므로, 업데이트하려면 그 기기의 앱을 업데이트해야 합니다."
 
 msgid "Runs land in a workspace. Review the diff, merge what's good."
 msgstr "실행 결과는 워크스페이스에 도착합니다. 차이를 검토하고 괜찮은 것만 머지하세요."
+
+msgid "Runs on"
+msgstr "실행 위치"
 
 msgid "Runs that found no host online"
 msgstr "온라인 호스트를 찾지 못한 실행"
@@ -20434,6 +20722,9 @@ msgstr "CI 검사와 리뷰 스레드를 diff 옆에서 확인하고, 코멘트�
 
 msgid "See Conductor for current plans and account access"
 msgstr "현재 요금제 및 계정 접근 정보는 Conductor에서 확인하세요"
+
+msgid "See costs"
+msgstr "비용 보기"
 
 msgid "See how {companyName}'s GitHub stars have grown over time."
 msgstr "{companyName}의 GitHub 스타가 시간에 따라 어떻게 늘어났는지 확인하세요."
@@ -21032,6 +21323,9 @@ msgstr "개발자 비중"
 
 msgid "Share of listed models"
 msgstr "표시된 모델의 비율"
+
+msgid "Share of the monthly limit that is spent"
+msgstr "월 한도 중 사용한 비율"
 
 msgid "Share of tokens"
 msgstr "토큰 비중"
@@ -21845,6 +22139,9 @@ msgstr "지출"
 msgid "Spend 5 days in San Francisco building with us as part of the team."
 msgstr "팀의 일원으로 샌프란시스코에서 5일 동안 함께 개발합니다."
 
+msgid "Spending this month, all providers"
+msgstr "이번 달 지출, 모든 제공업체"
+
 msgid "Split"
 msgstr "분할"
 
@@ -21874,6 +22171,9 @@ msgstr "분할 패널"
 
 msgid "Split Right"
 msgstr "오른쪽으로 분할"
+
+msgid "Split the cost by"
+msgstr "비용 분류 기준"
 
 msgid "Split the current pane along its longer side"
 msgstr "현재 패널을 긴 쪽을 따라 분할합니다"
@@ -21921,6 +22221,9 @@ msgid "SS"
 msgstr "SS"
 
 msgid "SSH destination"
+msgstr "SSH 대상"
+
+msgid "SSH target"
 msgstr "SSH 대상"
 
 msgid "SSO (SAML / OIDC)"
@@ -22118,8 +22421,14 @@ msgstr "작업 보기에서 Linear 또는 GitHub 이슈로 바로 워크스페�
 msgid "Start your first cloud workspace."
 msgstr "첫 클라우드 워크스페이스를 시작하세요."
 
+msgid "Start, up to {cost}"
+msgstr "시작, 최대 {cost}"
+
 msgid "Started"
 msgstr "시작"
+
+msgid "Started by"
+msgstr "시작한 주체"
 
 msgctxt "Paradev tool"
 msgid "Started chat session"
@@ -22667,6 +22976,10 @@ msgstr "@{syncsAs}(으)로 동기화"
 msgid "System"
 msgstr "시스템"
 
+msgctxt "operating system"
+msgid "System"
+msgstr "시스템"
+
 msgid "System design"
 msgstr "시스템 설계"
 
@@ -22735,6 +23048,10 @@ msgstr "홈으로 가기"
 msgid "Take screenshot"
 msgstr "스크린샷 찍기"
 
+msgid "Taken"
+msgstr "사용 중"
+
+msgctxt "a GPU that can be rented"
 msgid "Taken"
 msgstr "사용 중"
 
@@ -23115,6 +23432,9 @@ msgstr "에이전트가 스킬과 도구를 사용하고, 이슈가 Linear에 �
 msgid "The agent watching the page reads each comment. It updates the page and replies in the thread."
 msgstr "페이지를 지켜보는 에이전트가 각 댓글을 읽고 페이지를 업데이트한 뒤 스레드에 답합니다."
 
+msgid "The API key is in the system keychain."
+msgstr "API 키는 시스템 키체인에 있습니다."
+
 msgid "The app is on {appVersion} but attached to a host service started by something else, likely an older CLI or another Paradev build. Restarting replaces it with this app's copy."
 msgstr "앱은 {appVersion}이지만 다른 것(오래된 CLI나 다른 Paradev 빌드일 가능성)이 시작한 호스트 서비스에 연결되어 있습니다. 다시 시작하면 이 앱의 복사본으로 교체됩니다."
 
@@ -23389,6 +23709,9 @@ msgstr "로컬 호스트 서비스가 방금 올라왔습니다. 지금 다시 �
 msgid "The majority of merged agent PRs need review only, with zero human edits."
 msgstr "머지된 에이전트 PR의 대부분이 사람의 수정 없이 리뷰만으로 끝납니다."
 
+msgid "The metrics and output end there until it answers."
+msgstr "응답할 때까지 지표와 출력은 여기에서 멈춥니다."
+
 msgid "The model declined to continue"
 msgstr "모델이 계속하기를 거부했습니다"
 
@@ -23489,6 +23812,9 @@ msgstr "플러그인 변경이 {seconds}초 안에 완료되지 않았습니다.
 msgid "The pool resets every month."
 msgstr "풀은 매달 초기화됩니다."
 
+msgid "The price for an hour times the time limit of the run."
+msgstr "시간당 가격에 실행의 시간 제한을 곱한 값입니다."
+
 msgid "The primary repository must be one of the environment's repositories"
 msgstr "기본 저장소는 환경의 저장소 중 하나여야 합니다"
 
@@ -23498,6 +23824,9 @@ msgstr "프로젝트의 체크아웃을 그대로 사용: 파일과 브랜치가
 #. placeholder {0}: params?.status
 msgid "The provider answered {0}."
 msgstr "제공사가 {0}을(를) 반환했습니다."
+
+msgid "The Python that has your training packages there."
+msgstr "그 컴퓨터에서 학습 패키지가 있는 Python입니다."
 
 msgid "The recorded settings are the same. The difference may be in the code."
 msgstr "기록된 설정은 같습니다. 차이는 코드에 있을 수 있습니다."
@@ -23925,6 +24254,12 @@ msgstr "이 초대는 이미 수락되었습니다."
 msgid "This invitation link is invalid or has expired."
 msgstr "이 초대 링크가 유효하지 않거나 만료되었습니다."
 
+msgid "This is over your limit for one run."
+msgstr "실행당 한도를 넘습니다."
+
+msgid "This is over your limit for the month."
+msgstr "월 한도를 넘습니다."
+
 msgid "This is taking longer than expected."
 msgstr "예상보다 오래 걸리고 있습니다."
 
@@ -24177,6 +24512,12 @@ msgstr "이 사용자는 이 기기의 호스트 서비스를 실행 중이므�
 msgid "This user runs the host service for this device and must remain an owner."
 msgstr "이 사용자는 이 기기의 호스트 서비스를 실행 중이므로 소유자로 남아야 합니다."
 
+msgid "This version of Anvil cannot train there. A machine that you can reach with SSH works under Other machines."
+msgstr "이 버전의 Anvil은 그곳에서 학습할 수 없습니다. SSH로 연결할 수 있는 컴퓨터는 다른 컴퓨터에서 사용할 수 있습니다."
+
+msgid "This version of Anvil trains on this machine only."
+msgstr "이 버전의 Anvil은 이 컴퓨터에서만 학습합니다."
+
 msgid "This view hit an error"
 msgstr "이 화면에서 오류가 발생했습니다"
 
@@ -24299,6 +24640,9 @@ msgstr "시간"
 msgctxt "how long a run took"
 msgid "Time"
 msgstr "소요 시간"
+
+msgid "Time limit"
+msgstr "시간 제한"
 
 msgid "Time shown in the charts"
 msgstr "차트에 표시되는 시간"
@@ -24551,6 +24895,9 @@ msgstr "총 비용"
 msgid "Total due"
 msgstr "결제할 금액"
 
+msgid "Total shown"
+msgstr "표시된 합계"
+
 msgid "Total spend"
 msgstr "총 지출"
 
@@ -24596,6 +24943,9 @@ msgstr "학습 중"
 msgid "Training {activeName}"
 msgstr "{activeName} 학습 중"
 
+msgid "Training has cost {spent} of your {limit} limit for {month}"
+msgstr "{month} 한도 {limit} 중 학습 비용으로 {spent}을(를) 썼습니다"
+
 msgid "Training loss"
 msgstr "학습 손실"
 
@@ -24613,6 +24963,9 @@ msgstr "학습 단계 수"
 
 msgid "Training stops when you quit. You can resume a run later from its last checkpoint."
 msgstr "종료하면 학습이 중지됩니다. 나중에 마지막 체크포인트부터 재개할 수 있습니다."
+
+msgid "Trains here"
+msgstr "여기에서 학습"
 
 msgid "Transcribing"
 msgstr "받아쓰기 중"
@@ -25071,6 +25424,9 @@ msgstr "다음 차례"
 msgid "Up to {0}"
 msgstr "최대 {0}"
 
+msgid "Up to {cost} for this run"
+msgstr "이 실행은 최대 {cost}"
+
 msgctxt "members"
 msgid "Up to {count}"
 msgstr "최대 {count}명"
@@ -25089,6 +25445,9 @@ msgstr "업데이트"
 
 msgid "Update {appName} on this machine to attach files"
 msgstr "파일을 첨부하려면 이 컴퓨터에서 {appName}을 업데이트하세요"
+
+msgid "Update Anvil on this host to train on other machines and providers."
+msgstr "다른 컴퓨터와 제공업체에서 학습하려면 이 호스트의 Anvil을 업데이트하세요."
 
 msgid "Update available"
 msgstr "업데이트 있음"
@@ -25421,6 +25780,9 @@ msgstr "이 리포지토리 사용"
 msgid "Use this when calling the Paradev API."
 msgstr "Paradev API를 호출할 때 사용하세요."
 
+msgid "Use user@host or a Host name from your SSH settings, without spaces or options."
+msgstr "공백이나 옵션 없이 user@host 또는 SSH 설정의 Host 이름을 사용하세요."
+
 msgid "Use voice transcription and push-to-talk features."
 msgstr "음성 받아쓰기와 푸시 투 토크 기능을 사용합니다."
 
@@ -25710,6 +26072,9 @@ msgstr "{account} 대기 중"
 
 msgid "Waiting for {name}…"
 msgstr "{name} 기다리는 중…"
+
+msgid "Waiting for {placeName}"
+msgstr "{placeName} 대기 중"
 
 msgid "Waiting for a free slot…"
 msgstr "빈 자리를 기다리는 중…"
@@ -26095,6 +26460,9 @@ msgstr "전체 잔액(제공량 및 크레딧)이 {threshold} 아래로 떨어�
 msgid "When the whole balance falls below"
 msgstr "전체 잔액이 다음 아래로 떨어질 때"
 
+msgid "Where"
+msgstr "위치"
+
 msgid "Where detected-port badges in the sidebar open when clicked."
 msgstr "사이드바의 감지된 포트 배지를 클릭했을 때 열리는 위치입니다."
 
@@ -26148,6 +26516,9 @@ msgstr "이 환경에서 클라우드 에이전트가 MCP 서버를 사용할 �
 
 msgid "Who can open it"
 msgstr "열 수 있는 사람"
+
+msgid "Who started it"
+msgstr "시작한 사람"
 
 msgid "Who used what, last 2 hours"
 msgstr "최근 2시간의 사용 내역"
@@ -26531,6 +26902,10 @@ msgstr "어제"
 msgid "you"
 msgstr "나"
 
+msgid "You"
+msgstr "나"
+
+msgctxt "who started a run"
 msgid "You"
 msgstr "나"
 

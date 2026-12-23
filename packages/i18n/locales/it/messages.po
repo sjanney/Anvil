@@ -317,6 +317,10 @@ msgstr "{0, plural, one {# workspace archiviato} other {# workspace archiviati}}
 msgid "{0, plural, one {# workspace} other {# workspaces}}"
 msgstr "{0, plural, one {# workspace} other {# workspace}}"
 
+#. placeholder {0}: lost.length
+msgid "{0, plural, one {Anvil lost contact with # run. It may still be training.} other {Anvil lost contact with # runs. They may still be training.}}"
+msgstr "{0, plural, one {Anvil ha perso il contatto con # esecuzione. Forse si sta ancora addestrando.} other {Anvil ha perso il contatto con # esecuzioni. Forse si stanno ancora addestrando.}}"
+
 #. placeholder {0}: targets.length
 msgid "{0, plural, one {Archived # automation} other {Archived # automations}}"
 msgstr "{0, plural, one {# automazione archiviata} other {# automazioni archiviate}}"
@@ -535,6 +539,7 @@ msgstr "{0} che termina con {1}"
 msgid "{0} files already exist in {where}. Do you want to replace them?"
 msgstr "{0} file esistono già in {where}. Vuoi sostituirli?"
 
+#. placeholder {0}: formatBytes(check.freeDiskBytes)
 #. placeholder {0}: formatBytes(data.freeDiskBytes)
 #. placeholder {0}: formatBytes(free)
 msgid "{0} free"
@@ -629,7 +634,9 @@ msgstr "{0} controlli su {1} in esecuzione"
 msgid "{0} of {1} GB"
 msgstr "{0} di {1} GB"
 
+#. placeholder {0}: watts(powerW)
 #. placeholder {0}: watts(processor.powerW)
+#. placeholder {1}: watts(powerLimitW)
 #. placeholder {1}: watts(processor.powerLimitW)
 msgctxt "watts"
 msgid "{0} of {1} W"
@@ -709,6 +716,7 @@ msgstr "{0} aggiornato"
 msgid "{0} vs {1}"
 msgstr "{0} contro {1}"
 
+#. placeholder {0}: watts(powerW)
 #. placeholder {0}: watts(processor.powerW)
 msgctxt "watts"
 msgid "{0} W"
@@ -1276,6 +1284,10 @@ msgstr "{hostName} è offline"
 msgid "{hotkeyText} to hide"
 msgstr "{hotkeyText} per nascondere"
 
+msgctxt "price for an hour"
+msgid "{hourly}/h"
+msgstr "{hourly}/h"
+
 msgid "{hours, plural, one {Deleted # hour after archiving} other {Deleted # hours after archiving}}"
 msgstr "{hours, plural, one {Eliminati # ora dopo l'archiviazione} other {Eliminati # ore dopo l'archiviazione}}"
 
@@ -1333,6 +1345,9 @@ msgstr "Quota usata di {label}: {summary}. Apri le impostazioni di utilizzo"
 msgid "{label} used"
 msgstr "{label} utilizzato"
 
+msgid "{left} is left for new runs."
+msgstr "Restano {left} per nuove esecuzioni."
+
 msgid "{level} · {gate} · {statusLabel}"
 msgstr "{level} · {gate} · {statusLabel}"
 
@@ -1353,6 +1368,9 @@ msgstr "{lines, plural, one {Citazione} other {Citazione · # righe}}"
 
 msgid "{localHostName} (this device)"
 msgstr "{localHostName} (questo dispositivo)"
+
+msgid "{lost, plural, one {Anvil lost contact with # run. It may still be training.} other {Anvil lost contact with # runs. They may still be training.}}"
+msgstr "{lost, plural, one {Anvil ha perso il contatto con # esecuzione. Forse si sta ancora addestrando.} other {Anvil ha perso il contatto con # esecuzioni. Forse si stanno ancora addestrando.}}"
 
 msgid "{machineSize} (not on your plan)"
 msgstr "{machineSize} (non incluso nel tuo piano)"
@@ -1423,6 +1441,9 @@ msgstr "{name} non può ricevere messaggi ora."
 msgid "{name} can't take messages. Your text is back in the main chat."
 msgstr "{name} non può ricevere messaggi. Il tuo testo è di nuovo nella chat principale."
 
+msgid "{name} did not answer"
+msgstr "{name} non ha risposto"
+
 msgid "{name} failed"
 msgstr "{name} non è riuscito"
 
@@ -1457,6 +1478,12 @@ msgstr "{name} è installato"
 #. js-lingui-explicit-id
 msgid "serverError.plugins.marketplaceNotAdded"
 msgstr "{name} non è aggiunto"
+
+msgid "{name} is not available yet"
+msgstr "{name} non è ancora disponibile"
+
+msgid "{name} is not checked yet"
+msgstr "{name} non è ancora stato controllato"
 
 msgid "{name} is over the {MAX_ATTACHMENT_MB} MB limit"
 msgstr "{name} supera il limite di {MAX_ATTACHMENT_MB} MB"
@@ -1617,6 +1644,10 @@ msgstr "{price} per utente/mese"
 msgid "{price} per user/month, {gbHours} cloud GB-hours per seat each month"
 msgstr "{price} per utente/mese, {gbHours} GB-ore cloud per postazione al mese"
 
+msgctxt "price for an hour"
+msgid "{price}/h"
+msgstr "{price}/h"
+
 msgid "{price}/user/mo"
 msgstr "{price}/utente/mese"
 
@@ -1737,6 +1768,9 @@ msgstr "{skipped, plural, one {# saltato} other {# saltati}}"
 msgid "{spent} of {limit} used"
 msgstr "{spent} di {limit} utilizzati"
 
+msgid "{spent} of {month}, and at most {run} for one run"
+msgstr "{spent} di {month}, e al massimo {run} per esecuzione"
+
 msgid "{starCount} stars and counting"
 msgstr "{starCount} star e continuano a crescere"
 
@@ -1787,6 +1821,12 @@ msgstr "{totalPortCount, plural, one {# porta} other {# porte}} in {workspaceCou
 
 msgid "{totalWorkspaceCount, plural, one {# workspace} other {# workspaces}}"
 msgstr "{totalWorkspaceCount, plural, one {# workspace} other {# workspace}}"
+
+msgid "{training, plural, one {# run is training on {name}} other {# runs are training on {name}}}"
+msgstr "{training, plural, one {# esecuzione si sta addestrando su {name}} other {# esecuzioni si stanno addestrando su {name}}}"
+
+msgid "{training, plural, one {# training} other {# training}}"
+msgstr "{training, plural, one {# in addestramento} other {# in addestramento}}"
 
 msgid "{uncommittedCount, plural, one {# file changed} other {# files changed}}"
 msgstr "{uncommittedCount, plural, one {# file modificato} other {# file modificati}}"
@@ -2137,6 +2177,9 @@ msgstr "Le istruzioni di un'automazione cloud possono contenere al massimo {max}
 msgid "serverError.common.cloudWorkspaceCannotCallThis"
 msgstr "Un workspace cloud non può chiamare {path}. Fallo da un client in cui hai effettuato l'accesso."
 
+msgid "A cost is an estimate until the bill of the provider confirms it."
+msgstr "Un costo è una stima finché la fattura del fornitore non lo conferma."
+
 msgid "A delete is already in progress for {workspaceName}."
 msgstr "Un'eliminazione è già in corso per {workspaceName}."
 
@@ -2276,6 +2319,9 @@ msgstr "Chi siamo"
 #. placeholder {0}: formatElapsed(0, expectedMs)
 msgid "about {0}"
 msgstr "circa {0}"
+
+msgid "About {amount}, until the bill confirms it"
+msgstr "Circa {amount}, finché la fattura non lo conferma"
 
 msgid "About {displayName}"
 msgstr "Informazioni su {displayName}"
@@ -2588,6 +2634,9 @@ msgstr "Aggiungi etichetta"
 msgid "Add listening agent"
 msgstr "Aggiungi agente in ascolto"
 
+msgid "Add machine"
+msgstr "Aggiungi computer"
+
 msgid "Add member"
 msgstr "Aggiungi membro"
 
@@ -2756,6 +2805,9 @@ msgstr "Aggiunta alla coda…"
 
 msgid "Adding..."
 msgstr "Aggiunta in corso..."
+
+msgid "Address"
+msgstr "Indirizzo"
 
 msgid "Address Comments with Agent"
 msgstr "Rispondi ai commenti con un agente"
@@ -3240,6 +3292,10 @@ msgstr "Sai sempre quale agente ha bisogno di te, con notifiche che portano drit
 msgid "Amount"
 msgstr "Importo"
 
+msgctxt "who started a run"
+msgid "An agent"
+msgstr "Un agente"
+
 msgid "An agent completes multi-file changes end to end."
 msgstr "Un agente completa modifiche su più file dall'inizio alla fine."
 
@@ -3318,6 +3374,9 @@ msgstr "un altro Dev"
 msgid "another device"
 msgstr "un altro dispositivo"
 
+msgid "Another machine"
+msgstr "Un altro computer"
+
 msgid "Another row already uses this name."
 msgstr "Un'altra riga usa già questo nome."
 
@@ -3343,8 +3402,23 @@ msgstr "Anthropic ha rifiutato questo token."
 msgid "Anvil also stops a run when its loss explodes or is not a number."
 msgstr "Anvil interrompe un’esecuzione anche quando la sua loss esplode o non è un numero."
 
+msgid "Anvil connects with SSH, using your own keys and SSH settings."
+msgstr "Anvil si collega con SSH, usando le tue chiavi e impostazioni SSH."
+
+msgid "Anvil could not load other machines, so this run trains on this machine."
+msgstr "Anvil non ha potuto caricare gli altri computer, quindi questa esecuzione si addestra su questo computer."
+
+msgid "Anvil could not reach this machine"
+msgstr "Anvil non ha raggiunto questo computer"
+
+msgid "Anvil forgets {name}. Files on that machine stay there."
+msgstr "Anvil dimentica {name}. I file su quel computer restano lì."
+
 msgid "Anvil found no GPU, so runs use the CPU, one at a time."
 msgstr "Anvil non ha trovato GPU, quindi le esecuzioni usano la CPU, una alla volta."
+
+msgid "Anvil found no GPU. Runs there use the CPU."
+msgstr "Anvil non ha trovato GPU. Le esecuzioni lì usano la CPU."
 
 msgid "Anvil has no saved code for this run. It saves the code of each run in a Git project."
 msgstr "Anvil non ha codice salvato per questa esecuzione. Salva il codice di ogni esecuzione in un progetto Git."
@@ -3352,8 +3426,20 @@ msgstr "Anvil non ha codice salvato per questa esecuzione. Salva il codice di og
 msgid "Anvil holds some rows back to measure the validation loss."
 msgstr "Anvil tiene da parte alcune righe per misurare la perdita di validazione."
 
+msgid "Anvil keeps the key in the system keychain and does not show it again."
+msgstr "Anvil conserva la chiave nel portachiavi di sistema e non la mostra più."
+
 msgid "Anvil reads Hugging Face Trainer logs, and lines such as \"step 10 loss 0.5\". For any other script, write one line for each step:"
 msgstr "Anvil legge i log di Hugging Face Trainer e righe come \"step 10 loss 0.5\". Per qualsiasi altro script, scrivi una riga per ogni passo:"
+
+msgid "Anvil refuses a run that could cost more than these. 0 turns paid runs off."
+msgstr "Anvil rifiuta le esecuzioni che potrebbero costare di più. 0 disattiva le esecuzioni a pagamento."
+
+msgid "Anvil removes the API key from the system keychain."
+msgstr "Anvil rimuove la chiave API dal portachiavi di sistema."
+
+msgid "Anvil sends your code and dataset to {placeName}, then brings back the logs, metrics and checkpoints."
+msgstr "Anvil invia il codice e il set di dati a {placeName}, poi riporta log, metriche e checkpoint."
 
 msgid "Anvil stopped this run at its time limit."
 msgstr "Anvil ha interrotto questa esecuzione al limite di tempo."
@@ -3584,11 +3670,17 @@ msgctxt "job application"
 msgid "Apply"
 msgstr "Candidati"
 
+msgid "Approve"
+msgstr "Approva"
+
 msgid "Approve edits"
 msgstr "Approva modifiche"
 
 msgid "Approve for me"
 msgstr "Approva per me"
+
+msgid "Approve, up to {most}"
+msgstr "Approva, fino a {most}"
 
 msgid "approved"
 msgstr "ha approvato"
@@ -4836,6 +4928,9 @@ msgstr "Cambia icona"
 msgid "Change limit"
 msgstr "Modifica limite"
 
+msgid "Change limits"
+msgstr "Cambia limiti"
+
 msgid "Change location"
 msgstr "Cambia posizione"
 
@@ -5006,6 +5101,9 @@ msgstr "Chat"
 msgid "Chats and tasks need {agents}. You can install it later in Settings → Agents, or when you start your first chat."
 msgstr "Chat e attività richiedono {agents}. Puoi installarlo più tardi in Impostazioni → Agenti, oppure quando avvii la tua prima chat."
 
+msgid "Check"
+msgstr "Controlla"
+
 msgid "Check again"
 msgstr "Controlla di nuovo"
 
@@ -5023,6 +5121,9 @@ msgstr "Controlla aggiornamenti..."
 
 msgid "Check in on your agents from anywhere with our mobile app. Start work on your computer, cloud or remote machine. Comes with native PR, diff, and page viewer."
 msgstr "Controlla i tuoi agenti ovunque con la nostra app mobile. Avvia il lavoro sul tuo computer, nel cloud o su una macchina remota. Include visualizzatori nativi per PR, diff e pagine."
+
+msgid "Check it to see its GPUs, memory and disk."
+msgstr "Controllalo per vedere GPU, memoria e disco."
 
 msgid "Check my setup"
 msgstr "Verifica la mia configurazione"
@@ -6048,6 +6149,10 @@ msgstr "Conflitti con {0}"
 msgid "Connect"
 msgstr "Collega"
 
+msgctxt "a cloud provider of GPUs"
+msgid "Connect"
+msgstr "Collega"
+
 msgid "Connect {account}"
 msgstr "Collega {account}"
 
@@ -6110,6 +6215,9 @@ msgstr "Collega GitHub…"
 
 msgid "Connect Google"
 msgstr "Collega Google"
+
+msgid "Connect it on the Compute page"
+msgstr "Collegalo nella pagina Calcolo"
 
 msgid "Connect Linear"
 msgstr "Collega Linear"
@@ -6610,11 +6718,26 @@ msgstr "Costo"
 msgid "Cost · $ per merged PR"
 msgstr "Costo · $ per PR unita"
 
+msgid "Cost by day"
+msgstr "Costo per giorno"
+
+msgid "Cost of each day this month"
+msgstr "Costo di ogni giorno di questo mese"
+
 msgid "Cost per merged PR"
 msgstr "Costo per PR unita"
 
 msgid "Cost to you: $0"
 msgstr "Costo per te: $0"
+
+msgid "Costs"
+msgstr "Costi"
+
+msgid "Could cost {cost}, over your {monthLimit} limit for the month"
+msgstr "Potrebbe costare {cost}, oltre il tuo limite mensile di {monthLimit}"
+
+msgid "Could cost {cost}, over your {runLimit} limit for a run"
+msgstr "Potrebbe costare {cost}, oltre il tuo limite di {runLimit} per esecuzione"
 
 msgid "Could not add agent"
 msgstr "Impossibile aggiungere l’agente"
@@ -6666,6 +6789,9 @@ msgstr "Impossibile connettere {plugin}. Riprova."
 
 msgid "Could not copy the link"
 msgstr "Impossibile copiare il link"
+
+msgid "Could not copy to the clipboard"
+msgstr "Impossibile copiare negli appunti"
 
 msgid "Could not create cloud workspace"
 msgstr "Impossibile creare il workspace cloud"
@@ -8519,6 +8645,9 @@ msgstr "Disconnetti"
 msgid "Disconnect {accountLogin}?"
 msgstr "Disconnettere {accountLogin}?"
 
+msgid "Disconnect {name}?"
+msgstr "Disconnettere {name}?"
+
 msgid "Disconnect {title}"
 msgstr "Scollega {title}"
 
@@ -9254,6 +9383,9 @@ msgstr "esc per chiudere"
 msgid "esc to exit"
 msgstr "esc per uscire"
 
+msgid "estimate"
+msgstr "stima"
+
 msgid "estimated cost"
 msgstr "costo stimato"
 
@@ -9284,6 +9416,9 @@ msgstr "Ogni agente opera nel proprio worktree e branch Git, mantenendo separati
 
 msgid "Every axis is carrying its weight for the next tier. Hold it and the tier follows."
 msgstr "Ogni asse fa la sua parte per il livello successivo. Mantienilo e il livello arriva da sé."
+
+msgid "Every charge"
+msgstr "Tutti gli addebiti"
 
 msgid "Every day at <0>9:00 AM</0>"
 msgstr "Ogni giorno alle <0>9:00</0>"
@@ -10282,8 +10417,8 @@ msgstr "Eseguire il fine-tuning di un piccolo modello con LoRA"
 msgid "Fine-tune an adapter (LoRA)"
 msgstr "Fine-tuning di un adattatore (LoRA)"
 
-msgid "Fine-tune an open model on your data, or run your own training script on this machine."
-msgstr "Affina un modello aperto con i tuoi dati oppure esegui il tuo script di addestramento su questo computer."
+msgid "Fine-tune an open model on your data, or run your own training script."
+msgstr "Perfeziona un modello aperto sui tuoi dati o esegui il tuo script di addestramento."
 
 msgid "Fine-tune with LoRA"
 msgstr "Esegui il fine-tuning con LoRA"
@@ -10476,6 +10611,9 @@ msgstr "Per un progetto, apri l’importatore per collegarlo."
 msgid "For a run that prints nothing and saves no new metrics."
 msgstr "Per un’esecuzione che non stampa nulla e non salva nuove metriche."
 
+msgid "For all providers together."
+msgstr "Per tutti i fornitori insieme."
+
 msgid "For bug reports and feature requests, the fastest path is a GitHub issue at <0>{githubHandle}</0>. Our community lives on <1>Discord</1>, and we post updates on <2>X ({xHandle})</2> and <3>LinkedIn</3>."
 msgstr "Per segnalazioni di bug e richieste di funzioni, la via più rapida è una issue su GitHub all'indirizzo <0>{githubHandle}</0>. La nostra community vive su <1>Discord</1> e pubblichiamo aggiornamenti su <2>X ({xHandle})</2> e <3>LinkedIn</3>."
 
@@ -10621,8 +10759,19 @@ msgstr "Ingegnere fondatore"
 msgid "Free"
 msgstr "Free"
 
+msgctxt "a GPU that can be rented"
+msgid "Free"
+msgstr "Libera"
+
+msgctxt "it costs nothing"
+msgid "Free"
+msgstr "Gratis"
+
 msgid "Free credits"
 msgstr "Crediti gratuiti"
+
+msgid "Free disk"
+msgstr "Disco libero"
 
 msgid "Free disk space to keep (GiB)"
 msgstr "Spazio su disco da lasciare libero (GiB)"
@@ -11032,6 +11181,12 @@ msgstr "GPU {0}"
 msgctxt "how many GPUs a training run uses"
 msgid "GPU × {0}"
 msgstr "GPU × {0}"
+
+msgid "GPUs and prices"
+msgstr "GPU e prezzi"
+
+msgid "GPUs at the last check"
+msgstr "GPU all'ultimo controllo"
 
 msgid "Grant the OS permissions Paradev needs."
 msgstr "Concedi le autorizzazioni di sistema di cui Paradev ha bisogno."
@@ -11539,6 +11694,12 @@ msgstr "Se `paradev` non viene trovato, esegui lo stesso comando con `superset`:
 
 msgid "If ChatGPT says device code sign-in is off, turn it on in ChatGPT settings and start again."
 msgstr "Se ChatGPT indica che l'accesso con codice dispositivo è disattivato, attivalo nelle impostazioni di ChatGPT e ricomincia."
+
+msgid "If every paid run that waits or trains now uses its full time limit, that rises to {atMost}."
+msgstr "Se ogni esecuzione a pagamento in attesa o in corso usa tutto il limite di tempo, si arriva a {atMost}."
+
+msgid "If this computer never connected to it, first run <0>ssh {shownTarget}</0> once in a terminal and accept its host key."
+msgstr "Se questo computer non si è mai collegato, esegui prima <0>ssh {shownTarget}</0> una volta in un terminale e accetta la chiave host."
 
 msgid "If you choose to move, save your branches and export the data you want to keep. Exports do not import Conductor chats into {companyName}."
 msgstr "Se decidi di cambiare, salva i branch ed esporta i dati da conservare. Le esportazioni non importano le chat di Conductor in {companyName}."
@@ -12512,6 +12673,9 @@ msgstr "Ultima attività dell'agente {0}"
 msgid "Last agent message"
 msgstr "Ultimo messaggio dell’agente"
 
+msgid "Last check"
+msgstr "Ultimo controllo"
+
 msgid "Last day of each month"
 msgstr "L'ultimo giorno di ogni mese"
 
@@ -12689,6 +12853,9 @@ msgstr "Uscito dall'organizzazione"
 
 msgid "Left team"
 msgstr "Uscito dal team"
+
+msgid "Left this month"
+msgstr "Rimasto questo mese"
 
 msgid "Less"
 msgstr "Meno"
@@ -13292,6 +13459,12 @@ msgstr "Tooltip con sola scorciatoia su hover prolungato; il suo stile chip è o
 msgid "Long-running commands, such as a dev server. Each workspace opens the default one when it starts."
 msgstr "Comandi a lunga esecuzione, come un server di sviluppo. Ogni workspace apre il terminale predefinito all'avvio."
 
+msgid "Longest allowed"
+msgstr "Il massimo consentito"
+
+msgid "Longest allowed ({longest})"
+msgstr "Il massimo consentito ({longest})"
+
 msgid "Longest run (hours)"
 msgstr "Esecuzione più lunga (ore)"
 
@@ -13319,6 +13492,21 @@ msgstr "Mi sembra buono"
 msgctxt "quick reply button"
 msgid "Looks good"
 msgstr "Mi sembra buono"
+
+msgid "Lost contact {lostSince}. {lostName} may still be training."
+msgstr "Contatto perso {lostSince}. {lostName} forse si sta ancora addestrando."
+
+msgid "Lost contact since {time}, it may still be training."
+msgstr "Contatto perso dal {time}, forse si sta ancora addestrando."
+
+msgid "Lost contact with {name}"
+msgstr "Contatto perso con {name}"
+
+msgid "Lost contact with {placeName} since {time}, it may still be training."
+msgstr "Contatto perso con {placeName} dal {time}, forse si sta ancora addestrando."
+
+msgid "Lost contact, it may still be training."
+msgstr "Contatto perso, forse si sta ancora addestrando."
 
 msgid "Low"
 msgstr "Bassa"
@@ -13945,11 +14133,20 @@ msgstr "la maggior parte degli sviluppatori"
 msgid "Most examples to use"
 msgstr "Numero massimo di esempi"
 
+msgid "Most it can cost"
+msgstr "Costo massimo"
+
 msgid "Most of software history"
 msgstr "Quasi tutta la storia del software"
 
 msgid "Most runs"
 msgstr "Numero massimo di esecuzioni"
+
+msgid "Most to spend in a month (USD)"
+msgstr "Spesa massima in un mese (USD)"
+
+msgid "Most to spend on one run (USD)"
+msgstr "Spesa massima per esecuzione (USD)"
 
 msgid "Most training time (hours)"
 msgstr "Tempo massimo di addestramento (ore)"
@@ -14217,6 +14414,10 @@ msgstr "Rete"
 msgid "Network Changed"
 msgstr "Rete cambiata"
 
+msgid "Never"
+msgstr "Mai"
+
+msgctxt "a check of a machine"
 msgid "Never"
 msgstr "Mai"
 
@@ -14537,6 +14738,9 @@ msgstr "Ancora nessun agente"
 msgid "No agents yet."
 msgstr "Ancora nessun agente."
 
+msgid "No answer"
+msgstr "Nessuna risposta"
+
 msgid "No API keys yet."
 msgstr "Ancora nessuna chiave API."
 
@@ -14585,6 +14789,9 @@ msgstr "Ancora nessuna modifica su questo branch."
 
 msgid "No changes to display."
 msgstr "Nessuna modifica da mostrare."
+
+msgid "No charges this month."
+msgstr "Nessun addebito questo mese."
 
 msgid "No chats found"
 msgstr "Nessuna chat trovata"
@@ -14733,6 +14940,9 @@ msgstr "Nessun font trovato."
 
 msgid "No git remote detected"
 msgstr "Nessun remote git rilevato"
+
+msgid "No GPU is offered now."
+msgstr "Nessuna GPU è offerta ora."
 
 msgid "No group"
 msgstr "Nessun gruppo"
@@ -14965,6 +15175,12 @@ msgstr "Nessuna PR per questo branch"
 
 msgid "No prefix"
 msgstr "Nessun prefisso"
+
+msgid "No price"
+msgstr "Nessun prezzo"
+
+msgid "No price, so Anvil cannot limit the cost"
+msgstr "Nessun prezzo, quindi Anvil non può limitare il costo"
 
 msgid "No priority"
 msgstr "Nessuna priorità"
@@ -15243,6 +15459,9 @@ msgstr "nessuno"
 msgid "None"
 msgstr "Nessuno"
 
+msgid "None is free now"
+msgstr "Nessuna libera ora"
+
 msgid "None of these runs wrote metrics.json yet."
 msgstr "Nessuna di queste esecuzioni ha ancora scritto metrics.json."
 
@@ -15273,11 +15492,17 @@ msgstr "Non autenticato. Fornisci un JWT bearer, x-api-key o una sessione."
 msgid "Not available on this server"
 msgstr "Non disponibile su questo server"
 
+msgid "Not available yet"
+msgstr "Non ancora disponibile"
+
 msgid "Not better than the best earlier run"
 msgstr "Non migliore della migliore esecuzione precedente"
 
 msgid "Not bound · configure in Settings → Links"
 msgstr "Non assegnato · configura in Impostazioni → Link"
+
+msgid "Not checked yet"
+msgstr "Non ancora controllato"
 
 msgid "Not configured"
 msgstr "Non configurato"
@@ -15347,6 +15572,9 @@ msgstr "Non presente in questa versione"
 
 msgid "Not passed to workspaces"
 msgstr "Non passata ai workspace"
+
+msgid "Not reachable at the last check"
+msgstr "Non raggiungibile all'ultimo controllo"
 
 msgid "Not receiving events yet: Microsoft Graph refused the notification subscriptions. Check the app's admin consent and protected API approval, then reconnect."
 msgstr "Non stai ancora ricevendo eventi: Microsoft Graph ha rifiutato le sottoscrizioni alle notifiche. Controlla il consenso amministrativo dell'app e l'approvazione delle API protette, poi ricollegati."
@@ -15431,6 +15659,9 @@ msgstr "Non c'è nulla da riprovare"
 
 msgid "Nothing published in the last 30 days yet. Your rank appears once usage from this machine syncs, publishing as <0>{handle}</0>."
 msgstr "Ancora nessuna pubblicazione negli ultimi 30 giorni. La tua posizione comparirà una volta sincronizzato l'utilizzo di questa macchina, pubblicando come <0>{handle}</0>."
+
+msgid "Nothing starts until you approve."
+msgstr "Nulla parte finché non approvi."
 
 msgid "Nothing to connect: it works on its own."
 msgstr "Niente da collegare: funziona da solo."
@@ -16529,6 +16760,9 @@ msgstr "Altri ambienti"
 msgid "Other Hosts"
 msgstr "Altri host"
 
+msgid "Other machines"
+msgstr "Altri computer"
+
 msgid "Other people are using this project. Type <0>{projectName}</0> to confirm."
 msgstr "Altre persone stanno usando questo progetto. Digita <0>{projectName}</0> per confermare."
 
@@ -16710,6 +16944,24 @@ msgstr "Piani a pagamento"
 
 msgid "Paid plans are priced per user per month and billed for each active seat on your team. {planPrices}."
 msgstr "I piani a pagamento hanno un prezzo per utente al mese e sono fatturati per ogni postazione attiva del team. {planPrices}."
+
+msgid "Paid run"
+msgstr "Esecuzione a pagamento"
+
+msgid "Paid runs"
+msgstr "Esecuzioni a pagamento"
+
+msgid "Paid runs are off now."
+msgstr "Le esecuzioni a pagamento ora sono disattivate."
+
+msgid "Paid runs are off until both limits are above 0."
+msgstr "Le esecuzioni a pagamento sono disattivate finché entrambi i limiti non superano 0."
+
+msgid "Paid runs are off. {spent} spent in {month}."
+msgstr "Le esecuzioni a pagamento sono disattivate. {spent} spesi a {month}."
+
+msgid "Paid runs are off. Set limits on Compute."
+msgstr "Le esecuzioni a pagamento sono disattivate. Imposta i limiti in Calcolo."
 
 msgid "Paid work trial"
 msgstr "Prova di lavoro retribuita"
@@ -17100,6 +17352,9 @@ msgstr "Le persone esterne a {organizationName} perdono l’accesso e il link pu
 
 msgid "People with access"
 msgstr "Persone con accesso"
+
+msgid "Per hour"
+msgstr "All'ora"
 
 msgid "per merged PR"
 msgstr "per PR unita"
@@ -17678,6 +17933,9 @@ msgstr "Pro ed Enterprise. I trigger di Microsoft Teams richiedono Enterprise. S
 msgid "Pro Features"
 msgstr "Funzioni Pro"
 
+msgid "Problem"
+msgstr "Problema"
+
 msgid "Process"
 msgstr "Processo"
 
@@ -17986,6 +18244,9 @@ msgstr "Python 3"
 
 msgid "Python executable"
 msgstr "Eseguibile Python"
+
+msgid "Python on that machine"
+msgstr "Python su quel computer"
 
 msgid "Query events and feature flags"
 msgstr "Interroga eventi e feature flag"
@@ -18364,6 +18625,9 @@ msgctxt "cloud workspace status"
 msgid "Ready"
 msgstr "Pronto"
 
+msgid "Ready at the last check"
+msgstr "Pronto all'ultimo controllo"
+
 msgid "Ready for a run"
 msgstr "Pronta per un’esecuzione"
 
@@ -18383,6 +18647,9 @@ msgstr "Pronto per la revisione"
 #. placeholder {0}: error.message
 msgid "Ready for review failed: {0}"
 msgstr "Contrassegno come pronta per la revisione non riuscito: {0}"
+
+msgid "Ready for runs"
+msgstr "Pronto per le esecuzioni"
 
 msgid "Ready in"
 msgstr "Pronto in"
@@ -18756,6 +19023,9 @@ msgstr "Puoi rimuoverlo in qualsiasi momento in Plugin."
 msgid "Remove link"
 msgstr "Rimuovi link"
 
+msgid "Remove machine"
+msgstr "Rimuovi computer"
+
 msgid "Remove member"
 msgstr "Rimuovi il membro"
 
@@ -18813,6 +19083,9 @@ msgstr "rimuovere l'agente"
 msgid "remove the PR link"
 msgstr "rimuovere il link alla PR"
 
+msgid "Remove this machine?"
+msgstr "Rimuovere questo computer?"
+
 msgid "Remove trigger"
 msgstr "Rimuovi trigger"
 
@@ -18841,6 +19114,9 @@ msgstr "Rimossa dalla coda di unione"
 msgctxt "Paradev tool"
 msgid "Removed page storage"
 msgstr "Storage della pagina rimosso"
+
+msgid "Removed project"
+msgstr "Progetto rimosso"
 
 msgctxt "Paradev tool"
 msgid "Removed workspace share"
@@ -18937,6 +19213,9 @@ msgstr "Renderizza una scorciatoia registrata dentro le voci dei menu a discesa 
 #. placeholder {0}: unbrokenDate(periodEnd)
 msgid "Renews on {0}"
 msgstr "Si rinnova il {0}"
+
+msgid "Rent a GPU for one run, and pay {name} for its time."
+msgstr "Noleggia una GPU per un'esecuzione e paga a {name} il tempo usato."
 
 msgid "Reopen"
 msgstr "Riapri"
@@ -19891,11 +20170,20 @@ msgstr "Viene eseguito come script bash in ogni nuovo workspace cloud prima dell
 msgid "Runs as a bash script when the environment builds. New workspaces start from the result."
 msgstr "Viene eseguito come script bash quando l'ambiente viene compilato. I nuovi workspace partono dal risultato."
 
+msgid "Runs cannot train on {name}"
+msgstr "Le esecuzioni non possono addestrarsi su {name}"
+
+msgid "Runs cannot train on this machine"
+msgstr "Le esecuzioni non possono addestrarsi su questo computer"
+
 msgid "Runs inside the Paradev app on that device, so updating it means updating the app there."
 msgstr "Viene eseguito nell'app Paradev su quel dispositivo, quindi aggiornarlo significa aggiornare l'app lì."
 
 msgid "Runs land in a workspace. Review the diff, merge what's good."
 msgstr "Le esecuzioni arrivano in un workspace. Rivedi il diff, unisci ciò che va bene."
+
+msgid "Runs on"
+msgstr "Viene eseguita su"
 
 msgid "Runs that found no host online"
 msgstr "Esecuzioni che non hanno trovato un host online"
@@ -20434,6 +20722,9 @@ msgstr "Vedi i controlli CI e i thread di revisione accanto al diff e rimanda i 
 
 msgid "See Conductor for current plans and account access"
 msgstr "Consulta Conductor per i piani e l'accesso agli account attuali"
+
+msgid "See costs"
+msgstr "Vedi i costi"
 
 msgid "See how {companyName}'s GitHub stars have grown over time."
 msgstr "Scopri come sono cresciute nel tempo le stelle GitHub di {companyName}."
@@ -21032,6 +21323,9 @@ msgstr "Quota di sviluppatori"
 
 msgid "Share of listed models"
 msgstr "Quota dei modelli elencati"
+
+msgid "Share of the monthly limit that is spent"
+msgstr "Quota spesa del limite mensile"
 
 msgid "Share of tokens"
 msgstr "Quota di token"
@@ -21845,6 +22139,9 @@ msgstr "Spesa"
 msgid "Spend 5 days in San Francisco building with us as part of the team."
 msgstr "Passa 5 giorni a San Francisco a costruire con noi, come membro del team."
 
+msgid "Spending this month, all providers"
+msgstr "Spesa di questo mese, tutti i fornitori"
+
 msgid "Split"
 msgstr "Diviso"
 
@@ -21874,6 +22171,9 @@ msgstr "Pannello diviso"
 
 msgid "Split Right"
 msgstr "Dividi a destra"
+
+msgid "Split the cost by"
+msgstr "Suddividi il costo per"
 
 msgid "Split the current pane along its longer side"
 msgstr "Dividi il pannello corrente sul lato più lungo"
@@ -21921,6 +22221,9 @@ msgid "SS"
 msgstr "SS"
 
 msgid "SSH destination"
+msgstr "Destinazione SSH"
+
+msgid "SSH target"
 msgstr "Destinazione SSH"
 
 msgid "SSO (SAML / OIDC)"
@@ -22118,8 +22421,14 @@ msgstr "Avvia workspace direttamente dalle issue di Linear o GitHub nella vista 
 msgid "Start your first cloud workspace."
 msgstr "Avvia il tuo primo spazio di lavoro cloud."
 
+msgid "Start, up to {cost}"
+msgstr "Avvia, fino a {cost}"
+
 msgid "Started"
 msgstr "Iniziato"
+
+msgid "Started by"
+msgstr "Avviata da"
 
 msgctxt "Paradev tool"
 msgid "Started chat session"
@@ -22667,6 +22976,10 @@ msgstr "Sincronizza come @{syncsAs}"
 msgid "System"
 msgstr "Sistema"
 
+msgctxt "operating system"
+msgid "System"
+msgstr "Sistema"
+
 msgid "System design"
 msgstr "Progettazione di sistemi"
 
@@ -22737,6 +23050,10 @@ msgstr "Acquisisci screenshot"
 
 msgid "Taken"
 msgstr "Non disponibile"
+
+msgctxt "a GPU that can be rented"
+msgid "Taken"
+msgstr "Occupata"
 
 msgid "Takes effect in new agent sessions."
 msgstr "Ha effetto nelle nuove sessioni degli agenti."
@@ -23115,6 +23432,9 @@ msgstr "L'agente usa le sue skill e i suoi strumenti. L'issue arriva in Linear."
 msgid "The agent watching the page reads each comment. It updates the page and replies in the thread."
 msgstr "L'agente che segue la pagina legge ogni commento. Aggiorna la pagina e risponde nel thread."
 
+msgid "The API key is in the system keychain."
+msgstr "La chiave API è nel portachiavi di sistema."
+
 msgid "The app is on {appVersion} but attached to a host service started by something else, likely an older CLI or another Paradev build. Restarting replaces it with this app's copy."
 msgstr "L'app è alla {appVersion} ma è collegata a un servizio host avviato da qualcos'altro, probabilmente una CLI più vecchia o un'altra build di Paradev. Il riavvio lo sostituisce con la copia di questa app."
 
@@ -23389,6 +23709,9 @@ msgstr "Il servizio host locale è appena partito. Riconnessione in corso."
 msgid "The majority of merged agent PRs need review only, with zero human edits."
 msgstr "La maggior parte delle PR degli agenti unite richiede solo revisione, senza modifiche umane."
 
+msgid "The metrics and output end there until it answers."
+msgstr "Metriche e output si fermano lì finché non risponde."
+
 msgid "The model declined to continue"
 msgstr "Il modello si è rifiutato di continuare"
 
@@ -23489,6 +23812,9 @@ msgstr "La modifica del plugin non è terminata entro {seconds} secondi."
 msgid "The pool resets every month."
 msgstr "Il pool si azzera ogni mese."
 
+msgid "The price for an hour times the time limit of the run."
+msgstr "Il prezzo orario per il limite di tempo dell'esecuzione."
+
 msgid "The primary repository must be one of the environment's repositories"
 msgstr "Il repository principale deve essere uno dei repository dell'ambiente"
 
@@ -23498,6 +23824,9 @@ msgstr "Il checkout del progetto così com'è: file e branch sono condivisi"
 #. placeholder {0}: params?.status
 msgid "The provider answered {0}."
 msgstr "Il provider ha risposto {0}."
+
+msgid "The Python that has your training packages there."
+msgstr "Il Python che ha lì i tuoi pacchetti di addestramento."
 
 msgid "The recorded settings are the same. The difference may be in the code."
 msgstr "Le impostazioni registrate sono uguali. La differenza potrebbe essere nel codice."
@@ -23925,6 +24254,12 @@ msgstr "Questo invito è già stato accettato."
 msgid "This invitation link is invalid or has expired."
 msgstr "Questo link di invito non è valido o è scaduto."
 
+msgid "This is over your limit for one run."
+msgstr "Supera il tuo limite per esecuzione."
+
+msgid "This is over your limit for the month."
+msgstr "Supera il tuo limite mensile."
+
 msgid "This is taking longer than expected."
 msgstr "Ci vuole più tempo del previsto."
 
@@ -24177,6 +24512,12 @@ msgstr "Questo utente esegue il servizio host per questo dispositivo e non può 
 msgid "This user runs the host service for this device and must remain an owner."
 msgstr "Questo utente esegue il servizio host per questo dispositivo e deve restare proprietario."
 
+msgid "This version of Anvil cannot train there. A machine that you can reach with SSH works under Other machines."
+msgstr "Questa versione di Anvil non può addestrare lì. Un computer raggiungibile con SSH funziona in Altri computer."
+
+msgid "This version of Anvil trains on this machine only."
+msgstr "Questa versione di Anvil addestra solo su questo computer."
+
 msgid "This view hit an error"
 msgstr "Questa vista ha riscontrato un errore"
 
@@ -24299,6 +24640,9 @@ msgstr "Tempo"
 msgctxt "how long a run took"
 msgid "Time"
 msgstr "Durata"
+
+msgid "Time limit"
+msgstr "Limite di tempo"
 
 msgid "Time shown in the charts"
 msgstr "Periodo mostrato nei grafici"
@@ -24551,6 +24895,9 @@ msgstr "Costo totale"
 msgid "Total due"
 msgstr "Totale dovuto"
 
+msgid "Total shown"
+msgstr "Totale mostrato"
+
 msgid "Total spend"
 msgstr "Spesa totale"
 
@@ -24596,6 +24943,9 @@ msgstr "In addestramento"
 msgid "Training {activeName}"
 msgstr "Addestramento di {activeName}"
 
+msgid "Training has cost {spent} of your {limit} limit for {month}"
+msgstr "L'addestramento è costato {spent} del limite di {limit} per {month}"
+
 msgid "Training loss"
 msgstr "Loss di addestramento"
 
@@ -24613,6 +24963,9 @@ msgstr "Passi di addestramento"
 
 msgid "Training stops when you quit. You can resume a run later from its last checkpoint."
 msgstr "L’addestramento si interrompe quando esci. Puoi riprendere un’esecuzione in seguito dall’ultimo checkpoint."
+
+msgid "Trains here"
+msgstr "Si addestra qui"
 
 msgid "Transcribing"
 msgstr "Trascrizione in corso"
@@ -25071,6 +25424,9 @@ msgstr "Prossimamente"
 msgid "Up to {0}"
 msgstr "Fino a {0}"
 
+msgid "Up to {cost} for this run"
+msgstr "Fino a {cost} per questa esecuzione"
+
 msgctxt "members"
 msgid "Up to {count}"
 msgstr "Fino a {count}"
@@ -25089,6 +25445,9 @@ msgstr "Aggiorna"
 
 msgid "Update {appName} on this machine to attach files"
 msgstr "Aggiorna {appName} su questa macchina per allegare file"
+
+msgid "Update Anvil on this host to train on other machines and providers."
+msgstr "Aggiorna Anvil su questo host per addestrare su altri computer e fornitori."
 
 msgid "Update available"
 msgstr "Aggiornamento disponibile"
@@ -25421,6 +25780,9 @@ msgstr "Usa questo repo"
 msgid "Use this when calling the Paradev API."
 msgstr "Usalo quando chiami l'API di Paradev."
 
+msgid "Use user@host or a Host name from your SSH settings, without spaces or options."
+msgstr "Usa user@host o un nome Host dalle impostazioni SSH, senza spazi né opzioni."
+
 msgid "Use voice transcription and push-to-talk features."
 msgstr "Usare la trascrizione vocale e le funzioni push-to-talk."
 
@@ -25710,6 +26072,9 @@ msgstr "In attesa di {account}"
 
 msgid "Waiting for {name}…"
 msgstr "In attesa di {name}…"
+
+msgid "Waiting for {placeName}"
+msgstr "In attesa di {placeName}"
 
 msgid "Waiting for a free slot…"
 msgstr "In attesa di uno slot libero…"
@@ -26095,6 +26460,9 @@ msgstr "Quando il saldo totale (quota e crediti) scende sotto {threshold}, vengo
 msgid "When the whole balance falls below"
 msgstr "Quando il saldo totale scende sotto"
 
+msgid "Where"
+msgstr "Dove"
+
 msgid "Where detected-port badges in the sidebar open when clicked."
 msgstr "Dove si aprono i badge delle porte rilevate nella barra laterale quando li clicchi."
 
@@ -26148,6 +26516,9 @@ msgstr "Quali plugin possono fornire server MCP agli agenti cloud in questo ambi
 
 msgid "Who can open it"
 msgstr "Chi può aprire"
+
+msgid "Who started it"
+msgstr "Chi l'ha avviata"
 
 msgid "Who used what, last 2 hours"
 msgstr "Chi ha usato cosa, ultime 2 ore"
@@ -26531,6 +26902,10 @@ msgstr "Ieri"
 msgid "you"
 msgstr "te"
 
+msgid "You"
+msgstr "Tu"
+
+msgctxt "who started a run"
 msgid "You"
 msgstr "Tu"
 

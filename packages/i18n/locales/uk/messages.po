@@ -311,6 +311,10 @@ msgstr "{0, plural, one {# робочий простір архівовано} f
 msgid "{0, plural, one {# workspace} other {# workspaces}}"
 msgstr "{0, plural, one {# робочий простір} few {# робочі простори} many {# робочих просторів} other {# робочого простору}}"
 
+#. placeholder {0}: lost.length
+msgid "{0, plural, one {Anvil lost contact with # run. It may still be training.} other {Anvil lost contact with # runs. They may still be training.}}"
+msgstr "{0, plural, one {Anvil втратив зв'язок із # запуском. Можливо, він досі навчається.} few {Anvil втратив зв'язок із # запусками. Можливо, вони досі навчаються.} many {Anvil втратив зв'язок із # запусками. Можливо, вони досі навчаються.} other {Anvil втратив зв'язок із # запуску. Можливо, вони досі навчаються.}}"
+
 #. placeholder {0}: targets.length
 msgid "{0, plural, one {Archived # automation} other {Archived # automations}}"
 msgstr "{0, plural, one {# автоматизацію архівовано} few {# автоматизації архівовано} many {# автоматизацій архівовано} other {# автоматизації архівовано}}"
@@ -529,6 +533,7 @@ msgstr "{0}, закінчується на {1}"
 msgid "{0} files already exist in {where}. Do you want to replace them?"
 msgstr "У {where} уже є такі файли ({0}). Замінити їх?"
 
+#. placeholder {0}: formatBytes(check.freeDiskBytes)
 #. placeholder {0}: formatBytes(data.freeDiskBytes)
 #. placeholder {0}: formatBytes(free)
 msgid "{0} free"
@@ -623,7 +628,9 @@ msgstr "Виконується {0} з {1} перевірок"
 msgid "{0} of {1} GB"
 msgstr "{0} з {1} ГБ"
 
+#. placeholder {0}: watts(powerW)
 #. placeholder {0}: watts(processor.powerW)
+#. placeholder {1}: watts(powerLimitW)
 #. placeholder {1}: watts(processor.powerLimitW)
 msgctxt "watts"
 msgid "{0} of {1} W"
@@ -703,6 +710,7 @@ msgstr "{0} оновлено"
 msgid "{0} vs {1}"
 msgstr "{0} проти {1}"
 
+#. placeholder {0}: watts(powerW)
 #. placeholder {0}: watts(processor.powerW)
 msgctxt "watts"
 msgid "{0} W"
@@ -1270,6 +1278,10 @@ msgstr "{hostName} не в мережі"
 msgid "{hotkeyText} to hide"
 msgstr "{hotkeyText}, щоб сховати"
 
+msgctxt "price for an hour"
+msgid "{hourly}/h"
+msgstr "{hourly}/год"
+
 msgid "{hours, plural, one {Deleted # hour after archiving} other {Deleted # hours after archiving}}"
 msgstr "{hours, plural, one {Видаляються через # годину після архівування} few {Видаляються через # години після архівування} many {Видаляються через # годин після архівування} other {Видаляються через # години після архівування}}"
 
@@ -1327,6 +1339,9 @@ msgstr "Використано ліміту {label}: {summary}. Відкрити
 msgid "{label} used"
 msgstr "{label}: витрати"
 
+msgid "{left} is left for new runs."
+msgstr "На нові запуски залишається {left}."
+
 msgid "{level} · {gate} · {statusLabel}"
 msgstr "{level} · {gate} · {statusLabel}"
 
@@ -1347,6 +1362,9 @@ msgstr "{lines, plural, =1 {Цитата} one {Цитата · # рядок} few
 
 msgid "{localHostName} (this device)"
 msgstr "{localHostName} (цей пристрій)"
+
+msgid "{lost, plural, one {Anvil lost contact with # run. It may still be training.} other {Anvil lost contact with # runs. They may still be training.}}"
+msgstr "{lost, plural, one {Anvil втратив зв'язок із # запуском. Можливо, він досі навчається.} few {Anvil втратив зв'язок із # запусками. Можливо, вони досі навчаються.} many {Anvil втратив зв'язок із # запусками. Можливо, вони досі навчаються.} other {Anvil втратив зв'язок із # запуску. Можливо, вони досі навчаються.}}"
 
 msgid "{machineSize} (not on your plan)"
 msgstr "{machineSize} (немає у вашому тарифі)"
@@ -1417,6 +1435,9 @@ msgstr "{name} зараз не може отримувати повідомле�
 msgid "{name} can't take messages. Your text is back in the main chat."
 msgstr "{name} не може отримувати повідомлення. Ваш текст знову в основному чаті."
 
+msgid "{name} did not answer"
+msgstr "{name} не відповідає"
+
 msgid "{name} failed"
 msgstr "{name}: помилка"
 
@@ -1451,6 +1472,12 @@ msgstr "{name} встановлено"
 #. js-lingui-explicit-id
 msgid "serverError.plugins.marketplaceNotAdded"
 msgstr "{name} не додано"
+
+msgid "{name} is not available yet"
+msgstr "{name} поки недоступний"
+
+msgid "{name} is not checked yet"
+msgstr "{name} ще не перевірено"
 
 msgid "{name} is over the {MAX_ATTACHMENT_MB} MB limit"
 msgstr "{name} перевищує ліміт {MAX_ATTACHMENT_MB} МБ"
@@ -1611,6 +1638,10 @@ msgstr "{price} за користувача на місяць"
 msgid "{price} per user/month, {gbHours} cloud GB-hours per seat each month"
 msgstr "{price} за користувача на місяць, {gbHours} хмарних ГБ-год на місце щомісяця"
 
+msgctxt "price for an hour"
+msgid "{price}/h"
+msgstr "{price}/год"
+
 msgid "{price}/user/mo"
 msgstr "{price}/користувач/міс."
 
@@ -1731,6 +1762,9 @@ msgstr "{skipped, plural, one {# пропущено} few {# пропущено} 
 msgid "{spent} of {limit} used"
 msgstr "Використано {spent} із {limit}"
 
+msgid "{spent} of {month}, and at most {run} for one run"
+msgstr "{spent} із {month}, і не більше {run} за один запуск"
+
 msgid "{starCount} stars and counting"
 msgstr "{starCount} зірок, і це не межа"
 
@@ -1781,6 +1815,12 @@ msgstr "{totalPortCount, plural, one {# порт} few {# порти} many {# п�
 
 msgid "{totalWorkspaceCount, plural, one {# workspace} other {# workspaces}}"
 msgstr "{totalWorkspaceCount, plural, one {# робочий простір} few {# робочі простори} many {# робочих просторів} other {# робочого простору}}"
+
+msgid "{training, plural, one {# run is training on {name}} other {# runs are training on {name}}}"
+msgstr "{training, plural, one {# запуск навчається на {name}} few {# запуски навчаються на {name}} many {# запусків навчаються на {name}} other {# запуску навчаються на {name}}}"
+
+msgid "{training, plural, one {# training} other {# training}}"
+msgstr "{training, plural, one {# навчається} few {# навчаються} many {# навчаються} other {# навчаються}}"
 
 msgid "{uncommittedCount, plural, one {# file changed} other {# files changed}}"
 msgstr "{uncommittedCount, plural, one {Змінено # файл} few {Змінено # файли} many {Змінено # файлів} other {Змінено # файлу}}"
@@ -2131,6 +2171,9 @@ msgstr "Інструкції хмарної автоматизації можу�
 msgid "serverError.common.cloudWorkspaceCannotCallThis"
 msgstr "Хмарний робочий простір не може викликати {path}. Зробіть це в клієнті, де ви ввійшли."
 
+msgid "A cost is an estimate until the bill of the provider confirms it."
+msgstr "Вартість є оцінкою, доки її не підтвердить рахунок провайдера."
+
 msgid "A delete is already in progress for {workspaceName}."
 msgstr "Видалення {workspaceName} уже триває."
 
@@ -2270,6 +2313,9 @@ msgstr "Про нас"
 #. placeholder {0}: formatElapsed(0, expectedMs)
 msgid "about {0}"
 msgstr "близько {0}"
+
+msgid "About {amount}, until the bill confirms it"
+msgstr "Близько {amount}, доки це не підтвердить рахунок"
 
 msgid "About {displayName}"
 msgstr "Про {displayName}"
@@ -2582,6 +2628,9 @@ msgstr "Додати мітку"
 msgid "Add listening agent"
 msgstr "Додати агента для коментарів"
 
+msgid "Add machine"
+msgstr "Додати комп'ютер"
+
 msgid "Add member"
 msgstr "Додати учасника"
 
@@ -2750,6 +2799,9 @@ msgstr "Додавання до черги…"
 
 msgid "Adding..."
 msgstr "Додавання..."
+
+msgid "Address"
+msgstr "Адреса"
 
 msgid "Address Comments with Agent"
 msgstr "Опрацювати коментарі агентом"
@@ -3234,6 +3286,10 @@ msgstr "Завжди знайте, якому агенту ви потрібні
 msgid "Amount"
 msgstr "Сума"
 
+msgctxt "who started a run"
+msgid "An agent"
+msgstr "Агент"
+
 msgid "An agent completes multi-file changes end to end."
 msgstr "Агент повністю виконує зміни в кількох файлах."
 
@@ -3312,6 +3368,9 @@ msgstr "інший Dev"
 msgid "another device"
 msgstr "інший пристрій"
 
+msgid "Another machine"
+msgstr "Інший комп'ютер"
+
 msgid "Another row already uses this name."
 msgstr "Ця назва вже використовується в іншому рядку."
 
@@ -3337,8 +3396,23 @@ msgstr "Anthropic відхилив цей токен."
 msgid "Anvil also stops a run when its loss explodes or is not a number."
 msgstr "Anvil також зупиняє запуск, якщо його функція втрат різко зростає або не є числом."
 
+msgid "Anvil connects with SSH, using your own keys and SSH settings."
+msgstr "Anvil підключається через SSH з вашими ключами та налаштуваннями SSH."
+
+msgid "Anvil could not load other machines, so this run trains on this machine."
+msgstr "Anvil не зміг завантажити інші комп'ютери, тому цей запуск навчається на цьому комп'ютері."
+
+msgid "Anvil could not reach this machine"
+msgstr "Anvil не зміг зв'язатися з цим комп'ютером"
+
+msgid "Anvil forgets {name}. Files on that machine stay there."
+msgstr "Anvil забуде {name}. Файли на тому комп'ютері залишаться там."
+
 msgid "Anvil found no GPU, so runs use the CPU, one at a time."
 msgstr "Anvil не знайшов GPU, тому запуски йдуть на CPU по одному."
+
+msgid "Anvil found no GPU. Runs there use the CPU."
+msgstr "Anvil не знайшов GPU. Запуски там використовують CPU."
 
 msgid "Anvil has no saved code for this run. It saves the code of each run in a Git project."
 msgstr "Anvil не має збереженого коду цього запуску. Код кожного запуску зберігається в проєкті Git."
@@ -3346,8 +3420,20 @@ msgstr "Anvil не має збереженого коду цього запус�
 msgid "Anvil holds some rows back to measure the validation loss."
 msgstr "Anvil відкладає частину рядків, щоб виміряти втрати на валідації."
 
+msgid "Anvil keeps the key in the system keychain and does not show it again."
+msgstr "Anvil зберігає ключ у системній в'язці ключів і більше його не показує."
+
 msgid "Anvil reads Hugging Face Trainer logs, and lines such as \"step 10 loss 0.5\". For any other script, write one line for each step:"
 msgstr "Anvil читає логи Hugging Face Trainer і рядки на зразок \"step 10 loss 0.5\". Для будь-якого іншого скрипту пишіть один рядок на кожен крок:"
+
+msgid "Anvil refuses a run that could cost more than these. 0 turns paid runs off."
+msgstr "Anvil відхиляє запуск, який може коштувати більше. 0 вимикає платні запуски."
+
+msgid "Anvil removes the API key from the system keychain."
+msgstr "Anvil видалить ключ API із системної в'язки ключів."
+
+msgid "Anvil sends your code and dataset to {placeName}, then brings back the logs, metrics and checkpoints."
+msgstr "Anvil надішле ваш код і набір даних на {placeName}, а потім поверне журнали, метрики та контрольні точки."
 
 msgid "Anvil stopped this run at its time limit."
 msgstr "Anvil зупинив цей запуск за лімітом часу."
@@ -3578,11 +3664,17 @@ msgctxt "job application"
 msgid "Apply"
 msgstr "Подати заявку"
 
+msgid "Approve"
+msgstr "Схвалити"
+
 msgid "Approve edits"
 msgstr "Схвалювати редагування"
 
 msgid "Approve for me"
 msgstr "Схвалювати за мене"
+
+msgid "Approve, up to {most}"
+msgstr "Схвалити, до {most}"
 
 msgid "approved"
 msgstr "схвалив(-ла)"
@@ -4830,6 +4922,9 @@ msgstr "Змінити значок"
 msgid "Change limit"
 msgstr "Змінити ліміт"
 
+msgid "Change limits"
+msgstr "Змінити обмеження"
+
 msgid "Change location"
 msgstr "Змінити розташування"
 
@@ -5000,6 +5095,9 @@ msgstr "Чати"
 msgid "Chats and tasks need {agents}. You can install it later in Settings → Agents, or when you start your first chat."
 msgstr "Чатам і завданням потрібен {agents}. Його можна встановити пізніше в Налаштування → Агенти або під час запуску першого чату."
 
+msgid "Check"
+msgstr "Перевірити"
+
 msgid "Check again"
 msgstr "Перевірити знову"
 
@@ -5017,6 +5115,9 @@ msgstr "Перевірити оновлення..."
 
 msgid "Check in on your agents from anywhere with our mobile app. Start work on your computer, cloud or remote machine. Comes with native PR, diff, and page viewer."
 msgstr "Стежте за агентами звідусіль у нашому мобільному застосунку. Починайте роботу на своєму комп'ютері, у хмарі чи на віддаленій машині. Є нативний перегляд PR, diff і сторінок."
+
+msgid "Check it to see its GPUs, memory and disk."
+msgstr "Перевірте його, щоб побачити GPU, пам'ять і диск."
 
 msgid "Check my setup"
 msgstr "Перевірити мої налаштування"
@@ -6042,6 +6143,10 @@ msgstr "Конфлікти з {0}"
 msgid "Connect"
 msgstr "Підключити"
 
+msgctxt "a cloud provider of GPUs"
+msgid "Connect"
+msgstr "Підключити"
+
 msgid "Connect {account}"
 msgstr "Підключити {account}"
 
@@ -6104,6 +6209,9 @@ msgstr "Підключити GitHub…"
 
 msgid "Connect Google"
 msgstr "Підключити Google"
+
+msgid "Connect it on the Compute page"
+msgstr "Підключіть на сторінці «Обчислення»"
 
 msgid "Connect Linear"
 msgstr "Підключити Linear"
@@ -6604,11 +6712,26 @@ msgstr "Вартість"
 msgid "Cost · $ per merged PR"
 msgstr "Вартість · $ за злитий PR"
 
+msgid "Cost by day"
+msgstr "Витрати за днями"
+
+msgid "Cost of each day this month"
+msgstr "Витрати за кожен день цього місяця"
+
 msgid "Cost per merged PR"
 msgstr "Вартість за злитий PR"
 
 msgid "Cost to you: $0"
 msgstr "Ваші витрати: $0"
+
+msgid "Costs"
+msgstr "Витрати"
+
+msgid "Could cost {cost}, over your {monthLimit} limit for the month"
+msgstr "Може коштувати {cost}, що перевищує ваш місячний ліміт {monthLimit}"
+
+msgid "Could cost {cost}, over your {runLimit} limit for a run"
+msgstr "Може коштувати {cost}, що перевищує ваш ліміт {runLimit} на запуск"
 
 msgid "Could not add agent"
 msgstr "Не вдалося додати агента"
@@ -6660,6 +6783,9 @@ msgstr "Не вдалося підключити {plugin}. Спробуйте щ
 
 msgid "Could not copy the link"
 msgstr "Не вдалося скопіювати посилання"
+
+msgid "Could not copy to the clipboard"
+msgstr "Не вдалося скопіювати в буфер обміну"
 
 msgid "Could not create cloud workspace"
 msgstr "Не вдалося створити хмарний робочий простір"
@@ -8513,6 +8639,9 @@ msgstr "Від'єднати"
 msgid "Disconnect {accountLogin}?"
 msgstr "Від’єднати {accountLogin}?"
 
+msgid "Disconnect {name}?"
+msgstr "Від'єднати {name}?"
+
 msgid "Disconnect {title}"
 msgstr "Від'єднати {title}"
 
@@ -9248,6 +9377,9 @@ msgstr "esc, щоб закрити"
 msgid "esc to exit"
 msgstr "esc, щоб вийти"
 
+msgid "estimate"
+msgstr "оцінка"
+
 msgid "estimated cost"
 msgstr "орієнтовна вартість"
 
@@ -9278,6 +9410,9 @@ msgstr "Кожен агент працює у власному Git worktree і �
 
 msgid "Every axis is carrying its weight for the next tier. Hold it and the tier follows."
 msgstr "Кожна вісь робить свій внесок у наступний рівень. Утримайте це, і рівень прийде."
+
+msgid "Every charge"
+msgstr "Усі списання"
 
 msgid "Every day at <0>9:00 AM</0>"
 msgstr "Щодня о <0>9:00</0>"
@@ -10276,8 +10411,8 @@ msgstr "Донавчити невелику модель за допомогою
 msgid "Fine-tune an adapter (LoRA)"
 msgstr "Донавчити адаптер (LoRA)"
 
-msgid "Fine-tune an open model on your data, or run your own training script on this machine."
-msgstr "Донавчіть відкриту модель на своїх даних або запустіть власний скрипт навчання на цьому комп’ютері."
+msgid "Fine-tune an open model on your data, or run your own training script."
+msgstr "Донавчіть відкриту модель на своїх даних або запустіть власний скрипт навчання."
 
 msgid "Fine-tune with LoRA"
 msgstr "Донавчити за допомогою LoRA"
@@ -10470,6 +10605,9 @@ msgstr "Щоб пов'язати проєкт, відкрийте засіб і�
 msgid "For a run that prints nothing and saves no new metrics."
 msgstr "Для запуску, який нічого не виводить і не зберігає нових метрик."
 
+msgid "For all providers together."
+msgstr "Для всіх провайдерів разом."
+
 msgid "For bug reports and feature requests, the fastest path is a GitHub issue at <0>{githubHandle}</0>. Our community lives on <1>Discord</1>, and we post updates on <2>X ({xHandle})</2> and <3>LinkedIn</3>."
 msgstr "Щоб повідомити про помилку чи запропонувати функцію, найшвидше створити issue на <0>{githubHandle}</0>. Наша спільнота живе в <1>Discord</1>, а новини ми публікуємо в <2>X ({xHandle})</2> і <3>LinkedIn</3>."
 
@@ -10615,8 +10753,19 @@ msgstr "Founding Engineer"
 msgid "Free"
 msgstr "Безкоштовно"
 
+msgctxt "a GPU that can be rented"
+msgid "Free"
+msgstr "Вільна"
+
+msgctxt "it costs nothing"
+msgid "Free"
+msgstr "Безкоштовно"
+
 msgid "Free credits"
 msgstr "Безкоштовні кредити"
+
+msgid "Free disk"
+msgstr "Вільно на диску"
 
 msgid "Free disk space to keep (GiB)"
 msgstr "Скільки місця на диску лишати вільним (ГіБ)"
@@ -11026,6 +11175,12 @@ msgstr "GPU {0}"
 msgctxt "how many GPUs a training run uses"
 msgid "GPU × {0}"
 msgstr "GPU × {0}"
+
+msgid "GPUs and prices"
+msgstr "GPU та ціни"
+
+msgid "GPUs at the last check"
+msgstr "GPU під час останньої перевірки"
 
 msgid "Grant the OS permissions Paradev needs."
 msgstr "Надайте дозволи ОС, потрібні Paradev."
@@ -11533,6 +11688,12 @@ msgstr "Якщо `paradev` не знайдено, виконай ту саму �
 
 msgid "If ChatGPT says device code sign-in is off, turn it on in ChatGPT settings and start again."
 msgstr "Якщо ChatGPT повідомляє, що вхід за кодом пристрою вимкнено, увімкніть його в налаштуваннях ChatGPT і почніть знову."
+
+msgid "If every paid run that waits or trains now uses its full time limit, that rises to {atMost}."
+msgstr "Якщо кожен платний запуск, що чекає або навчається, використає весь ліміт часу, сума зросте до {atMost}."
+
+msgid "If this computer never connected to it, first run <0>ssh {shownTarget}</0> once in a terminal and accept its host key."
+msgstr "Якщо цей комп'ютер ніколи до нього не підключався, спочатку один раз виконайте <0>ssh {shownTarget}</0> у терміналі та прийміть ключ хоста."
 
 msgid "If you choose to move, save your branches and export the data you want to keep. Exports do not import Conductor chats into {companyName}."
 msgstr "Якщо вирішите перейти, збережіть гілки й експортуйте потрібні дані. Експорт не імпортує чати Conductor у {companyName}."
@@ -12506,6 +12667,9 @@ msgstr "Остання активність агента: {0}"
 msgid "Last agent message"
 msgstr "Останнє повідомлення агента"
 
+msgid "Last check"
+msgstr "Остання перевірка"
+
 msgid "Last day of each month"
 msgstr "Останній день кожного місяця"
 
@@ -12683,6 +12847,9 @@ msgstr "Ви вийшли з організації"
 
 msgid "Left team"
 msgstr "Ви вийшли з команди"
+
+msgid "Left this month"
+msgstr "Залишилося цього місяця"
 
 msgid "Less"
 msgstr "Менше"
@@ -13286,6 +13453,12 @@ msgstr "Підказка лише з комбінацією клавіш піс�
 msgid "Long-running commands, such as a dev server. Each workspace opens the default one when it starts."
 msgstr "Довготривалі команди, як-от dev-сервер. Кожен робочий простір під час запуску відкриває термінал за замовчуванням."
 
+msgid "Longest allowed"
+msgstr "Найдовший дозволений"
+
+msgid "Longest allowed ({longest})"
+msgstr "Найдовший дозволений ({longest})"
+
 msgid "Longest run (hours)"
 msgstr "Найдовший запуск (години)"
 
@@ -13313,6 +13486,21 @@ msgstr "Виглядає добре"
 msgctxt "quick reply button"
 msgid "Looks good"
 msgstr "Виглядає добре"
+
+msgid "Lost contact {lostSince}. {lostName} may still be training."
+msgstr "Зв'язок втрачено {lostSince}. {lostName}, можливо, досі навчається."
+
+msgid "Lost contact since {time}, it may still be training."
+msgstr "Немає зв'язку з {time}, навчання, можливо, триває."
+
+msgid "Lost contact with {name}"
+msgstr "Втрачено зв'язок із {name}"
+
+msgid "Lost contact with {placeName} since {time}, it may still be training."
+msgstr "Немає зв'язку з {placeName} з {time}, навчання, можливо, триває."
+
+msgid "Lost contact, it may still be training."
+msgstr "Зв'язок втрачено, навчання, можливо, триває."
 
 msgid "Low"
 msgstr "Низький"
@@ -13939,11 +14127,20 @@ msgstr "більшість розробників"
 msgid "Most examples to use"
 msgstr "Максимум прикладів"
 
+msgid "Most it can cost"
+msgstr "Максимальна вартість"
+
 msgid "Most of software history"
 msgstr "Майже вся історія розробки ПЗ"
 
 msgid "Most runs"
 msgstr "Максимум запусків"
+
+msgid "Most to spend in a month (USD)"
+msgstr "Найбільше за місяць (USD)"
+
+msgid "Most to spend on one run (USD)"
+msgstr "Найбільше за один запуск (USD)"
 
 msgid "Most training time (hours)"
 msgstr "Максимальний час навчання (години)"
@@ -14211,6 +14408,10 @@ msgstr "Мережа"
 msgid "Network Changed"
 msgstr "Мережу змінено"
 
+msgid "Never"
+msgstr "Ніколи"
+
+msgctxt "a check of a machine"
 msgid "Never"
 msgstr "Ніколи"
 
@@ -14531,6 +14732,9 @@ msgstr "Агентів ще немає"
 msgid "No agents yet."
 msgstr "Агентів ще немає."
 
+msgid "No answer"
+msgstr "Немає відповіді"
+
 msgid "No API keys yet."
 msgstr "Ключів API ще немає."
 
@@ -14579,6 +14783,9 @@ msgstr "У цій гілці ще немає змін."
 
 msgid "No changes to display."
 msgstr "Немає змін для показу."
+
+msgid "No charges this month."
+msgstr "Цього місяця списань немає."
 
 msgid "No chats found"
 msgstr "Чатів не знайдено"
@@ -14727,6 +14934,9 @@ msgstr "Шрифтів не знайдено."
 
 msgid "No git remote detected"
 msgstr "Не виявлено git remote"
+
+msgid "No GPU is offered now."
+msgstr "Зараз не пропонується жодного GPU."
 
 msgid "No group"
 msgstr "Без групи"
@@ -14959,6 +15169,12 @@ msgstr "Для цієї гілки немає PR"
 
 msgid "No prefix"
 msgstr "Без префікса"
+
+msgid "No price"
+msgstr "Немає ціни"
+
+msgid "No price, so Anvil cannot limit the cost"
+msgstr "Немає ціни, тому Anvil не може обмежити вартість"
 
 msgid "No priority"
 msgstr "Без пріоритету"
@@ -15237,6 +15453,9 @@ msgstr "немає"
 msgid "None"
 msgstr "Немає"
 
+msgid "None is free now"
+msgstr "Зараз немає вільних"
+
 msgid "None of these runs wrote metrics.json yet."
 msgstr "Жоден із цих запусків ще не записав metrics.json."
 
@@ -15267,11 +15486,17 @@ msgstr "Не автентифіковано. Надайте bearer JWT, x-api-ke
 msgid "Not available on this server"
 msgstr "Недоступно на цьому сервері"
 
+msgid "Not available yet"
+msgstr "Поки недоступно"
+
 msgid "Not better than the best earlier run"
 msgstr "Не краще за найкращий попередній запуск"
 
 msgid "Not bound · configure in Settings → Links"
 msgstr "Не прив'язано · налаштуйте в Налаштування → Посилання"
+
+msgid "Not checked yet"
+msgstr "Ще не перевірено"
 
 msgid "Not configured"
 msgstr "Не налаштовано"
@@ -15341,6 +15566,9 @@ msgstr "Немає в цій версії"
 
 msgid "Not passed to workspaces"
 msgstr "Не передається в робочі простори"
+
+msgid "Not reachable at the last check"
+msgstr "Був недоступний під час останньої перевірки"
 
 msgid "Not receiving events yet: Microsoft Graph refused the notification subscriptions. Check the app's admin consent and protected API approval, then reconnect."
 msgstr "Події ще не надходять: Microsoft Graph відхилив підписки на сповіщення. Перевірте згоду адміністратора для застосунку та схвалення захищеного API, а потім підключіться знову."
@@ -15425,6 +15653,9 @@ msgstr "Нічого не потребує повторної спроби"
 
 msgid "Nothing published in the last 30 days yet. Your rank appears once usage from this machine syncs, publishing as <0>{handle}</0>."
 msgstr "За останні 30 днів ще нічого не опубліковано. Ваше місце з'явиться, щойно синхронізується використання з цього комп'ютера; публікація від імені <0>{handle}</0>."
+
+msgid "Nothing starts until you approve."
+msgstr "Нічого не запуститься, доки ви не схвалите."
 
 msgid "Nothing to connect: it works on its own."
 msgstr "Підключати нічого: він працює сам."
@@ -16523,6 +16754,9 @@ msgstr "Інші середовища"
 msgid "Other Hosts"
 msgstr "Інші хости"
 
+msgid "Other machines"
+msgstr "Інші комп'ютери"
+
 msgid "Other people are using this project. Type <0>{projectName}</0> to confirm."
 msgstr "Цей проєкт використовують інші люди. Введіть <0>{projectName}</0>, щоб підтвердити."
 
@@ -16704,6 +16938,24 @@ msgstr "Платні плани"
 
 msgid "Paid plans are priced per user per month and billed for each active seat on your team. {planPrices}."
 msgstr "Ціну платних тарифів указано за користувача на місяць, оплата стягується за кожне активне місце у вашій команді. {planPrices}."
+
+msgid "Paid run"
+msgstr "Платний запуск"
+
+msgid "Paid runs"
+msgstr "Платні запуски"
+
+msgid "Paid runs are off now."
+msgstr "Платні запуски зараз вимкнено."
+
+msgid "Paid runs are off until both limits are above 0."
+msgstr "Платні запуски вимкнено, доки обидва ліміти не більші за 0."
+
+msgid "Paid runs are off. {spent} spent in {month}."
+msgstr "Платні запуски вимкнено. Витрачено {spent} за {month}."
+
+msgid "Paid runs are off. Set limits on Compute."
+msgstr "Платні запуски вимкнено. Задайте ліміти в розділі «Обчислення»."
 
 msgid "Paid work trial"
 msgstr "Оплачуваний пробний період"
@@ -17094,6 +17346,9 @@ msgstr "Люди поза {organizationName} втратять доступ, а �
 
 msgid "People with access"
 msgstr "Люди з доступом"
+
+msgid "Per hour"
+msgstr "За годину"
 
 msgid "per merged PR"
 msgstr "на злитий PR"
@@ -17672,6 +17927,9 @@ msgstr "Pro та Enterprise. Для тригерів Microsoft Teams потрі�
 msgid "Pro Features"
 msgstr "Функції Pro"
 
+msgid "Problem"
+msgstr "Проблема"
+
 msgid "Process"
 msgstr "Процес"
 
@@ -17980,6 +18238,9 @@ msgstr "Python 3"
 
 msgid "Python executable"
 msgstr "Виконуваний файл Python"
+
+msgid "Python on that machine"
+msgstr "Python на тому комп'ютері"
 
 msgid "Query events and feature flags"
 msgstr "Запитувати події й фіче-флаги"
@@ -18358,6 +18619,9 @@ msgctxt "cloud workspace status"
 msgid "Ready"
 msgstr "Готово"
 
+msgid "Ready at the last check"
+msgstr "Був готовий під час останньої перевірки"
+
 msgid "Ready for a run"
 msgstr "Готовий до запуску"
 
@@ -18377,6 +18641,9 @@ msgstr "Готово до рев'ю"
 #. placeholder {0}: error.message
 msgid "Ready for review failed: {0}"
 msgstr "Не вдалося позначити як готове до рев'ю: {0}"
+
+msgid "Ready for runs"
+msgstr "Готовий до запусків"
 
 msgid "Ready in"
 msgstr "Готово в"
@@ -18750,6 +19017,9 @@ msgstr "Видалити можна будь-коли в розділі «Пла
 msgid "Remove link"
 msgstr "Прибрати посилання"
 
+msgid "Remove machine"
+msgstr "Вилучити комп'ютер"
+
 msgid "Remove member"
 msgstr "Видалити учасника"
 
@@ -18807,6 +19077,9 @@ msgstr "видалити агента"
 msgid "remove the PR link"
 msgstr "прибрати посилання на PR"
 
+msgid "Remove this machine?"
+msgstr "Вилучити цей комп'ютер?"
+
 msgid "Remove trigger"
 msgstr "Видалити тригер"
 
@@ -18835,6 +19108,9 @@ msgstr "Прибрано з черги злиття"
 msgctxt "Paradev tool"
 msgid "Removed page storage"
 msgstr "Видалено зі сховища сторінки"
+
+msgid "Removed project"
+msgstr "Вилучений проєкт"
 
 msgctxt "Paradev tool"
 msgid "Removed workspace share"
@@ -18931,6 +19207,9 @@ msgstr "Показує зареєстровану гарячу клавішу в
 #. placeholder {0}: unbrokenDate(periodEnd)
 msgid "Renews on {0}"
 msgstr "Поновлюється {0}"
+
+msgid "Rent a GPU for one run, and pay {name} for its time."
+msgstr "Орендуйте GPU на один запуск і платіть {name} за час."
 
 msgid "Reopen"
 msgstr "Відкрити знову"
@@ -19885,11 +20164,20 @@ msgstr "Запускається як bash-скрипт у кожному нов
 msgid "Runs as a bash script when the environment builds. New workspaces start from the result."
 msgstr "Запускається як bash-скрипт під час збирання середовища. Нові робочі простори починаються з його результату."
 
+msgid "Runs cannot train on {name}"
+msgstr "Навчання на {name} неможливе"
+
+msgid "Runs cannot train on this machine"
+msgstr "Навчання на цьому комп'ютері неможливе"
+
 msgid "Runs inside the Paradev app on that device, so updating it means updating the app there."
 msgstr "Працює всередині застосунку Paradev на тому пристрої, тож щоб оновити його, оновіть застосунок там."
 
 msgid "Runs land in a workspace. Review the diff, merge what's good."
 msgstr "Запуски потрапляють у робочий простір. Перегляньте diff і злийте те, що підходить."
+
+msgid "Runs on"
+msgstr "Виконується на"
 
 msgid "Runs that found no host online"
 msgstr "Запуски, які не знайшли хоста в мережі"
@@ -20428,6 +20716,9 @@ msgstr "Дивіться перевірки CI та треди рев'ю пор�
 
 msgid "See Conductor for current plans and account access"
 msgstr "Актуальні плани й умови доступу до облікових записів дивіться в Conductor"
+
+msgid "See costs"
+msgstr "Переглянути витрати"
 
 msgid "See how {companyName}'s GitHub stars have grown over time."
 msgstr "Подивіться, як із часом зростала кількість зірок {companyName} на GitHub."
@@ -21026,6 +21317,9 @@ msgstr "Частка розробників"
 
 msgid "Share of listed models"
 msgstr "Частка перелічених моделей"
+
+msgid "Share of the monthly limit that is spent"
+msgstr "Витрачена частина місячного ліміту"
 
 msgid "Share of tokens"
 msgstr "Частка токенів"
@@ -21839,6 +22133,9 @@ msgstr "Витрати"
 msgid "Spend 5 days in San Francisco building with us as part of the team."
 msgstr "Проведіть 5 днів у Сан-Франциско, працюючи з нами як частина команди."
 
+msgid "Spending this month, all providers"
+msgstr "Витрати за місяць, усі провайдери"
+
 msgid "Split"
 msgstr "Розділити"
 
@@ -21868,6 +22165,9 @@ msgstr "Розділена панель"
 
 msgid "Split Right"
 msgstr "Розділити праворуч"
+
+msgid "Split the cost by"
+msgstr "Розділити витрати за"
 
 msgid "Split the current pane along its longer side"
 msgstr "Розділити поточну панель уздовж довшої сторони"
@@ -21915,6 +22215,9 @@ msgid "SS"
 msgstr "SS"
 
 msgid "SSH destination"
+msgstr "Адреса SSH"
+
+msgid "SSH target"
 msgstr "Адреса SSH"
 
 msgid "SSO (SAML / OIDC)"
@@ -22112,8 +22415,14 @@ msgstr "Запускайте робочі простори просто з issue
 msgid "Start your first cloud workspace."
 msgstr "Запустіть свій перший хмарний робочий простір."
 
+msgid "Start, up to {cost}"
+msgstr "Запустити, до {cost}"
+
 msgid "Started"
 msgstr "Розпочато"
+
+msgid "Started by"
+msgstr "Ким запущено"
 
 msgctxt "Paradev tool"
 msgid "Started chat session"
@@ -22661,6 +22970,10 @@ msgstr "Синхронізується як @{syncsAs}"
 msgid "System"
 msgstr "Системна"
 
+msgctxt "operating system"
+msgid "System"
+msgstr "Система"
+
 msgid "System design"
 msgstr "Системний дизайн"
 
@@ -22731,6 +23044,10 @@ msgstr "Зробити знімок екрана"
 
 msgid "Taken"
 msgstr "Зайнято"
+
+msgctxt "a GPU that can be rented"
+msgid "Taken"
+msgstr "Зайнята"
 
 msgid "Takes effect in new agent sessions."
 msgstr "Набуває чинності в нових сеансах агентів."
@@ -23109,6 +23426,9 @@ msgstr "Агент використовує свої навички й інст�
 msgid "The agent watching the page reads each comment. It updates the page and replies in the thread."
 msgstr "Агент, який стежить за сторінкою, читає кожен коментар. Він оновлює сторінку й відповідає в треді."
 
+msgid "The API key is in the system keychain."
+msgstr "Ключ API зберігається в системній в'язці ключів."
+
 msgid "The app is on {appVersion} but attached to a host service started by something else, likely an older CLI or another Paradev build. Restarting replaces it with this app's copy."
 msgstr "Застосунок має версію {appVersion}, але під'єднаний до служби хоста, яку запустило щось інше, імовірно старіший CLI або інша збірка Paradev. Перезапуск замінить її копією з цього застосунку."
 
@@ -23383,6 +23703,9 @@ msgstr "Локальна служба хоста щойно запустилас
 msgid "The majority of merged agent PRs need review only, with zero human edits."
 msgstr "Більшість злитих PR від агентів потребують лише рев'ю, без жодної правки людиною."
 
+msgid "The metrics and output end there until it answers."
+msgstr "Метрики та вивід обриваються тут, доки він не відповість."
+
 msgid "The model declined to continue"
 msgstr "Модель відмовилася продовжувати"
 
@@ -23483,6 +23806,9 @@ msgstr "Зміну плагіна не завершено за {seconds} с."
 msgid "The pool resets every month."
 msgstr "Пул оновлюється щомісяця."
 
+msgid "The price for an hour times the time limit of the run."
+msgstr "Ціна за годину, помножена на ліміт часу запуску."
+
 msgid "The primary repository must be one of the environment's repositories"
 msgstr "Основний репозиторій має бути одним із репозиторіїв середовища"
 
@@ -23492,6 +23818,9 @@ msgstr "Робоча копія проєкту як є: файли та гілк
 #. placeholder {0}: params?.status
 msgid "The provider answered {0}."
 msgstr "Провайдер відповів {0}."
+
+msgid "The Python that has your training packages there."
+msgstr "Python, у якому там встановлено ваші пакети навчання."
 
 msgid "The recorded settings are the same. The difference may be in the code."
 msgstr "Записані налаштування однакові. Можливо, різниця в коді."
@@ -23919,6 +24248,12 @@ msgstr "Це запрошення вже прийнято."
 msgid "This invitation link is invalid or has expired."
 msgstr "Це посилання-запрошення недійсне, або термін його дії минув."
 
+msgid "This is over your limit for one run."
+msgstr "Це перевищує ваш ліміт на запуск."
+
+msgid "This is over your limit for the month."
+msgstr "Це перевищує ваш місячний ліміт."
+
 msgid "This is taking longer than expected."
 msgstr "Це триває довше, ніж очікувалося."
 
@@ -24171,6 +24506,12 @@ msgstr "Цей користувач запускає службу хоста д�
 msgid "This user runs the host service for this device and must remain an owner."
 msgstr "Цей користувач запускає службу хоста для цього пристрою, тому має залишатися власником."
 
+msgid "This version of Anvil cannot train there. A machine that you can reach with SSH works under Other machines."
+msgstr "Ця версія Anvil не може навчати там. Комп'ютер, доступний через SSH, працює в розділі «Інші комп'ютери»."
+
+msgid "This version of Anvil trains on this machine only."
+msgstr "Ця версія Anvil навчає лише на цьому комп'ютері."
+
 msgid "This view hit an error"
 msgstr "У цьому вигляді сталася помилка"
 
@@ -24293,6 +24634,9 @@ msgstr "Час"
 msgctxt "how long a run took"
 msgid "Time"
 msgstr "Тривалість"
+
+msgid "Time limit"
+msgstr "Ліміт часу"
 
 msgid "Time shown in the charts"
 msgstr "Період на графіках"
@@ -24545,6 +24889,9 @@ msgstr "Загальна вартість"
 msgid "Total due"
 msgstr "Разом до сплати"
 
+msgid "Total shown"
+msgstr "Разом у списку"
+
 msgid "Total spend"
 msgstr "Загальні витрати"
 
@@ -24590,6 +24937,9 @@ msgstr "Навчання"
 msgid "Training {activeName}"
 msgstr "Навчається {activeName}"
 
+msgid "Training has cost {spent} of your {limit} limit for {month}"
+msgstr "Навчання коштувало {spent} з вашого ліміту {limit} за {month}"
+
 msgid "Training loss"
 msgstr "Втрати під час навчання"
 
@@ -24607,6 +24957,9 @@ msgstr "Кроки навчання"
 
 msgid "Training stops when you quit. You can resume a run later from its last checkpoint."
 msgstr "Після виходу навчання зупиниться. Пізніше запуск можна продовжити з останньої контрольної точки."
+
+msgid "Trains here"
+msgstr "Навчається тут"
 
 msgid "Transcribing"
 msgstr "Розшифрування"
@@ -25065,6 +25418,9 @@ msgstr "Далі"
 msgid "Up to {0}"
 msgstr "До {0}"
 
+msgid "Up to {cost} for this run"
+msgstr "До {cost} за цей запуск"
+
 msgctxt "members"
 msgid "Up to {count}"
 msgstr "До {count}"
@@ -25083,6 +25439,9 @@ msgstr "Оновити"
 
 msgid "Update {appName} on this machine to attach files"
 msgstr "Оновіть {appName} на цій машині, щоб прикріплювати файли"
+
+msgid "Update Anvil on this host to train on other machines and providers."
+msgstr "Оновіть Anvil на цьому хості, щоб навчати на інших комп'ютерах і в провайдерів."
 
 msgid "Update available"
 msgstr "Доступне оновлення"
@@ -25415,6 +25774,9 @@ msgstr "Використати цей репозиторій"
 msgid "Use this when calling the Paradev API."
 msgstr "Використовуйте це під час викликів API Paradev."
 
+msgid "Use user@host or a Host name from your SSH settings, without spaces or options."
+msgstr "Вкажіть user@host або ім'я Host із налаштувань SSH, без пробілів і параметрів."
+
 msgid "Use voice transcription and push-to-talk features."
 msgstr "Використовуйте голосове розшифрування та функцію «натисни й говори»."
 
@@ -25704,6 +26066,9 @@ msgstr "Очікування {account}"
 
 msgid "Waiting for {name}…"
 msgstr "Очікування {name}…"
+
+msgid "Waiting for {placeName}"
+msgstr "Очікування {placeName}"
 
 msgid "Waiting for a free slot…"
 msgstr "Очікування вільного місця…"
@@ -26089,6 +26454,9 @@ msgstr "Коли загальний баланс (включений обсяг 
 msgid "When the whole balance falls below"
 msgstr "Коли загальний баланс опуститься нижче"
 
+msgid "Where"
+msgstr "Де"
+
 msgid "Where detected-port badges in the sidebar open when clicked."
 msgstr "Де відкриваються бейджі виявлених портів на бічній панелі, коли їх натиснути."
 
@@ -26142,6 +26510,9 @@ msgstr "Плагіни, MCP-сервери яких хмарні агенти м
 
 msgid "Who can open it"
 msgstr "Хто може відкрити"
+
+msgid "Who started it"
+msgstr "Хто запустив"
 
 msgid "Who used what, last 2 hours"
 msgstr "Хто що використовував за останні 2 години"
@@ -26525,6 +26896,10 @@ msgstr "Учора"
 msgid "you"
 msgstr "ви"
 
+msgid "You"
+msgstr "Ви"
+
+msgctxt "who started a run"
 msgid "You"
 msgstr "Ви"
 

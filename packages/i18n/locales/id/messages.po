@@ -317,6 +317,10 @@ msgstr "{0, plural, one {# workspace diarsipkan} other {# workspace diarsipkan}}
 msgid "{0, plural, one {# workspace} other {# workspaces}}"
 msgstr "{0, plural, one {# workspace} other {# workspace}}"
 
+#. placeholder {0}: lost.length
+msgid "{0, plural, one {Anvil lost contact with # run. It may still be training.} other {Anvil lost contact with # runs. They may still be training.}}"
+msgstr "{0, plural, other {Anvil kehilangan kontak dengan # proses. Mungkin masih berlatih.}}"
+
 #. placeholder {0}: targets.length
 msgid "{0, plural, one {Archived # automation} other {Archived # automations}}"
 msgstr "{0, plural, one {# otomatisasi diarsipkan} other {# otomatisasi diarsipkan}}"
@@ -535,6 +539,7 @@ msgstr "{0} berakhiran {1}"
 msgid "{0} files already exist in {where}. Do you want to replace them?"
 msgstr "{0} file sudah ada di {where}. Ingin menggantinya?"
 
+#. placeholder {0}: formatBytes(check.freeDiskBytes)
 #. placeholder {0}: formatBytes(data.freeDiskBytes)
 #. placeholder {0}: formatBytes(free)
 msgid "{0} free"
@@ -629,7 +634,9 @@ msgstr "{0} dari {1} check berjalan"
 msgid "{0} of {1} GB"
 msgstr "{0} dari {1} GB"
 
+#. placeholder {0}: watts(powerW)
 #. placeholder {0}: watts(processor.powerW)
+#. placeholder {1}: watts(powerLimitW)
 #. placeholder {1}: watts(processor.powerLimitW)
 msgctxt "watts"
 msgid "{0} of {1} W"
@@ -709,6 +716,7 @@ msgstr "{0} diperbarui"
 msgid "{0} vs {1}"
 msgstr "{0} melawan {1}"
 
+#. placeholder {0}: watts(powerW)
 #. placeholder {0}: watts(processor.powerW)
 msgctxt "watts"
 msgid "{0} W"
@@ -1276,6 +1284,10 @@ msgstr "{hostName} sedang offline"
 msgid "{hotkeyText} to hide"
 msgstr "{hotkeyText} untuk menyembunyikan"
 
+msgctxt "price for an hour"
+msgid "{hourly}/h"
+msgstr "{hourly}/jam"
+
 msgid "{hours, plural, one {Deleted # hour after archiving} other {Deleted # hours after archiving}}"
 msgstr "{hours, plural, one {Dihapus # jam setelah diarsipkan} other {Dihapus # jam setelah diarsipkan}}"
 
@@ -1333,6 +1345,9 @@ msgstr "Kuota {label} terpakai: {summary}. Buka pengaturan penggunaan"
 msgid "{label} used"
 msgstr "{label} terpakai"
 
+msgid "{left} is left for new runs."
+msgstr "Tersisa {left} untuk proses baru."
+
 msgid "{level} · {gate} · {statusLabel}"
 msgstr "{level} · {gate} · {statusLabel}"
 
@@ -1353,6 +1368,9 @@ msgstr "{lines, plural, =1 {Kutipan} other {Kutipan · # baris}}"
 
 msgid "{localHostName} (this device)"
 msgstr "{localHostName} (perangkat ini)"
+
+msgid "{lost, plural, one {Anvil lost contact with # run. It may still be training.} other {Anvil lost contact with # runs. They may still be training.}}"
+msgstr "{lost, plural, other {Anvil kehilangan kontak dengan # proses. Mungkin masih berlatih.}}"
 
 msgid "{machineSize} (not on your plan)"
 msgstr "{machineSize} (tidak termasuk paket Anda)"
@@ -1423,6 +1441,9 @@ msgstr "{name} tidak dapat menerima pesan sekarang."
 msgid "{name} can't take messages. Your text is back in the main chat."
 msgstr "{name} tidak dapat menerima pesan. Teks Anda kembali ke obrolan utama."
 
+msgid "{name} did not answer"
+msgstr "{name} tidak menjawab"
+
 msgid "{name} failed"
 msgstr "{name} gagal"
 
@@ -1457,6 +1478,12 @@ msgstr "{name} sudah terpasang"
 #. js-lingui-explicit-id
 msgid "serverError.plugins.marketplaceNotAdded"
 msgstr "{name} belum ditambahkan"
+
+msgid "{name} is not available yet"
+msgstr "{name} belum tersedia"
+
+msgid "{name} is not checked yet"
+msgstr "{name} belum diperiksa"
 
 msgid "{name} is over the {MAX_ATTACHMENT_MB} MB limit"
 msgstr "{name} melebihi batas {MAX_ATTACHMENT_MB} MB"
@@ -1617,6 +1644,10 @@ msgstr "{price} per pengguna/bulan"
 msgid "{price} per user/month, {gbHours} cloud GB-hours per seat each month"
 msgstr "{price} per pengguna/bulan, {gbHours} GB-jam cloud per kursi setiap bulan"
 
+msgctxt "price for an hour"
+msgid "{price}/h"
+msgstr "{price}/jam"
+
 msgid "{price}/user/mo"
 msgstr "{price}/pengguna/bln"
 
@@ -1737,6 +1768,9 @@ msgstr "{skipped, plural, one {# dilewati} other {# dilewati}}"
 msgid "{spent} of {limit} used"
 msgstr "{spent} dari {limit} terpakai"
 
+msgid "{spent} of {month}, and at most {run} for one run"
+msgstr "{spent} dari {month}, dan paling banyak {run} untuk satu proses"
+
 msgid "{starCount} stars and counting"
 msgstr "{starCount} star dan terus bertambah"
 
@@ -1787,6 +1821,12 @@ msgstr "{totalPortCount, plural, one {# port} other {# port}} di {workspaceCount
 
 msgid "{totalWorkspaceCount, plural, one {# workspace} other {# workspaces}}"
 msgstr "{totalWorkspaceCount, plural, one {# workspace} other {# workspace}}"
+
+msgid "{training, plural, one {# run is training on {name}} other {# runs are training on {name}}}"
+msgstr "{training, plural, other {# proses sedang berlatih di {name}}}"
+
+msgid "{training, plural, one {# training} other {# training}}"
+msgstr "{training, plural, other {# berlatih}}"
 
 msgid "{uncommittedCount, plural, one {# file changed} other {# files changed}}"
 msgstr "{uncommittedCount, plural, one {# file berubah} other {# file berubah}}"
@@ -2137,6 +2177,9 @@ msgstr "Instruksi automasi cloud maksimal {max} karakter"
 msgid "serverError.common.cloudWorkspaceCannotCallThis"
 msgstr "Workspace cloud tidak bisa memanggil {path}. Lakukan dari klien tempat kamu masuk."
 
+msgid "A cost is an estimate until the bill of the provider confirms it."
+msgstr "Biaya adalah perkiraan sampai tagihan penyedia mengonfirmasinya."
+
 msgid "A delete is already in progress for {workspaceName}."
 msgstr "Penghapusan untuk {workspaceName} sedang berlangsung."
 
@@ -2276,6 +2319,9 @@ msgstr "Tentang"
 #. placeholder {0}: formatElapsed(0, expectedMs)
 msgid "about {0}"
 msgstr "sekitar {0}"
+
+msgid "About {amount}, until the bill confirms it"
+msgstr "Sekitar {amount}, sampai tagihan mengonfirmasinya"
 
 msgid "About {displayName}"
 msgstr "Tentang {displayName}"
@@ -2588,6 +2634,9 @@ msgstr "Tambah label"
 msgid "Add listening agent"
 msgstr "Tambahkan agen pendengar"
 
+msgid "Add machine"
+msgstr "Tambah mesin"
+
 msgid "Add member"
 msgstr "Tambah anggota"
 
@@ -2756,6 +2805,9 @@ msgstr "Menambahkan ke antrean…"
 
 msgid "Adding..."
 msgstr "Menambahkan..."
+
+msgid "Address"
+msgstr "Alamat"
 
 msgid "Address Comments with Agent"
 msgstr "Tanggapi Komentar dengan Agen"
@@ -3240,6 +3292,10 @@ msgstr "Selalu tahu agen mana yang membutuhkan Anda, dengan notifikasi yang lang
 msgid "Amount"
 msgstr "Jumlah"
 
+msgctxt "who started a run"
+msgid "An agent"
+msgstr "Agen"
+
 msgid "An agent completes multi-file changes end to end."
 msgstr "Agen menyelesaikan perubahan lintas file dari awal sampai akhir."
 
@@ -3318,6 +3374,9 @@ msgstr "Dev lain"
 msgid "another device"
 msgstr "perangkat lain"
 
+msgid "Another machine"
+msgstr "Mesin lain"
+
 msgid "Another row already uses this name."
 msgstr "Baris lain sudah memakai nama ini."
 
@@ -3343,8 +3402,23 @@ msgstr "Anthropic menolak token ini."
 msgid "Anvil also stops a run when its loss explodes or is not a number."
 msgstr "Anvil juga menghentikan run saat loss melonjak tajam atau bukan angka."
 
+msgid "Anvil connects with SSH, using your own keys and SSH settings."
+msgstr "Anvil terhubung lewat SSH dengan kunci dan pengaturan SSH Anda sendiri."
+
+msgid "Anvil could not load other machines, so this run trains on this machine."
+msgstr "Anvil tidak dapat memuat mesin lain, jadi proses ini berlatih di mesin ini."
+
+msgid "Anvil could not reach this machine"
+msgstr "Anvil tidak dapat menjangkau mesin ini"
+
+msgid "Anvil forgets {name}. Files on that machine stay there."
+msgstr "Anvil melupakan {name}. Berkas di mesin itu tetap di sana."
+
 msgid "Anvil found no GPU, so runs use the CPU, one at a time."
 msgstr "Anvil tidak menemukan GPU, jadi run memakai CPU, satu per satu."
+
+msgid "Anvil found no GPU. Runs there use the CPU."
+msgstr "Anvil tidak menemukan GPU. Proses di sana memakai CPU."
 
 msgid "Anvil has no saved code for this run. It saves the code of each run in a Git project."
 msgstr "Anvil tidak memiliki kode tersimpan untuk proses ini. Anvil menyimpan kode setiap proses di proyek Git."
@@ -3352,8 +3426,20 @@ msgstr "Anvil tidak memiliki kode tersimpan untuk proses ini. Anvil menyimpan ko
 msgid "Anvil holds some rows back to measure the validation loss."
 msgstr "Anvil menyisihkan beberapa baris untuk mengukur loss validasi."
 
+msgid "Anvil keeps the key in the system keychain and does not show it again."
+msgstr "Anvil menyimpan kunci di rantai kunci sistem dan tidak menampilkannya lagi."
+
 msgid "Anvil reads Hugging Face Trainer logs, and lines such as \"step 10 loss 0.5\". For any other script, write one line for each step:"
 msgstr "Anvil membaca log Hugging Face Trainer dan baris seperti \"step 10 loss 0.5\". Untuk skrip lain, tulis satu baris untuk setiap langkah:"
+
+msgid "Anvil refuses a run that could cost more than these. 0 turns paid runs off."
+msgstr "Anvil menolak proses yang bisa berbiaya lebih dari ini. 0 mematikan proses berbayar."
+
+msgid "Anvil removes the API key from the system keychain."
+msgstr "Anvil menghapus kunci API dari rantai kunci sistem."
+
+msgid "Anvil sends your code and dataset to {placeName}, then brings back the logs, metrics and checkpoints."
+msgstr "Anvil mengirim kode dan set data Anda ke {placeName}, lalu membawa kembali log, metrik, dan titik pemeriksaan."
 
 msgid "Anvil stopped this run at its time limit."
 msgstr "Anvil menghentikan proses ini pada batas waktunya."
@@ -3584,11 +3670,17 @@ msgctxt "job application"
 msgid "Apply"
 msgstr "Lamar"
 
+msgid "Approve"
+msgstr "Setujui"
+
 msgid "Approve edits"
 msgstr "Setujui suntingan"
 
 msgid "Approve for me"
 msgstr "Setujui untuk saya"
+
+msgid "Approve, up to {most}"
+msgstr "Setujui, hingga {most}"
 
 msgid "approved"
 msgstr "menyetujui"
@@ -4836,6 +4928,9 @@ msgstr "Ubah ikon"
 msgid "Change limit"
 msgstr "Ubah batas"
 
+msgid "Change limits"
+msgstr "Ubah batas"
+
 msgid "Change location"
 msgstr "Ubah lokasi"
 
@@ -5006,6 +5101,9 @@ msgstr "Obrolan"
 msgid "Chats and tasks need {agents}. You can install it later in Settings → Agents, or when you start your first chat."
 msgstr "Chat dan tugas membutuhkan {agents}. Anda bisa memasangnya nanti di Pengaturan → Agen, atau saat memulai chat pertama Anda."
 
+msgid "Check"
+msgstr "Periksa"
+
 msgid "Check again"
 msgstr "Periksa lagi"
 
@@ -5023,6 +5121,9 @@ msgstr "Periksa Pembaruan..."
 
 msgid "Check in on your agents from anywhere with our mobile app. Start work on your computer, cloud or remote machine. Comes with native PR, diff, and page viewer."
 msgstr "Pantau agen Anda dari mana saja dengan aplikasi seluler kami. Mulai pekerjaan di komputer, cloud, atau mesin jarak jauh Anda. Dilengkapi penampil PR, diff, dan halaman native."
+
+msgid "Check it to see its GPUs, memory and disk."
+msgstr "Periksa untuk melihat GPU, memori, dan diskinya."
 
 msgid "Check my setup"
 msgstr "Periksa pengaturan saya"
@@ -6048,6 +6149,10 @@ msgstr "Konflik dengan {0}"
 msgid "Connect"
 msgstr "Hubungkan"
 
+msgctxt "a cloud provider of GPUs"
+msgid "Connect"
+msgstr "Hubungkan"
+
 msgid "Connect {account}"
 msgstr "Hubungkan {account}"
 
@@ -6110,6 +6215,9 @@ msgstr "Hubungkan GitHub…"
 
 msgid "Connect Google"
 msgstr "Hubungkan Google"
+
+msgid "Connect it on the Compute page"
+msgstr "Hubungkan di halaman Komputasi"
 
 msgid "Connect Linear"
 msgstr "Hubungkan Linear"
@@ -6610,11 +6718,26 @@ msgstr "Biaya"
 msgid "Cost · $ per merged PR"
 msgstr "Biaya · $ per PR yang digabungkan"
 
+msgid "Cost by day"
+msgstr "Biaya per hari"
+
+msgid "Cost of each day this month"
+msgstr "Biaya tiap hari bulan ini"
+
 msgid "Cost per merged PR"
 msgstr "Biaya per PR yang digabungkan"
 
 msgid "Cost to you: $0"
 msgstr "Biaya untuk Anda: $0"
+
+msgid "Costs"
+msgstr "Biaya"
+
+msgid "Could cost {cost}, over your {monthLimit} limit for the month"
+msgstr "Bisa berbiaya {cost}, melebihi batas bulanan Anda {monthLimit}"
+
+msgid "Could cost {cost}, over your {runLimit} limit for a run"
+msgstr "Bisa berbiaya {cost}, melebihi batas Anda {runLimit} per proses"
 
 msgid "Could not add agent"
 msgstr "Tidak dapat menambahkan agen"
@@ -6666,6 +6789,9 @@ msgstr "Tidak dapat menghubungkan {plugin}. Coba lagi."
 
 msgid "Could not copy the link"
 msgstr "Tidak bisa menyalin tautan"
+
+msgid "Could not copy to the clipboard"
+msgstr "Tidak dapat menyalin ke papan klip"
 
 msgid "Could not create cloud workspace"
 msgstr "Tidak bisa membuat workspace cloud"
@@ -8519,6 +8645,9 @@ msgstr "Putuskan"
 msgid "Disconnect {accountLogin}?"
 msgstr "Putuskan {accountLogin}?"
 
+msgid "Disconnect {name}?"
+msgstr "Putuskan {name}?"
+
 msgid "Disconnect {title}"
 msgstr "Putuskan {title}"
 
@@ -9254,6 +9383,9 @@ msgstr "esc untuk menutup"
 msgid "esc to exit"
 msgstr "esc untuk keluar"
 
+msgid "estimate"
+msgstr "perkiraan"
+
 msgid "estimated cost"
 msgstr "perkiraan biaya"
 
@@ -9284,6 +9416,9 @@ msgstr "Setiap agen berjalan di worktree dan cabang Git masing-masing, sehingga 
 
 msgid "Every axis is carrying its weight for the next tier. Hold it and the tier follows."
 msgstr "Setiap sumbu sudah menopang untuk tingkat berikutnya. Pertahankan, tingkatnya akan menyusul."
+
+msgid "Every charge"
+msgstr "Semua tagihan"
 
 msgid "Every day at <0>9:00 AM</0>"
 msgstr "Setiap hari pukul <0>09.00</0>"
@@ -10282,8 +10417,8 @@ msgstr "Setel halus model kecil dengan LoRA"
 msgid "Fine-tune an adapter (LoRA)"
 msgstr "Fine-tune adapter (LoRA)"
 
-msgid "Fine-tune an open model on your data, or run your own training script on this machine."
-msgstr "Sesuaikan model terbuka dengan data Anda, atau jalankan skrip pelatihan Anda sendiri di komputer ini."
+msgid "Fine-tune an open model on your data, or run your own training script."
+msgstr "Sesuaikan model terbuka dengan data Anda, atau jalankan skrip pelatihan sendiri."
 
 msgid "Fine-tune with LoRA"
 msgstr "Setel halus dengan LoRA"
@@ -10476,6 +10611,9 @@ msgstr "Untuk proyek, buka importer untuk menautkannya."
 msgid "For a run that prints nothing and saves no new metrics."
 msgstr "Untuk proses yang tidak mencetak apa pun dan tidak menyimpan metrik baru."
 
+msgid "For all providers together."
+msgstr "Untuk semua penyedia bersama."
+
 msgid "For bug reports and feature requests, the fastest path is a GitHub issue at <0>{githubHandle}</0>. Our community lives on <1>Discord</1>, and we post updates on <2>X ({xHandle})</2> and <3>LinkedIn</3>."
 msgstr "Untuk laporan bug dan permintaan fitur, jalur tercepat adalah issue GitHub di <0>{githubHandle}</0>. Komunitas kami ada di <1>Discord</1>, dan kami memposting pembaruan di <2>X ({xHandle})</2> dan <3>LinkedIn</3>."
 
@@ -10621,8 +10759,19 @@ msgstr "Engineer Pendiri"
 msgid "Free"
 msgstr "Gratis"
 
+msgctxt "a GPU that can be rented"
+msgid "Free"
+msgstr "Kosong"
+
+msgctxt "it costs nothing"
+msgid "Free"
+msgstr "Gratis"
+
 msgid "Free credits"
 msgstr "Kredit gratis"
+
+msgid "Free disk"
+msgstr "Disk kosong"
 
 msgid "Free disk space to keep (GiB)"
 msgstr "Ruang disk yang dijaga kosong (GiB)"
@@ -11032,6 +11181,12 @@ msgstr "GPU {0}"
 msgctxt "how many GPUs a training run uses"
 msgid "GPU × {0}"
 msgstr "GPU × {0}"
+
+msgid "GPUs and prices"
+msgstr "GPU dan harga"
+
+msgid "GPUs at the last check"
+msgstr "GPU pada pemeriksaan terakhir"
 
 msgid "Grant the OS permissions Paradev needs."
 msgstr "Berikan izin OS yang dibutuhkan Paradev."
@@ -11539,6 +11694,12 @@ msgstr "Jika `paradev` tidak ditemukan, jalankan perintah yang sama dengan `supe
 
 msgid "If ChatGPT says device code sign-in is off, turn it on in ChatGPT settings and start again."
 msgstr "Jika ChatGPT menyatakan masuk dengan kode perangkat nonaktif, aktifkan di pengaturan ChatGPT lalu mulai lagi."
+
+msgid "If every paid run that waits or trains now uses its full time limit, that rises to {atMost}."
+msgstr "Jika setiap proses berbayar yang menunggu atau berlatih memakai seluruh batas waktunya, jumlahnya naik menjadi {atMost}."
+
+msgid "If this computer never connected to it, first run <0>ssh {shownTarget}</0> once in a terminal and accept its host key."
+msgstr "Jika komputer ini belum pernah terhubung ke sana, jalankan dulu <0>ssh {shownTarget}</0> sekali di terminal dan terima kunci host-nya."
 
 msgid "If you choose to move, save your branches and export the data you want to keep. Exports do not import Conductor chats into {companyName}."
 msgstr "Jika memilih pindah, simpan branch dan ekspor data yang ingin disimpan. Ekspor tidak mengimpor percakapan Conductor ke {companyName}."
@@ -12512,6 +12673,9 @@ msgstr "Aktivitas agen terakhir {0}"
 msgid "Last agent message"
 msgstr "Pesan agen terakhir"
 
+msgid "Last check"
+msgstr "Pemeriksaan terakhir"
+
 msgid "Last day of each month"
 msgstr "Hari terakhir tiap bulan"
 
@@ -12689,6 +12853,9 @@ msgstr "Sudah keluar dari organisasi"
 
 msgid "Left team"
 msgstr "Sudah keluar dari tim"
+
+msgid "Left this month"
+msgstr "Sisa bulan ini"
 
 msgid "Less"
 msgstr "Lebih sedikit"
@@ -13292,6 +13459,12 @@ msgstr "Tooltip khusus pintasan saat hover lama; gaya chip-nya kini menjadi bawa
 msgid "Long-running commands, such as a dev server. Each workspace opens the default one when it starts."
 msgstr "Perintah yang berjalan lama, seperti dev server. Setiap workspace membuka terminal bawaan saat dimulai."
 
+msgid "Longest allowed"
+msgstr "Selama yang diizinkan"
+
+msgid "Longest allowed ({longest})"
+msgstr "Selama yang diizinkan ({longest})"
+
 msgid "Longest run (hours)"
 msgstr "Proses terlama (jam)"
 
@@ -13319,6 +13492,21 @@ msgstr "Terlihat bagus"
 msgctxt "quick reply button"
 msgid "Looks good"
 msgstr "Terlihat bagus"
+
+msgid "Lost contact {lostSince}. {lostName} may still be training."
+msgstr "Kontak hilang {lostSince}. {lostName} mungkin masih berlatih."
+
+msgid "Lost contact since {time}, it may still be training."
+msgstr "Kontak hilang sejak {time}, mungkin masih berlatih."
+
+msgid "Lost contact with {name}"
+msgstr "Kontak dengan {name} hilang"
+
+msgid "Lost contact with {placeName} since {time}, it may still be training."
+msgstr "Kontak dengan {placeName} hilang sejak {time}, mungkin masih berlatih."
+
+msgid "Lost contact, it may still be training."
+msgstr "Kontak hilang, mungkin masih berlatih."
 
 msgid "Low"
 msgstr "Rendah"
@@ -13945,11 +14133,20 @@ msgstr "sebagian besar developer"
 msgid "Most examples to use"
 msgstr "Jumlah contoh maksimum"
 
+msgid "Most it can cost"
+msgstr "Biaya paling besar"
+
 msgid "Most of software history"
 msgstr "Sebagian besar sejarah perangkat lunak"
 
 msgid "Most runs"
 msgstr "Jumlah proses maksimum"
+
+msgid "Most to spend in a month (USD)"
+msgstr "Pengeluaran maksimal sebulan (USD)"
+
+msgid "Most to spend on one run (USD)"
+msgstr "Pengeluaran maksimal satu proses (USD)"
 
 msgid "Most training time (hours)"
 msgstr "Waktu pelatihan maksimum (jam)"
@@ -14219,6 +14416,10 @@ msgstr "Jaringan Berubah"
 
 msgid "Never"
 msgstr "Tidak pernah"
+
+msgctxt "a check of a machine"
+msgid "Never"
+msgstr "Belum pernah"
 
 msgctxt "changed file badge"
 msgid "new"
@@ -14537,6 +14738,9 @@ msgstr "Belum ada agen"
 msgid "No agents yet."
 msgstr "Belum ada agen."
 
+msgid "No answer"
+msgstr "Tidak ada jawaban"
+
 msgid "No API keys yet."
 msgstr "Belum ada kunci API."
 
@@ -14585,6 +14789,9 @@ msgstr "Belum ada perubahan di branch ini."
 
 msgid "No changes to display."
 msgstr "Tidak ada perubahan untuk ditampilkan."
+
+msgid "No charges this month."
+msgstr "Tidak ada tagihan bulan ini."
 
 msgid "No chats found"
 msgstr "Tidak ada obrolan ditemukan"
@@ -14733,6 +14940,9 @@ msgstr "Font tidak ditemukan."
 
 msgid "No git remote detected"
 msgstr "Tidak ada remote git yang terdeteksi"
+
+msgid "No GPU is offered now."
+msgstr "Tidak ada GPU yang ditawarkan sekarang."
 
 msgid "No group"
 msgstr "Tanpa grup"
@@ -14965,6 +15175,12 @@ msgstr "Tidak ada PR untuk branch ini"
 
 msgid "No prefix"
 msgstr "Tanpa prefix"
+
+msgid "No price"
+msgstr "Tanpa harga"
+
+msgid "No price, so Anvil cannot limit the cost"
+msgstr "Tanpa harga, jadi Anvil tidak dapat membatasi biaya"
 
 msgid "No priority"
 msgstr "Tanpa prioritas"
@@ -15243,6 +15459,9 @@ msgstr "tidak ada"
 msgid "None"
 msgstr "Tidak ada"
 
+msgid "None is free now"
+msgstr "Tidak ada yang kosong sekarang"
+
 msgid "None of these runs wrote metrics.json yet."
 msgstr "Belum ada proses ini yang menulis metrics.json."
 
@@ -15273,11 +15492,17 @@ msgstr "Belum terautentikasi. Berikan bearer JWT, x-api-key, atau session."
 msgid "Not available on this server"
 msgstr "Tidak tersedia di server ini"
 
+msgid "Not available yet"
+msgstr "Belum tersedia"
+
 msgid "Not better than the best earlier run"
 msgstr "Tidak lebih baik daripada proses terbaik sebelumnya"
 
 msgid "Not bound · configure in Settings → Links"
 msgstr "Tidak terikat · atur di Pengaturan → Tautan"
+
+msgid "Not checked yet"
+msgstr "Belum diperiksa"
 
 msgid "Not configured"
 msgstr "Belum dikonfigurasi"
@@ -15347,6 +15572,9 @@ msgstr "Tidak ada di versi ini"
 
 msgid "Not passed to workspaces"
 msgstr "Tidak diteruskan ke workspace"
+
+msgid "Not reachable at the last check"
+msgstr "Tidak terjangkau pada pemeriksaan terakhir"
 
 msgid "Not receiving events yet: Microsoft Graph refused the notification subscriptions. Check the app's admin consent and protected API approval, then reconnect."
 msgstr "Belum menerima event: Microsoft Graph menolak langganan notifikasi. Periksa persetujuan admin aplikasi dan persetujuan protected API, lalu hubungkan ulang."
@@ -15431,6 +15659,9 @@ msgstr "Tidak ada yang perlu dicoba ulang"
 
 msgid "Nothing published in the last 30 days yet. Your rank appears once usage from this machine syncs, publishing as <0>{handle}</0>."
 msgstr "Belum ada yang dipublikasikan dalam 30 hari terakhir. Peringkat Anda muncul setelah penggunaan dari mesin ini tersinkron, dipublikasikan sebagai <0>{handle}</0>."
+
+msgid "Nothing starts until you approve."
+msgstr "Tidak ada yang dimulai sebelum Anda menyetujui."
 
 msgid "Nothing to connect: it works on its own."
 msgstr "Tidak ada yang perlu dihubungkan: ia bekerja sendiri."
@@ -16529,6 +16760,9 @@ msgstr "Environment lain"
 msgid "Other Hosts"
 msgstr "Host Lain"
 
+msgid "Other machines"
+msgstr "Mesin lain"
+
 msgid "Other people are using this project. Type <0>{projectName}</0> to confirm."
 msgstr "Orang lain sedang menggunakan proyek ini. Ketik <0>{projectName}</0> untuk mengonfirmasi."
 
@@ -16710,6 +16944,24 @@ msgstr "Paket berbayar"
 
 msgid "Paid plans are priced per user per month and billed for each active seat on your team. {planPrices}."
 msgstr "Paket berbayar dihargai per pengguna per bulan dan ditagih untuk setiap kursi aktif di tim Anda. {planPrices}."
+
+msgid "Paid run"
+msgstr "Proses berbayar"
+
+msgid "Paid runs"
+msgstr "Proses berbayar"
+
+msgid "Paid runs are off now."
+msgstr "Proses berbayar sekarang mati."
+
+msgid "Paid runs are off until both limits are above 0."
+msgstr "Proses berbayar mati sampai kedua batas di atas 0."
+
+msgid "Paid runs are off. {spent} spent in {month}."
+msgstr "Proses berbayar mati. {spent} terpakai pada {month}."
+
+msgid "Paid runs are off. Set limits on Compute."
+msgstr "Proses berbayar mati. Atur batas di Komputasi."
 
 msgid "Paid work trial"
 msgstr "Uji coba kerja berbayar"
@@ -17100,6 +17352,9 @@ msgstr "Orang di luar {organizationName} kehilangan akses, dan tautan publik ber
 
 msgid "People with access"
 msgstr "Orang yang punya akses"
+
+msgid "Per hour"
+msgstr "Per jam"
 
 msgid "per merged PR"
 msgstr "per PR yang digabungkan"
@@ -17678,6 +17933,9 @@ msgstr "Pro dan Enterprise. Pemicu Microsoft Teams memerlukan Enterprise. Jika A
 msgid "Pro Features"
 msgstr "Fitur Pro"
 
+msgid "Problem"
+msgstr "Masalah"
+
 msgid "Process"
 msgstr "Proses"
 
@@ -17986,6 +18244,9 @@ msgstr "Python 3"
 
 msgid "Python executable"
 msgstr "Berkas eksekusi Python"
+
+msgid "Python on that machine"
+msgstr "Python di mesin itu"
 
 msgid "Query events and feature flags"
 msgstr "Kueri event dan feature flag"
@@ -18364,6 +18625,9 @@ msgctxt "cloud workspace status"
 msgid "Ready"
 msgstr "Siap"
 
+msgid "Ready at the last check"
+msgstr "Siap pada pemeriksaan terakhir"
+
 msgid "Ready for a run"
 msgstr "Siap untuk run"
 
@@ -18383,6 +18647,9 @@ msgstr "Siap Direview"
 #. placeholder {0}: error.message
 msgid "Ready for review failed: {0}"
 msgstr "Gagal menandai siap ditinjau: {0}"
+
+msgid "Ready for runs"
+msgstr "Siap untuk proses"
 
 msgid "Ready in"
 msgstr "Siap di"
@@ -18756,6 +19023,9 @@ msgstr "Hapus kapan saja di Plugin."
 msgid "Remove link"
 msgstr "Hapus tautan"
 
+msgid "Remove machine"
+msgstr "Hapus mesin"
+
 msgid "Remove member"
 msgstr "Hapus anggota"
 
@@ -18813,6 +19083,9 @@ msgstr "menghapus agen"
 msgid "remove the PR link"
 msgstr "menghapus tautan PR"
 
+msgid "Remove this machine?"
+msgstr "Hapus mesin ini?"
+
 msgid "Remove trigger"
 msgstr "Hapus pemicu"
 
@@ -18841,6 +19114,9 @@ msgstr "Dikeluarkan dari antrean merge"
 msgctxt "Paradev tool"
 msgid "Removed page storage"
 msgstr "Penyimpanan halaman dihapus"
+
+msgid "Removed project"
+msgstr "Proyek yang dihapus"
 
 msgctxt "Paradev tool"
 msgid "Removed workspace share"
@@ -18937,6 +19213,9 @@ msgstr "Merender hotkey terdaftar di dalam item dropdown/menubar"
 #. placeholder {0}: unbrokenDate(periodEnd)
 msgid "Renews on {0}"
 msgstr "Diperpanjang pada {0}"
+
+msgid "Rent a GPU for one run, and pay {name} for its time."
+msgstr "Sewa GPU untuk satu proses, dan bayar {name} untuk waktunya."
 
 msgid "Reopen"
 msgstr "Buka lagi"
@@ -19891,11 +20170,20 @@ msgstr "Berjalan sebagai skrip bash di setiap workspace cloud baru sebelum agen 
 msgid "Runs as a bash script when the environment builds. New workspaces start from the result."
 msgstr "Berjalan sebagai skrip bash saat lingkungan di-build. Workspace baru dimulai dari hasilnya."
 
+msgid "Runs cannot train on {name}"
+msgstr "Proses tidak dapat berlatih di {name}"
+
+msgid "Runs cannot train on this machine"
+msgstr "Proses tidak dapat berlatih di mesin ini"
+
 msgid "Runs inside the Paradev app on that device, so updating it means updating the app there."
 msgstr "Berjalan di dalam aplikasi Paradev di perangkat itu, jadi memperbaruinya berarti memperbarui aplikasi di sana."
 
 msgid "Runs land in a workspace. Review the diff, merge what's good."
 msgstr "Run mendarat di sebuah workspace. Review diff-nya, merge yang bagus."
+
+msgid "Runs on"
+msgstr "Berjalan di"
 
 msgid "Runs that found no host online"
 msgstr "Run yang tidak menemukan host online"
@@ -20434,6 +20722,9 @@ msgstr "Lihat pemeriksaan CI dan thread review di samping diff, lalu kirim komen
 
 msgid "See Conductor for current plans and account access"
 msgstr "Lihat Conductor untuk paket dan akses akun saat ini"
+
+msgid "See costs"
+msgstr "Lihat biaya"
 
 msgid "See how {companyName}'s GitHub stars have grown over time."
 msgstr "Lihat bagaimana star GitHub {companyName} bertumbuh dari waktu ke waktu."
@@ -21032,6 +21323,9 @@ msgstr "Porsi developer"
 
 msgid "Share of listed models"
 msgstr "Proporsi model yang ditampilkan"
+
+msgid "Share of the monthly limit that is spent"
+msgstr "Bagian batas bulanan yang terpakai"
 
 msgid "Share of tokens"
 msgstr "Porsi token"
@@ -21845,6 +22139,9 @@ msgstr "Pengeluaran"
 msgid "Spend 5 days in San Francisco building with us as part of the team."
 msgstr "Habiskan 5 hari di San Francisco membangun bersama kami sebagai bagian dari tim."
 
+msgid "Spending this month, all providers"
+msgstr "Pengeluaran bulan ini, semua penyedia"
+
 msgid "Split"
 msgstr "Bagi"
 
@@ -21874,6 +22171,9 @@ msgstr "Panel Terpisah"
 
 msgid "Split Right"
 msgstr "Bagi ke Kanan"
+
+msgid "Split the cost by"
+msgstr "Bagi biaya menurut"
 
 msgid "Split the current pane along its longer side"
 msgstr "Bagi panel saat ini di sisi yang lebih panjang"
@@ -21922,6 +22222,9 @@ msgstr "SS"
 
 msgid "SSH destination"
 msgstr "Tujuan SSH"
+
+msgid "SSH target"
+msgstr "Target SSH"
 
 msgid "SSO (SAML / OIDC)"
 msgstr "SSO (SAML / OIDC)"
@@ -22118,8 +22421,14 @@ msgstr "Mulai workspace langsung dari issue Linear atau GitHub di tampilan Tugas
 msgid "Start your first cloud workspace."
 msgstr "Mulai workspace cloud pertama Anda."
 
+msgid "Start, up to {cost}"
+msgstr "Mulai, hingga {cost}"
+
 msgid "Started"
 msgstr "Dimulai"
+
+msgid "Started by"
+msgstr "Dimulai oleh"
 
 msgctxt "Paradev tool"
 msgid "Started chat session"
@@ -22667,6 +22976,10 @@ msgstr "Disinkronkan sebagai @{syncsAs}"
 msgid "System"
 msgstr "Sistem"
 
+msgctxt "operating system"
+msgid "System"
+msgstr "Sistem"
+
 msgid "System design"
 msgstr "Desain sistem"
 
@@ -22737,6 +23050,10 @@ msgstr "Ambil tangkapan layar"
 
 msgid "Taken"
 msgstr "Sudah dipakai"
+
+msgctxt "a GPU that can be rented"
+msgid "Taken"
+msgstr "Terpakai"
 
 msgid "Takes effect in new agent sessions."
 msgstr "Berlaku pada sesi agen yang baru."
@@ -23115,6 +23432,9 @@ msgstr "Agen memakai skill dan tool-nya. Issue-nya masuk ke Linear."
 msgid "The agent watching the page reads each comment. It updates the page and replies in the thread."
 msgstr "Agen yang memantau halaman membaca setiap komentar. Agen memperbarui halaman dan membalas di utas."
 
+msgid "The API key is in the system keychain."
+msgstr "Kunci API ada di rantai kunci sistem."
+
 msgid "The app is on {appVersion} but attached to a host service started by something else, likely an older CLI or another Paradev build. Restarting replaces it with this app's copy."
 msgstr "Aplikasi berada di {appVersion} tetapi terhubung ke layanan host yang dimulai oleh hal lain, kemungkinan CLI lama atau build Paradev lain. Memulai ulang akan menggantinya dengan salinan dari aplikasi ini."
 
@@ -23389,6 +23709,9 @@ msgstr "Layanan host lokal baru saja aktif. Menyambungkan kembali sekarang."
 msgid "The majority of merged agent PRs need review only, with zero human edits."
 msgstr "Mayoritas PR agen yang di-merge hanya perlu direview, tanpa suntingan manusia."
 
+msgid "The metrics and output end there until it answers."
+msgstr "Metrik dan keluaran berhenti di sana sampai ia menjawab."
+
 msgid "The model declined to continue"
 msgstr "Model menolak untuk melanjutkan"
 
@@ -23489,6 +23812,9 @@ msgstr "Perubahan plugin tidak selesai dalam {seconds} detik."
 msgid "The pool resets every month."
 msgstr "Kumpulan direset setiap bulan."
 
+msgid "The price for an hour times the time limit of the run."
+msgstr "Harga per jam dikali batas waktu proses."
+
 msgid "The primary repository must be one of the environment's repositories"
 msgstr "Repositori utama harus salah satu repositori lingkungan"
 
@@ -23498,6 +23824,9 @@ msgstr "Checkout proyek apa adanya: file dan branch dibagikan"
 #. placeholder {0}: params?.status
 msgid "The provider answered {0}."
 msgstr "Penyedia menjawab {0}."
+
+msgid "The Python that has your training packages there."
+msgstr "Python yang berisi paket pelatihan Anda di sana."
 
 msgid "The recorded settings are the same. The difference may be in the code."
 msgstr "Pengaturan yang tercatat sama. Perbedaannya mungkin ada pada kode."
@@ -23925,6 +24254,12 @@ msgstr "Undangan ini sudah diterima."
 msgid "This invitation link is invalid or has expired."
 msgstr "Tautan undangan ini tidak valid atau sudah kedaluwarsa."
 
+msgid "This is over your limit for one run."
+msgstr "Ini melebihi batas Anda untuk satu proses."
+
+msgid "This is over your limit for the month."
+msgstr "Ini melebihi batas bulanan Anda."
+
 msgid "This is taking longer than expected."
 msgstr "Ini memakan waktu lebih lama dari yang diperkirakan."
 
@@ -24177,6 +24512,12 @@ msgstr "Pengguna ini menjalankan layanan host untuk perangkat ini dan tidak bisa
 msgid "This user runs the host service for this device and must remain an owner."
 msgstr "Pengguna ini menjalankan layanan host untuk perangkat ini dan harus tetap menjadi pemilik."
 
+msgid "This version of Anvil cannot train there. A machine that you can reach with SSH works under Other machines."
+msgstr "Versi Anvil ini tidak dapat berlatih di sana. Mesin yang bisa Anda jangkau lewat SSH berfungsi di Mesin lain."
+
+msgid "This version of Anvil trains on this machine only."
+msgstr "Versi Anvil ini hanya berlatih di mesin ini."
+
 msgid "This view hit an error"
 msgstr "Tampilan ini mengalami kesalahan"
 
@@ -24299,6 +24640,9 @@ msgstr "Waktu"
 msgctxt "how long a run took"
 msgid "Time"
 msgstr "Durasi"
+
+msgid "Time limit"
+msgstr "Batas waktu"
 
 msgid "Time shown in the charts"
 msgstr "Waktu yang ditampilkan di grafik"
@@ -24551,6 +24895,9 @@ msgstr "Total biaya"
 msgid "Total due"
 msgstr "Total tagihan"
 
+msgid "Total shown"
+msgstr "Total ditampilkan"
+
 msgid "Total spend"
 msgstr "Total pengeluaran"
 
@@ -24596,6 +24943,9 @@ msgstr "Melatih"
 msgid "Training {activeName}"
 msgstr "Melatih {activeName}"
 
+msgid "Training has cost {spent} of your {limit} limit for {month}"
+msgstr "Pelatihan telah berbiaya {spent} dari batas {limit} Anda untuk {month}"
+
 msgid "Training loss"
 msgstr "Loss pelatihan"
 
@@ -24613,6 +24963,9 @@ msgstr "Langkah pelatihan"
 
 msgid "Training stops when you quit. You can resume a run later from its last checkpoint."
 msgstr "Pelatihan berhenti saat Anda keluar. Anda dapat melanjutkan proses nanti dari titik pemeriksaan terakhirnya."
+
+msgid "Trains here"
+msgstr "Berlatih di sini"
 
 msgid "Transcribing"
 msgstr "Mentranskripsi"
@@ -25071,6 +25424,9 @@ msgstr "Berikutnya"
 msgid "Up to {0}"
 msgstr "Hingga {0}"
 
+msgid "Up to {cost} for this run"
+msgstr "Hingga {cost} untuk proses ini"
+
 msgctxt "members"
 msgid "Up to {count}"
 msgstr "Hingga {count}"
@@ -25089,6 +25445,9 @@ msgstr "Perbarui"
 
 msgid "Update {appName} on this machine to attach files"
 msgstr "Perbarui {appName} di mesin ini untuk melampirkan file"
+
+msgid "Update Anvil on this host to train on other machines and providers."
+msgstr "Perbarui Anvil di host ini untuk berlatih di mesin dan penyedia lain."
 
 msgid "Update available"
 msgstr "Pembaruan tersedia"
@@ -25421,6 +25780,9 @@ msgstr "Pakai repo ini"
 msgid "Use this when calling the Paradev API."
 msgstr "Pakai ini saat memanggil API Paradev."
 
+msgid "Use user@host or a Host name from your SSH settings, without spaces or options."
+msgstr "Gunakan user@host atau nama Host dari pengaturan SSH Anda, tanpa spasi atau opsi."
+
 msgid "Use voice transcription and push-to-talk features."
 msgstr "Memakai transkripsi suara dan fitur push-to-talk."
 
@@ -25710,6 +26072,9 @@ msgstr "Menunggu {account}"
 
 msgid "Waiting for {name}…"
 msgstr "Menunggu {name}…"
+
+msgid "Waiting for {placeName}"
+msgstr "Menunggu {placeName}"
 
 msgid "Waiting for a free slot…"
 msgstr "Menunggu slot kosong…"
@@ -26095,6 +26460,9 @@ msgstr "Saat saldo keseluruhan (jatah dan kredit) turun di bawah {threshold}, ta
 msgid "When the whole balance falls below"
 msgstr "Saat saldo keseluruhan turun di bawah"
 
+msgid "Where"
+msgstr "Di mana"
+
 msgid "Where detected-port badges in the sidebar open when clicked."
 msgstr "Ke mana badge port yang terdeteksi di sidebar terbuka saat diklik."
 
@@ -26148,6 +26516,9 @@ msgstr "Plugin yang server MCP-nya bisa dipakai agen cloud di environment ini."
 
 msgid "Who can open it"
 msgstr "Siapa yang bisa membuka"
+
+msgid "Who started it"
+msgstr "Siapa yang memulai"
 
 msgid "Who used what, last 2 hours"
 msgstr "Siapa memakai apa, 2 jam terakhir"
@@ -26531,6 +26902,10 @@ msgstr "Kemarin"
 msgid "you"
 msgstr "Anda"
 
+msgid "You"
+msgstr "Anda"
+
+msgctxt "who started a run"
 msgid "You"
 msgstr "Anda"
 

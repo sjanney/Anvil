@@ -317,6 +317,10 @@ msgstr "{0, plural, one {# werkruimte gearchiveerd} other {# werkruimtes gearchi
 msgid "{0, plural, one {# workspace} other {# workspaces}}"
 msgstr "{0, plural, one {# werkruimte} other {# werkruimtes}}"
 
+#. placeholder {0}: lost.length
+msgid "{0, plural, one {Anvil lost contact with # run. It may still be training.} other {Anvil lost contact with # runs. They may still be training.}}"
+msgstr "{0, plural, one {Anvil heeft het contact met # run verloren. Die traint misschien nog.} other {Anvil heeft het contact met # runs verloren. Die trainen misschien nog.}}"
+
 #. placeholder {0}: targets.length
 msgid "{0, plural, one {Archived # automation} other {Archived # automations}}"
 msgstr "{0, plural, one {# automatisering gearchiveerd} other {# automatiseringen gearchiveerd}}"
@@ -535,6 +539,7 @@ msgstr "{0} eindigend op {1}"
 msgid "{0} files already exist in {where}. Do you want to replace them?"
 msgstr "{0} bestanden bestaan al in {where}. Wil je ze vervangen?"
 
+#. placeholder {0}: formatBytes(check.freeDiskBytes)
 #. placeholder {0}: formatBytes(data.freeDiskBytes)
 #. placeholder {0}: formatBytes(free)
 msgid "{0} free"
@@ -629,7 +634,9 @@ msgstr "{0} van {1} checks bezig"
 msgid "{0} of {1} GB"
 msgstr "{0} van {1} GB"
 
+#. placeholder {0}: watts(powerW)
 #. placeholder {0}: watts(processor.powerW)
+#. placeholder {1}: watts(powerLimitW)
 #. placeholder {1}: watts(processor.powerLimitW)
 msgctxt "watts"
 msgid "{0} of {1} W"
@@ -709,6 +716,7 @@ msgstr "{0} bijgewerkt"
 msgid "{0} vs {1}"
 msgstr "{0} tegen {1}"
 
+#. placeholder {0}: watts(powerW)
 #. placeholder {0}: watts(processor.powerW)
 msgctxt "watts"
 msgid "{0} W"
@@ -1276,6 +1284,10 @@ msgstr "{hostName} is offline"
 msgid "{hotkeyText} to hide"
 msgstr "{hotkeyText} om te verbergen"
 
+msgctxt "price for an hour"
+msgid "{hourly}/h"
+msgstr "{hourly}/u"
+
 msgid "{hours, plural, one {Deleted # hour after archiving} other {Deleted # hours after archiving}}"
 msgstr "{hours, plural, one {Worden # uur na het archiveren verwijderd} other {Worden # uur na het archiveren verwijderd}}"
 
@@ -1333,6 +1345,9 @@ msgstr "Gebruikt quotum van {label}: {summary}. Gebruiksinstellingen openen"
 msgid "{label} used"
 msgstr "{label} gebruikt"
 
+msgid "{left} is left for new runs."
+msgstr "{left} over voor nieuwe runs."
+
 msgid "{level} · {gate} · {statusLabel}"
 msgstr "{level} · {gate} · {statusLabel}"
 
@@ -1353,6 +1368,9 @@ msgstr "{lines, plural, one {Citaat} other {Citaat · # regels}}"
 
 msgid "{localHostName} (this device)"
 msgstr "{localHostName} (dit apparaat)"
+
+msgid "{lost, plural, one {Anvil lost contact with # run. It may still be training.} other {Anvil lost contact with # runs. They may still be training.}}"
+msgstr "{lost, plural, one {Anvil heeft het contact met # run verloren. Die traint misschien nog.} other {Anvil heeft het contact met # runs verloren. Die trainen misschien nog.}}"
 
 msgid "{machineSize} (not on your plan)"
 msgstr "{machineSize} (niet in je abonnement)"
@@ -1423,6 +1441,9 @@ msgstr "{name} kan nu geen berichten ontvangen."
 msgid "{name} can't take messages. Your text is back in the main chat."
 msgstr "{name} kan geen berichten ontvangen. Je tekst staat weer in de hoofdchat."
 
+msgid "{name} did not answer"
+msgstr "{name} heeft niet geantwoord"
+
 msgid "{name} failed"
 msgstr "{name} is mislukt"
 
@@ -1457,6 +1478,12 @@ msgstr "{name} is geïnstalleerd"
 #. js-lingui-explicit-id
 msgid "serverError.plugins.marketplaceNotAdded"
 msgstr "{name} is niet toegevoegd"
+
+msgid "{name} is not available yet"
+msgstr "{name} is nog niet beschikbaar"
+
+msgid "{name} is not checked yet"
+msgstr "{name} is nog niet gecontroleerd"
 
 msgid "{name} is over the {MAX_ATTACHMENT_MB} MB limit"
 msgstr "{name} is groter dan de limiet van {MAX_ATTACHMENT_MB} MB"
@@ -1617,6 +1644,10 @@ msgstr "{price} per gebruiker/maand"
 msgid "{price} per user/month, {gbHours} cloud GB-hours per seat each month"
 msgstr "{price} per gebruiker/maand, {gbHours} cloud-GB-uren per gebruiker per maand"
 
+msgctxt "price for an hour"
+msgid "{price}/h"
+msgstr "{price}/u"
+
 msgid "{price}/user/mo"
 msgstr "{price}/gebruiker/mnd"
 
@@ -1737,6 +1768,9 @@ msgstr "{skipped, plural, one {# overgeslagen} other {# overgeslagen}}"
 msgid "{spent} of {limit} used"
 msgstr "{spent} van {limit} gebruikt"
 
+msgid "{spent} of {month}, and at most {run} for one run"
+msgstr "{spent} van {month}, en hoogstens {run} per run"
+
 msgid "{starCount} stars and counting"
 msgstr "{starCount} sterren en het worden er meer"
 
@@ -1787,6 +1821,12 @@ msgstr "{totalPortCount, plural, one {# poort} other {# poorten}} in {workspaceC
 
 msgid "{totalWorkspaceCount, plural, one {# workspace} other {# workspaces}}"
 msgstr "{totalWorkspaceCount, plural, one {# werkruimte} other {# werkruimtes}}"
+
+msgid "{training, plural, one {# run is training on {name}} other {# runs are training on {name}}}"
+msgstr "{training, plural, one {# run traint op {name}} other {# runs trainen op {name}}}"
+
+msgid "{training, plural, one {# training} other {# training}}"
+msgstr "{training, plural, one {# aan het trainen} other {# aan het trainen}}"
 
 msgid "{uncommittedCount, plural, one {# file changed} other {# files changed}}"
 msgstr "{uncommittedCount, plural, one {# bestand gewijzigd} other {# bestanden gewijzigd}}"
@@ -2137,6 +2177,9 @@ msgstr "De instructies van een cloudautomatisering mogen maximaal {max} tekens b
 msgid "serverError.common.cloudWorkspaceCannotCallThis"
 msgstr "Een cloud-workspace kan {path} niet aanroepen. Doe dit vanuit een client waarop je bent ingelogd."
 
+msgid "A cost is an estimate until the bill of the provider confirms it."
+msgstr "Kosten zijn een schatting totdat de factuur van de aanbieder ze bevestigt."
+
 msgid "A delete is already in progress for {workspaceName}."
 msgstr "Er wordt al een verwijdering uitgevoerd voor {workspaceName}."
 
@@ -2276,6 +2319,9 @@ msgstr "Over ons"
 #. placeholder {0}: formatElapsed(0, expectedMs)
 msgid "about {0}"
 msgstr "ongeveer {0}"
+
+msgid "About {amount}, until the bill confirms it"
+msgstr "Ongeveer {amount}, totdat de factuur het bevestigt"
 
 msgid "About {displayName}"
 msgstr "Over {displayName}"
@@ -2588,6 +2634,9 @@ msgstr "Label toevoegen"
 msgid "Add listening agent"
 msgstr "Luisterende agent toevoegen"
 
+msgid "Add machine"
+msgstr "Computer toevoegen"
+
 msgid "Add member"
 msgstr "Lid toevoegen"
 
@@ -2756,6 +2805,9 @@ msgstr "Toevoegen aan wachtrij…"
 
 msgid "Adding..."
 msgstr "Toevoegen..."
+
+msgid "Address"
+msgstr "Adres"
 
 msgid "Address Comments with Agent"
 msgstr "Opmerkingen afhandelen met agent"
@@ -3240,6 +3292,10 @@ msgstr "Weet altijd welke agent jou nodig heeft, met meldingen die rechtstreeks 
 msgid "Amount"
 msgstr "Bedrag"
 
+msgctxt "who started a run"
+msgid "An agent"
+msgstr "Een agent"
+
 msgid "An agent completes multi-file changes end to end."
 msgstr "Een agent voltooit wijzigingen over meerdere bestanden van begin tot eind."
 
@@ -3318,6 +3374,9 @@ msgstr "een andere Dev"
 msgid "another device"
 msgstr "een ander apparaat"
 
+msgid "Another machine"
+msgstr "Een andere computer"
+
 msgid "Another row already uses this name."
 msgstr "Een andere rij gebruikt deze naam al."
 
@@ -3343,8 +3402,23 @@ msgstr "Anthropic heeft dit token geweigerd."
 msgid "Anvil also stops a run when its loss explodes or is not a number."
 msgstr "Anvil stopt een run ook als de loss explodeert of geen getal is."
 
+msgid "Anvil connects with SSH, using your own keys and SSH settings."
+msgstr "Anvil maakt verbinding via SSH met je eigen sleutels en SSH-instellingen."
+
+msgid "Anvil could not load other machines, so this run trains on this machine."
+msgstr "Anvil kon de andere computers niet laden, dus deze run traint op deze computer."
+
+msgid "Anvil could not reach this machine"
+msgstr "Anvil kon deze computer niet bereiken"
+
+msgid "Anvil forgets {name}. Files on that machine stay there."
+msgstr "Anvil vergeet {name}. Bestanden op die computer blijven daar."
+
 msgid "Anvil found no GPU, so runs use the CPU, one at a time."
 msgstr "Anvil vond geen GPU, dus runs gebruiken de CPU, een voor een."
+
+msgid "Anvil found no GPU. Runs there use the CPU."
+msgstr "Anvil vond geen GPU. Runs daar gebruiken de CPU."
 
 msgid "Anvil has no saved code for this run. It saves the code of each run in a Git project."
 msgstr "Anvil heeft geen opgeslagen code voor deze run. Het slaat de code van elke run op in een Git-project."
@@ -3352,8 +3426,20 @@ msgstr "Anvil heeft geen opgeslagen code voor deze run. Het slaat de code van el
 msgid "Anvil holds some rows back to measure the validation loss."
 msgstr "Anvil houdt enkele rijen apart om het validatieverlies te meten."
 
+msgid "Anvil keeps the key in the system keychain and does not show it again."
+msgstr "Anvil bewaart de sleutel in de sleutelhanger van het systeem en toont hem niet meer."
+
 msgid "Anvil reads Hugging Face Trainer logs, and lines such as \"step 10 loss 0.5\". For any other script, write one line for each step:"
 msgstr "Anvil leest logs van Hugging Face Trainer en regels zoals \"step 10 loss 0.5\". Schrijf bij elk ander script één regel per stap:"
+
+msgid "Anvil refuses a run that could cost more than these. 0 turns paid runs off."
+msgstr "Anvil weigert runs die meer kunnen kosten. 0 zet betaalde runs uit."
+
+msgid "Anvil removes the API key from the system keychain."
+msgstr "Anvil verwijdert de API-sleutel uit de sleutelhanger van het systeem."
+
+msgid "Anvil sends your code and dataset to {placeName}, then brings back the logs, metrics and checkpoints."
+msgstr "Anvil stuurt je code en dataset naar {placeName} en haalt daarna de logs, metrieken en checkpoints terug."
 
 msgid "Anvil stopped this run at its time limit."
 msgstr "Anvil heeft deze run gestopt bij de tijdslimiet."
@@ -3584,11 +3670,17 @@ msgctxt "job application"
 msgid "Apply"
 msgstr "Solliciteer"
 
+msgid "Approve"
+msgstr "Goedkeuren"
+
 msgid "Approve edits"
 msgstr "Bewerkingen goedkeuren"
 
 msgid "Approve for me"
 msgstr "Voor mij goedkeuren"
+
+msgid "Approve, up to {most}"
+msgstr "Goedkeuren, tot {most}"
 
 msgid "approved"
 msgstr "heeft goedgekeurd"
@@ -4836,6 +4928,9 @@ msgstr "Pictogram wijzigen"
 msgid "Change limit"
 msgstr "Limiet wijzigen"
 
+msgid "Change limits"
+msgstr "Limieten wijzigen"
+
 msgid "Change location"
 msgstr "Locatie wijzigen"
 
@@ -5006,6 +5101,9 @@ msgstr "Chats"
 msgid "Chats and tasks need {agents}. You can install it later in Settings → Agents, or when you start your first chat."
 msgstr "Chats en taken hebben {agents} nodig. Je kunt het later installeren via Instellingen → Agents, of wanneer je je eerste chat start."
 
+msgid "Check"
+msgstr "Controleren"
+
 msgid "Check again"
 msgstr "Opnieuw controleren"
 
@@ -5023,6 +5121,9 @@ msgstr "Controleren op updates..."
 
 msgid "Check in on your agents from anywhere with our mobile app. Start work on your computer, cloud or remote machine. Comes with native PR, diff, and page viewer."
 msgstr "Bekijk je agents overal met onze mobiele app. Start werk op je computer, in de cloud of op een externe machine. Met native weergaven voor PR's, diffs en pages."
+
+msgid "Check it to see its GPUs, memory and disk."
+msgstr "Controleer hem om de GPU's, het geheugen en de schijf te zien."
 
 msgid "Check my setup"
 msgstr "Mijn instellingen controleren"
@@ -6048,6 +6149,10 @@ msgstr "Conflicten met {0}"
 msgid "Connect"
 msgstr "Verbinden"
 
+msgctxt "a cloud provider of GPUs"
+msgid "Connect"
+msgstr "Verbinden"
+
 msgid "Connect {account}"
 msgstr "{account} verbinden"
 
@@ -6110,6 +6215,9 @@ msgstr "GitHub koppelen…"
 
 msgid "Connect Google"
 msgstr "Google verbinden"
+
+msgid "Connect it on the Compute page"
+msgstr "Verbind hem op de pagina Rekenkracht"
 
 msgid "Connect Linear"
 msgstr "Linear verbinden"
@@ -6610,11 +6718,26 @@ msgstr "Kosten"
 msgid "Cost · $ per merged PR"
 msgstr "Kosten · $ per samengevoegde PR"
 
+msgid "Cost by day"
+msgstr "Kosten per dag"
+
+msgid "Cost of each day this month"
+msgstr "Kosten van elke dag deze maand"
+
 msgid "Cost per merged PR"
 msgstr "Kosten per gemergede PR"
 
 msgid "Cost to you: $0"
 msgstr "Kosten voor jou: $0"
+
+msgid "Costs"
+msgstr "Kosten"
+
+msgid "Could cost {cost}, over your {monthLimit} limit for the month"
+msgstr "Kan {cost} kosten, meer dan je maandlimiet van {monthLimit}"
+
+msgid "Could cost {cost}, over your {runLimit} limit for a run"
+msgstr "Kan {cost} kosten, meer dan je limiet van {runLimit} per run"
 
 msgid "Could not add agent"
 msgstr "Kon agent niet toevoegen"
@@ -6666,6 +6789,9 @@ msgstr "Kan {plugin} niet verbinden. Probeer het opnieuw."
 
 msgid "Could not copy the link"
 msgstr "Kan de link niet kopiëren"
+
+msgid "Could not copy to the clipboard"
+msgstr "Kopiëren naar het klembord is mislukt"
 
 msgid "Could not create cloud workspace"
 msgstr "Kan cloudwerkruimte niet aanmaken"
@@ -8519,6 +8645,9 @@ msgstr "Verbinding verbreken"
 msgid "Disconnect {accountLogin}?"
 msgstr "{accountLogin} ontkoppelen?"
 
+msgid "Disconnect {name}?"
+msgstr "Verbinding met {name} verbreken?"
+
 msgid "Disconnect {title}"
 msgstr "{title} loskoppelen"
 
@@ -9254,6 +9383,9 @@ msgstr "esc om te sluiten"
 msgid "esc to exit"
 msgstr "esc om te verlaten"
 
+msgid "estimate"
+msgstr "schatting"
+
 msgid "estimated cost"
 msgstr "geschatte kosten"
 
@@ -9284,6 +9416,9 @@ msgstr "Elke agent draait in een eigen Git-worktree en branch, zodat werkbestand
 
 msgid "Every axis is carrying its weight for the next tier. Hold it and the tier follows."
 msgstr "Elke as draagt zijn deel bij voor het volgende niveau. Houd dit vast en het niveau volgt."
+
+msgid "Every charge"
+msgstr "Alle kosten"
 
 msgid "Every day at <0>9:00 AM</0>"
 msgstr "Elke dag om <0>9:00</0>"
@@ -10282,8 +10417,8 @@ msgstr "Een klein model finetunen met LoRA"
 msgid "Fine-tune an adapter (LoRA)"
 msgstr "Een adapter finetunen (LoRA)"
 
-msgid "Fine-tune an open model on your data, or run your own training script on this machine."
-msgstr "Finetune een open model met je eigen gegevens of voer je eigen trainingsscript uit op deze computer."
+msgid "Fine-tune an open model on your data, or run your own training script."
+msgstr "Finetune een open model met je gegevens of voer je eigen trainingsscript uit."
 
 msgid "Fine-tune with LoRA"
 msgstr "Finetunen met LoRA"
@@ -10476,6 +10611,9 @@ msgstr "Open voor een project de importer om het te koppelen."
 msgid "For a run that prints nothing and saves no new metrics."
 msgstr "Voor een run die niets afdrukt en geen nieuwe metrieken opslaat."
 
+msgid "For all providers together."
+msgstr "Voor alle aanbieders samen."
+
 msgid "For bug reports and feature requests, the fastest path is a GitHub issue at <0>{githubHandle}</0>. Our community lives on <1>Discord</1>, and we post updates on <2>X ({xHandle})</2> and <3>LinkedIn</3>."
 msgstr "Voor bugmeldingen en featureverzoeken is een GitHub-issue op <0>{githubHandle}</0> de snelste route. Onze community zit op <1>Discord</1> en we plaatsen updates op <2>X ({xHandle})</2> en <3>LinkedIn</3>."
 
@@ -10621,8 +10759,19 @@ msgstr "Oprichtend engineer"
 msgid "Free"
 msgstr "Free"
 
+msgctxt "a GPU that can be rented"
+msgid "Free"
+msgstr "Vrij"
+
+msgctxt "it costs nothing"
+msgid "Free"
+msgstr "Gratis"
+
 msgid "Free credits"
 msgstr "Gratis tegoed"
+
+msgid "Free disk"
+msgstr "Vrije schijfruimte"
 
 msgid "Free disk space to keep (GiB)"
 msgstr "Vrij te houden schijfruimte (GiB)"
@@ -11032,6 +11181,12 @@ msgstr "GPU {0}"
 msgctxt "how many GPUs a training run uses"
 msgid "GPU × {0}"
 msgstr "GPU × {0}"
+
+msgid "GPUs and prices"
+msgstr "GPU's en prijzen"
+
+msgid "GPUs at the last check"
+msgstr "GPU's bij de laatste controle"
 
 msgid "Grant the OS permissions Paradev needs."
 msgstr "Geef Paradev de OS-rechten die het nodig heeft."
@@ -11539,6 +11694,12 @@ msgstr "Als `paradev` niet wordt gevonden, voer dan hetzelfde commando uit met `
 
 msgid "If ChatGPT says device code sign-in is off, turn it on in ChatGPT settings and start again."
 msgstr "Als ChatGPT meldt dat inloggen met apparaatcode uit staat, zet het aan in de ChatGPT-instellingen en begin opnieuw."
+
+msgid "If every paid run that waits or trains now uses its full time limit, that rises to {atMost}."
+msgstr "Als elke betaalde run die wacht of traint zijn volledige tijdslimiet gebruikt, loopt dit op tot {atMost}."
+
+msgid "If this computer never connected to it, first run <0>ssh {shownTarget}</0> once in a terminal and accept its host key."
+msgstr "Als deze computer er nog nooit mee verbonden was, voer dan eerst één keer <0>ssh {shownTarget}</0> uit in een terminal en accepteer de hostsleutel."
 
 msgid "If you choose to move, save your branches and export the data you want to keep. Exports do not import Conductor chats into {companyName}."
 msgstr "Als je overstapt, sla je branches op en exporteer de gegevens die je wilt bewaren. Exports importeren geen Conductor-chats in {companyName}."
@@ -12512,6 +12673,9 @@ msgstr "Laatste agentactiviteit {0}"
 msgid "Last agent message"
 msgstr "Laatste agentbericht"
 
+msgid "Last check"
+msgstr "Laatste controle"
+
 msgid "Last day of each month"
 msgstr "Laatste dag van elke maand"
 
@@ -12689,6 +12853,9 @@ msgstr "Organisatie verlaten"
 
 msgid "Left team"
 msgstr "Team verlaten"
+
+msgid "Left this month"
+msgstr "Over deze maand"
 
 msgid "Less"
 msgstr "Minder"
@@ -13292,6 +13459,12 @@ msgstr "Tooltip met alleen de sneltoets bij lang hoveren; de chipstijl is nu de 
 msgid "Long-running commands, such as a dev server. Each workspace opens the default one when it starts."
 msgstr "Langlopende commando's, zoals een devserver. Elke werkruimte opent bij het starten de standaardterminal."
 
+msgid "Longest allowed"
+msgstr "Zo lang als toegestaan"
+
+msgid "Longest allowed ({longest})"
+msgstr "Zo lang als toegestaan ({longest})"
+
 msgid "Longest run (hours)"
 msgstr "Langste run (uren)"
 
@@ -13319,6 +13492,21 @@ msgstr "Ziet er goed uit"
 msgctxt "quick reply button"
 msgid "Looks good"
 msgstr "Ziet er goed uit"
+
+msgid "Lost contact {lostSince}. {lostName} may still be training."
+msgstr "Contact {lostSince} verloren. {lostName} traint misschien nog."
+
+msgid "Lost contact since {time}, it may still be training."
+msgstr "Geen contact sinds {time}, de training loopt misschien nog."
+
+msgid "Lost contact with {name}"
+msgstr "Contact met {name} verloren"
+
+msgid "Lost contact with {placeName} since {time}, it may still be training."
+msgstr "Geen contact met {placeName} sinds {time}, de training loopt misschien nog."
+
+msgid "Lost contact, it may still be training."
+msgstr "Contact verloren, de training loopt misschien nog."
 
 msgid "Low"
 msgstr "Laag"
@@ -13945,11 +14133,20 @@ msgstr "de meeste ontwikkelaars"
 msgid "Most examples to use"
 msgstr "Maximumaantal voorbeelden"
 
+msgid "Most it can cost"
+msgstr "Maximale kosten"
+
 msgid "Most of software history"
 msgstr "Het grootste deel van de softwaregeschiedenis"
 
 msgid "Most runs"
 msgstr "Maximumaantal runs"
+
+msgid "Most to spend in a month (USD)"
+msgstr "Maximaal per maand (USD)"
+
+msgid "Most to spend on one run (USD)"
+msgstr "Maximaal per run (USD)"
 
 msgid "Most training time (hours)"
 msgstr "Maximale trainingstijd (uren)"
@@ -14217,6 +14414,10 @@ msgstr "Netwerk"
 msgid "Network Changed"
 msgstr "Netwerk gewijzigd"
 
+msgid "Never"
+msgstr "Nooit"
+
+msgctxt "a check of a machine"
 msgid "Never"
 msgstr "Nooit"
 
@@ -14537,6 +14738,9 @@ msgstr "Nog geen agents"
 msgid "No agents yet."
 msgstr "Nog geen agents."
 
+msgid "No answer"
+msgstr "Geen antwoord"
+
 msgid "No API keys yet."
 msgstr "Nog geen API-sleutels."
 
@@ -14585,6 +14789,9 @@ msgstr "Nog geen wijzigingen op deze branch."
 
 msgid "No changes to display."
 msgstr "Geen wijzigingen om te tonen."
+
+msgid "No charges this month."
+msgstr "Geen kosten deze maand."
 
 msgid "No chats found"
 msgstr "Geen chats gevonden"
@@ -14733,6 +14940,9 @@ msgstr "Geen lettertypen gevonden."
 
 msgid "No git remote detected"
 msgstr "Geen git-remote gedetecteerd"
+
+msgid "No GPU is offered now."
+msgstr "Er wordt nu geen GPU aangeboden."
 
 msgid "No group"
 msgstr "Geen groep"
@@ -14965,6 +15175,12 @@ msgstr "Geen PR voor deze branch"
 
 msgid "No prefix"
 msgstr "Geen prefix"
+
+msgid "No price"
+msgstr "Geen prijs"
+
+msgid "No price, so Anvil cannot limit the cost"
+msgstr "Geen prijs, dus Anvil kan de kosten niet begrenzen"
 
 msgid "No priority"
 msgstr "Geen prioriteit"
@@ -15243,6 +15459,9 @@ msgstr "geen"
 msgid "None"
 msgstr "Geen"
 
+msgid "None is free now"
+msgstr "Nu geen vrij"
+
 msgid "None of these runs wrote metrics.json yet."
 msgstr "Geen van deze runs heeft al metrics.json geschreven."
 
@@ -15273,11 +15492,17 @@ msgstr "Niet geauthenticeerd. Geef een bearer-JWT, x-api-key of sessie mee."
 msgid "Not available on this server"
 msgstr "Niet beschikbaar op deze server"
 
+msgid "Not available yet"
+msgstr "Nog niet beschikbaar"
+
 msgid "Not better than the best earlier run"
 msgstr "Niet beter dan de beste eerdere run"
 
 msgid "Not bound · configure in Settings → Links"
 msgstr "Niet gekoppeld · in te stellen bij Instellingen → Links"
+
+msgid "Not checked yet"
+msgstr "Nog niet gecontroleerd"
 
 msgid "Not configured"
 msgstr "Niet geconfigureerd"
@@ -15347,6 +15572,9 @@ msgstr "Niet in deze versie"
 
 msgid "Not passed to workspaces"
 msgstr "Niet doorgegeven aan workspaces"
+
+msgid "Not reachable at the last check"
+msgstr "Niet bereikbaar bij de laatste controle"
 
 msgid "Not receiving events yet: Microsoft Graph refused the notification subscriptions. Check the app's admin consent and protected API approval, then reconnect."
 msgstr "Er komen nog geen gebeurtenissen binnen: Microsoft Graph heeft de meldingsabonnementen geweigerd. Controleer de beheerderstoestemming en de goedkeuring van de beveiligde API van de app, en verbind opnieuw."
@@ -15431,6 +15659,9 @@ msgstr "Niets hoeft opnieuw te worden geprobeerd"
 
 msgid "Nothing published in the last 30 days yet. Your rank appears once usage from this machine syncs, publishing as <0>{handle}</0>."
 msgstr "Nog niets gepubliceerd in de laatste 30 dagen. Je positie verschijnt zodra het gebruik van deze machine is gesynchroniseerd, gepubliceerd als <0>{handle}</0>."
+
+msgid "Nothing starts until you approve."
+msgstr "Niets start totdat je goedkeurt."
 
 msgid "Nothing to connect: it works on its own."
 msgstr "Niets te koppelen: hij werkt op zichzelf."
@@ -16529,6 +16760,9 @@ msgstr "Andere omgevingen"
 msgid "Other Hosts"
 msgstr "Andere hosts"
 
+msgid "Other machines"
+msgstr "Andere computers"
+
 msgid "Other people are using this project. Type <0>{projectName}</0> to confirm."
 msgstr "Anderen gebruiken dit project. Typ <0>{projectName}</0> om te bevestigen."
 
@@ -16710,6 +16944,24 @@ msgstr "Betaalde abonnementen"
 
 msgid "Paid plans are priced per user per month and billed for each active seat on your team. {planPrices}."
 msgstr "Betaalde abonnementen kosten per gebruiker per maand en worden gefactureerd voor elke actieve plek in je team. {planPrices}."
+
+msgid "Paid run"
+msgstr "Betaalde run"
+
+msgid "Paid runs"
+msgstr "Betaalde runs"
+
+msgid "Paid runs are off now."
+msgstr "Betaalde runs staan nu uit."
+
+msgid "Paid runs are off until both limits are above 0."
+msgstr "Betaalde runs staan uit totdat beide limieten boven 0 zijn."
+
+msgid "Paid runs are off. {spent} spent in {month}."
+msgstr "Betaalde runs staan uit. {spent} uitgegeven in {month}."
+
+msgid "Paid runs are off. Set limits on Compute."
+msgstr "Betaalde runs staan uit. Stel limieten in bij Rekenkracht."
 
 msgid "Paid work trial"
 msgstr "Betaalde proefweek"
@@ -17100,6 +17352,9 @@ msgstr "Personen buiten {organizationName} verliezen de toegang en de openbare l
 
 msgid "People with access"
 msgstr "Personen met toegang"
+
+msgid "Per hour"
+msgstr "Per uur"
 
 msgid "per merged PR"
 msgstr "per gemergede PR"
@@ -17678,6 +17933,9 @@ msgstr "Pro en Enterprise. Microsoft Teams-triggers vereisen Enterprise. Als je 
 msgid "Pro Features"
 msgstr "Pro-functies"
 
+msgid "Problem"
+msgstr "Probleem"
+
 msgid "Process"
 msgstr "Proces"
 
@@ -17986,6 +18244,9 @@ msgstr "Python 3"
 
 msgid "Python executable"
 msgstr "Uitvoerbaar Python-bestand"
+
+msgid "Python on that machine"
+msgstr "Python op die computer"
 
 msgid "Query events and feature flags"
 msgstr "Bevraag events en feature flags"
@@ -18364,6 +18625,9 @@ msgctxt "cloud workspace status"
 msgid "Ready"
 msgstr "Gereed"
 
+msgid "Ready at the last check"
+msgstr "Klaar bij de laatste controle"
+
 msgid "Ready for a run"
 msgstr "Klaar voor een run"
 
@@ -18383,6 +18647,9 @@ msgstr "Klaar voor review"
 #. placeholder {0}: error.message
 msgid "Ready for review failed: {0}"
 msgstr "Markeren als klaar voor review mislukt: {0}"
+
+msgid "Ready for runs"
+msgstr "Klaar voor runs"
 
 msgid "Ready in"
 msgstr "Klaar in"
@@ -18756,6 +19023,9 @@ msgstr "Je kunt het altijd verwijderen in Plug-ins."
 msgid "Remove link"
 msgstr "Link verwijderen"
 
+msgid "Remove machine"
+msgstr "Computer verwijderen"
+
 msgid "Remove member"
 msgstr "Lid verwijderen"
 
@@ -18813,6 +19083,9 @@ msgstr "de agent verwijderen"
 msgid "remove the PR link"
 msgstr "de PR-koppeling verwijderen"
 
+msgid "Remove this machine?"
+msgstr "Deze computer verwijderen?"
+
 msgid "Remove trigger"
 msgstr "Trigger verwijderen"
 
@@ -18841,6 +19114,9 @@ msgstr "Uit de mergewachtrij gehaald"
 msgctxt "Paradev tool"
 msgid "Removed page storage"
 msgstr "Paginaopslag verwijderd"
+
+msgid "Removed project"
+msgstr "Verwijderd project"
 
 msgctxt "Paradev tool"
 msgid "Removed workspace share"
@@ -18937,6 +19213,9 @@ msgstr "Toont een geregistreerde sneltoets in dropdown-/menubalkitems"
 #. placeholder {0}: unbrokenDate(periodEnd)
 msgid "Renews on {0}"
 msgstr "Verlengt op {0}"
+
+msgid "Rent a GPU for one run, and pay {name} for its time."
+msgstr "Huur een GPU voor één run en betaal {name} voor de tijd."
 
 msgid "Reopen"
 msgstr "Heropenen"
@@ -19891,11 +20170,20 @@ msgstr "Wordt als bash-script uitgevoerd in elke nieuwe cloudwerkruimte voordat 
 msgid "Runs as a bash script when the environment builds. New workspaces start from the result."
 msgstr "Wordt als bash-script uitgevoerd wanneer de omgeving wordt gebouwd. Nieuwe werkruimtes starten vanuit het resultaat."
 
+msgid "Runs cannot train on {name}"
+msgstr "Runs kunnen niet trainen op {name}"
+
+msgid "Runs cannot train on this machine"
+msgstr "Runs kunnen niet trainen op deze computer"
+
 msgid "Runs inside the Paradev app on that device, so updating it means updating the app there."
 msgstr "Draait in de Paradev-app op dat apparaat, dus bijwerken betekent de app daar bijwerken."
 
 msgid "Runs land in a workspace. Review the diff, merge what's good."
 msgstr "Runs komen in een werkruimte terecht. Bekijk de diff, merge wat goed is."
+
+msgid "Runs on"
+msgstr "Draait op"
 
 msgid "Runs that found no host online"
 msgstr "Runs die geen host online vonden"
@@ -20434,6 +20722,9 @@ msgstr "Bekijk CI-checks en reviewthreads naast de diff, en stuur opmerkingen te
 
 msgid "See Conductor for current plans and account access"
 msgstr "Bekijk Conductor voor actuele abonnementen en accounttoegang"
+
+msgid "See costs"
+msgstr "Kosten bekijken"
 
 msgid "See how {companyName}'s GitHub stars have grown over time."
 msgstr "Bekijk hoe de GitHub-stars van {companyName} in de loop van de tijd zijn gegroeid."
@@ -21032,6 +21323,9 @@ msgstr "Aandeel ontwikkelaars"
 
 msgid "Share of listed models"
 msgstr "Aandeel van de getoonde modellen"
+
+msgid "Share of the monthly limit that is spent"
+msgstr "Uitgegeven deel van de maandlimiet"
 
 msgid "Share of tokens"
 msgstr "Aandeel tokens"
@@ -21845,6 +22139,9 @@ msgstr "Uitgaven"
 msgid "Spend 5 days in San Francisco building with us as part of the team."
 msgstr "Bouw 5 dagen met ons mee in San Francisco, als lid van het team."
 
+msgid "Spending this month, all providers"
+msgstr "Uitgaven deze maand, alle aanbieders"
+
 msgid "Split"
 msgstr "Gesplitst"
 
@@ -21874,6 +22171,9 @@ msgstr "Gesplitst paneel"
 
 msgid "Split Right"
 msgstr "Naar rechts splitsen"
+
+msgid "Split the cost by"
+msgstr "Kosten verdelen naar"
 
 msgid "Split the current pane along its longer side"
 msgstr "Het huidige paneel langs de langste zijde splitsen"
@@ -21922,6 +22222,9 @@ msgstr "SS"
 
 msgid "SSH destination"
 msgstr "SSH-bestemming"
+
+msgid "SSH target"
+msgstr "SSH-doel"
 
 msgid "SSO (SAML / OIDC)"
 msgstr "SSO (SAML / OIDC)"
@@ -22118,8 +22421,14 @@ msgstr "Start werkruimtes direct vanuit Linear- of GitHub-issues in de weergave 
 msgid "Start your first cloud workspace."
 msgstr "Start je eerste cloudwerkruimte."
 
+msgid "Start, up to {cost}"
+msgstr "Starten, tot {cost}"
+
 msgid "Started"
 msgstr "Gestart"
+
+msgid "Started by"
+msgstr "Gestart door"
 
 msgctxt "Paradev tool"
 msgid "Started chat session"
@@ -22667,6 +22976,10 @@ msgstr "Synchroniseert als @{syncsAs}"
 msgid "System"
 msgstr "Systeem"
 
+msgctxt "operating system"
+msgid "System"
+msgstr "Systeem"
+
 msgid "System design"
 msgstr "Systeemontwerp"
 
@@ -22735,6 +23048,10 @@ msgstr "Naar de homepage"
 msgid "Take screenshot"
 msgstr "Screenshot maken"
 
+msgid "Taken"
+msgstr "Bezet"
+
+msgctxt "a GPU that can be rented"
 msgid "Taken"
 msgstr "Bezet"
 
@@ -23115,6 +23432,9 @@ msgstr "De agent gebruikt zijn skills en tools. Het issue komt in Linear terecht
 msgid "The agent watching the page reads each comment. It updates the page and replies in the thread."
 msgstr "De agent die de pagina volgt, leest elke opmerking. Hij werkt de pagina bij en antwoordt in de thread."
 
+msgid "The API key is in the system keychain."
+msgstr "De API-sleutel staat in de sleutelhanger van het systeem."
+
 msgid "The app is on {appVersion} but attached to a host service started by something else, likely an older CLI or another Paradev build. Restarting replaces it with this app's copy."
 msgstr "De app is op {appVersion}, maar gekoppeld aan een hostservice die door iets anders is gestart, waarschijnlijk een oudere CLI of een andere Paradev-build. Opnieuw starten vervangt die door de kopie van deze app."
 
@@ -23389,6 +23709,9 @@ msgstr "De lokale hostservice is net gestart. Er wordt nu opnieuw verbinding mee
 msgid "The majority of merged agent PRs need review only, with zero human edits."
 msgstr "De meeste gemergede agent-PR's hoeven alleen gereviewd te worden, zonder menselijke bewerkingen."
 
+msgid "The metrics and output end there until it answers."
+msgstr "De metrieken en uitvoer stoppen daar totdat hij antwoordt."
+
 msgid "The model declined to continue"
 msgstr "Het model weigerde verder te gaan"
 
@@ -23489,6 +23812,9 @@ msgstr "De pluginwijziging is niet binnen {seconds} seconden voltooid."
 msgid "The pool resets every month."
 msgstr "De pool wordt elke maand opnieuw ingesteld."
 
+msgid "The price for an hour times the time limit of the run."
+msgstr "De prijs per uur maal de tijdslimiet van de run."
+
 msgid "The primary repository must be one of the environment's repositories"
 msgstr "De primaire repository moet een van de repository's van de omgeving zijn"
 
@@ -23498,6 +23824,9 @@ msgstr "De checkout van het project zoals die is: bestanden en branch worden ged
 #. placeholder {0}: params?.status
 msgid "The provider answered {0}."
 msgstr "De provider antwoordde {0}."
+
+msgid "The Python that has your training packages there."
+msgstr "De Python die daar je trainingspakketten heeft."
 
 msgid "The recorded settings are the same. The difference may be in the code."
 msgstr "De vastgelegde instellingen zijn gelijk. Het verschil zit mogelijk in de code."
@@ -23925,6 +24254,12 @@ msgstr "Deze uitnodiging is al geaccepteerd."
 msgid "This invitation link is invalid or has expired."
 msgstr "Deze uitnodigingslink is ongeldig of verlopen."
 
+msgid "This is over your limit for one run."
+msgstr "Dit gaat over je limiet per run."
+
+msgid "This is over your limit for the month."
+msgstr "Dit gaat over je maandlimiet."
+
 msgid "This is taking longer than expected."
 msgstr "Dit duurt langer dan verwacht."
 
@@ -24177,6 +24512,12 @@ msgstr "Deze gebruiker draait de hostservice voor dit apparaat en kan niet worde
 msgid "This user runs the host service for this device and must remain an owner."
 msgstr "Deze gebruiker draait de hostservice voor dit apparaat en moet eigenaar blijven."
 
+msgid "This version of Anvil cannot train there. A machine that you can reach with SSH works under Other machines."
+msgstr "Deze versie van Anvil kan daar niet trainen. Een computer die je via SSH bereikt, werkt onder Andere computers."
+
+msgid "This version of Anvil trains on this machine only."
+msgstr "Deze versie van Anvil traint alleen op deze computer."
+
 msgid "This view hit an error"
 msgstr "Deze weergave liep tegen een fout aan"
 
@@ -24299,6 +24640,9 @@ msgstr "Tijd"
 msgctxt "how long a run took"
 msgid "Time"
 msgstr "Duur"
+
+msgid "Time limit"
+msgstr "Tijdslimiet"
 
 msgid "Time shown in the charts"
 msgstr "Periode in de grafieken"
@@ -24551,6 +24895,9 @@ msgstr "Totale kosten"
 msgid "Total due"
 msgstr "Totaal te betalen"
 
+msgid "Total shown"
+msgstr "Getoond totaal"
+
 msgid "Total spend"
 msgstr "Totale uitgaven"
 
@@ -24596,6 +24943,9 @@ msgstr "Traint"
 msgid "Training {activeName}"
 msgstr "Traint {activeName}"
 
+msgid "Training has cost {spent} of your {limit} limit for {month}"
+msgstr "Training heeft {spent} van je limiet van {limit} voor {month} gekost"
+
 msgid "Training loss"
 msgstr "Trainingsloss"
 
@@ -24613,6 +24963,9 @@ msgstr "Trainingsstappen"
 
 msgid "Training stops when you quit. You can resume a run later from its last checkpoint."
 msgstr "De training stopt als je afsluit. Je kunt een run later hervatten vanaf het laatste checkpoint."
+
+msgid "Trains here"
+msgstr "Traint hier"
 
 msgid "Transcribing"
 msgstr "Transcriberen"
@@ -25071,6 +25424,9 @@ msgstr "Hierna"
 msgid "Up to {0}"
 msgstr "Tot {0}"
 
+msgid "Up to {cost} for this run"
+msgstr "Tot {cost} voor deze run"
+
 msgctxt "members"
 msgid "Up to {count}"
 msgstr "Tot {count}"
@@ -25089,6 +25445,9 @@ msgstr "Bijwerken"
 
 msgid "Update {appName} on this machine to attach files"
 msgstr "Werk {appName} op deze machine bij om bestanden toe te voegen"
+
+msgid "Update Anvil on this host to train on other machines and providers."
+msgstr "Werk Anvil op deze host bij om op andere computers en bij aanbieders te trainen."
 
 msgid "Update available"
 msgstr "Update beschikbaar"
@@ -25421,6 +25780,9 @@ msgstr "Deze repo gebruiken"
 msgid "Use this when calling the Paradev API."
 msgstr "Gebruik dit bij het aanroepen van de Paradev-API."
 
+msgid "Use user@host or a Host name from your SSH settings, without spaces or options."
+msgstr "Gebruik user@host of een Host-naam uit je SSH-instellingen, zonder spaties of opties."
+
 msgid "Use voice transcription and push-to-talk features."
 msgstr "Spraaktranscriptie en push-to-talk gebruiken."
 
@@ -25710,6 +26072,9 @@ msgstr "Wachten op {account}"
 
 msgid "Waiting for {name}…"
 msgstr "Wachten op {name}…"
+
+msgid "Waiting for {placeName}"
+msgstr "Wachten op {placeName}"
 
 msgid "Waiting for a free slot…"
 msgstr "Wachten op een vrije plek…"
@@ -26095,6 +26460,9 @@ msgstr "Wanneer het totale saldo (inbegrepen gebruik en tegoed) onder {threshold
 msgid "When the whole balance falls below"
 msgstr "Wanneer het totale saldo lager wordt dan"
 
+msgid "Where"
+msgstr "Waar"
+
 msgid "Where detected-port badges in the sidebar open when clicked."
 msgstr "Waar de badges van gedetecteerde poorten in de zijbalk openen bij een klik."
 
@@ -26148,6 +26516,9 @@ msgstr "Van welke plugins cloudagents in deze omgeving de MCP-servers mogen gebr
 
 msgid "Who can open it"
 msgstr "Wie het kan openen"
+
+msgid "Who started it"
+msgstr "Wie het startte"
 
 msgid "Who used what, last 2 hours"
 msgstr "Wie wat gebruikte, laatste 2 uur"
@@ -26531,6 +26902,10 @@ msgstr "Gisteren"
 msgid "you"
 msgstr "jou"
 
+msgid "You"
+msgstr "Jij"
+
+msgctxt "who started a run"
 msgid "You"
 msgstr "Jij"
 
