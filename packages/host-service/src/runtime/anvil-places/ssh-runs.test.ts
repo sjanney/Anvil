@@ -1,12 +1,7 @@
 import { Database } from "bun:sqlite";
 import { afterEach, expect, test } from "bun:test";
-import {
-	existsSync,
-	mkdtempSync,
-	readFileSync,
-	rmSync,
-	writeFileSync,
-} from "node:fs";
+import { existsSync, mkdtempSync, readFileSync, writeFileSync } from "node:fs";
+import { rm } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { join, resolve } from "node:path";
 import { runSpecSchema } from "@anvil/core";
@@ -51,7 +46,10 @@ save()
 
 async function setup() {
 	const machine = fakeMachine();
-	const project = gitProject({ "train.py": train, ".gitignore": "data.csv\n" });
+	const project = await gitProject({
+		"train.py": train,
+		".gitignore": "data.csv\n",
+	});
 	writeFileSync(join(project, "data.csv"), "1,2,3\n");
 	const root = mkdtempSync(join(tmpdir(), "anvil-runs-"));
 	const sqlite = new Database(":memory:");
@@ -77,11 +75,11 @@ async function setup() {
 		hosts.push(runs);
 		return runs;
 	};
-	cleanups.push(() => {
+	cleanups.push(async () => {
 		sqlite.close();
-		machine.remove();
+		await machine.remove();
 		for (const path of [root, project])
-			rmSync(path, { recursive: true, force: true });
+			await rm(path, { recursive: true, force: true });
 	});
 	const runs = open();
 	const { id: machineId } = await runs.places.machines.add({
@@ -156,7 +154,7 @@ test("lost contact is not a failure, and a cancel still saves", async () => {
 	machine.disconnect();
 	await waitFor(() => runs.find(id)?.contactLostAt);
 	expect(runs.find(id)?.status).toBe("running");
-	machine.reconnect();
+	await machine.reconnect();
 	await waitFor(() => runs.find(id)?.contactLostAt === null);
 	runs.cancel(id);
 	await waitFor(() => runs.find(id)?.status !== "canceling");
@@ -177,7 +175,7 @@ test("a second cancel gives up on a machine that does not answer", async () => {
 	runs.cancel(id);
 	await waitFor(() => runs.find(id)?.status === "canceled");
 	expect(runs.find(id)?.logTail).toContain("can still run there");
-	machine.reconnect();
+	await machine.reconnect();
 });
 
 test("a machine takes one run at a time and leaves this computer free", async () => {
@@ -197,9 +195,9 @@ test("a machine takes one run at a time and leaves this computer free", async ()
 test("the machine enforces the time limit by itself", async () => {
 	const machine = fakeMachine();
 	const root = mkdtempSync(join(tmpdir(), "anvil-runs-"));
-	cleanups.push(() => {
-		machine.remove();
-		rmSync(root, { recursive: true, force: true });
+	cleanups.push(async () => {
+		await machine.remove();
+		await rm(root, { recursive: true, force: true });
 	});
 	let limited = false;
 	const run = new RemoteRun({

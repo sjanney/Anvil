@@ -1,5 +1,6 @@
 import { execFile } from "node:child_process";
-import { mkdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
+import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
+import { rm } from "node:fs/promises";
 import { join } from "node:path";
 import { promisify } from "node:util";
 import type { ProviderGpu, ProviderStatus } from "@anvil/core";
@@ -88,8 +89,8 @@ async function reach<T>(request: Promise<T>): Promise<T> {
 }
 
 async function makeKey(path: string) {
-	rmSync(path, { force: true });
-	rmSync(`${path}.pub`, { force: true });
+	await rm(path, { force: true });
+	await rm(`${path}.pub`, { force: true });
 	await promisify(execFile)("ssh-keygen", [
 		...["-q", "-t", "ed25519", "-N", "", "-C", "anvil"],
 		"-f",
@@ -425,7 +426,7 @@ export class Runpod implements CloudProvider {
 					}
 				}
 				for (const file of ["login_key", "host_key"])
-					rmSync(join(folder, file), { force: true });
+					await rm(join(folder, file), { force: true });
 			},
 		};
 	}

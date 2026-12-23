@@ -1,6 +1,7 @@
 import { Database } from "bun:sqlite";
 import { afterEach, expect, test } from "bun:test";
-import { mkdtempSync, rmSync } from "node:fs";
+import { mkdtempSync } from "node:fs";
+import { rm } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { join, resolve } from "node:path";
 import { runSpecSchema } from "@anvil/core";
@@ -8,6 +9,8 @@ import { runMigrations } from "@superset/shared/sqlite-migrations";
 import { drizzle } from "drizzle-orm/bun-sqlite";
 import type { HostDb } from "../../db";
 import * as schema from "../../db/schema";
+import { appRouter } from "../../trpc/router/router";
+import type { HostServiceContext } from "../../types";
 import { AnvilRuns } from "../anvil-runs/anvil-runs";
 import { gitProject, waitFor } from "./fake-ssh.test-helper";
 import type { CloudProvider } from "./provider";
@@ -44,8 +47,8 @@ const noKeychain = {
 	delete: async () => {},
 };
 
-function setup() {
-	const project = gitProject({ "train.py": "print(1)" });
+async function setup() {
+	const project = await gitProject({ "train.py": "print(1)" });
 	const root = mkdtempSync(join(tmpdir(), "anvil-runs-"));
 	const sqlite = new Database(":memory:");
 	const db = drizzle(sqlite, { schema });
@@ -70,7 +73,7 @@ function setup() {
 		await runs.stop();
 		sqlite.close();
 		for (const path of [root, project])
-			rmSync(path, { recursive: true, force: true });
+			await rm(path, { recursive: true, force: true });
 	});
 	const spec = runSpecSchema.parse({
 		version: 1,
@@ -92,7 +95,7 @@ function setup() {
 const RUN_USD = 2;
 
 test("nobody can spend before a person sets limits, and an agent never directly", async () => {
-	const { runs, spec, user, place, spending } = setup();
+	const { runs, spec, user, place, spending } = await setup();
 	await expect(runs.launch("project", undefined, spec, user)).rejects.toThrow(
 		"Paid runs are off",
 	);
@@ -104,7 +107,7 @@ test("nobody can spend before a person sets limits, and an agent never directly"
 });
 
 test("two launches at once cannot both pass one budget", async () => {
-	const { runs, spec, user, spending } = setup();
+	const { runs, spec, user, spending } = await setup();
 	spending.setLimits({ maxUsdPerRun: 10, maxUsdPerMonth: RUN_USD * 1.5 });
 	const results = await Promise.allSettled([
 		runs.launch("project", undefined, spec, user),
@@ -119,7 +122,7 @@ test("two launches at once cannot both pass one budget", async () => {
 });
 
 test("a charge stays when the run is canceled and deleted", async () => {
-	const { runs, cloud, spec, user, spending } = setup();
+	const { runs, cloud, spec, user, spending } = await setup();
 	spending.setLimits({ maxUsdPerRun: 10, maxUsdPerMonth: 10 });
 	const id = (await runs.launch("project", undefined, spec, user))?.id ?? "";
 	await waitFor(() => runs.find(id)?.remoteId);
@@ -134,7 +137,7 @@ test("a charge stays when the run is canceled and deleted", async () => {
 });
 
 test("an approved proposal pays the price the person saw, or less", async () => {
-	const { runs, cloud, spec, place, spending } = setup();
+	const { runs, cloud, spec, place, spending } = await setup();
 	spending.setLimits({ maxUsdPerRun: 10, maxUsdPerMonth: 10 });
 	const priced = await runs.price(spec, { place });
 	const proposal = runs.propose("project", undefined, priced.spec, {
@@ -151,4 +154,31 @@ test("an approved proposal pays the price the person saw, or less", async () => 
 		usdPerHour: 1,
 		spec: { limits: { maxMinutes: 40 } },
 	});
+});
+
+test("the API refuses a paid start that comes from an agent's terminal", async () => {
+	const { runs, spec, place, spending } = await setup();
+	const api = appRouter.createCaller({
+		isAuthenticated: true,
+		isLocalCaller: true,
+		runtime: { anvilRuns: runs },
+		terminalAgentStore: { getChatOrTerminalAgent: () => undefined },
+	} as unknown as HostServiceContext);
+	await api.anvilPlaces.setSpendingLimits({
+		maxUsdPerRun: 10,
+		maxUsdPerMonth: 10,
+	});
+	const request = { projectId: "project", spec, place };
+
+	await expect(
+		api.anvilRuns.launch({ ...request, terminalId: "terminal" }),
+	).rejects.toThrow("Propose the run");
+	const proposal = await api.anvilRuns.propose({
+		...request,
+		terminalId: "terminal",
+	});
+	expect(proposal).toMatchObject({ usdPerHour: 2, status: "pending" });
+	expect(spending.costs().reservedUsd).toBe(0);
+	const run = await api.anvilRuns.launch(request);
+	expect(run).toMatchObject({ startedBy: "user", usdPerHour: 2 });
 });

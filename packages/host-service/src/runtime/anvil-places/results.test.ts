@@ -1,5 +1,6 @@
 import { expect, test } from "bun:test";
-import { existsSync, mkdtempSync, rmSync } from "node:fs";
+import { existsSync, mkdtempSync } from "node:fs";
+import { chmod, rm } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { fetchResults, RefusedError } from "./results";
@@ -37,7 +38,7 @@ test.each([
 		expect(existsSync(join(root, "checkpoints"))).toBe(false);
 		expect(existsSync(join(root, "remote"))).toBe(false);
 	} finally {
-		rmSync(root, { recursive: true, force: true });
+		await rm(root, { recursive: true, force: true });
 	}
 });
 
@@ -48,7 +49,7 @@ test("an unknown host key asks the person, and Anvil never accepts it", async ()
 		command,
 		'#!/bin/sh\necho "$@" > "$0.args"\necho "Host key verification failed." >&2\nexit 255\n',
 	);
-	Bun.spawnSync(["chmod", "755", command]);
+	await chmod(command, 0o755);
 	try {
 		const error = await sshShell("me@box", { command })
 			.run("true")
@@ -63,6 +64,6 @@ test("an unknown host key asks the person, and Anvil never accepts it", async ()
 		expect(args).toContain("BatchMode=yes");
 		expect(args).toContain("-- me@box sh -c");
 	} finally {
-		rmSync(root, { recursive: true, force: true });
+		await rm(root, { recursive: true, force: true });
 	}
 });

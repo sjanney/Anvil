@@ -1,6 +1,7 @@
 import { Database } from "bun:sqlite";
 import { afterEach, expect, test } from "bun:test";
-import { mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
+import { mkdtempSync, readFileSync, writeFileSync } from "node:fs";
+import { rm } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { join, resolve } from "node:path";
 import { runSpecSchema } from "@anvil/core";
@@ -95,7 +96,7 @@ function fakeRunpod() {
 async function setup(script: string) {
 	const cloud = fakeRunpod();
 	const machine = fakeMachine();
-	const project = gitProject({ "train.py": script });
+	const project = await gitProject({ "train.py": script });
 	const root = mkdtempSync(join(tmpdir(), "anvil-runs-"));
 	const sqlite = new Database(":memory:");
 	const db = drizzle(sqlite, { schema });
@@ -136,9 +137,9 @@ async function setup(script: string) {
 			await host.stop();
 		}
 		sqlite.close();
-		machine.remove();
+		await machine.remove();
 		for (const path of [root, project])
-			rmSync(path, { recursive: true, force: true });
+			await rm(path, { recursive: true, force: true });
 	});
 	await runs.places.runpod.connect(KEY);
 	runs.places.spending.setLimits({ maxUsdPerRun: 10, maxUsdPerMonth: 100 });

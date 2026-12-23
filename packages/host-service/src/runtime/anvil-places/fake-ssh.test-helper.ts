@@ -3,9 +3,9 @@ import {
 	existsSync,
 	mkdirSync,
 	mkdtempSync,
-	rmSync,
 	writeFileSync,
 } from "node:fs";
+import { rm } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 
@@ -30,18 +30,18 @@ exec env -i PATH="$PATH" HOME='${home}' sh -c "$1"
 		home,
 		command,
 		disconnect: () => writeFileSync(down, ""),
-		reconnect: () => rmSync(down, { force: true }),
+		reconnect: () => rm(down, { force: true }),
 		isDown: () => existsSync(down),
-		remove: () => rmSync(root, { recursive: true, force: true }),
+		remove: () => rm(root, { recursive: true, force: true }),
 	};
 }
 
-export function gitProject(files: Record<string, string>) {
+export async function gitProject(files: Record<string, string>) {
 	const root = mkdtempSync(join(tmpdir(), "anvil-project-"));
 	for (const [name, content] of Object.entries(files))
 		writeFileSync(join(root, name), content);
 	const git = (...args: string[]) =>
-		Bun.spawnSync(["git", ...args], {
+		Bun.spawn(["git", ...args], {
 			cwd: root,
 			env: {
 				...process.env,
@@ -50,10 +50,10 @@ export function gitProject(files: Record<string, string>) {
 				GIT_COMMITTER_NAME: "t",
 				GIT_COMMITTER_EMAIL: "t@t",
 			},
-		});
-	git("init", "-q");
-	git("add", "-A");
-	git("commit", "-qm", "start");
+		}).exited;
+	await git("init", "-q");
+	await git("add", "-A");
+	await git("commit", "-qm", "start");
 	return root;
 }
 
