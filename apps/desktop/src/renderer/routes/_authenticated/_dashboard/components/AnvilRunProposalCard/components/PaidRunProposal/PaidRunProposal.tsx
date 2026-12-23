@@ -129,7 +129,7 @@ export function PaidRunProposal({
 				</p>
 			)}
 			<footer className="flex flex-wrap items-center justify-end gap-2 border-border border-t px-3 py-2">
-				<p className="mr-auto text-muted-foreground text-xs">
+				<p className="w-full text-muted-foreground text-xs">
 					<Trans>Nothing starts until you approve.</Trans>
 				</p>
 				<Button

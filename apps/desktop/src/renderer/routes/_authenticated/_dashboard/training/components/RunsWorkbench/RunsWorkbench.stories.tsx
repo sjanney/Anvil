@@ -85,6 +85,12 @@ const title = (name: string | RegExp) => ({ name, level: 1 });
 export const OpensWhatNeedsYou: Story = {
 	play: async ({ canvas }) => {
 		await expect(
+			await canvas.findByRole("button", { name: /^Approve/ }),
+		).toBeEnabled();
+		await userEvent.click(
+			await canvas.findByRole("button", { name: "Rank 32 · support eval" }),
+		);
+		await expect(
 			await canvas.findByRole("heading", title("Rank 32 · support eval")),
 		).toBeVisible();
 		await expect(

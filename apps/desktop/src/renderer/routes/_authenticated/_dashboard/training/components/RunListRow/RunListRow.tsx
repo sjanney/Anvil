@@ -90,7 +90,7 @@ export function RunListRow({
 					</span>
 				)}
 				{placeName && (
-					<span className="max-w-[45%] shrink-0 truncate text-muted-foreground text-xs">
+					<span className="min-w-0 max-w-[45%] shrink-[100] truncate text-muted-foreground text-xs">
 						{placeName}
 					</span>
 				)}
