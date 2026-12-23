@@ -1,6 +1,8 @@
 <div align="center">
 
-<img src="docs/anvil/assets/icon.svg" alt="" width="88" />
+<br />
+
+<picture><source media="(prefers-color-scheme: dark)" srcset="docs/anvil/assets/mark-dark.svg" /><img src="docs/anvil/assets/mark-light.svg" alt="" height="60" /></picture>
 
 <h1>Anvil</h1>
 
@@ -14,9 +16,7 @@ Open source. On your own machine.
 [![License: MIT](https://img.shields.io/badge/license-MIT-f26b2b?style=flat&labelColor=171512)](LICENSE.md)
 [![Platforms: macOS and Linux](https://img.shields.io/badge/platform-macOS%20%7C%20Linux-f26b2b?style=flat&labelColor=171512)](#get-started)
 
-<a href="docs/anvil/training.md"><picture><source media="(prefers-reduced-motion: reduce)" srcset="docs/anvil/assets/readme/hero.png" /><img src="docs/anvil/assets/readme/hero.avif" alt="Train your own AI model with Anvil: pick an open model and your data, watch the loss fall, and see whether the result is proven. After 16 seconds of training, the model sends a support ticket to billing with high priority, while the model it came from cannot answer." width="100%" /></picture></a>
-
-<sub>A real run on an M4 Pro. The waiting time is cut.</sub>
+<a href="docs/anvil/training.md"><img src="docs/anvil/assets/readme/hero.png" alt="Anvil's Runs page: runs that need you, runs in progress, and an experiment on the left. The open run shows its loss curves and says that it is better than every earlier run, but not proven yet." width="100%" /></a>
 
 </div>
 
@@ -61,41 +61,33 @@ Using a virtual environment? Select its Python in **Compute → Limits**. The [t
 
 ## Features
 
+### Fine-tune a model and watch it learn
+
+Pick an open model and a dataset, and start. Anvil holds back part of your data and measures the model before and after, while the loss curve draws itself. This run of a 135M model took 16 seconds. It uses MLX on Apple chips, and PEFT on NVIDIA GPUs or the processor. [Docs →](docs/anvil/training.md#fine-tune-a-model)
+
+<a href="docs/anvil/training.md#fine-tune-a-model"><picture><source media="(prefers-reduced-motion: reduce)" srcset="docs/anvil/assets/readme/fine-tune.png" /><img src="docs/anvil/assets/readme/fine-tune.avif" alt="A LoRA fine-tune of SmolLM2-135M starts from the New run dialog, its loss falls live, and Anvil says that the result is better but not proven yet" width="100%" /></picture></a>
+
 ### Know when a result is real
 
 Set a goal, a metric, and a budget of runs and minutes. Anvil groups the runs that differ only by seed, and calls a setup better only when every seed agrees. If a win can be luck, it says so. [Docs →](docs/anvil/training.md#experiments)
 
-<a href="docs/anvil/training.md#experiments"><picture><source media="(prefers-reduced-motion: reduce)" srcset="docs/anvil/assets/readme/experiment.png" /><img src="docs/anvil/assets/readme/experiment.avif" alt="An experiment with three adapter sizes and two seeds each. Anvil says that rank 16 is better than the baseline with every seed, and shows the curves, each seed and the budget that is left." width="100%" /></picture></a>
+<a href="docs/anvil/training.md#experiments"><img src="docs/anvil/assets/readme/experiment.png" alt="An experiment with three adapter sizes and two seeds each. Anvil says that rank 16 is better than the baseline with every seed, and shows the curves, each seed and the budget that is left." width="100%" /></a>
 
 ### Let an agent run the training
 
 Ask Claude Code or Codex in a chat. It starts runs, reads their logs and metrics, and tells you what to try next. Anvil messages the agent when a run ends, so work goes on while you are away. Prefer to look first? Ask it to propose the run, and nothing starts until you approve it. [Docs →](docs/anvil/training.md#let-an-agent-run-it)
 
-<a href="docs/anvil/training.md#let-an-agent-run-it"><picture><source media="(prefers-reduced-motion: reduce)" srcset="docs/anvil/assets/readme/agent-chat.png" /><img src="docs/anvil/assets/readme/agent-chat.avif" alt="A chat with an agent. Its reply holds live cards of an eval and a training run, and it answers how to benchmark the model." width="100%" /></picture></a>
+<a href="docs/anvil/training.md#let-an-agent-run-it"><img src="docs/anvil/assets/readme/agent-chat.png" alt="A chat with an agent. Its reply holds live cards: an eval that went from 64% to 82%, and a training run with its loss curve." width="100%" /></a>
 
 ### See all your compute in one place
 
 Your GPUs, memory, disk and queue are on one page. Add another machine over SSH, or rent a GPU from Runpod with a limit for each run and each month. Paid runs are off until you set those limits, and an agent can only propose one. SSH and Runpod are new, so [start small](docs/anvil/training.md#other-machines). [Docs →](docs/anvil/training.md#other-machines)
 
-<a href="docs/anvil/training.md#other-machines"><picture><source media="(prefers-reduced-motion: reduce)" srcset="docs/anvil/assets/readme/compute.png" /><img src="docs/anvil/assets/readme/compute.avif" alt="The Compute page: two GPUs with their usage, a timeline of who used what, a machine over SSH, Runpod prices, and the costs of the month." width="100%" /></picture></a>
+<a href="docs/anvil/training.md#other-machines"><img src="docs/anvil/assets/readme/compute.png" alt="The Compute page: two GPUs with their usage, a timeline of who used what, machines over SSH, and Runpod." width="100%" /></a>
 
 ### More in the app
 
 <table>
-<tr>
-<td width="42%" valign="middle">
-
-### Fine-tune with LoRA
-
-Pick an open model and a dataset, and start. Anvil holds back part of your data and measures the model before and after. It uses MLX on Apple chips, and PEFT on NVIDIA GPUs or the processor.
-
-[Docs →](docs/anvil/training.md#fine-tune-a-model)
-
-</td>
-<td width="58%">
-<picture><source media="(prefers-reduced-motion: reduce)" srcset="docs/anvil/assets/readme/fine-tune.png" /><img src="docs/anvil/assets/readme/fine-tune.avif" alt="A LoRA fine-tune of SmolLM2-135M starts from a dialog, and its loss falls live" width="100%" /></picture>
-</td>
-</tr>
 <tr>
 <td width="42%" valign="middle">
 
@@ -135,7 +127,7 @@ Browse Hugging Face and see what fits your machine: whether you can run a model,
 
 </td>
 <td width="58%">
-<picture><source media="(prefers-reduced-motion: reduce)" srcset="docs/anvil/assets/readme/models.png" /><img src="docs/anvil/assets/readme/models.avif" alt="The Models page shows how much memory each open model needs on this machine" width="100%" /></picture>
+<img src="docs/anvil/assets/readme/models.png" alt="The Models page shows how much memory each open model needs on this machine" width="100%" />
 </td>
 </tr>
 <tr>
@@ -179,7 +171,7 @@ anvil run mcp
 </tr>
 </table>
 
-<sub>The videos of training, experiments, comparison, models and the Playground show the real app with real runs of SmolLM2-135M on an M4 Pro. The chat, Compute and Teams pictures use the demo data that comes with the app.</sub>
+<sub>Fine-tuning, the experiment, the comparison, the Playground and the Models page show real runs of SmolLM2-135M on an M4 Pro, with the waiting time cut. The top picture, the chat, Compute and Teams use the demo data that comes with the app.</sub>
 
 Anvil also has what Paradev offers on your own machine: a Git worktree for each task, agents in parallel as a chat or in a terminal, a diff viewer, an in-app browser, themes, and 18 languages.
 
