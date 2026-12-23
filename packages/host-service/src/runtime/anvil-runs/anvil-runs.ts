@@ -73,6 +73,7 @@ import {
 	readCode,
 	readEnvironment,
 } from "./reproducibility";
+import type { RunProcess } from "./run-process";
 import { folderBytes } from "./storage";
 import { readTinyTextCheckpoint } from "./tiny-text-checkpoint";
 import { TrainingError } from "./training-error";
@@ -131,15 +132,6 @@ export interface AnvilRunsDependencies {
 	reserveGpus?: typeof reserveGpus;
 	notifyAgent?: (agent: TerminalAgentBinding, notice: AgentNotice) => void;
 }
-type RunProcess = Pick<
-	ReturnType<typeof startRunProcess>,
-	"stdin" | "stdout" | "stderr"
-> & {
-	pid?: number;
-	on(event: "error", listener: (error: Error) => void): void;
-	once(event: "exit" | "close", listener: (code: number | null) => void): void;
-};
-
 interface ActiveRun {
 	id: string;
 	child: RunProcess;
