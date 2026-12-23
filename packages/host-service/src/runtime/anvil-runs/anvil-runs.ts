@@ -10,7 +10,9 @@ import { rm } from "node:fs/promises";
 import { dirname, join, resolve } from "node:path";
 import {
 	DEFAULT_TRAINING_LIMITS,
+	isPaidPlace,
 	minFreeDiskGiB,
+	paidMachineMinutes,
 	type RunConfiguration,
 	type RunPlace,
 	type RunProvenance,
@@ -48,6 +50,7 @@ import {
 	type PlacesDependencies,
 	type RemotePlace,
 	remotePlace,
+	rentedGpus,
 } from "../anvil-places/places";
 import { RemoteRun } from "../anvil-places/remote-run";
 import {
@@ -129,6 +132,8 @@ export interface RunLinks {
 interface RunOptions extends RunLinks {
 	configuration?: RunConfiguration;
 	provenance?: RunProvenance;
+	/** The price that the host looked up for a paid place. */
+	usdPerHour?: number;
 }
 
 export interface WaitingRun {
@@ -316,6 +321,8 @@ export class AnvilRuns {
 	) {
 		if (this.find(id)) return this.find(id);
 		this.assertAccepts(projectId, options.experimentId);
+		if (isPaidPlace(options.place))
+			this.assertAffordable(spec, options.usdPerHour);
 		this.db
 			.insert(anvilTrainingRuns)
 			.values({
@@ -344,20 +351,59 @@ export class AnvilRuns {
 		await this.assertPlaceCanRun(spec, options);
 		const provenance = await this.provenance(projectId, workspaceId, spec, id);
 		this.assertCopyable(options.place, provenance);
-		return this.enqueue(projectId, spec, id, { ...options, provenance });
+		const paid = await this.price(spec, options);
+		return this.enqueue(projectId, paid.spec, id, {
+			...options,
+			usdPerHour: paid.usdPerHour,
+			provenance,
+		});
+	}
+
+	/**
+	 * A paid run keeps the time limit that it had when its price was accepted.
+	 * The host looks up the price, so nobody can bring their own.
+	 */
+	async price(spec: RunSpec, { place }: { place?: RunPlace }) {
+		if (place?.kind !== "provider") return { spec, usdPerHour: undefined };
+		const { maxRunMinutes } = this.limits();
+		const maxMinutes = Math.min(
+			maxRunMinutes,
+			spec.limits?.maxMinutes ?? maxRunMinutes,
+		);
+		return {
+			spec: { ...spec, limits: { ...spec.limits, maxMinutes } },
+			usdPerHour: await this.places
+				.provider(place.provider)
+				.usdPerHour(place.gpuType, rentedGpus(spec)),
+		};
+	}
+
+	private assertAffordable(spec: RunSpec, usdPerHour: number | undefined) {
+		const maxMinutes = spec.limits?.maxMinutes;
+		if (usdPerHour === undefined || !maxMinutes)
+			throw new TrainingError(
+				"PRECONDITION_FAILED",
+				"A paid run needs a price and a time limit.",
+			);
+		this.places.spending.assertFits(usdPerHour, maxMinutes);
 	}
 
 	private async assertPlaceCanRun(
 		spec: RunSpec,
-		{ place, configuration }: RunOptions,
+		{ place, configuration, startedBy }: RunOptions,
 	) {
 		const remote = remotePlace(place);
 		if (!remote) return this.assertHasGpus(spec);
-		if (remote.kind !== "ssh")
-			throw new TrainingError(
-				"PRECONDITION_FAILED",
-				"Anvil cannot rent a machine yet.",
-			);
+		if (remote.kind === "provider") {
+			// An approved proposal is the only way for an agent to spend money.
+			if (startedBy !== "user")
+				throw new TrainingError(
+					"PRECONDITION_FAILED",
+					"This place costs money. Propose the run, so that a person can approve it.",
+				);
+			this.places.provider(remote.provider);
+			return;
+		}
 		await this.places.machines.assertCanRun(
 			remote.machineId,
 			spec,
@@ -417,8 +463,10 @@ export class AnvilRuns {
 		this.assertCopyable(options.place, recorded);
 		const newId = randomUUID();
 		await extractSnapshot(cwd, recorded.snapshot, join(this.outputRoot, newId));
-		const run = this.enqueue(original.projectId, spec, newId, {
+		const paid = await this.price(spec, options);
+		const run = this.enqueue(original.projectId, paid.spec, newId, {
 			...options,
+			usdPerHour: paid.usdPerHour,
 			provenance: {
 				workspaceId: workspaceId ?? null,
 				commit: recorded.commit,
@@ -857,7 +905,8 @@ export class AnvilRuns {
 			experimentId,
 			hypothesis,
 			place,
-		}: Omit<RunLinks, "parentRunId"> = {},
+			usdPerHour,
+		}: Omit<RunLinks, "parentRunId"> & { usdPerHour?: number } = {},
 	) {
 		if (experimentId) assertExperimentAccepts(this.db, experimentId, projectId);
 		return this.db
@@ -871,6 +920,7 @@ export class AnvilRuns {
 				experimentId,
 				hypothesis,
 				place: remotePlace(place),
+				usdPerHour,
 				status: "pending",
 				createdAt: Date.now(),
 			})
@@ -906,7 +956,21 @@ export class AnvilRuns {
 		const spec = editedSpec ?? proposal.spec;
 		if (spec.resume) await this.assertResumable(spec.resume);
 		const place = proposal.place ?? undefined;
-		await this.assertPlaceCanRun(spec, { place });
+		const paid = isPaidPlace(place);
+		// The person who approves is the one who spends.
+		await this.assertPlaceCanRun(spec, { place, startedBy: "user" });
+		const now = paid
+			? await this.price(proposal.spec, { place })
+			: { spec, usdPerHour: undefined };
+		if (
+			now.usdPerHour !== undefined &&
+			now.usdPerHour > (proposal.usdPerHour ?? 0) + 1e-9
+		)
+			throw new TrainingError(
+				"PRECONDITION_FAILED",
+				`The price rose from $${proposal.usdPerHour} to $${now.usdPerHour} per hour after this run was proposed. Decline it and ask for a new proposal.`,
+			);
+		const priced = await this.price(spec, { place });
 		const provenance = await this.provenance(
 			proposal.projectId,
 			proposal.workspaceId ?? undefined,
@@ -917,7 +981,10 @@ export class AnvilRuns {
 		const approved = this.db.transaction((transaction) => {
 			const updated = transaction
 				.update(anvilRunProposals)
-				.set({ status: "approved", ...(editedSpec && { spec: editedSpec }) })
+				.set({
+					status: "approved",
+					...((editedSpec || paid) && { spec: priced.spec }),
+				})
 				.where(
 					and(
 						eq(anvilRunProposals.id, id),
@@ -933,6 +1000,7 @@ export class AnvilRuns {
 						updated.experimentId,
 						updated.projectId,
 					);
+				if (paid) this.assertAffordable(updated.spec, priced.usdPerHour);
 				transaction
 					.insert(anvilTrainingRuns)
 					.values({
@@ -944,6 +1012,7 @@ export class AnvilRuns {
 						experimentId: updated.experimentId,
 						hypothesis: updated.hypothesis,
 						place: updated.place,
+						usdPerHour: priced.usdPerHour,
 						startedBy: "agent",
 						status: "queued",
 						createdAt: Date.now(),
@@ -1306,10 +1375,12 @@ export class AnvilRuns {
 					recursive: true,
 					mode: 0o700,
 				});
+				if (next.place.kind === "provider") this.openCharge(next);
 				this.update(next.id, {
 					status: "running",
 					startedAt: Date.now(),
-					remoteId: next.id,
+					// A rented machine gets its ID when it exists.
+					...(next.place.kind === "ssh" && { remoteId: next.id }),
 					assignedGpuIds: next.spec.gpuIds,
 				});
 				this.watch(next, this.remoteProcess(next, cwd), cwd, undefined);
@@ -1384,11 +1455,76 @@ export class AnvilRuns {
 		this.recording.set(run.id, recorded);
 	}
 
+	/** Checks the limits again and reserves the money in the same tick. */
+	private openCharge(run: StoredRun) {
+		const { place, spec, usdPerHour, id } = run;
+		const maxMinutes = spec.limits?.maxMinutes;
+		if (place?.kind !== "provider" || usdPerHour === null || !maxMinutes)
+			throw new Error("A paid run needs a price and a time limit.");
+		this.places.spending.assertFits(usdPerHour, maxMinutes, id);
+		this.places.spending.open({
+			runId: id,
+			runName: spec.name,
+			projectId: run.projectId,
+			provider: place.provider,
+			gpuType: place.gpuType,
+			startedBy: run.startedBy ?? "user",
+			startedAt: Date.now(),
+			usdPerHour,
+			maxMinutes: paidMachineMinutes(maxMinutes),
+		});
+	}
+
+	private remoteMachine(run: StoredRun, outputDir: string) {
+		const { place, id } = run;
+		if (place?.kind === "ssh")
+			return {
+				interpreter: this.places.machines.require(place.machineId).interpreter,
+				machine: this.places.machines.remote(place.machineId),
+				setup: [],
+			};
+		if (place?.kind !== "provider")
+			throw new Error("The place of this run is not known.");
+		const { spending } = this.places;
+		const rented = this.places.provider(place.provider).machine({
+			runId: id,
+			gpuType: place.gpuType,
+			gpuCount: rentedGpus(run.spec),
+			usdPerHour: run.usdPerHour ?? 0,
+			maxMinutes: paidMachineMinutes(run.spec.limits?.maxMinutes ?? 0),
+			remoteId: run.remoteId,
+			outputDir,
+			onRented: (remoteId) => spending.rented(id, remoteId),
+		});
+		return {
+			interpreter: "python3",
+			machine: {
+				rented: true,
+				open: (signal: AbortSignal) => rented.open(signal),
+				gone: () => rented.gone(),
+				// A charge stays open until the provider confirms that it is off.
+				release: async () => {
+					await rented.release();
+					spending.close(id);
+				},
+			},
+			// The image of a rented machine has PyTorch but not these.
+			setup:
+				run.configuration?.recipe === "lora"
+					? [
+							[
+								"python3",
+								...["-m", "pip", "install", "--quiet"],
+								...["transformers", "peft", "datasets"],
+							],
+						]
+					: [],
+		};
+	}
+
 	private remoteProcess(run: StoredRun, cwd: string): RemoteRunProcess {
-		const place = run.place;
-		if (place?.kind !== "ssh")
-			throw new Error("Anvil cannot rent a machine yet.");
-		const { interpreter } = this.places.machines.require(place.machineId);
+		const outputDir = join(this.outputRoot, run.id);
+		const { interpreter, machine, setup } = this.remoteMachine(run, outputDir);
 		const limits = this.limits();
 		const maxMs = Math.min(
 			Math.min(
@@ -1402,8 +1538,8 @@ export class AnvilRuns {
 		const id = run.id;
 		return new RemoteRun({
 			id,
-			outputDir: join(this.outputRoot, id),
-			machine: this.places.machines.remote(place.machineId),
+			outputDir,
+			machine,
 			timing: this.places.timing,
 			freeDiskBytes: () => this.freeDiskBytes(),
 			job: (folder) =>
@@ -1418,7 +1554,7 @@ export class AnvilRuns {
 						interpreter,
 						localPython: this.pythonPath(),
 						maxSeconds: maxMs / 1000,
-						setup: [],
+						setup,
 					},
 					folder,
 				),

@@ -135,6 +135,13 @@ export interface Costs {
 export const maxRunUsd = (usdPerHour: number, maxMinutes: number) =>
 	(usdPerHour * maxMinutes) / 60;
 
+/** A rented machine is also paid while it boots and while results come back. */
+export const PAID_SETUP_MINUTES = 20;
+
+/** How long a rented machine can stay on for a run with this time limit. */
+export const paidMachineMinutes = (maxMinutes: number) =>
+	maxMinutes + PAID_SETUP_MINUTES;
+
 export type SpendingProblem = "no_limit" | "run_limit" | "month_limit";
 
 /** Why a paid run is refused, or null when it fits. */

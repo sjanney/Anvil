@@ -64,8 +64,14 @@ export const anvilPlacesRouter = router({
 	providerGpus: localRun
 		.input(provider)
 		.query((): Promise<ProviderGpu[]> => notBuilt()),
-	costs: localRun.query((): Costs => notBuilt()),
+	costs: localRun.query(
+		({ ctx }): Costs => ctx.anvilRuns.places.spending.costs(),
+	),
+	/** For the desktop. No agent tool and no CLI command calls it. */
 	setSpendingLimits: localRun
 		.input(spendingLimitsSchema)
-		.mutation((): SpendingLimits => notBuilt()),
+		.mutation(
+			({ ctx, input }): SpendingLimits =>
+				ctx.anvilRuns.places.spending.setLimits(input),
+		),
 });

@@ -159,13 +159,21 @@ export const anvilRunsRouter = router({
 				place: runPlaceSchema.optional(),
 			}),
 		)
-		.mutation(({ ctx, input }) => {
+		.mutation(async ({ ctx, input }) => {
 			const { projectId, workspaceId, spec, place, ...rest } = input;
 			assertTarget(ctx.anvilRuns, input);
-			const proposal = ctx.anvilRuns.propose(projectId, workspaceId, spec, {
-				...links(rest, ctx.terminalAgentStore),
-				place,
-			});
+			// The host looks up the price that the person will see.
+			const priced = await ctx.anvilRuns.price(spec, { place });
+			const proposal = ctx.anvilRuns.propose(
+				projectId,
+				workspaceId,
+				priced.spec,
+				{
+					...links(rest, ctx.terminalAgentStore),
+					place,
+					usdPerHour: priced.usdPerHour,
+				},
+			);
 			return { ...proposal, anvilProposalId: proposal.id };
 		}),
 	resolveProposal: localRun

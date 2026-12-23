@@ -1,6 +1,7 @@
 import {
 	experimentStatuses,
 	type MachineCheck,
+	providerIds,
 	type RunConfiguration,
 	type RunPlace,
 	type RunProvenance,
@@ -529,6 +530,25 @@ export const anvilRunProposals = sqliteTable("anvil_run_proposals", {
 	place: text({ mode: "json" }).$type<RunPlace>(),
 	/** The price that the person approves. */
 	usdPerHour: real("usd_per_hour"),
+});
+
+// ANVIL: what rented machines cost. A row stays when its run is deleted.
+export const anvilCharges = sqliteTable("anvil_charges", {
+	runId: text("run_id").primaryKey(),
+	runName: text("run_name").notNull(),
+	projectId: text("project_id").notNull(),
+	provider: text({ enum: providerIds }).notNull(),
+	gpuType: text("gpu_type").notNull(),
+	startedBy: text("started_by", { enum: runStarters }).notNull(),
+	startedAt: integer("started_at").notNull(),
+	/** Null while the machine can still be on. */
+	finishedAt: integer("finished_at"),
+	usdPerHour: real("usd_per_hour").notNull(),
+	/** The longest that the machine can stay on. */
+	maxMinutes: integer("max_minutes").notNull(),
+	billedUsd: real("billed_usd"),
+	/** Null until the provider has made the machine. */
+	remoteId: text("remote_id"),
 });
 
 // ANVIL: a person's own machine that runs can train on over SSH.

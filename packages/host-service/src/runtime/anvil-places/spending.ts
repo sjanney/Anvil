@@ -1,0 +1,232 @@
+import {
+	type Charge,
+	type Costs,
+	DEFAULT_SPENDING_LIMITS,
+	maxRunUsd,
+	paidMachineMinutes,
+	type SpendingLimits,
+	spendingProblem,
+} from "@anvil/core";
+import { and, desc, eq, gte, isNotNull, isNull, or } from "drizzle-orm";
+import {
+	anvilCharges,
+	anvilTrainingRuns,
+	type HostDb,
+	hostSettings,
+} from "../../db";
+import { TrainingError } from "../anvil-runs/training-error";
+
+const HOUR_MS = 3_600_000;
+
+export type StoredCharge = typeof anvilCharges.$inferSelect;
+
+function monthStart(now: number) {
+	const date = new Date(now);
+	return new Date(date.getFullYear(), date.getMonth(), 1).getTime();
+}
+
+function chargeUsd(charge: StoredCharge, now: number) {
+	if (charge.billedUsd !== null) return charge.billedUsd;
+	// A machine that is still marked as on stops itself after its longest time.
+	const ms =
+		charge.finishedAt === null
+			? Math.min(now - charge.startedAt, charge.maxMinutes * 60_000)
+			: charge.finishedAt - charge.startedAt;
+	return (charge.usdPerHour * Math.max(0, ms)) / HOUR_MS;
+}
+
+const dollars = (usd: number) => `$${usd.toFixed(2)}`;
+
+/** What rented machines cost, and the limits that a person set on it. */
+export class AnvilSpending {
+	constructor(private readonly db: HostDb) {}
+
+	limits(): SpendingLimits {
+		return (
+			this.db
+				.select({ limits: hostSettings.spendingLimits })
+				.from(hostSettings)
+				.where(eq(hostSettings.id, 1))
+				.get()?.limits ?? DEFAULT_SPENDING_LIMITS
+		);
+	}
+
+	setLimits(spendingLimits: SpendingLimits) {
+		this.db
+			.insert(hostSettings)
+			.values({ id: 1, spendingLimits })
+			.onConflictDoUpdate({
+				target: hostSettings.id,
+				set: { spendingLimits },
+			})
+			.run();
+		return this.limits();
+	}
+
+	/** What queued runs and machines that are on can still add. */
+	private reserved(now: number, exceptRunId?: string) {
+		const queued = this.db
+			.select({
+				id: anvilTrainingRuns.id,
+				spec: anvilTrainingRuns.spec,
+				usdPerHour: anvilTrainingRuns.usdPerHour,
+			})
+			.from(anvilTrainingRuns)
+			.where(
+				and(
+					eq(anvilTrainingRuns.status, "queued"),
+					isNotNull(anvilTrainingRuns.usdPerHour),
+				),
+			)
+			.all()
+			.filter(({ id }) => id !== exceptRunId)
+			.reduce(
+				(sum, { spec, usdPerHour }) =>
+					sum +
+					maxRunUsd(
+						usdPerHour ?? 0,
+						paidMachineMinutes(spec.limits?.maxMinutes ?? 0),
+					),
+				0,
+			);
+		return this.openCharges().reduce(
+			(sum, charge) =>
+				sum +
+				Math.max(
+					0,
+					maxRunUsd(charge.usdPerHour, charge.maxMinutes) -
+						chargeUsd(charge, now),
+				),
+			queued,
+		);
+	}
+
+	private monthCharges(now: number) {
+		return this.db
+			.select()
+			.from(anvilCharges)
+			.where(
+				or(
+					gte(anvilCharges.startedAt, monthStart(now)),
+					isNull(anvilCharges.finishedAt),
+				),
+			)
+			.orderBy(desc(anvilCharges.startedAt))
+			.all();
+	}
+
+	costs(now = Date.now()): Costs {
+		const charges = this.monthCharges(now).map((stored): Charge => {
+			const { maxMinutes, billedUsd, remoteId, ...charge } = stored;
+			return {
+				...charge,
+				usd: chargeUsd(stored, now),
+				confirmed: billedUsd !== null,
+			};
+		});
+		return {
+			monthStart: monthStart(now),
+			spentUsd: charges.reduce((sum, { usd }) => sum + usd, 0),
+			reservedUsd: this.reserved(now),
+			limits: this.limits(),
+			charges,
+		};
+	}
+
+	/**
+	 * Throws when a paid run does not fit. It does not wait, so a caller that
+	 * writes the run in the same tick cannot be overtaken by another one.
+	 */
+	assertFits(usdPerHour: number, maxMinutes: number, exceptRunId?: string) {
+		const now = Date.now();
+		const limits = this.limits();
+		const spentUsd = this.monthCharges(now).reduce(
+			(sum, charge) => sum + chargeUsd(charge, now),
+			0,
+		);
+		const reservedUsd = this.reserved(now, exceptRunId);
+		const maxUsd = maxRunUsd(usdPerHour, paidMachineMinutes(maxMinutes));
+		const problem = spendingProblem(maxUsd, {
+			spentUsd,
+			reservedUsd,
+			limits,
+		});
+		if (!problem) return;
+		const cost = `This run can cost up to ${dollars(maxUsd)}, boot and copy time included`;
+		throw new TrainingError(
+			"PRECONDITION_FAILED",
+			{
+				no_limit:
+					"Paid runs are off. Set a limit for one run and for one month in Compute first.",
+				run_limit: `${cost}. That is more than your limit of ${dollars(limits.maxUsdPerRun)} for one run.`,
+				month_limit: `${cost}. With ${dollars(spentUsd)} spent and ${dollars(reservedUsd)} reserved, it does not fit your limit of ${dollars(limits.maxUsdPerMonth)} for the month.`,
+			}[problem],
+		);
+	}
+
+	open(charge: Omit<StoredCharge, "finishedAt" | "billedUsd" | "remoteId">) {
+		this.db.insert(anvilCharges).values(charge).onConflictDoNothing().run();
+	}
+
+	find(runId: string) {
+		return this.db
+			.select()
+			.from(anvilCharges)
+			.where(eq(anvilCharges.runId, runId))
+			.get();
+	}
+
+	openCharges() {
+		return this.db
+			.select()
+			.from(anvilCharges)
+			.where(isNull(anvilCharges.finishedAt))
+			.all();
+	}
+
+	/** The provider made the machine. */
+	rented(runId: string, remoteId: string, usdPerHour?: number) {
+		this.db
+			.update(anvilCharges)
+			.set({ remoteId, ...(usdPerHour && { usdPerHour }) })
+			.where(eq(anvilCharges.runId, runId))
+			.run();
+		this.db
+			.update(anvilTrainingRuns)
+			.set({ remoteId })
+			.where(eq(anvilTrainingRuns.id, runId))
+			.run();
+	}
+
+	/** The machine is off. A run that never got one costs nothing. */
+	close(runId: string, finishedAt = Date.now()) {
+		const charge = this.find(runId);
+		if (!charge || charge.finishedAt !== null) return;
+		if (charge.remoteId === null)
+			this.db.delete(anvilCharges).where(eq(anvilCharges.runId, runId)).run();
+		else
+			this.db
+				.update(anvilCharges)
+				.set({
+					finishedAt: Math.min(
+						finishedAt,
+						charge.startedAt + charge.maxMinutes * 60_000,
+					),
+				})
+				.where(eq(anvilCharges.runId, runId))
+				.run();
+	}
+
+	bill(runId: string, billedUsd: number) {
+		this.db
+			.update(anvilCharges)
+			.set({ billedUsd })
+			.where(eq(anvilCharges.runId, runId))
+			.run();
+		this.db
+			.update(anvilTrainingRuns)
+			.set({ billedUsd })
+			.where(eq(anvilTrainingRuns.id, runId))
+			.run();
+	}
+}
