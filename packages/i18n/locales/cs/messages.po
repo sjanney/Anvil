@@ -317,6 +317,10 @@ msgstr "{0, plural, one {# pracovní prostor archivován} few {# pracovní prost
 msgid "{0, plural, one {# workspace} other {# workspaces}}"
 msgstr "{0, plural, one {# pracovní prostor} few {# pracovní prostory} many {# pracovního prostoru} other {# pracovních prostorů}}"
 
+#. placeholder {0}: lost.length
+msgid "{0, plural, one {Anvil lost contact with # run. It may still be training.} other {Anvil lost contact with # runs. They may still be training.}}"
+msgstr "{0, plural, one {Anvil ztratil spojení s # během. Možná stále trénuje.} few {Anvil ztratil spojení s # běhy. Možná stále trénují.} many {Anvil ztratil spojení s # běhu. Možná stále trénují.} other {Anvil ztratil spojení s # běhy. Možná stále trénují.}}"
+
 #. placeholder {0}: targets.length
 msgid "{0, plural, one {Archived # automation} other {Archived # automations}}"
 msgstr "{0, plural, one {# automatizace archivována} few {# automatizace archivovány} many {# automatizace archivováno} other {# automatizací archivováno}}"
@@ -535,6 +539,7 @@ msgstr "{0} končící na {1}"
 msgid "{0} files already exist in {where}. Do you want to replace them?"
 msgstr "V {where} už existuje {0} souborů. Chcete je nahradit?"
 
+#. placeholder {0}: formatBytes(check.freeDiskBytes)
 #. placeholder {0}: formatBytes(data.freeDiskBytes)
 #. placeholder {0}: formatBytes(free)
 msgid "{0} free"
@@ -629,7 +634,9 @@ msgstr "Běží {0} z {1} kontrol"
 msgid "{0} of {1} GB"
 msgstr "{0} z {1} GB"
 
+#. placeholder {0}: watts(powerW)
 #. placeholder {0}: watts(processor.powerW)
+#. placeholder {1}: watts(powerLimitW)
 #. placeholder {1}: watts(processor.powerLimitW)
 msgctxt "watts"
 msgid "{0} of {1} W"
@@ -709,6 +716,7 @@ msgstr "{0} aktualizován"
 msgid "{0} vs {1}"
 msgstr "{0} proti {1}"
 
+#. placeholder {0}: watts(powerW)
 #. placeholder {0}: watts(processor.powerW)
 msgctxt "watts"
 msgid "{0} W"
@@ -1276,6 +1284,10 @@ msgstr "{hostName} je offline"
 msgid "{hotkeyText} to hide"
 msgstr "{hotkeyText} skryje"
 
+msgctxt "price for an hour"
+msgid "{hourly}/h"
+msgstr "{hourly}/h"
+
 msgid "{hours, plural, one {Deleted # hour after archiving} other {Deleted # hours after archiving}}"
 msgstr "{hours, plural, one {Smažou se # hodinu po archivaci} few {Smažou se # hodiny po archivaci} many {Smažou se # hodiny po archivaci} other {Smažou se # hodin po archivaci}}"
 
@@ -1333,6 +1345,9 @@ msgstr "Využitá kvóta {label}: {summary}. Otevřít nastavení využití"
 msgid "{label} used"
 msgstr "Využito {label}"
 
+msgid "{left} is left for new runs."
+msgstr "Na nové běhy zbývá {left}."
+
 msgid "{level} · {gate} · {statusLabel}"
 msgstr "{level} · {gate} · {statusLabel}"
 
@@ -1353,6 +1368,9 @@ msgstr "{lines, plural, one {Citace} few {Citace · # řádky} many {Citace · #
 
 msgid "{localHostName} (this device)"
 msgstr "{localHostName} (toto zařízení)"
+
+msgid "{lost, plural, one {Anvil lost contact with # run. It may still be training.} other {Anvil lost contact with # runs. They may still be training.}}"
+msgstr "{lost, plural, one {Anvil ztratil spojení s # během. Možná stále trénuje.} few {Anvil ztratil spojení s # běhy. Možná stále trénují.} many {Anvil ztratil spojení s # běhu. Možná stále trénují.} other {Anvil ztratil spojení s # běhy. Možná stále trénují.}}"
 
 msgid "{machineSize} (not on your plan)"
 msgstr "{machineSize} (není ve vašem tarifu)"
@@ -1423,6 +1441,9 @@ msgstr "{name} teď nemůže přijímat zprávy."
 msgid "{name} can't take messages. Your text is back in the main chat."
 msgstr "{name} nemůže přijímat zprávy. Váš text je zpět v hlavním chatu."
 
+msgid "{name} did not answer"
+msgstr "{name} neodpověděl"
+
 msgid "{name} failed"
 msgstr "{name} selhal"
 
@@ -1457,6 +1478,12 @@ msgstr "{name} je nainstalovaný"
 #. js-lingui-explicit-id
 msgid "serverError.plugins.marketplaceNotAdded"
 msgstr "{name} není přidán"
+
+msgid "{name} is not available yet"
+msgstr "{name} zatím není k dispozici"
+
+msgid "{name} is not checked yet"
+msgstr "{name} zatím není zkontrolován"
 
 msgid "{name} is over the {MAX_ATTACHMENT_MB} MB limit"
 msgstr "{name} překračuje limit {MAX_ATTACHMENT_MB} MB"
@@ -1617,6 +1644,10 @@ msgstr "{price} za uživatele/měsíc"
 msgid "{price} per user/month, {gbHours} cloud GB-hours per seat each month"
 msgstr "{price} na uživatele/měsíc, {gbHours} cloudových GB-hodin na místo měsíčně"
 
+msgctxt "price for an hour"
+msgid "{price}/h"
+msgstr "{price}/h"
+
 msgid "{price}/user/mo"
 msgstr "{price}/uživatele/měs."
 
@@ -1737,6 +1768,9 @@ msgstr "{skipped, plural, one {# přeskočeno} few {# přeskočeno} many {# pře
 msgid "{spent} of {limit} used"
 msgstr "Využito {spent} z {limit}"
 
+msgid "{spent} of {month}, and at most {run} for one run"
+msgstr "{spent} z {month}, a nejvýše {run} na jeden běh"
+
 msgid "{starCount} stars and counting"
 msgstr "{starCount} hvězd a přibývá"
 
@@ -1787,6 +1821,12 @@ msgstr "{totalPortCount, plural, one {# port} few {# porty} many {# portu} other
 
 msgid "{totalWorkspaceCount, plural, one {# workspace} other {# workspaces}}"
 msgstr "{totalWorkspaceCount, plural, one {# pracovní prostor} few {# pracovní prostory} many {# pracovního prostoru} other {# pracovních prostorů}}"
+
+msgid "{training, plural, one {# run is training on {name}} other {# runs are training on {name}}}"
+msgstr "{training, plural, one {# běh trénuje na {name}} few {# běhy trénují na {name}} many {# běhu trénuje na {name}} other {# běhů trénuje na {name}}}"
+
+msgid "{training, plural, one {# training} other {# training}}"
+msgstr "{training, plural, one {# trénuje} few {# trénují} many {# trénuje} other {# trénuje}}"
 
 msgid "{uncommittedCount, plural, one {# file changed} other {# files changed}}"
 msgstr "{uncommittedCount, plural, one {# změněný soubor} few {# změněné soubory} many {# změněného souboru} other {# změněných souborů}}"
@@ -2137,6 +2177,9 @@ msgstr "Pokyny cloudové automatizace mohou mít nejvýše {max} znaků"
 msgid "serverError.common.cloudWorkspaceCannotCallThis"
 msgstr "Cloudový workspace nemůže volat {path}. Spusť to z klienta, kde jsi přihlášený."
 
+msgid "A cost is an estimate until the bill of the provider confirms it."
+msgstr "Cena je odhad, dokud ji nepotvrdí vyúčtování poskytovatele."
+
 msgid "A delete is already in progress for {workspaceName}."
 msgstr "Mazání {workspaceName} už probíhá."
 
@@ -2276,6 +2319,9 @@ msgstr "O nás"
 #. placeholder {0}: formatElapsed(0, expectedMs)
 msgid "about {0}"
 msgstr "asi {0}"
+
+msgid "About {amount}, until the bill confirms it"
+msgstr "Asi {amount}, dokud to nepotvrdí vyúčtování"
 
 msgid "About {displayName}"
 msgstr "O aplikaci {displayName}"
@@ -2588,6 +2634,9 @@ msgstr "Přidat štítek"
 msgid "Add listening agent"
 msgstr "Přidat naslouchajícího agenta"
 
+msgid "Add machine"
+msgstr "Přidat počítač"
+
 msgid "Add member"
 msgstr "Přidat člena"
 
@@ -2756,6 +2805,9 @@ msgstr "Přidávání do fronty…"
 
 msgid "Adding..."
 msgstr "Přidávání..."
+
+msgid "Address"
+msgstr "Adresa"
 
 msgid "Address Comments with Agent"
 msgstr "Vyřešit komentáře agentem"
@@ -3240,6 +3292,10 @@ msgstr "Vždy víte, který agent vás potřebuje — oznámení vedou přímo n
 msgid "Amount"
 msgstr "Částka"
 
+msgctxt "who started a run"
+msgid "An agent"
+msgstr "Agent"
+
 msgid "An agent completes multi-file changes end to end."
 msgstr "Agent dokončí změnu napříč více soubory od začátku do konce."
 
@@ -3318,6 +3374,9 @@ msgstr "jiný Dev"
 msgid "another device"
 msgstr "jiné zařízení"
 
+msgid "Another machine"
+msgstr "Jiný počítač"
+
 msgid "Another row already uses this name."
 msgstr "Tento název už používá jiný řádek."
 
@@ -3343,8 +3402,23 @@ msgstr "Anthropic tento token odmítl."
 msgid "Anvil also stops a run when its loss explodes or is not a number."
 msgstr "Anvil také zastaví běh, když jeho ztráta prudce vzroste nebo není číslo."
 
+msgid "Anvil connects with SSH, using your own keys and SSH settings."
+msgstr "Anvil se připojuje přes SSH s vašimi klíči a nastavením SSH."
+
+msgid "Anvil could not load other machines, so this run trains on this machine."
+msgstr "Anvil nemohl načíst ostatní počítače, takže tento běh trénuje na tomto počítači."
+
+msgid "Anvil could not reach this machine"
+msgstr "Anvil se k tomuto počítači nedostal"
+
+msgid "Anvil forgets {name}. Files on that machine stay there."
+msgstr "Anvil zapomene {name}. Soubory na tom počítači tam zůstanou."
+
 msgid "Anvil found no GPU, so runs use the CPU, one at a time."
 msgstr "Anvil nenašel žádnou GPU, takže běhy používají CPU, jeden po druhém."
+
+msgid "Anvil found no GPU. Runs there use the CPU."
+msgstr "Anvil nenašel žádné GPU. Běhy tam používají CPU."
 
 msgid "Anvil has no saved code for this run. It saves the code of each run in a Git project."
 msgstr "Anvil nemá pro tento běh uložený kód. Kód každého běhu ukládá v projektu Git."
@@ -3352,8 +3426,23 @@ msgstr "Anvil nemá pro tento běh uložený kód. Kód každého běhu ukládá
 msgid "Anvil holds some rows back to measure the validation loss."
 msgstr "Anvil si část řádků ponechá stranou, aby změřil validační ztrátu."
 
+msgid "Anvil keeps the key in the system keychain and does not show it again."
+msgstr "Anvil uchovává klíč v systémové klíčence a znovu ho nezobrazí."
+
+msgid "Anvil marks the run canceled. The training can still run on that machine."
+msgstr "Anvil označí běh jako zrušený. Trénování na tom počítači může dál běžet."
+
 msgid "Anvil reads Hugging Face Trainer logs, and lines such as \"step 10 loss 0.5\". For any other script, write one line for each step:"
 msgstr "Anvil čte protokoly Hugging Face Trainer a řádky jako \"step 10 loss 0.5\". U jiného skriptu zapište pro každý krok jeden řádek:"
+
+msgid "Anvil refuses a run that could cost more than these. 0 turns paid runs off."
+msgstr "Anvil odmítne běh, který by mohl stát víc. 0 placené běhy vypne."
+
+msgid "Anvil removes the API key from the system keychain."
+msgstr "Anvil odstraní klíč API ze systémové klíčenky."
+
+msgid "Anvil sends your code and dataset to {placeName}, then brings back the logs, metrics and checkpoints."
+msgstr "Anvil odešle váš kód a datovou sadu na {placeName} a pak přinese zpět záznamy, metriky a kontrolní body."
 
 msgid "Anvil stopped this run at its time limit."
 msgstr "Anvil zastavil tento běh při dosažení časového limitu."
@@ -3584,11 +3673,17 @@ msgctxt "job application"
 msgid "Apply"
 msgstr "Přihlásit se"
 
+msgid "Approve"
+msgstr "Schválit"
+
 msgid "Approve edits"
 msgstr "Schvalovat úpravy"
 
 msgid "Approve for me"
 msgstr "Schvalovat za mě"
+
+msgid "Approve, up to {most}"
+msgstr "Schválit, až {most}"
 
 msgid "approved"
 msgstr "schválil(a)"
@@ -4836,6 +4931,9 @@ msgstr "Změnit ikonu"
 msgid "Change limit"
 msgstr "Změnit limit"
 
+msgid "Change limits"
+msgstr "Změnit limity"
+
 msgid "Change location"
 msgstr "Změnit umístění"
 
@@ -5006,6 +5104,9 @@ msgstr "Chaty"
 msgid "Chats and tasks need {agents}. You can install it later in Settings → Agents, or when you start your first chat."
 msgstr "Chaty a úlohy potřebují {agents}. Můžete ho nainstalovat později v Nastavení → Agenti, nebo až spustíte první chat."
 
+msgid "Check"
+msgstr "Zkontrolovat"
+
 msgid "Check again"
 msgstr "Zkontrolovat znovu"
 
@@ -5023,6 +5124,9 @@ msgstr "Zkontrolovat aktualizace..."
 
 msgid "Check in on your agents from anywhere with our mobile app. Start work on your computer, cloud or remote machine. Comes with native PR, diff, and page viewer."
 msgstr "Sledujte své agenty odkudkoli v naší mobilní aplikaci. Práci spusťte na svém počítači, v cloudu nebo na vzdáleném stroji. S nativním prohlížečem PR, diffů a stránek."
+
+msgid "Check it to see its GPUs, memory and disk."
+msgstr "Zkontrolujte ho a uvidíte jeho GPU, paměť a disk."
 
 msgid "Check my setup"
 msgstr "Zkontrolovat mé nastavení"
@@ -6048,6 +6152,10 @@ msgstr "Konflikty s {0}"
 msgid "Connect"
 msgstr "Připojit"
 
+msgctxt "a cloud provider of GPUs"
+msgid "Connect"
+msgstr "Připojit"
+
 msgid "Connect {account}"
 msgstr "Připojit {account}"
 
@@ -6110,6 +6218,9 @@ msgstr "Připojit GitHub…"
 
 msgid "Connect Google"
 msgstr "Připojit Google"
+
+msgid "Connect it on the Compute page"
+msgstr "Připojte ho na stránce Výpočetní prostředky"
 
 msgid "Connect Linear"
 msgstr "Připojit Linear"
@@ -6610,11 +6721,26 @@ msgstr "Náklady"
 msgid "Cost · $ per merged PR"
 msgstr "Náklady · $ za sloučený PR"
 
+msgid "Cost by day"
+msgstr "Cena po dnech"
+
+msgid "Cost of each day this month"
+msgstr "Cena za každý den tohoto měsíce"
+
 msgid "Cost per merged PR"
 msgstr "Náklady na sloučený PR"
 
 msgid "Cost to you: $0"
 msgstr "Vaše náklady: 0 $"
+
+msgid "Costs"
+msgstr "Náklady"
+
+msgid "Could cost {cost}, over your {monthLimit} limit for the month"
+msgstr "Může stát {cost}, což překračuje váš měsíční limit {monthLimit}"
+
+msgid "Could cost {cost}, over your {runLimit} limit for a run"
+msgstr "Může stát {cost}, což překračuje váš limit {runLimit} na běh"
 
 msgid "Could not add agent"
 msgstr "Agenta se nepodařilo přidat"
@@ -6666,6 +6792,9 @@ msgstr "Nepodařilo se připojit {plugin}. Zkuste to znovu."
 
 msgid "Could not copy the link"
 msgstr "Odkaz se nepodařilo zkopírovat"
+
+msgid "Could not copy to the clipboard"
+msgstr "Kopírování do schránky se nezdařilo"
 
 msgid "Could not create cloud workspace"
 msgstr "Nepodařilo se vytvořit cloudový pracovní prostor"
@@ -8519,6 +8648,9 @@ msgstr "Odpojit"
 msgid "Disconnect {accountLogin}?"
 msgstr "Odpojit {accountLogin}?"
 
+msgid "Disconnect {name}?"
+msgstr "Odpojit {name}?"
+
 msgid "Disconnect {title}"
 msgstr "Odpojit {title}"
 
@@ -9254,6 +9386,9 @@ msgstr "esc zavře"
 msgid "esc to exit"
 msgstr "esc pro ukončení"
 
+msgid "estimate"
+msgstr "odhad"
+
 msgid "estimated cost"
 msgstr "odhadované náklady"
 
@@ -9284,6 +9419,9 @@ msgstr "Každý agent běží ve vlastním Git worktree a větvi, takže pracovn
 
 msgid "Every axis is carrying its weight for the next tier. Hold it and the tier follows."
 msgstr "Každá osa táhne na další úroveň. Udržte to a úroveň přijde sama."
+
+msgid "Every charge"
+msgstr "Všechny platby"
 
 msgid "Every day at <0>9:00 AM</0>"
 msgstr "Každý den v <0>9:00</0>"
@@ -10282,8 +10420,8 @@ msgstr "Doladit malý model pomocí LoRA"
 msgid "Fine-tune an adapter (LoRA)"
 msgstr "Doladit adaptér (LoRA)"
 
-msgid "Fine-tune an open model on your data, or run your own training script on this machine."
-msgstr "Dolaďte otevřený model na svých datech nebo spusťte vlastní trénovací skript v tomto počítači."
+msgid "Fine-tune an open model on your data, or run your own training script."
+msgstr "Dolaďte otevřený model na svých datech nebo spusťte vlastní trénovací skript."
 
 msgid "Fine-tune with LoRA"
 msgstr "Doladit pomocí LoRA"
@@ -10476,6 +10614,9 @@ msgstr "U projektu otevřete importér a propojte ho."
 msgid "For a run that prints nothing and saves no new metrics."
 msgstr "Pro běh, který nic nevypisuje a neukládá nové metriky."
 
+msgid "For all providers together."
+msgstr "Pro všechny poskytovatele dohromady."
+
 msgid "For bug reports and feature requests, the fastest path is a GitHub issue at <0>{githubHandle}</0>. Our community lives on <1>Discord</1>, and we post updates on <2>X ({xHandle})</2> and <3>LinkedIn</3>."
 msgstr "Pro hlášení chyb a náměty na funkce je nejrychlejší cestou GitHub issue na <0>{githubHandle}</0>. Naše komunita žije na <1>Discordu</1> a novinky zveřejňujeme na <2>X ({xHandle})</2> a <3>LinkedInu</3>."
 
@@ -10621,8 +10762,19 @@ msgstr "Zakládající inženýr"
 msgid "Free"
 msgstr "Free"
 
+msgctxt "a GPU that can be rented"
+msgid "Free"
+msgstr "Volné"
+
+msgctxt "it costs nothing"
+msgid "Free"
+msgstr "Zdarma"
+
 msgid "Free credits"
 msgstr "Kredity zdarma"
+
+msgid "Free disk"
+msgstr "Volné místo na disku"
 
 msgid "Free disk space to keep (GiB)"
 msgstr "Volné místo na disku, které se má zachovat (GiB)"
@@ -11032,6 +11184,12 @@ msgstr "GPU {0}"
 msgctxt "how many GPUs a training run uses"
 msgid "GPU × {0}"
 msgstr "GPU × {0}"
+
+msgid "GPUs and prices"
+msgstr "GPU a ceny"
+
+msgid "GPUs at the last check"
+msgstr "GPU při poslední kontrole"
 
 msgid "Grant the OS permissions Paradev needs."
 msgstr "Udělte systémová oprávnění, která Paradev potřebuje."
@@ -11539,6 +11697,12 @@ msgstr "Pokud `paradev` nenajdeš, spusť stejný příkaz se `superset`: je to 
 
 msgid "If ChatGPT says device code sign-in is off, turn it on in ChatGPT settings and start again."
 msgstr "Pokud ChatGPT hlásí, že přihlášení kódem zařízení je vypnuté, zapněte ho v nastavení ChatGPT a začněte znovu."
+
+msgid "If every paid run that waits or trains now uses its full time limit, that rises to {atMost}."
+msgstr "Pokud každý čekající nebo trénující placený běh využije celý časový limit, částka vzroste na {atMost}."
+
+msgid "If this computer never connected to it, first run <0>ssh {shownTarget}</0> once in a terminal and accept its host key."
+msgstr "Pokud se k němu tento počítač nikdy nepřipojil, spusťte nejprve jednou v terminálu <0>ssh {shownTarget}</0> a přijměte klíč hostitele."
 
 msgid "If you choose to move, save your branches and export the data you want to keep. Exports do not import Conductor chats into {companyName}."
 msgstr "Pokud se rozhodnete přejít, uložte větve a exportujte data, která chcete zachovat. Exporty neimportují chaty Conductor do {companyName}."
@@ -12512,6 +12676,9 @@ msgstr "Poslední aktivita agenta {0}"
 msgid "Last agent message"
 msgstr "Poslední zpráva agenta"
 
+msgid "Last check"
+msgstr "Poslední kontrola"
+
 msgid "Last day of each month"
 msgstr "Poslední den v měsíci"
 
@@ -12689,6 +12856,9 @@ msgstr "Organizace opuštěna"
 
 msgid "Left team"
 msgstr "Tým opuštěn"
+
+msgid "Left this month"
+msgstr "Zbývá tento měsíc"
 
 msgid "Less"
 msgstr "Méně"
@@ -13292,6 +13462,12 @@ msgstr "Tooltip jen se zkratkou při dlouhém najetí; jeho styl čipu je nyní 
 msgid "Long-running commands, such as a dev server. Each workspace opens the default one when it starts."
 msgstr "Dlouho běžící příkazy, například vývojový server. Každý pracovní prostor při spuštění otevře výchozí terminál."
 
+msgid "Longest allowed"
+msgstr "Nejdéle povolená"
+
+msgid "Longest allowed ({longest})"
+msgstr "Nejdéle povolená ({longest})"
+
 msgid "Longest run (hours)"
 msgstr "Nejdelší běh (hodiny)"
 
@@ -13319,6 +13495,21 @@ msgstr "Vypadá dobře"
 msgctxt "quick reply button"
 msgid "Looks good"
 msgstr "Vypadá dobře"
+
+msgid "Lost contact {lostSince}. {lostName} may still be training."
+msgstr "Spojení ztraceno {lostSince}. {lostName} možná stále trénuje."
+
+msgid "Lost contact since {time}, it may still be training."
+msgstr "Spojení ztraceno od {time}, možná stále trénuje."
+
+msgid "Lost contact with {name}"
+msgstr "Ztraceno spojení s {name}"
+
+msgid "Lost contact with {placeName} since {time}, it may still be training."
+msgstr "Ztraceno spojení s {placeName} od {time}, možná stále trénuje."
+
+msgid "Lost contact, it may still be training."
+msgstr "Spojení ztraceno, možná stále trénuje."
 
 msgid "Low"
 msgstr "Nízká"
@@ -13945,11 +14136,20 @@ msgstr "většina vývojářů"
 msgid "Most examples to use"
 msgstr "Nejvyšší počet příkladů"
 
+msgid "Most it can cost"
+msgstr "Nejvyšší cena"
+
 msgid "Most of software history"
 msgstr "Většina historie softwaru"
 
 msgid "Most runs"
 msgstr "Nejvyšší počet běhů"
+
+msgid "Most to spend in a month (USD)"
+msgstr "Nejvíce za měsíc (USD)"
+
+msgid "Most to spend on one run (USD)"
+msgstr "Nejvíce za jeden běh (USD)"
 
 msgid "Most training time (hours)"
 msgstr "Nejdelší doba trénování (hodiny)"
@@ -14217,6 +14417,10 @@ msgstr "Síť"
 msgid "Network Changed"
 msgstr "Síť se změnila"
 
+msgid "Never"
+msgstr "Nikdy"
+
+msgctxt "a check of a machine"
 msgid "Never"
 msgstr "Nikdy"
 
@@ -14537,6 +14741,9 @@ msgstr "Zatím žádní agenti"
 msgid "No agents yet."
 msgstr "Zatím žádní agenti."
 
+msgid "No answer"
+msgstr "Bez odpovědi"
+
 msgid "No API keys yet."
 msgstr "Zatím žádné API klíče."
 
@@ -14585,6 +14792,9 @@ msgstr "V této větvi zatím nejsou žádné změny."
 
 msgid "No changes to display."
 msgstr "Žádné změny k zobrazení."
+
+msgid "No charges this month."
+msgstr "Tento měsíc žádné platby."
 
 msgid "No chats found"
 msgstr "Nebyly nalezeny žádné chaty"
@@ -14733,6 +14943,9 @@ msgstr "Nenalezeny žádné fonty."
 
 msgid "No git remote detected"
 msgstr "Nenalezen žádný git remote"
+
+msgid "No GPU is offered now."
+msgstr "Nyní se nenabízí žádné GPU."
 
 msgid "No group"
 msgstr "Bez skupiny"
@@ -14965,6 +15178,12 @@ msgstr "K této větvi není žádný PR"
 
 msgid "No prefix"
 msgstr "Bez prefixu"
+
+msgid "No price"
+msgstr "Bez ceny"
+
+msgid "No price, so Anvil cannot limit the cost"
+msgstr "Bez ceny, takže Anvil nemůže omezit náklady"
 
 msgid "No priority"
 msgstr "Bez priority"
@@ -15243,6 +15462,9 @@ msgstr "žádné"
 msgid "None"
 msgstr "Žádný"
 
+msgid "None is free now"
+msgstr "Nyní žádné volné"
+
 msgid "None of these runs wrote metrics.json yet."
 msgstr "Žádný z těchto běhů zatím nezapsal metrics.json."
 
@@ -15273,11 +15495,17 @@ msgstr "Nejste přihlášeni. Zadejte bearer JWT, x-api-key nebo relaci."
 msgid "Not available on this server"
 msgstr "Na tomto serveru není k dispozici"
 
+msgid "Not available yet"
+msgstr "Zatím není k dispozici"
+
 msgid "Not better than the best earlier run"
 msgstr "Není lepší než nejlepší dřívější běh"
 
 msgid "Not bound · configure in Settings → Links"
 msgstr "Nepřiřazeno · nastavte v Nastavení → Odkazy"
+
+msgid "Not checked yet"
+msgstr "Zatím nezkontrolováno"
 
 msgid "Not configured"
 msgstr "Nenastaveno"
@@ -15347,6 +15575,9 @@ msgstr "Není v této verzi"
 
 msgid "Not passed to workspaces"
 msgstr "Nepředává se do workspaců"
+
+msgid "Not reachable at the last check"
+msgstr "Při poslední kontrole nedostupný"
 
 msgid "Not receiving events yet: Microsoft Graph refused the notification subscriptions. Check the app's admin consent and protected API approval, then reconnect."
 msgstr "Zatím nepřicházejí žádné události: Microsoft Graph odmítl odběry oznámení. Zkontrolujte souhlas administrátora a schválení chráněného API, pak se připojte znovu."
@@ -15431,6 +15662,9 @@ msgstr "Není co opakovat"
 
 msgid "Nothing published in the last 30 days yet. Your rank appears once usage from this machine syncs, publishing as <0>{handle}</0>."
 msgstr "Za posledních 30 dní zatím nebylo nic publikováno. Vaše pozice se objeví, jakmile se synchronizuje využití z tohoto počítače; publikujete jako <0>{handle}</0>."
+
+msgid "Nothing starts until you approve."
+msgstr "Nic se nespustí, dokud to neschválíte."
 
 msgid "Nothing to connect: it works on its own."
 msgstr "Není co připojovat: funguje sám."
@@ -16529,6 +16763,9 @@ msgstr "Ostatní prostředí"
 msgid "Other Hosts"
 msgstr "Ostatní hosty"
 
+msgid "Other machines"
+msgstr "Ostatní počítače"
+
 msgid "Other people are using this project. Type <0>{projectName}</0> to confirm."
 msgstr "Tento projekt používají další lidé. Pro potvrzení napište <0>{projectName}</0>."
 
@@ -16710,6 +16947,24 @@ msgstr "Placené tarify"
 
 msgid "Paid plans are priced per user per month and billed for each active seat on your team. {planPrices}."
 msgstr "Placené plány se účtují za uživatele a měsíc, a to za každé aktivní místo v týmu. {planPrices}."
+
+msgid "Paid run"
+msgstr "Placený běh"
+
+msgid "Paid runs"
+msgstr "Placené běhy"
+
+msgid "Paid runs are off now."
+msgstr "Placené běhy jsou nyní vypnuté."
+
+msgid "Paid runs are off until both limits are above 0."
+msgstr "Placené běhy jsou vypnuté, dokud nejsou oba limity vyšší než 0."
+
+msgid "Paid runs are off. {spent} spent in {month}."
+msgstr "Placené běhy jsou vypnuté. V měsíci {month} utraceno {spent}."
+
+msgid "Paid runs are off. Set limits on Compute."
+msgstr "Placené běhy jsou vypnuté. Nastavte limity v části Výpočetní prostředky."
 
 msgid "Paid work trial"
 msgstr "Placená zkušební spolupráce"
@@ -17100,6 +17355,9 @@ msgstr "Lidé mimo {organizationName} ztratí přístup a veřejný odkaz přest
 
 msgid "People with access"
 msgstr "Lidé s přístupem"
+
+msgid "Per hour"
+msgstr "Za hodinu"
 
 msgid "per merged PR"
 msgstr "na sloučený PR"
@@ -17678,6 +17936,9 @@ msgstr "Pro a Enterprise. Spouštěče Microsoft Teams vyžadují Enterprise. Kd
 msgid "Pro Features"
 msgstr "Funkce Pro"
 
+msgid "Problem"
+msgstr "Problém"
+
 msgid "Process"
 msgstr "Proces"
 
@@ -17986,6 +18247,9 @@ msgstr "Python 3"
 
 msgid "Python executable"
 msgstr "Spustitelný soubor Pythonu"
+
+msgid "Python on that machine"
+msgstr "Python na tom počítači"
 
 msgid "Query events and feature flags"
 msgstr "Dotazy na události a feature flagy"
@@ -18364,6 +18628,9 @@ msgctxt "cloud workspace status"
 msgid "Ready"
 msgstr "Připraveno"
 
+msgid "Ready at the last check"
+msgstr "Při poslední kontrole připraven"
+
 msgid "Ready for a run"
 msgstr "Připraveno na běh"
 
@@ -18383,6 +18650,9 @@ msgstr "Připraveno k revizi"
 #. placeholder {0}: error.message
 msgid "Ready for review failed: {0}"
 msgstr "Označení jako připravené k revizi se nezdařilo: {0}"
+
+msgid "Ready for runs"
+msgstr "Připraven na běhy"
 
 msgid "Ready in"
 msgstr "Připraveno v"
@@ -18756,6 +19026,9 @@ msgstr "Odebrat ho můžete kdykoli v Pluginech."
 msgid "Remove link"
 msgstr "Odebrat odkaz"
 
+msgid "Remove machine"
+msgstr "Odebrat počítač"
+
 msgid "Remove member"
 msgstr "Odebrat člena"
 
@@ -18813,6 +19086,9 @@ msgstr "odebrat agenta"
 msgid "remove the PR link"
 msgstr "odebrat propojení s PR"
 
+msgid "Remove this machine?"
+msgstr "Odebrat tento počítač?"
+
 msgid "Remove trigger"
 msgstr "Odebrat spouštěč"
 
@@ -18841,6 +19117,9 @@ msgstr "Odebráno z fronty slučování"
 msgctxt "Paradev tool"
 msgid "Removed page storage"
 msgstr "Úložiště stránky odebráno"
+
+msgid "Removed project"
+msgstr "Odebraný projekt"
 
 msgctxt "Paradev tool"
 msgid "Removed workspace share"
@@ -18937,6 +19216,9 @@ msgstr "Vykresluje registrovanou klávesovou zkratku v položkách rozbalovací 
 #. placeholder {0}: unbrokenDate(periodEnd)
 msgid "Renews on {0}"
 msgstr "Obnovuje se {0}"
+
+msgid "Rent a GPU for one run, and pay {name} for its time."
+msgstr "Pronajměte si GPU na jeden běh a zaplaťte {name} za jeho čas."
 
 msgid "Reopen"
 msgstr "Znovu otevřít"
@@ -19891,11 +20173,20 @@ msgstr "Spustí se jako bash skript v každém novém cloudovém pracovním pros
 msgid "Runs as a bash script when the environment builds. New workspaces start from the result."
 msgstr "Spustí se jako bash skript při sestavení prostředí. Nové pracovní prostory začínají z jeho výsledku."
 
+msgid "Runs cannot train on {name}"
+msgstr "Na {name} nelze trénovat"
+
+msgid "Runs cannot train on this machine"
+msgstr "Na tomto počítači nelze trénovat"
+
 msgid "Runs inside the Paradev app on that device, so updating it means updating the app there."
 msgstr "Běží uvnitř aplikace Paradev na tom zařízení, takže aktualizace znamená aktualizovat tam aplikaci."
 
 msgid "Runs land in a workspace. Review the diff, merge what's good."
 msgstr "Běhy skončí v pracovním prostoru. Projděte rozdíly a slučte, co je dobré."
+
+msgid "Runs on"
+msgstr "Běží na"
 
 msgid "Runs that found no host online"
 msgstr "Běhy, které nenašly hostitele online"
@@ -20434,6 +20725,9 @@ msgstr "Mějte kontroly CI a vlákna review hned vedle diffu a posílejte koment
 
 msgid "See Conductor for current plans and account access"
 msgstr "Aktuální tarify a přístup k účtům najdete u Conductor"
+
+msgid "See costs"
+msgstr "Zobrazit náklady"
 
 msgid "See how {companyName}'s GitHub stars have grown over time."
 msgstr "Podívejte se, jak v čase rostly hvězdy {companyName} na GitHubu."
@@ -21032,6 +21326,9 @@ msgstr "Podíl vývojářů"
 
 msgid "Share of listed models"
 msgstr "Podíl uvedených modelů"
+
+msgid "Share of the monthly limit that is spent"
+msgstr "Utracená část měsíčního limitu"
 
 msgid "Share of tokens"
 msgstr "Podíl tokenů"
@@ -21845,6 +22142,9 @@ msgstr "Výdaje"
 msgid "Spend 5 days in San Francisco building with us as part of the team."
 msgstr "Strávte 5 dní v San Franciscu tvorbou s námi jako člen týmu."
 
+msgid "Spending this month, all providers"
+msgstr "Útraty tento měsíc, všichni poskytovatelé"
+
 msgid "Split"
 msgstr "Rozdělit"
 
@@ -21874,6 +22174,9 @@ msgstr "Rozdělený panel"
 
 msgid "Split Right"
 msgstr "Rozdělit doprava"
+
+msgid "Split the cost by"
+msgstr "Rozdělit náklady podle"
 
 msgid "Split the current pane along its longer side"
 msgstr "Rozdělit aktuální panel podél delší strany"
@@ -21921,6 +22224,9 @@ msgid "SS"
 msgstr "SS"
 
 msgid "SSH destination"
+msgstr "Cíl SSH"
+
+msgid "SSH target"
 msgstr "Cíl SSH"
 
 msgid "SSO (SAML / OIDC)"
@@ -22037,6 +22343,9 @@ msgstr "Zahájit nový chat"
 msgid "Start a new workspace from {branch}"
 msgstr "Založit nový pracovní prostor z {branch}"
 
+msgid "Start a paid run?"
+msgstr "Spustit placený běh?"
+
 msgid "Start a session"
 msgstr "Spustit relaci"
 
@@ -22118,8 +22427,14 @@ msgstr "Spouštějte pracovní prostory přímo z issues v Linear nebo GitHub v 
 msgid "Start your first cloud workspace."
 msgstr "Spusťte svůj první cloudový pracovní prostor."
 
+msgid "Start, up to {cost}"
+msgstr "Spustit, až {cost}"
+
 msgid "Started"
 msgstr "Zahájeno"
+
+msgid "Started by"
+msgstr "Spustil"
 
 msgctxt "Paradev tool"
 msgid "Started chat session"
@@ -22311,6 +22626,12 @@ msgstr "Před úpravou zprávy zastavte agenta"
 
 msgid "Stop this team?"
 msgstr "Zastavit tento tým?"
+
+msgid "Stop waiting"
+msgstr "Přestat čekat"
+
+msgid "Stop waiting for this machine?"
+msgstr "Přestat čekat na tento počítač?"
 
 msgid "Stop watching"
 msgstr "Přestat sledovat"
@@ -22667,6 +22988,10 @@ msgstr "Synchronizuje se jako @{syncsAs}"
 msgid "System"
 msgstr "Systémový"
 
+msgctxt "operating system"
+msgid "System"
+msgstr "Systém"
+
 msgid "System design"
 msgstr "Návrh systému"
 
@@ -22737,6 +23062,10 @@ msgstr "Pořídit snímek obrazovky"
 
 msgid "Taken"
 msgstr "Obsazeno"
+
+msgctxt "a GPU that can be rented"
+msgid "Taken"
+msgstr "Obsazené"
 
 msgid "Takes effect in new agent sessions."
 msgstr "Projeví se v nových relacích agenta."
@@ -23115,6 +23444,9 @@ msgstr "Agent použije své skills a nástroje. Issue skončí v Linearu."
 msgid "The agent watching the page reads each comment. It updates the page and replies in the thread."
 msgstr "Agent, který stránku sleduje, čte každý komentář. Aktualizuje stránku a odpoví ve vlákně."
 
+msgid "The API key is in the system keychain."
+msgstr "Klíč API je v systémové klíčence."
+
 msgid "The app is on {appVersion} but attached to a host service started by something else, likely an older CLI or another Paradev build. Restarting replaces it with this app's copy."
 msgstr "Aplikace je ve verzi {appVersion}, ale připojená ke službě hostitele spuštěné něčím jiným, pravděpodobně starší CLI nebo jiným sestavením Paradev. Restart ji nahradí kopií této aplikace."
 
@@ -23389,11 +23721,17 @@ msgstr "Místní host service právě naběhla. Připojuji se k ní."
 msgid "The majority of merged agent PRs need review only, with zero human edits."
 msgstr "Většina sloučených PR od agentů potřebuje jen revizi, bez jediné lidské úpravy."
 
+msgid "The metrics and output end there until it answers."
+msgstr "Metriky a výstup tam končí, dokud neodpoví."
+
 msgid "The model declined to continue"
 msgstr "Model odmítl pokračovat"
 
 msgid "The model gave an empty answer."
 msgstr "Model vrátil prázdnou odpověď."
+
+msgid "The most it can cost includes {setup} minutes of setup, to start the machine and to copy the results back."
+msgstr "Nejvyšší cena zahrnuje {setup} minut přípravy na spuštění počítače a zkopírování výsledků zpět."
 
 msgid "The move service couldn't be reached."
 msgstr "Službu pro přesun se nepodařilo zastihnout."
@@ -23489,6 +23827,9 @@ msgstr "Změna pluginu nebyla dokončena do {seconds} sekund."
 msgid "The pool resets every month."
 msgstr "Fond se každý měsíc obnoví."
 
+msgid "The price for an hour times the time limit of the run."
+msgstr "Cena za hodinu krát časový limit běhu."
+
 msgid "The primary repository must be one of the environment's repositories"
 msgstr "Primární repozitář musí být jedním z repozitářů prostředí"
 
@@ -23498,6 +23839,9 @@ msgstr "Checkout projektu tak, jak je: soubory a větev jsou sdílené"
 #. placeholder {0}: params?.status
 msgid "The provider answered {0}."
 msgstr "Poskytovatel odpověděl {0}."
+
+msgid "The Python that has your training packages there."
+msgstr "Python, který tam má vaše trénovací balíčky."
 
 msgid "The recorded settings are the same. The difference may be in the code."
 msgstr "Zaznamenaná nastavení jsou stejná. Rozdíl může být v kódu."
@@ -23925,6 +24269,12 @@ msgstr "Tato pozvánka už byla přijata."
 msgid "This invitation link is invalid or has expired."
 msgstr "Tento odkaz s pozvánkou je neplatný nebo vypršel."
 
+msgid "This is over your limit for one run."
+msgstr "To překračuje váš limit na jeden běh."
+
+msgid "This is over your limit for the month."
+msgstr "To překračuje váš měsíční limit."
+
 msgid "This is taking longer than expected."
 msgstr "Trvá to déle, než se čekalo."
 
@@ -24177,6 +24527,12 @@ msgstr "Tento uživatel provozuje host service pro toto zařízení a nelze ho o
 msgid "This user runs the host service for this device and must remain an owner."
 msgstr "Tento uživatel provozuje host service pro toto zařízení a musí zůstat vlastníkem."
 
+msgid "This version of Anvil cannot train there. A machine that you can reach with SSH works under Other machines."
+msgstr "Tato verze Anvil tam trénovat neumí. Počítač dostupný přes SSH funguje v části Ostatní počítače."
+
+msgid "This version of Anvil trains on this machine only."
+msgstr "Tato verze Anvil trénuje jen na tomto počítači."
+
 msgid "This view hit an error"
 msgstr "V tomto zobrazení došlo k chybě"
 
@@ -24299,6 +24655,9 @@ msgstr "Čas"
 msgctxt "how long a run took"
 msgid "Time"
 msgstr "Doba"
+
+msgid "Time limit"
+msgstr "Časový limit"
 
 msgid "Time shown in the charts"
 msgstr "Čas zobrazený v grafech"
@@ -24551,6 +24910,9 @@ msgstr "Celkové náklady"
 msgid "Total due"
 msgstr "K úhradě"
 
+msgid "Total shown"
+msgstr "Celkem zobrazeno"
+
 msgid "Total spend"
 msgstr "Celková útrata"
 
@@ -24596,6 +24958,9 @@ msgstr "Trénuje"
 msgid "Training {activeName}"
 msgstr "Trénuje se {activeName}"
 
+msgid "Training has cost {spent} of your {limit} limit for {month}"
+msgstr "Trénování stálo {spent} z vašeho limitu {limit} za {month}"
+
 msgid "Training loss"
 msgstr "Trénovací ztráta"
 
@@ -24613,6 +24978,9 @@ msgstr "Kroky trénování"
 
 msgid "Training stops when you quit. You can resume a run later from its last checkpoint."
 msgstr "Po ukončení se trénování zastaví. Běh můžete později obnovit z posledního kontrolního bodu."
+
+msgid "Trains here"
+msgstr "Trénuje zde"
 
 msgid "Transcribing"
 msgstr "Přepisování"
@@ -25071,6 +25439,9 @@ msgstr "Další na řadě"
 msgid "Up to {0}"
 msgstr "Do {0}"
 
+msgid "Up to {cost} for this run"
+msgstr "Až {cost} za tento běh"
+
 msgctxt "members"
 msgid "Up to {count}"
 msgstr "Až {count}"
@@ -25089,6 +25460,9 @@ msgstr "Aktualizovat"
 
 msgid "Update {appName} on this machine to attach files"
 msgstr "Aktualizujte na tomto počítači {appName}, abyste mohli přikládat soubory"
+
+msgid "Update Anvil on this host to train on other machines and providers."
+msgstr "Aktualizujte Anvil na tomto hostiteli, abyste mohli trénovat na jiných počítačích a u poskytovatelů."
 
 msgid "Update available"
 msgstr "Dostupná aktualizace"
@@ -25421,6 +25795,9 @@ msgstr "Použít tento repozitář"
 msgid "Use this when calling the Paradev API."
 msgstr "Použijte při volání Paradev API."
 
+msgid "Use user@host or a Host name from your SSH settings, without spaces or options."
+msgstr "Použijte user@host nebo název Host z nastavení SSH, bez mezer a voleb."
+
 msgid "Use voice transcription and push-to-talk features."
 msgstr "Používat přepis řeči a funkce push-to-talk."
 
@@ -25710,6 +26087,9 @@ msgstr "Čeká se na {account}"
 
 msgid "Waiting for {name}…"
 msgstr "Čeká se na {name}…"
+
+msgid "Waiting for {placeName}"
+msgstr "Čeká na {placeName}"
 
 msgid "Waiting for a free slot…"
 msgstr "Čeká se na volné místo…"
@@ -26095,6 +26475,9 @@ msgstr "Když celkový zůstatek (zahrnuté využití a kredity) klesne pod {thr
 msgid "When the whole balance falls below"
 msgstr "Když celkový zůstatek klesne pod"
 
+msgid "Where"
+msgstr "Kde"
+
 msgid "Where detected-port badges in the sidebar open when clicked."
 msgstr "Kam vedou odznaky rozpoznaných portů v postranním panelu po kliknutí."
 
@@ -26148,6 +26531,9 @@ msgstr "Pluginy, jejichž MCP servery mohou cloudoví agenti v tomto prostředí
 
 msgid "Who can open it"
 msgstr "Kdo to může otevřít"
+
+msgid "Who started it"
+msgstr "Kdo to spustil"
 
 msgid "Who used what, last 2 hours"
 msgstr "Kdo co používal, poslední 2 hodiny"
@@ -26531,6 +26917,10 @@ msgstr "Včera"
 msgid "you"
 msgstr "vy"
 
+msgid "You"
+msgstr "Vy"
+
+msgctxt "who started a run"
 msgid "You"
 msgstr "Vy"
 

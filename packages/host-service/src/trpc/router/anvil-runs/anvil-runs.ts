@@ -3,11 +3,14 @@ import {
 	experimentInputSchema,
 	guidedRunSchema,
 	guidedRunSpec,
+	type RunSpec,
+	runPlaceSchema,
 	runSpecSchema,
 	trainingLimitsSchema,
 } from "@anvil/core";
 import { TRPCError } from "@trpc/server";
 import { z } from "zod";
+import { remotePlace } from "../../../runtime/anvil-places/places";
 import type { AnvilRuns } from "../../../runtime/anvil-runs/anvil-runs";
 import {
 	hubRepoId,
@@ -27,7 +30,7 @@ import { TrainingError } from "../../../runtime/anvil-runs/training-error";
 import type { TerminalAgentStore } from "../../../terminal-agents/store";
 import { machineOnlyProcedure, router } from "../../index";
 
-const localRun = machineOnlyProcedure.use(async ({ ctx, next }) => {
+export const localRun = machineOnlyProcedure.use(async ({ ctx, next }) => {
 	if (
 		!ctx.isLocalCaller ||
 		!ctx.runtime.anvilRuns ||
@@ -79,6 +82,20 @@ function assertTarget(
 			code: "NOT_FOUND",
 			message: "The project or workspace is unavailable on this host.",
 		});
+}
+
+/** A request with a terminal comes from the agent in it. */
+function startedBy({ terminalId }: { terminalId?: string }, freeOnly = false) {
+	return terminalId || freeOnly ? ("agent" as const) : ("user" as const);
+}
+
+/** Agent tools and CLI commands set it, so they can never spend money. */
+const freeOnly = z.boolean().optional();
+
+function withTimeLimit(spec: RunSpec, maxMinutes: number | undefined): RunSpec {
+	return maxMinutes
+		? { ...spec, limits: { ...spec.limits, maxMinutes } }
+		: spec;
 }
 
 export const anvilRunsRouter = router({
@@ -142,16 +159,23 @@ export const anvilRunsRouter = router({
 				projectId: z.string().min(1),
 				workspaceId: z.string().min(1).optional(),
 				spec: runSpecSchema,
+				place: runPlaceSchema.optional(),
 			}),
 		)
-		.mutation(({ ctx, input }) => {
-			const { projectId, workspaceId, spec, ...rest } = input;
+		.mutation(async ({ ctx, input }) => {
+			const { projectId, workspaceId, spec, place, ...rest } = input;
 			assertTarget(ctx.anvilRuns, input);
+			// The host looks up the price that the person will see.
+			const priced = await ctx.anvilRuns.price(spec, { place });
 			const proposal = ctx.anvilRuns.propose(
 				projectId,
 				workspaceId,
-				spec,
-				links(rest, ctx.terminalAgentStore),
+				priced.spec,
+				{
+					...links(rest, ctx.terminalAgentStore),
+					place,
+					usdPerHour: priced.usdPerHour,
+				},
 			);
 			return { ...proposal, anvilProposalId: proposal.id };
 		}),
@@ -167,7 +191,7 @@ export const anvilRunsRouter = router({
 	playground: localRun
 		.input(playgroundInput)
 		.mutation(async ({ ctx, input, signal }) => {
-			if (ctx.anvilRuns.queue().active > 0) {
+			if (ctx.anvilRuns.hasLocalActive()) {
 				throw new TRPCError({
 					code: "CONFLICT",
 					message:
@@ -297,14 +321,17 @@ export const anvilRunsRouter = router({
 				projectId: z.string().min(1),
 				spec: runSpecSchema,
 				workspaceId: z.string().min(1).optional(),
+				place: runPlaceSchema.optional(),
 			}),
 		)
 		.mutation(({ ctx, input }) => {
-			const { id, projectId, workspaceId, spec, ...rest } = input;
+			const { id, projectId, workspaceId, spec, place, ...rest } = input;
 			assertTarget(ctx.anvilRuns, input);
 			return ctx.anvilRuns.launch(projectId, workspaceId, spec, {
 				...links(rest, ctx.terminalAgentStore),
 				id,
+				place,
+				startedBy: startedBy(rest),
 			});
 		}),
 	rerun: localRun
@@ -314,12 +341,16 @@ export const anvilRunsRouter = router({
 				seed: runSpecSchema.shape.seed,
 				name: runSpecSchema.shape.name.optional(),
 				exact: z.boolean().optional(),
+				place: runPlaceSchema.optional(),
+				freeOnly,
 			}),
 		)
 		.mutation(({ ctx, input }) => {
-			const { id, seed, name, exact, ...rest } = input;
+			const { id, seed, name, exact, place, freeOnly, ...rest } = input;
 			return ctx.anvilRuns.rerun(id, {
 				...links(rest, ctx.terminalAgentStore),
+				place,
+				startedBy: startedBy(rest, freeOnly),
 				seed,
 				name,
 				exact,
@@ -332,12 +363,17 @@ export const anvilRunsRouter = router({
 				checkpoint: z.string().min(1).max(255).optional(),
 				name: runSpecSchema.shape.name.optional(),
 				maxMinutes: z.number().int().min(1).optional(),
+				place: runPlaceSchema.optional(),
+				freeOnly,
 			}),
 		)
 		.mutation(({ ctx, input }) => {
-			const { id, checkpoint, name, maxMinutes, ...rest } = input;
+			const { id, checkpoint, name, maxMinutes, place, freeOnly, ...rest } =
+				input;
 			return ctx.anvilRuns.resume(id, {
 				...links(rest, ctx.terminalAgentStore),
+				place,
+				startedBy: startedBy(rest, freeOnly),
 				checkpoint,
 				name,
 				maxMinutes,
@@ -404,33 +440,57 @@ export const anvilRunsRouter = router({
 				projectId: z.string().min(1),
 				workspaceId: z.string().min(1).optional(),
 				run: guidedRunSchema,
+				place: runPlaceSchema.optional(),
+				maxMinutes: z.number().int().min(1).optional(),
 			}),
 		)
 		.mutation(async ({ ctx, input }) => {
-			const { id, projectId, workspaceId, run: _, ...rest } = input;
+			const {
+				id,
+				projectId,
+				workspaceId,
+				run: _,
+				place,
+				maxMinutes,
+				...rest
+			} = input;
 			assertTarget(ctx.anvilRuns, input);
-			const interpreter = ctx.anvilRuns.pythonPath() ?? undefined;
-			if (
-				input.run.recipe === "linear-regression" &&
-				!(await ctx.anvilRuns.compute()).python
-			) {
-				throw new TRPCError({
-					code: "PRECONDITION_FAILED",
-					message: "The built-in recipe requires Python 3.",
-				});
-			}
-			if (input.run.recipe === "lora") {
-				await assertLoraPackages(interpreter);
-				if ((await ctx.anvilRuns.compute()).gpus.length > 0)
-					input.run.gpuCount = 1;
+			let interpreter = ctx.anvilRuns.pythonPath() ?? undefined;
+			const remote = remotePlace(place);
+			if (remote) {
+				// The spec says python3, and each machine runs its own in its place.
+				interpreter = undefined;
+				// launch checks that the machine can do the run.
+				const hasGpu =
+					remote.kind === "provider" ||
+					!!ctx.anvilRuns.places.machines.require(remote.machineId).lastCheck
+						?.gpus.length;
+				if (input.run.recipe === "lora" && hasGpu) input.run.gpuCount = 1;
+			} else {
+				if (
+					input.run.recipe === "linear-regression" &&
+					!(await ctx.anvilRuns.compute()).python
+				) {
+					throw new TRPCError({
+						code: "PRECONDITION_FAILED",
+						message: "The built-in recipe requires Python 3.",
+					});
+				}
+				if (input.run.recipe === "lora") {
+					await assertLoraPackages(interpreter);
+					if ((await ctx.anvilRuns.compute()).gpus.length > 0)
+						input.run.gpuCount = 1;
+				}
 			}
 			return ctx.anvilRuns.launch(
 				projectId,
 				workspaceId,
-				guidedRunSpec(input.run, interpreter),
+				withTimeLimit(guidedRunSpec(input.run, interpreter), maxMinutes),
 				{
 					...links(rest, ctx.terminalAgentStore),
 					id,
+					place,
+					startedBy: startedBy(rest),
 					configuration:
 						input.run.recipe === "linear-regression"
 							? { recipe: input.run.recipe }

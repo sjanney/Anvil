@@ -317,6 +317,10 @@ msgstr "{0, plural, one {Đã lưu trữ # workspace} other {Đã lưu trữ # w
 msgid "{0, plural, one {# workspace} other {# workspaces}}"
 msgstr "{0, plural, one {# workspace} other {# workspace}}"
 
+#. placeholder {0}: lost.length
+msgid "{0, plural, one {Anvil lost contact with # run. It may still be training.} other {Anvil lost contact with # runs. They may still be training.}}"
+msgstr "{0, plural, other {Anvil mất liên lạc với # lượt chạy. Có thể vẫn đang huấn luyện.}}"
+
 #. placeholder {0}: targets.length
 msgid "{0, plural, one {Archived # automation} other {Archived # automations}}"
 msgstr "{0, plural, one {Đã lưu trữ # tự động hóa} other {Đã lưu trữ # tự động hóa}}"
@@ -535,6 +539,7 @@ msgstr "{0} kết thúc bằng {1}"
 msgid "{0} files already exist in {where}. Do you want to replace them?"
 msgstr "{0} tệp đã tồn tại trong {where}. Bạn có muốn thay thế chúng không?"
 
+#. placeholder {0}: formatBytes(check.freeDiskBytes)
 #. placeholder {0}: formatBytes(data.freeDiskBytes)
 #. placeholder {0}: formatBytes(free)
 msgid "{0} free"
@@ -629,7 +634,9 @@ msgstr "{0} trong {1} check đang chạy"
 msgid "{0} of {1} GB"
 msgstr "{0} / {1} GB"
 
+#. placeholder {0}: watts(powerW)
 #. placeholder {0}: watts(processor.powerW)
+#. placeholder {1}: watts(powerLimitW)
 #. placeholder {1}: watts(processor.powerLimitW)
 msgctxt "watts"
 msgid "{0} of {1} W"
@@ -709,6 +716,7 @@ msgstr "Đã cập nhật {0}"
 msgid "{0} vs {1}"
 msgstr "{0} đấu {1}"
 
+#. placeholder {0}: watts(powerW)
 #. placeholder {0}: watts(processor.powerW)
 msgctxt "watts"
 msgid "{0} W"
@@ -1276,6 +1284,10 @@ msgstr "{hostName} đang ngoại tuyến"
 msgid "{hotkeyText} to hide"
 msgstr "{hotkeyText} để ẩn"
 
+msgctxt "price for an hour"
+msgid "{hourly}/h"
+msgstr "{hourly}/giờ"
+
 msgid "{hours, plural, one {Deleted # hour after archiving} other {Deleted # hours after archiving}}"
 msgstr "{hours, plural, one {Bị xóa sau # giờ kể từ khi lưu trữ} other {Bị xóa sau # giờ kể từ khi lưu trữ}}"
 
@@ -1333,6 +1345,9 @@ msgstr "Hạn mức đã dùng của {label}: {summary}. Mở cài đặt mức 
 msgid "{label} used"
 msgstr "Đã dùng {label}"
 
+msgid "{left} is left for new runs."
+msgstr "Còn {left} cho các lượt chạy mới."
+
 msgid "{level} · {gate} · {statusLabel}"
 msgstr "{level} · {gate} · {statusLabel}"
 
@@ -1353,6 +1368,9 @@ msgstr "{lines, plural, =1 {Trích dẫn} other {Trích dẫn · # dòng}}"
 
 msgid "{localHostName} (this device)"
 msgstr "{localHostName} (thiết bị này)"
+
+msgid "{lost, plural, one {Anvil lost contact with # run. It may still be training.} other {Anvil lost contact with # runs. They may still be training.}}"
+msgstr "{lost, plural, other {Anvil mất liên lạc với # lượt chạy. Có thể vẫn đang huấn luyện.}}"
 
 msgid "{machineSize} (not on your plan)"
 msgstr "{machineSize} (không có trong gói của bạn)"
@@ -1423,6 +1441,9 @@ msgstr "{name} hiện không thể nhận tin nhắn."
 msgid "{name} can't take messages. Your text is back in the main chat."
 msgstr "{name} không thể nhận tin nhắn. Văn bản của bạn đã quay lại cuộc trò chuyện chính."
 
+msgid "{name} did not answer"
+msgstr "{name} không phản hồi"
+
 msgid "{name} failed"
 msgstr "{name} đã thất bại"
 
@@ -1457,6 +1478,12 @@ msgstr "{name} đã được cài đặt"
 #. js-lingui-explicit-id
 msgid "serverError.plugins.marketplaceNotAdded"
 msgstr "{name} chưa được thêm"
+
+msgid "{name} is not available yet"
+msgstr "{name} chưa khả dụng"
+
+msgid "{name} is not checked yet"
+msgstr "{name} chưa được kiểm tra"
 
 msgid "{name} is over the {MAX_ATTACHMENT_MB} MB limit"
 msgstr "{name} vượt quá giới hạn {MAX_ATTACHMENT_MB} MB"
@@ -1617,6 +1644,10 @@ msgstr "{price} mỗi người dùng/tháng"
 msgid "{price} per user/month, {gbHours} cloud GB-hours per seat each month"
 msgstr "{price} mỗi người/tháng, {gbHours} GB-giờ đám mây cho mỗi người dùng mỗi tháng"
 
+msgctxt "price for an hour"
+msgid "{price}/h"
+msgstr "{price}/giờ"
+
 msgid "{price}/user/mo"
 msgstr "{price}/người/tháng"
 
@@ -1737,6 +1768,9 @@ msgstr "{skipped, plural, one {# bỏ qua} other {# bỏ qua}}"
 msgid "{spent} of {limit} used"
 msgstr "Đã dùng {spent} trên {limit}"
 
+msgid "{spent} of {month}, and at most {run} for one run"
+msgstr "{spent} trong {month}, và tối đa {run} cho một lượt chạy"
+
 msgid "{starCount} stars and counting"
 msgstr "{starCount} star và còn tăng"
 
@@ -1787,6 +1821,12 @@ msgstr "{totalPortCount, plural, one {# cổng} other {# cổng}} trên {workspa
 
 msgid "{totalWorkspaceCount, plural, one {# workspace} other {# workspaces}}"
 msgstr "{totalWorkspaceCount, plural, one {# workspace} other {# workspace}}"
+
+msgid "{training, plural, one {# run is training on {name}} other {# runs are training on {name}}}"
+msgstr "{training, plural, other {# lượt chạy đang huấn luyện trên {name}}}"
+
+msgid "{training, plural, one {# training} other {# training}}"
+msgstr "{training, plural, other {# đang huấn luyện}}"
 
 msgid "{uncommittedCount, plural, one {# file changed} other {# files changed}}"
 msgstr "{uncommittedCount, plural, one {# tệp thay đổi} other {# tệp thay đổi}}"
@@ -2137,6 +2177,9 @@ msgstr "Hướng dẫn của một automation trên cloud tối đa {max} ký t�
 msgid "serverError.common.cloudWorkspaceCannotCallThis"
 msgstr "Workspace trên cloud không thể gọi {path}. Hãy làm việc này từ một client bạn đã đăng nhập."
 
+msgid "A cost is an estimate until the bill of the provider confirms it."
+msgstr "Chi phí là ước tính cho đến khi hóa đơn của nhà cung cấp xác nhận."
+
 msgid "A delete is already in progress for {workspaceName}."
 msgstr "Đang có một thao tác xóa cho {workspaceName}."
 
@@ -2276,6 +2319,9 @@ msgstr "Giới thiệu"
 #. placeholder {0}: formatElapsed(0, expectedMs)
 msgid "about {0}"
 msgstr "khoảng {0}"
+
+msgid "About {amount}, until the bill confirms it"
+msgstr "Khoảng {amount}, cho đến khi hóa đơn xác nhận"
 
 msgid "About {displayName}"
 msgstr "Giới thiệu về {displayName}"
@@ -2588,6 +2634,9 @@ msgstr "Thêm nhãn"
 msgid "Add listening agent"
 msgstr "Thêm tác nhân lắng nghe"
 
+msgid "Add machine"
+msgstr "Thêm máy"
+
 msgid "Add member"
 msgstr "Thêm thành viên"
 
@@ -2756,6 +2805,9 @@ msgstr "Đang thêm vào hàng đợi…"
 
 msgid "Adding..."
 msgstr "Đang thêm..."
+
+msgid "Address"
+msgstr "Địa chỉ"
 
 msgid "Address Comments with Agent"
 msgstr "Xử lý bình luận bằng agent"
@@ -3240,6 +3292,10 @@ msgstr "Luôn biết agent nào cần bạn, với thông báo dẫn thẳng t�
 msgid "Amount"
 msgstr "Số tiền"
 
+msgctxt "who started a run"
+msgid "An agent"
+msgstr "Một tác nhân"
+
 msgid "An agent completes multi-file changes end to end."
 msgstr "Agent hoàn thành trọn vẹn các thay đổi trên nhiều tệp."
 
@@ -3318,6 +3374,9 @@ msgstr "một Dev khác"
 msgid "another device"
 msgstr "thiết bị khác"
 
+msgid "Another machine"
+msgstr "Một máy khác"
+
 msgid "Another row already uses this name."
 msgstr "Một hàng khác đã dùng tên này."
 
@@ -3343,8 +3402,23 @@ msgstr "Anthropic đã từ chối token này."
 msgid "Anvil also stops a run when its loss explodes or is not a number."
 msgstr "Anvil cũng dừng lượt chạy khi giá trị mất mát tăng vọt hoặc không phải là số."
 
+msgid "Anvil connects with SSH, using your own keys and SSH settings."
+msgstr "Anvil kết nối bằng SSH, dùng khóa và cài đặt SSH của bạn."
+
+msgid "Anvil could not load other machines, so this run trains on this machine."
+msgstr "Anvil không tải được các máy khác, nên lượt chạy này huấn luyện trên máy này."
+
+msgid "Anvil could not reach this machine"
+msgstr "Anvil không kết nối được tới máy này"
+
+msgid "Anvil forgets {name}. Files on that machine stay there."
+msgstr "Anvil sẽ quên {name}. Tệp trên máy đó vẫn ở đó."
+
 msgid "Anvil found no GPU, so runs use the CPU, one at a time."
 msgstr "Anvil không tìm thấy GPU nên các lượt chạy dùng CPU, lần lượt từng lượt."
+
+msgid "Anvil found no GPU. Runs there use the CPU."
+msgstr "Anvil không tìm thấy GPU. Các lượt chạy ở đó dùng CPU."
 
 msgid "Anvil has no saved code for this run. It saves the code of each run in a Git project."
 msgstr "Anvil không có mã đã lưu cho lượt chạy này. Anvil lưu mã của mỗi lượt chạy trong dự án Git."
@@ -3352,8 +3426,23 @@ msgstr "Anvil không có mã đã lưu cho lượt chạy này. Anvil lưu mã c
 msgid "Anvil holds some rows back to measure the validation loss."
 msgstr "Anvil giữ lại một số hàng để đo loss kiểm định."
 
+msgid "Anvil keeps the key in the system keychain and does not show it again."
+msgstr "Anvil giữ khóa trong chuỗi khóa hệ thống và không hiển thị lại."
+
+msgid "Anvil marks the run canceled. The training can still run on that machine."
+msgstr "Anvil đánh dấu lượt chạy là đã hủy. Việc huấn luyện vẫn có thể tiếp tục trên máy đó."
+
 msgid "Anvil reads Hugging Face Trainer logs, and lines such as \"step 10 loss 0.5\". For any other script, write one line for each step:"
 msgstr "Anvil đọc nhật ký Hugging Face Trainer và các dòng như \"step 10 loss 0.5\". Với tập lệnh khác, hãy ghi một dòng cho mỗi bước:"
+
+msgid "Anvil refuses a run that could cost more than these. 0 turns paid runs off."
+msgstr "Anvil từ chối lượt chạy có thể tốn hơn mức này. 0 sẽ tắt lượt chạy trả phí."
+
+msgid "Anvil removes the API key from the system keychain."
+msgstr "Anvil xóa khóa API khỏi chuỗi khóa hệ thống."
+
+msgid "Anvil sends your code and dataset to {placeName}, then brings back the logs, metrics and checkpoints."
+msgstr "Anvil gửi mã và tập dữ liệu của bạn đến {placeName}, rồi mang về nhật ký, số liệu và điểm kiểm tra."
 
 msgid "Anvil stopped this run at its time limit."
 msgstr "Anvil đã dừng lần chạy này khi hết giới hạn thời gian."
@@ -3584,11 +3673,17 @@ msgctxt "job application"
 msgid "Apply"
 msgstr "Ứng tuyển"
 
+msgid "Approve"
+msgstr "Phê duyệt"
+
 msgid "Approve edits"
 msgstr "Duyệt chỉnh sửa"
 
 msgid "Approve for me"
 msgstr "Duyệt giúp tôi"
+
+msgid "Approve, up to {most}"
+msgstr "Phê duyệt, tối đa {most}"
 
 msgid "approved"
 msgstr "đã phê duyệt"
@@ -4836,6 +4931,9 @@ msgstr "Đổi biểu tượng"
 msgid "Change limit"
 msgstr "Thay đổi giới hạn"
 
+msgid "Change limits"
+msgstr "Đổi giới hạn"
+
 msgid "Change location"
 msgstr "Đổi vị trí"
 
@@ -5006,6 +5104,9 @@ msgstr "Cuộc trò chuyện"
 msgid "Chats and tasks need {agents}. You can install it later in Settings → Agents, or when you start your first chat."
 msgstr "Chat và tác vụ cần {agents}. Bạn có thể cài đặt sau trong Cài đặt → Agent, hoặc khi bắt đầu chat đầu tiên."
 
+msgid "Check"
+msgstr "Kiểm tra"
+
 msgid "Check again"
 msgstr "Kiểm tra lại"
 
@@ -5023,6 +5124,9 @@ msgstr "Kiểm tra cập nhật..."
 
 msgid "Check in on your agents from anywhere with our mobile app. Start work on your computer, cloud or remote machine. Comes with native PR, diff, and page viewer."
 msgstr "Theo dõi agent của bạn từ bất cứ đâu với ứng dụng di động của chúng tôi. Bắt đầu công việc trên máy tính, đám mây hoặc máy từ xa. Có sẵn trình xem PR, diff và trang gốc."
+
+msgid "Check it to see its GPUs, memory and disk."
+msgstr "Kiểm tra để xem GPU, bộ nhớ và ổ đĩa của máy."
 
 msgid "Check my setup"
 msgstr "Kiểm tra thiết lập của tôi"
@@ -6048,6 +6152,10 @@ msgstr "Xung đột với {0}"
 msgid "Connect"
 msgstr "Kết nối"
 
+msgctxt "a cloud provider of GPUs"
+msgid "Connect"
+msgstr "Kết nối"
+
 msgid "Connect {account}"
 msgstr "Kết nối {account}"
 
@@ -6110,6 +6218,9 @@ msgstr "Kết nối GitHub…"
 
 msgid "Connect Google"
 msgstr "Kết nối Google"
+
+msgid "Connect it on the Compute page"
+msgstr "Kết nối trên trang Tài nguyên tính toán"
 
 msgid "Connect Linear"
 msgstr "Kết nối Linear"
@@ -6610,11 +6721,26 @@ msgstr "Chi phí"
 msgid "Cost · $ per merged PR"
 msgstr "Chi phí · $ trên mỗi PR đã hợp nhất"
 
+msgid "Cost by day"
+msgstr "Chi phí theo ngày"
+
+msgid "Cost of each day this month"
+msgstr "Chi phí từng ngày trong tháng này"
+
 msgid "Cost per merged PR"
 msgstr "Chi phí mỗi PR được merge"
 
 msgid "Cost to you: $0"
 msgstr "Chi phí của bạn: $0"
+
+msgid "Costs"
+msgstr "Chi phí"
+
+msgid "Could cost {cost}, over your {monthLimit} limit for the month"
+msgstr "Có thể tốn {cost}, vượt giới hạn tháng {monthLimit} của bạn"
+
+msgid "Could cost {cost}, over your {runLimit} limit for a run"
+msgstr "Có thể tốn {cost}, vượt giới hạn {runLimit} cho một lượt chạy"
 
 msgid "Could not add agent"
 msgstr "Không thể thêm tác nhân"
@@ -6666,6 +6792,9 @@ msgstr "Không thể kết nối {plugin}. Vui lòng thử lại."
 
 msgid "Could not copy the link"
 msgstr "Không thể sao chép liên kết"
+
+msgid "Could not copy to the clipboard"
+msgstr "Không sao chép được vào bảng nhớ tạm"
 
 msgid "Could not create cloud workspace"
 msgstr "Không thể tạo workspace trên cloud"
@@ -8519,6 +8648,9 @@ msgstr "Ngắt kết nối"
 msgid "Disconnect {accountLogin}?"
 msgstr "Ngắt kết nối {accountLogin}?"
 
+msgid "Disconnect {name}?"
+msgstr "Ngắt kết nối {name}?"
+
 msgid "Disconnect {title}"
 msgstr "Ngắt kết nối {title}"
 
@@ -9254,6 +9386,9 @@ msgstr "esc để đóng"
 msgid "esc to exit"
 msgstr "esc để thoát"
 
+msgid "estimate"
+msgstr "ước tính"
+
 msgid "estimated cost"
 msgstr "chi phí ước tính"
 
@@ -9284,6 +9419,9 @@ msgstr "Mỗi tác tử chạy trong worktree và nhánh Git riêng, giữ các 
 
 msgid "Every axis is carrying its weight for the next tier. Hold it and the tier follows."
 msgstr "Mọi trục đều đang góp sức cho hạng tiếp theo. Giữ được như vậy thì hạng sẽ tới."
+
+msgid "Every charge"
+msgstr "Mọi khoản phí"
 
 msgid "Every day at <0>9:00 AM</0>"
 msgstr "Mỗi ngày lúc <0>9:00 sáng</0>"
@@ -10282,8 +10420,8 @@ msgstr "Tinh chỉnh mô hình nhỏ bằng LoRA"
 msgid "Fine-tune an adapter (LoRA)"
 msgstr "Tinh chỉnh adapter (LoRA)"
 
-msgid "Fine-tune an open model on your data, or run your own training script on this machine."
-msgstr "Tinh chỉnh một mô hình mở trên dữ liệu của bạn, hoặc chạy tập lệnh huấn luyện của riêng bạn trên máy này."
+msgid "Fine-tune an open model on your data, or run your own training script."
+msgstr "Tinh chỉnh một mô hình mở trên dữ liệu của bạn, hoặc chạy tập lệnh huấn luyện của riêng bạn."
 
 msgid "Fine-tune with LoRA"
 msgstr "Tinh chỉnh bằng LoRA"
@@ -10476,6 +10614,9 @@ msgstr "Với dự án, hãy mở trình nhập để liên kết."
 msgid "For a run that prints nothing and saves no new metrics."
 msgstr "Dành cho lượt chạy không in ra gì và không lưu chỉ số mới."
 
+msgid "For all providers together."
+msgstr "Cho tất cả nhà cung cấp cộng lại."
+
 msgid "For bug reports and feature requests, the fastest path is a GitHub issue at <0>{githubHandle}</0>. Our community lives on <1>Discord</1>, and we post updates on <2>X ({xHandle})</2> and <3>LinkedIn</3>."
 msgstr "Với báo lỗi và đề xuất tính năng, cách nhanh nhất là mở issue trên GitHub tại <0>{githubHandle}</0>. Cộng đồng của chúng tôi ở <1>Discord</1>, và chúng tôi đăng cập nhật trên <2>X ({xHandle})</2> và <3>LinkedIn</3>."
 
@@ -10621,8 +10762,19 @@ msgstr "Kỹ sư sáng lập"
 msgid "Free"
 msgstr "Free"
 
+msgctxt "a GPU that can be rented"
+msgid "Free"
+msgstr "Trống"
+
+msgctxt "it costs nothing"
+msgid "Free"
+msgstr "Miễn phí"
+
 msgid "Free credits"
 msgstr "Tín dụng miễn phí"
+
+msgid "Free disk"
+msgstr "Ổ đĩa trống"
 
 msgid "Free disk space to keep (GiB)"
 msgstr "Dung lượng đĩa cần giữ trống (GiB)"
@@ -11032,6 +11184,12 @@ msgstr "GPU {0}"
 msgctxt "how many GPUs a training run uses"
 msgid "GPU × {0}"
 msgstr "GPU × {0}"
+
+msgid "GPUs and prices"
+msgstr "GPU và giá"
+
+msgid "GPUs at the last check"
+msgstr "GPU ở lần kiểm tra cuối"
 
 msgid "Grant the OS permissions Paradev needs."
 msgstr "Cấp các quyền hệ điều hành mà Paradev cần."
@@ -11539,6 +11697,12 @@ msgstr "Nếu không tìm thấy `paradev`, hãy chạy cùng lệnh đó bằng
 
 msgid "If ChatGPT says device code sign-in is off, turn it on in ChatGPT settings and start again."
 msgstr "Nếu ChatGPT báo đăng nhập bằng mã thiết bị đang tắt, hãy bật trong cài đặt ChatGPT rồi bắt đầu lại."
+
+msgid "If every paid run that waits or trains now uses its full time limit, that rises to {atMost}."
+msgstr "Nếu mọi lượt chạy trả phí đang chờ hoặc đang huấn luyện dùng hết giới hạn thời gian, con số sẽ lên đến {atMost}."
+
+msgid "If this computer never connected to it, first run <0>ssh {shownTarget}</0> once in a terminal and accept its host key."
+msgstr "Nếu máy tính này chưa từng kết nối tới đó, trước hết hãy chạy <0>ssh {shownTarget}</0> một lần trong terminal và chấp nhận khóa máy chủ."
 
 msgid "If you choose to move, save your branches and export the data you want to keep. Exports do not import Conductor chats into {companyName}."
 msgstr "Nếu quyết định chuyển, hãy lưu các nhánh và xuất dữ liệu bạn muốn giữ. Tệp xuất không nhập các cuộc trò chuyện Conductor vào {companyName}."
@@ -12512,6 +12676,9 @@ msgstr "Agent hoạt động gần nhất {0}"
 msgid "Last agent message"
 msgstr "Tin nhắn agent gần nhất"
 
+msgid "Last check"
+msgstr "Lần kiểm tra cuối"
+
 msgid "Last day of each month"
 msgstr "Ngày cuối mỗi tháng"
 
@@ -12689,6 +12856,9 @@ msgstr "Đã rời tổ chức"
 
 msgid "Left team"
 msgstr "Đã rời nhóm"
+
+msgid "Left this month"
+msgstr "Còn lại tháng này"
 
 msgid "Less"
 msgstr "Ít"
@@ -13292,6 +13462,12 @@ msgstr "Tooltip chỉ hiện phím tắt khi di chuột lâu; kiểu chip của 
 msgid "Long-running commands, such as a dev server. Each workspace opens the default one when it starts."
 msgstr "Các lệnh chạy lâu dài, như dev server. Mỗi workspace mở terminal mặc định khi khởi động."
 
+msgid "Longest allowed"
+msgstr "Dài nhất được phép"
+
+msgid "Longest allowed ({longest})"
+msgstr "Dài nhất được phép ({longest})"
+
 msgid "Longest run (hours)"
 msgstr "Lượt chạy dài nhất (giờ)"
 
@@ -13319,6 +13495,21 @@ msgstr "Trông ổn"
 msgctxt "quick reply button"
 msgid "Looks good"
 msgstr "Trông ổn"
+
+msgid "Lost contact {lostSince}. {lostName} may still be training."
+msgstr "Mất liên lạc {lostSince}. {lostName} có thể vẫn đang huấn luyện."
+
+msgid "Lost contact since {time}, it may still be training."
+msgstr "Mất liên lạc từ {time}, có thể vẫn đang huấn luyện."
+
+msgid "Lost contact with {name}"
+msgstr "Mất liên lạc với {name}"
+
+msgid "Lost contact with {placeName} since {time}, it may still be training."
+msgstr "Mất liên lạc với {placeName} từ {time}, có thể vẫn đang huấn luyện."
+
+msgid "Lost contact, it may still be training."
+msgstr "Mất liên lạc, có thể vẫn đang huấn luyện."
 
 msgid "Low"
 msgstr "Thấp"
@@ -13945,11 +14136,20 @@ msgstr "phần lớn lập trình viên"
 msgid "Most examples to use"
 msgstr "Số ví dụ tối đa"
 
+msgid "Most it can cost"
+msgstr "Chi phí tối đa"
+
 msgid "Most of software history"
 msgstr "Gần như suốt lịch sử phần mềm"
 
 msgid "Most runs"
 msgstr "Số lượt chạy tối đa"
+
+msgid "Most to spend in a month (USD)"
+msgstr "Chi tối đa trong một tháng (USD)"
+
+msgid "Most to spend on one run (USD)"
+msgstr "Chi tối đa cho một lượt chạy (USD)"
 
 msgid "Most training time (hours)"
 msgstr "Thời gian huấn luyện tối đa (giờ)"
@@ -14217,6 +14417,10 @@ msgstr "Mạng"
 msgid "Network Changed"
 msgstr "Mạng đã thay đổi"
 
+msgid "Never"
+msgstr "Chưa bao giờ"
+
+msgctxt "a check of a machine"
 msgid "Never"
 msgstr "Chưa bao giờ"
 
@@ -14537,6 +14741,9 @@ msgstr "Chưa có agent nào"
 msgid "No agents yet."
 msgstr "Chưa có agent nào."
 
+msgid "No answer"
+msgstr "Không phản hồi"
+
 msgid "No API keys yet."
 msgstr "Chưa có khóa API nào."
 
@@ -14585,6 +14792,9 @@ msgstr "Chưa có thay đổi nào trên nhánh này."
 
 msgid "No changes to display."
 msgstr "Không có thay đổi nào để hiển thị."
+
+msgid "No charges this month."
+msgstr "Tháng này không có khoản phí nào."
 
 msgid "No chats found"
 msgstr "Không tìm thấy cuộc trò chuyện"
@@ -14733,6 +14943,9 @@ msgstr "Không tìm thấy font nào."
 
 msgid "No git remote detected"
 msgstr "Không phát hiện remote git nào"
+
+msgid "No GPU is offered now."
+msgstr "Hiện không có GPU nào được cung cấp."
 
 msgid "No group"
 msgstr "Không có nhóm"
@@ -14965,6 +15178,12 @@ msgstr "Nhánh này chưa có PR"
 
 msgid "No prefix"
 msgstr "Không có tiền tố"
+
+msgid "No price"
+msgstr "Không có giá"
+
+msgid "No price, so Anvil cannot limit the cost"
+msgstr "Không có giá, nên Anvil không thể giới hạn chi phí"
 
 msgid "No priority"
 msgstr "Không ưu tiên"
@@ -15243,6 +15462,9 @@ msgstr "không có"
 msgid "None"
 msgstr "Không có"
 
+msgid "None is free now"
+msgstr "Hiện không có GPU trống"
+
 msgid "None of these runs wrote metrics.json yet."
 msgstr "Chưa có lượt chạy nào trong số này ghi metrics.json."
 
@@ -15273,11 +15495,17 @@ msgstr "Chưa xác thực. Hãy cung cấp bearer JWT, x-api-key hoặc session.
 msgid "Not available on this server"
 msgstr "Không khả dụng trên máy chủ này"
 
+msgid "Not available yet"
+msgstr "Chưa khả dụng"
+
 msgid "Not better than the best earlier run"
 msgstr "Không tốt hơn lượt chạy tốt nhất trước đó"
 
 msgid "Not bound · configure in Settings → Links"
 msgstr "Chưa gán · cấu hình trong Cài đặt → Liên kết"
+
+msgid "Not checked yet"
+msgstr "Chưa kiểm tra"
 
 msgid "Not configured"
 msgstr "Chưa cấu hình"
@@ -15347,6 +15575,9 @@ msgstr "Không có trong phiên bản này"
 
 msgid "Not passed to workspaces"
 msgstr "Không được truyền vào workspace"
+
+msgid "Not reachable at the last check"
+msgstr "Không kết nối được ở lần kiểm tra cuối"
 
 msgid "Not receiving events yet: Microsoft Graph refused the notification subscriptions. Check the app's admin consent and protected API approval, then reconnect."
 msgstr "Chưa nhận được sự kiện: Microsoft Graph đã từ chối các đăng ký thông báo. Hãy kiểm tra phần cấp quyền quản trị và phê duyệt API bảo vệ của ứng dụng, rồi kết nối lại."
@@ -15431,6 +15662,9 @@ msgstr "Không có gì cần chạy lại"
 
 msgid "Nothing published in the last 30 days yet. Your rank appears once usage from this machine syncs, publishing as <0>{handle}</0>."
 msgstr "Chưa có gì được công khai trong 30 ngày qua. Thứ hạng của bạn sẽ xuất hiện khi dữ liệu sử dụng từ máy này đồng bộ, công khai dưới tên <0>{handle}</0>."
+
+msgid "Nothing starts until you approve."
+msgstr "Không có gì bắt đầu cho đến khi bạn phê duyệt."
 
 msgid "Nothing to connect: it works on its own."
 msgstr "Không cần kết nối gì: nó tự hoạt động."
@@ -16529,6 +16763,9 @@ msgstr "Environment khác"
 msgid "Other Hosts"
 msgstr "Host khác"
 
+msgid "Other machines"
+msgstr "Máy khác"
+
 msgid "Other people are using this project. Type <0>{projectName}</0> to confirm."
 msgstr "Người khác đang dùng dự án này. Nhập <0>{projectName}</0> để xác nhận."
 
@@ -16710,6 +16947,24 @@ msgstr "Gói trả phí"
 
 msgid "Paid plans are priced per user per month and billed for each active seat on your team. {planPrices}."
 msgstr "Các gói trả phí được tính theo người dùng mỗi tháng và tính phí cho mỗi chỗ ngồi đang hoạt động trong nhóm bạn. {planPrices}."
+
+msgid "Paid run"
+msgstr "Lượt chạy trả phí"
+
+msgid "Paid runs"
+msgstr "Lượt chạy trả phí"
+
+msgid "Paid runs are off now."
+msgstr "Lượt chạy trả phí hiện đang tắt."
+
+msgid "Paid runs are off until both limits are above 0."
+msgstr "Lượt chạy trả phí tắt cho đến khi cả hai giới hạn lớn hơn 0."
+
+msgid "Paid runs are off. {spent} spent in {month}."
+msgstr "Lượt chạy trả phí đang tắt. Đã chi {spent} trong {month}."
+
+msgid "Paid runs are off. Set limits on Compute."
+msgstr "Lượt chạy trả phí đang tắt. Đặt giới hạn trong Tài nguyên tính toán."
 
 msgid "Paid work trial"
 msgstr "Làm thử có trả lương"
@@ -17100,6 +17355,9 @@ msgstr "Người ngoài {organizationName} sẽ mất quyền truy cập và li�
 
 msgid "People with access"
 msgstr "Những người có quyền truy cập"
+
+msgid "Per hour"
+msgstr "Mỗi giờ"
 
 msgid "per merged PR"
 msgstr "mỗi PR được merge"
@@ -17678,6 +17936,9 @@ msgstr "Pro và Enterprise. Trigger Microsoft Teams cần Enterprise. Nếu bạ
 msgid "Pro Features"
 msgstr "Tính năng Pro"
 
+msgid "Problem"
+msgstr "Sự cố"
+
 msgid "Process"
 msgstr "Tiến trình"
 
@@ -17986,6 +18247,9 @@ msgstr "Python 3"
 
 msgid "Python executable"
 msgstr "Tệp thực thi Python"
+
+msgid "Python on that machine"
+msgstr "Python trên máy đó"
 
 msgid "Query events and feature flags"
 msgstr "Truy vấn event và feature flag"
@@ -18364,6 +18628,9 @@ msgctxt "cloud workspace status"
 msgid "Ready"
 msgstr "Sẵn sàng"
 
+msgid "Ready at the last check"
+msgstr "Sẵn sàng ở lần kiểm tra cuối"
+
 msgid "Ready for a run"
 msgstr "Sẵn sàng cho một lượt chạy"
 
@@ -18383,6 +18650,9 @@ msgstr "Sẵn sàng review"
 #. placeholder {0}: error.message
 msgid "Ready for review failed: {0}"
 msgstr "Đánh dấu sẵn sàng để review thất bại: {0}"
+
+msgid "Ready for runs"
+msgstr "Sẵn sàng cho lượt chạy"
 
 msgid "Ready in"
 msgstr "Sẵn sàng trong"
@@ -18756,6 +19026,9 @@ msgstr "Bạn có thể gỡ bất cứ lúc nào trong Plugin."
 msgid "Remove link"
 msgstr "Xóa liên kết"
 
+msgid "Remove machine"
+msgstr "Gỡ máy"
+
 msgid "Remove member"
 msgstr "Gỡ thành viên"
 
@@ -18813,6 +19086,9 @@ msgstr "gỡ agent"
 msgid "remove the PR link"
 msgstr "gỡ liên kết PR"
 
+msgid "Remove this machine?"
+msgstr "Gỡ máy này?"
+
 msgid "Remove trigger"
 msgstr "Xóa trình kích hoạt"
 
@@ -18841,6 +19117,9 @@ msgstr "Đã gỡ khỏi hàng đợi merge"
 msgctxt "Paradev tool"
 msgid "Removed page storage"
 msgstr "Đã xóa khỏi bộ nhớ trang"
+
+msgid "Removed project"
+msgstr "Dự án đã gỡ"
 
 msgctxt "Paradev tool"
 msgid "Removed workspace share"
@@ -18937,6 +19216,9 @@ msgstr "Hiển thị một phím tắt đã đăng ký bên trong mục dropdown
 #. placeholder {0}: unbrokenDate(periodEnd)
 msgid "Renews on {0}"
 msgstr "Gia hạn vào {0}"
+
+msgid "Rent a GPU for one run, and pay {name} for its time."
+msgstr "Thuê một GPU cho một lượt chạy và trả tiền thời gian cho {name}."
 
 msgid "Reopen"
 msgstr "Mở lại"
@@ -19891,11 +20173,20 @@ msgstr "Chạy dưới dạng script bash trong mỗi workspace cloud mới trư
 msgid "Runs as a bash script when the environment builds. New workspaces start from the result."
 msgstr "Chạy dưới dạng script bash khi build môi trường. Workspace mới bắt đầu từ kết quả đó."
 
+msgid "Runs cannot train on {name}"
+msgstr "Không thể huấn luyện trên {name}"
+
+msgid "Runs cannot train on this machine"
+msgstr "Không thể huấn luyện trên máy này"
+
 msgid "Runs inside the Paradev app on that device, so updating it means updating the app there."
 msgstr "Chạy bên trong ứng dụng Paradev trên thiết bị đó, nên cập nhật nó nghĩa là cập nhật ứng dụng ở đó."
 
 msgid "Runs land in a workspace. Review the diff, merge what's good."
 msgstr "Kết quả chạy nằm trong một workspace. Xem diff, merge những gì tốt."
+
+msgid "Runs on"
+msgstr "Chạy trên"
 
 msgid "Runs that found no host online"
 msgstr "Các lượt chạy không tìm được host trực tuyến"
@@ -20434,6 +20725,9 @@ msgstr "Xem các kiểm tra CI và thread review ngay cạnh diff, rồi gửi n
 
 msgid "See Conductor for current plans and account access"
 msgstr "Xem Conductor để biết các gói và quyền truy cập tài khoản hiện tại"
+
+msgid "See costs"
+msgstr "Xem chi phí"
 
 msgid "See how {companyName}'s GitHub stars have grown over time."
 msgstr "Xem số sao GitHub của {companyName} đã tăng trưởng theo thời gian như thế nào."
@@ -21032,6 +21326,9 @@ msgstr "Tỷ lệ lập trình viên"
 
 msgid "Share of listed models"
 msgstr "Tỷ lệ của các mô hình được liệt kê"
+
+msgid "Share of the monthly limit that is spent"
+msgstr "Phần đã chi của giới hạn tháng"
 
 msgid "Share of tokens"
 msgstr "Tỷ lệ token"
@@ -21845,6 +22142,9 @@ msgstr "Chi tiêu"
 msgid "Spend 5 days in San Francisco building with us as part of the team."
 msgstr "Dành 5 ngày tại San Francisco cùng chúng tôi xây dựng sản phẩm, với tư cách thành viên của nhóm."
 
+msgid "Spending this month, all providers"
+msgstr "Chi tiêu tháng này, mọi nhà cung cấp"
+
 msgid "Split"
 msgstr "Chia đôi"
 
@@ -21874,6 +22174,9 @@ msgstr "Khung chia"
 
 msgid "Split Right"
 msgstr "Chia sang phải"
+
+msgid "Split the cost by"
+msgstr "Chia chi phí theo"
 
 msgid "Split the current pane along its longer side"
 msgstr "Chia khung hiện tại theo cạnh dài hơn"
@@ -21921,6 +22224,9 @@ msgid "SS"
 msgstr "SS"
 
 msgid "SSH destination"
+msgstr "Đích SSH"
+
+msgid "SSH target"
 msgstr "Đích SSH"
 
 msgid "SSO (SAML / OIDC)"
@@ -22037,6 +22343,9 @@ msgstr "Bắt đầu trò chuyện mới"
 msgid "Start a new workspace from {branch}"
 msgstr "Bắt đầu workspace mới từ {branch}"
 
+msgid "Start a paid run?"
+msgstr "Bắt đầu một lượt chạy trả phí?"
+
 msgid "Start a session"
 msgstr "Bắt đầu một phiên"
 
@@ -22118,8 +22427,14 @@ msgstr "Bắt đầu workspace ngay từ issue Linear hoặc GitHub trong chế 
 msgid "Start your first cloud workspace."
 msgstr "Khởi tạo không gian làm việc đám mây đầu tiên của bạn."
 
+msgid "Start, up to {cost}"
+msgstr "Bắt đầu, tối đa {cost}"
+
 msgid "Started"
 msgstr "Bắt đầu"
+
+msgid "Started by"
+msgstr "Người khởi chạy"
 
 msgctxt "Paradev tool"
 msgid "Started chat session"
@@ -22311,6 +22626,12 @@ msgstr "Hãy dừng tác tử trước khi chỉnh sửa tin nhắn"
 
 msgid "Stop this team?"
 msgstr "Dừng nhóm này?"
+
+msgid "Stop waiting"
+msgstr "Ngừng chờ"
+
+msgid "Stop waiting for this machine?"
+msgstr "Ngừng chờ máy này?"
 
 msgid "Stop watching"
 msgstr "Ngừng theo dõi"
@@ -22667,6 +22988,10 @@ msgstr "Đồng bộ dưới tên @{syncsAs}"
 msgid "System"
 msgstr "Hệ thống"
 
+msgctxt "operating system"
+msgid "System"
+msgstr "Hệ thống"
+
 msgid "System design"
 msgstr "Thiết kế hệ thống"
 
@@ -22737,6 +23062,10 @@ msgstr "Chụp ảnh màn hình"
 
 msgid "Taken"
 msgstr "Đã dùng"
+
+msgctxt "a GPU that can be rented"
+msgid "Taken"
+msgstr "Đang dùng"
 
 msgid "Takes effect in new agent sessions."
 msgstr "Có hiệu lực ở các phiên agent mới."
@@ -23115,6 +23444,9 @@ msgstr "Agent dùng skill và công cụ của nó. Issue xuất hiện trong Li
 msgid "The agent watching the page reads each comment. It updates the page and replies in the thread."
 msgstr "Agent theo dõi trang sẽ đọc từng bình luận. Agent cập nhật trang và trả lời trong luồng."
 
+msgid "The API key is in the system keychain."
+msgstr "Khóa API nằm trong chuỗi khóa hệ thống."
+
 msgid "The app is on {appVersion} but attached to a host service started by something else, likely an older CLI or another Paradev build. Restarting replaces it with this app's copy."
 msgstr "Ứng dụng đang ở {appVersion} nhưng kết nối với dịch vụ máy chủ do thứ khác khởi động, có thể là CLI cũ hoặc bản dựng Paradev khác. Khởi động lại sẽ thay thế nó bằng bản của ứng dụng này."
 
@@ -23389,11 +23721,17 @@ msgstr "Dịch vụ host cục bộ vừa khởi động. Đang kết nối lạ
 msgid "The majority of merged agent PRs need review only, with zero human edits."
 msgstr "Phần lớn PR của agent được merge chỉ cần review, không có chỉnh sửa của con người."
 
+msgid "The metrics and output end there until it answers."
+msgstr "Số liệu và đầu ra dừng ở đó cho đến khi máy phản hồi."
+
 msgid "The model declined to continue"
 msgstr "Mô hình đã từ chối tiếp tục"
 
 msgid "The model gave an empty answer."
 msgstr "Mô hình đưa ra câu trả lời trống."
+
+msgid "The most it can cost includes {setup} minutes of setup, to start the machine and to copy the results back."
+msgstr "Chi phí tối đa gồm {setup} phút chuẩn bị, để khởi động máy và chép kết quả về."
 
 msgid "The move service couldn't be reached."
 msgstr "Không thể kết nối với dịch vụ chuyển."
@@ -23489,6 +23827,9 @@ msgstr "Thay đổi plugin chưa hoàn tất trong {seconds} giây."
 msgid "The pool resets every month."
 msgstr "Nhóm dung lượng được đặt lại mỗi tháng."
 
+msgid "The price for an hour times the time limit of the run."
+msgstr "Giá mỗi giờ nhân với giới hạn thời gian của lượt chạy."
+
 msgid "The primary repository must be one of the environment's repositories"
 msgstr "Kho lưu trữ chính phải là một trong các kho lưu trữ của môi trường"
 
@@ -23498,6 +23839,9 @@ msgstr "Checkout của dự án như hiện có: tệp và nhánh được dùng
 #. placeholder {0}: params?.status
 msgid "The provider answered {0}."
 msgstr "Nhà cung cấp trả về {0}."
+
+msgid "The Python that has your training packages there."
+msgstr "Python có các gói huấn luyện của bạn trên máy đó."
 
 msgid "The recorded settings are the same. The difference may be in the code."
 msgstr "Các cài đặt đã ghi giống nhau. Khác biệt có thể nằm ở mã nguồn."
@@ -23925,6 +24269,12 @@ msgstr "Lời mời này đã được chấp nhận."
 msgid "This invitation link is invalid or has expired."
 msgstr "Liên kết mời này không hợp lệ hoặc đã hết hạn."
 
+msgid "This is over your limit for one run."
+msgstr "Mức này vượt giới hạn của bạn cho một lượt chạy."
+
+msgid "This is over your limit for the month."
+msgstr "Mức này vượt giới hạn tháng của bạn."
+
 msgid "This is taking longer than expected."
 msgstr "Việc này mất nhiều thời gian hơn dự kiến."
 
@@ -24177,6 +24527,12 @@ msgstr "Người dùng này đang chạy dịch vụ host cho thiết bị này 
 msgid "This user runs the host service for this device and must remain an owner."
 msgstr "Người dùng này đang chạy dịch vụ host cho thiết bị này nên phải giữ vai trò chủ sở hữu."
 
+msgid "This version of Anvil cannot train there. A machine that you can reach with SSH works under Other machines."
+msgstr "Phiên bản Anvil này không thể huấn luyện ở đó. Máy bạn kết nối được bằng SSH hoạt động trong mục Máy khác."
+
+msgid "This version of Anvil trains on this machine only."
+msgstr "Phiên bản Anvil này chỉ huấn luyện trên máy này."
+
 msgid "This view hit an error"
 msgstr "Khung hiển thị này gặp lỗi"
 
@@ -24299,6 +24655,9 @@ msgstr "Thời gian"
 msgctxt "how long a run took"
 msgid "Time"
 msgstr "Thời lượng"
+
+msgid "Time limit"
+msgstr "Giới hạn thời gian"
 
 msgid "Time shown in the charts"
 msgstr "Khoảng thời gian trong biểu đồ"
@@ -24551,6 +24910,9 @@ msgstr "Tổng chi phí"
 msgid "Total due"
 msgstr "Tổng thanh toán"
 
+msgid "Total shown"
+msgstr "Tổng đang hiển thị"
+
 msgid "Total spend"
 msgstr "Tổng chi tiêu"
 
@@ -24596,6 +24958,9 @@ msgstr "Đang huấn luyện"
 msgid "Training {activeName}"
 msgstr "Đang huấn luyện {activeName}"
 
+msgid "Training has cost {spent} of your {limit} limit for {month}"
+msgstr "Huấn luyện đã tốn {spent} trong giới hạn {limit} của bạn cho {month}"
+
 msgid "Training loss"
 msgstr "Loss huấn luyện"
 
@@ -24613,6 +24978,9 @@ msgstr "Số bước huấn luyện"
 
 msgid "Training stops when you quit. You can resume a run later from its last checkpoint."
 msgstr "Việc huấn luyện sẽ dừng khi bạn thoát. Bạn có thể tiếp tục lượt chạy sau từ điểm kiểm tra gần nhất."
+
+msgid "Trains here"
+msgstr "Huấn luyện tại đây"
 
 msgid "Transcribing"
 msgstr "Đang chuyển thành văn bản"
@@ -25071,6 +25439,9 @@ msgstr "Sắp tới"
 msgid "Up to {0}"
 msgstr "Tối đa {0}"
 
+msgid "Up to {cost} for this run"
+msgstr "Tối đa {cost} cho lượt chạy này"
+
 msgctxt "members"
 msgid "Up to {count}"
 msgstr "Tối đa {count}"
@@ -25089,6 +25460,9 @@ msgstr "Cập nhật"
 
 msgid "Update {appName} on this machine to attach files"
 msgstr "Hãy cập nhật {appName} trên máy này để đính kèm tệp"
+
+msgid "Update Anvil on this host to train on other machines and providers."
+msgstr "Cập nhật Anvil trên máy chủ này để huấn luyện trên máy và nhà cung cấp khác."
 
 msgid "Update available"
 msgstr "Có bản cập nhật"
@@ -25421,6 +25795,9 @@ msgstr "Dùng repo này"
 msgid "Use this when calling the Paradev API."
 msgstr "Dùng ID này khi gọi API của Paradev."
 
+msgid "Use user@host or a Host name from your SSH settings, without spaces or options."
+msgstr "Dùng user@host hoặc tên Host trong cài đặt SSH của bạn, không có dấu cách hay tùy chọn."
+
 msgid "Use voice transcription and push-to-talk features."
 msgstr "Dùng tính năng chuyển giọng nói thành văn bản và nhấn để nói."
 
@@ -25710,6 +26087,9 @@ msgstr "Đang chờ {account}"
 
 msgid "Waiting for {name}…"
 msgstr "Đang chờ {name}…"
+
+msgid "Waiting for {placeName}"
+msgstr "Đang chờ {placeName}"
 
 msgid "Waiting for a free slot…"
 msgstr "Đang chờ chỗ trống…"
@@ -26095,6 +26475,9 @@ msgstr "Khi tổng số dư (hạn mức và tín dụng) xuống dưới {thres
 msgid "When the whole balance falls below"
 msgstr "Khi tổng số dư xuống dưới"
 
+msgid "Where"
+msgstr "Ở đâu"
+
 msgid "Where detected-port badges in the sidebar open when clicked."
 msgstr "Nơi mở khi nhấp vào huy hiệu cổng phát hiện được ở thanh bên."
 
@@ -26148,6 +26531,9 @@ msgstr "Các plugin có server MCP mà agent cloud được dùng trong environm
 
 msgid "Who can open it"
 msgstr "Ai có thể mở"
+
+msgid "Who started it"
+msgstr "Ai khởi chạy"
 
 msgid "Who used what, last 2 hours"
 msgstr "Ai đã dùng gì, 2 giờ qua"
@@ -26531,6 +26917,10 @@ msgstr "Hôm qua"
 msgid "you"
 msgstr "bạn"
 
+msgid "You"
+msgstr "Bạn"
+
+msgctxt "who started a run"
 msgid "You"
 msgstr "Bạn"
 

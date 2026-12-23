@@ -21,6 +21,7 @@ import { metricFormat, metricLabel } from "../../../utils/runMetrics";
 import { ComparisonSummary } from "./components/ComparisonSummary";
 
 export interface RunComparisonViewProps {
+	placeNameOf?: (run: RunRecord) => string | null;
 	runs: RunRecord[];
 	projectNames: ReadonlyMap<string, string>;
 	now: number;
@@ -87,6 +88,7 @@ export function RunComparisonView({
 	onOpenRun,
 	onAskAgent,
 	agentToggle,
+	placeNameOf,
 }: RunComparisonViewProps) {
 	const { t } = useLingui();
 	const gpuLabel = useGpuLabel();
@@ -150,7 +152,7 @@ export function RunComparisonView({
 		{
 			key: "gpus",
 			label: <Trans>Compute</Trans>,
-			value: gpuLabel,
+			value: (run) => placeNameOf?.(run) ?? gpuLabel(run),
 		},
 	];
 	const outcomes: typeof settings = [

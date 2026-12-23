@@ -3,6 +3,8 @@ import { CLIError, number, string } from "@superset/cli-framework";
 import { command } from "../../../lib/command";
 import {
 	localRunClient,
+	machineOption,
+	machinePlace,
 	runLinkOptions,
 	runLinks,
 	runOptions,
@@ -16,6 +18,7 @@ export default command({
 	options: {
 		...runOptions,
 		...runLinkOptions,
+		...machineOption,
 		project: string().desc("Project name, path, or ID on this host"),
 		model: string().required().desc("Hugging Face model ID"),
 		dataset: string()
@@ -36,7 +39,8 @@ export default command({
 	skipMiddleware: true,
 	sandbox: false,
 	run: async ({ options }) => {
-		const { ssh, dataDir, project, experiment, hypothesis, ...input } = options;
+		const { ssh, dataDir, project, experiment, hypothesis, machine, ...input } =
+			options;
 		if (ssh) {
 			const { learningRate, ...rest } = input;
 			return runOverSsh(
@@ -49,6 +53,7 @@ export default command({
 						project,
 						experiment,
 						hypothesis,
+						machine,
 					}),
 				],
 				dataDir,
@@ -69,6 +74,7 @@ export default command({
 		const data = await client.anvilRuns.launchGuided.mutate({
 			...(await resolveRunTarget(client, project)),
 			run: run.data,
+			place: machinePlace(machine),
 			...runLinks({ experiment, hypothesis }),
 		});
 		return { data, message: data ? `${data.id} (${data.status})` : undefined };

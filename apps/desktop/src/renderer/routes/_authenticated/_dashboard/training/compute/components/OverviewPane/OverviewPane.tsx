@@ -4,6 +4,7 @@ import { cn } from "@superset/ui/utils";
 import type { ReactNode } from "react";
 import { DiskLimitButton } from "../../../../components/DiskLimitButton";
 import { useFormatBytes } from "../../../../hooks/useFormatBytes";
+import { isContactLost, isLocalRun } from "../../../../utils/runPlace";
 import type { TrainingRunRow } from "../../../types";
 import { useProcessorName } from "../../hooks/useProcessorName";
 import {
@@ -47,10 +48,12 @@ export function OverviewPane({
 	const formatBytes = useFormatBytes();
 	const { formatList } = useFormat();
 	const nameOf = useProcessorName();
-	const measured = processors.filter(({ historyId }) => historyId !== null);
-	const gpus = processors.filter(({ kind }) => kind === "gpu");
-	const main = gpus.length > 0 ? gpus : processors;
-	const active = runs.filter(isBusy);
+	const local = processors.filter(({ place }) => place.kind === "local");
+	const measured = local.filter(({ historyId }) => historyId !== null);
+	const gpus = local.filter(({ kind }) => kind === "gpu");
+	const main = gpus.length > 0 ? gpus : local;
+	const active = runs.filter((run) => isBusy(run) && isLocalRun(run));
+	const lost = runs.filter(isContactLost);
 	const used = new Set(
 		active.flatMap((run) => processorsOfRun(run, processors)),
 	);
@@ -117,6 +120,15 @@ export function OverviewPane({
 							/>{" "}
 						</>
 					)}
+					{lost.length > 0 && (
+						<>
+							<Plural
+								value={lost.length}
+								one="Anvil lost contact with # run. It may still be training."
+								other="Anvil lost contact with # runs. They may still be training."
+							/>{" "}
+						</>
+					)}
 					{gpus.length > 0 &&
 						free.map((gpu) =>
 							gpu.totalBytes === null || gpu.usedBytes === null ? null : (
@@ -162,7 +174,7 @@ export function OverviewPane({
 				now={now}
 				onOpen={onOpen}
 			/>
-			<WaitingRuns queue={queue} />
+			<WaitingRuns queue={queue} processors={processors} />
 		</ComputePane>
 	);
 }

@@ -1,12 +1,18 @@
 import {
 	experimentInputSchema,
 	loraRunSchema,
+	runPlaceSchema,
 	runSpecSchema,
 	suggestRunName,
 } from "@anvil/core";
 import { McpServer } from "@modelcontextprotocol/sdk/server/mcp.js";
 import { z } from "zod";
-import { callingAgent, type localRunClient, runLinks } from "../local";
+import {
+	callingAgent,
+	type localRunClient,
+	readPlaces,
+	runLinks,
+} from "../local";
 import { resolveRunTarget } from "../target";
 import { structured } from "./structured";
 import { registerTeamTools } from "./team-tools";
@@ -18,7 +24,14 @@ const project = z
 	.describe(
 		"Project name, path, or ID. Omit it to use the current workspace's project.",
 	);
+const [localPlace, sshPlace] = runPlaceSchema.options;
 const launchInput = { spec: runSpecSchema, project };
+const freePlace = z
+	.discriminatedUnion("kind", [localPlace, sshPlace])
+	.optional()
+	.describe(
+		"Where to train: this machine (the default) or one of the user's own machines from places_list. A paid place is not possible here: use run_propose.",
+	);
 const linkInput = {
 	experiment: z
 		.uuid()
@@ -59,17 +72,18 @@ export function createTrainingServer(
 		"run_launch",
 		{
 			description:
-				"Start a training run on this machine. The command runs from the project root without a shell. CPU runs start one at a time, in order. GPU runs start side by side when their GPUs are free. Without gpuCount or gpuIds the run uses the CPU. Returns the run ID. When the run ends, also when it is canceled or interrupted, Anvil sends a message to the agent session that launched it, if it can identify that session. If the user asks to review the run first, use run_propose.",
-			inputSchema: { ...launchInput, ...linkInput },
+				"Start a training run on this machine, or on one of the user's own machines with place. The command runs from the project root without a shell. CPU runs start one at a time, in order. GPU runs start side by side when their GPUs are free. Without gpuCount or gpuIds the run uses the CPU. Returns the run ID. When the run ends, also when it is canceled or interrupted, Anvil sends a message to the agent session that launched it, if it can identify that session. If the user asks to review the run first, use run_propose.",
+			inputSchema: { ...launchInput, place: freePlace, ...linkInput },
 			annotations: starts,
 		},
-		async ({ spec, project, ...links }) => {
+		async ({ spec, project, place, ...links }) => {
 			const client = host();
 			const target = await resolveRunTarget(client, project);
 			return structured({
 				run: await client.anvilRuns.launch.mutate({
 					...target,
 					spec,
+					place,
 					...runLinks(links),
 				}),
 			});
@@ -91,11 +105,12 @@ export function createTrainingServer(
 				examples: loraInput.examples.describe("Most examples to read"),
 				name: loraInput.name.optional(),
 				project,
+				place: freePlace,
 				...linkInput,
 			},
 			annotations: starts,
 		},
-		async ({ project, name, experiment, hypothesis, ...input }) => {
+		async ({ project, name, experiment, hypothesis, place, ...input }) => {
 			const client = host();
 			return structured({
 				run: await client.anvilRuns.launchGuided.mutate({
@@ -105,6 +120,7 @@ export function createTrainingServer(
 						recipe: "lora",
 						name: name ?? suggestRunName(input.model, input.dataset),
 					},
+					place,
 					...runLinks({ experiment, hypothesis }),
 				}),
 			});
@@ -114,7 +130,7 @@ export function createTrainingServer(
 		"run_again",
 		{
 			description:
-				"Run a training run again. Give a new seed to measure how much results vary. Returns the new run and what changed since the original: code, Python packages and data. With exact, the run uses the saved code of the original.",
+				"Run a training run again, in the same place. A run of a paid place needs run_propose. Give a new seed to measure how much results vary. Returns the new run and what changed since the original: code, Python packages and data. With exact, the run uses the saved code of the original.",
 			inputSchema: {
 				...runId,
 				seed: runSpecSchema.shape.seed,
@@ -136,6 +152,7 @@ export function createTrainingServer(
 					seed,
 					name,
 					exact,
+					freeOnly: true,
 					...runLinks(links),
 				}),
 			),
@@ -144,7 +161,7 @@ export function createTrainingServer(
 		"run_resume",
 		{
 			description:
-				"Start a new run that continues from a checkpoint of an ended run. The script must read ANVIL_RESUME_FROM; a script that ignores it starts from zero.",
+				"Start a new run that continues from a checkpoint of an ended run, in the same place. A run of a paid place needs run_propose. The script must read ANVIL_RESUME_FROM; a script that ignores it starts from zero.",
 			inputSchema: {
 				...runId,
 				checkpoint: z
@@ -164,6 +181,7 @@ export function createTrainingServer(
 					checkpoint,
 					name,
 					maxMinutes,
+					freeOnly: true,
 					...runLinks(links),
 				}),
 			}),
@@ -275,17 +293,24 @@ export function createTrainingServer(
 		"run_propose",
 		{
 			description:
-				"Show a training run to the user for approval in Anvil. It starts only after the user approves it. If the user declines it, Anvil sends you a message. Use this when the user asks to review a run before it starts.",
-			inputSchema: { ...launchInput, ...linkInput },
+				"Show a training run to the user for approval in Anvil. It starts only after the user approves it. If the user declines it, Anvil sends you a message. Use this when the user asks to review a run before it starts, and always for a paid place (kind provider): it costs the user money, and only the user can approve it.",
+			inputSchema: {
+				...launchInput,
+				place: runPlaceSchema
+					.optional()
+					.describe("Where to train. See places_list for machines and prices."),
+				...linkInput,
+			},
 			annotations: writes,
 		},
-		async ({ spec, project, ...links }) => {
+		async ({ spec, project, place, ...links }) => {
 			const client = host();
 			const target = await resolveRunTarget(client, project);
 			return structured(
 				await client.anvilRuns.propose.mutate({
 					...target,
 					spec,
+					place,
 					...runLinks(links),
 				}),
 			);
@@ -386,6 +411,16 @@ export function createTrainingServer(
 			structured({
 				datasets: await host().anvilRuns.datasets.query({ query }),
 			}),
+	);
+	server.registerTool(
+		"places_list",
+		{
+			description:
+				"List where runs can train: the user's own machines (free) and the GPUs of paid providers with their price per hour, and the spending limits. Paid places need run_propose.",
+			inputSchema: {},
+			annotations: reads,
+		},
+		async () => structured({ places: await readPlaces(host()) }),
 	);
 	server.registerTool(
 		"compute_status",

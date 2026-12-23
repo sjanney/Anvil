@@ -6,6 +6,7 @@ import type { ReactNode } from "react";
 import { LuCopy, LuDices } from "react-icons/lu";
 import { AnvilDisclosure } from "renderer/routes/_authenticated/_dashboard/components/AnvilDisclosure";
 import { useGpuLabel } from "renderer/routes/_authenticated/_dashboard/hooks/useGpuLabel";
+import type { RunCost } from "../../../../../../utils/runCost";
 import type { RunRecord } from "../../../../../types";
 
 const HASH_LENGTH = 8;
@@ -16,19 +17,24 @@ const KEY_PACKAGES = ["torch", "transformers", "peft", "trl", "mlx-lm"];
 export function RunSetup({
 	run,
 	projectName,
+	placeName,
+	cost,
 	isRelaunching,
 	onRepeatExactly,
 	onNewSeed,
 }: {
 	run: RunRecord;
 	projectName: string | null;
+	placeName: string | null;
+	cost: RunCost | null;
 	isRelaunching: boolean;
 	/** Set when the run ended. */
 	onRepeatExactly?: () => void;
 	onNewSeed?: () => void;
 }) {
 	const gpuLabel = useGpuLabel();
-	const { formatDateTime, formatNumber } = useFormat();
+	const { formatCurrency, formatDateTime, formatNumber } = useFormat();
+	const amount = formatCurrency(cost?.usd ?? 0);
 	const { provenance, configuration, spec } = run;
 	const packages = provenance?.environment?.packages ?? {};
 	const mono = "min-w-0 select-text break-all font-mono text-xs";
@@ -51,7 +57,32 @@ export function RunSetup({
 			label: <Trans>Seed</Trans>,
 			value: spec.seed === undefined ? null : formatNumber(spec.seed),
 		},
-		{ key: "compute", label: <Trans>Compute</Trans>, value: gpuLabel(run) },
+		{
+			key: "compute",
+			label: <Trans>Compute</Trans>,
+			value: placeName ?? gpuLabel(run),
+		},
+		{
+			key: "startedBy",
+			label: <Trans>Started by</Trans>,
+			value:
+				run.startedBy === "agent" ? (
+					<Trans context="who started a run">An agent</Trans>
+				) : run.startedBy === "user" ? (
+					<Trans context="who started a run">You</Trans>
+				) : null,
+		},
+		{
+			key: "cost",
+			label: <Trans>Cost</Trans>,
+			value:
+				cost &&
+				(cost.isEstimate ? (
+					<Trans>About {amount}, until the bill confirms it</Trans>
+				) : (
+					amount
+				)),
+		},
 		{
 			key: "code",
 			label: <Trans>Code</Trans>,

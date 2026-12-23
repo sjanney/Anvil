@@ -11,24 +11,42 @@ import importlib.util, json, sys
 print(json.dumps([name for name in sys.argv[1:] if importlib.util.find_spec(name) is None]))
 `.trim();
 
+/** Where the training packages must be. */
+export interface PythonHost {
+	isApple: boolean;
+	/** The output of `python -c script ...names`. */
+	run(script: string, names: string[]): Promise<string>;
+}
+
+function thisComputer(interpreter: string): PythonHost {
+	return {
+		isApple: platform() === "darwin" && arch() === "arm64",
+		run: (script, names) =>
+			promisify(execFile)(interpreter, ["-c", script, ...names], {
+				timeout: 15_000,
+			}).then(({ stdout }) => stdout),
+	};
+}
+
 /** Says what to install before the run starts, not after it fails. */
-export async function assertLoraPackages(interpreter = "python3") {
-	const missing = await promisify(execFile)(
-		interpreter,
-		["-c", listMissing, ...MLX_PACKAGES, ...PEFT_PACKAGES],
-		{ timeout: 15_000 },
-	).then(
-		({ stdout }) => JSON.parse(stdout) as string[],
-		() => {
-			throw new TrainingError(
-				"PRECONDITION_FAILED",
-				`${interpreter} is not a working Python 3. Choose another Python in Compute.`,
-			);
-		},
-	);
+export async function assertLoraPackages(
+	interpreter = "python3",
+	host: PythonHost = thisComputer(interpreter),
+) {
+	const missing = await host
+		.run(listMissing, [...MLX_PACKAGES, ...PEFT_PACKAGES])
+		.then(
+			(output) => JSON.parse(output) as string[],
+			() => {
+				throw new TrainingError(
+					"PRECONDITION_FAILED",
+					`${interpreter} is not a working Python 3. Choose another Python in Compute.`,
+				);
+			},
+		);
 	const lacks = (packages: string[]) =>
 		packages.filter((name) => missing.includes(name));
-	const isApple = platform() === "darwin" && arch() === "arm64";
+	const { isApple } = host;
 	if (isApple && lacks(MLX_PACKAGES).length === 0) return;
 	if (lacks(PEFT_PACKAGES).length === 0) return;
 	const needed = lacks(isApple ? MLX_PACKAGES : PEFT_PACKAGES)

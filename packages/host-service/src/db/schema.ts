@@ -1,10 +1,15 @@
 import {
 	experimentStatuses,
+	type MachineCheck,
+	providerIds,
 	type RunConfiguration,
+	type RunPlace,
 	type RunProvenance,
 	type RunSpec,
+	runStarters,
 	runStatuses,
 	runStopReasons,
+	type SpendingLimits,
 	type TeamTaskReport,
 	type TrainingLimits,
 	teamStatuses,
@@ -157,6 +162,9 @@ export const hostSettings = sqliteTable("host_settings", {
 	trainingLimits: text("training_limits", {
 		mode: "json",
 	}).$type<TrainingLimits>(),
+	spendingLimits: text("spending_limits", {
+		mode: "json",
+	}).$type<SpendingLimits>(),
 	worktreeBaseDir: text("worktree_base_dir"),
 	branchPrefixMode: text("branch_prefix_mode").$type<BranchPrefixMode>(),
 	branchPrefixCustom: text("branch_prefix_custom"),
@@ -491,6 +499,16 @@ export const anvilTrainingRuns = sqliteTable(
 		hypothesis: text(),
 		conclusion: text(),
 		notify: text({ mode: "json" }).$type<TerminalAgentBinding>(),
+		/** Null for a run on this machine. */
+		place: text({ mode: "json" }).$type<RunPlace>(),
+		/** What the other machine calls this run, for example a pod ID. */
+		remoteId: text("remote_id"),
+		startedBy: text("started_by", { enum: runStarters }),
+		usdPerHour: real("usd_per_hour"),
+		/** Null until the bill of the provider confirms the cost. */
+		billedUsd: real("billed_usd"),
+		/** Set while a remote run does not answer. The run may still train. */
+		contactLostAt: integer("contact_lost_at"),
 	},
 	(table) => [
 		index("anvil_training_runs_experiment_idx").on(table.experimentId),
@@ -509,6 +527,38 @@ export const anvilRunProposals = sqliteTable("anvil_run_proposals", {
 	experimentId: text("experiment_id"),
 	hypothesis: text(),
 	notify: text({ mode: "json" }).$type<TerminalAgentBinding>(),
+	place: text({ mode: "json" }).$type<RunPlace>(),
+	/** The price that the person approves. */
+	usdPerHour: real("usd_per_hour"),
+});
+
+// ANVIL: what rented machines cost. A row stays when its run is deleted.
+export const anvilCharges = sqliteTable("anvil_charges", {
+	runId: text("run_id").primaryKey(),
+	runName: text("run_name").notNull(),
+	projectId: text("project_id").notNull(),
+	provider: text({ enum: providerIds }).notNull(),
+	gpuType: text("gpu_type").notNull(),
+	startedBy: text("started_by", { enum: runStarters }).notNull(),
+	startedAt: integer("started_at").notNull(),
+	/** Null while the machine can still be on. */
+	finishedAt: integer("finished_at"),
+	usdPerHour: real("usd_per_hour").notNull(),
+	/** The longest that the machine can stay on. */
+	maxMinutes: integer("max_minutes").notNull(),
+	billedUsd: real("billed_usd"),
+	/** Null until the provider has made the machine. */
+	remoteId: text("remote_id"),
+});
+
+// ANVIL: a person's own machine that runs can train on over SSH.
+export const anvilMachines = sqliteTable("anvil_machines", {
+	id: text().primaryKey(),
+	name: text().notNull(),
+	target: text().notNull().unique(),
+	interpreter: text().notNull(),
+	createdAt: integer("created_at").notNull(),
+	lastCheck: text("last_check", { mode: "json" }).$type<MachineCheck>(),
 });
 
 // ANVIL: messages to agents that Anvil could not deliver yet. They survive a restart.

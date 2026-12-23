@@ -1,4 +1,5 @@
 import type { RunStatus, RunStopReason } from "@anvil/core";
+import { isContactLost } from "../../../utils/runPlace";
 import { unresolvedFailures } from "../../../utils/unresolvedFailures";
 
 interface GroupableRun {
@@ -8,6 +9,7 @@ interface GroupableRun {
 	createdAt: number;
 	finishedAt: number | null;
 	stopReason?: RunStopReason | null;
+	contactLostAt?: number | null;
 	experimentId?: string | null;
 }
 
@@ -32,7 +34,10 @@ export function groupRuns<Run extends GroupableRun>(
 	experiments: readonly RunListExperiment[],
 	now: number,
 ): RunListGroup<Run>[] {
-	const needsYou = unresolvedFailures(runs, now);
+	const needsYou = [
+		...runs.filter(isContactLost),
+		...unresolvedFailures(runs, now),
+	];
 	const taken = new Set(needsYou.map(({ id }) => id));
 	const members = new Map<string, Run[]>(
 		experiments.map(({ id }) => [id, [] as Run[]]),

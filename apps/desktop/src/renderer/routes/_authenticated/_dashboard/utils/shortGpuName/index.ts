@@ -1,0 +1,1 @@
+export { shortGpuName } from "./shortGpuName";

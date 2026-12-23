@@ -27,11 +27,14 @@ import {
 	metricFormat,
 	metricLabel,
 } from "renderer/routes/_authenticated/_dashboard/training/utils/runMetrics";
+import { isContactLost } from "renderer/routes/_authenticated/_dashboard/utils/runPlace";
 
 const LOG_LINES = 4;
 const MAX_OTHER_METRICS = 4;
 
 export interface AnvilRunCardViewProps {
+	/** Set for a run that trains somewhere else. */
+	placeName?: string | null;
 	run: {
 		spec: RunSpec;
 		status: RunStatus;
@@ -85,6 +88,7 @@ export function AnvilRunCardView({
 	onTry,
 	onFix,
 	onSuggestNext,
+	placeName,
 }: AnvilRunCardViewProps) {
 	const { formatNumber } = useFormat();
 	const gpuLabel = useGpuLabel();
@@ -104,7 +108,7 @@ export function AnvilRunCardView({
 		{ key: "dataset", text: run.configuration?.dataset },
 		{
 			key: "gpus",
-			text: gpuLabel(run),
+			text: placeName ?? gpuLabel(run),
 		},
 		{
 			key: "elapsed",
@@ -140,9 +144,16 @@ export function AnvilRunCardView({
 				<AnvilRunStatusBadge status={status} className="shrink-0" />
 			</header>
 
+			{isContactLost(run) && (
+				<output className="-mt-1 text-amber-700 text-sm dark:text-amber-400">
+					<Trans>Lost contact, it may still be training.</Trans>
+				</output>
+			)}
+
 			<AnvilCollapse open={status === "queued"} className="-mt-3">
 				<div className="pt-3 text-muted-foreground text-sm">
 					<AnvilRunWait
+						placeName={placeName ?? undefined}
 						wait={wait}
 						waitingFor={waitingFor}
 						action={waitAction}

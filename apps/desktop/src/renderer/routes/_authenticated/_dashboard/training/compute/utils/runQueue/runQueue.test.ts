@@ -61,3 +61,19 @@ test("expects the middle time of earlier runs with the same command", () => {
 	expect(again?.expectedMs).toBe(30);
 	expect(runQueue([run("new"), ...past], new Map())[0]?.expectedMs).toBeNull();
 });
+
+test("keeps remote runs out of the queue of this machine", () => {
+	const place = { kind: "ssh" as const, machineId: "lab" };
+	const queue = runQueue(
+		[
+			run("remote now", { status: "running", place }),
+			run("local", { createdAt: 2 }),
+			run("remote next", { createdAt: 1, place }),
+		],
+		new Map(),
+	);
+	expect(queue.map(({ waitingFor }) => waitingFor)).toEqual([
+		undefined,
+		undefined,
+	]);
+});

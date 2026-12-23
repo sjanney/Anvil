@@ -54,6 +54,9 @@ export function ProcessorPane({
 	const { formatNumber } = useFormat();
 	const nameOf = useProcessorName();
 	const { kind, usedBytes, totalBytes, utilization } = processor;
+	const localCount = processors.filter(
+		({ place }) => place.kind === "local",
+	).length;
 	const isHere = (run: TrainingRunRow) =>
 		processorsOfRun(run, processors).includes(processor.id);
 	const ownRuns = runs.filter(isHere);
@@ -207,7 +210,7 @@ export function ProcessorPane({
 							at a time.
 						</Trans>
 					) : kind === "cpu" ? (
-						processors.length > 1 ? (
+						localCount > 1 ? (
 							<Trans>
 								Runs without a GPU go one at a time. GPU runs do not wait for
 								them.
@@ -275,7 +278,10 @@ export function ProcessorPane({
 			)}
 			<ProcessorRuns runs={ownRuns} now={now} />
 			{queue.some(({ run }) => isHere(run)) && (
-				<WaitingRuns queue={queue.filter(({ run }) => isHere(run))} />
+				<WaitingRuns
+					queue={queue.filter(({ run }) => isHere(run))}
+					processors={processors}
+				/>
 			)}
 		</ComputePane>
 	);

@@ -5,6 +5,8 @@ import { cn } from "@superset/ui/utils";
 import { Link } from "@tanstack/react-router";
 import type { ReactNode } from "react";
 import { useFormatBytes } from "../../../../hooks/useFormatBytes";
+import type { RunCost } from "../../../../utils/runCost";
+import { isContactLost } from "../../../../utils/runPlace";
 import { RunStatusGlyph } from "../../../components/RunStatusGlyph";
 import { TABLE_CELL, TABLE_HEAD } from "../../../constants";
 import type { TrainingRunRow } from "../../../types";
@@ -17,12 +19,16 @@ const SHOWN = 8;
 export function ProcessorRuns({
 	runs,
 	now,
+	costOf,
 }: {
 	runs: TrainingRunRow[];
 	now: number;
+	/** Set for rented GPUs. */
+	costOf?: (run: TrainingRunRow) => RunCost | null;
 }) {
 	const { t } = useLingui();
-	const { formatCompactRelativeTime, formatNumber } = useFormat();
+	const { formatCompactRelativeTime, formatCurrency, formatNumber } =
+		useFormat();
 	const formatBytes = useFormatBytes();
 	const shown = runs
 		.filter(({ startedAt }) => startedAt !== null)
@@ -74,6 +80,14 @@ export function ProcessorRuns({
 			read: ({ startedAt }: TrainingRunRow) =>
 				startedAt === null ? null : formatCompactRelativeTime(startedAt, now),
 		},
+		{
+			key: "cost",
+			label: <Trans>Cost</Trans>,
+			read: (run: TrainingRunRow) => {
+				const cost = costOf?.(run);
+				return cost ? formatCurrency(cost.usd) : null;
+			},
+		},
 	].filter(({ read }) => shown.some((run) => read(run) !== null));
 
 	return (
@@ -118,7 +132,10 @@ export function ProcessorRuns({
 										)}
 									>
 										<span className="flex min-w-0 items-center gap-2">
-											<RunStatusGlyph status={run.status} />
+											<RunStatusGlyph
+												status={run.status}
+												isContactLost={isContactLost(run)}
+											/>
 											<Link
 												to="/training/$runId"
 												params={{ runId: run.id }}

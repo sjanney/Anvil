@@ -1,6 +1,7 @@
 import {
 	guidedRunSchema,
 	guidedRunSpec,
+	runPlaceSchema,
 	runSpecSchema,
 	trainingLimitsSchema,
 } from "@anvil/core";
@@ -23,7 +24,8 @@ import {
 	demoRunId,
 	makeDemoExperiment,
 } from "./fixtures";
-import { useAnvilDemoStore } from "./store";
+import { DEMO_GPUS, respondToPlaces } from "./places";
+import { type DemoData, useAnvilDemoStore } from "./store";
 import { respondToTeams } from "./teams";
 
 /** Only what the list of a real host has, so the demo cannot hide a missing field. */
@@ -41,6 +43,39 @@ function demoRunRow({
 		...row,
 		metrics: artifacts.metrics,
 		hasSavedCode: !!provenance?.snapshot,
+	};
+}
+
+const demoPrice = (input: unknown) => {
+	const place = runPlaceSchema.optional().parse(input);
+	return place?.kind === "provider"
+		? (DEMO_GPUS.find(({ gpuType }) => gpuType === place.gpuType)?.usdPerHour ??
+				null)
+		: null;
+};
+
+function demoApprovedRun(
+	runs: RunRecord[],
+	{ id, projectId, spec, place, usdPerHour }: DemoData["proposals"][number],
+): RunRecord {
+	const template = runs.find((run) => run.id === demoRunId("rank-16"));
+	if (!template) throw new Error("Demo run template is unavailable.");
+	const now = Date.now();
+	return {
+		...template,
+		id,
+		projectId,
+		spec,
+		place,
+		usdPerHour,
+		startedBy: "agent",
+		status: "queued",
+		createdAt: now,
+		startedAt: null,
+		finishedAt: null,
+		experimentId: null,
+		progress: { samples: [], checkpoints: [] },
+		artifacts: { ...template.artifacts, metrics: null, checkpoints: [] },
 	};
 }
 
@@ -75,9 +110,25 @@ function respond(path: string, input: Record<string, unknown>) {
 			return demo.runs.find((run) => run.id === id) ?? null;
 		}
 		case "anvilRuns.proposals":
-			return [];
+			return demo.proposals.filter(({ status }) => status === "pending");
 		case "anvilRuns.proposal":
-			return null;
+			return demo.proposals.find(({ id }) => id === input.id) ?? null;
+		case "anvilRuns.resolveProposal": {
+			const found = demo.proposals.find(({ id }) => id === input.id);
+			if (!found) throw new Error("The run plan is not there.");
+			const resolved = {
+				...found,
+				status: input.approve ? ("approved" as const) : ("declined" as const),
+			};
+			update((state) => ({
+				...state,
+				proposals: [resolved],
+				runs: input.approve
+					? [demoApprovedRun(state.runs, resolved), ...state.runs]
+					: state.runs,
+			}));
+			return resolved;
+		}
 		case "anvilRuns.compute":
 			return {
 				python: "Python 3.12.8",
@@ -328,6 +379,9 @@ function respond(path: string, input: Record<string, unknown>) {
 					recipe: isEval ? "evaluation" : "project-script",
 					model: typeof input.model === "string" ? input.model : undefined,
 				},
+				place: runPlaceSchema.optional().parse(input.place) ?? null,
+				startedBy: "user",
+				usdPerHour: demoPrice(input.place),
 			};
 			update((state) => ({
 				...state,
@@ -347,6 +401,8 @@ function respond(path: string, input: Record<string, unknown>) {
 		case "anvilTeams.stopTask":
 			return respondToTeams(path, input, demo, update);
 		default:
+			if (path.startsWith("anvilPlaces."))
+				return respondToPlaces(path, input, demo, update);
 			throw new Error(`Unsupported demo operation: ${path}`);
 	}
 }

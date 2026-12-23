@@ -45,6 +45,8 @@ export default command({
 			checkpoint,
 			name,
 			maxMinutes,
+			// A paid run needs a proposal that a person approves.
+			freeOnly: true,
 			...runLinks(options),
 		});
 		return { data, message: data ? `${data.id} (${data.status})` : undefined };

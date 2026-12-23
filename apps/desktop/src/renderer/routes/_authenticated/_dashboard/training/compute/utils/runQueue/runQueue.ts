@@ -1,5 +1,6 @@
 import { wantsGpu } from "@anvil/core";
 import type { RunWait } from "../../../../hooks/useRunWaits";
+import { isLocalRun, placeKey } from "../../../../utils/runPlace";
 import type { TrainingRunRow } from "../../../types";
 import { isBusy } from "../processors";
 
@@ -12,8 +13,8 @@ export interface QueuedRun {
 	expectedMs: number | null;
 }
 
-const commandKey = ({ projectId, spec }: TrainingRunRow) =>
-	JSON.stringify([projectId, spec.command, spec.args]);
+const commandKey = ({ projectId, spec, place }: TrainingRunRow) =>
+	JSON.stringify([projectId, spec.command, spec.args, placeKey(place)]);
 
 function expectedMs(run: TrainingRunRow, runs: readonly TrainingRunRow[]) {
 	const key = commandKey(run);
@@ -39,8 +40,9 @@ export function runQueue(
 	return queued.map((run, index) => {
 		const wait = waits.get(run.id);
 		const usesGpu = wantsGpu(run.spec);
-		const sharesQueue = ({ spec }: TrainingRunRow) =>
-			wantsGpu(spec) === usesGpu;
+		// Anvil knows the order of the queue on this machine only.
+		const sharesQueue = (other: TrainingRunRow) =>
+			isLocalRun(run) && isLocalRun(other) && wantsGpu(other.spec) === usesGpu;
 		const previous = queued
 			.slice(0, index)
 			.findLast(

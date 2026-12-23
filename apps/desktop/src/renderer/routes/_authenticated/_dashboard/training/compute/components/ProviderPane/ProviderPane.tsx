@@ -1,0 +1,135 @@
+import type { Costs, ProviderGpu, ProviderStatus } from "@anvil/core";
+import { Plural, Trans } from "@lingui/react/macro";
+import { Button } from "@superset/ui/button";
+import type { ReactNode } from "react";
+import { PROVIDER_NAMES } from "../../../../utils/providerNames";
+import { runCost } from "../../../../utils/runCost";
+import { isContactLost, placeKey } from "../../../../utils/runPlace";
+import type { TrainingRunRow } from "../../../types";
+import { isBusy } from "../../utils/processors";
+import { ComputePane } from "../ComputePane";
+import { ComputeVerdict } from "../ComputeVerdict";
+import { NewRunButton } from "../NewRunButton";
+import { ProcessorRuns } from "../ProcessorRuns";
+import { ConnectProvider } from "./components/ConnectProvider";
+import { MonthSpending } from "./components/MonthSpending";
+import { ProviderGpus } from "./components/ProviderGpus";
+
+/** A cloud that rents GPUs: its connection, prices and runs. */
+export function ProviderPane({
+	status: { provider, supported, connected, problem },
+	gpus,
+	gpuError,
+	costs,
+	runs,
+	now,
+	isDisconnecting,
+	error,
+	onConnect,
+	onDisconnect,
+	onSeeCosts,
+	onChangeLimits,
+	back,
+}: {
+	status: ProviderStatus;
+	gpus: ProviderGpu[] | undefined;
+	gpuError: unknown;
+	costs: Costs | undefined;
+	runs: TrainingRunRow[];
+	now: number;
+	isDisconnecting: boolean;
+	error: string | null;
+	onConnect: (apiKey: string) => Promise<unknown>;
+	onDisconnect: () => void;
+	onSeeCosts: () => void;
+	onChangeLimits: () => void;
+	back?: ReactNode;
+}) {
+	const name = PROVIDER_NAMES[provider];
+	const key = placeKey({ kind: "provider", provider });
+	const ownRuns = runs.filter((run) => placeKey(run.place) === key);
+	const training = ownRuns.filter(isBusy).length;
+	const lost = ownRuns.filter(isContactLost).length;
+	const isReady = supported && connected;
+
+	return (
+		<ComputePane back={back} title={name} actions={isReady && <NewRunButton />}>
+			{!supported ? (
+				<ComputeVerdict title={<Trans>{name} is not available yet</Trans>}>
+					<Trans>
+						This version of Anvil cannot train there. A machine that you can
+						reach with SSH works under Other machines.
+					</Trans>
+				</ComputeVerdict>
+			) : !connected ? (
+				<ComputeVerdict title={<Trans>Connect {name}</Trans>}>
+					{problem ?? (
+						<Trans>Rent a GPU for one run, and pay {name} for its time.</Trans>
+					)}
+				</ComputeVerdict>
+			) : (
+				<ComputeVerdict
+					title={
+						training > 0 ? (
+							<Plural
+								value={training}
+								one={`# run is training on ${name}`}
+								other={`# runs are training on ${name}`}
+							/>
+						) : (
+							<Trans>Ready for a run</Trans>
+						)
+					}
+				>
+					{problem}
+					{lost > 0 && (
+						<Plural
+							value={lost}
+							one="Anvil lost contact with # run. It may still be training."
+							other="Anvil lost contact with # runs. They may still be training."
+						/>
+					)}
+				</ComputeVerdict>
+			)}
+			{error && (
+				<p role="alert" className="text-[13px] text-destructive">
+					{error}
+				</p>
+			)}
+			{supported && !connected && <ConnectProvider onConnect={onConnect} />}
+			{isReady && costs && (
+				<MonthSpending
+					costs={costs}
+					onSeeCosts={onSeeCosts}
+					onChangeLimits={onChangeLimits}
+				/>
+			)}
+			{isReady && <ProviderGpus gpus={gpus} error={gpuError} />}
+			{(isReady || ownRuns.length > 0) && (
+				<ProcessorRuns
+					runs={ownRuns}
+					now={now}
+					costOf={(run) => runCost(run, costs?.charges ?? [], now)}
+				/>
+			)}
+			{isReady && (
+				<section className="space-y-2">
+					<h3 className="text-muted-foreground text-xs">
+						<Trans>Connection</Trans>
+					</h3>
+					<p className="text-[13px]">
+						<Trans>The API key is in the system keychain.</Trans>
+					</p>
+					<Button
+						size="xs"
+						variant="outline"
+						disabled={isDisconnecting}
+						onClick={onDisconnect}
+					>
+						<Trans>Disconnect</Trans>
+					</Button>
+				</section>
+			)}
+		</ComputePane>
+	);
+}

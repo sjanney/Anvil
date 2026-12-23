@@ -7,6 +7,7 @@ import { useNow } from "renderer/hooks/useNow";
 import { AnvilDisclosure } from "renderer/routes/_authenticated/_dashboard/components/AnvilDisclosure";
 import { DiskLimitButton } from "renderer/routes/_authenticated/_dashboard/components/DiskLimitButton";
 import { useAnvilRun } from "renderer/routes/_authenticated/_dashboard/hooks/useAnvilRun";
+import { useRunPlace } from "renderer/routes/_authenticated/_dashboard/hooks/useRunPlace";
 import { useRunWaits } from "renderer/routes/_authenticated/_dashboard/hooks/useRunWaits";
 import { useRunHistory } from "renderer/routes/_authenticated/_dashboard/training/hooks/useRunHistory";
 import { newestOpenCheckpoint } from "renderer/routes/_authenticated/_dashboard/training/utils/newestOpenCheckpoint";
@@ -15,6 +16,7 @@ import {
 	fixRunPrompt,
 	nextRunPrompt,
 } from "renderer/routes/_authenticated/_dashboard/training/utils/runPrompts";
+import { placeKey } from "renderer/routes/_authenticated/_dashboard/utils/runPlace";
 import { AnvilRunCardView } from "./components/AnvilRunCardView";
 import { AnvilRunRowView } from "./components/AnvilRunRowView";
 
@@ -36,6 +38,7 @@ export function AnvilRunCard({
 	const navigate = useNavigate();
 	const { run, cancel } = useAnvilRun(runId);
 	const history = useRunHistory();
+	const { placeNameOf } = useRunPlace(run ? [run] : []);
 	const [expanded, setExpanded] = useState(!compact);
 	const active =
 		run?.status === "queued" ||
@@ -76,14 +79,17 @@ export function AnvilRunCard({
 			{commandDetails}
 			<AnvilRunCardView
 				run={run}
+				placeName={placeNameOf(run)}
 				metrics={metrics}
 				samples={run.progress?.samples}
 				checkpointCount={checkpoints.length}
 				previousBest={best}
 				waitingFor={
 					history.find(
-						({ status, spec }) =>
+						({ status, spec, place }) =>
 							(status === "running" || status === "canceling") &&
+							placeKey(place) === "local" &&
+							placeKey(run.place) === "local" &&
 							wantsGpu(spec) === wantsGpu(run.spec),
 					)?.spec.name
 				}

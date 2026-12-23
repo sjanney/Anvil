@@ -1,5 +1,6 @@
 export { type DatasetFormat, datasetFormat } from "./dataset-format";
 export * from "./experiment";
+export * from "./place";
 export {
 	type GuidedRun,
 	guidedRunSchema,

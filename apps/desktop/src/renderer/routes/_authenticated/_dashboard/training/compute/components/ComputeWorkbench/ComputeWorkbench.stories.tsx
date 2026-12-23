@@ -70,7 +70,7 @@ export const KeyboardOpensAGpu: Story = {
 	play: async ({ canvas }) => {
 		const overview = await canvas.findByRole("button", { name: /^Overview/ });
 		overview.focus();
-		await userEvent.keyboard("{ArrowDown}");
+		await userEvent.keyboard("{ArrowDown}{ArrowDown}");
 		await canvas.findByRole("heading", title("GPU 0 NVIDIA RTX 4090"));
 		await expect(
 			canvas.getByText(/Something other than a run uses/),
@@ -94,6 +94,44 @@ export const TrainingGpu: Story = {
 		await expect(
 			canvas.queryByText("What fits in the free memory"),
 		).not.toBeInTheDocument();
+	},
+};
+
+export const Costs: Story = {
+	args: { path: "/training/compute?view=costs" },
+	play: async ({ canvas }) => {
+		await expect(
+			await canvas.findByRole("heading", title("Costs")),
+		).toBeVisible();
+		await expect(
+			(await canvas.findAllByText("Support tickets · rank 32"))[0],
+		).toBeVisible();
+	},
+};
+
+export const OtherMachine: Story = {
+	play: async ({ canvas }) => {
+		await userEvent.click(
+			(
+				await canvas.findAllByRole("button", { name: /^lab-box/ })
+			)[0] as Element,
+		);
+		await expect(
+			await canvas.findByRole("heading", {
+				name: "Training Contract tagger · seed 1",
+			}),
+		).toBeVisible();
+	},
+};
+
+export const RentedGpus: Story = {
+	play: async ({ canvas }) => {
+		await userEvent.click(
+			(await canvas.findAllByRole("button", { name: /^Runpod/ }))[0] as Element,
+		);
+		await expect(
+			await canvas.findByRole("heading", title("Runpod")),
+		).toBeVisible();
 	},
 };
 
