@@ -15,6 +15,7 @@ import {
 	SelectValue,
 } from "@superset/ui/select";
 import { Textarea } from "@superset/ui/textarea";
+import { cn } from "@superset/ui/utils";
 import { useState } from "react";
 import { type FineTuneDraft, FineTuneFields } from "../FineTuneFields";
 import { HubDialog } from "../HubDialog";
@@ -37,6 +38,8 @@ interface GuidedRunFieldsProps {
 	downloadedModels: string[];
 	compute?: TrainingCompute | null;
 	draft: GuidedRun | null;
+	/** Another machine picks its own device. */
+	isRemote?: boolean;
 }
 
 export function GuidedRunFields({
@@ -47,6 +50,7 @@ export function GuidedRunFields({
 	downloadedModels,
 	compute,
 	draft,
+	isRemote = false,
 }: GuidedRunFieldsProps) {
 	const { t } = useLingui();
 	const custom = recipe === "project-script";
@@ -126,7 +130,7 @@ export function GuidedRunFields({
 							required
 						/>
 					</div>
-					<div className="space-y-2">
+					<div className={cn("space-y-2", isRemote && "hidden")}>
 						<Label htmlFor="anvil-device">
 							<Trans>Device</Trans>
 						</Label>

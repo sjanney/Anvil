@@ -1,12 +1,15 @@
 import {
 	type GuidedRun,
 	guidedRunSchema,
+	type RunPlace,
 	type RunSpec,
 	runSpecSchema,
 	type TrainingCompute,
+	type TrainingLimits,
 	tinyTextModelSpec,
 } from "@anvil/core";
 import { Trans, useLingui } from "@lingui/react/macro";
+import { useFormat } from "@superset/i18n/use-format";
 import { Button } from "@superset/ui/button";
 import {
 	Dialog,
@@ -28,6 +31,9 @@ import {
 import { Textarea } from "@superset/ui/textarea";
 import { type FormEvent, useState } from "react";
 import { LuBot, LuFolderPlus } from "react-icons/lu";
+import type { AnvilPlaces } from "../../../hooks/useAnvilPlaces";
+import { usePlaceName } from "../../../hooks/usePlaceName";
+import { rentedGpus } from "../../../utils/paidRun";
 import {
 	FINE_TUNE_DEFAULTS,
 	type FineTuneDraft,
@@ -36,7 +42,20 @@ import {
 	GuidedRunFields,
 	type TrainingRecipe,
 } from "./components/GuidedRunFields";
+import { RunOnList } from "./components/RunOnList";
 import { RunReview } from "./components/RunReview";
+import { TimeLimitSelect } from "./components/TimeLimitSelect";
+import { placeOptions } from "./utils/placeOptions";
+
+const PAID_MINUTES = 120;
+
+export type LaunchInput = {
+	projectId: string;
+	/** Absent for a run on this machine. */
+	place?: RunPlace;
+	/** For guided runs only. A run spec has its own limits. */
+	maxMinutes?: number;
+} & ({ spec: RunSpec } | { run: GuidedRun });
 
 export const EXAMPLE_SPEC = JSON.stringify(
 	{
@@ -59,11 +78,19 @@ interface NewRunDialogProps {
 	downloadedModels?: string[];
 	isLaunching: boolean;
 	launchError: string | null;
-	compute?: (TrainingCompute & { interpreter?: string | null }) | null;
+	compute?:
+		| (TrainingCompute & {
+				interpreter?: string | null;
+				limits?: TrainingLimits;
+		  })
+		| null;
+	/** Without it, or with an older host, a run trains on this machine. */
+	places?: Pick<
+		AnvilPlaces,
+		"support" | "machines" | "providers" | "gpus" | "costs"
+	>;
 	guidedAvailable: boolean;
-	onLaunch: (
-		input: { projectId: string } & ({ spec: RunSpec } | { run: GuidedRun }),
-	) => void;
+	onLaunch: (input: LaunchInput) => void;
 	onAskAgent: () => void;
 	onAddProject: () => void;
 }
@@ -87,6 +114,14 @@ function specProblem(text: string): string | null {
 				.join("\n");
 }
 
+function parseSpec(text: string) {
+	try {
+		return runSpecSchema.safeParse(JSON.parse(text)).data ?? null;
+	} catch {
+		return null;
+	}
+}
+
 export function NewRunDialog({
 	open,
 	onOpenChange,
@@ -97,12 +132,17 @@ export function NewRunDialog({
 	isLaunching,
 	launchError,
 	compute,
+	places,
 	guidedAvailable,
 	onLaunch,
 	onAskAgent,
 	onAddProject,
 }: NewRunDialogProps) {
 	const { t } = useLingui();
+	const { formatCurrency } = useFormat();
+	const placeName = usePlaceName();
+	const [chosenPlace, setPlace] = useState("local");
+	const [chosenMinutes, setMinutes] = useState<number | null>(null);
 	const [chosenProjectId, setChosenProjectId] = useState("");
 	const [spec, setSpec] = useState("");
 	const [problem, setProblem] = useState<string | null>(null);
@@ -116,6 +156,36 @@ export function NewRunDialog({
 	const isTinyText = recipe === "tiny-text";
 	const [reviewing, setReviewing] = useState(false);
 	const showSpec = advanced || !guidedAvailable;
+	const hostMinutes = compute?.limits?.maxRunMinutes;
+	const withinHost = (minutes: number) =>
+		Math.min(minutes, hostMinutes ?? minutes);
+	const written = showSpec ? parseSpec(spec) : null;
+	const options =
+		places?.support === "ready"
+			? placeOptions({
+					...places,
+					maxMinutes: withinHost(
+						Math.min(
+							chosenMinutes ?? PAID_MINUTES,
+							written?.limits?.maxMinutes ?? Number.POSITIVE_INFINITY,
+						),
+					),
+					gpuCount: written ? rentedGpus(written) : 1,
+				})
+			: [];
+	const selected = options.find(({ key }) => key === chosenPlace);
+	const isRemote = !!selected && selected.place.kind !== "local";
+	const isPaid = selected?.place.kind === "provider";
+	const place = isRemote ? selected.place : undefined;
+	const minutes =
+		chosenMinutes !== null
+			? withinHost(chosenMinutes)
+			: isPaid
+				? withinHost(PAID_MINUTES)
+				: null;
+	const hasTimeLimit = !!places && places.support !== "old";
+	const cost = formatCurrency(selected?.maxUsd ?? 0);
+	const launchPlace = place ? { place } : {};
 	const projectId =
 		[chosenProjectId, defaultProjectId].find((id) =>
 			projects.some((project) => project.id === id),
@@ -125,10 +195,15 @@ export function NewRunDialog({
 
 	function submit(event: FormEvent<HTMLFormElement>) {
 		event.preventDefault();
-		if (!projectId || isLaunching) return;
+		if (!projectId || isLaunching || selected?.problem) return;
 		if (!showSpec) {
 			if (reviewing && draft) {
-				onLaunch({ projectId, run: draft });
+				onLaunch({
+					projectId,
+					run: draft,
+					...launchPlace,
+					...(hasTimeLimit && minutes !== null ? { maxMinutes: minutes } : {}),
+				});
 				return;
 			}
 			const form = new FormData(event.currentTarget);
@@ -148,8 +223,11 @@ export function NewRunDialog({
 						}),
 				recipe: isTinyText ? "project-script" : recipe,
 				name: form.get("name"),
+				// Another machine does not have the Python path of this one.
 				command: isTinyText
-					? (compute?.interpreter ?? "python3")
+					? isRemote
+						? "python3"
+						: (compute?.interpreter ?? "python3")
 					: form.get("command"),
 				args: isTinyText
 					? starter?.args
@@ -157,7 +235,7 @@ export function NewRunDialog({
 							.split(/\r?\n/)
 							.filter((line) => line !== ""),
 				gpuIds:
-					typeof device === "string" && device !== "cpu"
+					!isRemote && typeof device === "string" && device !== "cpu"
 						? [Number(device)]
 						: [],
 			});
@@ -176,7 +254,19 @@ export function NewRunDialog({
 		const found = specProblem(spec);
 		setProblem(found);
 		if (found) return;
-		onLaunch({ projectId, spec: runSpecSchema.parse(JSON.parse(spec)) });
+		if (!written) return;
+		const limit =
+			minutes === null
+				? null
+				: Math.min(minutes, written.limits?.maxMinutes ?? minutes);
+		onLaunch({
+			projectId,
+			spec:
+				limit === null
+					? written
+					: { ...written, limits: { ...written.limits, maxMinutes: limit } },
+			...launchPlace,
+		});
 	}
 
 	return (
@@ -199,7 +289,7 @@ export function NewRunDialog({
 						<DialogDescription>
 							<Trans>
 								Fine-tune an open model on your data, or run your own training
-								script on this machine.
+								script.
 							</Trans>
 						</DialogDescription>
 					</DialogHeader>
@@ -295,7 +385,14 @@ export function NewRunDialog({
 							/>
 						</div>
 					) : reviewing && draft ? (
-						<RunReview draft={draft} recipe={recipe} compute={compute} />
+						<RunReview
+							draft={draft}
+							recipe={recipe}
+							compute={compute}
+							paid={isPaid ? selected : undefined}
+							placeName={placeName(place, places)}
+							maxMinutes={minutes}
+						/>
 					) : (
 						<GuidedRunFields
 							recipe={recipe}
@@ -308,7 +405,36 @@ export function NewRunDialog({
 							downloadedModels={downloadedModels}
 							compute={compute}
 							draft={draft}
+							isRemote={isRemote}
 						/>
+					)}
+					{!reviewing && hasTimeLimit && (
+						<div className="grid gap-4 sm:grid-cols-2">
+							<TimeLimitSelect
+								value={minutes}
+								hostMinutes={hostMinutes}
+								onChange={setMinutes}
+							/>
+						</div>
+					)}
+					{!reviewing && options.length > 0 && (
+						<RunOnList
+							options={options}
+							selected={selected?.key ?? "local"}
+							localName={
+								compute?.appleGpu?.name ?? compute?.gpus[0]?.name ?? null
+							}
+							costs={places?.costs}
+							onSelect={setPlace}
+						/>
+					)}
+					{places?.support === "error" && (
+						<p className="text-muted-foreground text-xs">
+							<Trans>
+								Anvil could not load other machines, so this run trains on this
+								machine.
+							</Trans>
+						</p>
 					)}
 					{problem !== null && (
 						<FieldError className="whitespace-pre-wrap text-xs">
@@ -349,9 +475,16 @@ export function NewRunDialog({
 						<Button
 							type="submit"
 							size="sm"
-							disabled={!projectId || (showSpec && !spec.trim()) || isLaunching}
+							disabled={
+								!projectId ||
+								(showSpec && !spec.trim()) ||
+								isLaunching ||
+								!!selected?.problem
+							}
 						>
-							{showSpec || reviewing ? (
+							{(showSpec || reviewing) && isPaid ? (
+								<Trans>Start, up to {cost}</Trans>
+							) : showSpec || reviewing ? (
 								<Trans>Start run</Trans>
 							) : (
 								<Trans>Review</Trans>

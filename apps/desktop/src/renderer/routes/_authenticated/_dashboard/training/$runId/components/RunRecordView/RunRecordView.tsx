@@ -7,6 +7,8 @@ import type { ReactNode } from "react";
 import { LuWrench } from "react-icons/lu";
 import { useWindowChromeEnabled } from "renderer/routes/_authenticated/_dashboard/components/WindowChromeScope";
 import type { RunWait } from "../../../../hooks/useRunWaits";
+import type { RunCost } from "../../../../utils/runCost";
+import { isContactLost } from "../../../../utils/runPlace";
 import { RunProgressChart } from "../../../components/RunProgressChart";
 import { TrainingPaneHeader } from "../../../components/TrainingPaneHeader";
 import { PANE_TAB } from "../../../constants";
@@ -15,6 +17,7 @@ import type { RunRecord } from "../../../types";
 import { lossCurves } from "../../../utils/lossCurves";
 import { headlineMetric } from "../../../utils/runMetrics";
 import type { Relaunch } from "../../hooks/useRelaunchRun";
+import { LostContactNote } from "./components/LostContactNote";
 import { MissingMetrics } from "./components/MissingMetrics";
 import { RunCheckpoints } from "./components/RunCheckpoints";
 import { RunFitNote } from "./components/RunFitNote";
@@ -29,6 +32,10 @@ import { RunVerdict } from "./components/RunVerdict";
 export interface RunRecordViewProps {
 	run: RunRecord;
 	projectName: string | null;
+	/** Set for a run that trains somewhere else. */
+	placeName?: string | null;
+	/** Set for a run on a rented GPU. */
+	cost?: RunCost | null;
 	/** The best earlier value of each metric. */
 	previousBests?: Readonly<Record<string, number | null>>;
 	isRepeated?: boolean;
@@ -41,6 +48,8 @@ export interface RunRecordViewProps {
 	isSavingNote: boolean;
 	onBack: () => void;
 	onCancel: () => void;
+	/** Cancels a run whose machine does not answer, without the machine. */
+	onGiveUp?: () => void;
 	onRelaunch: (request: Relaunch) => void;
 	onAskAgent: () => void;
 	onSaveNote: (key: RunNoteKey, text: string) => Promise<unknown>;
@@ -57,6 +66,8 @@ export interface RunRecordViewProps {
 export function RunRecordView({
 	run,
 	projectName,
+	placeName = null,
+	cost = null,
 	previousBests = {},
 	isRepeated = false,
 	wait,
@@ -68,6 +79,7 @@ export function RunRecordView({
 	isSavingNote,
 	onBack,
 	onCancel,
+	onGiveUp,
 	onRelaunch,
 	onAskAgent,
 	onSaveNote,
@@ -94,8 +106,10 @@ export function RunRecordView({
 		checkpoints.length > 0;
 	const showsOutputFirst =
 		run.status === "failed" || (isActive && samples.length === 0);
+	const lostSince = isContactLost(run) ? run.contactLostAt : null;
 	const facts = [
-		statusLabel(run.status),
+		lostSince ? t`No answer` : statusLabel(run.status),
+		placeName,
 		run.finishedAt && formatRelativeTime(run.finishedAt, now),
 		run.startedAt && formatElapsed(run.startedAt, run.finishedAt ?? now),
 	].filter(Boolean);
@@ -130,6 +144,16 @@ export function RunRecordView({
 								disabled={isCanceling}
 							>
 								<Trans>Cancel run</Trans>
+							</Button>
+						)}
+						{run.status === "canceling" && lostSince && onGiveUp && (
+							<Button
+								size="xs"
+								variant="outline"
+								onClick={onGiveUp}
+								disabled={isCanceling}
+							>
+								<Trans>Stop waiting</Trans>
 							</Button>
 						)}
 						{canResume && (
@@ -201,6 +225,9 @@ export function RunRecordView({
 				>
 					<div className="max-w-4xl space-y-6">
 						<div className="space-y-4">
+							{lostSince && (
+								<LostContactNote since={lostSince} placeName={placeName} />
+							)}
 							<RunVerdict
 								run={run}
 								previousBest={
@@ -208,7 +235,12 @@ export function RunRecordView({
 								}
 								isRepeated={isRepeated}
 							/>
-							<RunStatusNote run={run} wait={wait} waitAction={waitAction} />
+							<RunStatusNote
+								run={run}
+								placeName={placeName}
+								wait={wait}
+								waitAction={waitAction}
+							/>
 							<RunNotes
 								key={run.id}
 								hypothesis={run.hypothesis ?? null}
@@ -221,7 +253,7 @@ export function RunRecordView({
 						{samples.length > 0 && (
 							<div className="space-y-2">
 								<RunProgressChart
-									live={isActive}
+									live={isActive && !lostSince}
 									series={
 										curves
 											? [
@@ -248,6 +280,8 @@ export function RunRecordView({
 						<RunSetup
 							run={run}
 							projectName={projectName}
+							placeName={placeName}
+							cost={cost}
 							isRelaunching={isRelaunching}
 							onRepeatExactly={
 								!isActive && run.provenance?.snapshot

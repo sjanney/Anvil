@@ -7,7 +7,7 @@ import { StoryRouter } from "renderer/lib/storybook/StoryRouter";
 import { withPierreWorkerPool } from "renderer/lib/storybook/withPierreWorkerPool";
 import { HostWorkspacesContext } from "renderer/routes/_authenticated/providers/HostWorkspacesProvider";
 import { LocalHostServiceContext } from "renderer/routes/_authenticated/providers/LocalHostServiceProvider";
-import { expect, userEvent, waitFor } from "storybook/test";
+import { expect, userEvent, waitFor, within } from "storybook/test";
 import { Route as RunRoute } from "../../$runId/page";
 import { Route as CompareRoute } from "../../compare/page";
 import { Route as ExperimentRoute } from "../../experiments/$experimentId/page";
@@ -85,11 +85,35 @@ const title = (name: string | RegExp) => ({ name, level: 1 });
 export const OpensWhatNeedsYou: Story = {
 	play: async ({ canvas }) => {
 		await expect(
+			await canvas.findByRole("button", { name: /^Approve/ }),
+		).toBeEnabled();
+		await userEvent.click(
+			await canvas.findByRole("button", { name: "Rank 32 · support eval" }),
+		);
+		await expect(
 			await canvas.findByRole("heading", title("Rank 32 · support eval")),
 		).toBeVisible();
 		await expect(
 			canvas.getByText("The run could not find a file it needs."),
 		).toBeVisible();
+	},
+};
+
+export const RunAgainOnARentedGpuAsks: Story = {
+	args: { path: "/training/00000000-0000-4000-8000-000000000903" },
+	play: async ({ canvas }) => {
+		await userEvent.click(
+			await canvas.findByRole("button", { name: "Run again" }),
+		);
+		const dialog = within(
+			await within(document.body).findByRole("dialog", {
+				name: "Start a paid run?",
+			}),
+		);
+		await expect(
+			await dialog.findByRole("button", { name: "Start, up to $4.41" }),
+		).toBeEnabled();
+		await userEvent.click(dialog.getByRole("button", { name: "Cancel" }));
 	},
 };
 

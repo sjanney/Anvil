@@ -1,7 +1,9 @@
 import type { RunStatus } from "@anvil/core";
+import { useLingui } from "@lingui/react/macro";
 import { SpinningIcon } from "@superset/ui/atoms/SpinningIcon";
 import { cn } from "@superset/ui/utils";
 import {
+	LuCircleAlert,
 	LuCircleCheck,
 	LuCircleDashed,
 	LuCircleMinus,
@@ -22,11 +24,26 @@ const ICONS = {
 export function RunStatusGlyph({
 	status,
 	className,
+	isContactLost = false,
 }: {
 	status: RunStatus;
+	/** The run does not answer. It may still train. */
+	isContactLost?: boolean;
 	className?: string;
 }) {
+	const { t } = useLingui();
 	const label = useRunStatusLabel()(status);
+	if (isContactLost)
+		return (
+			<LuCircleAlert
+				role="img"
+				aria-label={t`No answer`}
+				className={cn(
+					"size-3.5 shrink-0 text-amber-600 dark:text-amber-400",
+					className,
+				)}
+			/>
+		);
 	if (status === "running" || status === "canceling")
 		return (
 			<SpinningIcon

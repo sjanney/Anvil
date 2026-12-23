@@ -2,6 +2,7 @@ import { useLingui } from "@lingui/react/macro";
 import { useFormat } from "@superset/i18n/use-format";
 import { cn } from "@superset/ui/utils";
 import { LuCheck } from "react-icons/lu";
+import { isContactLost } from "../../../utils/runPlace";
 import { useRunStatusLabel } from "../../hooks/useRunStatusLabel";
 import type { TrainingRunRow } from "../../types";
 import { headlineMetric, metricFormat } from "../../utils/runMetrics";
@@ -10,6 +11,7 @@ import { RunStatusGlyph } from "../RunStatusGlyph";
 export function RunListRow({
 	run,
 	name,
+	placeName,
 	now,
 	isOpen,
 	compareColor,
@@ -19,6 +21,8 @@ export function RunListRow({
 	run: TrainingRunRow;
 	/** The part of the name that tells this run from the others of its group. */
 	name: string;
+	/** Set for a run that trains somewhere else. */
+	placeName?: string | null;
 	now: number;
 	isOpen: boolean;
 	/** Set while the run is part of a comparison. */
@@ -33,6 +37,7 @@ export function RunListRow({
 	const result = headlineMetric(run.metrics);
 	const isCompared = compareColor !== undefined;
 	const fullName = run.spec.name;
+	const isLost = isContactLost(run);
 	const showsStatus = !result && run.status !== "succeeded";
 	return (
 		<li
@@ -44,6 +49,7 @@ export function RunListRow({
 			<span className="relative grid size-4 place-items-center">
 				<RunStatusGlyph
 					status={run.status}
+					isContactLost={isLost}
 					className={cn(
 						onToggleCompare &&
 							"group-focus-within/row:opacity-0 group-hover/row:opacity-0",
@@ -73,7 +79,7 @@ export function RunListRow({
 				type="button"
 				data-run-id={run.id}
 				aria-current={isOpen ? "page" : undefined}
-				title={fullName}
+				title={placeName ? `${fullName} · ${placeName}` : fullName}
 				onClick={onOpen}
 				className="flex min-w-0 items-baseline gap-1.5 text-left outline-none after:absolute after:inset-0 after:rounded-md focus-visible:after:ring-2 focus-visible:after:ring-ring/60 focus-visible:after:ring-inset"
 			>
@@ -83,19 +89,27 @@ export function RunListRow({
 						{t`seed ${formatNumber(run.spec.seed)}`}
 					</span>
 				)}
+				{placeName && !isLost && (
+					<span className="min-w-0 max-w-[45%] shrink-[100] truncate text-muted-foreground text-xs">
+						{placeName}
+					</span>
+				)}
 			</button>
 			<span
 				className={cn(
 					"tabular-nums",
 					isOpen && result ? "text-foreground" : "text-muted-foreground",
 					run.status === "failed" && "text-destructive",
+					isLost && "text-amber-600 dark:text-amber-400",
 				)}
 			>
-				{result
-					? formatNumber(result.value, metricFormat(result.key, result.value))
-					: showsStatus && run.status !== "running"
-						? statusLabel(run.status)
-						: null}
+				{isLost
+					? t`No answer`
+					: result
+						? formatNumber(result.value, metricFormat(result.key, result.value))
+						: showsStatus && run.status !== "running"
+							? statusLabel(run.status)
+							: null}
 			</span>
 			<span className="hidden min-w-12 whitespace-nowrap text-right text-muted-foreground text-xs tabular-nums @min-[270px]:inline">
 				{formatCompactRelativeTime(

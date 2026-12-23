@@ -1,9 +1,19 @@
-import { DEFAULT_TRAINING_LIMITS, type TrainingLimits } from "@anvil/core";
+import {
+	DEFAULT_TRAINING_LIMITS,
+	type Machine,
+	type SpendingLimits,
+	type TrainingLimits,
+} from "@anvil/core";
 import type { SessionClient } from "@superset/chat/client";
 import type { TeamDetails } from "renderer/routes/_authenticated/_dashboard/training/teams/types";
 import type { RunRecord } from "renderer/routes/_authenticated/_dashboard/training/types";
 import { create } from "zustand";
 import { DEMO_MODELS, makeDemoRuns } from "./fixtures";
+import {
+	makeDemoMachines,
+	makeDemoProposal,
+	makeDemoRemoteRuns,
+} from "./places";
 import { createDemoSessionClient } from "./session";
 import { makeDemoTeams } from "./teams";
 
@@ -16,6 +26,10 @@ export interface DemoData {
 	chat: SessionClient;
 	python: string | null;
 	limits: TrainingLimits;
+	machines: Machine[];
+	runpodConnected: boolean;
+	spendingLimits: SpendingLimits;
+	proposals: ReturnType<typeof makeDemoProposal>[];
 }
 
 export const useAnvilDemoStore = create<{
@@ -33,11 +47,17 @@ export const useAnvilDemoStore = create<{
 				id,
 				chat: createDemoSessionClient(id, now),
 				now,
-				runs: makeDemoRuns(now),
+				runs: [...makeDemoRuns(now), ...makeDemoRemoteRuns(now)].toSorted(
+					(a, b) => b.createdAt - a.createdAt,
+				),
 				teams: makeDemoTeams(now),
 				downloads: [DEMO_MODELS[0].id, DEMO_MODELS[2].id],
 				python: "/usr/bin/python3",
 				limits: DEFAULT_TRAINING_LIMITS,
+				machines: makeDemoMachines(now),
+				runpodConnected: true,
+				spendingLimits: { maxUsdPerMonth: 20, maxUsdPerRun: 5 },
+				proposals: [makeDemoProposal(now)],
 			},
 		});
 	},

@@ -1,0 +1,1 @@
+export { usePlaceName } from "./usePlaceName";

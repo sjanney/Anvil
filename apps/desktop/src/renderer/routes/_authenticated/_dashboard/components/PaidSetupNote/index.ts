@@ -1,0 +1,1 @@
+export { PaidSetupNote } from "./PaidSetupNote";

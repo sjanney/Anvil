@@ -18,6 +18,8 @@ export interface CatalogEntry {
 	mark?: ReactNode;
 	/** Set for a row that opens another page, so the arrow keys only move over it. */
 	runId?: string;
+	/** Set for a row that does something, so the arrow keys only move over it. */
+	isAction?: boolean;
 }
 
 export interface CatalogSection {
@@ -83,14 +85,15 @@ export function CatalogList({
 					)}
 					<ul>
 						{entries.map((entry) => {
-							const isOpen = !entry.runId && entry.id === openId;
+							const isPage = !!entry.runId || !!entry.isAction;
+							const isOpen = !isPage && entry.id === openId;
 							return (
 								<li key={entry.id} className="px-1.5">
 									<button
 										type="button"
-										data-entry={entry.runId ? "page" : "pane"}
+										data-entry={isPage ? "page" : "pane"}
 										aria-current={isOpen ? "page" : undefined}
-										title={entry.runId ? entry.name : entry.id}
+										title={isPage ? entry.name : entry.id}
 										onClick={() => onOpen(entry)}
 										className={cn(
 											"grid min-h-8 w-full grid-cols-[1.25rem_minmax(0,1fr)_auto] items-center gap-2 rounded-md px-2 py-1 text-left text-[13px] outline-none hover:bg-fill-hover focus-visible:ring-2 focus-visible:ring-ring/60 focus-visible:ring-inset",

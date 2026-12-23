@@ -1,4 +1,9 @@
-import { isTinyTextModelSpec, type RunSpec, runSpecSchema } from "@anvil/core";
+import {
+	isPaidPlace,
+	isTinyTextModelSpec,
+	type RunSpec,
+	runSpecSchema,
+} from "@anvil/core";
 import { Trans } from "@lingui/react/macro";
 import { errorMessage } from "@superset/i18n/errors";
 import { Badge } from "@superset/ui/badge";
@@ -9,8 +14,13 @@ import { useNavigate } from "@tanstack/react-router";
 import { useId, useState } from "react";
 import { useAnvilHost } from "renderer/lib/anvil-demo/useAnvilHost";
 import { AnvilDisclosure } from "renderer/routes/_authenticated/_dashboard/components/AnvilDisclosure";
+import { useAnvilPlaces } from "../../hooks/useAnvilPlaces";
 import { useGpuLabel } from "../../hooks/useGpuLabel";
+import { usePlaceName } from "../../hooks/usePlaceName";
+import { useTrainingCompute } from "../../hooks/useTrainingCompute";
+import { paidTimeLimit } from "../../utils/paidRun";
 import { AnvilRunCard } from "../AnvilRunCard";
+import { PaidRunProposal } from "./components/PaidRunProposal";
 
 export function AnvilRunProposalCard({
 	proposalId,
@@ -56,9 +66,36 @@ export function AnvilRunProposalCard({
 		},
 	});
 	const plan = proposal.data;
+	const isPaid = isPaidPlace(plan?.place);
+	const places = useAnvilPlaces({
+		enabled: !!plan?.place && plan.place.kind !== "local",
+		live: plan?.status === "pending",
+	});
+	const compute = useTrainingCompute({ enabled: isPaid });
+	const placeName = usePlaceName();
 	if (!plan) return null;
 	if (plan.status === "approved")
 		return showRun ? <AnvilRunCard runId={proposalId} /> : null;
+	const name = placeName(plan.place, places);
+
+	if (isPaid && plan.status === "pending") {
+		const hostMinutes = compute.data?.limits.maxRunMinutes;
+		return (
+			<PaidRunProposal
+				name={plan.spec.name}
+				projectName={projectName}
+				placeName={name ?? ""}
+				usdPerHour={plan.usdPerHour ?? null}
+				maxMinutes={hostMinutes && paidTimeLimit(plan.spec, hostMinutes)}
+				command={[plan.spec.command, ...plan.spec.args].join(" ")}
+				costs={places.costs}
+				isResolving={resolve.isPending}
+				error={resolve.error ? errorMessage(resolve.error) : null}
+				onApprove={() => resolve.mutate({ approve: true })}
+				onDecline={() => resolve.mutate({ approve: false })}
+			/>
+		);
+	}
 
 	function start() {
 		if (edit === null) {
@@ -89,7 +126,7 @@ export function AnvilRunProposalCard({
 			</div>
 			<p className="text-muted-foreground text-sm">
 				{projectName && <>{projectName} · </>}
-				{gpuLabel(plan)}
+				{name ?? gpuLabel(plan)}
 			</p>
 			{plan.status === "pending" && isTinyTextModelSpec(plan.spec) && (
 				<p className="rounded-lg bg-[var(--anvil-air)] px-3 py-2 text-sm">

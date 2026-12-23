@@ -10,7 +10,9 @@ import { electronTrpc } from "renderer/lib/electron-trpc";
 import { DiskLimitButton } from "renderer/routes/_authenticated/_dashboard/components/DiskLimitButton";
 import { StateScreenShell } from "renderer/routes/_authenticated/_dashboard/components/StateScreenShell";
 import { useAnvilRun } from "renderer/routes/_authenticated/_dashboard/hooks/useAnvilRun";
+import { useRunPlace } from "renderer/routes/_authenticated/_dashboard/hooks/useRunPlace";
 import { useRunWaits } from "renderer/routes/_authenticated/_dashboard/hooks/useRunWaits";
+import { runCost } from "renderer/routes/_authenticated/_dashboard/utils/runCost";
 import { RunAgentToggle } from "../components/RunAgentToggle";
 import { useDeleteRun } from "../hooks/useDeleteRun";
 import { useRunHistory } from "../hooks/useRunHistory";
@@ -18,8 +20,10 @@ import { useRunAgent } from "../providers/RunAgentProvider";
 import { hasRepeat, previousBest } from "../utils/runMetrics";
 import { fixRunPrompt, reviewRunPrompt } from "../utils/runPrompts";
 import { EvalAnswers } from "./components/EvalAnswers";
+import { PaidRelaunchDialog } from "./components/PaidRelaunchDialog";
 import { RunCode } from "./components/RunCode";
 import { RunRecordView } from "./components/RunRecordView";
+import { usePaidRelaunch } from "./hooks/usePaidRelaunch";
 import { useRelaunchRun } from "./hooks/useRelaunchRun";
 import { useRunNotes } from "./hooks/useRunNotes";
 
@@ -38,7 +42,11 @@ function RunPage() {
 	const { activeHostUrl, client } = useAnvilHost();
 	const { run, cancel, isLoading } = useAnvilRun(runId);
 	const relaunch = useRelaunchRun(runId);
+	const paidRelaunch = usePaidRelaunch(run, relaunch.mutate);
 	const history = useRunHistory();
+	const { placeNameOf, charges } = useRunPlace(run ? [run] : [], {
+		live: true,
+	});
 	const waits = useRunWaits(run?.status === "queued");
 	const remove = useDeleteRun();
 	const openFolder = electronTrpc.external.openFolderInFinder.useMutation({
@@ -102,9 +110,25 @@ function RunPage() {
 			],
 		});
 
+	const confirmGiveUp = () =>
+		alert({
+			title: t`Stop waiting for this machine?`,
+			description: t`Anvil marks the run canceled. The training can still run on that machine.`,
+			actions: [
+				{ label: t`Keep waiting`, variant: "outline", onClick: () => {} },
+				{
+					label: t`Stop waiting`,
+					variant: "destructive",
+					onClick: () => cancel.mutate(),
+				},
+			],
+		});
+
 	return (
 		<RunRecordView
 			run={run}
+			placeName={placeNameOf(run)}
+			cost={runCost(run, charges, now.getTime())}
 			wait={waits.get(runId)}
 			waitAction={<DiskLimitButton />}
 			onDelete={confirmDelete}
@@ -144,7 +168,8 @@ function RunPage() {
 			agentToggle={<RunAgentToggle />}
 			onBack={() => navigate({ to: "/training" })}
 			onCancel={() => cancel.mutate()}
-			onRelaunch={(request) => relaunch.mutate(request)}
+			onRelaunch={paidRelaunch.relaunch}
+			onGiveUp={confirmGiveUp}
 			onAskAgent={() =>
 				agent.ask(
 					run.status === "failed" ? fixRunPrompt(run) : reviewRunPrompt(run),
@@ -152,6 +177,7 @@ function RunPage() {
 			}
 		>
 			{!!answers.data?.length && <EvalAnswers answers={answers.data} />}
+			{paidRelaunch.dialog && <PaidRelaunchDialog {...paidRelaunch.dialog} />}
 		</RunRecordView>
 	);
 }

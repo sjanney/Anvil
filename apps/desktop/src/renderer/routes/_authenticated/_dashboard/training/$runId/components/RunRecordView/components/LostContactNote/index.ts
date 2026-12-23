@@ -1,0 +1,1 @@
+export { LostContactNote } from "./LostContactNote";

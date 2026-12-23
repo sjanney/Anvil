@@ -2,6 +2,7 @@ import { useLingui } from "@lingui/react/macro";
 import { errorMessage } from "@superset/i18n/errors";
 import { toast } from "@superset/ui/sonner";
 import { useFolderFirstImport } from "renderer/routes/_authenticated/_dashboard/components/AddRepositoryModals/hooks/useFolderFirstImport";
+import { useAnvilPlaces } from "../../../../../hooks/useAnvilPlaces";
 import { useTestModels } from "../../../../hooks/useTestModels";
 import { useTrainingRuns } from "../../../../hooks/useTrainingRuns";
 import { NewRunDialog } from "../../../NewRunDialog";
@@ -31,6 +32,7 @@ function OpenNewRun({
 	const { projects, refreshProjects, launch, compute, computeUnavailable } =
 		useTrainingRuns(true);
 	const { models } = useTestModels();
+	const places = useAnvilPlaces();
 	const folderImport = useFolderFirstImport({
 		onError: (message) => toast.error(t`Import failed: ${message}`),
 	});
@@ -45,6 +47,7 @@ function OpenNewRun({
 				.filter(({ kind }) => kind === "model")
 				.map(({ name }) => name)}
 			compute={compute}
+			places={places}
 			guidedAvailable={!computeUnavailable}
 			isLaunching={launch.isPending}
 			launchError={launch.error ? errorMessage(launch.error) : null}

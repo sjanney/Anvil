@@ -317,6 +317,10 @@ msgstr "{0, plural, one {已归档 # 个工作区} other {已归档 # 个工作�
 msgid "{0, plural, one {# workspace} other {# workspaces}}"
 msgstr "{0, plural, one {#个工作区} other {#个工作区}}"
 
+#. placeholder {0}: lost.length
+msgid "{0, plural, one {Anvil lost contact with # run. It may still be training.} other {Anvil lost contact with # runs. They may still be training.}}"
+msgstr "{0, plural, other {Anvil 与 # 个运行失去联系。它们可能仍在训练。}}"
+
 #. placeholder {0}: targets.length
 msgid "{0, plural, one {Archived # automation} other {Archived # automations}}"
 msgstr "{0, plural, one {已归档 # 个自动化} other {已归档 # 个自动化}}"
@@ -535,6 +539,7 @@ msgstr "{0}，尾号{1}"
 msgid "{0} files already exist in {where}. Do you want to replace them?"
 msgstr "{where}中已存在{0}个文件。是否要替换它们？"
 
+#. placeholder {0}: formatBytes(check.freeDiskBytes)
 #. placeholder {0}: formatBytes(data.freeDiskBytes)
 #. placeholder {0}: formatBytes(free)
 msgid "{0} free"
@@ -629,7 +634,9 @@ msgstr "{1}项检查中有{0}项在运行"
 msgid "{0} of {1} GB"
 msgstr "{0} / {1} GB"
 
+#. placeholder {0}: watts(powerW)
 #. placeholder {0}: watts(processor.powerW)
+#. placeholder {1}: watts(powerLimitW)
 #. placeholder {1}: watts(processor.powerLimitW)
 msgctxt "watts"
 msgid "{0} of {1} W"
@@ -709,6 +716,7 @@ msgstr "{0} 已更新"
 msgid "{0} vs {1}"
 msgstr "{0} 对战 {1}"
 
+#. placeholder {0}: watts(powerW)
 #. placeholder {0}: watts(processor.powerW)
 msgctxt "watts"
 msgid "{0} W"
@@ -1276,6 +1284,10 @@ msgstr "{hostName}已离线"
 msgid "{hotkeyText} to hide"
 msgstr "按{hotkeyText}隐藏"
 
+msgctxt "price for an hour"
+msgid "{hourly}/h"
+msgstr "{hourly}/小时"
+
 msgid "{hours, plural, one {Deleted # hour after archiving} other {Deleted # hours after archiving}}"
 msgstr "{hours, plural, one {归档 # 小时后删除} other {归档 # 小时后删除}}"
 
@@ -1333,6 +1345,9 @@ msgstr "{label} 已用配额：{summary}。打开用量设置"
 msgid "{label} used"
 msgstr "已使用 {label}"
 
+msgid "{left} is left for new runs."
+msgstr "新运行还可使用 {left}。"
+
 msgid "{level} · {gate} · {statusLabel}"
 msgstr "{level} · {gate} · {statusLabel}"
 
@@ -1353,6 +1368,9 @@ msgstr "{lines, plural, =1 {引用} other {引用 · # 行}}"
 
 msgid "{localHostName} (this device)"
 msgstr "{localHostName}（此设备）"
+
+msgid "{lost, plural, one {Anvil lost contact with # run. It may still be training.} other {Anvil lost contact with # runs. They may still be training.}}"
+msgstr "{lost, plural, other {Anvil 与 # 个运行失去联系。它们可能仍在训练。}}"
 
 msgid "{machineSize} (not on your plan)"
 msgstr "{machineSize}（不在你的套餐中）"
@@ -1423,6 +1441,9 @@ msgstr "{name} 目前无法接收消息。"
 msgid "{name} can't take messages. Your text is back in the main chat."
 msgstr "{name} 无法接收消息。你的文本已放回主聊天。"
 
+msgid "{name} did not answer"
+msgstr "{name} 没有响应"
+
 msgid "{name} failed"
 msgstr "{name} 失败"
 
@@ -1457,6 +1478,12 @@ msgstr "{name} 已安装"
 #. js-lingui-explicit-id
 msgid "serverError.plugins.marketplaceNotAdded"
 msgstr "{name} 尚未添加"
+
+msgid "{name} is not available yet"
+msgstr "{name} 尚不可用"
+
+msgid "{name} is not checked yet"
+msgstr "{name} 尚未检查"
 
 msgid "{name} is over the {MAX_ATTACHMENT_MB} MB limit"
 msgstr "{name} 超过了 {MAX_ATTACHMENT_MB} MB 的限制"
@@ -1617,6 +1644,10 @@ msgstr "每用户每月 {price}"
 msgid "{price} per user/month, {gbHours} cloud GB-hours per seat each month"
 msgstr "每用户每月 {price},每席位每月 {gbHours} 云端 GB 小时"
 
+msgctxt "price for an hour"
+msgid "{price}/h"
+msgstr "{price}/小时"
+
 msgid "{price}/user/mo"
 msgstr "{price}/用户/月"
 
@@ -1737,6 +1768,9 @@ msgstr "{skipped, plural, one {#项已跳过} other {#项已跳过}}"
 msgid "{spent} of {limit} used"
 msgstr "已使用 {spent}，共 {limit}"
 
+msgid "{spent} of {month}, and at most {run} for one run"
+msgstr "{month}已用 {spent}，单次运行最多 {run}"
+
 msgid "{starCount} stars and counting"
 msgstr "{starCount}个星标，还在增长"
 
@@ -1787,6 +1821,12 @@ msgstr "{totalPortCount, plural, one {#个端口} other {#个端口}}，分布�
 
 msgid "{totalWorkspaceCount, plural, one {# workspace} other {# workspaces}}"
 msgstr "{totalWorkspaceCount, plural, one {#个工作区} other {#个工作区}}"
+
+msgid "{training, plural, one {# run is training on {name}} other {# runs are training on {name}}}"
+msgstr "{training, plural, other {# 个运行正在 {name} 上训练}}"
+
+msgid "{training, plural, one {# training} other {# training}}"
+msgstr "{training, plural, other {# 个训练中}}"
 
 msgid "{uncommittedCount, plural, one {# file changed} other {# files changed}}"
 msgstr "{uncommittedCount, plural, one {#个文件已更改} other {#个文件已更改}}"
@@ -2137,6 +2177,9 @@ msgstr "云端自动化的指令最多 {max} 个字符"
 msgid "serverError.common.cloudWorkspaceCannotCallThis"
 msgstr "云端工作区无法调用 {path}。请在你已登录的客户端中执行。"
 
+msgid "A cost is an estimate until the bill of the provider confirms it."
+msgstr "在提供商账单确认之前，费用均为估算值。"
+
 msgid "A delete is already in progress for {workspaceName}."
 msgstr "{workspaceName}已经在删除中。"
 
@@ -2276,6 +2319,9 @@ msgstr "关于"
 #. placeholder {0}: formatElapsed(0, expectedMs)
 msgid "about {0}"
 msgstr "约 {0}"
+
+msgid "About {amount}, until the bill confirms it"
+msgstr "约 {amount}，以账单确认为准"
 
 msgid "About {displayName}"
 msgstr "关于 {displayName}"
@@ -2588,6 +2634,9 @@ msgstr "添加标签"
 msgid "Add listening agent"
 msgstr "添加监听智能体"
 
+msgid "Add machine"
+msgstr "添加机器"
+
 msgid "Add member"
 msgstr "添加成员"
 
@@ -2756,6 +2805,9 @@ msgstr "正在加入队列…"
 
 msgid "Adding..."
 msgstr "正在添加..."
+
+msgid "Address"
+msgstr "地址"
 
 msgid "Address Comments with Agent"
 msgstr "用智能体处理评论"
@@ -3240,6 +3292,10 @@ msgstr "随时知道哪个智能体需要你，通知可直接跳转到被阻塞
 msgid "Amount"
 msgstr "金额"
 
+msgctxt "who started a run"
+msgid "An agent"
+msgstr "代理"
+
 msgid "An agent completes multi-file changes end to end."
 msgstr "智能体能端到端完成跨文件改动。"
 
@@ -3318,6 +3374,9 @@ msgstr "另一个 Dev"
 msgid "another device"
 msgstr "另一台设备"
 
+msgid "Another machine"
+msgstr "另一台机器"
+
 msgid "Another row already uses this name."
 msgstr "其他行已使用此名称。"
 
@@ -3343,8 +3402,23 @@ msgstr "Anthropic拒绝了此令牌。"
 msgid "Anvil also stops a run when its loss explodes or is not a number."
 msgstr "当损失激增或不是数字时，Anvil 也会停止运行。"
 
+msgid "Anvil connects with SSH, using your own keys and SSH settings."
+msgstr "Anvil 使用您自己的密钥和 SSH 设置通过 SSH 连接。"
+
+msgid "Anvil could not load other machines, so this run trains on this machine."
+msgstr "Anvil 无法加载其他机器，因此本次运行在本机训练。"
+
+msgid "Anvil could not reach this machine"
+msgstr "Anvil 无法连接到这台机器"
+
+msgid "Anvil forgets {name}. Files on that machine stay there."
+msgstr "Anvil 将移除 {name}。该机器上的文件保留不动。"
+
 msgid "Anvil found no GPU, so runs use the CPU, one at a time."
 msgstr "Anvil 没有找到 GPU，因此运行会逐个使用 CPU。"
+
+msgid "Anvil found no GPU. Runs there use the CPU."
+msgstr "Anvil 未发现 GPU。那里的运行使用 CPU。"
 
 msgid "Anvil has no saved code for this run. It saves the code of each run in a Git project."
 msgstr "Anvil 没有保存此运行的代码。在 Git 项目中，它会保存每次运行的代码。"
@@ -3352,8 +3426,23 @@ msgstr "Anvil 没有保存此运行的代码。在 Git 项目中，它会保存�
 msgid "Anvil holds some rows back to measure the validation loss."
 msgstr "Anvil 会留出一部分行来测量验证损失。"
 
+msgid "Anvil keeps the key in the system keychain and does not show it again."
+msgstr "Anvil 将密钥保存在系统钥匙串中，且不再显示。"
+
+msgid "Anvil marks the run canceled. The training can still run on that machine."
+msgstr "Anvil 会将该运行标记为已取消。那台机器上的训练可能仍在继续。"
+
 msgid "Anvil reads Hugging Face Trainer logs, and lines such as \"step 10 loss 0.5\". For any other script, write one line for each step:"
 msgstr "Anvil 会读取 Hugging Face Trainer 日志以及类似 \"step 10 loss 0.5\" 的行。对于其他脚本，请每一步写入一行："
+
+msgid "Anvil refuses a run that could cost more than these. 0 turns paid runs off."
+msgstr "Anvil 会拒绝花费可能超过上限的运行。设为 0 即关闭付费运行。"
+
+msgid "Anvil removes the API key from the system keychain."
+msgstr "Anvil 将从系统钥匙串中删除 API 密钥。"
+
+msgid "Anvil sends your code and dataset to {placeName}, then brings back the logs, metrics and checkpoints."
+msgstr "Anvil 将您的代码和数据集发送到 {placeName}，然后取回日志、指标和检查点。"
 
 msgid "Anvil stopped this run at its time limit."
 msgstr "已达到时间限制，Anvil 停止了此次运行。"
@@ -3584,11 +3673,17 @@ msgctxt "job application"
 msgid "Apply"
 msgstr "申请"
 
+msgid "Approve"
+msgstr "批准"
+
 msgid "Approve edits"
 msgstr "批准编辑"
 
 msgid "Approve for me"
 msgstr "替我批准"
+
+msgid "Approve, up to {most}"
+msgstr "批准，最多 {most}"
 
 msgid "approved"
 msgstr "已批准"
@@ -4836,6 +4931,9 @@ msgstr "更改图标"
 msgid "Change limit"
 msgstr "更改限制"
 
+msgid "Change limits"
+msgstr "更改限制"
+
 msgid "Change location"
 msgstr "更改位置"
 
@@ -5006,6 +5104,9 @@ msgstr "聊天"
 msgid "Chats and tasks need {agents}. You can install it later in Settings → Agents, or when you start your first chat."
 msgstr "聊天和任务需要 {agents}。你可以稍后在 设置 → 智能体 中安装，或在开始第一个聊天时安装。"
 
+msgid "Check"
+msgstr "检查"
+
 msgid "Check again"
 msgstr "重新检查"
 
@@ -5023,6 +5124,9 @@ msgstr "检查更新..."
 
 msgid "Check in on your agents from anywhere with our mobile app. Start work on your computer, cloud or remote machine. Comes with native PR, diff, and page viewer."
 msgstr "用我们的移动应用随时随地查看智能体。在你的电脑、云端或远程机器上开始工作。内置原生的 PR、diff 和页面查看器。"
+
+msgid "Check it to see its GPUs, memory and disk."
+msgstr "检查后可查看其 GPU、内存和磁盘。"
 
 msgid "Check my setup"
 msgstr "检查我的配置"
@@ -6048,6 +6152,10 @@ msgstr "与 {0} 冲突"
 msgid "Connect"
 msgstr "连接"
 
+msgctxt "a cloud provider of GPUs"
+msgid "Connect"
+msgstr "连接"
+
 msgid "Connect {account}"
 msgstr "连接 {account}"
 
@@ -6110,6 +6218,9 @@ msgstr "连接 GitHub…"
 
 msgid "Connect Google"
 msgstr "连接Google"
+
+msgid "Connect it on the Compute page"
+msgstr "请在“计算资源”页面连接"
 
 msgid "Connect Linear"
 msgstr "连接Linear"
@@ -6610,11 +6721,26 @@ msgstr "费用"
 msgid "Cost · $ per merged PR"
 msgstr "成本 · 每个已合并 PR 的美元费用"
 
+msgid "Cost by day"
+msgstr "每日费用"
+
+msgid "Cost of each day this month"
+msgstr "本月每天的费用"
+
 msgid "Cost per merged PR"
 msgstr "每个合并 PR 的费用"
 
 msgid "Cost to you: $0"
 msgstr "你的费用：$0"
+
+msgid "Costs"
+msgstr "费用"
+
+msgid "Could cost {cost}, over your {monthLimit} limit for the month"
+msgstr "可能花费 {cost}，超过您的每月上限 {monthLimit}"
+
+msgid "Could cost {cost}, over your {runLimit} limit for a run"
+msgstr "可能花费 {cost}，超过您的单次运行上限 {runLimit}"
 
 msgid "Could not add agent"
 msgstr "无法添加智能体"
@@ -6666,6 +6792,9 @@ msgstr "无法连接 {plugin}。请重试。"
 
 msgid "Could not copy the link"
 msgstr "无法复制链接"
+
+msgid "Could not copy to the clipboard"
+msgstr "无法复制到剪贴板"
 
 msgid "Could not create cloud workspace"
 msgstr "无法创建云端工作区"
@@ -8519,6 +8648,9 @@ msgstr "断开连接"
 msgid "Disconnect {accountLogin}?"
 msgstr "断开 {accountLogin} 的连接？"
 
+msgid "Disconnect {name}?"
+msgstr "断开 {name}？"
+
 msgid "Disconnect {title}"
 msgstr "断开 {title}"
 
@@ -9254,6 +9386,9 @@ msgstr "按esc关闭"
 msgid "esc to exit"
 msgstr "esc退出"
 
+msgid "estimate"
+msgstr "估算"
+
 msgid "estimated cost"
 msgstr "预计费用"
 
@@ -9284,6 +9419,9 @@ msgstr "每个智能体都在各自的 Git worktree 和分支中运行，使工�
 
 msgid "Every axis is carrying its weight for the next tier. Hold it and the tier follows."
 msgstr "每个维度都在为下一等级出力。保持住，等级自然会来。"
+
+msgid "Every charge"
+msgstr "所有扣费"
 
 msgid "Every day at <0>9:00 AM</0>"
 msgstr "每天 <0>上午 9:00</0>"
@@ -10282,8 +10420,8 @@ msgstr "用 LoRA 微调小型模型"
 msgid "Fine-tune an adapter (LoRA)"
 msgstr "微调适配器 (LoRA)"
 
-msgid "Fine-tune an open model on your data, or run your own training script on this machine."
-msgstr "用你的数据微调开放模型，或在这台机器上运行你自己的训练脚本。"
+msgid "Fine-tune an open model on your data, or run your own training script."
+msgstr "用您的数据微调开放模型，或运行您自己的训练脚本。"
 
 msgid "Fine-tune with LoRA"
 msgstr "使用 LoRA 微调"
@@ -10476,6 +10614,9 @@ msgstr "对于项目，请打开导入器进行关联。"
 msgid "For a run that prints nothing and saves no new metrics."
 msgstr "适用于既没有输出、也没有保存新指标的运行。"
 
+msgid "For all providers together."
+msgstr "所有提供商合计。"
+
 msgid "For bug reports and feature requests, the fastest path is a GitHub issue at <0>{githubHandle}</0>. Our community lives on <1>Discord</1>, and we post updates on <2>X ({xHandle})</2> and <3>LinkedIn</3>."
 msgstr "报告bug和提需求，最快的方式是在<0>{githubHandle}</0>提一个GitHub议题。我们的社区在<1>Discord</1>，更新会发布在<2>X（{xHandle}）</2>和<3>LinkedIn</3>。"
 
@@ -10621,8 +10762,19 @@ msgstr "创始工程师"
 msgid "Free"
 msgstr "免费版"
 
+msgctxt "a GPU that can be rented"
+msgid "Free"
+msgstr "空闲"
+
+msgctxt "it costs nothing"
+msgid "Free"
+msgstr "免费"
+
 msgid "Free credits"
 msgstr "免费额度"
+
+msgid "Free disk"
+msgstr "可用磁盘"
 
 msgid "Free disk space to keep (GiB)"
 msgstr "要保留的可用磁盘空间 (GiB)"
@@ -11032,6 +11184,12 @@ msgstr "GPU {0}"
 msgctxt "how many GPUs a training run uses"
 msgid "GPU × {0}"
 msgstr "GPU × {0}"
+
+msgid "GPUs and prices"
+msgstr "GPU 和价格"
+
+msgid "GPUs at the last check"
+msgstr "上次检查时的 GPU"
 
 msgid "Grant the OS permissions Paradev needs."
 msgstr "授予Paradev所需的系统权限。"
@@ -11539,6 +11697,12 @@ msgstr "如果找不到 `paradev`，请改用 `superset` 运行同一命令：�
 
 msgid "If ChatGPT says device code sign-in is off, turn it on in ChatGPT settings and start again."
 msgstr "如果 ChatGPT 提示设备代码登录已关闭，请在 ChatGPT 设置中开启，然后重新开始。"
+
+msgid "If every paid run that waits or trains now uses its full time limit, that rises to {atMost}."
+msgstr "如果所有等待中或训练中的付费运行都用满时间限制，金额将升至 {atMost}。"
+
+msgid "If this computer never connected to it, first run <0>ssh {shownTarget}</0> once in a terminal and accept its host key."
+msgstr "如果本机从未连接过它，请先在终端中运行一次 <0>ssh {shownTarget}</0> 并接受其主机密钥。"
 
 msgid "If you choose to move, save your branches and export the data you want to keep. Exports do not import Conductor chats into {companyName}."
 msgstr "如果你决定迁移，请保存分支并导出要保留的数据。导出文件不能将 Conductor 聊天导入 {companyName}。"
@@ -12512,6 +12676,9 @@ msgstr "最近智能体活动{0}"
 msgid "Last agent message"
 msgstr "最近一条智能体消息"
 
+msgid "Last check"
+msgstr "上次检查"
+
 msgid "Last day of each month"
 msgstr "每月最后一天"
 
@@ -12689,6 +12856,9 @@ msgstr "已退出组织"
 
 msgid "Left team"
 msgstr "已退出团队"
+
+msgid "Left this month"
+msgstr "本月剩余"
 
 msgid "Less"
 msgstr "少"
@@ -13292,6 +13462,12 @@ msgstr "长时间悬停才出现、只显示快捷键的tooltip；它的chip样�
 msgid "Long-running commands, such as a dev server. Each workspace opens the default one when it starts."
 msgstr "长时间运行的命令，例如开发服务器。每个工作区启动时会打开默认终端。"
 
+msgid "Longest allowed"
+msgstr "允许的最长时间"
+
+msgid "Longest allowed ({longest})"
+msgstr "允许的最长时间（{longest}）"
+
 msgid "Longest run (hours)"
 msgstr "最长运行时间（小时）"
 
@@ -13319,6 +13495,21 @@ msgstr "看起来不错"
 msgctxt "quick reply button"
 msgid "Looks good"
 msgstr "看起来不错"
+
+msgid "Lost contact {lostSince}. {lostName} may still be training."
+msgstr "{lostSince}失去联系。{lostName} 可能仍在训练。"
+
+msgid "Lost contact since {time}, it may still be training."
+msgstr "自 {time} 起失去联系，可能仍在训练。"
+
+msgid "Lost contact with {name}"
+msgstr "与 {name} 失去联系"
+
+msgid "Lost contact with {placeName} since {time}, it may still be training."
+msgstr "自 {time} 起与 {placeName} 失去联系，可能仍在训练。"
+
+msgid "Lost contact, it may still be training."
+msgstr "失去联系，可能仍在训练。"
 
 msgid "Low"
 msgstr "低"
@@ -13945,11 +14136,20 @@ msgstr "多数开发者"
 msgid "Most examples to use"
 msgstr "最多使用的示例数"
 
+msgid "Most it can cost"
+msgstr "最高费用"
+
 msgid "Most of software history"
 msgstr "软件史的大部分时间"
 
 msgid "Most runs"
 msgstr "最多运行次数"
+
+msgid "Most to spend in a month (USD)"
+msgstr "每月最多支出 （USD）"
+
+msgid "Most to spend on one run (USD)"
+msgstr "单次运行最多支出 （USD）"
 
 msgid "Most training time (hours)"
 msgstr "最长训练时间（小时）"
@@ -14217,6 +14417,10 @@ msgstr "网络"
 msgid "Network Changed"
 msgstr "网络已变更"
 
+msgid "Never"
+msgstr "从未"
+
+msgctxt "a check of a machine"
 msgid "Never"
 msgstr "从未"
 
@@ -14537,6 +14741,9 @@ msgstr "暂无智能体"
 msgid "No agents yet."
 msgstr "暂无智能体。"
 
+msgid "No answer"
+msgstr "无响应"
+
 msgid "No API keys yet."
 msgstr "暂无API密钥。"
 
@@ -14585,6 +14792,9 @@ msgstr "此分支上还没有改动。"
 
 msgid "No changes to display."
 msgstr "没有可显示的改动。"
+
+msgid "No charges this month."
+msgstr "本月没有扣费。"
 
 msgid "No chats found"
 msgstr "未找到聊天"
@@ -14733,6 +14943,9 @@ msgstr "未找到字体。"
 
 msgid "No git remote detected"
 msgstr "未检测到git远程仓库"
+
+msgid "No GPU is offered now."
+msgstr "当前没有提供任何 GPU。"
 
 msgid "No group"
 msgstr "无分组"
@@ -14965,6 +15178,12 @@ msgstr "此分支没有PR"
 
 msgid "No prefix"
 msgstr "无前缀"
+
+msgid "No price"
+msgstr "无价格"
+
+msgid "No price, so Anvil cannot limit the cost"
+msgstr "没有价格，因此 Anvil 无法限制费用"
 
 msgid "No priority"
 msgstr "无优先级"
@@ -15243,6 +15462,9 @@ msgstr "无"
 msgid "None"
 msgstr "无"
 
+msgid "None is free now"
+msgstr "当前没有空闲"
+
 msgid "None of these runs wrote metrics.json yet."
 msgstr "这些运行均未写入 metrics.json。"
 
@@ -15273,11 +15495,17 @@ msgstr "未通过身份验证。请提供bearer JWT、x-api-key或session。"
 msgid "Not available on this server"
 msgstr "此服务器不可用"
 
+msgid "Not available yet"
+msgstr "尚不可用"
+
 msgid "Not better than the best earlier run"
 msgstr "未优于此前最佳运行"
 
 msgid "Not bound · configure in Settings → Links"
 msgstr "未绑定 · 在设置→链接中配置"
+
+msgid "Not checked yet"
+msgstr "尚未检查"
 
 msgid "Not configured"
 msgstr "未配置"
@@ -15347,6 +15575,9 @@ msgstr "不在此版本中"
 
 msgid "Not passed to workspaces"
 msgstr "不会传给工作区"
+
+msgid "Not reachable at the last check"
+msgstr "上次检查时无法连接"
 
 msgid "Not receiving events yet: Microsoft Graph refused the notification subscriptions. Check the app's admin consent and protected API approval, then reconnect."
 msgstr "尚未接收到事件：Microsoft Graph拒绝了通知订阅。请检查应用的管理员同意和受保护API的审批，然后重新连接。"
@@ -15431,6 +15662,9 @@ msgstr "没有需要重试的运行"
 
 msgid "Nothing published in the last 30 days yet. Your rank appears once usage from this machine syncs, publishing as <0>{handle}</0>."
 msgstr "最近30天还没有已公开的数据。待本机用量同步后，你的排名就会显示，将以<0>{handle}</0>身份公开。"
+
+msgid "Nothing starts until you approve."
+msgstr "在您批准之前不会启动任何内容。"
 
 msgid "Nothing to connect: it works on its own."
 msgstr "无需连接任何内容：它可以独立工作。"
@@ -16529,6 +16763,9 @@ msgstr "其他环境"
 msgid "Other Hosts"
 msgstr "其他主机"
 
+msgid "Other machines"
+msgstr "其他机器"
+
 msgid "Other people are using this project. Type <0>{projectName}</0> to confirm."
 msgstr "其他人正在使用此项目。输入 <0>{projectName}</0> 以确认。"
 
@@ -16710,6 +16947,24 @@ msgstr "付费套餐"
 
 msgid "Paid plans are priced per user per month and billed for each active seat on your team. {planPrices}."
 msgstr "付费套餐按每用户每月定价，并按团队中的每个活跃席位计费。{planPrices}。"
+
+msgid "Paid run"
+msgstr "付费运行"
+
+msgid "Paid runs"
+msgstr "付费运行"
+
+msgid "Paid runs are off now."
+msgstr "付费运行当前已关闭。"
+
+msgid "Paid runs are off until both limits are above 0."
+msgstr "两个上限都大于 0 之前，付费运行保持关闭。"
+
+msgid "Paid runs are off. {spent} spent in {month}."
+msgstr "付费运行已关闭。{month}已支出 {spent}。"
+
+msgid "Paid runs are off. Set limits on Compute."
+msgstr "付费运行已关闭。请在“计算资源”中设置上限。"
 
 msgid "Paid work trial"
 msgstr "带薪工作试用"
@@ -17100,6 +17355,9 @@ msgstr "{organizationName} 以外的人将失去访问权限，公开链接也�
 
 msgid "People with access"
 msgstr "有访问权限的人"
+
+msgid "Per hour"
+msgstr "每小时"
 
 msgid "per merged PR"
 msgstr "每个合并 PR"
@@ -17678,6 +17936,9 @@ msgstr "专业版和企业版。Microsoft Teams 触发器需要企业版。降�
 msgid "Pro Features"
 msgstr "Pro功能"
 
+msgid "Problem"
+msgstr "问题"
+
 msgid "Process"
 msgstr "进程"
 
@@ -17986,6 +18247,9 @@ msgstr "Python 3"
 
 msgid "Python executable"
 msgstr "Python 可执行文件"
+
+msgid "Python on that machine"
+msgstr "该机器上的 Python"
 
 msgid "Query events and feature flags"
 msgstr "查询事件和功能开关"
@@ -18364,6 +18628,9 @@ msgctxt "cloud workspace status"
 msgid "Ready"
 msgstr "就绪"
 
+msgid "Ready at the last check"
+msgstr "上次检查时就绪"
+
 msgid "Ready for a run"
 msgstr "可以开始运行"
 
@@ -18383,6 +18650,9 @@ msgstr "待审查"
 #. placeholder {0}: error.message
 msgid "Ready for review failed: {0}"
 msgstr "标记为可评审失败：{0}"
+
+msgid "Ready for runs"
+msgstr "可以运行"
 
 msgid "Ready in"
 msgstr "已就绪"
@@ -18756,6 +19026,9 @@ msgstr "可随时在“插件”中移除。"
 msgid "Remove link"
 msgstr "移除链接"
 
+msgid "Remove machine"
+msgstr "移除机器"
+
 msgid "Remove member"
 msgstr "移除成员"
 
@@ -18813,6 +19086,9 @@ msgstr "移除智能体"
 msgid "remove the PR link"
 msgstr "移除PR链接"
 
+msgid "Remove this machine?"
+msgstr "移除这台机器？"
+
 msgid "Remove trigger"
 msgstr "移除触发器"
 
@@ -18841,6 +19117,9 @@ msgstr "已移出合并队列"
 msgctxt "Paradev tool"
 msgid "Removed page storage"
 msgstr "已从页面存储中移除"
+
+msgid "Removed project"
+msgstr "已移除的项目"
 
 msgctxt "Paradev tool"
 msgid "Removed workspace share"
@@ -18937,6 +19216,9 @@ msgstr "在下拉菜单／菜单栏项中渲染已注册的快捷键"
 #. placeholder {0}: unbrokenDate(periodEnd)
 msgid "Renews on {0}"
 msgstr "将于{0}续订"
+
+msgid "Rent a GPU for one run, and pay {name} for its time."
+msgstr "为一次运行租用 GPU，按使用时间向 {name} 付费。"
 
 msgid "Reopen"
 msgstr "重新打开"
@@ -19891,11 +20173,20 @@ msgstr "在每个新的云端工作区中、智能体启动之前，作为bash�
 msgid "Runs as a bash script when the environment builds. New workspaces start from the result."
 msgstr "在构建环境时作为bash脚本运行。新工作区从构建结果开始。"
 
+msgid "Runs cannot train on {name}"
+msgstr "无法在 {name} 上训练"
+
+msgid "Runs cannot train on this machine"
+msgstr "无法在本机上训练"
+
 msgid "Runs inside the Paradev app on that device, so updating it means updating the app there."
 msgstr "运行在该设备的 Paradev 应用内，因此更新它意味着更新那台设备上的应用。"
 
 msgid "Runs land in a workspace. Review the diff, merge what's good."
 msgstr "运行结果会落在一个工作区里。审查差异，把合适的合并进去。"
+
+msgid "Runs on"
+msgstr "运行位置"
 
 msgid "Runs that found no host online"
 msgstr "未找到在线主机的运行"
@@ -20434,6 +20725,9 @@ msgstr "在 diff 旁查看 CI 检查和评审讨论，并把评论发回给智�
 
 msgid "See Conductor for current plans and account access"
 msgstr "请查看 Conductor 了解当前套餐和账户访问情况"
+
+msgid "See costs"
+msgstr "查看费用"
 
 msgid "See how {companyName}'s GitHub stars have grown over time."
 msgstr "查看 {companyName} 的 GitHub star 数随时间的增长情况。"
@@ -21032,6 +21326,9 @@ msgstr "开发者占比"
 
 msgid "Share of listed models"
 msgstr "所列模型的占比"
+
+msgid "Share of the monthly limit that is spent"
+msgstr "每月上限的已用比例"
 
 msgid "Share of tokens"
 msgstr "Token 占比"
@@ -21845,6 +22142,9 @@ msgstr "支出"
 msgid "Spend 5 days in San Francisco building with us as part of the team."
 msgstr "作为团队一员，在旧金山和我们一起开发 5 天。"
 
+msgid "Spending this month, all providers"
+msgstr "本月支出，所有提供商"
+
 msgid "Split"
 msgstr "分屏"
 
@@ -21874,6 +22174,9 @@ msgstr "分割窗格"
 
 msgid "Split Right"
 msgstr "向右拆分"
+
+msgid "Split the cost by"
+msgstr "费用划分依据"
 
 msgid "Split the current pane along its longer side"
 msgstr "沿较长的一边拆分当前窗格"
@@ -21921,6 +22224,9 @@ msgid "SS"
 msgstr "SS"
 
 msgid "SSH destination"
+msgstr "SSH 目标"
+
+msgid "SSH target"
 msgstr "SSH 目标"
 
 msgid "SSO (SAML / OIDC)"
@@ -22037,6 +22343,9 @@ msgstr "开始新的聊天"
 msgid "Start a new workspace from {branch}"
 msgstr "从 {branch} 新建工作区"
 
+msgid "Start a paid run?"
+msgstr "开始付费运行？"
+
 msgid "Start a session"
 msgstr "开始一个会话"
 
@@ -22118,8 +22427,14 @@ msgstr "在任务视图中直接从 Linear 或 GitHub 议题启动工作区，�
 msgid "Start your first cloud workspace."
 msgstr "启动你的第一个云工作区。"
 
+msgid "Start, up to {cost}"
+msgstr "开始，最多 {cost}"
+
 msgid "Started"
 msgstr "开始时间"
+
+msgid "Started by"
+msgstr "发起者"
 
 msgctxt "Paradev tool"
 msgid "Started chat session"
@@ -22311,6 +22626,12 @@ msgstr "编辑消息前请先停止智能体"
 
 msgid "Stop this team?"
 msgstr "停止此团队？"
+
+msgid "Stop waiting"
+msgstr "停止等待"
+
+msgid "Stop waiting for this machine?"
+msgstr "停止等待这台机器？"
 
 msgid "Stop watching"
 msgstr "停止关注"
@@ -22667,6 +22988,10 @@ msgstr "以 @{syncsAs} 身份同步"
 msgid "System"
 msgstr "跟随系统"
 
+msgctxt "operating system"
+msgid "System"
+msgstr "系统"
+
 msgid "System design"
 msgstr "系统设计"
 
@@ -22737,6 +23062,10 @@ msgstr "截图"
 
 msgid "Taken"
 msgstr "已被占用"
+
+msgctxt "a GPU that can be rented"
+msgid "Taken"
+msgstr "已占用"
 
 msgid "Takes effect in new agent sessions."
 msgstr "会在新的智能体会话中生效。"
@@ -23115,6 +23444,9 @@ msgstr "智能体使用其技能和工具，问题会出现在 Linear 中。"
 msgid "The agent watching the page reads each comment. It updates the page and replies in the thread."
 msgstr "关注该页面的智能体会读取每条评论，更新页面并在讨论串中回复。"
 
+msgid "The API key is in the system keychain."
+msgstr "API 密钥保存在系统钥匙串中。"
+
 msgid "The app is on {appVersion} but attached to a host service started by something else, likely an older CLI or another Paradev build. Restarting replaces it with this app's copy."
 msgstr "应用版本为 {appVersion}，但连接的是由其他程序（可能是旧版 CLI 或另一个 Paradev 版本）启动的主机服务。重启会将其替换为此应用自带的副本。"
 
@@ -23389,11 +23721,17 @@ msgstr "本地主机服务刚刚启动。正在重新连接。"
 msgid "The majority of merged agent PRs need review only, with zero human edits."
 msgstr "多数已合并的智能体PR只需审查，无需任何人工修改。"
 
+msgid "The metrics and output end there until it answers."
+msgstr "在它响应之前，指标和输出停在此处。"
+
 msgid "The model declined to continue"
 msgstr "模型拒绝继续"
 
 msgid "The model gave an empty answer."
 msgstr "模型给出了空回答。"
+
+msgid "The most it can cost includes {setup} minutes of setup, to start the machine and to copy the results back."
+msgstr "最高费用包含 {setup} 分钟的准备时间，用于启动机器和将结果复制回来。"
 
 msgid "The move service couldn't be reached."
 msgstr "无法连接移动服务。"
@@ -23489,6 +23827,9 @@ msgstr "插件更改未在 {seconds} 秒内完成。"
 msgid "The pool resets every month."
 msgstr "额度池每月重置。"
 
+msgid "The price for an hour times the time limit of the run."
+msgstr "每小时价格乘以运行的时间限制。"
+
 msgid "The primary repository must be one of the environment's repositories"
 msgstr "主仓库必须是该环境的仓库之一"
 
@@ -23498,6 +23839,9 @@ msgstr "按原样使用项目的检出: 文件和分支是共享的"
 #. placeholder {0}: params?.status
 msgid "The provider answered {0}."
 msgstr "提供商返回了{0}。"
+
+msgid "The Python that has your training packages there."
+msgstr "该机器上装有您训练软件包的 Python。"
 
 msgid "The recorded settings are the same. The difference may be in the code."
 msgstr "记录的设置相同。差异可能在代码中。"
@@ -23925,6 +24269,12 @@ msgstr "这个邀请已被接受。"
 msgid "This invitation link is invalid or has expired."
 msgstr "这个邀请链接无效或已过期。"
 
+msgid "This is over your limit for one run."
+msgstr "这超过了您的单次运行上限。"
+
+msgid "This is over your limit for the month."
+msgstr "这超过了您的每月上限。"
+
 msgid "This is taking longer than expected."
 msgstr "所需时间比预期更长。"
 
@@ -24177,6 +24527,12 @@ msgstr "此用户在此设备上运行主机服务，无法被移除。"
 msgid "This user runs the host service for this device and must remain an owner."
 msgstr "此用户在此设备上运行主机服务，必须保持所有者身份。"
 
+msgid "This version of Anvil cannot train there. A machine that you can reach with SSH works under Other machines."
+msgstr "此版本的 Anvil 无法在那里训练。可通过 SSH 连接的机器可在“其他机器”中使用。"
+
+msgid "This version of Anvil trains on this machine only."
+msgstr "此版本的 Anvil 仅在本机训练。"
+
 msgid "This view hit an error"
 msgstr "此视图出错了"
 
@@ -24299,6 +24655,9 @@ msgstr "时间"
 msgctxt "how long a run took"
 msgid "Time"
 msgstr "用时"
+
+msgid "Time limit"
+msgstr "时间限制"
 
 msgid "Time shown in the charts"
 msgstr "图表显示的时间"
@@ -24551,6 +24910,9 @@ msgstr "总费用"
 msgid "Total due"
 msgstr "应付总额"
 
+msgid "Total shown"
+msgstr "所示合计"
+
 msgid "Total spend"
 msgstr "总花费"
 
@@ -24596,6 +24958,9 @@ msgstr "训练中"
 msgid "Training {activeName}"
 msgstr "正在训练 {activeName}"
 
+msgid "Training has cost {spent} of your {limit} limit for {month}"
+msgstr "{month}的训练费用为 {spent}，上限 {limit}"
+
 msgid "Training loss"
 msgstr "训练损失"
 
@@ -24613,6 +24978,9 @@ msgstr "训练步数"
 
 msgid "Training stops when you quit. You can resume a run later from its last checkpoint."
 msgstr "退出后训练会停止。之后可以从最后一个检查点恢复运行。"
+
+msgid "Trains here"
+msgstr "在此训练"
 
 msgid "Transcribing"
 msgstr "正在转写"
@@ -25071,6 +25439,9 @@ msgstr "即将开始"
 msgid "Up to {0}"
 msgstr "最多 {0}"
 
+msgid "Up to {cost} for this run"
+msgstr "本次运行最多 {cost}"
+
 msgctxt "members"
 msgid "Up to {count}"
 msgstr "最多 {count} 名"
@@ -25089,6 +25460,9 @@ msgstr "更新"
 
 msgid "Update {appName} on this machine to attach files"
 msgstr "请在这台机器上更新{appName}以附加文件"
+
+msgid "Update Anvil on this host to train on other machines and providers."
+msgstr "请更新此主机上的 Anvil，以便在其他机器和提供商上训练。"
 
 msgid "Update available"
 msgstr "有可用更新"
@@ -25421,6 +25795,9 @@ msgstr "使用此仓库"
 msgid "Use this when calling the Paradev API."
 msgstr "调用Paradev API时使用。"
 
+msgid "Use user@host or a Host name from your SSH settings, without spaces or options."
+msgstr "请使用 user@host 或 SSH 设置中的 Host 名称，不含空格或选项。"
+
 msgid "Use voice transcription and push-to-talk features."
 msgstr "使用语音转写和按住说话功能。"
 
@@ -25710,6 +26087,9 @@ msgstr "正在等待 {account}"
 
 msgid "Waiting for {name}…"
 msgstr "正在等待 {name}…"
+
+msgid "Waiting for {placeName}"
+msgstr "正在等待 {placeName}"
 
 msgid "Waiting for a free slot…"
 msgstr "正在等待空位…"
@@ -26095,6 +26475,9 @@ msgstr "当总余额（套餐额度和已购额度）低于 {threshold} 时，�
 msgid "When the whole balance falls below"
 msgstr "当总余额低于"
 
+msgid "Where"
+msgstr "位置"
+
 msgid "Where detected-port badges in the sidebar open when clicked."
 msgstr "点击侧边栏中检测到的端口标记时打开的位置。"
 
@@ -26148,6 +26531,9 @@ msgstr "此环境中云端智能体可使用哪些插件的MCP服务器。"
 
 msgid "Who can open it"
 msgstr "谁可以打开"
+
+msgid "Who started it"
+msgstr "发起者"
 
 msgid "Who used what, last 2 hours"
 msgstr "最近 2 小时的使用情况"
@@ -26533,6 +26919,10 @@ msgstr "你"
 
 msgid "You"
 msgstr "你"
+
+msgctxt "who started a run"
+msgid "You"
+msgstr "您"
 
 msgid "YOU"
 msgstr "你"
