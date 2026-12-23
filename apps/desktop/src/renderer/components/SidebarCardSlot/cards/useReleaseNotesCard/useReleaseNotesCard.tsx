@@ -25,8 +25,8 @@ export function useReleaseNotesCard(): SidebarCardEntry | null {
 	const isPreviewing = env.NODE_ENV === "development" && isPreviewingFlag;
 	const [isDialogOpen, setDialogOpen] = useState(false);
 
-	// Fails closed: no feed means no card.
-	const { data } = useQuery(releaseNotesQuery);
+	// ANVIL: the feed is on paradev.com, so ask for it only to preview the card.
+	const { data } = useQuery({ ...releaseNotesQuery, enabled: isPreviewing });
 
 	// A preview also shows releases newer than this build, so notes can be checked before they ship.
 	const releases = useMemo(
