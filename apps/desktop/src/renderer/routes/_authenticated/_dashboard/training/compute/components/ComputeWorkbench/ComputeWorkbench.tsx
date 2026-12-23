@@ -2,6 +2,7 @@ import { plural } from "@lingui/core/macro";
 import { Trans, useLingui } from "@lingui/react/macro";
 import { errorMessage } from "@superset/i18n/errors";
 import { useFormat } from "@superset/i18n/use-format";
+import { alert } from "@superset/ui/atoms/Alert";
 import { Button } from "@superset/ui/button";
 import { Skeleton } from "@superset/ui/skeleton";
 import { useMutation, useQueryClient } from "@tanstack/react-query";
@@ -42,6 +43,7 @@ import {
 } from "../../../stores/workbenchStore";
 import type { TrainingRunRow } from "../../../types";
 import { paneWidths } from "../../../utils/paneWidths";
+import { useMachineActions } from "../../hooks/useMachineActions";
 import { useProcessorName } from "../../hooks/useProcessorName";
 import {
 	isBusy,
@@ -52,8 +54,10 @@ import {
 	remoteProcessors,
 } from "../../utils/processors";
 import { runQueue } from "../../utils/runQueue";
+import { AddMachineDialog } from "../AddMachineDialog";
 import { ComputePane } from "../ComputePane";
 import { LimitsPane, type LimitsValue } from "../LimitsPane";
+import { MachinePane } from "../MachinePane";
 import { OverviewPane } from "../OverviewPane";
 import { ProcessorPane } from "../ProcessorPane";
 import type { Range } from "../RangeToggle";
@@ -96,6 +100,8 @@ export function ComputeWorkbench({ view }: { view: string | undefined }) {
 	});
 
 	const places = useAnvilPlaces({ live: true });
+	const machineActions = useMachineActions();
+	const [isAdding, setAdding] = useState(false);
 	const { data, error } = compute;
 	const processors = data
 		? [
@@ -131,7 +137,24 @@ export function ComputeWorkbench({ view }: { view: string | undefined }) {
 			search: { view: id },
 			replace,
 		});
-	const open = (id: string) => show(id, !isNarrow);
+	const open = (id: string) =>
+		id === ADD_MACHINE ? setAdding(true) : show(id, !isNarrow);
+	const openMachine = places.machines.find(
+		({ id }) => placeKey({ kind: "ssh", machineId: id }) === openId,
+	);
+	const confirmRemove = ({ id, name }: { id: string; name: string }) =>
+		alert({
+			title: t`Remove this machine?`,
+			description: t`Anvil forgets ${name}. Files on that machine stay there.`,
+			actions: [
+				{ label: t`Cancel`, variant: "outline", onClick: () => {} },
+				{
+					label: t`Remove`,
+					variant: "destructive",
+					onClick: () => machineActions.remove.mutate(id),
+				},
+			],
+		});
 
 	const waitingLabel = (count: number) =>
 		count > 0
@@ -378,6 +401,25 @@ export function ComputeWorkbench({ view }: { view: string | undefined }) {
 								error={save.error ? errorMessage(save.error) : null}
 								onSave={save.mutate}
 							/>
+						) : openMachine ? (
+							<MachinePane
+								key={openMachine.id}
+								{...shared}
+								machine={openMachine}
+								isChecking={machineActions.refresh.isPending}
+								isRemoving={machineActions.remove.isPending}
+								error={
+									machineActions.refresh.variables === openMachine.id &&
+									machineActions.refresh.error
+										? errorMessage(machineActions.refresh.error)
+										: machineActions.remove.variables === openMachine.id &&
+												machineActions.remove.error
+											? errorMessage(machineActions.remove.error)
+											: null
+								}
+								onCheck={() => machineActions.refresh.mutate(openMachine.id)}
+								onRemove={() => confirmRemove(openMachine)}
+							/>
 						) : openProcessor ? (
 							<ProcessorPane
 								key={openProcessor.id}
@@ -396,6 +438,14 @@ export function ComputeWorkbench({ view }: { view: string | undefined }) {
 						)}
 					</div>
 				</WindowChromeScope>
+			)}
+			{isAdding && (
+				<AddMachineDialog
+					open
+					onOpenChange={setAdding}
+					onCheck={machineActions.check}
+					onAdd={machineActions.add}
+				/>
 			)}
 		</div>
 	);
