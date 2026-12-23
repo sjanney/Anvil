@@ -89,7 +89,7 @@ export function RunListRow({
 						{t`seed ${formatNumber(run.spec.seed)}`}
 					</span>
 				)}
-				{placeName && (
+				{placeName && !isLost && (
 					<span className="min-w-0 max-w-[45%] shrink-[100] truncate text-muted-foreground text-xs">
 						{placeName}
 					</span>
