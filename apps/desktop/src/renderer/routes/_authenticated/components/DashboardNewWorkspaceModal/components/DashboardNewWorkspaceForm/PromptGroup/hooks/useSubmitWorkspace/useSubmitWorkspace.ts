@@ -14,6 +14,7 @@ import { useResolveOpenAsChat } from "renderer/hooks/useResolveOpenAsChat";
 import { cloudTrpcClient } from "renderer/lib/cloud-trpc";
 import { draftLinkedContext } from "renderer/routes/_authenticated/components/AgentComposer/utils/linkedContextChips";
 import { useCreateCloudWorkspace } from "renderer/routes/_authenticated/hooks/useCreateCloudWorkspace";
+import { useChatLaunchStore } from "renderer/stores/chat-launch";
 import { useNewWorkspaceDraftStore } from "renderer/stores/new-workspace-draft";
 import type { NewWorkspacePromptContextApi } from "renderer/stores/new-workspace-prompt-context";
 import { usePromptHistoryStore } from "renderer/stores/prompt-history";
@@ -31,6 +32,8 @@ interface Overrides {
 	cloudAgent?: WorkspaceCreateAgent;
 	fromOnboarding?: boolean;
 	preferChat?: boolean;
+	/** ANVIL: runs just before the page makes way for the chat. */
+	onOpenChat?: (workspaceId: string) => void;
 }
 
 /**
@@ -397,6 +400,7 @@ export function useSubmitWorkspace(
 				usePromptHistoryStore.getState().recordPrompt(trimmedPrompt);
 			}
 
+			if (openAsChat) overrides?.onOpenChat?.(workspaceId);
 			closeAndResetDraft();
 			const { completed } = submit({ hostId, snapshot });
 			void navigate({
@@ -416,7 +420,11 @@ export function useSubmitWorkspace(
 			};
 
 			void completed.then((outcome) => {
-				if (!outcome.ok) return;
+				if (!outcome.ok) {
+					// ANVIL: show the error now, not the motion into a chat.
+					useChatLaunchStore.getState().end(workspaceId);
+					return;
+				}
 
 				// The server can resolve the optimistic workspace to a different
 				// canonical id; follow it only if we're still on the optimistic route.

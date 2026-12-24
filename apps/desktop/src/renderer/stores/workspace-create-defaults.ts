@@ -78,6 +78,8 @@ interface WorkspaceCreateDefaultsState {
 	cloudChoices: Record<string, CloudCreateChoice>;
 	/** User closed the sample-prompt suggestions on the create surface. */
 	samplePromptsDismissed: boolean;
+	/** ANVIL: agents that start with a key, so a missing sign-in is fine. One entry for each agent at most. */
+	apiKeyAgents: string[];
 
 	setLastProjectId: (projectId: string | null) => void;
 	setLastProjectChoice: (
@@ -97,6 +99,7 @@ interface WorkspaceCreateDefaultsState {
 		patch: Partial<Omit<CloudCreateChoice, "usedAt">>,
 	) => void;
 	setSamplePromptsDismissed: (dismissed: boolean) => void;
+	setAgentUsesApiKey: (agent: string) => void;
 }
 
 export const useWorkspaceCreateDefaultsStore =
@@ -111,6 +114,7 @@ export const useWorkspaceCreateDefaultsStore =
 					checkout: "worktree",
 					cloudChoices: {},
 					samplePromptsDismissed: false,
+					apiKeyAgents: [],
 
 					setLastProjectId: (projectId) => set({ lastProjectId: projectId }),
 
@@ -157,6 +161,13 @@ export const useWorkspaceCreateDefaultsStore =
 
 					setSamplePromptsDismissed: (dismissed) =>
 						set({ samplePromptsDismissed: dismissed }),
+
+					setAgentUsesApiKey: (agent) =>
+						set(({ apiKeyAgents }) =>
+							apiKeyAgents.includes(agent)
+								? {}
+								: { apiKeyAgents: [...apiKeyAgents, agent] },
+						),
 				}),
 				{
 					name: "v2-workspace-create-defaults",

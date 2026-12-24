@@ -71,6 +71,7 @@ import { ContextWindowRing } from "./components/ContextWindowRing";
 import { PdevUsage } from "./components/PdevUsage";
 import { FILE_SEARCH_LIMIT } from "./constants";
 import { useAppCommands } from "./hooks/useAppCommands";
+import { useChatLaunchArrival } from "./hooks/useChatLaunchArrival";
 import {
 	prependToDraft,
 	takeRecoveredDraft,
@@ -327,6 +328,8 @@ export const Composer = memo(function Composer({
 		[focusInput, returnFocus, changeModelPickerOpen],
 	);
 	const rootRef = useRef<HTMLDivElement>(null);
+	// ANVIL: the composer glides between the New chat page and a chat.
+	useChatLaunchArrival(rootRef, workspaceId);
 	const footerTier = useFooterTier(rootRef);
 	const composerId = useId();
 	useEffect(() => {
