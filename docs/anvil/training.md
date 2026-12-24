@@ -39,7 +39,7 @@ The recipe uses MLX on Apple chips, and PEFT on NVIDIA GPUs or the processor.
 Install the packages in the Python that Anvil uses:
 
 ```bash
-python3 -m pip install mlx-lm datasets                       # Apple chips
+python3 -m pip install mlx-lm datasets torch transformers    # Apple chips
 python3 -m pip install torch transformers peft datasets      # NVIDIA GPU or processor
 ```
 

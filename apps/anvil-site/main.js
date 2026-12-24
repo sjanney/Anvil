@@ -42,3 +42,9 @@ function nameDownload(link) {
 for (const clip of document.querySelectorAll(".clip")) setUpClip(clip);
 const download = document.querySelector("[data-download]");
 if (download) nameDownload(download);
+
+// A link to a part of this page leaves the menu open.
+const menu = document.querySelector(".site-menu");
+menu?.addEventListener("click", (event) => {
+	if (event.target.closest("a")) menu.open = false;
+});
