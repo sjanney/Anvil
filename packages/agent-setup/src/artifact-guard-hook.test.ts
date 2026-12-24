@@ -25,6 +25,7 @@ function runGuard(
 			...process.env,
 			SUPERSET_TERMINAL_ID: "terminal-test",
 			SUPERSET_ARTIFACT_GUARD_STATE_DIR: stateDir,
+			ANVIL_LOCAL_DATA_DIR: "",
 			...envOverrides,
 		},
 		stdin: Buffer.from(JSON.stringify(input)),
@@ -132,6 +133,14 @@ describe("artifact guard hook", () => {
 		const { stdout } = runGuard(publishInput("session-a"), {
 			SUPERSET_TERMINAL_ID: "",
 			SUPERSET_TAB_ID: "",
+		});
+		expect(stdout).toBe("");
+	});
+
+	it("stays silent in local Anvil, which has no Pages", () => {
+		freshStateDir();
+		const { stdout } = runGuard(publishInput("session-a"), {
+			ANVIL_LOCAL_DATA_DIR: "/tmp/anvil",
 		});
 		expect(stdout).toBe("");
 	});

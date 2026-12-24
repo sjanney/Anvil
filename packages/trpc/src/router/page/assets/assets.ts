@@ -7,6 +7,7 @@ import { presignedPutUrl } from "../../../lib/r2";
 import { actorProcedure, personProcedure, userError } from "../../../trpc";
 import { requireActiveOrgMembership } from "../../utils/active-org";
 import { assertPageEditable } from "../access";
+import { assertPagesAvailable } from "../anvil-pages";
 import { pageCaller, pageReader } from "../page-caller";
 import { validateAssetPaths } from "../publish-rules";
 import {
@@ -31,6 +32,7 @@ export const pageAssetRouter = {
 	upload: actorProcedure
 		.input(uploadPageFileSchema)
 		.mutation(async ({ ctx, input }) => {
+			assertPagesAvailable(); // ANVIL
 			const caller = await pageCaller(ctx);
 			const { organizationId, userId } = caller;
 

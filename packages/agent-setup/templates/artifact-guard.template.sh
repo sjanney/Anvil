@@ -6,6 +6,9 @@ SUPERSET_TAB_ID="${SUPERSET_TAB_ID:-${PARADEV_TAB_ID:-}}"
 
 INPUT=$(cat)
 
+# ANVIL: Pages need Paradev's cloud. A terminal of local Anvil has none to send a document to.
+[ -z "$ANVIL_LOCAL_DATA_DIR" ] || exit 0
+
 [ -n "$SUPERSET_TERMINAL_ID" ] || [ -n "$SUPERSET_TAB_ID" ] || exit 0
 
 case "$SUPERSET_PAGES_NUDGE" in
