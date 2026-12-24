@@ -7,6 +7,12 @@ is committed. All paths are relative, so the site works from any folder of any s
 python3 -m http.server 4870 -d apps/anvil-site    # then open http://localhost:4870
 ```
 
+## Hosting
+
+`vercel.json` holds the settings for Vercel. Use `apps/anvil-site` as the root directory of the
+project. There is no install or build step. `trailingSlash` sends `/docs` to `/docs/`, which the
+relative links on that page need.
+
 ## Docs pages
 
 The pages in `docs/` come from the Markdown in this repository: the training guide, the FAQ
