@@ -4,7 +4,10 @@ import { useNow } from "renderer/hooks/useNow";
 import { useDatasetPreview } from "../../../hooks/useDatasetPreview";
 import { useRunHistory } from "../../../hooks/useRunHistory";
 import { useStartTrainingChat } from "../../../hooks/useStartTrainingChat";
-import { prepareDatasetPrompt } from "../../../utils/runPrompts";
+import {
+	prepareDatasetPrompt,
+	trainDatasetPrompt,
+} from "../../../utils/runPrompts";
 import { isHubDataset, runDataset } from "../../utils/runDatasets";
 import { DatasetView } from "../DatasetView";
 
@@ -31,6 +34,7 @@ export function DatasetPane({ id, back }: { id: string; back?: ReactNode }) {
 				})
 			}
 			onPrepare={() => startChat(prepareDatasetPrompt(id))}
+			onAskAgent={() => startChat(trainDatasetPrompt(id))}
 			onOpenRun={(runId) =>
 				void navigate({ to: "/training/$runId", params: { runId } })
 			}

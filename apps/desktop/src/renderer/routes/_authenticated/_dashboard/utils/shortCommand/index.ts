@@ -1,0 +1,1 @@
+export { shortCommand } from "./shortCommand";

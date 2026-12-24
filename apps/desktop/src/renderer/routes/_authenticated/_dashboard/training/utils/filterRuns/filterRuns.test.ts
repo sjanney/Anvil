@@ -24,3 +24,19 @@ test("finds a run by its command, project and state", () => {
 	]);
 	expect(names({ status: "active", projectId: "proj-tiny" })).toEqual([]);
 });
+
+test("does not search inside a script that the command carries", () => {
+	const [run] = RUNS;
+	if (!run) throw new Error("No sample run.");
+	const scripted = {
+		...run,
+		spec: {
+			...run.spec,
+			args: ["-u", "-c", "import chat\nprint(chat)", "--steps=200"],
+		},
+	};
+	const find = (text: string) =>
+		filterRuns([scripted], { ...ALL, text }, PROJECT_NAMES);
+	expect(find("chat")).toEqual([]);
+	expect(find("steps=200")).toHaveLength(1);
+});

@@ -6,7 +6,9 @@ import {
 	useQueryClient,
 } from "@tanstack/react-query";
 import { useAnvilHost } from "renderer/lib/anvil-demo/useAnvilHost";
+import { useLoadState } from "../../../hooks/useLoadState";
 import type { LaunchInput } from "../../components/NewRunDialog";
+import { clearDrafts } from "../useDraftState";
 
 const LIST_POLL_MS = 3000;
 
@@ -18,7 +20,7 @@ export function useTrainingRuns(
 	limit = RUNS_PAGE,
 ) {
 	const { t } = useLingui();
-	const { activeHostUrl, client } = useAnvilHost();
+	const { activeHostUrl, client, isOffline } = useAnvilHost();
 	const cache = useQueryClient();
 	const runsKey = ["anvil-training", activeHostUrl];
 	const runs = useQuery({
@@ -30,20 +32,21 @@ export function useTrainingRuns(
 		placeholderData: keepPreviousData,
 		enabled: !!client,
 		retry: false,
-		refetchInterval: (query) =>
-			query.state.status === "error" ? false : LIST_POLL_MS,
+		refetchInterval: LIST_POLL_MS,
 	});
+	const load = useLoadState(runs, activeHostUrl ?? "", isOffline);
 	const projects = useQuery({
 		queryKey: [...runsKey, "projects"],
 		queryFn: () => client?.project.list.query() ?? Promise.resolve([]),
 		enabled: !!client,
+		placeholderData: keepPreviousData,
 	});
 	const proposals = useQuery({
 		queryKey: [...runsKey, "proposals"],
 		queryFn: () => client?.anvilRuns.proposals.query() ?? Promise.resolve([]),
 		enabled: !!client && loadProposals,
-		refetchInterval: (query) =>
-			query.state.status === "error" ? false : LIST_POLL_MS,
+		placeholderData: keepPreviousData,
+		refetchInterval: LIST_POLL_MS,
 		retry: false,
 	});
 	const compute = useQuery({
@@ -60,7 +63,11 @@ export function useTrainingRuns(
 				return client.anvilRuns.launchGuided.mutate({ id, ...input });
 			return client.anvilRuns.launch.mutate({ id, ...input });
 		},
-		onSuccess: () => cache.invalidateQueries({ queryKey: runsKey }),
+		onSuccess: () => {
+			// The run started, so what was typed for it is done with.
+			clearDrafts("newRun.");
+			return cache.invalidateQueries({ queryKey: runsKey });
+		},
 	});
 	return {
 		runs: runs.data ?? [],
@@ -69,8 +76,12 @@ export function useTrainingRuns(
 		computeUnavailable: compute.isError,
 		projects: (projects.data ?? []).map(({ id, name }) => ({ id, name })),
 		refreshProjects: () => void projects.refetch(),
-		isLoading: !client || runs.isPending,
-		error: runs.error,
+		isLoading: runs.data === undefined && !load.loadError,
+		/** Set when the list never loaded. */
+		error: load.loadError,
+		/** The list on screen is old, and Anvil is asking again. */
+		isRetrying: load.isRetrying,
+		hasProposalsLoaded: proposals.data !== undefined || proposals.isError,
 		refetch: () => void runs.refetch(),
 		launch,
 	};

@@ -21,6 +21,7 @@ import {
 import { Textarea } from "@superset/ui/textarea";
 import { type FormEvent, useState } from "react";
 import { LuBot } from "react-icons/lu";
+import { FieldIssue, type Issue } from "../../../components/FieldIssue";
 
 interface NewExperimentDialogProps {
 	open: boolean;
@@ -43,6 +44,7 @@ export function NewExperimentDialog({
 }: NewExperimentDialogProps) {
 	const { t } = useLingui();
 	const [chosen, setChosen] = useState<string>();
+	const [issues, setIssues] = useState<Record<string, Issue>>({});
 	const projectId = chosen ?? defaultProjectId ?? projects[0]?.id ?? "";
 
 	function submit(event: FormEvent<HTMLFormElement>) {
@@ -58,13 +60,31 @@ export function NewExperimentDialog({
 			maxRuns: Number(form.get("maxRuns")),
 			maxMinutes: Number(form.get("maxHours")) * 60,
 		});
+		// The form asks for hours, and the schema counts minutes.
+		const found = (input.error?.issues ?? []).map((issue): Issue => {
+			if (issue.path[0] !== "maxMinutes") return issue;
+			if (issue.code === "too_small") return { ...issue, minimum: 1 };
+			if (issue.code === "too_big") return { ...issue, maximum: 720 };
+			return issue;
+		});
+		setIssues(
+			Object.fromEntries(
+				found.toReversed().map((issue) => [String(issue.path[0]), issue]),
+			),
+		);
 		if (input.success) onStart(projectId, input.data);
 	}
 
 	return (
-		<Dialog open={open} onOpenChange={onOpenChange}>
+		<Dialog
+			open={open}
+			onOpenChange={(next) => {
+				if (!next) setIssues({});
+				onOpenChange(next);
+			}}
+		>
 			<DialogContent className="max-h-[90vh] overflow-y-auto rounded-2xl sm:max-w-xl">
-				<form onSubmit={submit} className="flex flex-col gap-5">
+				<form onSubmit={submit} noValidate className="flex flex-col gap-5">
 					<DialogHeader>
 						<DialogTitle>
 							<Trans>New experiment</Trans>
@@ -82,12 +102,14 @@ export function NewExperimentDialog({
 						</Label>
 						<Textarea
 							id="experiment-goal"
+							aria-invalid={!!issues.goal}
 							name="goal"
 							rows={2}
 							required
 							maxLength={2000}
 							placeholder={t`For example: lower the validation loss without a larger model`}
 						/>
+						<FieldIssue issue={issues.goal} />
 					</div>
 					<div className="grid gap-4 sm:grid-cols-2">
 						<div className="space-y-2">
@@ -113,11 +135,13 @@ export function NewExperimentDialog({
 							</Label>
 							<Input
 								id="experiment-metric"
+								aria-invalid={!!issues.metric}
 								name="metric"
 								required
 								maxLength={100}
 								defaultValue="validation_loss"
 							/>
+							<FieldIssue issue={issues.metric} />
 						</div>
 						<div className="space-y-2">
 							<Label htmlFor="experiment-direction">
@@ -143,10 +167,12 @@ export function NewExperimentDialog({
 							</Label>
 							<Input
 								id="experiment-target"
+								aria-invalid={!!issues.target}
 								name="target"
 								type="number"
 								step="any"
 							/>
+							<FieldIssue issue={issues.target} />
 						</div>
 						<div className="space-y-2">
 							<Label htmlFor="experiment-runs">
@@ -154,6 +180,7 @@ export function NewExperimentDialog({
 							</Label>
 							<Input
 								id="experiment-runs"
+								aria-invalid={!!issues.maxRuns}
 								name="maxRuns"
 								type="number"
 								min={1}
@@ -161,6 +188,7 @@ export function NewExperimentDialog({
 								required
 								defaultValue={10}
 							/>
+							<FieldIssue issue={issues.maxRuns} />
 						</div>
 						<div className="space-y-2">
 							<Label htmlFor="experiment-hours">
@@ -168,6 +196,7 @@ export function NewExperimentDialog({
 							</Label>
 							<Input
 								id="experiment-hours"
+								aria-invalid={!!issues.maxMinutes}
 								name="maxHours"
 								type="number"
 								min={1}
@@ -175,6 +204,7 @@ export function NewExperimentDialog({
 								required
 								defaultValue={2}
 							/>
+							<FieldIssue issue={issues.maxMinutes} />
 						</div>
 					</div>
 					{error && (

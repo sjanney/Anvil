@@ -1,3 +1,4 @@
+import { shortCommand } from "../../../utils/shortCommand";
 import type { TrainingRunRow, TrainingRunsFilter } from "../../types";
 
 export interface RunFilter {
@@ -30,7 +31,7 @@ export function filterRuns(
 					run.spec.name,
 					projectNames.get(run.projectId) ?? "",
 					run.configuration?.model ?? "",
-					[run.spec.command, ...run.spec.args].join(" "),
+					shortCommand(run.spec).text,
 				].some((value) => value.toLowerCase().includes(query))),
 	);
 }

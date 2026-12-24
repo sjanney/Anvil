@@ -62,6 +62,12 @@ export const FitsOnOneGpu: Story = {
 		await expect(
 			canvas.getByRole("columnheader", { name: "Peak memory" }),
 		).toBeVisible();
+		await expect(
+			canvas.getByRole("button", { name: "Fine-tune" }),
+		).toBeEnabled();
+		await expect(
+			canvas.getByRole("button", { name: "Ask an agent" }),
+		).toBeEnabled();
 	},
 };
 
@@ -100,6 +106,12 @@ export const Datasets: Story = {
 			}),
 		).toBeVisible();
 		await expect(canvas.getByText(/2,400 rows/)).toBeVisible();
+		await expect(
+			canvas.getByRole("button", { name: "Use for a new run" }),
+		).toBeEnabled();
+		await expect(
+			canvas.getByRole("button", { name: "Ask an agent" }),
+		).toBeEnabled();
 		await expect(
 			canvas.getByRole("heading", { name: "Runs that used it" }),
 		).toBeVisible();

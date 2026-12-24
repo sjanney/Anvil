@@ -1,4 +1,5 @@
 import {
+	experimentInputSchema,
 	guidedRunSchema,
 	guidedRunSpec,
 	runPlaceSchema,
@@ -19,6 +20,7 @@ import {
 	DEMO_PROJECTS,
 	DEMO_WORKSPACE_ID,
 	DEMO_WORKSPACE_NAME,
+	type DemoExperiment,
 	demoGpuHistory,
 	demoGpuReading,
 	demoRunId,
@@ -79,6 +81,32 @@ function demoApprovedRun(
 		artifacts: { ...template.artifacts, metrics: null, checkpoints: [] },
 	};
 }
+
+/** A copy of a run that waits to start, as Run again and Resume give. */
+function demoRelaunch(run: RunRecord, spec: RunRecord["spec"]): RunRecord {
+	return {
+		...run,
+		id: crypto.randomUUID(),
+		spec,
+		status: "queued",
+		startedBy: "user",
+		createdAt: Date.now(),
+		startedAt: null,
+		finishedAt: null,
+		exitCode: null,
+		logTail: "",
+		progress: { samples: [], checkpoints: [] },
+		artifacts: { ...run.artifacts, metrics: null, checkpoints: [] },
+	};
+}
+
+const demoExperiments = (demo: DemoData): DemoExperiment[] =>
+	[...demo.experiments, makeDemoExperiment(demo.runs, demo.now)].map(
+		(experiment) =>
+			demo.stoppedExperiments.includes(experiment.id)
+				? { ...experiment, status: "stopped" }
+				: experiment,
+	);
 
 function respond(path: string, input: Record<string, unknown>) {
 	const { demo, update } = useAnvilDemoStore.getState();
@@ -333,9 +361,64 @@ function respond(path: string, input: Record<string, unknown>) {
 			}));
 			return null;
 		case "anvilRuns.experiments.list":
-			return [makeDemoExperiment(demo.runs, demo.now)];
+			return demoExperiments(demo);
 		case "anvilRuns.experiments.get":
-			return makeDemoExperiment(demo.runs, demo.now);
+			return demoExperiments(demo).find(({ id }) => id === input.id) ?? null;
+		case "anvilRuns.experiments.start": {
+			const goal = experimentInputSchema.parse(input);
+			const now = Date.now();
+			const experiment: DemoExperiment = {
+				...makeDemoExperiment([], now),
+				...goal,
+				id: crypto.randomUUID(),
+				projectId: String(input.projectId),
+				target: goal.target ?? null,
+				createdAt: now,
+				budget: {
+					runsLeft: goal.maxRuns,
+					msLeft: goal.maxMinutes * 60_000,
+					active: true,
+				},
+				results: {
+					candidates: [],
+					baseline: null,
+					best: null,
+					verdict: null,
+					targetMet: false,
+				},
+			};
+			update((state) => ({
+				...state,
+				experiments: [experiment, ...state.experiments],
+			}));
+			return experiment;
+		}
+		case "anvilRuns.experiments.stop":
+			update((state) => ({
+				...state,
+				stoppedExperiments: [...state.stoppedExperiments, String(input.id)],
+			}));
+			return null;
+		case "anvilRuns.rerun":
+		case "anvilRuns.resume": {
+			const source = demo.runs.find(({ id }) => id === input.id);
+			if (!source) throw new Error("Demo run is unavailable.");
+			const checkpoint =
+				input.checkpoint ?? source.artifacts.checkpoints.at(-1) ?? "latest";
+			const run = demoRelaunch(source, {
+				...source.spec,
+				seed: typeof input.seed === "number" ? input.seed : source.spec.seed,
+				resume:
+					path === "anvilRuns.resume"
+						? { runId: source.id, checkpoint: String(checkpoint) }
+						: undefined,
+			});
+			update((state) => ({
+				...state,
+				runs: [run, ...state.runs].slice(0, 40),
+			}));
+			return path === "anvilRuns.resume" ? run : { run };
+		}
 		case "anvilRuns.cancel": {
 			const run = demo.runs.find(({ id }) => id === input.id);
 			if (!run || (run.status !== "running" && run.status !== "queued"))

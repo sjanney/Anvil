@@ -25,6 +25,7 @@ export function RunStatusNote({
 					logTail={run.logTail}
 					exitCode={run.exitCode}
 					stopReason={run.stopReason}
+					showLine={false}
 				/>
 			</div>
 		);

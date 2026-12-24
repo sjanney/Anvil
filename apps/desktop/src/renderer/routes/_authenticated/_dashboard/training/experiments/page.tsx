@@ -12,12 +12,12 @@ import {
 import { Skeleton } from "@superset/ui/skeleton";
 import { useMutation, useQueryClient } from "@tanstack/react-query";
 import { createFileRoute } from "@tanstack/react-router";
-import { useState } from "react";
 import { LuFlaskConical, LuPlus } from "react-icons/lu";
 import { useCreateAgentSession } from "renderer/hooks/useCreateAgentSession";
 import { useNow } from "renderer/hooks/useNow";
 import { useAnvilHost } from "renderer/lib/anvil-demo/useAnvilHost";
 import { AnvilSectionIntro } from "../../components/AnvilSectionIntro";
+import { RetryNote } from "../components/RetryNote";
 import { TrainingWorkspace } from "../components/TrainingWorkspace";
 import { useExperiments } from "../hooks/useExperiments";
 import { useTrainingRuns } from "../hooks/useTrainingRuns";
@@ -41,8 +41,11 @@ function ExperimentsPage() {
 	const cache = useQueryClient();
 	const now = useNow(CLOCK_TICK_MS);
 	const { activeHostUrl, client } = useAnvilHost();
-	const { new: startsOpen } = Route.useSearch();
-	const [isOpen, setIsOpen] = useState(startsOpen === true);
+	const { new: isOpen = false } = Route.useSearch();
+	const navigate = Route.useNavigate();
+	// The address holds it, so the same link opens it a second time.
+	const setIsOpen = (next: boolean) =>
+		void navigate({ search: next ? { new: true } : {}, replace: true });
 	const experiments = useExperiments();
 	const { projects, runs } = useTrainingRuns();
 	const { createSession } = useCreateAgentSession();
@@ -90,13 +93,14 @@ function ExperimentsPage() {
 					</Button>
 				}
 			/>
-			{experiments.isPending ? (
-				<Skeleton className="h-28 rounded-xl" />
-			) : experiments.error ? (
+			{experiments.data && experiments.isError && <RetryNote />}
+			{experiments.data === undefined && experiments.error ? (
 				<p role="alert" className="text-muted-foreground text-sm">
 					{errorMessage(experiments.error)}
 				</p>
-			) : experiments.data?.length ? (
+			) : experiments.data === undefined ? (
+				<Skeleton className="h-28 rounded-xl" />
+			) : experiments.data.length ? (
 				<ExperimentList
 					experiments={experiments.data}
 					projectNames={new Map(projects.map(({ id, name }) => [id, name]))}

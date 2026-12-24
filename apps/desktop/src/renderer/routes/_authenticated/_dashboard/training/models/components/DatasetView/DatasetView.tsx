@@ -31,6 +31,8 @@ export interface DatasetViewProps {
 	back?: ReactNode;
 	onUse: () => void;
 	onPrepare: () => void;
+	/** Asks an agent to train on data that is ready. */
+	onAskAgent: () => void;
 	onOpenRun: (runId: string) => void;
 }
 
@@ -44,6 +46,7 @@ export function DatasetView({
 	back,
 	onUse,
 	onPrepare,
+	onAskAgent,
 	onOpenRun,
 }: DatasetViewProps) {
 	const { t } = useLingui();
@@ -79,10 +82,15 @@ export function DatasetView({
 								</a>
 							</Button>
 						)}
-						{needsWork && (
+						{needsWork ? (
 							<Button size="xs" onClick={onPrepare}>
 								<LuSparkles aria-hidden />
 								<Trans>Prepare with an agent</Trans>
+							</Button>
+						) : (
+							<Button size="xs" variant="outline" onClick={onAskAgent}>
+								<LuSparkles aria-hidden />
+								<Trans>Ask an agent</Trans>
 							</Button>
 						)}
 						<Button

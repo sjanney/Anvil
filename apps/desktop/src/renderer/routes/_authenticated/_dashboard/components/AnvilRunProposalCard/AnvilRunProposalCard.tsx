@@ -87,7 +87,7 @@ export function AnvilRunProposalCard({
 				placeName={name ?? ""}
 				usdPerHour={plan.usdPerHour ?? null}
 				maxMinutes={hostMinutes && paidTimeLimit(plan.spec, hostMinutes)}
-				command={[plan.spec.command, ...plan.spec.args].join(" ")}
+				command={plan.spec}
 				costs={places.costs}
 				isResolving={resolve.isPending}
 				error={resolve.error ? errorMessage(resolve.error) : null}

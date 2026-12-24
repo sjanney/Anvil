@@ -1420,6 +1420,12 @@ msgstr "{minutes} m"
 msgid "{minutes}m {rest}s"
 msgstr "{minutes} m {rest} s"
 
+msgid "{most, plural, one {Use # character or fewer.} other {Use # characters or fewer.}}"
+msgstr "{most, plural, one {Použijte nejvýše # znak.} few {Použijte nejvýše # znaky.} many {Použijte nejvýše # znaku.} other {Použijte nejvýše # znaků.}}"
+
+msgid "{most, plural, one {Use # item or fewer.} other {Use # items or fewer.}}"
+msgstr "{most, plural, one {Použijte nejvýše # položku.} few {Použijte nejvýše # položky.} many {Použijte nejvýše # položky.} other {Použijte nejvýše # položek.}}"
+
 msgid "{myFailedCount} of your automations failed their last run"
 msgstr "Vaše automatizace s neúspěšným posledním během: {myFailedCount}"
 
@@ -3852,6 +3858,9 @@ msgstr "Zeptat se agenta"
 msgid "Ask agent which is better"
 msgstr "Zeptat se agenta, který běh je lepší"
 
+msgid "Ask an agent"
+msgstr "Zeptat se agenta"
+
 msgid "Ask an agent for a design doc or a report. It builds the page and publishes it."
 msgstr "Požádejte agenta o designový dokument nebo report. Vytvoří stránku a publikuje ji."
 
@@ -5286,6 +5295,9 @@ msgstr "Vyberte bojovníka"
 
 msgid "Choose a folder"
 msgstr "Vyberte složku"
+
+msgid "Choose a GPU count or specific GPUs, not both."
+msgstr "Zvolte počet GPU, nebo konkrétní GPU, ne obojí."
 
 msgid "Choose a model"
 msgstr "Vyberte model"
@@ -6986,6 +6998,9 @@ msgstr "Nepodařilo se zaznamenat cloudový pracovní prostor"
 msgid "Could not record environment"
 msgstr "Prostředí se nepodařilo uložit"
 
+msgid "Could not refresh. Trying again."
+msgstr "Obnovení se nezdařilo. Zkoušíme to znovu."
+
 msgid "Could not reinstall {name}"
 msgstr "{name} se nepodařilo znovu nainstalovat"
 
@@ -7265,6 +7280,12 @@ msgstr "Zprávy tohoto chatu se nepodařilo načíst. Zkouším znovu…"
 
 msgid "Couldn't load this Dev."
 msgstr "Tohoto Deva se nepodařilo načíst."
+
+msgid "Couldn't load this experiment"
+msgstr "Tento experiment se nepodařilo načíst"
+
+msgid "Couldn't load this run"
+msgstr "Tento běh se nepodařilo načíst"
 
 msgid "Couldn't load this run's payload."
 msgstr "Data tohoto běhu se nepodařilo načíst."
@@ -9299,14 +9320,29 @@ msgstr "Ukončuje se hovor"
 msgid "Ensure no regression"
 msgstr "Zajisti žádnou regresi"
 
+msgid "Enter {least} or more."
+msgstr "Zadejte {least} nebo více."
+
+msgid "Enter {limit} or less."
+msgstr "Zadejte {limit} nebo méně."
+
 msgid "Enter a command."
 msgstr "Zadejte příkaz."
 
 msgid "Enter a full email address"
 msgstr "Zadejte celou e-mailovou adresu"
 
+msgid "Enter a list."
+msgstr "Zadejte seznam."
+
 msgid "Enter a number"
 msgstr "Zadejte číslo"
+
+msgid "Enter a number greater than {least}."
+msgstr "Zadejte číslo větší než {least}."
+
+msgid "Enter a number."
+msgstr "Zadejte číslo."
 
 msgid "Enter a parent directory on {hostName}"
 msgstr "Zadejte nadřazený adresář na {hostName}"
@@ -9332,6 +9368,9 @@ msgstr "Zadejte hodnotu."
 msgid "Enter a whole number"
 msgstr "Zadejte celé číslo"
 
+msgid "Enter a whole number."
+msgstr "Zadejte celé číslo."
+
 msgid "Enter an amount from {minimum} to {maximum}."
 msgstr "Zadejte částku od {minimum} do {maximum}."
 
@@ -9340,6 +9379,9 @@ msgstr "Zadejte novou hodnotu"
 
 msgid "Enter one argument per line."
 msgstr "Na každý řádek zadejte jeden argument."
+
+msgid "Enter text."
+msgstr "Zadejte text."
 
 msgid "Enter this code on the ChatGPT sign-in page:"
 msgstr "Zadejte tento kód na přihlašovací stránce ChatGPT:"
@@ -11394,6 +11436,9 @@ msgstr "Skrýt z postranního panelu"
 msgid "Hide from Sidebar"
 msgstr "Skrýt z postranního panelu"
 
+msgid "Hide full script"
+msgstr "Skrýt celý skript"
+
 msgid "Hide log"
 msgstr "Skrýt log"
 
@@ -12538,6 +12583,9 @@ msgstr "Připojuji…"
 msgid "Jump to file"
 msgstr "Přejít na soubor"
 
+msgid "Jump to latest"
+msgstr "Přejít na nejnovější"
+
 msgid "Jump to user message {position}"
 msgstr "Přejít na zprávu uživatele {position}"
 
@@ -13049,6 +13097,9 @@ msgstr "Vypsat agenty nastavené na hostu a spustit relaci agenta v pracovním p
 
 msgid "List all my assigned tasks"
 msgstr "Vypiš všechny úkoly přiřazené mně"
+
+msgid "List each GPU only once."
+msgstr "Každou GPU uveďte jen jednou."
 
 msgid "List members of your active organization."
 msgstr "Vypsat členy vaší aktivní organizace."
@@ -19127,6 +19178,9 @@ msgstr "odebrat agenta"
 msgid "remove the PR link"
 msgstr "odebrat propojení s PR"
 
+msgid "Remove the unknown setting {names}."
+msgstr "Odeberte neznámé nastavení {names}."
+
 msgid "Remove this machine?"
 msgstr "Odebrat tento počítač?"
 
@@ -20198,6 +20252,9 @@ msgstr "Běží…"
 msgctxt "training section"
 msgid "Runs"
 msgstr "Běhy"
+
+msgid "Runs ({waitingRuns} waiting for approval)"
+msgstr "Běhy ({waitingRuns} čeká na schválení)"
 
 msgid "Runs a local command on your machine"
 msgstr "Spouští lokální příkaz na vašem počítači"
@@ -21541,6 +21598,9 @@ msgstr "Zobrazit méně souborů"
 
 msgid "Show file tree"
 msgstr "Zobrazit strom souborů"
+
+msgid "Show full script"
+msgstr "Zobrazit celý skript"
 
 msgid "Show how much quota each model provider has used, at the bottom of the sidebar"
 msgstr "Zobrazit dole v postranním panelu, kolik kvóty každý poskytovatel modelů využil"
@@ -24562,6 +24622,9 @@ msgstr "Tento uživatel provozuje host service pro toto zařízení a nelze ho o
 msgid "This user runs the host service for this device and must remain an owner."
 msgstr "Tento uživatel provozuje host service pro toto zařízení a musí zůstat vlastníkem."
 
+msgid "This value is not valid."
+msgstr "Tato hodnota není platná."
+
 msgid "This version of Anvil cannot train there. A machine that you can reach with SSH works under Other machines."
 msgstr "Tato verze Anvil tam trénovat neumí. Počítač dostupný přes SSH funguje v části Ostatní počítače."
 
@@ -26142,6 +26205,9 @@ msgstr "Čeká se na data o aktivitě"
 msgctxt "Paradev tool"
 msgid "Waiting for agent"
 msgstr "Čekám na agenta"
+
+msgid "Waiting for approval"
+msgstr "Čeká na schválení"
 
 msgid "Waiting for approval…"
 msgstr "Čeká se na schválení…"

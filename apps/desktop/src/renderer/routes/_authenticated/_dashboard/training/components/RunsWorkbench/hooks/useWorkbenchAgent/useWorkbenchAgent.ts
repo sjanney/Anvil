@@ -46,17 +46,24 @@ export function useWorkbenchAgent({
 	const startTrainingChat = useStartTrainingChat();
 	const isOpen = useWorkbenchStore((state) => state.isAgentOpen);
 	const setOpen = useWorkbenchStore((state) => state.setAgentOpen);
-	const [startedChats, setStartedChats] = useState<Record<string, string>>({});
+	const linkedId = useWorkbenchStore((state) => state.chats[pageKey]);
+	const linkChat = useWorkbenchStore((state) => state.linkChat);
 	const [startingPage, setStartingPage] = useState<string | null>(null);
 	const [queued, setQueued] = useState<{
 		pageKey: string;
 		prompts: UserContent[][];
 	} | null>(null);
 
+	const canReach = (chat: string) =>
+		isDemo || workspaces.some(({ id }) => id === chat);
+	// A linked chat that was deleted gives way to the chat that launched the run.
 	const chatId =
-		startedChats[pageKey] ?? (isDemo ? DEMO_WORKSPACE_ID : workspaceId);
-	const canReach = isDemo || workspaces.some(({ id }) => id === chatId);
-	const openChatId = chatId && canReach ? chatId : null;
+		linkedId && (canReach(linkedId) || startingPage === pageKey)
+			? linkedId
+			: isDemo
+				? DEMO_WORKSPACE_ID
+				: workspaceId;
+	const openChatId = chatId && canReach(chatId) ? chatId : null;
 
 	const subjects = run ? [run] : comparedRuns;
 	const [projectId, ...otherProjects] = new Set(
@@ -81,8 +88,7 @@ export function useWorkbenchAgent({
 		setStartingPage(pageKey);
 		void createSession(prompt, {
 			...session,
-			onStarted: (id) =>
-				setStartedChats((chats) => ({ ...chats, [pageKey]: id })),
+			onStarted: (id) => linkChat(pageKey, id),
 		});
 	};
 
@@ -124,8 +130,7 @@ export function useWorkbenchAgent({
 				: [];
 
 	const isStartingHere =
-		startingPage === pageKey &&
-		(isPending || startedChats[pageKey] !== undefined);
+		startingPage === pageKey && (isPending || linkedId !== undefined);
 	const context: RunAgent = {
 		ask,
 		isStarting: isPending,

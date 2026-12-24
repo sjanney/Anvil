@@ -43,3 +43,44 @@ export const Compare: Story = {
 		],
 	},
 };
+
+/** Contrast with white, as the browser paints the color. */
+function contrastOnWhite(color: string) {
+	const context = document.createElement("canvas").getContext("2d");
+	if (!context) throw new Error("No canvas.");
+	context.fillStyle = color;
+	context.fillRect(0, 0, 1, 1);
+	const [red = 0, green = 0, blue = 0] = [
+		...context.getImageData(0, 0, 1, 1).data.slice(0, 3),
+	].map((byte) => {
+		const channel = byte / 255;
+		return channel <= 0.04045
+			? channel / 12.92
+			: ((channel + 0.055) / 1.055) ** 2.4;
+	});
+	return 1.05 / (0.2126 * red + 0.7152 * green + 0.0722 * blue + 0.05);
+}
+
+export const FiveRunsInTheLightTheme: Story = {
+	globals: { theme: "light" },
+	args: {
+		series: [1, 2, 3, 4, 5].map((run) => ({
+			name: `Seed ${run}`,
+			samples: baseline.samples.map(({ step, values }) => ({
+				step,
+				values: { loss: values.loss + run / 10 },
+			})),
+		})),
+	},
+	play: async ({ canvasElement }) => {
+		const lines = [...canvasElement.querySelectorAll("li line")];
+		await expect(lines).toHaveLength(5);
+		for (const line of lines)
+			await expect(
+				contrastOnWhite(getComputedStyle(line).stroke),
+			).toBeGreaterThanOrEqual(3);
+		await expect(
+			new Set(lines.map((line) => getComputedStyle(line).strokeDasharray)).size,
+		).toBe(5);
+	},
+};

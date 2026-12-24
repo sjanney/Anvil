@@ -1414,6 +1414,12 @@ msgstr "{minutes} хв"
 msgid "{minutes}m {rest}s"
 msgstr "{minutes} хв {rest} с"
 
+msgid "{most, plural, one {Use # character or fewer.} other {Use # characters or fewer.}}"
+msgstr "{most, plural, one {Не більше ніж # символ.} few {Не більше ніж # символи.} many {Не більше ніж # символів.} other {Не більше ніж # символу.}}"
+
+msgid "{most, plural, one {Use # item or fewer.} other {Use # items or fewer.}}"
+msgstr "{most, plural, one {Не більше ніж # елемент.} few {Не більше ніж # елементи.} many {Не більше ніж # елементів.} other {Не більше ніж # елемента.}}"
+
 msgid "{myFailedCount} of your automations failed their last run"
 msgstr "Ваших автоматизацій з помилкою під час останнього запуску: {myFailedCount}"
 
@@ -3846,6 +3852,9 @@ msgstr "Запитати агента"
 msgid "Ask agent which is better"
 msgstr "Запитати агента, який запуск кращий"
 
+msgid "Ask an agent"
+msgstr "Запитати агента"
+
 msgid "Ask an agent for a design doc or a report. It builds the page and publishes it."
 msgstr "Попросіть агента підготувати дизайн-документ або звіт. Він створить сторінку й опублікує її."
 
@@ -5280,6 +5289,9 @@ msgstr "Виберіть бійця"
 
 msgid "Choose a folder"
 msgstr "Виберіть папку"
+
+msgid "Choose a GPU count or specific GPUs, not both."
+msgstr "Виберіть кількість GPU або конкретні GPU, але не все разом."
 
 msgid "Choose a model"
 msgstr "Виберіть модель"
@@ -6980,6 +6992,9 @@ msgstr "Не вдалося зберегти хмарний робочий пр�
 msgid "Could not record environment"
 msgstr "Не вдалося зберегти середовище"
 
+msgid "Could not refresh. Trying again."
+msgstr "Не вдалося оновити. Пробуємо ще раз."
+
 msgid "Could not reinstall {name}"
 msgstr "Не вдалося перевстановити {name}"
 
@@ -7259,6 +7274,12 @@ msgstr "Не вдалося завантажити повідомлення ць
 
 msgid "Couldn't load this Dev."
 msgstr "Не вдалося завантажити цього Dev."
+
+msgid "Couldn't load this experiment"
+msgstr "Не вдалося завантажити цей експеримент"
+
+msgid "Couldn't load this run"
+msgstr "Не вдалося завантажити цей запуск"
 
 msgid "Couldn't load this run's payload."
 msgstr "Не вдалося завантажити дані цього запуску."
@@ -9293,14 +9314,29 @@ msgstr "Завершення дзвінка"
 msgid "Ensure no regression"
 msgstr "Переконайся, що немає регресії"
 
+msgid "Enter {least} or more."
+msgstr "Введіть {least} або більше."
+
+msgid "Enter {limit} or less."
+msgstr "Введіть {limit} або менше."
+
 msgid "Enter a command."
 msgstr "Введіть команду."
 
 msgid "Enter a full email address"
 msgstr "Введіть повну адресу електронної пошти"
 
+msgid "Enter a list."
+msgstr "Введіть список."
+
 msgid "Enter a number"
 msgstr "Введіть число"
+
+msgid "Enter a number greater than {least}."
+msgstr "Введіть число, більше за {least}."
+
+msgid "Enter a number."
+msgstr "Введіть число."
 
 msgid "Enter a parent directory on {hostName}"
 msgstr "Введіть батьківську папку на {hostName}"
@@ -9326,6 +9362,9 @@ msgstr "Введіть значення."
 msgid "Enter a whole number"
 msgstr "Введіть ціле число"
 
+msgid "Enter a whole number."
+msgstr "Введіть ціле число."
+
 msgid "Enter an amount from {minimum} to {maximum}."
 msgstr "Введіть суму від {minimum} до {maximum}."
 
@@ -9334,6 +9373,9 @@ msgstr "Введіть нове значення"
 
 msgid "Enter one argument per line."
 msgstr "Вводьте по одному аргументу на рядок."
+
+msgid "Enter text."
+msgstr "Введіть текст."
 
 msgid "Enter this code on the ChatGPT sign-in page:"
 msgstr "Введіть цей код на сторінці входу ChatGPT:"
@@ -11388,6 +11430,9 @@ msgstr "Приховати з бічної панелі"
 msgid "Hide from Sidebar"
 msgstr "Приховати з бічної панелі"
 
+msgid "Hide full script"
+msgstr "Сховати весь скрипт"
+
 msgid "Hide log"
 msgstr "Приховати лог"
 
@@ -12532,6 +12577,9 @@ msgstr "Приєднання…"
 msgid "Jump to file"
 msgstr "Перейти до файлу"
 
+msgid "Jump to latest"
+msgstr "Перейти до останнього"
+
 msgid "Jump to user message {position}"
 msgstr "Перейти до повідомлення користувача {position}"
 
@@ -13043,6 +13091,9 @@ msgstr "Показати список агентів, налаштованих �
 
 msgid "List all my assigned tasks"
 msgstr "Показати всі призначені мені завдання"
+
+msgid "List each GPU only once."
+msgstr "Вкажіть кожен GPU лише один раз."
 
 msgid "List members of your active organization."
 msgstr "Показати учасників вашої активної організації."
@@ -19121,6 +19172,9 @@ msgstr "видалити агента"
 msgid "remove the PR link"
 msgstr "прибрати посилання на PR"
 
+msgid "Remove the unknown setting {names}."
+msgstr "Приберіть невідоме налаштування {names}."
+
 msgid "Remove this machine?"
 msgstr "Вилучити цей комп'ютер?"
 
@@ -20192,6 +20246,9 @@ msgstr "Виконується…"
 msgctxt "training section"
 msgid "Runs"
 msgstr "Запуски"
+
+msgid "Runs ({waitingRuns} waiting for approval)"
+msgstr "Запуски (чекають на схвалення: {waitingRuns})"
 
 msgid "Runs a local command on your machine"
 msgstr "Виконує локальну команду на вашому комп'ютері"
@@ -21535,6 +21592,9 @@ msgstr "Показати менше файлів"
 
 msgid "Show file tree"
 msgstr "Показати дерево файлів"
+
+msgid "Show full script"
+msgstr "Показати весь скрипт"
 
 msgid "Show how much quota each model provider has used, at the bottom of the sidebar"
 msgstr "Показувати внизу бічної панелі, скільки ліміту використав кожен постачальник моделей"
@@ -24556,6 +24616,9 @@ msgstr "Цей користувач запускає службу хоста д�
 msgid "This user runs the host service for this device and must remain an owner."
 msgstr "Цей користувач запускає службу хоста для цього пристрою, тому має залишатися власником."
 
+msgid "This value is not valid."
+msgstr "Це значення неприпустиме."
+
 msgid "This version of Anvil cannot train there. A machine that you can reach with SSH works under Other machines."
 msgstr "Ця версія Anvil не може навчати там. Комп'ютер, доступний через SSH, працює в розділі «Інші комп'ютери»."
 
@@ -26136,6 +26199,9 @@ msgstr "Очікування даних про активність"
 msgctxt "Paradev tool"
 msgid "Waiting for agent"
 msgstr "Очікування агента"
+
+msgid "Waiting for approval"
+msgstr "Чекають на схвалення"
 
 msgid "Waiting for approval…"
 msgstr "Очікування підтвердження…"

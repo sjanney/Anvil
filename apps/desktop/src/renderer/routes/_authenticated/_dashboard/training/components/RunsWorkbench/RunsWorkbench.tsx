@@ -20,6 +20,7 @@ import {
 import { filterRuns, type RunFilter } from "../../utils/filterRuns";
 import { groupRuns } from "../../utils/groupRuns";
 import { paneWidths } from "../../utils/paneWidths";
+import { RetryNote } from "../RetryNote";
 import { RunAgentPane } from "../RunAgentPane";
 import { RunList } from "../RunList";
 import { RunListHeader } from "../RunListHeader";
@@ -54,11 +55,15 @@ export function RunsWorkbench({ children }: { children: ReactNode }) {
 		});
 	}
 
-	const { runs, projects, proposals, isLoading, error } = useTrainingRuns(
-		false,
-		true,
-		limit,
-	);
+	const {
+		runs,
+		projects,
+		proposals,
+		isLoading,
+		error,
+		isRetrying,
+		hasProposalsLoaded,
+	} = useTrainingRuns(false, true, limit);
 	const experiments = useExperiments();
 	const { placeNameOf } = useRunPlace(runs);
 	const { run } = useAnvilRun(location.runId);
@@ -75,6 +80,14 @@ export function RunsWorkbench({ children }: { children: ReactNode }) {
 		),
 		now,
 	).filter(({ runs: members }) => !isFiltered || members.length > 0);
+
+	const query = filter.text.trim().toLowerCase();
+	const waiting = proposals.filter(
+		({ spec, projectId }) =>
+			(filter.status === "all" || filter.status === "active") &&
+			(filter.projectId === null || filter.projectId === projectId) &&
+			spec.name.toLowerCase().includes(query),
+	);
 
 	const compare = useRunCompare({
 		comparedIds: location.comparedIds,
@@ -105,7 +118,11 @@ export function RunsWorkbench({ children }: { children: ReactNode }) {
 			params: { runId },
 			replace: location.runId !== null,
 		});
-	const isEmpty = !isLoading && runs.length === 0 && groups.length === 0;
+	const isEmpty =
+		!isLoading &&
+		runs.length === 0 &&
+		groups.length === 0 &&
+		proposals.length === 0;
 	const showsList =
 		!isEmpty && !error && (!widths.isNarrow || location.isIndex);
 	const showsPage = !widths.isNarrow || !location.isIndex || !showsList;
@@ -114,6 +131,8 @@ export function RunsWorkbench({ children }: { children: ReactNode }) {
 		width !== null &&
 		!widths.isNarrow &&
 		!isFiltered &&
+		// A plan that waits for approval is what to show first.
+		hasProposalsLoaded &&
 		proposals.length === 0 &&
 		!location.newRun &&
 		!isNewRunOpen
@@ -166,7 +185,17 @@ export function RunsWorkbench({ children }: { children: ReactNode }) {
 							}
 							onAskAgent={agent.startTraining}
 						/>
+						{isRetrying && <RetryNote className="px-3.5 pt-2" />}
 						<RunList
+							proposals={waiting}
+							openProposalId={location.proposalId}
+							onOpenProposal={(proposal) =>
+								void navigate({
+									to: "/training",
+									search: { proposal },
+									replace: location.proposalId !== null,
+								})
+							}
 							groups={groups}
 							placeNameOf={placeNameOf}
 							isLoading={isLoading}
@@ -219,6 +248,7 @@ export function RunsWorkbench({ children }: { children: ReactNode }) {
 			<NewRunHost
 				isOpen={isNewRunOpen || location.newRun}
 				dataset={location.dataset}
+				model={location.model}
 				defaultProjectId={
 					filter.projectId ?? run?.projectId ?? runs[0]?.projectId
 				}

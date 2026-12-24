@@ -1,4 +1,5 @@
 import type { Meta, StoryObj } from "@storybook/react-vite";
+import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { createRootRoute } from "@tanstack/react-router";
 import { type ContextType, useEffect, useState } from "react";
 import { demoRunId } from "renderer/lib/anvil-demo/fixtures";
@@ -11,6 +12,7 @@ import { expect, userEvent, waitFor, within } from "storybook/test";
 import { Route as RunRoute } from "../../$runId/page";
 import { Route as CompareRoute } from "../../compare/page";
 import { Route as ExperimentRoute } from "../../experiments/$experimentId/page";
+import { Route as ExperimentsRoute } from "../../experiments/page";
 import { Route as TrainingRoute } from "../../layout";
 import { Route as IndexRoute } from "../../page";
 import { useWorkbenchStore } from "../../stores/workbenchStore";
@@ -27,6 +29,8 @@ const WORKSPACES = {
 	hostsSettled: true,
 } as unknown as NonNullable<ContextType<typeof HostWorkspacesContext>>;
 
+let storyCache: QueryClient;
+
 function workbenchRoutes() {
 	const rootRoute = createRootRoute();
 	const training = TrainingRoute.update({
@@ -42,6 +46,7 @@ function workbenchRoutes() {
 			child(RunRoute, "/$runId/"),
 			child(CompareRoute as never, "/compare/"),
 			child(ExperimentRoute as never, "/experiments/$experimentId/"),
+			child(ExperimentsRoute as never, "/experiments/"),
 		]),
 	]);
 }
@@ -49,10 +54,16 @@ function workbenchRoutes() {
 function DemoWorkbench({
 	path,
 	isAgentOpen,
+	width,
 }: {
 	path: string;
 	isAgentOpen: boolean;
+	width?: number;
 }) {
+	const [cache] = useState(
+		() => new QueryClient({ defaultOptions: { queries: { retry: false } } }),
+	);
+	storyCache = cache;
 	const [routeTree] = useState(() => {
 		useAnvilDemoStore.getState().enable();
 		useWorkbenchStore.getState().setAgentOpen(isAgentOpen);
@@ -62,8 +73,14 @@ function DemoWorkbench({
 	return (
 		<LocalHostServiceContext.Provider value={HOST}>
 			<HostWorkspacesContext.Provider value={WORKSPACES}>
-				<div className="fixed inset-0 bg-background" data-story-frame>
-					<StoryRouter routeTree={routeTree} initialPath={path} />
+				<div
+					className="fixed inset-y-0 left-0 flex bg-background"
+					style={{ width: width ?? "100%" }}
+					data-story-frame
+				>
+					<QueryClientProvider client={cache}>
+						<StoryRouter routeTree={routeTree} initialPath={path} />
+					</QueryClientProvider>
 				</div>
 			</HostWorkspacesContext.Provider>
 		</LocalHostServiceContext.Provider>
@@ -188,5 +205,82 @@ export const WithAgent: Story = {
 			await canvas.findByRole("button", { name: "Show the agent" }),
 		);
 		await canvas.findByRole("complementary", { name: "Agent" });
+	},
+};
+
+export const NarrowWindowShowsWhatWaits: Story = {
+	args: { width: 520 },
+	play: async ({ canvas }) => {
+		const waiting = within(
+			await canvas.findByRole("region", { name: "Waiting for approval" }),
+		);
+		await userEvent.click(waiting.getByRole("button"));
+		await expect(
+			await canvas.findByRole("button", { name: /^Approve/ }),
+		).toBeVisible();
+		await userEvent.click(canvas.getByRole("link", { name: "Runs" }));
+		await expect(
+			await canvas.findByRole("searchbox", { name: "Search runs" }),
+		).toBeVisible();
+	},
+};
+
+export const RefreshFails: Story = {
+	args: { path: `/training/${demoRunId("rank-32")}`, isAgentOpen: true },
+	play: async ({ canvas }) => {
+		await canvas.findByRole("heading", title("Qwen 4B · LoRA rank 32"));
+		useAnvilDemoStore.getState().update((demo) =>
+			Object.defineProperty({ ...demo }, "runs", {
+				get: () => {
+					throw new Error("Failed to fetch");
+				},
+			}),
+		);
+		await storyCache.refetchQueries();
+		await expect(await canvas.findAllByRole("status")).not.toHaveLength(0);
+		await expect(
+			canvas.getByRole("button", { name: "LoRA rank 32" }),
+		).toBeVisible();
+		await expect(
+			canvas.getByRole("complementary", { name: "Agent" }),
+		).toBeVisible();
+		await expect(
+			canvas.queryByText("This training run is not on this machine."),
+		).not.toBeInTheDocument();
+	},
+};
+
+export const NewExperimentOpensAgain: Story = {
+	args: { path: `/training/${demoRunId("rank-16")}` },
+	play: async ({ canvas }) => {
+		const body = within(document.body);
+		const open = async () => {
+			await userEvent.click(await canvas.findByRole("button", { name: "New" }));
+			await userEvent.click(
+				await body.findByRole("menuitem", { name: "New experiment" }),
+			);
+			return within(
+				await body.findByRole("dialog", { name: "New experiment" }),
+			);
+		};
+		await open();
+		await userEvent.keyboard("{Escape}");
+		await waitFor(() =>
+			expect(body.queryByRole("dialog")).not.toBeInTheDocument(),
+		);
+		const dialog = await open();
+		await userEvent.type(
+			dialog.getByRole("textbox", { name: "Goal" }),
+			"Lower the validation loss",
+		);
+		await userEvent.clear(
+			dialog.getByRole("spinbutton", { name: "Most runs" }),
+		);
+		await userEvent.click(
+			dialog.getByRole("button", { name: "Start with an agent" }),
+		);
+		await expect(await dialog.findByRole("alert")).toHaveTextContent(
+			"Enter 1 or more.",
+		);
 	},
 };

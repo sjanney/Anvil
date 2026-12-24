@@ -20,6 +20,10 @@ const STEP: Record<string, number> = {
 };
 
 export interface RunListProps {
+	/** Run plans that wait for a person. They come first. */
+	proposals?: { id: string; spec: { name: string } }[];
+	openProposalId?: string | null;
+	onOpenProposal?: (proposalId: string) => void;
 	groups: RunListGroup<TrainingRunRow>[];
 	placeNameOf?: (run: TrainingRunRow) => string | null;
 	isLoading: boolean;
@@ -36,7 +40,12 @@ export interface RunListProps {
 	onLoadMore?: () => void;
 }
 
+const ENTRIES = "[data-run-id], [data-experiment-id], [data-proposal-id]";
+
 export function RunList({
+	proposals = [],
+	openProposalId,
+	onOpenProposal,
 	groups,
 	placeNameOf,
 	isLoading,
@@ -55,16 +64,12 @@ export function RunList({
 
 	const handleKeyDown = (event: KeyboardEvent<HTMLDivElement>) => {
 		if (event.metaKey || event.ctrlKey || event.altKey) return;
-		const current = (event.target as HTMLElement).closest<HTMLElement>(
-			"[data-run-id], [data-experiment-id]",
-		);
+		const current = (event.target as HTMLElement).closest<HTMLElement>(ENTRIES);
 		if (!current) return;
 		const step = STEP[event.key];
 		if (step !== undefined) {
 			const entries = [
-				...event.currentTarget.querySelectorAll<HTMLElement>(
-					"[data-run-id], [data-experiment-id]",
-				),
+				...event.currentTarget.querySelectorAll<HTMLElement>(ENTRIES),
 			];
 			const next = entries[entries.indexOf(current) + step];
 			if (!next) return;
@@ -94,10 +99,43 @@ export function RunList({
 						))}
 					</div>
 				)}
-				{!isLoading && groups.length === 0 && (
+				{!isLoading && groups.length === 0 && proposals.length === 0 && (
 					<p className="px-3.5 py-6 text-center text-[13px] text-muted-foreground">
 						<Trans>No matching runs</Trans>
 					</p>
+				)}
+				{proposals.length > 0 && (
+					<section aria-label={t`Waiting for approval`}>
+						<h3 className="flex h-7 items-center px-3.5 text-muted-foreground text-xs">
+							<Trans>Waiting for approval</Trans>
+						</h3>
+						<ul>
+							{proposals.map(({ id, spec }) => (
+								<li key={id}>
+									<button
+										type="button"
+										data-proposal-id={id}
+										aria-current={openProposalId === id ? "page" : undefined}
+										title={spec.name}
+										onClick={() => onOpenProposal?.(id)}
+										className={cn(
+											"mx-1.5 flex h-7 w-[calc(100%-0.75rem)] items-center gap-2 rounded-md px-2 text-left text-[13px] outline-none hover:bg-fill-hover focus-visible:ring-2 focus-visible:ring-ring/60 focus-visible:ring-inset",
+											openProposalId === id &&
+												"bg-fill-selected hover:bg-fill-selected",
+										)}
+									>
+										<span className="grid size-4 shrink-0 place-items-center">
+											<span
+												aria-hidden
+												className="size-2 rounded-full bg-highlight"
+											/>
+										</span>
+										<span className="min-w-0 flex-1 truncate">{spec.name}</span>
+									</button>
+								</li>
+							))}
+						</ul>
+					</section>
 				)}
 				{groups.map((group) => {
 					const isExperiment = group.kind === "experiment";

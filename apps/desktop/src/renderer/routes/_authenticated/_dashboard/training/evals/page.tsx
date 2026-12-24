@@ -13,12 +13,13 @@ import {
 } from "@superset/ui/select";
 import { useMutation, useQueryClient } from "@tanstack/react-query";
 import { createFileRoute, useNavigate } from "@tanstack/react-router";
-import { type FormEvent, useState } from "react";
+import type { FormEvent } from "react";
 import { useAnvilHost } from "renderer/lib/anvil-demo/useAnvilHost";
 import { AnvilSectionIntro } from "../../components/AnvilSectionIntro";
 import { ModelPicker } from "../components/ModelPicker";
 import { TestNavigation } from "../components/TestNavigation";
 import { TrainingWorkspace } from "../components/TrainingWorkspace";
+import { clearDrafts, useDraftState } from "../hooks/useDraftState";
 import { type TestModel, useTestModels } from "../hooks/useTestModels";
 import { useTrainingRuns } from "../hooks/useTrainingRuns";
 import type { EvalExample } from "../utils/parseExamples";
@@ -54,12 +55,28 @@ function TrainingEvalsPage() {
 	const { activeHostUrl, client } = useAnvilHost();
 	const { projects, runs } = useTrainingRuns();
 	const { models, initial, baseOf } = useTestModels(search);
-	const [chosen, setChosen] = useState<TestModel>();
-	const [rows, setRows] = useState(["first"]);
-	const [loaded, setLoaded] = useState<LoadedExamples | null>(null);
-	const [withBase, setWithBase] = useState(true);
-	const [projectId, setProjectId] = useState("");
-	const model = chosen ?? initial;
+	const [chosen, setChosen] = useDraftState<{
+		asked: string;
+		key: string;
+	} | null>("evals.model", null);
+	const [rows, setRows] = useDraftState("evals.rows", ["first"]);
+	const [loaded, setLoaded] = useDraftState<LoadedExamples | null>(
+		"evals.loaded",
+		null,
+	);
+	const [withBase, setWithBase] = useDraftState("evals.withBase", true);
+	const [projectId, setProjectId] = useDraftState("evals.projectId", "");
+	/** The text of the named fields of the form. */
+	const [text, setText] = useDraftState<Record<string, string>>(
+		"evals.text",
+		{},
+	);
+	// A link to a model wins over the model chosen before it.
+	const asked = [search.model, search.run, search.checkpoint].join("/");
+	const model =
+		(chosen && (asked === "//" || chosen.asked === asked)
+			? models.find(({ key }) => key === chosen.key)
+			: undefined) ?? initial;
 	const base = baseOf(model);
 	const selectedProject =
 		[projectId, search.projectId, runs[0]?.projectId].find((id) =>
@@ -93,6 +110,7 @@ function TrainingEvalsPage() {
 			return started;
 		},
 		onSuccess: (started) => {
+			clearDrafts("evals.");
 			void cache.invalidateQueries({
 				queryKey: ["anvil-training", activeHostUrl],
 			});
@@ -151,6 +169,10 @@ function TrainingEvalsPage() {
 			<div className="grid items-start gap-4 @min-[830px]:grid-cols-[minmax(0,2fr)_minmax(14rem,1fr)]">
 				<form
 					onSubmit={submit}
+					onChange={(event) => {
+						const { name, value } = event.target as Element as HTMLInputElement;
+						if (name) setText((all) => ({ ...all, [name]: value }));
+					}}
 					className="@container space-y-5 rounded-xl border border-border bg-card p-4"
 				>
 					<div className="grid gap-4 @min-[530px]:grid-cols-2">
@@ -162,7 +184,10 @@ function TrainingEvalsPage() {
 								id="eval-model"
 								models={models}
 								value={model}
-								onSelect={setChosen}
+								onSelect={(next) => {
+									setChosen({ asked, key: next.key });
+									setText(({ name: _, ...others }) => others);
+								}}
 							/>
 						</div>
 						<div className="space-y-2">
@@ -176,9 +201,10 @@ function TrainingEvalsPage() {
 								required
 								key={model?.key}
 								defaultValue={
-									model
+									text.name ??
+									(model
 										? t`Eval of ${model.name.split("/").at(-1)}`.slice(0, 100)
-										: ""
+										: "")
 								}
 							/>
 						</div>
@@ -186,7 +212,13 @@ function TrainingEvalsPage() {
 							<Label htmlFor="eval-scoring">
 								<Trans>An answer is correct when it</Trans>
 							</Label>
-							<Select name="scoring" defaultValue="exact">
+							<Select
+								name="scoring"
+								value={text.scoring ?? "exact"}
+								onValueChange={(scoring) =>
+									setText((all) => ({ ...all, scoring }))
+								}
+							>
 								<SelectTrigger id="eval-scoring" className="w-full">
 									<SelectValue />
 								</SelectTrigger>
@@ -226,6 +258,7 @@ function TrainingEvalsPage() {
 						onRowsChange={setRows}
 						loaded={loaded}
 						onLoad={setLoaded}
+						values={text}
 					/>
 					{evaluate.error && (
 						<p role="alert" className="text-destructive text-sm">

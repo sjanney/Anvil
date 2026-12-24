@@ -1420,6 +1420,12 @@ msgstr "{minutes} min"
 msgid "{minutes}m {rest}s"
 msgstr "{minutes} min {rest} s"
 
+msgid "{most, plural, one {Use # character or fewer.} other {Use # characters or fewer.}}"
+msgstr "{most, plural, one {Usa # carácter como máximo.} other {Usa # caracteres como máximo.}}"
+
+msgid "{most, plural, one {Use # item or fewer.} other {Use # items or fewer.}}"
+msgstr "{most, plural, one {Usa # elemento como máximo.} other {Usa # elementos como máximo.}}"
+
 msgid "{myFailedCount} of your automations failed their last run"
 msgstr "Tus automatizaciones con error en su última ejecución: {myFailedCount}"
 
@@ -3852,6 +3858,9 @@ msgstr "Preguntar al agente"
 msgid "Ask agent which is better"
 msgstr "Preguntar al agente cuál es mejor"
 
+msgid "Ask an agent"
+msgstr "Preguntar a un agente"
+
 msgid "Ask an agent for a design doc or a report. It builds the page and publishes it."
 msgstr "Pide a un agente un documento de diseño o un informe. Crea la página y la publica."
 
@@ -5286,6 +5295,9 @@ msgstr "Elige un luchador"
 
 msgid "Choose a folder"
 msgstr "Elegir una carpeta"
+
+msgid "Choose a GPU count or specific GPUs, not both."
+msgstr "Elige un número de GPU o GPU concretas, no ambas cosas."
 
 msgid "Choose a model"
 msgstr "Elige un modelo"
@@ -6986,6 +6998,9 @@ msgstr "No se pudo registrar el espacio de trabajo en la nube"
 msgid "Could not record environment"
 msgstr "No se pudo guardar el entorno"
 
+msgid "Could not refresh. Trying again."
+msgstr "No se pudo actualizar. Reintentando."
+
 msgid "Could not reinstall {name}"
 msgstr "No se pudo reinstalar {name}"
 
@@ -7265,6 +7280,12 @@ msgstr "No se pudieron cargar los mensajes de este chat. Reintentando…"
 
 msgid "Couldn't load this Dev."
 msgstr "No se pudo cargar este Dev."
+
+msgid "Couldn't load this experiment"
+msgstr "No se pudo cargar este experimento"
+
+msgid "Couldn't load this run"
+msgstr "No se pudo cargar esta ejecución"
 
 msgid "Couldn't load this run's payload."
 msgstr "No se pudo cargar la carga útil de esta ejecución."
@@ -9299,14 +9320,29 @@ msgstr "Finalizando la llamada"
 msgid "Ensure no regression"
 msgstr "Asegura que no haya regresión"
 
+msgid "Enter {least} or more."
+msgstr "Introduce {least} o más."
+
+msgid "Enter {limit} or less."
+msgstr "Introduce {limit} o menos."
+
 msgid "Enter a command."
 msgstr "Introduce un comando."
 
 msgid "Enter a full email address"
 msgstr "Introduce una dirección de correo completa"
 
+msgid "Enter a list."
+msgstr "Introduce una lista."
+
 msgid "Enter a number"
 msgstr "Introduce un número"
+
+msgid "Enter a number greater than {least}."
+msgstr "Introduce un número mayor que {least}."
+
+msgid "Enter a number."
+msgstr "Introduce un número."
 
 msgid "Enter a parent directory on {hostName}"
 msgstr "Introduce un directorio padre en {hostName}"
@@ -9332,6 +9368,9 @@ msgstr "Introduce un valor."
 msgid "Enter a whole number"
 msgstr "Introduce un número entero"
 
+msgid "Enter a whole number."
+msgstr "Introduce un número entero."
+
 msgid "Enter an amount from {minimum} to {maximum}."
 msgstr "Introduce un importe de {minimum} a {maximum}."
 
@@ -9340,6 +9379,9 @@ msgstr "Introduce un valor nuevo"
 
 msgid "Enter one argument per line."
 msgstr "Introduce un argumento por línea."
+
+msgid "Enter text."
+msgstr "Introduce texto."
 
 msgid "Enter this code on the ChatGPT sign-in page:"
 msgstr "Introduce este código en la página de inicio de sesión de ChatGPT:"
@@ -11394,6 +11436,9 @@ msgstr "Ocultar de la barra lateral"
 msgid "Hide from Sidebar"
 msgstr "Ocultar de la barra lateral"
 
+msgid "Hide full script"
+msgstr "Ocultar el script completo"
+
 msgid "Hide log"
 msgstr "Ocultar el log"
 
@@ -12538,6 +12583,9 @@ msgstr "Uniéndose…"
 msgid "Jump to file"
 msgstr "Ir al archivo"
 
+msgid "Jump to latest"
+msgstr "Ir a lo más reciente"
+
 msgid "Jump to user message {position}"
 msgstr "Ir al mensaje de usuario {position}"
 
@@ -13049,6 +13097,9 @@ msgstr "Listar los agentes configurados en un host e iniciar una sesión de agen
 
 msgid "List all my assigned tasks"
 msgstr "Lista todas las tareas asignadas a mí"
+
+msgid "List each GPU only once."
+msgstr "Indica cada GPU una sola vez."
 
 msgid "List members of your active organization."
 msgstr "Listar los miembros de tu organización activa."
@@ -19127,6 +19178,9 @@ msgstr "quitar el agente"
 msgid "remove the PR link"
 msgstr "quitar el enlace a la PR"
 
+msgid "Remove the unknown setting {names}."
+msgstr "Quita el ajuste desconocido {names}."
+
 msgid "Remove this machine?"
 msgstr "¿Quitar este equipo?"
 
@@ -20198,6 +20252,9 @@ msgstr "En ejecución…"
 msgctxt "training section"
 msgid "Runs"
 msgstr "Ejecuciones"
+
+msgid "Runs ({waitingRuns} waiting for approval)"
+msgstr "Ejecuciones ({waitingRuns} en espera de aprobación)"
 
 msgid "Runs a local command on your machine"
 msgstr "Ejecuta un comando local en tu equipo"
@@ -21541,6 +21598,9 @@ msgstr "Mostrar menos archivos"
 
 msgid "Show file tree"
 msgstr "Mostrar el árbol de archivos"
+
+msgid "Show full script"
+msgstr "Mostrar el script completo"
 
 msgid "Show how much quota each model provider has used, at the bottom of the sidebar"
 msgstr "Mostrar al pie de la barra lateral cuánta cuota ha usado cada proveedor de modelos"
@@ -24562,6 +24622,9 @@ msgstr "Este usuario ejecuta el servicio de host de este dispositivo y no se pue
 msgid "This user runs the host service for this device and must remain an owner."
 msgstr "Este usuario ejecuta el servicio de host de este dispositivo y debe seguir siendo propietario."
 
+msgid "This value is not valid."
+msgstr "Este valor no es válido."
+
 msgid "This version of Anvil cannot train there. A machine that you can reach with SSH works under Other machines."
 msgstr "Esta versión de Anvil no puede entrenar allí. Un equipo accesible por SSH funciona en Otros equipos."
 
@@ -26142,6 +26205,9 @@ msgstr "Esperando datos de actividad"
 msgctxt "Paradev tool"
 msgid "Waiting for agent"
 msgstr "Esperando al agente"
+
+msgid "Waiting for approval"
+msgstr "En espera de aprobación"
 
 msgid "Waiting for approval…"
 msgstr "Esperando aprobación…"

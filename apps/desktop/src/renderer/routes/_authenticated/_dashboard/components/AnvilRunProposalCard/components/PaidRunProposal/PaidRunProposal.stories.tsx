@@ -26,7 +26,7 @@ const meta = {
 		placeName: "Runpod, RTX 4090",
 		usdPerHour: 0.69,
 		maxMinutes: 120,
-		command: "python3 -u train.py --rank 64",
+		command: { command: "python3", args: ["-u", "train.py", "--rank", "64"] },
 		costs,
 		isResolving: false,
 		error: null,

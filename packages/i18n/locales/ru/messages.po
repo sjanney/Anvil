@@ -1420,6 +1420,12 @@ msgstr "{minutes} мин."
 msgid "{minutes}m {rest}s"
 msgstr "{minutes} мин {rest} с"
 
+msgid "{most, plural, one {Use # character or fewer.} other {Use # characters or fewer.}}"
+msgstr "{most, plural, one {Не более # символа.} few {Не более # символов.} many {Не более # символов.} other {Не более # символа.}}"
+
+msgid "{most, plural, one {Use # item or fewer.} other {Use # items or fewer.}}"
+msgstr "{most, plural, one {Не более # элемента.} few {Не более # элементов.} many {Не более # элементов.} other {Не более # элемента.}}"
+
 msgid "{myFailedCount} of your automations failed their last run"
 msgstr "Ваши автоматизации с ошибкой при последнем запуске: {myFailedCount}"
 
@@ -3852,6 +3858,9 @@ msgstr "Спросить агента"
 msgid "Ask agent which is better"
 msgstr "Спросить агента, какой запуск лучше"
 
+msgid "Ask an agent"
+msgstr "Спросить агента"
+
 msgid "Ask an agent for a design doc or a report. It builds the page and publishes it."
 msgstr "Попросите агента подготовить дизайн-документ или отчёт. Он создаст страницу и опубликует её."
 
@@ -5286,6 +5295,9 @@ msgstr "Выберите бойца"
 
 msgid "Choose a folder"
 msgstr "Выберите папку"
+
+msgid "Choose a GPU count or specific GPUs, not both."
+msgstr "Укажите число GPU или конкретные GPU, но не то и другое."
 
 msgid "Choose a model"
 msgstr "Выберите модель"
@@ -6986,6 +6998,9 @@ msgstr "Не удалось записать облачную рабочую о�
 msgid "Could not record environment"
 msgstr "Не удалось сохранить окружение"
 
+msgid "Could not refresh. Trying again."
+msgstr "Не удалось обновить. Повторяем попытку."
+
 msgid "Could not reinstall {name}"
 msgstr "Не удалось переустановить {name}"
 
@@ -7265,6 +7280,12 @@ msgstr "Не удалось загрузить сообщения этого ч�
 
 msgid "Couldn't load this Dev."
 msgstr "Не удалось загрузить этого Dev."
+
+msgid "Couldn't load this experiment"
+msgstr "Не удалось загрузить этот эксперимент"
+
+msgid "Couldn't load this run"
+msgstr "Не удалось загрузить этот запуск"
 
 msgid "Couldn't load this run's payload."
 msgstr "Не удалось загрузить полезную нагрузку этого запуска."
@@ -9299,14 +9320,29 @@ msgstr "Завершение звонка"
 msgid "Ensure no regression"
 msgstr "Убедись, что нет регрессии"
 
+msgid "Enter {least} or more."
+msgstr "Введите {least} или больше."
+
+msgid "Enter {limit} or less."
+msgstr "Введите {limit} или меньше."
+
 msgid "Enter a command."
 msgstr "Введите команду."
 
 msgid "Enter a full email address"
 msgstr "Введите полный адрес email"
 
+msgid "Enter a list."
+msgstr "Введите список."
+
 msgid "Enter a number"
 msgstr "Введите число"
+
+msgid "Enter a number greater than {least}."
+msgstr "Введите число больше {least}."
+
+msgid "Enter a number."
+msgstr "Введите число."
 
 msgid "Enter a parent directory on {hostName}"
 msgstr "Введите родительскую папку на {hostName}"
@@ -9332,6 +9368,9 @@ msgstr "Введите значение."
 msgid "Enter a whole number"
 msgstr "Введите целое число"
 
+msgid "Enter a whole number."
+msgstr "Введите целое число."
+
 msgid "Enter an amount from {minimum} to {maximum}."
 msgstr "Введите сумму от {minimum} до {maximum}."
 
@@ -9340,6 +9379,9 @@ msgstr "Введите новое значение"
 
 msgid "Enter one argument per line."
 msgstr "Вводите по одному аргументу на строку."
+
+msgid "Enter text."
+msgstr "Введите текст."
 
 msgid "Enter this code on the ChatGPT sign-in page:"
 msgstr "Введите этот код на странице входа ChatGPT:"
@@ -11394,6 +11436,9 @@ msgstr "Скрыть из боковой панели"
 msgid "Hide from Sidebar"
 msgstr "Скрыть с боковой панели"
 
+msgid "Hide full script"
+msgstr "Скрыть весь скрипт"
+
 msgid "Hide log"
 msgstr "Скрыть лог"
 
@@ -12538,6 +12583,9 @@ msgstr "Присоединение…"
 msgid "Jump to file"
 msgstr "Перейти к файлу"
 
+msgid "Jump to latest"
+msgstr "Перейти к последнему"
+
 msgid "Jump to user message {position}"
 msgstr "Перейти к сообщению пользователя {position}"
 
@@ -13049,6 +13097,9 @@ msgstr "Показать агентов, настроенных на хосте,
 
 msgid "List all my assigned tasks"
 msgstr "Покажи все назначенные мне задачи"
+
+msgid "List each GPU only once."
+msgstr "Укажите каждый GPU только один раз."
 
 msgid "List members of your active organization."
 msgstr "Показать участников вашей активной организации."
@@ -19127,6 +19178,9 @@ msgstr "удалить агента"
 msgid "remove the PR link"
 msgstr "отвязать PR"
 
+msgid "Remove the unknown setting {names}."
+msgstr "Удалите неизвестный параметр {names}."
+
 msgid "Remove this machine?"
 msgstr "Удалить этот компьютер?"
 
@@ -20198,6 +20252,9 @@ msgstr "Выполняется…"
 msgctxt "training section"
 msgid "Runs"
 msgstr "Запуски"
+
+msgid "Runs ({waitingRuns} waiting for approval)"
+msgstr "Запуски (ожидают одобрения: {waitingRuns})"
 
 msgid "Runs a local command on your machine"
 msgstr "Запускает локальную команду на вашей машине"
@@ -21541,6 +21598,9 @@ msgstr "Показать меньше файлов"
 
 msgid "Show file tree"
 msgstr "Показать дерево файлов"
+
+msgid "Show full script"
+msgstr "Показать весь скрипт"
 
 msgid "Show how much quota each model provider has used, at the bottom of the sidebar"
 msgstr "Показывать внизу боковой панели, сколько лимита израсходовал каждый провайдер моделей"
@@ -24562,6 +24622,9 @@ msgstr "Этот пользователь запускает службу хос
 msgid "This user runs the host service for this device and must remain an owner."
 msgstr "Этот пользователь запускает службу хоста для этого устройства и должен остаться владельцем."
 
+msgid "This value is not valid."
+msgstr "Это значение недопустимо."
+
 msgid "This version of Anvil cannot train there. A machine that you can reach with SSH works under Other machines."
 msgstr "Эта версия Anvil не может обучать там. Компьютер, доступный по SSH, работает в разделе «Другие компьютеры»."
 
@@ -26142,6 +26205,9 @@ msgstr "Ожидание данных об активности"
 msgctxt "Paradev tool"
 msgid "Waiting for agent"
 msgstr "Ожидание агента"
+
+msgid "Waiting for approval"
+msgstr "Ожидают одобрения"
 
 msgid "Waiting for approval…"
 msgstr "Ожидание подтверждения…"

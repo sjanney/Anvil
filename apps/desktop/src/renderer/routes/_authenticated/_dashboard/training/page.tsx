@@ -8,10 +8,11 @@ import {
 	EmptyMedia,
 	EmptyTitle,
 } from "@superset/ui/empty";
-import { createFileRoute } from "@tanstack/react-router";
+import { createFileRoute, Link } from "@tanstack/react-router";
 import { LuRotateCw, LuTriangleAlert } from "react-icons/lu";
 import { AnvilRunProposalCard } from "../components/AnvilRunProposalCard";
 import { PageHeader } from "../components/PageHeader";
+import { useWindowChromeEnabled } from "../components/WindowChromeScope";
 import { TrainingEmptyState } from "./components/TrainingEmptyState";
 import { useStartTrainingChat } from "./hooks/useStartTrainingChat";
 import { useTrainingRuns } from "./hooks/useTrainingRuns";
@@ -24,8 +25,12 @@ export const Route = createFileRoute("/_authenticated/_dashboard/training/")({
 		dataset?: string;
 		status?: "active";
 		projectId?: string;
+		proposal?: string;
+		model?: string;
 	} => ({
 		dataset: typeof search.dataset === "string" ? search.dataset : undefined,
+		model: typeof search.model === "string" ? search.model : undefined,
+		proposal: typeof search.proposal === "string" ? search.proposal : undefined,
 		newRun: search.newRun === true ? true : undefined,
 		status: search.status === "active" ? "active" : undefined,
 		projectId:
@@ -38,11 +43,34 @@ export const Route = createFileRoute("/_authenticated/_dashboard/training/")({
 function TrainingPage() {
 	const { runs, proposals, projects, isLoading, error, refetch } =
 		useTrainingRuns(false, true);
+	const { proposal: openedId } = Route.useSearch();
+	const isAlone = useWindowChromeEnabled();
+	// The card loads the open plan itself, so it stays through approve and decline.
+	const shown = openedId
+		? [
+				{
+					id: openedId,
+					projectId:
+						proposals.find(({ id }) => id === openedId)?.projectId ?? "",
+				},
+			]
+		: proposals;
 	const startChat = useStartTrainingChat();
 	const projectNames = new Map(projects.map(({ id, name }) => [id, name]));
 	return (
 		<div className="@container flex min-h-0 flex-1 flex-col">
-			<PageHeader />
+			<PageHeader
+				start={
+					openedId && isAlone ? (
+						<Link
+							to="/training"
+							className="no-drag text-muted-foreground text-[13px] hover:text-foreground"
+						>
+							<Trans context="training section">Runs</Trans>
+						</Link>
+					) : undefined
+				}
+			/>
 			<main className="min-h-0 flex-1 overflow-y-auto">
 				<div className="anvil-page max-w-5xl pb-8">
 					{error ? (
@@ -63,9 +91,9 @@ function TrainingPage() {
 								<Trans>Try again</Trans>
 							</Button>
 						</Empty>
-					) : proposals.length > 0 ? (
+					) : shown.length > 0 ? (
 						<section className="grid min-w-0 gap-3 @min-[860px]:grid-cols-2">
-							{proposals.map((proposal) => (
+							{shown.map((proposal) => (
 								<AnvilRunProposalCard
 									key={proposal.id}
 									proposalId={proposal.id}

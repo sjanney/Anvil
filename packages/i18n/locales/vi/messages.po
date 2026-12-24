@@ -1420,6 +1420,12 @@ msgstr "{minutes} phút"
 msgid "{minutes}m {rest}s"
 msgstr "{minutes} phút {rest} giây"
 
+msgid "{most, plural, one {Use # character or fewer.} other {Use # characters or fewer.}}"
+msgstr "{most, plural, other {Dùng tối đa # ký tự.}}"
+
+msgid "{most, plural, one {Use # item or fewer.} other {Use # items or fewer.}}"
+msgstr "{most, plural, other {Dùng tối đa # mục.}}"
+
 msgid "{myFailedCount} of your automations failed their last run"
 msgstr "{myFailedCount} tự động hóa của bạn thất bại ở lần chạy gần nhất"
 
@@ -3852,6 +3858,9 @@ msgstr "Hỏi tác nhân"
 msgid "Ask agent which is better"
 msgstr "Hỏi tác nhân lượt chạy nào tốt hơn"
 
+msgid "Ask an agent"
+msgstr "Hỏi tác nhân"
+
 msgid "Ask an agent for a design doc or a report. It builds the page and publishes it."
 msgstr "Nhờ agent viết tài liệu thiết kế hoặc báo cáo. Agent tạo trang và xuất bản."
 
@@ -5286,6 +5295,9 @@ msgstr "Chọn một đấu sĩ"
 
 msgid "Choose a folder"
 msgstr "Chọn thư mục"
+
+msgid "Choose a GPU count or specific GPUs, not both."
+msgstr "Chọn số lượng GPU hoặc các GPU cụ thể, không chọn cả hai."
 
 msgid "Choose a model"
 msgstr "Chọn một mô hình"
@@ -6986,6 +6998,9 @@ msgstr "Không thể ghi nhận workspace trên cloud"
 msgid "Could not record environment"
 msgstr "Không thể lưu environment"
 
+msgid "Could not refresh. Trying again."
+msgstr "Không thể làm mới. Đang thử lại."
+
 msgid "Could not reinstall {name}"
 msgstr "Không thể cài lại {name}"
 
@@ -7265,6 +7280,12 @@ msgstr "Không thể tải tin nhắn của cuộc trò chuyện này. Đang th�
 
 msgid "Couldn't load this Dev."
 msgstr "Không tải được Dev này."
+
+msgid "Couldn't load this experiment"
+msgstr "Không thể tải thử nghiệm này"
+
+msgid "Couldn't load this run"
+msgstr "Không thể tải lần chạy này"
 
 msgid "Couldn't load this run's payload."
 msgstr "Không thể tải payload của lần chạy này."
@@ -9299,14 +9320,29 @@ msgstr "Đang kết thúc cuộc gọi"
 msgid "Ensure no regression"
 msgstr "Đảm bảo không có hồi quy"
 
+msgid "Enter {least} or more."
+msgstr "Nhập {least} trở lên."
+
+msgid "Enter {limit} or less."
+msgstr "Nhập {limit} trở xuống."
+
 msgid "Enter a command."
 msgstr "Hãy nhập một lệnh."
 
 msgid "Enter a full email address"
 msgstr "Nhập địa chỉ email đầy đủ"
 
+msgid "Enter a list."
+msgstr "Nhập một danh sách."
+
 msgid "Enter a number"
 msgstr "Nhập một số"
+
+msgid "Enter a number greater than {least}."
+msgstr "Nhập một số lớn hơn {least}."
+
+msgid "Enter a number."
+msgstr "Nhập một số."
 
 msgid "Enter a parent directory on {hostName}"
 msgstr "Hãy nhập một thư mục cha trên {hostName}"
@@ -9332,6 +9368,9 @@ msgstr "Hãy nhập một giá trị."
 msgid "Enter a whole number"
 msgstr "Nhập một số nguyên"
 
+msgid "Enter a whole number."
+msgstr "Nhập một số nguyên."
+
 msgid "Enter an amount from {minimum} to {maximum}."
 msgstr "Nhập số tiền từ {minimum} đến {maximum}."
 
@@ -9340,6 +9379,9 @@ msgstr "Nhập giá trị mới"
 
 msgid "Enter one argument per line."
 msgstr "Nhập một đối số trên mỗi dòng."
+
+msgid "Enter text."
+msgstr "Nhập văn bản."
 
 msgid "Enter this code on the ChatGPT sign-in page:"
 msgstr "Nhập mã này trên trang đăng nhập ChatGPT:"
@@ -11394,6 +11436,9 @@ msgstr "Ẩn khỏi thanh bên"
 msgid "Hide from Sidebar"
 msgstr "Ẩn khỏi thanh bên"
 
+msgid "Hide full script"
+msgstr "Ẩn toàn bộ tập lệnh"
+
 msgid "Hide log"
 msgstr "Ẩn log"
 
@@ -12538,6 +12583,9 @@ msgstr "Đang tham gia…"
 msgid "Jump to file"
 msgstr "Nhảy tới tệp"
 
+msgid "Jump to latest"
+msgstr "Chuyển đến mới nhất"
+
 msgid "Jump to user message {position}"
 msgstr "Nhảy tới tin nhắn người dùng {position}"
 
@@ -13049,6 +13097,9 @@ msgstr "Liệt kê agent đã cấu hình trên một host và khởi chạy phi
 
 msgid "List all my assigned tasks"
 msgstr "Liệt kê tất cả tác vụ được giao cho tôi"
+
+msgid "List each GPU only once."
+msgstr "Chỉ liệt kê mỗi GPU một lần."
 
 msgid "List members of your active organization."
 msgstr "Liệt kê thành viên của tổ chức đang hoạt động."
@@ -19127,6 +19178,9 @@ msgstr "gỡ agent"
 msgid "remove the PR link"
 msgstr "gỡ liên kết PR"
 
+msgid "Remove the unknown setting {names}."
+msgstr "Xóa cài đặt không xác định {names}."
+
 msgid "Remove this machine?"
 msgstr "Gỡ máy này?"
 
@@ -20198,6 +20252,9 @@ msgstr "Đang chạy…"
 msgctxt "training section"
 msgid "Runs"
 msgstr "Các lần chạy"
+
+msgid "Runs ({waitingRuns} waiting for approval)"
+msgstr "Các lần chạy ({waitingRuns} đang chờ phê duyệt)"
 
 msgid "Runs a local command on your machine"
 msgstr "Chạy một lệnh cục bộ trên máy bạn"
@@ -21541,6 +21598,9 @@ msgstr "Hiện ít tệp hơn"
 
 msgid "Show file tree"
 msgstr "Hiện cây tệp"
+
+msgid "Show full script"
+msgstr "Hiện toàn bộ tập lệnh"
 
 msgid "Show how much quota each model provider has used, at the bottom of the sidebar"
 msgstr "Hiện ở cuối thanh bên mỗi nhà cung cấp mô hình đã dùng bao nhiêu hạn mức"
@@ -24562,6 +24622,9 @@ msgstr "Người dùng này đang chạy dịch vụ host cho thiết bị này 
 msgid "This user runs the host service for this device and must remain an owner."
 msgstr "Người dùng này đang chạy dịch vụ host cho thiết bị này nên phải giữ vai trò chủ sở hữu."
 
+msgid "This value is not valid."
+msgstr "Giá trị này không hợp lệ."
+
 msgid "This version of Anvil cannot train there. A machine that you can reach with SSH works under Other machines."
 msgstr "Phiên bản Anvil này không thể huấn luyện ở đó. Máy bạn kết nối được bằng SSH hoạt động trong mục Máy khác."
 
@@ -26142,6 +26205,9 @@ msgstr "Đang chờ dữ liệu hoạt động"
 msgctxt "Paradev tool"
 msgid "Waiting for agent"
 msgstr "Đang chờ agent"
+
+msgid "Waiting for approval"
+msgstr "Đang chờ phê duyệt"
 
 msgid "Waiting for approval…"
 msgstr "Đang chờ phê duyệt…"

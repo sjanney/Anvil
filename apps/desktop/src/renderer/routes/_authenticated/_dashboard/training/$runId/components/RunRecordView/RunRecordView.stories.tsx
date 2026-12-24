@@ -104,6 +104,28 @@ export const Failed: Story = {
 			within(canvasElement).getByRole("button", { name: "Fix and rerun" }),
 		);
 		await expect(args.onAskAgent).toHaveBeenCalledOnce();
+		await expect(
+			within(canvasElement).getAllByText(/CUDA out of memory/),
+		).toHaveLength(1);
+	},
+};
+
+export const RecipeScript: Story = {
+	args: {
+		run: {
+			...LORA_RANK_16_RECORD,
+			spec: {
+				...LORA_RANK_16_RECORD.spec,
+				args: ["-u", "-c", "import torch\ntrain()", "--steps=200"],
+			},
+		},
+	},
+	play: async ({ canvas }) => {
+		await expect(canvas.queryByText(/import torch/)).not.toBeInTheDocument();
+		await userEvent.click(
+			canvas.getByRole("button", { name: "Show full script" }),
+		);
+		await expect(canvas.getByText(/import torch/)).toBeVisible();
 	},
 };
 

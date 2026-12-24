@@ -1420,6 +1420,12 @@ msgstr "{minutes}m"
 msgid "{minutes}m {rest}s"
 msgstr "{minutes}m {rest}s"
 
+msgid "{most, plural, one {Use # character or fewer.} other {Use # characters or fewer.}}"
+msgstr "{most, plural, one {Use # character or fewer.} other {Use # characters or fewer.}}"
+
+msgid "{most, plural, one {Use # item or fewer.} other {Use # items or fewer.}}"
+msgstr "{most, plural, one {Use # item or fewer.} other {Use # items or fewer.}}"
+
 msgid "{myFailedCount} of your automations failed their last run"
 msgstr "{myFailedCount} of your automations failed their last run"
 
@@ -3852,6 +3858,9 @@ msgstr "Ask agent"
 msgid "Ask agent which is better"
 msgstr "Ask agent which is better"
 
+msgid "Ask an agent"
+msgstr "Ask an agent"
+
 msgid "Ask an agent for a design doc or a report. It builds the page and publishes it."
 msgstr "Ask an agent for a design doc or a report. It builds the page and publishes it."
 
@@ -5286,6 +5295,9 @@ msgstr "Choose a fighter"
 
 msgid "Choose a folder"
 msgstr "Choose a folder"
+
+msgid "Choose a GPU count or specific GPUs, not both."
+msgstr "Choose a GPU count or specific GPUs, not both."
 
 msgid "Choose a model"
 msgstr "Choose a model"
@@ -6986,6 +6998,9 @@ msgstr "Could not record cloud workspace"
 msgid "Could not record environment"
 msgstr "Could not record environment"
 
+msgid "Could not refresh. Trying again."
+msgstr "Could not refresh. Trying again."
+
 msgid "Could not reinstall {name}"
 msgstr "Could not reinstall {name}"
 
@@ -7265,6 +7280,12 @@ msgstr "Couldn't load this chat's messages. Retrying…"
 
 msgid "Couldn't load this Dev."
 msgstr "Couldn't load this Dev."
+
+msgid "Couldn't load this experiment"
+msgstr "Couldn't load this experiment"
+
+msgid "Couldn't load this run"
+msgstr "Couldn't load this run"
 
 msgid "Couldn't load this run's payload."
 msgstr "Couldn't load this run's payload."
@@ -9299,14 +9320,29 @@ msgstr "Ending the call"
 msgid "Ensure no regression"
 msgstr "Ensure no regression"
 
+msgid "Enter {least} or more."
+msgstr "Enter {least} or more."
+
+msgid "Enter {limit} or less."
+msgstr "Enter {limit} or less."
+
 msgid "Enter a command."
 msgstr "Enter a command."
 
 msgid "Enter a full email address"
 msgstr "Enter a full email address"
 
+msgid "Enter a list."
+msgstr "Enter a list."
+
 msgid "Enter a number"
 msgstr "Enter a number"
+
+msgid "Enter a number greater than {least}."
+msgstr "Enter a number greater than {least}."
+
+msgid "Enter a number."
+msgstr "Enter a number."
 
 msgid "Enter a parent directory on {hostName}"
 msgstr "Enter a parent directory on {hostName}"
@@ -9332,6 +9368,9 @@ msgstr "Enter a value."
 msgid "Enter a whole number"
 msgstr "Enter a whole number"
 
+msgid "Enter a whole number."
+msgstr "Enter a whole number."
+
 msgid "Enter an amount from {minimum} to {maximum}."
 msgstr "Enter an amount from {minimum} to {maximum}."
 
@@ -9340,6 +9379,9 @@ msgstr "Enter new value"
 
 msgid "Enter one argument per line."
 msgstr "Enter one argument per line."
+
+msgid "Enter text."
+msgstr "Enter text."
 
 msgid "Enter this code on the ChatGPT sign-in page:"
 msgstr "Enter this code on the ChatGPT sign-in page:"
@@ -11394,6 +11436,9 @@ msgstr "Hide from sidebar"
 msgid "Hide from Sidebar"
 msgstr "Hide from Sidebar"
 
+msgid "Hide full script"
+msgstr "Hide full script"
+
 msgid "Hide log"
 msgstr "Hide log"
 
@@ -12538,6 +12583,9 @@ msgstr "Joining…"
 msgid "Jump to file"
 msgstr "Jump to file"
 
+msgid "Jump to latest"
+msgstr "Jump to latest"
+
 msgid "Jump to user message {position}"
 msgstr "Jump to user message {position}"
 
@@ -13049,6 +13097,9 @@ msgstr "List agents configured on a host and launch an agent session in a worksp
 
 msgid "List all my assigned tasks"
 msgstr "List all my assigned tasks"
+
+msgid "List each GPU only once."
+msgstr "List each GPU only once."
 
 msgid "List members of your active organization."
 msgstr "List members of your active organization."
@@ -19127,6 +19178,9 @@ msgstr "remove the agent"
 msgid "remove the PR link"
 msgstr "remove the PR link"
 
+msgid "Remove the unknown setting {names}."
+msgstr "Remove the unknown setting {names}."
+
 msgid "Remove this machine?"
 msgstr "Remove this machine?"
 
@@ -20198,6 +20252,9 @@ msgstr "Running…"
 msgctxt "training section"
 msgid "Runs"
 msgstr "Runs"
+
+msgid "Runs ({waitingRuns} waiting for approval)"
+msgstr "Runs ({waitingRuns} waiting for approval)"
 
 msgid "Runs a local command on your machine"
 msgstr "Runs a local command on your machine"
@@ -21541,6 +21598,9 @@ msgstr "Show fewer files"
 
 msgid "Show file tree"
 msgstr "Show file tree"
+
+msgid "Show full script"
+msgstr "Show full script"
 
 msgid "Show how much quota each model provider has used, at the bottom of the sidebar"
 msgstr "Show how much quota each model provider has used, at the bottom of the sidebar"
@@ -24562,6 +24622,9 @@ msgstr "This user runs the host service for this device and can't be removed."
 msgid "This user runs the host service for this device and must remain an owner."
 msgstr "This user runs the host service for this device and must remain an owner."
 
+msgid "This value is not valid."
+msgstr "This value is not valid."
+
 msgid "This version of Anvil cannot train there. A machine that you can reach with SSH works under Other machines."
 msgstr "This version of Anvil cannot train there. A machine that you can reach with SSH works under Other machines."
 
@@ -26142,6 +26205,9 @@ msgstr "Waiting for activity data"
 msgctxt "Paradev tool"
 msgid "Waiting for agent"
 msgstr "Waiting for agent"
+
+msgid "Waiting for approval"
+msgstr "Waiting for approval"
 
 msgid "Waiting for approval…"
 msgstr "Waiting for approval…"

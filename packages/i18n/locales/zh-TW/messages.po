@@ -1420,6 +1420,12 @@ msgstr "{minutes}分"
 msgid "{minutes}m {rest}s"
 msgstr "{minutes} 分 {rest} 秒"
 
+msgid "{most, plural, one {Use # character or fewer.} other {Use # characters or fewer.}}"
+msgstr "{most, plural, other {最多使用 # 個字元。}}"
+
+msgid "{most, plural, one {Use # item or fewer.} other {Use # items or fewer.}}"
+msgstr "{most, plural, other {最多使用 # 個項目。}}"
+
 msgid "{myFailedCount} of your automations failed their last run"
 msgstr "你有{myFailedCount}個自動化上次執行失敗"
 
@@ -3852,6 +3858,9 @@ msgstr "詢問代理程式"
 msgid "Ask agent which is better"
 msgstr "詢問代理程式哪次執行較好"
 
+msgid "Ask an agent"
+msgstr "詢問代理程式"
+
 msgid "Ask an agent for a design doc or a report. It builds the page and publishes it."
 msgstr "請代理程式寫一份設計文件或報告。它會建立頁面並發布。"
 
@@ -5286,6 +5295,9 @@ msgstr "選擇一名鬥士"
 
 msgid "Choose a folder"
 msgstr "選擇資料夾"
+
+msgid "Choose a GPU count or specific GPUs, not both."
+msgstr "請選擇 GPU 數量或指定 GPU，不可兩者都選。"
 
 msgid "Choose a model"
 msgstr "選擇模型"
@@ -6986,6 +6998,9 @@ msgstr "無法記錄雲端工作區"
 msgid "Could not record environment"
 msgstr "無法儲存環境"
 
+msgid "Could not refresh. Trying again."
+msgstr "重新整理失敗。正在重試。"
+
 msgid "Could not reinstall {name}"
 msgstr "無法重新安裝 {name}"
 
@@ -7265,6 +7280,12 @@ msgstr "無法載入此聊天的訊息。正在重試…"
 
 msgid "Couldn't load this Dev."
 msgstr "無法載入這個 Dev。"
+
+msgid "Couldn't load this experiment"
+msgstr "無法載入這個實驗"
+
+msgid "Couldn't load this run"
+msgstr "無法載入這次執行"
 
 msgid "Couldn't load this run's payload."
 msgstr "無法載入此次執行的酬載。"
@@ -9299,14 +9320,29 @@ msgstr "正在結束通話"
 msgid "Ensure no regression"
 msgstr "確保沒有回歸"
 
+msgid "Enter {least} or more."
+msgstr "請輸入 {least} 以上的值。"
+
+msgid "Enter {limit} or less."
+msgstr "請輸入 {limit} 以下的值。"
+
 msgid "Enter a command."
 msgstr "請輸入命令。"
 
 msgid "Enter a full email address"
 msgstr "請輸入完整的電子郵件地址"
 
+msgid "Enter a list."
+msgstr "請輸入清單。"
+
 msgid "Enter a number"
 msgstr "輸入數字"
+
+msgid "Enter a number greater than {least}."
+msgstr "請輸入大於 {least} 的數字。"
+
+msgid "Enter a number."
+msgstr "請輸入數字。"
 
 msgid "Enter a parent directory on {hostName}"
 msgstr "請輸入{hostName}上的父目錄"
@@ -9332,6 +9368,9 @@ msgstr "請輸入一個值。"
 msgid "Enter a whole number"
 msgstr "輸入整數"
 
+msgid "Enter a whole number."
+msgstr "請輸入整數。"
+
 msgid "Enter an amount from {minimum} to {maximum}."
 msgstr "請輸入 {minimum} 至 {maximum} 之間的金額。"
 
@@ -9340,6 +9379,9 @@ msgstr "輸入新值"
 
 msgid "Enter one argument per line."
 msgstr "每行輸入一個引數。"
+
+msgid "Enter text."
+msgstr "請輸入文字。"
 
 msgid "Enter this code on the ChatGPT sign-in page:"
 msgstr "在 ChatGPT 登入頁面輸入此代碼："
@@ -11394,6 +11436,9 @@ msgstr "從側邊欄隱藏"
 msgid "Hide from Sidebar"
 msgstr "從側邊欄隱藏"
 
+msgid "Hide full script"
+msgstr "隱藏完整指令碼"
+
 msgid "Hide log"
 msgstr "隱藏日誌"
 
@@ -12538,6 +12583,9 @@ msgstr "正在加入…"
 msgid "Jump to file"
 msgstr "跳轉到檔案"
 
+msgid "Jump to latest"
+msgstr "跳到最新"
+
 msgid "Jump to user message {position}"
 msgstr "跳轉到使用者訊息{position}"
 
@@ -13049,6 +13097,9 @@ msgstr "列出主機上配置的代理程式，並在工作區中啟動代理程
 
 msgid "List all my assigned tasks"
 msgstr "列出分配給我的所有任務"
+
+msgid "List each GPU only once."
+msgstr "每個 GPU 只能列出一次。"
 
 msgid "List members of your active organization."
 msgstr "列出目前組織的成員。"
@@ -19127,6 +19178,9 @@ msgstr "移除代理程式"
 msgid "remove the PR link"
 msgstr "移除PR連結"
 
+msgid "Remove the unknown setting {names}."
+msgstr "請移除未知的設定 {names}。"
+
 msgid "Remove this machine?"
 msgstr "移除這台機器？"
 
@@ -20198,6 +20252,9 @@ msgstr "執行中…"
 msgctxt "training section"
 msgid "Runs"
 msgstr "執行"
+
+msgid "Runs ({waitingRuns} waiting for approval)"
+msgstr "執行（{waitingRuns} 項等待核准）"
 
 msgid "Runs a local command on your machine"
 msgstr "在你的機器上執行本地命令"
@@ -21541,6 +21598,9 @@ msgstr "顯示較少檔案"
 
 msgid "Show file tree"
 msgstr "顯示檔案樹"
+
+msgid "Show full script"
+msgstr "顯示完整指令碼"
 
 msgid "Show how much quota each model provider has used, at the bottom of the sidebar"
 msgstr "在側邊欄底部顯示每個模型供應商已用的配額"
@@ -24562,6 +24622,9 @@ msgstr "此使用者在此裝置上執行主機服務，無法被移除。"
 msgid "This user runs the host service for this device and must remain an owner."
 msgstr "此使用者在此裝置上執行主機服務，必須保持擁有者身份。"
 
+msgid "This value is not valid."
+msgstr "這個值無效。"
+
 msgid "This version of Anvil cannot train there. A machine that you can reach with SSH works under Other machines."
 msgstr "此版本的 Anvil 無法在那裡訓練。可透過 SSH 連線的機器可在「其他機器」中使用。"
 
@@ -26142,6 +26205,9 @@ msgstr "正在等待活動資料"
 msgctxt "Paradev tool"
 msgid "Waiting for agent"
 msgstr "正在等待代理程式"
+
+msgid "Waiting for approval"
+msgstr "等待核准"
 
 msgid "Waiting for approval…"
 msgstr "正在等待核准…"

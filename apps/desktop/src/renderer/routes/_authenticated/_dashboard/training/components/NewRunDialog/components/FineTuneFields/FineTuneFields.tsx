@@ -5,6 +5,7 @@ import { Input } from "@superset/ui/input";
 import { Label } from "@superset/ui/label";
 import { useState } from "react";
 import { AnvilDisclosure } from "../../../../../components/AnvilDisclosure";
+import { FieldIssue, type Issue } from "../../../FieldIssue";
 import { HubDialog } from "../HubDialog";
 
 export type FineTuneDraft = Pick<
@@ -25,7 +26,9 @@ export function FineTuneFields({
 	value,
 	onChange,
 	downloadedModels,
+	issues = {},
 }: {
+	issues?: Record<string, Issue>;
 	value: FineTuneDraft;
 	onChange: (value: FineTuneDraft) => void;
 	downloadedModels: string[];
@@ -63,6 +66,14 @@ export function FineTuneFields({
 		},
 	];
 
+	const invalid = (field: string) => ({
+		"aria-invalid": !!issues[field],
+		"aria-describedby": issues[field] ? `fine-tune-${field}-error` : undefined,
+	});
+	const issue = (field: string) => (
+		<FieldIssue issue={issues[field]} id={`fine-tune-${field}-error`} />
+	);
+
 	return (
 		<>
 			<div className="min-w-0 space-y-2">
@@ -72,6 +83,7 @@ export function FineTuneFields({
 				<div className="flex gap-2">
 					<Input
 						id="fine-tune-model"
+						{...invalid("model")}
 						list="fine-tune-downloaded-models"
 						value={value.model}
 						onChange={(event) =>
@@ -95,6 +107,7 @@ export function FineTuneFields({
 						<option key={id} value={id} />
 					))}
 				</datalist>
+				{issue("model")}
 			</div>
 			<div className="min-w-0 space-y-2">
 				<Label htmlFor="fine-tune-dataset">
@@ -103,6 +116,7 @@ export function FineTuneFields({
 				<div className="flex gap-2">
 					<Input
 						id="fine-tune-dataset"
+						{...invalid("dataset")}
 						value={value.dataset}
 						onChange={(event) =>
 							onChange({ ...value, dataset: event.target.value })
@@ -120,6 +134,7 @@ export function FineTuneFields({
 						<Trans>Browse</Trans>
 					</Button>
 				</div>
+				{issue("dataset")}
 			</div>
 			<p className="text-muted-foreground text-xs sm:col-span-2">
 				<Trans>
@@ -131,6 +146,7 @@ export function FineTuneFields({
 			</p>
 			<AnvilDisclosure
 				label={<Trans>Training settings</Trans>}
+				defaultOpen={numbers.some(({ key }) => issues[key])}
 				className="text-sm sm:col-span-2"
 			>
 				<div className="grid gap-4 pt-3 sm:grid-cols-2">
@@ -148,7 +164,9 @@ export function FineTuneFields({
 								onChange={(event) =>
 									onChange({ ...value, [key]: event.target.valueAsNumber })
 								}
+								{...invalid(key)}
 							/>
+							{issue(key)}
 						</div>
 					))}
 				</div>

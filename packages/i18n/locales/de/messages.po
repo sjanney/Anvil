@@ -1420,6 +1420,12 @@ msgstr "{minutes} Min."
 msgid "{minutes}m {rest}s"
 msgstr "{minutes} Min. {rest} Sek."
 
+msgid "{most, plural, one {Use # character or fewer.} other {Use # characters or fewer.}}"
+msgstr "{most, plural, one {Höchstens # Zeichen verwenden.} other {Höchstens # Zeichen verwenden.}}"
+
+msgid "{most, plural, one {Use # item or fewer.} other {Use # items or fewer.}}"
+msgstr "{most, plural, one {Höchstens # Element verwenden.} other {Höchstens # Elemente verwenden.}}"
+
 msgid "{myFailedCount} of your automations failed their last run"
 msgstr "Bei {myFailedCount} deiner Automatisierungen ist der letzte Lauf fehlgeschlagen"
 
@@ -3852,6 +3858,9 @@ msgstr "Agenten fragen"
 msgid "Ask agent which is better"
 msgstr "Agenten fragen, welcher Lauf besser ist"
 
+msgid "Ask an agent"
+msgstr "Agenten fragen"
+
 msgid "Ask an agent for a design doc or a report. It builds the page and publishes it."
 msgstr "Bitte einen Agenten um ein Designdokument oder einen Bericht. Er erstellt die Seite und veröffentlicht sie."
 
@@ -5286,6 +5295,9 @@ msgstr "Kämpfer auswählen"
 
 msgid "Choose a folder"
 msgstr "Ordner auswählen"
+
+msgid "Choose a GPU count or specific GPUs, not both."
+msgstr "Wähle eine GPU-Anzahl oder bestimmte GPUs, nicht beides."
 
 msgid "Choose a model"
 msgstr "Modell auswählen"
@@ -6986,6 +6998,9 @@ msgstr "Cloud-Arbeitsbereich konnte nicht erfasst werden"
 msgid "Could not record environment"
 msgstr "Umgebung konnte nicht gespeichert werden"
 
+msgid "Could not refresh. Trying again."
+msgstr "Aktualisierung fehlgeschlagen. Neuer Versuch läuft."
+
 msgid "Could not reinstall {name}"
 msgstr "{name} konnte nicht neu installiert werden"
 
@@ -7265,6 +7280,12 @@ msgstr "Die Nachrichten dieses Chats konnten nicht geladen werden. Neuer Versuch
 
 msgid "Couldn't load this Dev."
 msgstr "Dieser Dev konnte nicht geladen werden."
+
+msgid "Couldn't load this experiment"
+msgstr "Dieses Experiment konnte nicht geladen werden"
+
+msgid "Couldn't load this run"
+msgstr "Dieser Lauf konnte nicht geladen werden"
 
 msgid "Couldn't load this run's payload."
 msgstr "Die Nutzlast dieser Ausführung konnte nicht geladen werden."
@@ -9299,14 +9320,29 @@ msgstr "Anruf wird beendet"
 msgid "Ensure no regression"
 msgstr "Keine Regression sicherstellen"
 
+msgid "Enter {least} or more."
+msgstr "Gib {least} oder mehr ein."
+
+msgid "Enter {limit} or less."
+msgstr "Gib {limit} oder weniger ein."
+
 msgid "Enter a command."
 msgstr "Gib einen Befehl ein."
 
 msgid "Enter a full email address"
 msgstr "Gib eine vollständige E-Mail-Adresse ein"
 
+msgid "Enter a list."
+msgstr "Gib eine Liste ein."
+
 msgid "Enter a number"
 msgstr "Zahl eingeben"
+
+msgid "Enter a number greater than {least}."
+msgstr "Gib eine Zahl größer als {least} ein."
+
+msgid "Enter a number."
+msgstr "Gib eine Zahl ein."
 
 msgid "Enter a parent directory on {hostName}"
 msgstr "Gib ein übergeordnetes Verzeichnis auf {hostName} ein"
@@ -9332,6 +9368,9 @@ msgstr "Gib einen Wert ein."
 msgid "Enter a whole number"
 msgstr "Ganze Zahl eingeben"
 
+msgid "Enter a whole number."
+msgstr "Gib eine ganze Zahl ein."
+
 msgid "Enter an amount from {minimum} to {maximum}."
 msgstr "Geben Sie einen Betrag von {minimum} bis {maximum} ein."
 
@@ -9340,6 +9379,9 @@ msgstr "Neuen Wert eingeben"
 
 msgid "Enter one argument per line."
 msgstr "Gib pro Zeile ein Argument ein."
+
+msgid "Enter text."
+msgstr "Gib Text ein."
 
 msgid "Enter this code on the ChatGPT sign-in page:"
 msgstr "Gib diesen Code auf der ChatGPT-Anmeldeseite ein:"
@@ -11394,6 +11436,9 @@ msgstr "In der Seitenleiste ausblenden"
 msgid "Hide from Sidebar"
 msgstr "Aus der Seitenleiste ausblenden"
 
+msgid "Hide full script"
+msgstr "Vollständiges Skript ausblenden"
+
 msgid "Hide log"
 msgstr "Log ausblenden"
 
@@ -12538,6 +12583,9 @@ msgstr "Beitritt läuft…"
 msgid "Jump to file"
 msgstr "Zu Datei springen"
 
+msgid "Jump to latest"
+msgstr "Zum Neuesten springen"
+
 msgid "Jump to user message {position}"
 msgstr "Zu Nutzernachricht {position} springen"
 
@@ -13049,6 +13097,9 @@ msgstr "Auf einem Host konfigurierte Agenten auflisten und eine Agenten-Sitzung 
 
 msgid "List all my assigned tasks"
 msgstr "Liste alle mir zugewiesenen Aufgaben auf"
+
+msgid "List each GPU only once."
+msgstr "Führe jede GPU nur einmal auf."
 
 msgid "List members of your active organization."
 msgstr "Mitglieder deiner aktiven Organisation auflisten."
@@ -19127,6 +19178,9 @@ msgstr "den Agenten entfernen"
 msgid "remove the PR link"
 msgstr "den PR-Link entfernen"
 
+msgid "Remove the unknown setting {names}."
+msgstr "Entferne die unbekannte Einstellung {names}."
+
 msgid "Remove this machine?"
 msgstr "Diesen Rechner entfernen?"
 
@@ -20198,6 +20252,9 @@ msgstr "Läuft…"
 msgctxt "training section"
 msgid "Runs"
 msgstr "Läufe"
+
+msgid "Runs ({waitingRuns} waiting for approval)"
+msgstr "Läufe ({waitingRuns} warten auf Freigabe)"
 
 msgid "Runs a local command on your machine"
 msgstr "Führt einen lokalen Befehl auf deinem Rechner aus"
@@ -21541,6 +21598,9 @@ msgstr "Weniger Dateien anzeigen"
 
 msgid "Show file tree"
 msgstr "Dateibaum anzeigen"
+
+msgid "Show full script"
+msgstr "Vollständiges Skript anzeigen"
 
 msgid "Show how much quota each model provider has used, at the bottom of the sidebar"
 msgstr "Unten in der Seitenleiste anzeigen, wie viel Kontingent jeder Modellanbieter verbraucht hat"
@@ -24562,6 +24622,9 @@ msgstr "Dieser Benutzer betreibt den Host-Dienst für dieses Gerät und kann nic
 msgid "This user runs the host service for this device and must remain an owner."
 msgstr "Dieser Benutzer betreibt den Host-Dienst für dieses Gerät und muss Inhaber bleiben."
 
+msgid "This value is not valid."
+msgstr "Dieser Wert ist ungültig."
+
 msgid "This version of Anvil cannot train there. A machine that you can reach with SSH works under Other machines."
 msgstr "Diese Version von Anvil kann dort nicht trainieren. Ein per SSH erreichbarer Rechner funktioniert unter „Andere Rechner“."
 
@@ -26142,6 +26205,9 @@ msgstr "Warten auf Aktivitätsdaten"
 msgctxt "Paradev tool"
 msgid "Waiting for agent"
 msgstr "Warten auf Agenten"
+
+msgid "Waiting for approval"
+msgstr "Wartet auf Freigabe"
 
 msgid "Waiting for approval…"
 msgstr "Warte auf Bestätigung…"
