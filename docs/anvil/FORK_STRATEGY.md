@@ -48,7 +48,7 @@ with small, predictable merges.
 | Updates | Turned off until Anvil has a release feed; upstream's feed would replace Anvil with Paradev | `auto-updater.ts`, `electron-builder*.ts` |
 | Help links, release notes card, "Submit a prompt" | Removed: they led to Paradev's team | `menu.ts`, `HelpSubMenu.tsx`, `SettingsSidebar.tsx`, `OnboardingHelpLinks.tsx`, `DashboardSidebar.tsx` |
 | Repository files | README, contributing, security, issue and PR templates written for Anvil. On a merge, keep Anvil's version | `README.md`, `CONTRIBUTING.md`, `SECURITY.md`, `DEVELOPMENT.md`, `CODE_OF_CONDUCT.md`, `.github/` |
-| Paradev's deploy, publish, release, preview and CLA workflows | Each job runs only in `paradevai/paradev`. `ci.yml` starts only by hand, and Anvil's checks are in `anvil-ci.yml` | `.github/workflows` |
+| Paradev's workflows | Deleted, with the files that only they used. Anvil keeps `anvil-ci.yml`, `build-desktop.yml` and `release-desktop.yml`. If a merge brings others back, delete them again | `.github/workflows`, `.github/actions`, `.github/templates`, `scripts/deploy-paradev-staging` |
 | Star button, changelog feed, first-open email event | The button stars this repo. The other two contacted paradev.com and Resend, and are off in Anvil | `github-star/index.ts`, `useReleaseNotesCard.tsx`, `activation-events.ts` |
 | Build and demo files committed by mistake | Deleted. If a merge brings them back, delete them again | `packages/cli/*.bun-build`, `packages/cli/demo` |
 
@@ -70,7 +70,8 @@ command names inside UI strings, the `.paradev/` project config folder.
    fill in what it lists.
 3. In other files, keep the `ANVIL:` edits. For the files in the table above, keep
    Anvil's version.
-4. Look for new workflows that have no `github.repository` guard.
+4. Delete every workflow except the three in the table above. An unexpected one can run
+   with this repo's token.
 5. Run `bun install`, the checks in [CONTRIBUTING.md](../../CONTRIBUTING.md), and one
    real training run with `bun run dev:anvil`. Then open a pull request.
 

@@ -382,7 +382,7 @@ It makes all baselines on the CI runner and pushes one commit to the branch. Git
 start CI for a commit that a workflow pushes, so pull it and push your next commit to get a run.
 It cannot push to a branch in a fork.
 
-**Make the step blocking.** In `.github/workflows/ci.yml`, job `stories`, remove
+**Make the step blocking.** In `.github/workflows/anvil-ci.yml`, job `stories`, remove
 `continue-on-error: true` from step "Compare story screenshots". Do it only after the step has
 given zero difference on repeated runs of the same commit. Do not raise the comparator
 threshold to make a story pass: find what moves.
