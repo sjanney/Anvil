@@ -70,9 +70,17 @@ def supervise():
     log = open(path("output.log"), "ab", buffering=0)
     env = dict(os.environ)
     env.update(config["env"])
+    began = time.monotonic()
     interrupted = []
     for number in (signal.SIGTERM, signal.SIGINT, signal.SIGHUP):
         signal.signal(number, lambda *_: interrupted.append(True))
+
+    # A rented machine turns itself off, so setup and training share its time.
+    def limit():
+        total = config.get("totalSeconds")
+        if total is None:
+            return config["maxSeconds"]
+        return max(0.0, min(config["maxSeconds"], total - (time.monotonic() - began)))
 
     def say(message):
         log.write((message + "\n").encode())
@@ -88,12 +96,12 @@ def supervise():
             return 127, None
         with open(path("pid"), "w") as file:
             file.write(str(child.pid))
-        began = time.monotonic()
+        started = time.monotonic()
         killed_at = reason = None
         while child.poll() is None:
             now = time.monotonic()
             if killed_at is None:
-                late = limit is not None and now - began >= limit
+                late = limit is not None and now - started >= limit
                 # A deleted run has no folder, so nothing else can stop it.
                 if late or interrupted or os.path.exists(path("stop")) or not os.path.isdir(ROOT):
                     reason = "time_limit" if late else None
@@ -113,13 +121,13 @@ def supervise():
 
     code, reason = 0, None
     for command in config.get("setup", []):
-        code, reason = run(command, config["maxSeconds"])
+        code, reason = run(command, limit())
         if code != 0:
             break
     if code == 0:
         describe(config["command"][0], env)
         write_json("clock.json", {"startedAt": time.time()})
-        code, reason = run(config["command"], config["maxSeconds"])
+        code, reason = run(config["command"], limit())
     write_json("exit.json", {"code": code, "reason": reason, "elapsed": elapsed()})
 
 def describe(command, env):

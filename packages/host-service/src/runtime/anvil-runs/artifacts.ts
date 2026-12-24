@@ -27,10 +27,13 @@ export async function readRunArtifacts(
 	};
 }
 
-export async function readRunMetrics(directory: string) {
+export async function readRunMetrics(
+	directory: string,
+	samples = readSamples(directory),
+) {
 	return (
 		(await readMetrics(join(directory, "metrics.json"))) ??
-		lastValues(await readSamples(directory))
+		lastValues(await samples)
 	);
 }
 
@@ -81,14 +84,16 @@ export async function readRunProgress(
 	directory: string,
 	marks?: CheckpointMarks,
 ) {
-	const [samples, checkpoints, dataReport] = await Promise.all([
-		readSamples(directory),
+	const recorded = readSamples(directory);
+	const [samples, metrics, checkpoints, dataReport] = await Promise.all([
+		recorded,
+		readRunMetrics(directory, recorded),
 		readCheckpoints(directory, marks).then((all) =>
 			Promise.all(limitCheckpoints(all).map(describeCheckpoint)),
 		),
 		readDataReport(join(directory, "data_report.json")),
 	]);
-	return { samples, checkpoints, dataReport };
+	return { path: directory, samples, metrics, checkpoints, dataReport };
 }
 
 const revisionSchema = z.object({

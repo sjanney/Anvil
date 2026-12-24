@@ -9,13 +9,15 @@ import { anvilTrainingRuns, type HostDb } from "../../db";
 import { TrainingError } from "../anvil-runs/training-error";
 import { CloudError } from "./cloud-api";
 import type { CloudProvider, Rental } from "./provider";
-import type { RemoteMachine } from "./remote-run";
+import type { OpenMachine, RemoteMachine } from "./remote-run";
 import { SECRET_PATTERN, type SecretStore } from "./secrets";
-import { type Shell, UnreachableError } from "./shell";
+import { quote, type Shell, UnreachableError } from "./shell";
 import type { AnvilSpending } from "./spending";
 
 const BILL_AFTER_MS = 2 * 3_600_000;
 const BILL_UNTIL_MS = 30 * 24 * 3_600_000;
+/** A machine that Anvil asked for can appear a little later. */
+const APPEARS_MS = 120_000;
 
 export interface CloudSettings {
 	baseUrl?: string;
@@ -42,6 +44,8 @@ export interface MachineAccess {
 
 /** What one provider can do with the key of an account. */
 export interface CloudClient {
+	/** A file that a machine from a queue writes when it starts, so its age is known. */
+	readonly startFile?: string;
 	/** Throws when the account cannot train. */
 	check(): Promise<void>;
 	gpus(): Promise<ProviderGpu[]>;
@@ -89,6 +93,27 @@ export function delay(ms: number, signal?: AbortSignal) {
 		if (signal?.aborted) abort();
 		else signal?.addEventListener("abort", abort, { once: true });
 	});
+}
+
+/** When the machine started. Null when it does not say, undefined when it is not ready. */
+async function readStart(
+	shell: Shell,
+	file: string | undefined,
+	signal: AbortSignal,
+) {
+	if (!file) {
+		const { code } = await shell.run("true", { signal });
+		return code === 0 ? null : undefined;
+	}
+	const script =
+		"import os, sys, time; print(time.time() - os.path.getmtime(sys.argv[1]))";
+	const { code, stdout } = await shell.run(
+		`python3 -c ${quote(script)} ${quote(file)} 2>/dev/null || true`,
+		{ signal },
+	);
+	if (code !== 0) return undefined;
+	const age = Number.parseFloat(stdout.toString("utf8"));
+	return Number.isFinite(age) ? Date.now() - Math.max(0, age) * 1000 : null;
 }
 
 /** A failure that a later try can fix must not end a run. */
@@ -196,12 +221,34 @@ export class RentedCloud implements CloudProvider {
 				`This is not a ${this.name} API key.`,
 			);
 		try {
-			await this.client(apiKey).check();
+			const client = this.client(apiKey);
+			await client.check();
+			await this.assertSeesMachines(client);
 			await this.secrets.set(this.provider, apiKey);
 		} catch (error) {
 			throw new TrainingError("PRECONDITION_FAILED", (error as Error).message);
 		}
 		return this.status();
+	}
+
+	/** A key of another account cannot turn off the machines that are on. */
+	private async assertSeesMachines(client: CloudClient) {
+		const now = Date.now();
+		for (const charge of this.openCharges()) {
+			const { remoteId, startedAt, maxMinutes, runName } = charge;
+			if (!remoteId) {
+				if (now - startedAt >= APPEARS_MS) continue;
+				throw new Error(
+					`Anvil is asking ${this.name} for a machine now. Try again in two minutes.`,
+				);
+			}
+			// It has turned itself off by now, and the provider can forget it.
+			if (now >= startedAt + maxMinutes * 60_000) continue;
+			if (!(await client.get(remoteId)))
+				throw new Error(
+					`This key cannot see the machine of the run "${runName}", which can still be on. Use a key of the same ${this.name} account, or cancel the run first.`,
+				);
+		}
 	}
 
 	private openCharges() {
@@ -284,6 +331,17 @@ export class RentedCloud implements CloudProvider {
 			rental.onRented(id);
 		};
 
+		const noteQueue = ({ state }: CloudMachine) => {
+			if (state === "queued") {
+				if (!read().isQueued) write({ ...read(), isQueued: true });
+				rental.onQueued();
+			} else if (read().isQueued) {
+				const leftQueueAt = Date.now();
+				write({ ...read(), isQueued: false, leftQueueAt });
+				rental.onQueueLeft(leftQueueAt);
+			}
+		};
+
 		/** Looks a few times, because a new machine can take a moment to be listed. */
 		const look = async (client: CloudClient, signal?: AbortSignal) => {
 			for (let attempt = 0; attempt < 3; attempt += 1) {
@@ -315,9 +373,7 @@ export class RentedCloud implements CloudProvider {
 			}
 		};
 
-		const open = async (
-			signal: AbortSignal,
-		): Promise<{ shell: Shell; python: string }> => {
+		const open = async (signal: AbortSignal): Promise<OpenMachine> => {
 			const client = await this.account();
 			mkdirSync(folder, { recursive: true, mode: 0o700 });
 			const access = {
@@ -332,7 +388,10 @@ export class RentedCloud implements CloudProvider {
 			if (!existing && (machineId || read().requestedAt))
 				throw new Error("The rented machine no longer exists.");
 			let machine = existing ?? (await request(client, access, signal));
+			// It left the queue while Anvil was closed, so only it knows when.
+			const missedStart = machine.state !== "queued" && read().isQueued;
 			if (machine.id !== machineId) rented(machine);
+			noteQueue(machine);
 			const charged = await reach(client.chargedUsdPerHour(machine.id));
 			if ((charged ?? 0) > rental.usdPerHour * 1.001)
 				throw new Error(
@@ -342,21 +401,28 @@ export class RentedCloud implements CloudProvider {
 			const requestedAt = read().requestedAt ?? Date.now();
 			for (;;) {
 				let problem = "The machine did not get an SSH address.";
-				if (machine.state === "queued") {
-					if (!read().isQueued) write({ ...read(), isQueued: true });
-				} else if (read().isQueued) {
-					write({ ...read(), isQueued: false, leftQueueAt: Date.now() });
-					rental.onQueueLeft();
-				}
+				noteQueue(machine);
 				if (machine.state === "running")
 					try {
 						shell?.close?.();
 						shell = await client.shell(machine.id, access);
 						if (shell) {
-							const { code } = await shell.run("true", { signal });
-							if (code === 0) {
+							const startedAt = await readStart(
+								shell,
+								client.startFile,
+								signal,
+							);
+							if (startedAt !== undefined) {
 								write({ ...read(), ready: true });
-								return { shell, python: "python3" };
+								if (missedStart && startedAt !== null)
+									rental.onQueueLeft(startedAt);
+								return {
+									shell,
+									python: "python3",
+									endsAt:
+										(startedAt ?? read().leftQueueAt ?? requestedAt) +
+										rental.maxMinutes * 60_000,
+								};
 							}
 						}
 					} catch (error) {
@@ -417,6 +483,9 @@ export class RentedCloud implements CloudProvider {
 								.keepModel?.(id, rental.runId, shell)
 								.catch(() => null)
 						: null;
+				const isUnused =
+					read().isQueued &&
+					(await client.get(id).catch(() => null))?.state === "queued";
 				for (let attempt = 1; ; attempt += 1) {
 					try {
 						await client.end(id);
@@ -429,6 +498,7 @@ export class RentedCloud implements CloudProvider {
 						await delay(pollMs * attempt);
 					}
 				}
+				if (isUnused) rental.onUnused();
 				shell?.close?.();
 				for (const file of ["login_key", "host_key"])
 					await rm(join(folder, file), { force: true });
@@ -464,14 +534,15 @@ export class RentedCloud implements CloudProvider {
 			if (isActive(runId)) continue;
 			try {
 				await client.end(machine.id);
+				if (machine.state === "queued") this.spending.closeUnused(runId);
 			} catch {
 				left.add(runId);
 			}
 		}
 		for (const charge of this.openCharges()) {
 			if (isActive(charge.runId) || left.has(charge.runId)) continue;
-			// A machine that Anvil asked for can appear a little later.
-			if (!charge.remoteId && Date.now() - charge.startedAt < 120_000) continue;
+			if (!charge.remoteId && Date.now() - charge.startedAt < APPEARS_MS)
+				continue;
 			this.spending.close(charge.runId);
 		}
 		const now = Date.now();

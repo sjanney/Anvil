@@ -1,5 +1,5 @@
-import { constants, createReadStream } from "node:fs";
-import { lstat, open, readdir, readFile, rm, stat } from "node:fs/promises";
+import { createReadStream } from "node:fs";
+import { lstat, readdir, readFile, rm, stat } from "node:fs/promises";
 import { join } from "node:path";
 import { createInterface } from "node:readline";
 import {
@@ -10,13 +10,14 @@ import {
 } from "@anvil/core";
 import { z } from "zod";
 import { LOG_METRICS_FILE } from "./log-metrics";
+import { readJson, readTrainerState } from "./state-files";
 import { folderBytes } from "./storage";
 
-const MAX_STATE_BYTES = 16 * 1024 * 1024;
 const MAX_HISTORY_BYTES = 32 * 1024 * 1024;
 const MAX_LISTED = 100;
 const VALIDATION_LOSS =
 	/^(eval|val|valid|validation|test|held_?out)(_|\/|\b).*loss$/i;
+const PLAIN_VALIDATION_LOSS = ["validation_loss", "eval_loss", "val_loss"];
 
 /** What the best checkpoint of an experiment run is judged by. */
 export interface CheckpointGoal {
@@ -51,28 +52,6 @@ const sidecarSchema = z.object({
 	step: z.number().int().min(0).nullish().catch(null),
 	validation_loss: z.number().nullish().catch(null),
 });
-const trainerStateSchema = z.object({
-	global_step: z.number().int().min(0).nullish().catch(null),
-	log_history: z.array(z.record(z.string(), z.unknown())).nullish().catch(null),
-});
-
-async function readJson<T>(file: string, schema: z.ZodType<T>) {
-	try {
-		const handle = await open(
-			file,
-			constants.O_RDONLY | constants.O_NOFOLLOW | constants.O_NONBLOCK,
-		);
-		try {
-			const info = await handle.stat();
-			if (!info.isFile() || info.size > MAX_STATE_BYTES) return null;
-			return schema.parse(JSON.parse(await handle.readFile("utf8")));
-		} finally {
-			await handle.close();
-		}
-	} catch {
-		return null;
-	}
-}
 
 /** The metrics of each wanted step, from the whole history of the run. */
 async function historyAt(runDir: string, steps: Set<number>) {
@@ -103,15 +82,31 @@ async function historyAt(runDir: string, steps: Set<number>) {
 	return byStep;
 }
 
-function numberIn(
-	values: Record<string, unknown>[],
-	matches: (key: string) => boolean,
-) {
-	for (const entry of values)
-		for (const [key, value] of Object.entries(entry))
-			if (matches(key) && typeof value === "number" && Number.isFinite(value))
-				return value;
+type Values = Record<string, unknown>[];
+
+function numberIn(values: Values, key: string | null) {
+	if (key === null) return null;
+	for (const entry of values) {
+		const value = entry[key];
+		if (typeof value === "number" && Number.isFinite(value)) return value;
+	}
 	return null;
+}
+
+/** The one metric that ranks a run. Null when more than one could be it. */
+function validationKey(keys: Set<string>) {
+	const plain = PLAIN_VALIDATION_LOSS.find((key) => keys.has(key));
+	if (plain) return plain;
+	const [only, ...others] = [...keys].filter((key) =>
+		VALIDATION_LOSS.test(key),
+	);
+	return only !== undefined && others.length === 0 ? only : null;
+}
+
+function goalKey(metric: string, keys: Set<string>) {
+	const exact = [metric, `eval_${metric}`].find((key) => keys.has(key));
+	if (exact) return exact;
+	return PLAIN_VALIDATION_LOSS.includes(metric) ? validationKey(keys) : null;
 }
 
 /** Every checkpoint of a run, the newest first. */
@@ -134,10 +129,10 @@ export async function readCheckpoints(
 					const [sidecar, state] = found.isDirectory()
 						? await Promise.all([
 								readJson(join(path, "anvil_checkpoint.json"), sidecarSchema),
-								readJson(join(path, "trainer_state.json"), trainerStateSchema),
+								readTrainerState(join(path, "trainer_state.json")),
 							])
 						: [null, null];
-					const recorded = sidecar?.step ?? state?.global_step ?? null;
+					const recorded = sidecar?.step ?? state?.step ?? null;
 					return {
 						name,
 						path,
@@ -149,10 +144,7 @@ export async function readCheckpoints(
 						isStep: recorded !== null || !/epoch/i.test(name),
 						sidecar,
 						// The log of a Trainer state also holds the evaluation at its step.
-						logged:
-							state?.log_history?.filter(
-								(entry) => entry.step === state.global_step,
-							) ?? [],
+						logged: state?.logged ?? [],
 					};
 				}),
 		)
@@ -172,36 +164,36 @@ export async function readCheckpoints(
 	);
 	const measured = entries.map((entry) => {
 		const step = own(entry);
-		const values = [
+		const loss = entry.sidecar?.validation_loss;
+		const values: Values = [
+			...(typeof loss === "number" ? [{ validation_loss: loss }] : []),
 			...entry.logged,
 			...(step === null ? [] : [history.get(step) ?? {}]),
 		];
-		const validationLoss =
-			entry.sidecar?.validation_loss ??
-			numberIn(values, (key) => VALIDATION_LOSS.test(key));
-		const target = goal
-			? VALIDATION_LOSS.test(goal.metric)
-				? validationLoss
-				: numberIn(
-						values,
-						(key) => key === goal.metric || key === `eval_${goal.metric}`,
-					)
-			: null;
-		return { entry, validationLoss, target };
+		return { entry, values };
 	});
 	// One measure for the whole run, so that the values compare.
-	const usesGoal = measured.some(({ target }) => target !== null);
-	const sign: 1 | -1 = usesGoal && goal?.direction === "max" ? -1 : 1;
+	const keys = new Set(
+		measured.flatMap(({ values }) =>
+			values.flatMap((entry) =>
+				Object.keys(entry).filter((key) => numberIn([entry], key) !== null),
+			),
+		),
+	);
+	const lossKey = validationKey(keys);
+	// Without the metric of the goal, nothing says which checkpoint is best.
+	const scoreKey = goal ? goalKey(goal.metric, keys) : lossKey;
+	const sign: 1 | -1 = goal?.direction === "max" ? -1 : 1;
 	const ordered = newestFirst(
-		measured.map(({ entry, validationLoss, target }) => ({
+		measured.map(({ entry, values }) => ({
 			name: entry.name,
 			path: entry.path,
 			isFile: entry.isFile,
 			bytes: entry.bytes,
 			updatedAt: entry.updatedAt,
 			step: entry.step,
-			validationLoss,
-			score: usesGoal ? target : validationLoss,
+			validationLoss: numberIn(values, lossKey),
+			score: numberIn(values, scoreKey),
 			best: false,
 			kept: kept.includes(entry.name),
 			sign,

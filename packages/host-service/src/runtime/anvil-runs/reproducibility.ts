@@ -181,6 +181,15 @@ async function changesAreSmall(cwd: string) {
 	return true;
 }
 
+/** Lets another run keep the same snapshot after the first run is deleted. */
+export async function shareSnapshot(
+	cwd: string,
+	snapshot: string,
+	runId: string,
+) {
+	await git(cwd, ["update-ref", `refs/anvil/runs/${runId}`, snapshot]);
+}
+
 export async function deleteSnapshot(cwd: string, runId: string) {
 	await git(cwd, ["update-ref", "-d", `refs/anvil/runs/${runId}`]).catch(
 		() => {},

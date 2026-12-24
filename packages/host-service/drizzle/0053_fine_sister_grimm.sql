@@ -1,0 +1,1 @@
+ALTER TABLE `anvil_run_proposals` ADD `configuration` text;

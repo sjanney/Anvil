@@ -30,11 +30,22 @@ const MAX_MIRRORED: Record<string, number> = {
 };
 const MAX_POLL_FAILURES = 5;
 const MAX_STOP_TRIES = 3;
+/** A rented machine needs this long at its end to send the results. */
+const RESULTS_MS = 5 * 60_000;
+/** Less time than this is not worth a start, unless the run asks for less. */
+const MIN_TRAINING_MS = 5 * 60_000;
+
+export interface OpenMachine {
+	shell: Shell;
+	python: string;
+	/** When a rented machine turns itself off. */
+	endsAt?: number;
+}
 
 /** A machine that one run trains on. */
 export interface RemoteMachine {
 	/** Connects, and rents the machine first when that is necessary. */
-	open(signal: AbortSignal): Promise<{ shell: Shell; python: string }>;
+	open(signal: AbortSignal): Promise<OpenMachine>;
 	/** Why the machine can never answer again, or null. */
 	gone(): Promise<string | null>;
 	/** Gives the machine back. A note in the answer goes to the log of the run. */
@@ -120,6 +131,7 @@ interface Link {
 	/** The shell command that runs one command of the program on the machine. */
 	agent: (command: string) => string;
 	folder: string;
+	endsAt?: number;
 }
 
 export class RemoteRun extends EventEmitter implements RemoteRunProcess {
@@ -302,7 +314,9 @@ export class RemoteRun extends EventEmitter implements RemoteRunProcess {
 
 	private async connect(): Promise<Link> {
 		const { id, machine } = this.options;
-		const { shell, python } = await machine.open(this.connecting.signal);
+		const { shell, python, endsAt } = await machine.open(
+			this.connecting.signal,
+		);
 		const directory = `"$HOME/.anvil/remote-runs/${id}"`;
 		const installed = await shell.run(
 			`umask 077; mkdir -p ${directory} && chmod 700 ${directory} && cat > ${directory}/agent.py && cd ${directory} && pwd`,
@@ -316,6 +330,7 @@ export class RemoteRun extends EventEmitter implements RemoteRunProcess {
 		return {
 			shell,
 			folder,
+			endsAt,
 			agent: (command) =>
 				`exec ${quote(python)} ${directory}/agent.py ${command}`,
 		};
@@ -346,6 +361,7 @@ export class RemoteRun extends EventEmitter implements RemoteRunProcess {
 				);
 		}
 		if (this.stopping) return;
+		const totalSeconds = this.secondsLeft(link, job.maxSeconds);
 		this.state.sent = true;
 		this.save();
 		await this.command(
@@ -356,9 +372,25 @@ export class RemoteRun extends EventEmitter implements RemoteRunProcess {
 				env: job.env,
 				setup: job.setup,
 				maxSeconds: job.maxSeconds,
+				totalSeconds,
 				graceSeconds: this.options.timing.graceSeconds,
 			}),
 		);
+	}
+
+	/** The time for setup and training on a machine that turns itself off. */
+	private secondsLeft({ endsAt }: Link, maxSeconds: number) {
+		if (endsAt === undefined) return null;
+		const left = endsAt - Date.now() - RESULTS_MS;
+		if (left < Math.min(maxSeconds * 1000, MIN_TRAINING_MS))
+			throw new Error(
+				"The rented machine turns itself off too soon to train on it, because the run waited too long after Anvil rented it. Start the run again.",
+			);
+		if (left < maxSeconds * 1000)
+			this.note(
+				`The rented machine turns itself off, so this run has ${Math.floor(left / 60_000)} minutes.`,
+			);
+		return left / 1000;
 	}
 
 	private async poll(link: Link) {

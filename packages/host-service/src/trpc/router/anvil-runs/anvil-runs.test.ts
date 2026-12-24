@@ -1,5 +1,5 @@
 import { Database } from "bun:sqlite";
-import { afterEach, beforeEach, expect, test } from "bun:test";
+import { afterEach, beforeEach, expect, spyOn, test } from "bun:test";
 import { EventEmitter } from "node:events";
 import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
@@ -113,4 +113,65 @@ test("missing data is refused before the run waits in the queue", async () => {
 	);
 	expect(runs.list()).toHaveLength(0);
 	expect(await launch(join(root, "ignored.jsonl"))).toBeDefined();
+});
+
+test("the page of a run reads each checkpoint once", async () => {
+	const run = await caller.launch({ ...target, spec: spec() });
+	const id = run?.id ?? "";
+	const folder = join(root, id, "checkpoints", "step-7");
+	const state = '{"step":7,"validation_loss":0.25}';
+	mkdirSync(folder, { recursive: true });
+	writeFileSync(join(folder, "anvil_checkpoint.json"), state);
+	writeFileSync(join(root, id, "metrics.jsonl"), '{"step":7,"loss":0.5}\n');
+	const parse = spyOn(JSON, "parse");
+	try {
+		const { artifacts, progress } = await caller.get({ id });
+		expect(parse.mock.calls.filter(([text]) => text === state)).toHaveLength(1);
+		expect(artifacts).toEqual({
+			path: join(root, id),
+			metrics: { loss: 0.5 },
+			checkpoints: ["step-7"],
+		});
+		expect(Object.keys(progress).sort()).toEqual([
+			"checkpoints",
+			"dataReport",
+			"samples",
+		]);
+		expect(progress.checkpoints).toMatchObject([
+			{ name: "step-7", validationLoss: 0.25 },
+		]);
+	} finally {
+		parse.mockRestore();
+	}
+});
+
+test("a remote run is refused when its data cannot go with it", async () => {
+	writeFileSync(join(root, "ignored.jsonl"), "{}");
+	const place = {
+		kind: "provider",
+		provider: "runpod",
+		gpuType: "RTX 4090",
+	} as const;
+	const request = { ...target, place };
+	const propose = (path: string) =>
+		caller.propose({ ...request, spec: spec([path]) });
+	await expect(propose("missing.jsonl")).rejects.toThrow("does not exist");
+	await expect(propose("ignored.jsonl")).rejects.toThrow("Copy");
+	await expect(propose(join(root, "ignored.jsonl"))).rejects.toThrow("Copy");
+	await expect(
+		caller.launch({ ...request, spec: spec(["missing.jsonl"]) }),
+	).rejects.toThrow("does not exist");
+	await expect(
+		caller.proposeGuided({
+			...request,
+			run: {
+				recipe: "lora",
+				name: "Fine-tune",
+				model: "org/model",
+				dataset: "missing.jsonl",
+			},
+		}),
+	).rejects.toThrow("does not exist");
+	expect(runs.list()).toHaveLength(0);
+	expect(runs.proposals()).toHaveLength(0);
 });

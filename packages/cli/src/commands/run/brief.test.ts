@@ -86,18 +86,76 @@ test("a comparison says if the code and the data are the same", () => {
 	});
 });
 
-test("waits until the run ends, or until the time is over", async () => {
+/** A clock that only sleep moves. */
+function fakeClock() {
 	const waits: number[] = [];
-	const sleep = async (ms: number) => waits.push(ms);
+	let time = 0;
+	return {
+		waits,
+		now: () => time,
+		sleep: async (ms: number) => {
+			waits.push(ms);
+			time += ms;
+		},
+	};
+}
+
+test("waits until the run ends, or until the time is over", async () => {
+	const { waits, ...clock } = fakeClock();
 	const statuses = ["queued", "running", "succeeded"];
 	const read = async () => ({ status: statuses.shift() ?? "running" });
-	expect(await waitForRun(read, { sleep })).toMatchObject({ ended: true });
+	expect(await waitForRun(read, clock)).toMatchObject({ ended: true });
 	expect(waits).toHaveLength(2);
-	expect(await waitForRun(read, { sleep, timeoutMs: 6000 })).toEqual({
+	expect(await waitForRun(read, { ...clock, timeoutMs: 6000 })).toEqual({
 		run: { status: "running" },
 		ended: false,
 	});
 	expect(waits.slice(2)).toEqual([5000, 1000]);
+});
+
+test("a wait goes on while the host restarts", async () => {
+	const answers = ["running", null, null, "running", null, "succeeded"];
+	const read = async () => {
+		const status = answers.shift();
+		if (!status) throw new Error("The host is not running");
+		return { status };
+	};
+	expect(await waitForRun(read, fakeClock())).toEqual({
+		run: { status: "succeeded" },
+		ended: true,
+	});
+});
+
+test("a wait ends when the host stays away, or does not know the run", async () => {
+	const readOnce = (error: Error) => {
+		let isFirst = true;
+		return async () => {
+			if (!isFirst) throw error;
+			isFirst = false;
+			return { status: "running" };
+		};
+	};
+	const silent = fakeClock();
+	await expect(
+		waitForRun(readOnce(new Error("The host is not running")), silent),
+	).rejects.toThrow("not running");
+	expect(silent.now()).toBe(120_000);
+
+	const deleted = fakeClock();
+	const unknown = Object.assign(new Error("Run not found"), {
+		data: { code: "NOT_FOUND" },
+	});
+	await expect(waitForRun(readOnce(unknown), deleted)).rejects.toThrow(
+		"not found",
+	);
+	expect(deleted.waits).toHaveLength(1);
+
+	const never = fakeClock();
+	const read = async () => {
+		throw new Error("The host is not running");
+	};
+	await expect(waitForRun(read, never)).rejects.toThrow("not running");
+	expect(never.waits).toEqual([]);
 });
 
 test("reads examples, and names the line that is wrong", () => {

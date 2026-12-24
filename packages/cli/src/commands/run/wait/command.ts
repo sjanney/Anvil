@@ -16,9 +16,9 @@ export default command({
 		const id = args.id as string;
 		if (ssh)
 			return runOverSsh(ssh, ["wait", id, ...toFlags({ timeout })], dataDir);
-		const client = localRunClient(dataDir);
 		const { run, ended } = await waitForRun(
-			() => client.anvilRuns.get.query({ id }),
+			// A restarted host has a new address, so find it each time.
+			async () => localRunClient(dataDir).anvilRuns.get.query({ id }),
 			{ timeoutMs: timeout && timeout * 60_000 },
 		);
 		if (!ended)

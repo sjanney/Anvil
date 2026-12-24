@@ -4,6 +4,7 @@ import {
 	guidedRunSchema,
 	guidedRunSpec,
 	isDatasetFile,
+	type RunConfiguration,
 	type RunPlace,
 	type RunSpec,
 	runPlaceSchema,
@@ -123,9 +124,19 @@ function assertData(
 	target: { projectId: string; workspaceId?: string; place?: RunPlace },
 	spec: RunSpec,
 ) {
-	if (remotePlace(target.place)) return;
+	const remote = remotePlace(target.place);
 	for (const path of spec.data ?? []) {
 		const found = runs.findData(target.projectId, target.workspaceId, path);
+		if (remote) {
+			const problem = runs.places.dataProblem(remote, target, path);
+			if (!problem) continue;
+			throw new TRPCError({
+				code: "PRECONDITION_FAILED",
+				message: found
+					? `${path} is outside the folder that Anvil copies to the machine. Copy ${found} into that folder, and use a path relative to it.`
+					: `The data does not exist: ${path}. Give a path relative to the project.`,
+			});
+		}
 		if (found === path) continue;
 		throw new TRPCError({
 			code: "PRECONDITION_FAILED",
@@ -175,6 +186,14 @@ const guidedInput = runLinks.extend({
 	maxMinutes: z.number().int().min(1).optional(),
 });
 
+function guidedConfiguration({
+	run,
+}: z.output<typeof guidedInput>): RunConfiguration {
+	return run.recipe === "linear-regression"
+		? { recipe: run.recipe }
+		: { recipe: run.recipe, model: run.model, dataset: run.dataset };
+}
+
 /** Checks what a built-in recipe needs, and builds its spec. */
 async function guidedSpec(
 	runs: AnvilRuns,
@@ -213,7 +232,9 @@ async function guidedSpec(
 			if ((await runs.compute()).gpus.length > 0) run.gpuCount = 1;
 		}
 	}
-	return withTimeLimit(guidedRunSpec(run, interpreter), maxMinutes);
+	const spec = guidedRunSpec(run, interpreter);
+	if (remote) assertData(runs, { ...target, place }, spec);
+	return withTimeLimit(spec, maxMinutes);
 }
 
 export const anvilRunsRouter = router({
@@ -442,11 +463,9 @@ export const anvilRunsRouter = router({
 				code: "NOT_FOUND",
 				message: "Training run not found.",
 			});
-		const [artifacts, progress] = await Promise.all([
-			ctx.anvilRuns.artifacts(run.id),
-			ctx.anvilRuns.progress(run.id),
-		]);
-		return { ...run, artifacts, progress };
+		const { path, metrics, ...progress } = await ctx.anvilRuns.progress(run.id);
+		const checkpoints = progress.checkpoints.map(({ name }) => name);
+		return { ...run, artifacts: { path, metrics, checkpoints }, progress };
 	}),
 	launch: localRun
 		.input(
@@ -597,14 +616,7 @@ export const anvilRunsRouter = router({
 				id,
 				place,
 				startedBy: startedBy(input),
-				configuration:
-					input.run.recipe === "linear-regression"
-						? { recipe: input.run.recipe }
-						: {
-								recipe: input.run.recipe,
-								model: input.run.model,
-								dataset: input.run.dataset,
-							},
+				configuration: guidedConfiguration(input),
 			});
 			return run && withNotice(run, input, linked);
 		}),
@@ -621,6 +633,7 @@ export const anvilRunsRouter = router({
 				{
 					...newLinks(ctx.anvilRuns, input, ctx.terminalAgentStore),
 					place,
+					configuration: guidedConfiguration(input),
 					usdPerHour: priced.usdPerHour,
 				},
 			);

@@ -73,7 +73,8 @@ A checkpoint has **Try it** and **Evaluate** on the page of its run.
 - **Playground** asks one or two models the same question. It selects the base
   model of your checkpoint for you.
 - **Evals** scores a model on up to 1,000 prompts with an expected answer. An
-  answer is correct if it is exactly the expected answer, or if it contains it.
+  answer is correct if it is exactly the expected answer, or if it contains it as
+  whole words or numbers: 14 does not contain 4.
   Open a JSONL file, or paste JSON lines into a prompt. Anvil can score the base
   model in the same step. The page of the eval shows each answer.
 
@@ -196,7 +197,9 @@ output of the run says where the files are.
 
 Checkpoints are in order of their training step: from `anvil_checkpoint.json`,
 then `trainer_state.json`, then the number in the name. **Best** is the lowest
-validation loss, or the best value of the metric of an experiment.
+validation loss, or the best value of the metric of an experiment. If the
+checkpoints do not have that metric, or have several validation losses and none
+is called `validation_loss`, `eval_loss` or `val_loss`, no checkpoint is best.
 
 Anvil keeps every checkpoint. To remove old ones, set **Last checkpoints to
 keep** under **Compute**, **Limits**. When a run ends, Anvil then keeps the best
@@ -210,14 +213,19 @@ the CPU. A script can always use the GPU of a Mac.
 
 Anvil starts one CPU run at a time per local host service. For a CUDA script, set
 `"gpuCount": 1` to use any free GPU, or `"gpuIds": [0]` to choose one. GPU runs
-start side by side when their GPUs are free, and wait in order when they are not.
+start side by side when their GPUs are free. When the oldest waiting run needs
+more GPUs than are free, later runs can use them for up to 10 minutes. Then they
+wait for the oldest one. If `nvidia-smi` does not answer, Anvil tries again for
+2 minutes before the waiting runs fail.
 Anvil refuses a run that asks for a GPU that the machine does not have. It
 reserves GPUs for all Anvil hosts of the same user on the machine, but it does
 not see programs that start outside Anvil. GPU runs need Linux and `nvidia-smi`.
 
 When you cancel a run, Anvil sends SIGTERM to its process group. The script has
 30 seconds to save a checkpoint before Anvil sends SIGKILL. A run that exits
-because of a signal has exit code 128 plus the signal number. The host keeps up
+because of a signal has exit code 128 plus the signal number. A script that has
+already ended keeps its own result, even if you cancel while Anvil copies its
+checkpoints. The host keeps up
 to 65,536 log characters. Removing a project cancels its runs.
 
 ## Limits

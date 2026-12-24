@@ -1,11 +1,12 @@
 import { execFile } from "node:child_process";
 import { existsSync } from "node:fs";
 import { mkdir } from "node:fs/promises";
-import { basename, isAbsolute, join, relative, resolve } from "node:path";
+import { basename, isAbsolute, join } from "node:path";
 import { promisify } from "node:util";
 import type { RunConfiguration, RunProvenance, RunSpec } from "@anvil/core";
 import { pinnedRevisions } from "../anvil-runs/reproducibility";
 import type { RemoteJob } from "./remote-run";
+import { pathInCheckout } from "./run-data";
 
 const execute = promisify(execFile);
 const PACK_TIMEOUT_MS = 10 * 60_000;
@@ -20,11 +21,8 @@ async function tar(args: string[]) {
 /** Git does not have the data that it ignores, so add the data of the run. */
 function dataPaths(spec: RunSpec, cwd: string) {
 	return (spec.data ?? []).flatMap((path) => {
-		const inside = relative(cwd, resolve(cwd, path));
-		const outside = !inside || inside === ".." || inside.startsWith(`..${"/"}`);
-		return outside || isAbsolute(inside) || !existsSync(resolve(cwd, inside))
-			? []
-			: [`./${inside}`];
+		const inside = pathInCheckout(path, cwd);
+		return inside && existsSync(join(cwd, inside)) ? [`./${inside}`] : [];
 	});
 }
 

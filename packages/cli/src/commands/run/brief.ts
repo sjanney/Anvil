@@ -159,19 +159,42 @@ export function compareRuns(runs: RunDetails[]) {
 const ENDED = new Set(["succeeded", "failed", "canceled", "interrupted"]);
 const POLL_MS = 5000;
 
+/** The host does not answer while the app restarts or updates. */
+const MAX_SILENCE_MS = 2 * 60_000;
+
+/** The host answered, so to ask again does not help. */
+const isRefusal = (error: unknown) =>
+	["NOT_FOUND", "BAD_REQUEST"].includes(
+		(error as { data?: { code?: string } } | null)?.data?.code ?? "",
+	);
+
 /** Returns the run when it ends, or as it is when the time is over. */
 export async function waitForRun<T extends { status: string }>(
 	read: () => Promise<T>,
 	{
 		timeoutMs = Number.POSITIVE_INFINITY,
 		sleep = (ms: number) => new Promise((done) => setTimeout(done, ms)),
-	}: { timeoutMs?: number; sleep?: (ms: number) => Promise<unknown> } = {},
+		now = Date.now,
+	}: {
+		timeoutMs?: number;
+		sleep?: (ms: number) => Promise<unknown>;
+		now?: () => number;
+	} = {},
 ) {
-	for (let waited = 0; ; waited += POLL_MS) {
-		const run = await read();
-		if (ENDED.has(run.status) || waited >= timeoutMs)
-			return { run, ended: ENDED.has(run.status) };
-		await sleep(Math.min(POLL_MS, timeoutMs - waited));
+	const endsAt = now() + timeoutMs;
+	let last: { run: T; at: number } | undefined;
+	for (;;) {
+		try {
+			last = { run: await read(), at: now() };
+		} catch (error) {
+			if (!last || isRefusal(error) || now() - last.at >= MAX_SILENCE_MS)
+				throw error;
+		}
+		const { run } = last;
+		const ended = ENDED.has(run.status);
+		const left = endsAt - now();
+		if (ended || left <= 0) return { run, ended };
+		await sleep(Math.min(POLL_MS, left));
 	}
 }
 

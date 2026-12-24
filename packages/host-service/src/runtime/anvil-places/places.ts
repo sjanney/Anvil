@@ -6,7 +6,13 @@ import type {
 	RunSpec,
 } from "@anvil/core";
 import { paidMachineMinutes, providerIds } from "@anvil/core";
-import type { anvilTrainingRuns, HostDb } from "../../db";
+import { eq } from "drizzle-orm";
+import {
+	type anvilTrainingRuns,
+	type HostDb,
+	projects,
+	workspaces,
+} from "../../db";
 import type { RemoteRunProcess } from "../anvil-runs/run-process";
 import { BasetenClient, type BasetenSettings } from "./baseten";
 import { buildJob } from "./job";
@@ -20,6 +26,7 @@ import {
 	type RemoteTiming,
 } from "./remote-run";
 import { type CloudSettings, RentedCloud } from "./rented-cloud";
+import { assertDataSaved, dataProblem } from "./run-data";
 import { RunpodClient } from "./runpod";
 import { type SecretStore, systemSecrets } from "./secrets";
 import type { SshSettings } from "./shell";
@@ -58,7 +65,7 @@ export class AnvilPlaces {
 	private timer: NodeJS.Timeout | undefined;
 
 	constructor(
-		db: HostDb,
+		private readonly db: HostDb,
 		{ ssh, timing, secrets, runpod, baseten, cloud }: PlacesDependencies = {},
 	) {
 		this.machines = new AnvilMachines(db, ssh);
@@ -115,6 +122,26 @@ export class AnvilPlaces {
 		});
 	}
 
+	/** Why a data path cannot go with a run to another machine, or null. */
+	dataProblem(
+		place: RemotePlace,
+		{ projectId, workspaceId }: { projectId: string; workspaceId?: string },
+		path: string,
+	) {
+		const cwd = workspaceId
+			? this.db
+					.select({ path: workspaces.worktreePath })
+					.from(workspaces)
+					.where(eq(workspaces.id, workspaceId))
+					.get()?.path
+			: this.db
+					.select({ path: projects.repoPath })
+					.from(projects)
+					.where(eq(projects.id, projectId))
+					.get()?.path;
+		return cwd ? dataProblem(path, cwd, place) : "missing";
+	}
+
 	/** Trains a run on its machine, or finds it there again. */
 	run(
 		run: StoredRun,
@@ -140,10 +167,19 @@ export class AnvilPlaces {
 			run,
 			outputDir,
 		);
+		// The copy happens after the rental, so look at the data before it.
+		let isChecked = run.remoteId !== null;
 		return new RemoteRun({
 			id,
 			outputDir,
-			machine,
+			machine: {
+				...machine,
+				open: async (signal) => {
+					if (!isChecked) await assertDataSaved(run, cwd, outputRoot);
+					isChecked = true;
+					return machine.open(signal);
+				},
+			},
 			hooks,
 			freeDiskBytes,
 			timing: this.timing,
@@ -187,7 +223,9 @@ export class AnvilPlaces {
 			remoteId: run.remoteId,
 			outputDir,
 			onRented: (remoteId) => this.spending.rented(id, remoteId),
-			onQueueLeft: () => this.spending.restart(id),
+			onQueued: () => this.spending.wait(id),
+			onQueueLeft: (at) => this.spending.restart(id, at),
+			onUnused: () => this.spending.closeUnused(id),
 		});
 		const machine: RemoteMachine = {
 			rented: true,

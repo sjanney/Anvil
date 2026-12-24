@@ -106,6 +106,7 @@ const sameGpu = (a: string | null, b: string) =>
 export class BasetenClient implements CloudClient {
 	private readonly api: BasetenApi;
 	private readonly envFile: string;
+	readonly startFile: string;
 
 	constructor(
 		key: string,
@@ -113,6 +114,7 @@ export class BasetenClient implements CloudClient {
 		private readonly settings: BasetenSettings = {},
 	) {
 		this.envFile = settings.envFile ?? ENV_FILE;
+		this.startFile = this.envFile;
 		this.api = new BasetenApi(key, settings.baseUrl, settings.requestTimeoutMs);
 	}
 
