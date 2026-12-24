@@ -48,6 +48,9 @@ _superset_configure_project_trust() {
 
 _superset_configure_project_trust
 
+# ANVIL: Anvil's training tools.
+{{ANVIL_TOOLS}}
+
 # The box firewall rewrites headers and breaks WebSocket upgrades, so stay on HTTP.
 _superset_configure_router() {
   [ -n "${SUPERSET_HOME_DIR:-}" ] && [ -n "${SUPERSET_ORGANIZATION_ID:-}" ] && [ -z "${OPENAI_BASE_URL:-}" ] || return 0

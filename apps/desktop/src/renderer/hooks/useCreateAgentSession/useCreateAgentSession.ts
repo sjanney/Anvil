@@ -32,6 +32,8 @@ export function useCreateAgentSession() {
 			/** Open in the chat surface when the agent and this device support it. */
 			preferChat?: boolean;
 			name?: string;
+			/** ANVIL: opens the agent in this project. Without it, in a session of its own. */
+			projectId?: string;
 			/** Shows the new workspace in place. Without it, the app navigates there. */
 			onStarted?: (workspaceId: string) => void;
 		} = {},
@@ -82,7 +84,7 @@ export function useCreateAgentSession() {
 				hostId: machineId,
 				snapshot: {
 					id: crypto.randomUUID(),
-					projectId: null,
+					projectId: options.projectId ?? null,
 					...(options.name ? { name: options.name } : {}),
 					agents: [
 						{ agent, prompt, ...(openAsChat ? { surface: "chat" } : {}) },

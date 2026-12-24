@@ -73,7 +73,7 @@ import { HubDownloads } from "./hugging-face";
 import { LocalPlayground, type ModelSource } from "./local-model";
 import { STOP_GRACE_MS, startRunProcess } from "./local-process";
 import { LogMetrics } from "./log-metrics";
-import type { AgentNotice, FinishedRun } from "./notify-agent";
+import type { AgentNotice, Canceler, FinishedRun } from "./notify-agent";
 import {
 	deleteSnapshot,
 	diffSnapshots,
@@ -155,6 +155,7 @@ interface ActiveRun {
 	logTruncated: boolean;
 	logTimer?: NodeJS.Timeout;
 	cancelStatus?: "canceled" | "interrupted" | "failed";
+	canceledBy?: Canceler;
 	watchTimer?: NodeJS.Timeout;
 	lastTick: number;
 	/** Leaves out the time that the machine slept. */
@@ -427,8 +428,14 @@ export class AnvilRuns {
 			seed,
 			name,
 			exact = false,
+			newId = randomUUID(),
 			...links
-		}: RunLinks & { seed?: number; name?: string; exact?: boolean } = {},
+		}: RunLinks & {
+			seed?: number;
+			name?: string;
+			exact?: boolean;
+			newId?: string;
+		} = {},
 	) {
 		await this.recording.get(id);
 		const original = this.require(id);
@@ -439,18 +446,18 @@ export class AnvilRuns {
 		};
 		const { cwd, workspaceId } = this.checkout(original);
 		const options = this.inherit(original, links);
+		const recorded = original.provenance;
+		const differences = await findDifferences(spec, recorded ?? {}, cwd);
+		const started = this.find(newId);
+		if (started) return { run: started, differences };
 		this.assertAccepts(original.projectId, options.experimentId);
 		if (spec.resume) await this.assertResumable(spec.resume);
 		await this.assertPlaceCanRun(spec, options);
-		const recorded = original.provenance;
-		const differences = await findDifferences(spec, recorded ?? {}, cwd);
 		if (!exact) {
-			const run = await this.launch(
-				original.projectId,
-				workspaceId,
-				spec,
-				options,
-			);
+			const run = await this.launch(original.projectId, workspaceId, spec, {
+				...options,
+				id: newId,
+			});
 			return { run, differences };
 		}
 		if (!recorded?.snapshot)
@@ -459,7 +466,6 @@ export class AnvilRuns {
 				"Anvil has no code snapshot for this run. Run it again with the current code.",
 			);
 		this.assertCopyable(options.place, recorded);
-		const newId = randomUUID();
 		await extractSnapshot(cwd, recorded.snapshot, join(this.outputRoot, newId));
 		const paid = await this.price(spec, options);
 		const run = this.enqueue(original.projectId, paid.spec, newId, {
@@ -485,11 +491,13 @@ export class AnvilRuns {
 			checkpoint,
 			name,
 			maxMinutes,
+			newId,
 			...links
 		}: RunLinks & {
 			checkpoint?: string;
 			name?: string;
 			maxMinutes?: number;
+			newId?: string;
 		} = {},
 	) {
 		const original = this.require(id);
@@ -513,8 +521,20 @@ export class AnvilRuns {
 					limits: { ...original.spec.limits, maxMinutes },
 				}),
 			},
-			this.inherit(original, links),
+			{ ...this.inherit(original, links), id: newId },
 		);
+	}
+
+	/**
+	 * Where a run finds its data. A workspace is a Git worktree, so files that Git
+	 * ignores are only in the main project folder.
+	 */
+	findData(projectId: string, workspaceId: string | undefined, path: string) {
+		const main = this.projectPath(projectId);
+		const own = workspaceId ? this.workspacePath(projectId, workspaceId) : main;
+		if (own && existsSync(resolve(own, path))) return path;
+		if (main && existsSync(resolve(main, path))) return resolve(main, path);
+		return null;
 	}
 
 	note(id: string, notes: { hypothesis?: string; conclusion?: string }) {
@@ -1020,6 +1040,16 @@ export class AnvilRuns {
 			return updated;
 		});
 		if (approved) this.advance();
+		if (
+			approved?.notify &&
+			editedSpec &&
+			JSON.stringify(editedSpec) !== JSON.stringify(proposal.spec)
+		)
+			this.dependencies.notifyAgent?.(approved.notify, {
+				id,
+				name: approved.spec.name,
+				status: "edited",
+			});
 		return this.proposal(id);
 	}
 
@@ -1030,6 +1060,7 @@ export class AnvilRuns {
 
 	/** An agent that cancels its own run, `by` its terminal, needs no message about it. */
 	cancel(id: string, by?: string) {
+		const canceledBy = by ? "agent" : "user";
 		if (by)
 			this.db
 				.update(anvilTrainingRuns)
@@ -1044,11 +1075,12 @@ export class AnvilRuns {
 		const run = this.find(id);
 		if (run?.status === "queued") {
 			this.update(id, { status: "canceled", finishedAt: Date.now() });
-			this.notify(id, "canceled");
+			this.notify(id, "canceled", canceledBy);
 		}
 		const active = this.active.get(id);
 		if (active && !active.cancelStatus) {
 			active.cancelStatus = "canceled";
+			active.canceledBy = canceledBy;
 			this.update(id, { status: "canceling" });
 			active.child.stdin.end();
 		} else if (active?.remote && run?.contactLostAt) {
@@ -1770,20 +1802,20 @@ export class AnvilRuns {
 		}
 		this.active.delete(active.id);
 		void active.lease?.release();
-		this.notify(active.id, status);
+		this.notify(active.id, status, active.canceledBy);
 		this.advance();
 	}
 
 	/** A message that cannot be saved must not stop the queue. */
-	private notify(id: string, status: AgentNoticeStatus) {
+	private notify(id: string, status: AgentNoticeStatus, by?: Canceler) {
 		try {
-			this.sendNotice(id, status);
+			this.sendNotice(id, status, by);
 		} catch (error) {
 			console.warn("[anvil-runs] could not save the agent's message:", error);
 		}
 	}
 
-	private sendNotice(id: string, status: AgentNoticeStatus) {
+	private sendNotice(id: string, status: AgentNoticeStatus, by?: Canceler) {
 		const run = this.db
 			.select()
 			.from(anvilTrainingRuns)
@@ -1796,6 +1828,7 @@ export class AnvilRuns {
 			id,
 			name: run.spec.name,
 			status,
+			canceledBy: by,
 			stopReason: run.stopReason,
 			...(budget &&
 				run.experimentId && {

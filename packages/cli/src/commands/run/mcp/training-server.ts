@@ -6,7 +6,15 @@ import {
 	suggestRunName,
 } from "@anvil/core";
 import { McpServer } from "@modelcontextprotocol/sdk/server/mcp.js";
+import { CLIError } from "@superset/cli-framework";
 import { z } from "zod";
+import {
+	briefRow,
+	briefRun,
+	listRuns,
+	RUN_STATUSES,
+	summarize,
+} from "../brief";
 import {
 	callingAgent,
 	type localRunClient,
@@ -14,7 +22,8 @@ import {
 	runLinks,
 } from "../local";
 import { resolveRunTarget } from "../target";
-import { structured } from "./structured";
+import { registerModelTools } from "./model-tools";
+import { structured, withSuggestions } from "./structured";
 import { registerTeamTools } from "./team-tools";
 
 const runId = { id: z.uuid().describe("Run ID") };
@@ -32,11 +41,20 @@ const freePlace = z
 	.describe(
 		"Where to train: this machine (the default) or one of the user's own machines from places_list. A paid place is not possible here: use run_propose.",
 	);
+const requestId = z
+	.uuid()
+	.optional()
+	.describe(
+		"A new UUID that you choose. If a call fails or times out, repeat it with the same UUID: Anvil starts the run only once.",
+	);
 const linkInput = {
 	experiment: z
 		.uuid()
+		.or(z.literal("none"))
 		.optional()
-		.describe("Experiment ID. The run uses that experiment's budget."),
+		.describe(
+			"Experiment ID. The run uses that experiment's budget. Without it, a new run joins the one active experiment of your workspace. Use none for a smoke run.",
+		),
 	hypothesis: z
 		.string()
 		.max(4000)
@@ -66,34 +84,41 @@ const reads = {
 export function createTrainingServer(
 	host: () => ReturnType<typeof localRunClient>,
 ) {
-	const server = new McpServer({ name: "anvil-training", version: "1.0.0" });
+	const server = withSuggestions(
+		new McpServer({ name: "anvil-training", version: "1.0.0" }),
+	);
 
 	server.registerTool(
 		"run_launch",
 		{
 			description:
-				"Start a training run on this machine, or on one of the user's own machines with place. The command runs from the project root without a shell. CPU runs start one at a time, in order. GPU runs start side by side when their GPUs are free. Without gpuCount or gpuIds the run uses the CPU. Returns the run ID. When the run ends, also when it is canceled or interrupted, Anvil sends a message to the agent session that launched it, if it can identify that session. If the user asks to review the run first, use run_propose.",
-			inputSchema: { ...launchInput, place: freePlace, ...linkInput },
+				"Start a training run on this machine, or on one of the user's own machines with place. The command runs from the project root without a shell. CPU runs start one at a time, in order. GPU runs start side by side when their GPUs are free. Without gpuCount or gpuIds the run uses the CPU. Returns the run ID. When the run ends, also when it is canceled or interrupted, Anvil sends a message to the agent session that launched it, if willNotify is true. If the user asks to review the run first, use run_propose.",
+			inputSchema: {
+				...launchInput,
+				place: freePlace,
+				...linkInput,
+				requestId,
+			},
 			annotations: starts,
 		},
-		async ({ spec, project, place, ...links }) => {
+		async ({ spec, project, place, requestId, ...links }) => {
 			const client = host();
 			const target = await resolveRunTarget(client, project);
-			return structured({
-				run: await client.anvilRuns.launch.mutate({
-					...target,
-					spec,
-					place,
-					...runLinks(links),
-				}),
+			const run = await client.anvilRuns.launch.mutate({
+				...target,
+				id: requestId,
+				spec,
+				place,
+				...runLinks(links),
 			});
+			return structured({ run: run && summarize(run) });
 		},
 	);
 	server.registerTool(
 		"run_fine_tune",
 		{
 			description:
-				"Fine-tune a language model with Anvil's built-in LoRA recipe. No script is needed. It holds back 10% of the examples and measures the validation loss before and after training. It uses MLX on Apple chips, and PEFT on one NVIDIA GPU or the CPU. If Python packages are missing, the error gives the command that installs them. The run can download the model and dataset. Returns the run, and Anvil sends a message when it ends.",
+				"Fine-tune a language model with Anvil's built-in LoRA recipe. No script is needed. It holds back 10% of the examples and measures the validation loss before and after training. It uses MLX on Apple chips, and PEFT on one NVIDIA GPU or the CPU. If Python packages are missing, the error gives the command that installs them. The run can download the model and dataset. Returns the run, and Anvil sends a message when it ends if willNotify is true. With propose, the user must approve the run first, and it can use a paid place.",
 			inputSchema: {
 				...loraInput,
 				model: loraInput.model.describe(
@@ -104,26 +129,57 @@ export function createTrainingServer(
 				),
 				examples: loraInput.examples.describe("Most examples to read"),
 				name: loraInput.name.optional(),
+				maxMinutes: z.number().int().min(1).optional().describe("Time limit"),
+				propose: z
+					.boolean()
+					.default(false)
+					.describe("Show the run to the user for approval first"),
 				project,
-				place: freePlace,
+				place: runPlaceSchema
+					.optional()
+					.describe(
+						"Where to train, from places_list. The default is this machine. A paid place needs propose.",
+					),
 				...linkInput,
+				requestId,
 			},
 			annotations: starts,
 		},
-		async ({ project, name, experiment, hypothesis, place, ...input }) => {
+		async ({
+			project,
+			name,
+			experiment,
+			hypothesis,
+			place,
+			maxMinutes,
+			propose,
+			requestId,
+			...input
+		}) => {
+			if (place?.kind === "provider" && !propose)
+				throw new CLIError(
+					"This place costs the user money, and only the user can approve that",
+					"Call this tool again with propose: true.",
+				);
 			const client = host();
-			return structured({
-				run: await client.anvilRuns.launchGuided.mutate({
-					...(await resolveRunTarget(client, project)),
-					run: {
-						...input,
-						recipe: "lora",
-						name: name ?? suggestRunName(input.model, input.dataset),
-					},
-					place,
-					...runLinks({ experiment, hypothesis }),
-				}),
+			const request = {
+				...(await resolveRunTarget(client, project)),
+				run: {
+					...input,
+					recipe: "lora" as const,
+					name: name ?? suggestRunName(input.model, input.dataset),
+				},
+				place,
+				maxMinutes,
+				...runLinks({ experiment, hypothesis }),
+			};
+			if (propose)
+				return structured(await client.anvilRuns.proposeGuided.mutate(request));
+			const run = await client.anvilRuns.launchGuided.mutate({
+				...request,
+				id: requestId,
 			});
+			return structured({ run: run && summarize(run) });
 		},
 	);
 	server.registerTool(
@@ -142,20 +198,22 @@ export function createTrainingServer(
 						"Use the saved code. The script must read ignored files, such as data, from ANVIL_PROJECT_DIR.",
 					),
 				...linkInput,
+				requestId,
 			},
 			annotations: starts,
 		},
-		async ({ id, seed, name, exact, ...links }) =>
-			structured(
-				await host().anvilRuns.rerun.mutate({
-					id,
-					seed,
-					name,
-					exact,
-					freeOnly: true,
-					...runLinks(links),
-				}),
-			),
+		async ({ id, seed, name, exact, requestId, ...links }) => {
+			const { run, differences } = await host().anvilRuns.rerun.mutate({
+				id,
+				newId: requestId,
+				seed,
+				name,
+				exact,
+				freeOnly: true,
+				...runLinks(links),
+			});
+			return structured({ run: run && summarize(run), differences });
+		},
 	);
 	server.registerTool(
 		"run_resume",
@@ -171,20 +229,22 @@ export function createTrainingServer(
 				name: runSpecSchema.shape.name.optional(),
 				maxMinutes: z.number().int().min(1).optional(),
 				...linkInput,
+				requestId,
 			},
 			annotations: starts,
 		},
-		async ({ id, checkpoint, name, maxMinutes, ...links }) =>
-			structured({
-				run: await host().anvilRuns.resume.mutate({
-					id,
-					checkpoint,
-					name,
-					maxMinutes,
-					freeOnly: true,
-					...runLinks(links),
-				}),
-			}),
+		async ({ id, checkpoint, name, maxMinutes, requestId, ...links }) => {
+			const run = await host().anvilRuns.resume.mutate({
+				id,
+				newId: requestId,
+				checkpoint,
+				name,
+				maxMinutes,
+				freeOnly: true,
+				...runLinks(links),
+			});
+			return structured({ run: run && summarize(run) });
+		},
 	);
 	server.registerTool(
 		"run_note",
@@ -340,23 +400,35 @@ export function createTrainingServer(
 	server.registerTool(
 		"run_list",
 		{
-			description: "List the 100 most recent training runs on this machine.",
-			inputSchema: {},
+			description:
+				"List training runs, newest first, with their main metrics. Use run_get for one run.",
+			inputSchema: {
+				limit: z.number().int().min(1).max(200).default(20),
+				project: project.describe("Only runs of this project: name or ID"),
+				status: z.enum(RUN_STATUSES).optional(),
+				experiment: z.uuid().optional().describe("Experiment ID"),
+			},
 			annotations: reads,
 		},
-		async () => structured({ runs: await host().anvilRuns.list.query() }),
+		async ({ project, ...filter }) => {
+			const client = host();
+			const projectId =
+				project && (await resolveRunTarget(client, project)).projectId;
+			const runs = await listRuns(client, { ...filter, projectId });
+			return structured({ runs: runs.map(briefRow) });
+		},
 	);
 	server.registerTool(
 		"run_get",
 		{
 			description:
-				"Get the status, stop reason, metrics, checkpoints and recorded inputs of a training run. Use run_logs for its output.",
-			inputSchema: runId,
+				"Get the status, stop reason, metrics, checkpoints and recorded inputs of a training run. Long arguments are cut and the curve has 20 points: use full only if you need every value. Use run_logs for its output.",
+			inputSchema: { ...runId, full: z.boolean().default(false) },
 			annotations: reads,
 		},
-		async ({ id }) => {
+		async ({ id, full }) => {
 			const run = await host().anvilRuns.get.query({ id });
-			return structured({ run: summarize(run) });
+			return structured({ run: full ? run : briefRun(run) }, { full });
 		},
 	);
 	server.registerTool(
@@ -432,28 +504,11 @@ export function createTrainingServer(
 		},
 		async () => structured({ compute: await host().anvilRuns.compute.query() }),
 	);
+	registerModelTools(server, host, {
+		project,
+		experiment: linkInput.experiment,
+		requestId,
+	});
 	registerTeamTools(server, host);
 	return server;
-}
-
-/** Leaves out the log and the package list, which can be very long. */
-function summarize<
-	T extends {
-		logTail: string;
-		provenance: {
-			environment?: { packages: Record<string, string> } | null;
-		} | null;
-	},
->({ logTail: _, provenance, ...run }: T) {
-	const { packages, ...environment } = provenance?.environment ?? {};
-	return {
-		...run,
-		provenance: provenance && {
-			...provenance,
-			environment: packages && {
-				...environment,
-				packageCount: Object.keys(packages).length,
-			},
-		},
-	};
 }

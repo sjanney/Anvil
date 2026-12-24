@@ -1,5 +1,5 @@
 import { loraRunSchema, suggestRunName } from "@anvil/core";
-import { CLIError, number, string } from "@superset/cli-framework";
+import { boolean, CLIError, number, string } from "@superset/cli-framework";
 import { command } from "../../../lib/command";
 import {
 	localRunClient,
@@ -9,6 +9,7 @@ import {
 	runLinks,
 	runOptions,
 	runOverSsh,
+	startedMessage,
 	toFlags,
 } from "../local";
 import { resolveRunTarget } from "../target";
@@ -35,12 +36,23 @@ export default command({
 		rank: number().int().min(1).desc("LoRA rank (default 16)"),
 		learningRate: number().desc("Learning rate (default 0.0002)"),
 		seed: number().int().min(0).desc("Random seed (default 0)"),
+		maxMinutes: number().int().min(1).desc("Time limit for the run"),
+		propose: boolean().desc("Show the run for approval in Anvil first"),
 	},
 	skipMiddleware: true,
 	sandbox: false,
 	run: async ({ options }) => {
-		const { ssh, dataDir, project, experiment, hypothesis, machine, ...input } =
-			options;
+		const {
+			ssh,
+			dataDir,
+			project,
+			experiment,
+			hypothesis,
+			machine,
+			maxMinutes,
+			propose,
+			...input
+		} = options;
 		if (ssh) {
 			const { learningRate, ...rest } = input;
 			return runOverSsh(
@@ -54,6 +66,8 @@ export default command({
 						experiment,
 						hypothesis,
 						machine,
+						"max-minutes": maxMinutes,
+						propose,
 					}),
 				],
 				dataDir,
@@ -71,12 +85,18 @@ export default command({
 					.join("\n"),
 			);
 		const client = localRunClient(dataDir);
-		const data = await client.anvilRuns.launchGuided.mutate({
+		const request = {
 			...(await resolveRunTarget(client, project)),
 			run: run.data,
 			place: machinePlace(machine),
+			maxMinutes,
 			...runLinks({ experiment, hypothesis }),
-		});
-		return { data, message: data ? `${data.id} (${data.status})` : undefined };
+		};
+		if (propose) {
+			const data = await client.anvilRuns.proposeGuided.mutate(request);
+			return { data, message: `anvilProposalId=${data.id}` };
+		}
+		const data = await client.anvilRuns.launchGuided.mutate(request);
+		return { data, message: startedMessage(data) };
 	},
 });

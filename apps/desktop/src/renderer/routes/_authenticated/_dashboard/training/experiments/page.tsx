@@ -65,7 +65,10 @@ function ExperimentsPage() {
 			void cache.invalidateQueries({
 				queryKey: ["anvil-training", activeHostUrl],
 			});
-			void createSession(runExperimentPrompt(experiment), { preferChat: true });
+			void createSession(runExperimentPrompt(experiment), {
+				preferChat: true,
+				projectId: experiment.projectId,
+			});
 		},
 	});
 	const openDialog = () => {

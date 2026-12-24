@@ -103,6 +103,19 @@ test("tells a tool launch from a tool proposal", () => {
 	});
 });
 
+test("shows an evaluation as a run, and a proposed fine-tune as a proposal", () => {
+	const evaluation = bashCall("", JSON.stringify({ run: { id: RUN_ID } }), {
+		toolName: "mcp__anvil__run_evaluate",
+	});
+	expect(anvilRunCall(evaluation)).toEqual({ runId: RUN_ID });
+	expect(launchesAnvilRun(evaluation)).toBe(true);
+	const proposal = bashCall("", JSON.stringify({ anvilProposalId: RUN_ID }), {
+		toolName: "mcp__anvil__run_fine_tune",
+	});
+	expect(anvilProposalCall(proposal)).toBe(RUN_ID);
+	expect(anvilRunCall(proposal)).toBeNull();
+});
+
 test("shows the run of a built-in fine-tune", () => {
 	const command = bashCall(
 		"anvil run fine-tune --model org/model --dataset data.jsonl",

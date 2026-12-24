@@ -35,7 +35,7 @@ export function useWorkbenchAgent({
 	/** The workspace that launched the run or experiment. */
 	workspaceId: string | null;
 	run: RunRecord | null;
-	experiment: { id: string; goal: string } | null;
+	experiment: { id: string; goal: string; projectId: string } | null;
 	comparedRuns: TrainingRunRow[];
 	hasRoom: boolean;
 }) {
@@ -65,9 +65,19 @@ export function useWorkbenchAgent({
 				: workspaceId;
 	const openChatId = chatId && canReach(chatId) ? chatId : null;
 
+	const subjects = run ? [run] : comparedRuns;
+	const [projectId, ...otherProjects] = new Set(
+		experiment ? [experiment.projectId] : subjects.map((run) => run.projectId),
+	);
+	const session = {
+		preferChat: true,
+		// Runs of several projects have no one project to open.
+		projectId: otherProjects.length === 0 ? projectId : undefined,
+	};
+
 	const ask = (prompt: string) => {
 		if (!hasRoom) {
-			void createSession(prompt, { preferChat: true });
+			void createSession(prompt, session);
 			return;
 		}
 		setOpen(true);
@@ -77,12 +87,11 @@ export function useWorkbenchAgent({
 		}
 		setStartingPage(pageKey);
 		void createSession(prompt, {
-			preferChat: true,
+			...session,
 			onStarted: (id) => linkChat(pageKey, id),
 		});
 	};
 
-	const subjects = run ? [run] : comparedRuns;
 	const suggestions = run
 		? run.status === "failed"
 			? [
