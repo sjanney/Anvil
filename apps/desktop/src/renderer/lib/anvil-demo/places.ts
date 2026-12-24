@@ -6,7 +6,9 @@ import {
 	machineInputSchema,
 	maxRunUsd,
 	type ProviderGpu,
+	type ProviderId,
 	type ProviderStatus,
+	providerIds,
 	spendingLimitsSchema,
 } from "@anvil/core";
 import type { RunRecord } from "renderer/routes/_authenticated/_dashboard/training/types";
@@ -28,6 +30,17 @@ export const DEMO_GPUS: ProviderGpu[] = [
 ].map(([gpuType, name, memoryGiB, usdPerHour]) => ({
 	gpuType: String(gpuType),
 	name: String(name),
+	memoryGiB: Number(memoryGiB),
+	usdPerHour: Number(usdPerHour),
+	available: true,
+}));
+
+export const DEMO_BASETEN_GPUS: ProviderGpu[] = [
+	["A100", 80, 4],
+	["H100", 80, 6.5],
+].map(([gpuType, memoryGiB, usdPerHour]) => ({
+	gpuType: String(gpuType),
+	name: String(gpuType),
 	memoryGiB: Number(memoryGiB),
 	usdPerHour: Number(usdPerHour),
 	available: true,
@@ -160,7 +173,8 @@ function demoCosts({ runs, now, spendingLimits }: DemoData): Costs {
 				runId: run.id,
 				runName: run.spec.name,
 				projectId: run.projectId,
-				provider: "runpod",
+				provider:
+					run.place?.kind === "provider" ? run.place.provider : "runpod",
 				gpuType: run.place?.kind === "provider" ? run.place.gpuType : RTX_4090,
 				startedBy: run.startedBy ?? "user",
 				startedAt,
@@ -200,21 +214,13 @@ function demoCosts({ runs, now, spendingLimits }: DemoData): Costs {
 	};
 }
 
-function demoProviders({ runpodConnected }: DemoData): ProviderStatus[] {
-	return [
-		{
-			provider: "runpod",
-			supported: true,
-			connected: runpodConnected,
-			problem: null,
-		},
-		{
-			provider: "baseten",
-			supported: false,
-			connected: false,
-			problem: null,
-		},
-	];
+function demoProviders({ connected }: DemoData): ProviderStatus[] {
+	return providerIds.map((provider) => ({
+		provider,
+		supported: true,
+		connected: connected.includes(provider),
+		problem: null,
+	}));
 }
 
 export function respondToPlaces(
@@ -269,12 +275,16 @@ export function respondToPlaces(
 		case "anvilPlaces.connectProvider":
 		case "anvilPlaces.disconnectProvider": {
 			// The demo never keeps the key.
-			const runpodConnected = path === "anvilPlaces.connectProvider";
-			update((state) => ({ ...state, runpodConnected }));
-			return demoProviders({ ...demo, runpodConnected })[0];
+			const connected = demo.connected.filter((id) => id !== input.provider);
+			if (path === "anvilPlaces.connectProvider")
+				connected.push(input.provider as ProviderId);
+			update((state) => ({ ...state, connected }));
+			return demoProviders({ ...demo, connected }).find(
+				({ provider }) => provider === input.provider,
+			);
 		}
 		case "anvilPlaces.providerGpus":
-			return DEMO_GPUS;
+			return input.provider === "baseten" ? DEMO_BASETEN_GPUS : DEMO_GPUS;
 		case "anvilPlaces.costs":
 			return demoCosts(demo);
 		case "anvilPlaces.setSpendingLimits": {

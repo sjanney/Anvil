@@ -229,4 +229,29 @@ export const RentedGpu: Story = {
 		placeName: "Runpod, A100",
 		cost: { usd: 1.2, isEstimate: true },
 	},
+	play: async ({ canvas }) => {
+		await canvas.findByRole("button", { name: "Run again" });
+		await expect(canvas.queryByRole("link")).not.toBeInTheDocument();
+	},
+};
+
+export const DeployOnBaseten: Story = {
+	args: {
+		run: {
+			...COMPLETED_RECORD,
+			place: { kind: "provider", provider: "baseten", gpuType: "H100" },
+			remoteId: "proj1/job1",
+			startedBy: "user",
+		},
+		placeName: "Baseten, H100",
+		cost: { usd: 0.96, isEstimate: true },
+	},
+	play: async ({ canvas }) => {
+		await expect(
+			await canvas.findByRole("link", { name: "Deploy on Baseten" }),
+		).toHaveAttribute(
+			"href",
+			"https://app.baseten.co/training/proj1/logs/job1",
+		);
+	},
 };

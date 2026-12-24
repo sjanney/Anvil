@@ -1,4 +1,4 @@
-import { runSpecSchema } from "@anvil/core";
+import { providerIds, runSpecSchema } from "@anvil/core";
 import { CLIError, positional, string } from "@superset/cli-framework";
 import { command } from "../../../lib/command";
 import {
@@ -21,9 +21,11 @@ export default command({
 	options: {
 		...runLinkOptions,
 		...machineOption,
-		gpu: string().desc(
-			"GPU type to rent from Runpod, from 'run places'. It costs money",
-		),
+		gpu: string().desc("GPU type to rent, from 'run places'. It costs money"),
+		provider: string()
+			.enum(...providerIds)
+			.default("runpod")
+			.desc("Who to rent the GPU from"),
 		project: string().desc("Project name, path, or ID on this host"),
 		dataDir: string().desc(
 			"Anvil local data directory used by the desktop launcher",
@@ -51,7 +53,7 @@ export default command({
 			...target,
 			spec: parsed.data,
 			place: options.gpu
-				? { kind: "provider", provider: "runpod", gpuType: options.gpu }
+				? { kind: "provider", provider: options.provider, gpuType: options.gpu }
 				: machinePlace(options.machine),
 			...runLinks(options),
 		});

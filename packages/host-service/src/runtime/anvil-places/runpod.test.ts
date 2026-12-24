@@ -141,7 +141,7 @@ async function setup(script: string) {
 		for (const path of [root, project])
 			await rm(path, { recursive: true, force: true });
 	});
-	await runs.places.runpod.connect(KEY);
+	await runs.places.clouds.runpod.connect(KEY);
 	runs.places.spending.setLimits({ maxUsdPerRun: 10, maxUsdPerMonth: 100 });
 	const launch = async () => {
 		const run = await runs.launch(
@@ -270,7 +270,9 @@ test("later terminates a pod that it could not see, and no pod of others", async
 	expect(runs.find(id)?.status).toBe("failed");
 	expect(state.pods.has("pod1")).toBe(true);
 	expect(runs.places.spending.openCharges()).toHaveLength(1);
-	await expect(runs.places.runpod.disconnect()).rejects.toThrow("paid run");
+	await expect(runs.places.clouds.runpod.disconnect()).rejects.toThrow(
+		"paid run",
+	);
 
 	state.listFails = false;
 	await runs.places.reconcile();

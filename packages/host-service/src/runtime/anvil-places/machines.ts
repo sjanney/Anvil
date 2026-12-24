@@ -227,7 +227,7 @@ export class AnvilMachines {
 			rented: false,
 			open: async () => ({ shell, python: interpreter }),
 			gone: async () => null,
-			release: async () => {},
+			release: async () => null,
 		};
 	}
 }

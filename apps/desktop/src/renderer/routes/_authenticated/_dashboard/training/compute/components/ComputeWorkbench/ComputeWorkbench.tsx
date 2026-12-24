@@ -13,7 +13,6 @@ import {
 	LuActivity,
 	LuArrowLeft,
 	LuChartColumn,
-	LuCloud,
 	LuCpu,
 	LuGauge,
 	LuHardDrive,
@@ -26,6 +25,7 @@ import { useAnvilHost } from "renderer/lib/anvil-demo/useAnvilHost";
 import { PageHeader } from "renderer/routes/_authenticated/_dashboard/components/PageHeader";
 import { WindowChromeScope } from "renderer/routes/_authenticated/_dashboard/components/WindowChromeScope";
 import { ResizablePanel } from "renderer/screens/main/components/ResizablePanel";
+import { ProviderLogo } from "../../../../components/ProviderLogo";
 import { useAnvilPlaces } from "../../../../hooks/useAnvilPlaces";
 import { useFormatBytes } from "../../../../hooks/useFormatBytes";
 import { useRunWaits } from "../../../../hooks/useRunWaits";
@@ -251,7 +251,7 @@ export function ComputeWorkbench({ view }: { view: string | undefined }) {
 			return {
 				id: key,
 				name: PROVIDER_NAMES[provider],
-				icon: <LuCloud aria-hidden className={ICON} />,
+				icon: <ProviderLogo provider={provider} className="mx-auto" />,
 				detail: !supported ? (
 					<Trans>Not available yet</Trans>
 				) : !connected ? (

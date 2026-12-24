@@ -79,7 +79,7 @@ Ask Claude Code or Codex in a chat. It starts runs, reads the logs and metrics, 
 
 ### See all your compute in one place
 
-One page shows your GPUs, memory, disk and queue. You can add another machine over SSH, or rent a GPU from Runpod. Paid runs stay off until you set a limit per run and per month, and an agent can only propose one. SSH and Runpod support is new, so [start small](docs/anvil/training.md#other-machines). [Docs →](docs/anvil/training.md#other-machines)
+One page shows your GPUs, memory, disk and queue. You can add another machine over SSH, or rent a GPU from Runpod or Baseten. Paid runs stay off until you set a limit per run and per month, and an agent can only propose one. Support for them is new, so [start small](docs/anvil/training.md#other-machines). [Docs →](docs/anvil/training.md#other-machines)
 
 <a href="docs/anvil/training.md#other-machines"><img src="docs/anvil/assets/readme/compute.png" alt="The Compute page: two GPUs with their usage, a timeline of who used what, machines over SSH, and Runpod." width="100%" /></a>
 
@@ -263,7 +263,7 @@ It doesn't send your training data, and there are no analytics or crash reports 
 - **models.dev**, to download a public list of AI models and their limits.
 - **Your coding agent** sends what it reads to its own provider.
 - **GitHub**, to look for and download new versions of Anvil when you use the installed app, and for the pull requests of your projects if you use the `gh` command.
-- **Your SSH machines and Runpod**, only if you add them. A run there gets a copy of the code and data that it needs.
+- **Your SSH machines, Runpod and Baseten**, only if you add them. A run there gets a copy of the code and data that it needs.
 
 Improvements are tracked in [issue #13](https://github.com/sjanney/Anvil/issues/13).
 

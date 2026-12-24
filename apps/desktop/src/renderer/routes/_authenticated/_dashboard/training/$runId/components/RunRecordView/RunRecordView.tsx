@@ -1,12 +1,14 @@
+import { providerRunUrl } from "@anvil/core";
 import { Trans, useLingui } from "@lingui/react/macro";
 import { formatElapsed } from "@superset/i18n/format";
 import { useFormat } from "@superset/i18n/use-format";
 import { Button } from "@superset/ui/button";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@superset/ui/tabs";
 import type { ReactNode } from "react";
-import { LuWrench } from "react-icons/lu";
+import { LuArrowUpRight, LuWrench } from "react-icons/lu";
 import { useWindowChromeEnabled } from "renderer/routes/_authenticated/_dashboard/components/WindowChromeScope";
 import type { RunWait } from "../../../../hooks/useRunWaits";
+import { PROVIDER_NAMES } from "../../../../utils/providerNames";
 import type { RunCost } from "../../../../utils/runCost";
 import { isContactLost } from "../../../../utils/runPlace";
 import { RunProgressChart } from "../../../components/RunProgressChart";
@@ -104,6 +106,12 @@ export function RunRecordView({
 		run.status !== "succeeded" &&
 		run.stopReason !== "diverged" &&
 		checkpoints.length > 0;
+	const deployUrl =
+		run.status === "succeeded" && checkpoints.length > 0
+			? providerRunUrl(run.place, run.remoteId)
+			: null;
+	const provider =
+		run.place?.kind === "provider" ? PROVIDER_NAMES[run.place.provider] : null;
 	const showsOutputFirst =
 		run.status === "failed" || (isActive && samples.length === 0);
 	const lostSince = isContactLost(run) ? run.contactLostAt : null;
@@ -164,6 +172,14 @@ export function RunRecordView({
 								disabled={isRelaunching}
 							>
 								<Trans>Resume</Trans>
+							</Button>
+						)}
+						{deployUrl && (
+							<Button asChild size="xs" variant="outline">
+								<a href={deployUrl} target="_blank" rel="noreferrer">
+									<Trans>Deploy on {provider}</Trans>
+									<LuArrowUpRight aria-hidden />
+								</a>
 							</Button>
 						)}
 						{!isActive && (

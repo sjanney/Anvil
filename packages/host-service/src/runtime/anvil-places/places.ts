@@ -8,7 +8,7 @@ import type {
 import { paidMachineMinutes, providerIds } from "@anvil/core";
 import type { anvilTrainingRuns, HostDb } from "../../db";
 import type { RemoteRunProcess } from "../anvil-runs/run-process";
-import { TrainingError } from "../anvil-runs/training-error";
+import { BasetenClient, type BasetenSettings } from "./baseten";
 import { buildJob } from "./job";
 import { AnvilMachines } from "./machines";
 import type { CloudProvider } from "./provider";
@@ -19,7 +19,8 @@ import {
 	RemoteRun,
 	type RemoteTiming,
 } from "./remote-run";
-import { Runpod, type RunpodSettings } from "./runpod";
+import { type CloudSettings, RentedCloud } from "./rented-cloud";
+import { RunpodClient } from "./runpod";
 import { type SecretStore, systemSecrets } from "./secrets";
 import type { SshSettings } from "./shell";
 import { AnvilSpending } from "./spending";
@@ -28,8 +29,9 @@ export interface PlacesDependencies {
 	ssh?: SshSettings;
 	timing?: Partial<RemoteTiming>;
 	secrets?: SecretStore;
-	runpod?: RunpodSettings;
-	/** Stands in for Runpod. */
+	runpod?: CloudSettings;
+	baseten?: BasetenSettings;
+	/** Stands in for every provider. */
 	cloud?: CloudProvider;
 }
 
@@ -51,34 +53,43 @@ export class AnvilPlaces {
 	readonly machines: AnvilMachines;
 	readonly spending: AnvilSpending;
 	readonly timing: RemoteTiming;
-	readonly runpod: Runpod;
-	private readonly cloud: CloudProvider;
+	readonly clouds: Record<ProviderId, RentedCloud>;
+	private readonly cloud: CloudProvider | undefined;
 	private timer: NodeJS.Timeout | undefined;
 
 	constructor(
 		db: HostDb,
-		{ ssh, timing, secrets, runpod, cloud }: PlacesDependencies = {},
+		{ ssh, timing, secrets, runpod, baseten, cloud }: PlacesDependencies = {},
 	) {
 		this.machines = new AnvilMachines(db, ssh);
 		this.spending = new AnvilSpending(db);
-		this.runpod = new Runpod(
-			db,
-			this.spending,
-			secrets ?? systemSecrets(),
-			ssh,
-			runpod,
-		);
-		this.cloud = cloud ?? this.runpod;
+		const store = secrets ?? systemSecrets();
+		this.clouds = {
+			runpod: new RentedCloud(
+				"runpod",
+				"Runpod",
+				db,
+				this.spending,
+				store,
+				(key) => new RunpodClient(key, ssh, runpod),
+				runpod,
+			),
+			baseten: new RentedCloud(
+				"baseten",
+				"Baseten",
+				db,
+				this.spending,
+				store,
+				(key) => new BasetenClient(key, ssh, baseten),
+				baseten,
+			),
+		};
+		this.cloud = cloud;
 		this.timing = { ...DEFAULT_REMOTE_TIMING, ...timing };
 	}
 
 	provider(id: ProviderId): CloudProvider {
-		if (id !== "runpod")
-			throw new TrainingError(
-				"PRECONDITION_FAILED",
-				"Anvil cannot train there yet.",
-			);
-		return this.cloud;
+		return this.cloud ?? this.clouds[id];
 	}
 
 	/**
@@ -175,15 +186,17 @@ export class AnvilPlaces {
 			remoteId: run.remoteId,
 			outputDir,
 			onRented: (remoteId) => this.spending.rented(id, remoteId),
+			onQueueLeft: () => this.spending.restart(id),
 		});
 		const machine: RemoteMachine = {
 			rented: true,
 			open: (signal) => rented.open(signal),
 			gone: () => rented.gone(),
 			// A charge stays open until the provider confirms that it is off.
-			release: async () => {
-				await rented.release();
+			release: async (succeeded) => {
+				const note = await rented.release(succeeded);
 				this.spending.close(id);
+				return note;
 			},
 		};
 		return {
@@ -206,27 +219,23 @@ export class AnvilPlaces {
 	}
 
 	statuses(): Promise<ProviderStatus[]> {
-		return Promise.all(
-			providerIds.map(async (provider) =>
-				provider === "runpod"
-					? this.runpod.status()
-					: { provider, supported: false, connected: false, problem: null },
-			),
-		);
+		return Promise.all(providerIds.map((id) => this.clouds[id].status()));
 	}
 
 	/** Makes sure that no machine of an ended run stays on. */
 	async reconcile() {
-		// Without a rental in the past there is nothing to find, and no key to read.
-		if (!this.spending.hasCharges()) return;
-		await this.runpod
-			.reconcile()
-			.catch((error) =>
-				console.warn(
-					"[anvil-runs] could not check the rented machines:",
-					(error as Error).message,
-				),
-			);
+		await Promise.all(
+			providerIds.map((id) =>
+				this.clouds[id]
+					.reconcile()
+					.catch((error) =>
+						console.warn(
+							`[anvil-runs] could not check the machines of ${id}:`,
+							(error as Error).message,
+						),
+					),
+			),
+		);
 	}
 
 	start() {

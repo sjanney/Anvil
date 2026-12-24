@@ -3,7 +3,8 @@ import { Trans } from "@lingui/react/macro";
 import { useFormat } from "@superset/i18n/use-format";
 import { cn } from "@superset/ui/utils";
 import { useId } from "react";
-import { LuCloud, LuCpu, LuServer } from "react-icons/lu";
+import { LuCpu, LuServer } from "react-icons/lu";
+import { ProviderLogo } from "../../../../../components/ProviderLogo";
 import { PROVIDER_NAMES } from "../../../../../utils/providerNames";
 import { shortGpuName } from "../../../../../utils/shortGpuName";
 import { machineGpuName } from "../../../../compute/utils/processors";
@@ -78,7 +79,7 @@ export function RunOnList({
 			<div className="max-h-56 divide-y divide-border overflow-y-auto rounded-md border">
 				{options.map((option) => {
 					const { key, machine, provider, gpu, usdPerHour, problem } = option;
-					const Icon = provider ? LuCloud : machine ? LuServer : LuCpu;
+					const Icon = machine ? LuServer : LuCpu;
 					const price = formatCurrency(usdPerHour ?? 0);
 					const note = gpu
 						? shortGpuName(gpu.name)
@@ -108,7 +109,11 @@ export function RunOnList({
 								onChange={() => onSelect(key)}
 								className="sr-only"
 							/>
-							<Icon aria-hidden className="size-3.5 text-muted-foreground" />
+							{provider ? (
+								<ProviderLogo provider={provider} />
+							) : (
+								<Icon aria-hidden className="size-3.5 text-muted-foreground" />
+							)}
 							<span className="min-w-0 truncate">
 								{provider ? (
 									PROVIDER_NAMES[provider]

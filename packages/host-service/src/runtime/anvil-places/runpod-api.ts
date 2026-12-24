@@ -1,20 +1,8 @@
 import { z } from "zod";
+import { CloudError, CloudHttp } from "./cloud-api";
 
 export const RUNPOD_API = "https://api.runpod.io";
 const MAX_PAGES = 20;
-
-export class RunpodError extends Error {
-	constructor(
-		message: string,
-		readonly status: number | null,
-	) {
-		super(message);
-	}
-	/** No answer, so the request can still have worked. */
-	get ambiguous() {
-		return this.status === null || this.status >= 500;
-	}
-}
 
 const address = z.object({
 	host: z.string(),
@@ -57,56 +45,18 @@ export type RunpodGpu = z.output<typeof gpuSchema>;
 
 /** The parts of Runpod's REST API v2 that Anvil uses. */
 export class RunpodApi {
-	constructor(
-		private readonly key: string,
-		private readonly baseUrl: string = RUNPOD_API,
-		private readonly timeoutMs = 30_000,
-	) {}
+	private readonly http: CloudHttp;
 
-	private async request(
+	constructor(key: string, baseUrl: string = RUNPOD_API, timeoutMs?: number) {
+		this.http = new CloudHttp("Runpod", key, baseUrl, timeoutMs);
+	}
+
+	private request(
 		method: string,
 		path: string,
-		{ body, headers }: { body?: unknown; headers?: object } = {},
-	): Promise<unknown> {
-		let response: Response;
-		let text: string;
-		try {
-			response = await fetch(`${this.baseUrl}${path}`, {
-				method,
-				headers: {
-					authorization: `Bearer ${this.key}`,
-					...(body !== undefined && { "content-type": "application/json" }),
-					...headers,
-				},
-				body: body === undefined ? undefined : JSON.stringify(body),
-				signal: AbortSignal.timeout(this.timeoutMs),
-				redirect: "error",
-			});
-			text = await response.text();
-		} catch {
-			throw new RunpodError("Runpod did not answer.", null);
-		}
-		if (!response.ok) {
-			let detail = "";
-			try {
-				const problem = JSON.parse(text) as Record<string, unknown>;
-				detail = String(problem.detail ?? problem.title ?? "");
-			} catch {}
-			// An error must never repeat the key.
-			detail = detail.replaceAll(this.key, "[key]").slice(0, 300);
-			throw new RunpodError(
-				response.status === 401 || response.status === 403
-					? "Runpod refused the API key."
-					: `Runpod answered ${response.status}${detail ? `: ${detail}` : "."}`,
-				response.status,
-			);
-		}
-		if (!text) return undefined;
-		try {
-			return JSON.parse(text);
-		} catch {
-			throw new RunpodError("Runpod sent an answer that is not JSON.", null);
-		}
+		options: { body?: unknown; headers?: Record<string, string> } = {},
+	) {
+		return this.http.request({ method, path, ...options });
 	}
 
 	async listPods(): Promise<Pod[]> {
@@ -138,7 +88,7 @@ export class RunpodApi {
 				await this.request("GET", `/v2/pods/${encodeURIComponent(id)}`),
 			);
 		} catch (error) {
-			if (error instanceof RunpodError && error.status === 404) return null;
+			if (error instanceof CloudError && error.status === 404) return null;
 			throw error;
 		}
 	}
@@ -151,7 +101,7 @@ export class RunpodApi {
 		const pod = podSchema.safeParse(answer);
 		// The pod can exist even when Anvil cannot read the answer.
 		if (!pod.success)
-			throw new RunpodError("Runpod sent an answer that is not valid.", null);
+			throw new CloudError("Runpod sent an answer that is not valid.", null);
 		return pod.data;
 	}
 
@@ -160,7 +110,7 @@ export class RunpodApi {
 		try {
 			await this.request("DELETE", `/v2/pods/${encodeURIComponent(id)}`);
 		} catch (error) {
-			if (!(error instanceof RunpodError && error.status === 404)) throw error;
+			if (!(error instanceof CloudError && error.status === 404)) throw error;
 		}
 	}
 

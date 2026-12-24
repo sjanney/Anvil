@@ -2,6 +2,7 @@ import { describe, expect, test } from "bun:test";
 import {
 	DEFAULT_SPENDING_LIMITS,
 	maxRunUsd,
+	providerRunUrl,
 	spendingProblem,
 	sshTargetSchema,
 } from "./place";
@@ -34,4 +35,17 @@ test("an SSH target cannot be an option or a command", () => {
 		expect(sshTargetSchema.safeParse(target).success).toBe(true);
 	for (const target of ["-oProxyCommand=x", "a b", "a;b", "$(x)", "a\nb"])
 		expect(sshTargetSchema.safeParse(target).success).toBe(false);
+});
+
+test("only a valid Baseten job has a page to deploy from", () => {
+	const place = {
+		kind: "provider",
+		provider: "baseten",
+		gpuType: "H100",
+	} as const;
+	expect(providerRunUrl(place, "p1/j1")).toBe(
+		"https://app.baseten.co/training/p1/logs/j1",
+	);
+	expect(providerRunUrl(place, "p1/../x")).toBeNull();
+	expect(providerRunUrl({ ...place, provider: "runpod" }, "pod1")).toBeNull();
 });

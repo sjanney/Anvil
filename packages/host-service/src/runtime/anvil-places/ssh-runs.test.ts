@@ -242,7 +242,7 @@ test("the machine enforces the time limit by itself", async () => {
 				python: "python3",
 			}),
 			gone: async () => null,
-			release: async () => {},
+			release: async () => null,
 		},
 		job: async () => ({
 			command: ["sleep", "30"],

@@ -24,7 +24,7 @@ import {
 	demoRunId,
 	makeDemoExperiment,
 } from "./fixtures";
-import { DEMO_GPUS, respondToPlaces } from "./places";
+import { DEMO_BASETEN_GPUS, DEMO_GPUS, respondToPlaces } from "./places";
 import { type DemoData, useAnvilDemoStore } from "./store";
 import { respondToTeams } from "./teams";
 
@@ -49,8 +49,9 @@ function demoRunRow({
 const demoPrice = (input: unknown) => {
 	const place = runPlaceSchema.optional().parse(input);
 	return place?.kind === "provider"
-		? (DEMO_GPUS.find(({ gpuType }) => gpuType === place.gpuType)?.usdPerHour ??
-				null)
+		? ((place.provider === "baseten" ? DEMO_BASETEN_GPUS : DEMO_GPUS).find(
+				({ gpuType }) => gpuType === place.gpuType,
+			)?.usdPerHour ?? null)
 		: null;
 };
 

@@ -14,7 +14,9 @@ export function fakeMachine() {
 	const root = mkdtempSync(join(tmpdir(), "anvil-machine-"));
 	const home = join(root, "home");
 	const down = join(root, "down");
+	const saved = join(root, "saved");
 	mkdirSync(home);
+	mkdirSync(saved);
 	const command = join(root, "ssh");
 	writeFileSync(
 		command,
@@ -22,12 +24,14 @@ export function fakeMachine() {
 while [ "$1" != "--" ]; do shift; done
 shift 2
 if [ -e '${down}' ]; then echo "ssh: connect to host box: Connection refused" >&2; exit 255; fi
-exec env -i PATH="$PATH" HOME='${home}' sh -c "$1"
+exec env -i PATH="$PATH" HOME='${home}' BT_CHECKPOINT_DIR='${saved}' sh -c "$1"
 `,
 	);
 	chmodSync(command, 0o755);
 	return {
 		home,
+		/** Stands in for the folder that Baseten saves. */
+		saved,
 		command,
 		disconnect: () => writeFileSync(down, ""),
 		reconnect: () => rm(down, { force: true }),
