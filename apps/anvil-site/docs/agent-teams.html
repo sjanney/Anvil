@@ -1,0 +1,144 @@
+<!doctype html>
+<!-- Made by build-docs.ts from docs/anvil/training.md. Edit that file instead. -->
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Agent teams | Anvil</title>
+<meta name="description" content="One agent leads a large job, and each worker gets its own workspace and branch." />
+<meta name="theme-color" content="#f5f2ec" />
+<meta property="og:type" content="website" />
+<meta property="og:title" content="Agent teams | Anvil" />
+<meta property="og:description" content="One agent leads a large job, and each worker gets its own workspace and branch." />
+<meta property="og:image" content="https://raw.githubusercontent.com/sjanney/Anvil/main/docs/anvil/assets/social-preview.png" />
+<meta name="twitter:card" content="summary_large_image" />
+<link rel="icon" href="../assets/icon.svg" type="image/svg+xml" />
+<link rel="preload" href="../assets/fonts/inter.woff2" as="font" type="font/woff2" crossorigin />
+<link rel="stylesheet" href="../styles.css" />
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header">
+			<div class="container site-header-inner">
+				<a class="wordmark" href="../" aria-label="Anvil, home">
+					<svg viewBox="4 16 56 38" aria-hidden="true">
+						<path d="M4 16H60V28H41V44H50V54H14V44H23V28C12 28 5.5 24 4 16Z" />
+					</svg>
+					Anvil
+				</a>
+				<nav class="site-nav" aria-label="Main">
+					<a href="../#features">What it does</a>
+					<a href="../roadmap.html">Roadmap</a>
+					<a href="../docs/" aria-current="page">Docs</a>
+				</nav>
+				<div class="header-actions">
+					<a class="button button-small button-outline" href="https://github.com/sjanney/Anvil">GitHub</a>
+					<a class="button button-small button-primary" href="../download.html">Download</a>
+				</div>
+			</div>
+		</header>
+<div class="docs container">
+<main class="docs-page" id="main">
+<header class="docs-title">
+<a class="docs-jump link" href="#docs-nav">All pages</a>
+<h1>Agent teams</h1>
+<p>One agent leads a large job, and each worker gets its own workspace and branch.</p>
+</header>
+<figure class="docs-figure">
+<div class="docs-stage is-tools"><img class="window" src="../assets/teams.webp" alt="A team with four tasks: one is done, one is in work, one is blocked and one waits." /></div>
+<figcaption>This picture shows sample data.</figcaption>
+</figure>
+<div class="prose">
+<p>For a large job, ask an agent to use a team. It becomes the lead: it splits the
+job into tasks, and Anvil starts a worker agent for each one. Open <strong>Teams</strong> to
+follow them, open a worker, or stop one.</p>
+<ul>
+<li><strong>Workspaces.</strong> Each worker gets its own workspace and branch, from the last
+commit of the lead's branch. A task that only reads can share the lead's
+checkout.</li>
+<li><strong>Order.</strong> A task starts when the tasks it depends on are done. Its worker gets
+their results.</li>
+<li><strong>Reports.</strong> A worker reports a summary, the changed files, its checks and its
+training runs. Anvil refuses a report if the work is not committed or a run
+does not exist. It does not check that the summary is true: the lead does that.</li>
+<li><strong>Messages.</strong> Anvil messages the lead when a task is done, blocked or failed. If
+a worker stops without a report, Anvil asks it for one, and then tells the lead.</li>
+<li><strong>Limits.</strong> The lead sets how many workers run at the same time: 3 if it does not
+say, and 8 at most. All teams together run up to 8. A new workspace waits until
+10 GB of disk is free, and more while other new workspaces install their packages.</li>
+</ul>
+<p>The lead starts workers without approval. If you want to see the plan first, say so
+in your request. Anvil never merges the branches or deletes the workspaces of a
+team. Teams run on one machine and continue after you restart Anvil.</p>
+<p><code>anvil team <span class="flag">--help</span></code> lists the commands.</p>
+</div>
+<p class="docs-source"><a class="link" href="https://github.com/sjanney/Anvil/blob/main/docs/anvil/training.md">View the source on GitHub</a></p>
+<nav class="docs-pager" aria-label="Next and previous page">
+<a href="agents.html"><span class="muted">Previous</span>Training with an agent</a>
+<a href="command-line.html"><span class="muted">Next</span>Command line</a>
+</nav>
+</main>
+<nav class="docs-nav" id="docs-nav" aria-label="Documentation">
+<h2>Start</h2>
+<a href="./">Getting started</a>
+<a href="questions.html">Questions</a>
+<h2>Training</h2>
+<a href="fine-tuning.html">Fine-tuning</a>
+<a href="playground-and-evals.html">Playground and evals</a>
+<a href="models-and-datasets.html">Models and datasets</a>
+<a href="experiments.html">Experiments</a>
+<a href="compare-runs.html">Compare runs</a>
+<a href="managing-runs.html">Managing runs</a>
+<h2>Agents</h2>
+<a href="agents.html">Training with an agent</a>
+<a href="agent-teams.html" aria-current="page">Agent teams</a>
+<h2>Reference</h2>
+<a href="command-line.html">Command line</a>
+<a href="your-own-script.html">Your own script</a>
+<a href="other-machines.html">Other machines</a>
+<h2>Project</h2>
+<a href="contributing.html">Contributing</a>
+<a href="security.html">Security policy</a>
+<a href="license.html">MIT license</a>
+</nav>
+
+</div>
+<footer class="site-footer">
+			<div class="container">
+				<div class="footer-columns">
+					<nav aria-labelledby="footer-features">
+						<h2 id="footer-features">What it does</h2>
+						<a href="../docs/fine-tuning.html">Fine-tuning</a>
+						<a href="../docs/experiments.html">Experiments</a>
+						<a href="../docs/playground-and-evals.html">Playground and evals</a>
+						<a href="../docs/compare-runs.html">Compare runs</a>
+						<a href="../docs/agent-teams.html">Agent teams</a>
+					</nav>
+					<nav aria-labelledby="footer-learn">
+						<h2 id="footer-learn">Learn</h2>
+						<a href="../docs/">Getting started</a>
+						<a href="../docs/command-line.html">Command line</a>
+						<a href="../docs/your-own-script.html">Your own script</a>
+						<a href="../docs/questions.html">Questions</a>
+					</nav>
+					<nav aria-labelledby="footer-project">
+						<h2 id="footer-project">Project</h2>
+						<a href="../download.html">Download</a>
+						<a href="../roadmap.html">Roadmap</a>
+						<a href="https://github.com/sjanney/Anvil">GitHub</a>
+						<a href="https://github.com/sjanney/Anvil/releases">Releases</a>
+						<a href="https://github.com/sjanney/Anvil/issues">Issues</a>
+						<a href="../docs/contributing.html">Contributing</a>
+					</nav>
+					<nav aria-labelledby="footer-trust">
+						<h2 id="footer-trust">Fine print</h2>
+						<a href="../docs/security.html">Security policy</a>
+						<a href="../docs/license.html">MIT license</a>
+						<a href="https://github.com/paradevai/paradev">Built on Paradev</a>
+					</nav>
+					<nav aria-labelledby="footer-pictures"><h2 id="footer-pictures">Pictures</h2><a href="https://commons.wikimedia.org/wiki/File:Encyclopedie_volume_3-208.jpg">Forges, from Diderot's Encyclopédie</a></nav>
+				</div>
+			</div>
+		</footer>
+</body>
+</html>

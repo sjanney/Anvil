@@ -1,0 +1,141 @@
+<!doctype html>
+<!-- Made by build-docs.ts from docs/anvil/training.md. Edit that file instead. -->
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Getting started | Anvil</title>
+<meta name="description" content="Install Anvil, connect a coding agent and train a first model." />
+<meta name="theme-color" content="#f5f2ec" />
+<meta property="og:type" content="website" />
+<meta property="og:title" content="Getting started | Anvil" />
+<meta property="og:description" content="Install Anvil, connect a coding agent and train a first model." />
+<meta property="og:image" content="https://raw.githubusercontent.com/sjanney/Anvil/main/docs/anvil/assets/social-preview.png" />
+<meta name="twitter:card" content="summary_large_image" />
+<link rel="icon" href="../assets/icon.svg" type="image/svg+xml" />
+<link rel="preload" href="../assets/fonts/inter.woff2" as="font" type="font/woff2" crossorigin />
+<link rel="stylesheet" href="../styles.css" />
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header">
+			<div class="container site-header-inner">
+				<a class="wordmark" href="../" aria-label="Anvil, home">
+					<svg viewBox="4 16 56 38" aria-hidden="true">
+						<path d="M4 16H60V28H41V44H50V54H14V44H23V28C12 28 5.5 24 4 16Z" />
+					</svg>
+					Anvil
+				</a>
+				<nav class="site-nav" aria-label="Main">
+					<a href="../#features">What it does</a>
+					<a href="../roadmap.html">Roadmap</a>
+					<a href="../docs/" aria-current="page">Docs</a>
+				</nav>
+				<div class="header-actions">
+					<a class="button button-small button-outline" href="https://github.com/sjanney/Anvil">GitHub</a>
+					<a class="button button-small button-primary" href="../download.html">Download</a>
+				</div>
+			</div>
+		</header>
+<div class="docs container">
+<main class="docs-page" id="main">
+<header class="docs-title">
+<a class="docs-jump link" href="#docs-nav">All pages</a>
+<h1>Getting started</h1>
+<p>Install Anvil, connect a coding agent and train a first model.</p>
+<a class="button button-primary" href="../download.html">Download Anvil</a>
+</header>
+<div class="prose">
+<h2 id="train-a-first-model">Train a first model</h2>
+<p>Open <strong>New chat</strong>. <strong>Training setup</strong> shows if an agent is signed in, and which
+Python and GPU Anvil found. Sign in to Claude Code or Codex through its own flow
+and select the agent. Choose <strong>Train a tiny model from scratch</strong> and send the
+prompt. The agent starts a 60-step run on sample text with <code>anvil run starter</code>,
+in a local starter project if you selected none. It uses only Python 3. Add
+<code><span class="flag">--review</span></code> to approve the run first.</p>
+<h2 id="all-guides">All guides</h2>
+<ul class="goals">
+<li><a class="goal" href="questions.html"><h3>Questions</h3><p>Short answers about hardware, data, agents and privacy.</p></a></li>
+<li><a class="goal" href="fine-tuning.html"><h3>Fine-tuning</h3><p>Train a LoRA adapter on top of an open model with your own examples.</p></a></li>
+<li><a class="goal" href="playground-and-evals.html"><h3>Playground and evals</h3><p>Compare a checkpoint with its base model, or score both on your own examples.</p></a></li>
+<li><a class="goal" href="models-and-datasets.html"><h3>Models and datasets</h3><p>Find open models and datasets, and check what fits on your machine.</p></a></li>
+<li><a class="goal" href="experiments.html"><h3>Experiments</h3><p>Set a goal and a budget, repeat each setup with new seeds, and get a verdict.</p></a></li>
+<li><a class="goal" href="compare-runs.html"><h3>Compare runs</h3><p>See the curves, results and changed settings of several runs together.</p></a></li>
+<li><a class="goal" href="managing-runs.html"><h3>Managing runs</h3><p>How runs wait, when Anvil stops them, and how to repeat or resume one.</p></a></li>
+<li><a class="goal" href="agents.html"><h3>Training with an agent</h3><p>Let a coding agent start runs, read the results and choose the next step.</p></a></li>
+<li><a class="goal" href="agent-teams.html"><h3>Agent teams</h3><p>One agent leads a large job, and each worker gets its own workspace and branch.</p></a></li>
+<li><a class="goal" href="command-line.html"><h3>Command line</h3><p>The anvil commands that start, read, repeat and compare runs.</p></a></li>
+<li><a class="goal" href="your-own-script.html"><h3>Your own script</h3><p>Run any training command from your project and show its results in Anvil.</p></a></li>
+<li><a class="goal" href="other-machines.html"><h3>Other machines</h3><p>Train on your own machines over SSH, or on rented GPUs from Runpod.</p></a></li>
+</ul>
+</div>
+<p class="docs-source"><a class="link" href="https://github.com/sjanney/Anvil/blob/main/docs/anvil/training.md">View the source on GitHub</a></p>
+<nav class="docs-pager" aria-label="Next and previous page">
+<span></span>
+<a href="questions.html"><span class="muted">Next</span>Questions</a>
+</nav>
+</main>
+<nav class="docs-nav" id="docs-nav" aria-label="Documentation">
+<h2>Start</h2>
+<a href="./" aria-current="page">Getting started</a>
+<a href="questions.html">Questions</a>
+<h2>Training</h2>
+<a href="fine-tuning.html">Fine-tuning</a>
+<a href="playground-and-evals.html">Playground and evals</a>
+<a href="models-and-datasets.html">Models and datasets</a>
+<a href="experiments.html">Experiments</a>
+<a href="compare-runs.html">Compare runs</a>
+<a href="managing-runs.html">Managing runs</a>
+<h2>Agents</h2>
+<a href="agents.html">Training with an agent</a>
+<a href="agent-teams.html">Agent teams</a>
+<h2>Reference</h2>
+<a href="command-line.html">Command line</a>
+<a href="your-own-script.html">Your own script</a>
+<a href="other-machines.html">Other machines</a>
+<h2>Project</h2>
+<a href="contributing.html">Contributing</a>
+<a href="security.html">Security policy</a>
+<a href="license.html">MIT license</a>
+</nav>
+
+</div>
+<footer class="site-footer">
+			<div class="container">
+				<div class="footer-columns">
+					<nav aria-labelledby="footer-features">
+						<h2 id="footer-features">What it does</h2>
+						<a href="../docs/fine-tuning.html">Fine-tuning</a>
+						<a href="../docs/experiments.html">Experiments</a>
+						<a href="../docs/playground-and-evals.html">Playground and evals</a>
+						<a href="../docs/compare-runs.html">Compare runs</a>
+						<a href="../docs/agent-teams.html">Agent teams</a>
+					</nav>
+					<nav aria-labelledby="footer-learn">
+						<h2 id="footer-learn">Learn</h2>
+						<a href="../docs/">Getting started</a>
+						<a href="../docs/command-line.html">Command line</a>
+						<a href="../docs/your-own-script.html">Your own script</a>
+						<a href="../docs/questions.html">Questions</a>
+					</nav>
+					<nav aria-labelledby="footer-project">
+						<h2 id="footer-project">Project</h2>
+						<a href="../download.html">Download</a>
+						<a href="../roadmap.html">Roadmap</a>
+						<a href="https://github.com/sjanney/Anvil">GitHub</a>
+						<a href="https://github.com/sjanney/Anvil/releases">Releases</a>
+						<a href="https://github.com/sjanney/Anvil/issues">Issues</a>
+						<a href="../docs/contributing.html">Contributing</a>
+					</nav>
+					<nav aria-labelledby="footer-trust">
+						<h2 id="footer-trust">Fine print</h2>
+						<a href="../docs/security.html">Security policy</a>
+						<a href="../docs/license.html">MIT license</a>
+						<a href="https://github.com/paradevai/paradev">Built on Paradev</a>
+					</nav>
+					<nav aria-labelledby="footer-pictures"><h2 id="footer-pictures">Pictures</h2><a href="https://commons.wikimedia.org/wiki/File:Encyclopedie_volume_3-208.jpg">Forges, from Diderot's Encyclopédie</a></nav>
+				</div>
+			</div>
+		</footer>
+</body>
+</html>

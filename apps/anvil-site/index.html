@@ -1,0 +1,184 @@
+<!doctype html>
+<html lang="en">
+	<head>
+		<meta charset="utf-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1" />
+		<title>Anvil: train open models with a coding agent</title>
+		<meta
+			name="description"
+			content="Anvil is a free desktop app where your coding agent trains open models and you can see what it did. For Mac and Linux."
+		/>
+		<meta name="theme-color" content="#f5f2ec" />
+		<meta property="og:type" content="website" />
+		<meta property="og:title" content="Anvil" />
+		<meta
+			property="og:description"
+			content="Let your coding agent train the model, and see what it did."
+		/>
+		<meta
+			property="og:image"
+			content="https://raw.githubusercontent.com/sjanney/Anvil/main/docs/anvil/assets/social-preview.png"
+		/>
+		<meta name="twitter:card" content="summary_large_image" />
+		<link rel="icon" href="assets/icon.svg" type="image/svg+xml" />
+		<link
+			rel="preload"
+			href="assets/fonts/inter.woff2"
+			as="font"
+			type="font/woff2"
+			crossorigin
+		/>
+		<link rel="stylesheet" href="styles.css" />
+		<script src="main.js" defer></script>
+	</head>
+	<body>
+<a class="skip-link" href="#main">Skip to content</a>
+
+		<header class="site-header">
+			<div class="container site-header-inner">
+				<a class="wordmark" href="#top" aria-label="Anvil, home">
+					<svg viewBox="4 16 56 38" aria-hidden="true">
+						<path d="M4 16H60V28H41V44H50V54H14V44H23V28C12 28 5.5 24 4 16Z" />
+					</svg>
+					Anvil
+				</a>
+				<nav class="site-nav" aria-label="Main">
+					<a href="#features">What it does</a>
+					<a href="roadmap.html">Roadmap</a>
+					<a href="docs/">Docs</a>
+				</nav>
+				<div class="header-actions">
+					<a class="button button-small button-outline" href="https://github.com/sjanney/Anvil">GitHub</a>
+					<a class="button button-small button-primary" href="download.html">Download</a>
+				</div>
+			</div>
+		</header>
+<main id="main">
+<section class="opening container" id="top">
+<div class="opening-copy">
+<h1>Let your coding agent train the model, and see what it did.</h1>
+<div class="opening-side">
+<p>Anvil is a desktop app for training open models. An agent starts the runs, and you get one place to follow them, compare them and try the model at the end.</p>
+<div class="actions"><a class="button button-primary" href="download.html">Download <svg class="icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2.5v8M4.5 7.5 8 11l3.5-3.5M3 13.5h10" /></svg></a><a class="button button-secondary" href="https://github.com/sjanney/Anvil">GitHub</a></div>
+</div>
+</div>
+<div class="workbench">
+					<picture class="workbench-window window">
+						<source media="(max-width: 767px)" srcset="assets/workbench-narrow.webp" width="1082" height="1178" />
+						<img
+							src="assets/workbench.webp"
+							width="2480"
+							height="1424"
+							fetchpriority="high"
+							alt="The Anvil app. On the left is a list of training runs. The open run shows its loss curve and says: Better than every earlier run, but not proven yet. With one seed, this gap can be luck. Run another seed."
+						/>
+					</picture>
+				</div>
+			
+</section>
+<section class="agents container" aria-labelledby="agents-title">
+<h2 id="agents-title">Use the agent you already have. These are built in, along with a bunch of others.</h2>
+<ul class="agent-list">
+					<li><i style="--mark: url(assets/agents/claude.svg)"></i>Claude Code</li>
+					<li><i style="--mark: url(assets/agents/codex.svg)"></i>Codex</li>
+					<li><i style="--mark: url(assets/agents/gemini.svg)"></i>Gemini CLI</li>
+					<li><i style="--mark: url(assets/agents/copilot.svg)"></i>Copilot</li>
+					<li><i style="--mark: url(assets/agents/opencode.svg)"></i>OpenCode</li>
+					<li><i style="--mark: url(assets/agents/amp.svg)"></i>Amp</li>
+					<li><i style="--mark: url(assets/agents/droid.svg)"></i>Droid</li>
+					<li><i style="--mark: url(assets/agents/vibe.svg)"></i>Mistral Vibe</li>
+				</ul>
+</section>
+<div class="chapters container" id="features">
+<section class="feature"><div class="feature-copy"><h2 class="heading-lead">Start with something small</h2><p>Pick a model, give it a file of examples and press start. This is SmolLM2, a tiny 135M model, learning to sort support tickets.</p><p>It took 16 seconds on my M4 Pro. The clip skips some of the waiting.</p><a class="link" href="docs/fine-tuning.html">How fine-tuning works</a></div><div class="stage" style="--backdrop: url(assets/plate-tools.webp)"><div class="window">
+							<video
+								src="assets/fine-tune.mp4"
+								poster="assets/fine-tune.webp"
+								width="1440"
+								height="1024"
+								muted
+								loop
+								playsinline
+								preload="none"
+								aria-label="Filling in the New run form with a small model and a data file, starting it, and watching the loss fall until the run completes."
+							></video>
+						</div>
+						<button class="video-toggle" type="button" aria-label="Play the clip" hidden>
+							<svg viewBox="0 0 16 16" aria-hidden="true"><path class="play" d="M5 3v10l8-5z" /><path class="pause" d="M4 3h3v10H4zM9 3h3v10H9z" /></svg>
+						</button></div></section>
+<section class="feature feature-reverse"><div class="feature-copy"><h2 class="heading-lead">Leave the agent to it</h2><p>When a run ends, Anvil messages your agent, so it can look at the result and decide what to try next.</p><p>It can start runs on your own machine without asking. If a run costs money, you have to say yes first.</p><a class="link" href="docs/agents.html">Letting an agent run things</a></div><div class="stage" style="--backdrop: url(assets/plate-chimneys.webp)"><picture class="window">
+							<source media="(max-width: 767px)" srcset="assets/agent-chat-narrow.webp" width="1480" height="1096" />
+							<img src="assets/agent-chat.webp" width="1600" height="1200" loading="lazy" alt="A chat with an agent. Its reply holds live cards: an eval that went from 64% to 82%, and a training run with its loss curve, which you can cancel or open." />
+						</picture></div></section>
+<section class="feature"><div class="feature-copy"><h2 class="heading-lead">Is it better, or just lucky?</h2><p>Run the same training twice with a different seed and you get a different score. That makes it easy to fool yourself.</p><p>So Anvil wants at least two seeds of each setup, and it only says one is better if the results don't overlap.</p><a class="link" href="docs/experiments.html">How experiments work</a></div><div class="stage" style="--backdrop: url(assets/plate-plan.webp)"><picture class="window">
+							<source media="(max-width: 767px)" srcset="assets/experiment-narrow.webp" width="1082" height="1260" />
+							<img src="assets/experiment.webp" width="1800" height="1360" loading="lazy" alt="An experiment with three adapter sizes and two seeds each. Anvil says that rank 16 is better than the baseline with every seed: validation loss 0.001101 instead of 0.02146." />
+						</picture></div></section>
+<section class="feature feature-reverse"><div class="feature-copy"><h2 class="heading-lead">Then go talk to it</h2><p>Here's the fine-tuned model and the one it came from, looking at the same support ticket. One gives you a team and a priority. The other says sorry, it's a text-based AI.</p><p>You can also score both on your own examples and read the ones they got wrong.</p><a class="link" href="docs/playground-and-evals.html">Testing a model</a></div><div class="stage" style="--backdrop: url(assets/plate-foundry.webp)"><picture class="window">
+							<source media="(max-width: 767px)" srcset="assets/playground-narrow.webp" width="1580" height="868" />
+							<img src="assets/playground.webp" width="1800" height="1280" loading="lazy" alt="The Playground. Asked to triage a support ticket about a double charge, the fine-tuned model answers: team billing, priority high. The original model says that it can't help with ticket requests." />
+						</picture></div></section>
+</div>
+<section class="section container" aria-labelledby="grid-title">
+<h2 class="heading-section" id="grid-title">A few other things in there</h2>
+<div class="card-grid">
+<article class="card"><h3>Will it fit?</h3><p>Look up a model on Hugging Face, and Anvil tells you if your machine can run it, fine-tune it or train the whole thing.</p><a class="link" href="docs/models-and-datasets.html">Models and datasets</a><div class="card-media card-media-sage"><img class="window" src="assets/models.webp" width="1064" height="890" loading="lazy" alt="Qwen3 4B fits on this machine with 9.99 GB of room to train." /></div></article>
+<article class="card"><h3>Other machines</h3><p>Add one over SSH, or rent a GPU from Runpod. I've only tested these against fake machines so far, so try something small first.</p><a class="link" href="docs/other-machines.html">Using other machines</a><div class="card-media card-media-cool"><img class="window" src="assets/compute.webp" width="598" height="643" loading="lazy" alt="The Compute list: two GPUs and how busy they are, the CPU, and the free storage." /></div></article>
+<article class="card"><h3>More than one agent</h3><p>For a bigger job, one agent can split up the work and hand it out. Each of the others gets its own branch.</p><a class="link" href="docs/agent-teams.html">How teams work</a><div class="card-media card-media-warm"><img class="window" src="assets/teams.webp" width="924" height="773" loading="lazy" alt="A team with four tasks: one is done, one is in work, one is blocked and one waits for the others." /></div></article>
+</div>
+</section>
+<section class="band" id="download" aria-labelledby="download-title">
+<div class="container get">
+<h2 class="heading-section" id="download-title">Download</h2>
+<p>It's free, and there's no account to make.</p>
+<div class="platform-tiles">
+<a class="platform-tile" href="download.html#mac"><i class="platform-mark" style="--mark: url(assets/platforms/apple.svg)"></i><b>Mac</b><span class="muted">Apple or Intel chip</span></a>
+<a class="platform-tile is-soon" href="download.html#windows"><i class="platform-mark" style="--mark: url(assets/platforms/windows.svg)"></i><b>Windows</b><span class="muted">Coming soon</span></a>
+</div>
+<p>On Linux? <a class="link" href="download.html#linux">There's a version for you too.</a></p>
+</div>
+</section>
+<section class="closing container">
+<h2>Go train something small.</h2>
+<a class="button button-primary" data-download href="download.html"><span>Download Anvil</span><svg class="icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2.5v8M4.5 7.5 8 11l3.5-3.5M3 13.5h10" /></svg></a>
+</section>
+</main>
+<footer class="site-footer">
+			<div class="container">
+				<div class="footer-columns">
+					<nav aria-labelledby="footer-features">
+						<h2 id="footer-features">What it does</h2>
+						<a href="docs/fine-tuning.html">Fine-tuning</a>
+						<a href="docs/experiments.html">Experiments</a>
+						<a href="docs/playground-and-evals.html">Playground and evals</a>
+						<a href="docs/compare-runs.html">Compare runs</a>
+						<a href="docs/agent-teams.html">Agent teams</a>
+					</nav>
+					<nav aria-labelledby="footer-learn">
+						<h2 id="footer-learn">Learn</h2>
+						<a href="docs/">Getting started</a>
+						<a href="docs/command-line.html">Command line</a>
+						<a href="docs/your-own-script.html">Your own script</a>
+						<a href="docs/questions.html">Questions</a>
+					</nav>
+					<nav aria-labelledby="footer-project">
+						<h2 id="footer-project">Project</h2>
+						<a href="download.html">Download</a>
+						<a href="roadmap.html">Roadmap</a>
+						<a href="https://github.com/sjanney/Anvil">GitHub</a>
+						<a href="https://github.com/sjanney/Anvil/releases">Releases</a>
+						<a href="https://github.com/sjanney/Anvil/issues">Issues</a>
+						<a href="docs/contributing.html">Contributing</a>
+					</nav>
+					<nav aria-labelledby="footer-trust">
+						<h2 id="footer-trust">Fine print</h2>
+						<a href="docs/security.html">Security policy</a>
+						<a href="docs/license.html">MIT license</a>
+						<a href="https://github.com/paradevai/paradev">Built on Paradev</a>
+					</nav>
+					<nav aria-labelledby="footer-pictures"><h2 id="footer-pictures">Pictures</h2><a href="https://commons.wikimedia.org/wiki/File:Forging_the_Shaft_MET_DT2074.jpg">Forging the Shaft, John Ferguson Weir</a><a href="https://commons.wikimedia.org/wiki/File:Encyclopedie_volume_3-209.jpg">Forges, from Diderot's Encyclopédie</a></nav>
+				</div>
+			</div>
+		</footer>
+	</body>
+</html>

@@ -1,0 +1,183 @@
+<!doctype html>
+<html lang="en">
+	<head>
+		<meta charset="utf-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1" />
+		<title>Anvil roadmap</title>
+		<meta
+			name="description"
+			content="Released features, planned milestones and completion criteria for Anvil."
+		/>
+		<meta name="theme-color" content="#f5f2ec" />
+		<meta property="og:type" content="website" />
+		<meta property="og:title" content="Anvil roadmap" />
+		<meta
+			property="og:description"
+			content="Released features and planned milestones."
+		/>
+		<meta
+			property="og:image"
+			content="https://raw.githubusercontent.com/sjanney/Anvil/main/docs/anvil/assets/social-preview.png"
+		/>
+		<meta name="twitter:card" content="summary_large_image" />
+		<link rel="icon" href="assets/icon.svg" type="image/svg+xml" />
+		<link
+			rel="preload"
+			href="assets/fonts/inter.woff2"
+			as="font"
+			type="font/woff2"
+			crossorigin
+		/>
+		<link rel="stylesheet" href="styles.css" />
+		<script src="roadmap.js" defer></script>
+	</head>
+	<body>
+<a class="skip-link" href="#main">Skip to content</a>
+
+		<header class="site-header">
+			<div class="container site-header-inner">
+				<a class="wordmark" href="./" aria-label="Anvil, home">
+					<svg viewBox="4 16 56 38" aria-hidden="true">
+						<path d="M4 16H60V28H41V44H50V54H14V44H23V28C12 28 5.5 24 4 16Z" />
+					</svg>
+					Anvil
+				</a>
+				<nav class="site-nav" aria-label="Main">
+					<a href="./#features">What it does</a>
+					<a href="roadmap.html" aria-current="page">Roadmap</a>
+					<a href="docs/">Docs</a>
+				</nav>
+				<div class="header-actions">
+					<a class="button button-small button-outline" href="https://github.com/sjanney/Anvil">GitHub</a>
+					<a class="button button-small button-primary" href="download.html">Download</a>
+				</div>
+			</div>
+		</header>
+<main id="main">
+<section class="opening container" id="top">
+<div class="opening-copy">
+<h1>Roadmap</h1>
+<div class="opening-side">
+<p>Released work and planned milestones. Each goal lists its completion criteria and links to the tracking issue on GitHub. Planned milestones have no release dates yet.</p>
+</div>
+</div>
+<div class="overview">
+<ol class="window">
+<li class="is-released"><a href="#released"><i class="node" aria-hidden="true"></i><b>Released</b><span>7 features</span></a></li>
+<li><a href="#trust"><i class="node" aria-hidden="true"></i><b>Trust</b><span>5 goals</span></a></li>
+<li><a href="#daily-use"><i class="node" aria-hidden="true"></i><b>Daily use</b><span>8 goals</span></a></li>
+<li><a href="#big-features"><i class="node" aria-hidden="true"></i><b>Big features</b><span>11 goals</span></a></li>
+</ol>
+</div>
+</section>
+<div class="timeline container">
+<div class="timeline-cover" aria-hidden="true"></div>
+<section class="phase is-released" id="released" aria-labelledby="released-title">
+<div class="phase-copy"><span class="status">Available now</span><h2 class="heading-section" id="released-title">Released</h2><p>Everything listed here is included in the current version.</p><a class="link" href="download.html">Download Anvil</a></div>
+<ol class="events">
+<li class="event" data-reveal><i class="node" aria-hidden="true"></i><time datetime="2026-12-20">December 20, 2026</time><h3>Local training</h3><p>Start training runs on your own computer, follow the loss live, and compare runs side by side.</p></li>
+<li class="event" data-reveal><i class="node" aria-hidden="true"></i><time datetime="2026-12-21">December 21, 2026</time><h3>Experiments</h3><p>Set a goal and a run limit, then test several configurations with repeated seeds.</p></li>
+<li class="event" data-reveal><i class="node" aria-hidden="true"></i><time datetime="2026-12-22">December 22, 2026</time><h3>Fine-tuning and Playground</h3><p>Fine-tune an open model on your own examples and compare it with the base model.</p></li>
+<li class="event" data-reveal><i class="node" aria-hidden="true"></i><time datetime="2026-12-22">December 22, 2026</time><h3>Agent-led runs</h3><p>Agents can start runs and are notified when they end.</p></li>
+<li class="event" data-reveal><i class="node" aria-hidden="true"></i><time datetime="2026-12-22">December 22, 2026</time><h3>Agent teams</h3><p>A lead agent assigns tasks to other agents, each working on its own branch.</p></li>
+<li class="event" data-reveal><i class="node" aria-hidden="true"></i><time datetime="2026-12-23">December 23, 2026</time><h3>Remote machines</h3><p>Train over SSH or on rented Runpod GPUs, with spending limits. Tested against simulated machines only.</p></li>
+<li class="event" data-reveal><i class="node" aria-hidden="true"></i><time datetime="2026-12-23">December 23, 2026</time><h3>Desktop app</h3><p>Installers for macOS and Linux, with built-in updates.</p></li>
+</ol>
+</section>
+<p class="today" data-reveal><i class="node" aria-hidden="true"></i>Today</p>
+<section class="phase" id="trust" aria-labelledby="trust-title">
+<i class="node" data-reveal aria-hidden="true"></i>
+<div class="phase-copy"><span class="status">Milestone 1 · Next</span><h2 class="heading-section" id="trust-title">Trust</h2><p>Accurate results, safe checkpoints and clear privacy.</p><a class="link" href="https://github.com/sjanney/Anvil/milestone/1">View milestone</a></div>
+<ul class="goals">
+<li data-reveal><a class="goal" href="https://github.com/sjanney/Anvil/issues/10"><h3>Reproducible runs</h3><p>Runs with the same configuration and seed produce the same metrics on a Mac.</p><span>Issue #10</span></a></li>
+<li data-reveal><a class="goal" href="https://github.com/sjanney/Anvil/issues/11"><h3>Checkpoint safety</h3><p>Resuming a run always uses its newest checkpoint, even if the app quit during training.</p><span>Issue #11</span></a></li>
+<li data-reveal><a class="goal" href="https://github.com/sjanney/Anvil/issues/12"><h3>Reliable comparisons</h3><p>Identical configurations are rated "better" in at most 5% of simulated experiments.</p><span>Issue #12</span></a></li>
+<li data-reveal><a class="goal" href="https://github.com/sjanney/Anvil/issues/13"><h3>Privacy documentation</h3><p>The README lists every external service Anvil contacts, and users can see what a run saves before it starts.</p><span>Issue #13</span></a></li>
+<li data-reveal><a class="goal" href="https://github.com/sjanney/Anvil/issues/14"><h3>Separation from Paradev</h3><p>Both apps can be installed on one computer without affecting each other.</p><span>Issue #14</span></a></li>
+</ul>
+</section>
+<section class="phase" id="daily-use" aria-labelledby="daily-use-title">
+<i class="node" data-reveal aria-hidden="true"></i>
+<div class="phase-copy"><span class="status">Milestone 2 · Planned</span><h2 class="heading-section" id="daily-use-title">Daily use</h2><p>Easier setup, better agent integration and faster screens.</p><a class="link" href="https://github.com/sjanney/Anvil/milestone/2">View milestone</a></div>
+<ul class="goals">
+<li data-reveal><a class="goal" href="https://github.com/sjanney/Anvil/issues/15"><h3>Agent tool access</h3><p>New Claude and Codex chats can train, evaluate and compare models without setup.</p><span>Issue #15</span></a></li>
+<li data-reveal><a class="goal" href="https://github.com/sjanney/Anvil/issues/16"><h3>Overnight reliability</h3><p>After a restart, a usage limit or a failed GPU check, an experiment finishes or reports why it stopped.</p><span>Issue #16</span></a></li>
+<li data-reveal><a class="goal" href="https://github.com/sjanney/Anvil/issues/17"><h3>Guided first run</h3><p>A new user completes the starter run on a Mac without opening a terminal.</p><span>Issue #17</span></a></li>
+<li data-reveal><a class="goal" href="https://github.com/sjanney/Anvil/issues/40"><h3>Training templates</h3><p>Users go from the home screen to a trained, tested model without writing a prompt or finding data.</p><span>Issue #40</span></a></li>
+<li data-reveal><a class="goal" href="https://github.com/sjanney/Anvil/issues/18"><h3>Run monitoring</h3><p>Logs stay readable while a run writes to them, and the run list recovers after a restart.</p><span>Issue #18</span></a></li>
+<li data-reveal><a class="goal" href="https://github.com/sjanney/Anvil/issues/19"><h3>Playground speed</h3><p>Follow-up messages to a small model start in under one second on an M4 Pro.</p><span>Issue #19</span></a></li>
+<li data-reveal><a class="goal" href="https://github.com/sjanney/Anvil/issues/20"><h3>Charts and performance</h3><p>A 50,000-step run opens in under one second, with its first and last steps visible.</p><span>Issue #20</span></a></li>
+<li data-reveal><a class="goal" href="https://github.com/sjanney/Anvil/issues/38"><h3>Themes</h3><p>At least eight dark themes, applied consistently across the training pages.</p><span>Issue #38</span></a></li>
+</ul>
+</section>
+<section class="phase" id="big-features" aria-labelledby="big-features-title">
+<i class="node" data-reveal aria-hidden="true"></i>
+<div class="phase-copy"><span class="status">Milestone 3 · Planned</span><h2 class="heading-section" id="big-features-title">Big features</h2><p>Autonomous research, data tools and model export.</p><a class="link" href="https://github.com/sjanney/Anvil/milestone/3">View milestone</a></div>
+<ul class="goals">
+<li data-reveal><a class="goal" href="https://github.com/sjanney/Anvil/issues/23"><h3>Overnight research</h3><p>Agents work toward a goal within a budget and produce a report that links every number to its run.</p><span>Issue #23</span></a></li>
+<li data-reveal><a class="goal" href="https://github.com/sjanney/Anvil/issues/24"><h3>Protected test sets</h3><p>A run is blocked if its training data contains a test row, and the row is shown.</p><span>Issue #24</span></a></li>
+<li data-reveal><a class="goal" href="https://github.com/sjanney/Anvil/issues/25"><h3>Dataset workbench</h3><p>Users preview data as the model sees it, and duplicates are found before training.</p><span>Issue #25</span></a></li>
+<li data-reveal><a class="goal" href="https://github.com/sjanney/Anvil/issues/26"><h3>Parallel ideas</h3><p>Several agents test different ideas in one experiment, ranked in a single list.</p><span>Issue #26</span></a></li>
+<li data-reveal><a class="goal" href="https://github.com/sjanney/Anvil/issues/27"><h3>Model export</h3><p>Models export to Ollama and LM Studio, with a check that they still answer correctly.</p><span>Issue #27</span></a></li>
+<li data-reveal><a class="goal" href="https://github.com/sjanney/Anvil/issues/28"><h3>Shareable results</h3><p>A shared result can be rerun on another computer and its scores compared.</p><span>Issue #28</span></a></li>
+<li data-reveal><a class="goal" href="https://github.com/sjanney/Anvil/issues/29"><h3>Standard benchmarks</h3><p>Benchmarks show whether a fine-tune improved its task but lost general ability.</p><span>Issue #29</span></a></li>
+<li data-reveal><a class="goal" href="https://github.com/sjanney/Anvil/issues/30"><h3>Preference training</h3><p>Answers chosen in the Playground become training data for DPO.</p><span>Issue #30</span></a></li>
+<li data-reveal><a class="goal" href="https://github.com/sjanney/Anvil/issues/31"><h3>Unsloth and Axolotl</h3><p>One dataset can be trained with different engines and compared in one chart.</p><span>Issue #31</span></a></li>
+<li data-reveal><a class="goal" href="https://github.com/sjanney/Anvil/issues/32"><h3>Action inbox</h3><p>Approvals, failed runs and blocked work appear in one list.</p><span>Issue #32</span></a></li>
+<li data-reveal><a class="goal" href="https://github.com/sjanney/Anvil/issues/33"><h3>Learning mode</h3><p>Short lessons use real runs and take about ten minutes each on a Mac.</p><span>Issue #33</span></a></li>
+</ul>
+</section>
+<section class="phase" id="contribute" aria-labelledby="contribute-title">
+<i class="node" data-reveal aria-hidden="true"></i>
+<div class="phase-copy"><span class="status">Not scheduled</span><h2 class="heading-section" id="contribute-title">Open to contributors</h2><p>Work that needs hardware or accounts the project does not have yet.</p><a class="link" href="docs/contributing.html">Contributing guide</a></div>
+<ul class="goals">
+<li data-reveal><a class="goal" href="https://github.com/sjanney/Anvil/issues/41"><h3>Windows support</h3><p>Anvil installs on Windows, fine-tunes a small model, and stops and resumes a run.</p><span>Issue #41</span></a></li>
+<li data-reveal><a class="goal" href="https://github.com/sjanney/Anvil/issues/new/choose"><h3>NVIDIA validation</h3><p>A small fine-tune is tested on an NVIDIA GPU and the results are reported.</p><span>Report results</span></a></li>
+<li data-reveal><a class="goal" href="https://github.com/sjanney/Anvil/issues/6"><h3>Live Runpod test</h3><p>A run completes on a rented GPU and the machine shuts down. Baseten support follows.</p><span>Issue #6</span></a></li>
+</ul>
+</section>
+</div>
+<section class="closing container">
+<h2>Suggest a feature</h2>
+<a class="button button-primary" href="https://github.com/sjanney/Anvil/issues/new/choose">Open an issue</a>
+</section>
+</main>
+<footer class="site-footer">
+			<div class="container">
+				<div class="footer-columns">
+					<nav aria-labelledby="footer-features">
+						<h2 id="footer-features">What it does</h2>
+						<a href="docs/fine-tuning.html">Fine-tuning</a>
+						<a href="docs/experiments.html">Experiments</a>
+						<a href="docs/playground-and-evals.html">Playground and evals</a>
+						<a href="docs/compare-runs.html">Compare runs</a>
+						<a href="docs/agent-teams.html">Agent teams</a>
+					</nav>
+					<nav aria-labelledby="footer-learn">
+						<h2 id="footer-learn">Learn</h2>
+						<a href="docs/">Getting started</a>
+						<a href="docs/command-line.html">Command line</a>
+						<a href="docs/your-own-script.html">Your own script</a>
+						<a href="docs/questions.html">Questions</a>
+					</nav>
+					<nav aria-labelledby="footer-project">
+						<h2 id="footer-project">Project</h2>
+						<a href="download.html">Download</a>
+						<a href="roadmap.html" aria-current="page">Roadmap</a>
+						<a href="https://github.com/sjanney/Anvil">GitHub</a>
+						<a href="https://github.com/sjanney/Anvil/releases">Releases</a>
+						<a href="https://github.com/sjanney/Anvil/issues">Issues</a>
+						<a href="docs/contributing.html">Contributing</a>
+					</nav>
+					<nav aria-labelledby="footer-trust">
+						<h2 id="footer-trust">Fine print</h2>
+						<a href="docs/security.html">Security policy</a>
+						<a href="docs/license.html">MIT license</a>
+						<a href="https://github.com/paradevai/paradev">Built on Paradev</a>
+					</nav>
+					<nav aria-labelledby="footer-pictures"><h2 id="footer-pictures">Pictures</h2><a href="https://commons.wikimedia.org/wiki/File:Encyclopedie_volume_3-208.jpg">Forges, from Diderot's Encyclopédie</a></nav>
+				</div>
+			</div>
+		</footer>
+	</body>
+</html>

@@ -1,0 +1,159 @@
+<!doctype html>
+<html lang="en">
+	<head>
+		<meta charset="utf-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1" />
+		<title>Download Anvil</title>
+		<meta
+			name="description"
+			content="Get Anvil for Mac or Linux, see how to open it the first time, and find out what you need to train a model."
+		/>
+		<meta name="theme-color" content="#f5f2ec" />
+		<meta property="og:type" content="website" />
+		<meta property="og:title" content="Download Anvil" />
+		<meta
+			property="og:description"
+			content="Free for Mac and Linux. No account to make."
+		/>
+		<meta
+			property="og:image"
+			content="https://raw.githubusercontent.com/sjanney/Anvil/main/docs/anvil/assets/social-preview.png"
+		/>
+		<meta name="twitter:card" content="summary_large_image" />
+		<link rel="icon" href="assets/icon.svg" type="image/svg+xml" />
+		<link
+			rel="preload"
+			href="assets/fonts/inter.woff2"
+			as="font"
+			type="font/woff2"
+			crossorigin
+		/>
+		<link rel="stylesheet" href="styles.css" />
+	</head>
+	<body>
+<a class="skip-link" href="#main">Skip to content</a>
+
+		<header class="site-header">
+			<div class="container site-header-inner">
+				<a class="wordmark" href="./" aria-label="Anvil, home">
+					<svg viewBox="4 16 56 38" aria-hidden="true">
+						<path d="M4 16H60V28H41V44H50V54H14V44H23V28C12 28 5.5 24 4 16Z" />
+					</svg>
+					Anvil
+				</a>
+				<nav class="site-nav" aria-label="Main">
+					<a href="./#features">What it does</a>
+					<a href="roadmap.html">Roadmap</a>
+					<a href="docs/">Docs</a>
+				</nav>
+				<div class="header-actions">
+					<a class="button button-small button-outline" href="https://github.com/sjanney/Anvil">GitHub</a>
+					<a class="button button-small button-primary" href="download.html">Download</a>
+				</div>
+			</div>
+		</header>
+<main id="main">
+<section class="opening container" id="top">
+<div class="opening-copy">
+<h1>Download Anvil</h1>
+<div class="opening-side">
+<p>It's free, and there's no account to make. You bring your own coding agent.</p>
+</div>
+</div>
+<div class="platform-cards">
+<article class="platform-card" id="mac"><i class="platform-mark" style="--mark: url(assets/platforms/apple.svg)"></i><h2 class="heading-lead">Mac</h2>
+<p>For macOS 13 or later. To see which chip you have, open the Apple menu and choose About This Mac.</p>
+<div class="platform-actions"><a class="button button-primary" href="https://github.com/sjanney/Anvil/releases/latest/download/Anvil-arm64.dmg">Apple chip <svg class="icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2.5v8M4.5 7.5 8 11l3.5-3.5M3 13.5h10" /></svg></a><a class="button button-secondary" href="https://github.com/sjanney/Anvil/releases/latest/download/Anvil-x64.dmg">Intel chip <svg class="icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2.5v8M4.5 7.5 8 11l3.5-3.5M3 13.5h10" /></svg></a></div>
+</article>
+<article class="platform-card is-soon" id="windows"><i class="platform-mark" style="--mark: url(assets/platforms/windows.svg)"></i><h2 class="heading-lead">Windows</h2>
+<p>Coming soon. It doesn't work there yet, and I could use help from someone with a Windows PC.</p>
+<div class="platform-actions"><a class="button button-outline" href="https://github.com/sjanney/Anvil/issues/41">Follow it on GitHub</a></div>
+</article>
+<article class="platform-card" id="linux"><i class="platform-mark" style="--mark: url(assets/platforms/linux.svg)"></i><h2 class="heading-lead">Linux</h2>
+<p>For 64-bit Intel and AMD computers. This is the one to get if you have an NVIDIA GPU.</p>
+<div class="platform-actions"><a class="button button-primary" href="https://github.com/sjanney/Anvil/releases/latest/download/Anvil-x86_64.AppImage">AppImage <svg class="icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2.5v8M4.5 7.5 8 11l3.5-3.5M3 13.5h10" /></svg></a><a class="button button-secondary" href="https://github.com/sjanney/Anvil/releases/latest">.deb on GitHub</a></div>
+</article>
+</div>
+</section>
+<section class="band" id="first-open" aria-labelledby="first-open-title">
+<div class="container split">
+<div class="goal-copy"><h2 class="heading-section" id="first-open-title">Opening it the first time</h2><p>Your Mac will complain, because Apple hasn't notarized Anvil. You only have to do this once.</p></div>
+<ol class="steps">
+<li><b>Install it</b><p>Open the file you downloaded and drag Anvil into Applications.</p></li>
+<li><b>Open Anvil and click Done</b><p>macOS says it can't verify the app. That's the message you're expecting.</p></li>
+<li><b>Allow it</b><p>Open System Settings, go to Privacy &amp; Security, and choose Open Anyway next to the message about Anvil.</p></li>
+</ol>
+</div>
+<div class="container split">
+<div class="goal-copy"><h3 class="heading-lead">On Linux</h3></div>
+<div><p>Let the AppImage run as a program, then open it.</p><pre class="command">chmod +x Anvil-x86_64.AppImage
+./Anvil-x86_64.AppImage</pre></div>
+</div>
+</section>
+<section class="section container split" id="need" aria-labelledby="need-title">
+<div class="goal-copy"><h2 class="heading-section" id="need-title">What you'll need</h2><p>The first two are enough to train the starter model, which takes a few seconds.</p></div>
+<dl class="download-notes">
+<div><dt>Git and Python 3</dt><dd>Anvil shows you which Python it found, and you can point it at another one.</dd></div>
+<div><dt>A coding agent</dt><dd>Claude Code, Codex or one of the others. You sign in to it with your own account.</dd></div>
+<div><dt>The training packages, for fine-tuning</dt><dd>They take up to 5 GB. If one is missing, Anvil gives you the command before the run starts.<pre class="command"><span class="muted"># Mac with an Apple chip</span>
+python3 -m pip install mlx-lm datasets
+
+<span class="muted"># NVIDIA GPU, or no GPU</span>
+python3 -m pip install torch transformers peft datasets</pre></dd></div>
+<div><dt>A bigger GPU, for bigger models</dt><dd>Small fine-tunes are fine on an Apple chip. For anything much bigger you'll want an NVIDIA GPU on Linux. I don't have one, so that part has only been tested with readings recorded from other cards.</dd></div>
+</dl>
+</section>
+<section class="band" id="files" aria-labelledby="files-title">
+<div class="container split">
+<div class="goal-copy"><h2 class="heading-section" id="files-title">Good to know</h2></div>
+<dl class="download-notes">
+<div><dt>Your data stays on your disk</dt><dd>So do your runs and checkpoints. Your agent still sends what it reads to the company that makes it, and if you train on another machine, that machine gets a copy of the code and data.</dd></div>
+<div><dt>New versions</dt><dd>Anvil looks for them on GitHub, so you don't have to keep checking this page.</dd></div>
+<div><dt>Checking your download</dt><dd>Every release has <a class="link" href="https://github.com/sjanney/Anvil/releases/latest/download/SHA256SUMS">a list of checksums</a>, next to <a class="link" href="https://github.com/sjanney/Anvil/releases">all the files and older versions</a>.</dd></div>
+</dl>
+</div>
+</section>
+<section class="closing container">
+<h2>Installed it?</h2>
+<a class="button button-primary" href="docs/#train-a-first-model">Train your first model</a>
+</section>
+</main>
+<footer class="site-footer">
+			<div class="container">
+				<div class="footer-columns">
+					<nav aria-labelledby="footer-features">
+						<h2 id="footer-features">What it does</h2>
+						<a href="docs/fine-tuning.html">Fine-tuning</a>
+						<a href="docs/experiments.html">Experiments</a>
+						<a href="docs/playground-and-evals.html">Playground and evals</a>
+						<a href="docs/compare-runs.html">Compare runs</a>
+						<a href="docs/agent-teams.html">Agent teams</a>
+					</nav>
+					<nav aria-labelledby="footer-learn">
+						<h2 id="footer-learn">Learn</h2>
+						<a href="docs/">Getting started</a>
+						<a href="docs/command-line.html">Command line</a>
+						<a href="docs/your-own-script.html">Your own script</a>
+						<a href="docs/questions.html">Questions</a>
+					</nav>
+					<nav aria-labelledby="footer-project">
+						<h2 id="footer-project">Project</h2>
+						<a href="download.html">Download</a>
+						<a href="roadmap.html">Roadmap</a>
+						<a href="https://github.com/sjanney/Anvil">GitHub</a>
+						<a href="https://github.com/sjanney/Anvil/releases">Releases</a>
+						<a href="https://github.com/sjanney/Anvil/issues">Issues</a>
+						<a href="docs/contributing.html">Contributing</a>
+					</nav>
+					<nav aria-labelledby="footer-trust">
+						<h2 id="footer-trust">Fine print</h2>
+						<a href="docs/security.html">Security policy</a>
+						<a href="docs/license.html">MIT license</a>
+						<a href="https://github.com/paradevai/paradev">Built on Paradev</a>
+					</nav>
+					
+				</div>
+			</div>
+		</footer>
+	</body>
+</html>
