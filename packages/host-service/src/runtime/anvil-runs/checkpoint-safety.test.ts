@@ -126,8 +126,7 @@ test("shows the checkpoints of a run that was interrupted by a quit", async () =
 	checkpoint(join(host.repo, "out", "checkpoint-2"), 2);
 	await first.stop();
 	const runs = host.open();
-	await until(() => existsSync(join(host.root, "run", "checkpoints")));
-	await until(async () => (await names(runs, "run")).length);
+	await until(() => runs.find("run")?.logTail.includes("Saved 1 checkpoint"));
 	expect(await names(runs, "run")).toEqual(["out-checkpoint-2"]);
 	await runs.stop();
 });
