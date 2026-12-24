@@ -1,5 +1,6 @@
 import { createRequire } from "node:module";
 import { dirname, join } from "node:path";
+import { anvilToolServers } from "@superset/agent-setup/anvil-tools";
 import { presetForAcpHarness } from "@superset/chat/core";
 import type { HarnessFactory } from "@superset/chat-runtime";
 import type { HostDb } from "../db";
@@ -7,6 +8,9 @@ import { ACP_HARNESSES } from "./acpCatalogue";
 import { resolveAgentCli } from "./agentCli";
 import { buildChatAgentEnv } from "./agentEnv";
 import { agentLoginCommand } from "./agentLogin";
+
+/** ANVIL: the agents that were tried with Anvil's tools. */
+const TOOL_AGENTS = new Set(["claude", "codex"]);
 
 function resolveAdapterEntry(packageName: string): string {
 	const moduleRequire = createRequire(import.meta.url);
@@ -62,6 +66,8 @@ export async function resolveAcpLaunch(
 			[entry.executableEnv]: cli.command,
 		},
 		loginCommand,
+		// ANVIL
+		mcpServers: TOOL_AGENTS.has(entry.binary) ? anvilToolServers(env) : [],
 	};
 }
 export type AcpLaunch = Awaited<ReturnType<typeof resolveAcpLaunch>>;

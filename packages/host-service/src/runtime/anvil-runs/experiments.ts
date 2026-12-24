@@ -97,6 +97,22 @@ export class AnvilExperiments {
 			.all();
 	}
 
+	/** The experiment that an agent works on: the one that its workspace started. */
+	activeIn(workspaceId: string) {
+		const active = this.db
+			.select({ id: anvilExperiments.id })
+			.from(anvilExperiments)
+			.where(
+				and(
+					eq(anvilExperiments.workspaceId, workspaceId),
+					eq(anvilExperiments.status, "active"),
+				),
+			)
+			.limit(2)
+			.all();
+		return active.length === 1 ? active[0]?.id : undefined;
+	}
+
 	async get(id: string) {
 		const experiment = find(this.db, id);
 		const rows = this.db

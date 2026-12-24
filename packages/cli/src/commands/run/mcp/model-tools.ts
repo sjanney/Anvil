@@ -1,0 +1,220 @@
+import { randomUUID } from "node:crypto";
+import { readFile } from "node:fs/promises";
+import type { McpServer } from "@modelcontextprotocol/sdk/server/mcp.js";
+import { CLIError } from "@superset/cli-framework";
+import { z } from "zod";
+import { compareRuns, parseExamples, summarize } from "../brief";
+import { type localRunClient, runLinks } from "../local";
+import { resolveRunTarget } from "../target";
+import { structured } from "./structured";
+
+const reads = {
+	readOnlyHint: true,
+	destructiveHint: false,
+	openWorldHint: false,
+};
+const MAX_PATCH = 40_000;
+const modelChoice = {
+	model: z
+		.string()
+		.optional()
+		.describe(
+			"Hugging Face model ID that is already on this machine. Give this or checkpointRun.",
+		),
+	checkpointRun: z.uuid().optional().describe("Run ID that saved a checkpoint"),
+	checkpoint: z
+		.string()
+		.optional()
+		.describe("Checkpoint name of that run, from checkpoints_list"),
+};
+
+function chosenModel({
+	model,
+	checkpointRun,
+	checkpoint,
+}: {
+	model?: string;
+	checkpointRun?: string;
+	checkpoint?: string;
+}) {
+	if (Boolean(model) === Boolean(checkpointRun))
+		throw new CLIError("Give a model or a checkpointRun, not both");
+	return { model, checkpointRunId: checkpointRun, checkpoint };
+}
+
+/** Tools that judge models and data, beside the tools that train. */
+export function registerModelTools(
+	server: McpServer,
+	host: () => ReturnType<typeof localRunClient>,
+	shared: {
+		project: z.ZodOptional<z.ZodString>;
+		experiment: z.ZodType<string | undefined>;
+		requestId: z.ZodOptional<z.ZodUUID>;
+	},
+) {
+	server.registerTool(
+		"run_evaluate",
+		{
+			description:
+				"Score a model or a checkpoint on up to 1,000 examples with known answers, as a run on this machine. An answer counts if it is exactly the expected answer, or contains it. Score the base model and the trained checkpoint on the same examples, then use runs_compare and run_answers. The model must already be on this machine.",
+			inputSchema: {
+				...modelChoice,
+				name: z.string().trim().min(1).max(120).describe("Name of the run"),
+				examples: z
+					.array(z.object({ prompt: z.string(), expected: z.string() }))
+					.min(1)
+					.max(1000)
+					.optional()
+					.describe("The examples. Give these or examplesFile."),
+				examplesFile: z
+					.string()
+					.optional()
+					.describe(
+						"JSONL file with prompt and expected (or completion) on each line. A relative path starts at your current folder.",
+					),
+				scoring: z.enum(["exact", "contains"]).optional(),
+				project: shared.project,
+				experiment: shared.experiment,
+				requestId: shared.requestId,
+			},
+			annotations: { ...reads, readOnlyHint: false },
+		},
+		async ({
+			name,
+			examples,
+			examplesFile,
+			scoring,
+			project,
+			experiment,
+			requestId,
+			...choice
+		}) => {
+			if (Boolean(examples) === Boolean(examplesFile))
+				throw new CLIError("Give examples or examplesFile, not both");
+			const client = host();
+			const { projectId } = await resolveRunTarget(client, project);
+			const run = await client.anvilRuns.evaluate.mutate({
+				...chosenModel(choice),
+				id: requestId ?? randomUUID(),
+				projectId,
+				name,
+				scoring,
+				examples:
+					examples ?? parseExamples(await readFile(examplesFile ?? "", "utf8")),
+				...runLinks({ experiment }),
+			});
+			return structured({ run: run && summarize(run) });
+		},
+	);
+	server.registerTool(
+		"run_answers",
+		{
+			description:
+				"Read the answers of an evaluation run: each prompt, the expected answer, what the model said, and if it is correct.",
+			inputSchema: {
+				id: z.uuid().describe("Run ID"),
+				wrongOnly: z.boolean().default(false),
+				limit: z.number().int().min(1).max(200).default(20),
+			},
+			annotations: reads,
+		},
+		async ({ id, wrongOnly, limit }) => {
+			const all = await host().anvilRuns.answers.query({ id });
+			const answers = wrongOnly ? all.filter(({ correct }) => !correct) : all;
+			return structured({
+				answers: answers.slice(0, limit),
+				total: answers.length,
+			});
+		},
+	);
+	server.registerTool(
+		"model_ask",
+		{
+			description:
+				"Send one prompt to a model or a checkpoint on this machine and read its answer. Use it to find problems, not to prove quality. It does not work while a run trains on this machine.",
+			inputSchema: {
+				...modelChoice,
+				prompt: z.string().trim().min(1).max(4096),
+				maxTokens: z.number().int().min(1).max(1024).optional(),
+			},
+			annotations: reads,
+		},
+		async ({ prompt, maxTokens, ...choice }) =>
+			structured({
+				answer: await host().anvilRuns.playground.mutate({
+					...chosenModel(choice),
+					prompt,
+					maxTokens,
+				}),
+			}),
+	);
+	server.registerTool(
+		"dataset_preview",
+		{
+			description:
+				"Read the columns, the size and the first rows of a Hugging Face dataset. Its format is null when run_fine_tune cannot read the dataset as it is.",
+			inputSchema: { id: z.string().describe("Dataset ID") },
+			annotations: { ...reads, openWorldHint: true },
+		},
+		async ({ id }) =>
+			structured({
+				dataset: await host().anvilRuns.datasetPreview.query({ id }),
+			}),
+	);
+	server.registerTool(
+		"runs_compare",
+		{
+			description:
+				"Compare the metrics of 2 to 10 runs side by side. It also says if each run used the same code and data as the first one, or null if Anvil did not record that. One run for each setup proves nothing: repeat with other seeds.",
+			inputSchema: { ids: z.array(z.uuid()).min(2).max(10) },
+			annotations: reads,
+		},
+		async ({ ids }) => {
+			const client = host();
+			return structured(
+				compareRuns(
+					await Promise.all(
+						ids.map((id) => client.anvilRuns.get.query({ id })),
+					),
+				),
+			);
+		},
+	);
+	server.registerTool(
+		"run_code_diff",
+		{
+			description: "Show how the code changed from one run to another.",
+			inputSchema: {
+				from: z.uuid().describe("ID of the earlier run"),
+				id: z.uuid().describe("ID of the later run"),
+			},
+			annotations: reads,
+		},
+		async ({ id, from }) => {
+			const { patch } = await host().anvilRuns.codeDiff.query({ id, from });
+			return structured({
+				/** Null when the change is too large to show. */
+				patch: patch?.slice(0, MAX_PATCH) ?? null,
+				truncated: patch === null || patch.length > MAX_PATCH,
+			});
+		},
+	);
+	server.registerTool(
+		"projects_list",
+		{
+			description: "List the projects in Anvil on this machine.",
+			inputSchema: {},
+			annotations: reads,
+		},
+		async () => {
+			const projects = await host().project.list.query();
+			return structured({
+				projects: projects.map(({ id, name, repoPath }) => ({
+					id,
+					name,
+					repoPath,
+				})),
+			});
+		},
+	);
+}

@@ -13,6 +13,7 @@ import {
 	removeOwnedFileIfMarked,
 	writeFileIfChanged,
 } from "./agent-wrappers-common";
+import { claudeAnvilToolsBlock, codexAnvilToolsBlock } from "./anvil-tools";
 import { getArtifactGuardScriptPath } from "./artifact-guard-hook";
 import { getTemplatePath } from "./config";
 import { managedAgentBinaryPath } from "./managed-agent-binaries";
@@ -337,7 +338,7 @@ export function createClaudeWrapper(): void {
 			)}${buildClaudeRouterBlock(
 				supersetBinPath(),
 				SANDBOX_CREDENTIAL_PLACEHOLDER,
-			)}`,
+			)}${claudeAnvilToolsBlock()}`, // ANVIL
 			fallbackBinary: managedAgentBinaryPath("claude"),
 		},
 	);
@@ -384,6 +385,7 @@ export function buildCodexWrapperExecLine(
 	return template
 		.replaceAll("{{NOTIFY_PATH}}", notifyPath)
 		.replaceAll("{{SUPERSET_BIN}}", supersetBin)
+		.replaceAll("{{ANVIL_TOOLS}}", codexAnvilToolsBlock()) // ANVIL
 		.replaceAll("{{ROUTER_PLACEHOLDER}}", SANDBOX_CREDENTIAL_PLACEHOLDER);
 }
 

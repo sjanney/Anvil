@@ -5,7 +5,7 @@ description: Train or fine-tune a model in Anvil, from data checks and a smoke r
 
 # Train a model in Anvil
 
-Use the Anvil MCP tools when you have them. Otherwise use the CLI. Both control the same runs.
+Use the Anvil MCP tools when you have them. Anvil gives them to Claude and Codex when it starts them. Otherwise use the CLI. Both control the same runs.
 
 | Task | Tool | CLI |
 | --- | --- | --- |
@@ -13,9 +13,14 @@ Use the Anvil MCP tools when you have them. Otherwise use the CLI. Both control 
 | Fine-tune with LoRA | `run_fine_tune` | `anvil run fine-tune --model ID --dataset FILE` |
 | Start a run | `run_launch` | `anvil run launch -` with the spec on stdin |
 | Ask for approval first | `run_propose` | `anvil run propose -` |
+| Look at a dataset on the Hub | `dataset_preview` | |
+| Find runs | `run_list` | `anvil run list --status failed` |
 | Read a run | `run_get`, `run_logs` | `anvil run get ID`, `anvil run logs ID` |
+| Wait for a run | end your turn | `anvil run wait ID` |
 | Repeat a run | `run_again` | `anvil run again ID --seed 2` |
 | Continue from a checkpoint | `run_resume` | `anvil run resume ID` |
+| Compare runs | `runs_compare`, `run_code_diff` | `anvil run compare ID ID` |
+| Score a model | `run_evaluate`, `run_answers` | `anvil run evaluate --examples FILE` |
 | Save what you learned | `run_note` | `anvil run note ID --conclusion "..."` |
 
 For "make this better" or any other goal that needs several runs, use the `anvil-run-experiments` skill. To judge a trained model, use `anvil-evaluate-model`.
@@ -28,7 +33,7 @@ If the user only wants to see training work, run `anvil run starter`. It trains 
 
 Anvil has a LoRA recipe for language models. It uses MLX on Apple chips, and PEFT on NVIDIA GPUs or the CPU, and it measures the validation loss before and after training. It fits when the data is a JSONL, CSV or Parquet file, or a Hugging Face dataset, with a prompt and an answer, messages, or text in each row.
 
-Check the data first. Do a smoke run with 10 to 20 steps, then start the full run with `run_fine_tune`. It takes the model, dataset, steps, examples, rank, learning rate and seed. If Python packages are missing, the error gives the install command: ask the user before you run it. If the user wants to review the run first, show these values in the chat and wait for an answer. Write your own script only if the task needs another method.
+Check the data first. Do a smoke run with 10 to 20 steps, then start the full run with `run_fine_tune`. It takes the model, dataset, steps, examples, rank, learning rate and seed. If Python packages are missing, the error gives the install command: ask the user before you run it. If the user wants to review the run first, set `propose`. Set `maxMinutes` for a run that could take long. Write your own script only if the task needs another method.
 
 ## Custom training
 
@@ -40,6 +45,8 @@ Check the data first. Do a smoke run with 10 to 20 steps, then start the full ru
 6. **Write the script.** Follow [references/training-script.md](references/training-script.md) and copy [scripts/anvil_run.py](scripts/anvil_run.py) into the project. Pass each hyperparameter as an argument, so the spec records it.
 7. **Do a smoke run.** Use a few steps, a few rows, and `maxMinutes` of 5. Check that the loss falls, that `metrics.json` and a checkpoint exist, and that `run_resume` continues at the correct step. For a new model or loss, also check that it can overfit one batch.
 8. **Launch the full run.** Tell the user the data, model, device, steps, time limit, and expected files first. Mark each estimate as an estimate. Base the time on the speed of the smoke run.
+
+If a launch fails or times out and you do not know if it started, repeat it with the same `requestId`. Anvil then starts it only once.
 
 A launch starts without approval, so launch only what the user asked for. If the user asks to review it, propose it instead. Ask before you increase the time, move to other hardware, or download large files.
 
@@ -61,7 +68,7 @@ A launch starts without approval, so launch only what the user asked for. If the
 - `command` runs without a shell from the project folder. Pipes, `&&`, and `$VARS` do not work.
 - `gpuCount` takes any free GPUs. `gpuIds` takes specific ones, for example `[0]`. Use one of them, not both. Without them the run uses the CPU, also when the machine has an NVIDIA GPU. A script can always use the GPU of a Mac, so leave both out there.
 - `limits.minFreeDiskGiB` lets a small run start with less free disk than the host's limit, which is 10 GiB. Set it to what the run writes, with some room.
-- List each local data file in `data`. Anvil then reports if the data changed between two runs.
+- List each local data file in `data`. Anvil then reports if the data changed between two runs. It refuses a run whose data does not exist. Git-ignored files are not in a new workspace: the error gives the full path in the main project folder.
 - Anvil hides nothing in a spec. Never put a token or password in it, in the log, or in a message.
 - Set `stopOnDivergence` to `false` in `limits` only if a rising loss is normal, for example in reinforcement learning.
 
@@ -69,7 +76,7 @@ Anvil runs one CPU job at a time. GPU jobs run side by side when their GPUs are 
 
 ## While it runs
 
-When a run ends, Anvil sends a message to your session if it knows which session launched the run. This includes runs that are canceled or interrupted, and proposals that the user declines. Do not start a canceled run or a declined proposal again unless the user asks. Finish your turn and tell the user what is running. Do not poll in a loop. If no message arrives, read the run when the user returns.
+When a run ends, Anvil sends a message to your session if `willNotify` was true in the answer to the launch. If it was false, `notifyReason` says why: use `anvil run wait ID` in the background. This includes runs that are canceled or interrupted, and proposals that the user declines or changes. Do not start a canceled run or a declined proposal again unless the user asks. Finish your turn and tell the user what is running. Do not poll in a loop. If no message arrives, read the run when the user returns.
 
 ## When it stops
 
