@@ -22,14 +22,21 @@ export function datasetFormat(
 	row: Readonly<Record<string, unknown>>,
 ): DatasetFormat | null {
 	const isText = (name: string) => typeof row[name] === "string";
-	if (
-		CHAT_COLUMNS.some((name) => {
-			const turns = row[name];
-			return Array.isArray(turns) && turns.length > 0;
-		})
-	)
-		return "chat";
-	if (QUESTION_COLUMNS.some(isText) && ANSWER_COLUMNS.some(isText))
-		return "pairs";
-	return typeof row.text === "string" && row.text.trim() ? "text" : null;
+	const isFull = (name: string) =>
+		isText(name) && (row[name] as string).trim().length > 0;
+	const chat = CHAT_COLUMNS.map((name) => row[name]).find(
+		(turns) => Array.isArray(turns) && turns.length > 0,
+	);
+	// The recipe learns the assistant turns, so a chat needs one.
+	if (chat) return (chat as unknown[]).some(isAnswerTurn) ? "chat" : null;
+	const question = QUESTION_COLUMNS.find(isText);
+	const answer = ANSWER_COLUMNS.find(isText);
+	if (question && answer)
+		return isFull(question) && isFull(answer) ? "pairs" : null;
+	return isFull("text") ? "text" : null;
+}
+
+function isAnswerTurn(turn: unknown) {
+	const { role, from } = (turn ?? {}) as { role?: unknown; from?: unknown };
+	return ["assistant", "gpt"].includes(String(role ?? from));
 }

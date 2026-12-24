@@ -32,8 +32,26 @@ Each row of the data needs one of these:
 | A conversation | `messages` or `conversations` |
 | Plain text | `text` |
 
-Anvil keeps 10% of the rows, from 2 to 100, to measure the validation loss before
-and after training. The split is the same for each seed.
+A conversation teaches each assistant turn. User turns at the end are dropped.
+
+Anvil keeps about 10% of the rows, from 2 to 100 different rows, to measure the
+validation loss before and after training. The content of a row decides its
+side, so the seed and the number of examples do not change these rows. The
+number of examples limits the training rows only, and the seed decides which
+rows those are. For a dataset on Hugging Face, Anvil reads the first 10,000 rows,
+or 1.25 times the number of examples if that is more. The held-out rows come from
+the first 10,000.
+
+A broken or empty row is left out, and so is a row with no answer within 512
+tokens. The page of the run shows how many rows were used, held out and left
+out. Training stops with an error if a loss is not a number.
+
+The recipe records the version of the model and the dataset on Hugging Face. A
+repeat or a resumed run uses the same versions.
+
+Each checkpoint keeps the optimizer, the step and the history. `resume` goes on
+to the number of steps of the first run. A checkpoint from an older Anvil keeps
+only the weights, so its step count starts again.
 
 The recipe uses MLX on Apple chips, and PEFT on NVIDIA GPUs or the processor.
 Install the packages in the Python that Anvil uses:
@@ -224,8 +242,9 @@ files, as a commit under `refs/anvil/runs/<run id>` in the local repository. It
 does not change your branch, index, or files. A normal `git push` does not send
 these refs. Ignored files and `.env` files that Git does not track stay out.
 Anvil saves no snapshot if the changed files are more than 100 MB. When the run
-starts, Anvil also records the Python packages and a fingerprint of each path in
-`data`.
+starts, Anvil also records a fingerprint of each path in `data`, and the Python
+packages for `python`, `torchrun`, `accelerate`, `uv` and shell scripts. For a
+shell script, these are the packages of `python3` on the PATH.
 
 `anvil run again <id>` repeats a run and reports what changed. `--seed 2` uses
 another seed, and `--exact` uses the saved code. `anvil run resume <id>`

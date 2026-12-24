@@ -20,11 +20,13 @@ import { quote, type Shell, UnreachableError } from "./shell";
 const LOG = "output.log";
 const METRICS = "out/metrics.jsonl";
 const ANSWERS = "out/answers.jsonl";
+const DATA_REPORT = "out/data_report.json";
 const CHUNK_BYTES = 1024 * 1024;
 const MAX_MIRRORED: Record<string, number> = {
 	[LOG]: 100 * 1024 ** 2,
 	[METRICS]: 200 * 1024 ** 2,
 	[ANSWERS]: 8 * 1024 ** 2,
+	[DATA_REPORT]: 64 * 1024,
 };
 const MAX_POLL_FAILURES = 5;
 const MAX_STOP_TRIES = 3;

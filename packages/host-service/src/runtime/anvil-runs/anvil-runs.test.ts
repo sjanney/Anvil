@@ -453,6 +453,28 @@ test("the list marks the runs whose saved code can be compared", async () => {
 	}
 });
 
+test("a resumed run keeps the model and data versions", async () => {
+	using host = setup();
+	const runs = host.open();
+	const id = crypto.randomUUID();
+	runs.enqueue("project", spec("run"), id);
+	mkdirSync(join(host.root, id, "checkpoints", "step-2"), { recursive: true });
+	const versions = {
+		model: { id: "org/model", revision: "abc" },
+		dataset: { id: "org/data", revision: "def" },
+	};
+	writeFileSync(
+		join(host.root, id, "data_report.json"),
+		JSON.stringify({ used: 4, held_out: 2, skipped: {}, ...versions }),
+	);
+	host.children[0]?.emit("close", 1);
+	await runs.resume(id);
+	expect(JSON.parse(host.starts[1]?.env?.ANVIL_PINNED_REVISIONS ?? "")).toEqual(
+		versions,
+	);
+	expect((await runs.progress(id)).dataReport?.held_out).toBe(2);
+});
+
 test("an exact rerun uses the saved code, and a normal rerun reports the change", async () => {
 	const repo = mkdtempSync(join(tmpdir(), "anvil-repo-"));
 	try {
@@ -487,6 +509,13 @@ test("an exact rerun uses the saved code, and a normal rerun reports the change"
 		const source = host.starts[2]?.cwd ?? "";
 		expect(readFileSync(join(source, "train.py"), "utf8")).toBe("old\n");
 		expect(host.starts[2]?.env?.ANVIL_PROJECT_DIR).toBe(repo);
+		// The record names the data of the saved copy, which the script reads.
+		const exactId = exact.run?.id ?? "";
+		await until(() => runs.find(exactId)?.provenance?.data !== undefined);
+		expect(runs.find(exactId)?.provenance?.data).toEqual(
+			runs.find(first.id)?.provenance?.data,
+		);
+		expect(exact.differences.data).toEqual([]);
 		await runs.stop();
 	} finally {
 		rmSync(repo, { recursive: true, force: true });
