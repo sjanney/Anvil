@@ -17,14 +17,12 @@ import { useNavigate } from "@tanstack/react-router";
 import { FiUsers } from "react-icons/fi";
 import {
 	HiCheck,
-	HiOutlineArrowRightOnRectangle,
 	HiOutlineArrowsRightLeft,
 	HiOutlineCog6Tooth,
 	HiOutlinePlus,
 	HiOutlineWindow,
 } from "react-icons/hi2";
 import { useCurrentPlan } from "renderer/hooks/useCurrentPlan";
-import { useSignOut } from "renderer/hooks/useSignOut";
 import { useHotkeyDisplay } from "renderer/hotkeys";
 import { authClient } from "renderer/lib/auth-client";
 import { cloudTrpc } from "renderer/lib/cloud-trpc";
@@ -47,7 +45,6 @@ export function OrganizationDropdown({
 	const { data: session } = authClient.useSession();
 	const settingsShortcut = useHotkeyDisplay("OPEN_SETTINGS").text;
 	const collections = useCollections();
-	const signOut = useSignOut();
 	const navigate = useNavigate();
 	const openNewWindow = electronTrpc.window.openNew.useMutation({
 		onError: (error) =>
@@ -70,10 +67,6 @@ export function OrganizationDropdown({
 	);
 
 	const userEmail = session?.user?.email;
-
-	async function handleSignOut(): Promise<void> {
-		await signOut();
-	}
 
 	const userName = session?.user?.name;
 	const displayName =
@@ -196,16 +189,6 @@ export function OrganizationDropdown({
 				</DropdownMenuItem>
 
 				<HelpSubMenu />
-
-				<DropdownMenuSeparator />
-
-				{/* Account */}
-				<DropdownMenuItem onSelect={handleSignOut} className="gap-2">
-					<HiOutlineArrowRightOnRectangle className="h-4 w-4" />
-					<span>
-						<Trans>Log out</Trans>
-					</span>
-				</DropdownMenuItem>
 			</DropdownMenuContent>
 		</DropdownMenu>
 	);
