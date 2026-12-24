@@ -23,20 +23,7 @@ jobs:
         with:
           bun-version-file: .bun-version
       - run: bun install --frozen --ignore-scripts
-      - name: Package versions
-        run: bunx sherif
-      - name: Lint
-        run: bun run lint
-      - name: Translations
-        run: bun run check:i18n && git diff --exit-code --stat HEAD -- packages/i18n/locales
-      - name: Plugins
-        run: bun run check:plugins
-      - name: CLI and MCP parity
-        run: bun run check:tool-parity
-      - name: No large files
-        run: |
-          large=$(git ls-tree -r -l HEAD | awk '$4 > 15000000 { print $4, $5 }')
-          if [ -n "$large" ]; then echo "::error::Files over 15 MB: $large"; exit 1; fi
+      - run: bun run check static
 
   typecheck:
     name: Typecheck
@@ -48,7 +35,7 @@ jobs:
         with:
           bun-version-file: .bun-version
       - run: bun install --frozen --ignore-scripts
-      - run: bun run typecheck
+      - run: bun run check typecheck
 
   test:
     name: Test
@@ -60,12 +47,7 @@ jobs:
         with:
           bun-version-file: .bun-version
       - run: bun install --frozen --ignore-scripts
-      # The packages that Anvil runs. Paradev's sites, mobile app and cloud sandbox stay out.
-      - name: Test
-        run: >-
-          bun x turbo test --continue --concurrency=2 --log-order=grouped
-          --filter=!@superset/marketing --filter=!@superset/docs --filter=!@superset/web
-          --filter=!@superset/mobile --filter=!@superset/sandbox
+      - run: bun run check test
 
   stories:
     name: Stories
@@ -83,4 +65,4 @@ jobs:
       - name: Install Chromium
         working-directory: apps/storybook
         run: bun x playwright install --with-deps chromium
-      - run: bun run test:stories
+      - run: bun run check stories
