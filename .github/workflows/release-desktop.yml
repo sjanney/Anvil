@@ -172,7 +172,12 @@ jobs:
           fi
 
           # Write to file to preserve formatting
-          echo "$NOTES" > release_notes.md
+          # ANVIL: the app isn't notarized, so say how to open it
+          printf '%s\n\n' \
+            '## First launch on a Mac' \
+            'macOS says that Apple could not verify Anvil, because Anvil is not notarized by Apple. Click **Done**, open **System Settings → Privacy & Security**, and choose **Open Anyway** next to the message about Anvil. You only do this once.' \
+            > release_notes.md
+          echo "$NOTES" >> release_notes.md
           echo "Release notes generated"
 
       - name: Create Release
