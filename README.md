@@ -21,7 +21,16 @@ You can use your own training script too. Anvil runs any command and can read th
 
 ## Get started
 
-For now you have to run Anvil from source. An installer is [on the way](https://github.com/sjanney/Anvil/issues/8).
+### Download the app
+
+Get the installer from the [latest release](https://github.com/sjanney/Anvil/releases/latest). Training also needs [Git](https://git-scm.com/) and Python 3.
+
+- **Mac:** open `Anvil-arm64.dmg` (Apple chips) or `Anvil-x64.dmg` (Intel) and drag Anvil into **Applications**.
+- **Linux:** use `Anvil-x86_64.AppImage` or the `.deb` package.
+
+The first time you open Anvil on a Mac, macOS says that Apple could not verify it, because Anvil isn't notarized by Apple. Click **Done**, open **System Settings → Privacy & Security**, and choose **Open Anyway** next to the message about Anvil. You only do this once.
+
+### Run from source
 
 **1. Install the tools.** You need [Bun](https://bun.sh/) 1.4.3 or later, [Git](https://git-scm.com/), Python 3, and a C++ compiler (on a Mac: `xcode-select --install`).
 
