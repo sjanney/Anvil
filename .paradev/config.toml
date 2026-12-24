@@ -3,20 +3,22 @@
 # config.json stays until every sandbox runs a host-service that reads this file.
 
 [setup]
-run = ["./.paradev/setup.sh"]
+# ANVIL: Paradev's setup.sh makes a Neon branch and a .env.
+run = ["./.paradev/setup.anvil.sh"]
 
 [setup.cloud]
 run = ["./.paradev/setup.cloud.sh"]
 
 [terminals.dev]
-run = "bun dev"
+# ANVIL: a separate copy, so that it never shares data with an installed Anvil.
+run = "bun run verify:anvil start"
 default = true
 
 [terminals.dev.cloud]
 run = "./.paradev/dev-stack.cloud.sh"
 
 [archive]
-run = ["./.paradev/teardown.sh"]
+run = ["bun run verify:anvil stop"]
 
 [archive.cloud]
 run = ["./.paradev/archive.cloud.sh"]

@@ -35,12 +35,11 @@ The [codebase map](docs/anvil/CODEBASE_MAP.md) and [`AGENTS.md`](./AGENTS.md) de
 1. [Fork the repo](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/working-with-forks/fork-a-repo) and branch from `main`.
 2. Make your change, then check it locally:
    ```bash
-   bun run lint      # Fails on warnings too. Run `bun run lint:fix` first.
-   bun run typecheck
-   bun run test
-   bun run check:i18n  # Only if you touched user-facing strings; commit the catalogs it regenerates.
+   bun run lint:fix          # Format and lint.
+   bun run check --changed   # While you work: types and tests only for changed packages.
+   bun run check             # Before the PR: everything that CI runs.
    ```
-   [Anvil CI](.github/workflows/anvil-ci.yml) runs the same checks, and the Storybook tests, on each pull request.
+   If you changed user-facing text, commit the catalogs that the check regenerates. [Anvil CI](.github/workflows/anvil-ci.yml) runs the same [script](scripts/check.ts) on each pull request.
 3. [Open a PR from your fork](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/proposing-changes-to-your-work-with-pull-requests/creating-a-pull-request-from-a-fork) and fill in the template. Check **"Allow edits from maintainers"** so we can touch up your branch.
 
 You keep the copyright in your work. By opening a pull request, you agree to license it under the [MIT License](LICENSE.md).
@@ -54,13 +53,13 @@ You keep the copyright in your work. By opening a pull request, you agree to lic
 
 ### Capturing screenshots via CDP
 
-The dev desktop app exposes the Chrome DevTools Protocol, so you (or your coding agent) can drive the real app and capture screenshots:
+`bun run verify:anvil` starts a separate copy of the app, drives the real window, and saves the pictures in `plans/local/verify-anvil/`:
 
-1. Start the app with a debugging port: `RENDERER_REMOTE_DEBUG_PORT=9222 bun run dev:anvil`.
-2. Confirm that you reached *this* app: fetch `http://127.0.0.1:<port>/json/list` and check the URL of the page target.
-3. Go to the state you changed with real clicks and input, then capture with `Page.captureScreenshot`.
+1. `bun run verify:anvil start` opens the copy with sample runs.
+2. `bun run verify:anvil flow compare-runs` runs a saved flow. Give it your own JSON file for another part of the app.
+3. `bun run verify:anvil stop` deletes the copy.
 
-For the full workflow, see [`.agents/skills/cdp-verification/SKILL.md`](./.agents/skills/cdp-verification/SKILL.md). Turn on **Demo mode** in **Settings → General** to fill the training pages with sample data, and check that no email address or home folder shows in the picture.
+The [`verify-anvil`](./.agents/skills/verify-anvil/SKILL.md) and [`cdp-verification`](./.agents/skills/cdp-verification/SKILL.md) skills describe the flows and their steps. Check that no email address or home folder shows in the picture.
 
 ## Style
 

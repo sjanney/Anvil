@@ -86,6 +86,6 @@ runs it against Docker Postgres (`.paradev/setup.local.sh`).
 - Agent terminals set `ELECTRON_RUN_AS_NODE=1`. `bun run dev:anvil` clears it. For
   Paradev's full stack, start with `env -u ELECTRON_RUN_AS_NODE bun run dev`.
 - Tests that run inside a Paradev or Anvil terminal inherit `SUPERSET_*` and
-  `PARADEV_*` variables, and a few fail for that reason only. Unset them first.
-- A second copy of the app changes the Cursor and Gemini hooks in your home folder to
-  its own. Start the copy with another `HOME`, or restart your main app after it.
+  `PARADEV_*` variables, and a few fail for that reason only. `bun run check` removes them.
+- `bun run verify:anvil start` runs a second copy with its own home folder. A copy that
+  shares yours changes the Cursor and Gemini hooks there to its own.

@@ -1,41 +1,17 @@
 ---
-description: Run lint:fix, typecheck, test, check:i18n, and sherif to validate the project before pushing
-allowed-tools: Bash
+description: Run the checks of a pull request on this machine and fix what fails
+allowed-tools: Bash, Read, Edit, Write
 ---
 
-Run all CI checks locally to validate the project.
+1. Run `bun run lint:fix`, which rewrites files that the other checks read.
+2. Run `bun run check`. CI runs the same file, `scripts/check.ts`. Use `bun run check --changed`
+   while you work, and a group name (`static`, `typecheck`, `test`, `stories`) to repeat one part.
+3. Fix each failure and repeat that group. The full output is in `plans/local/check/`.
 
-## Checks
+A lint warning fails the check too. If `translations` lists missing messages, write them into each
+`packages/i18n/locales/<locale>/messages.po` that it names, and commit the catalogs.
 
-Run the two fixers first, since they rewrite files the other checks read:
-
-1. `bun run lint:fix` — Biome formatting + linting (auto-fixes)
-2. `bunx sherif --fix` — Monorepo dependency linting (auto-fixes)
-
-Then run these three **in parallel** and report all results:
-
-3. `bun run typecheck` — TypeScript type checking across all packages
-4. `bun run test` — Every package's suite through turbo, as CI runs it
-5. `bun run check:i18n` — Regenerates the translation catalogs and fails on missing or stale translations
-
-## Output
-
-After all commands complete, print a summary table:
-
-| Check | Status |
-|-------|--------|
-| lint:fix | pass/fail |
-| typecheck | pass/fail |
-| test | pass/fail |
-| check:i18n | pass/fail |
-| sherif | pass/fail |
-
-If any check fails, show the relevant error output.
-
-## Fix Warnings
-
-After the initial run, if any check produced **warnings** (not just errors), fix them manually since warnings still fail CI. Re-run the failing check(s) to confirm they pass cleanly with zero warnings.
-
-If `check:i18n` lists missing translations, write them into every `packages/i18n/locales/<locale>/messages.po` it names and re-run. Commit the catalogs it regenerated; CI fails if they differ from what was committed.
+Report each check with its result. If one fails and your change did not cause it, show that it
+also fails on `main`. Do not say so from memory.
 
 $ARGUMENTS
