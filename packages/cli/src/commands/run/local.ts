@@ -18,9 +18,20 @@ export const runOptions = {
 
 /** Options for a command that starts a run. */
 export const runLinkOptions = {
-	experiment: string().desc("Experiment ID that this run belongs to"),
+	experiment: string().desc(
+		"Experiment ID that this run belongs to, or 'none' for a smoke run",
+	),
 	hypothesis: string().desc("What you expect this run to show"),
 };
+
+/** What to print after a start: the host says if the agent hears about the end. */
+export function startedMessage(
+	run: { id: string; status: string; notifyReason?: string } | undefined,
+) {
+	return run
+		? [`${run.id} (${run.status})`, run.notifyReason].filter(Boolean).join("\n")
+		: undefined;
+}
 
 /** The host wakes the agent in this terminal when the run ends. */
 export function runLinks(options: {

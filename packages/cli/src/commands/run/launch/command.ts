@@ -10,6 +10,7 @@ import {
 	runLinks,
 	runOptions,
 	runOverSsh,
+	startedMessage,
 	toFlags,
 } from "../local";
 import { resolveRunTarget } from "../target";
@@ -69,6 +70,6 @@ export default command({
 			place: machinePlace(options.machine),
 			...runLinks(options),
 		});
-		return { data, message: data ? `${data.id} (${data.status})` : undefined };
+		return { data, message: startedMessage(data) };
 	},
 });

@@ -1,0 +1,50 @@
+import { randomUUID } from "node:crypto";
+import { readFile } from "node:fs/promises";
+import { boolean, string } from "@superset/cli-framework";
+import { command } from "../../../lib/command";
+import { parseExamples } from "../brief";
+import {
+	localRunClient,
+	runLinkOptions,
+	runLinks,
+	runOptions,
+	startedMessage,
+} from "../local";
+import { resolveRunTarget } from "../target";
+
+export default command({
+	description: "Score a model or a checkpoint on examples with known answers",
+	options: {
+		dataDir: runOptions.dataDir,
+		...runLinkOptions,
+		examples: string()
+			.required()
+			.desc("JSONL file with prompt and expected on each line"),
+		name: string().required().desc("Name for the run"),
+		model: string().desc("Hugging Face model ID that is on this machine"),
+		checkpointRun: string().desc("Run ID that saved a checkpoint"),
+		checkpoint: string().desc("Checkpoint name of that run"),
+		contains: boolean().desc(
+			"Count an answer that contains the expected answer",
+		),
+		project: string().desc("Project name, path, or ID on this host"),
+	},
+	skipMiddleware: true,
+	sandbox: false,
+	run: async ({ options }) => {
+		const client = localRunClient(options.dataDir);
+		const { projectId } = await resolveRunTarget(client, options.project);
+		const data = await client.anvilRuns.evaluate.mutate({
+			id: randomUUID(),
+			projectId,
+			name: options.name,
+			model: options.model,
+			checkpointRunId: options.checkpointRun,
+			checkpoint: options.checkpoint,
+			scoring: options.contains ? "contains" : "exact",
+			examples: parseExamples(await readFile(options.examples, "utf8")),
+			...runLinks(options),
+		});
+		return { data, message: startedMessage(data) };
+	},
+});

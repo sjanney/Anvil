@@ -22,7 +22,7 @@ Take these from the request when you can. Ask one short question if the metric o
 
 ## 2. Measure the baseline
 
-Launch the current setup two times with two seeds, before you change anything. Then call `experiment_baseline` with one of these runs, before you see other results. Without it, the first setup that finishes becomes the baseline. Do smoke runs without the experiment ID. The gap between the two seeds is the noise. An idea that wins by less than the noise has not won.
+Launch the current setup two times with two seeds, before you change anything. Then call `experiment_baseline` with one of these runs, before you see other results. Without it, the first setup that finishes becomes the baseline. A run that you start joins the active experiment of your workspace, also without its ID. Pass `none` as the experiment for a smoke run, so that it does not use the budget. The gap between the two seeds is the noise. An idea that wins by less than the noise has not won.
 
 Reserve budget now: two runs for the baseline and one or two at the end to confirm the winner.
 
