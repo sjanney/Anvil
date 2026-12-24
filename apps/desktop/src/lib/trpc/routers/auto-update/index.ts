@@ -43,9 +43,7 @@ export const createAutoUpdateRouter = () => {
 			checkForUpdatesInteractive();
 		}),
 
-		install: publicProcedure.mutation(() => {
-			installUpdate();
-		}),
+		install: publicProcedure.mutation(() => installUpdate()), // ANVIL
 
 		dismiss: publicProcedure.mutation(() => {
 			dismissUpdate();

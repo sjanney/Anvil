@@ -43,13 +43,13 @@ describe("startAnvilBackend", () => {
 
 	test("passes on why the backend did not start", async () => {
 		const report = JSON.stringify({ type: "failed", reason: "port-busy" });
-		expect(
+		await expect(
 			start("busy", `require("fs").writeSync(3, '${report}\\n')`),
 		).rejects.toMatchObject({ reason: "port-busy" });
 	});
 
 	test("fails when the backend exits without a report", async () => {
-		expect(start("silent", "process.exit(2)")).rejects.toMatchObject({
+		await expect(start("silent", "process.exit(2)")).rejects.toMatchObject({
 			reason: "error",
 		});
 	});
@@ -59,5 +59,39 @@ describe("startAnvilBackend", () => {
 		const launches = () => readFileSync(logFile, "utf8").split("up").length - 1;
 		while (launches() < 2) await Bun.sleep(5);
 		expect(launches()).toBeGreaterThanOrEqual(2);
+	});
+
+	test("asks once it gave up, and starts again when wanted", async () => {
+		const logFile = join(dir, "gave-up.log");
+		const launches = () => readFileSync(logFile, "utf8").split("up").length - 1;
+		const secondAsk = Promise.withResolvers<number>();
+		let asked = 0;
+		const backend = await startAnvilBackend({
+			binary: process.execPath,
+			args: ["-e", `console.log("up"); ${ready}`],
+			dataDir: dir,
+			port: 1,
+			logFile,
+			restartDelayMs: 0,
+			onGaveUp: async (reason) => {
+				expect(reason).toBe("error");
+				asked += 1;
+				if (asked === 1) return true;
+				secondAsk.resolve(launches());
+				return false;
+			},
+		});
+		started.push(backend);
+		expect(await secondAsk.promise).toBe(11);
+	});
+
+	test("stop waits until the backend is gone", async () => {
+		const { backend, logFile } = await start(
+			"stop",
+			`process.on("SIGTERM", () => { console.log("closed"); process.exit(0); });
+			process.stdin.resume(); ${ready}`,
+		);
+		await backend.stop();
+		expect(readFileSync(logFile, "utf8")).toContain("closed");
 	});
 });

@@ -45,7 +45,12 @@ export function useUpdateControl(): UpdateControl {
 	const [isConfirming, setIsConfirming] = useState(false);
 	const [confirmationDone, setConfirmationDone] = useState(false);
 	const [isLeaving, setIsLeaving] = useState(false);
-	const installMutation = electronTrpc.autoUpdate.install.useMutation();
+	const installMutation = electronTrpc.autoUpdate.install.useMutation({
+		// ANVIL: the user can keep training, and then nothing installs.
+		onSuccess: (isStarted) => {
+			if (!isStarted) setIsInstalling(false);
+		},
+	});
 	const checkMutation = electronTrpc.autoUpdate.check.useMutation();
 
 	const status = event?.status;
