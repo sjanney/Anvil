@@ -9,6 +9,7 @@ import { defineConfig } from "electron-vite";
 import injectProcessEnvPlugin from "rollup-plugin-inject-process-env";
 import { resources, version } from "./package.json";
 import { mainExternalizedDependencies } from "./runtime-dependencies";
+import { ANVIL_BACKEND_URL } from "./src/shared/anvil-backend";
 import {
 	copyResourcesPlugin,
 	defineEnv,
@@ -24,6 +25,28 @@ if (!anvilLocal) {
 		override: true,
 		quiet: true,
 	});
+}
+
+// ANVIL: a built app talks only to the backend that it ships with.
+if (process.argv.includes("build")) {
+	for (const name of [
+		"NEXT_PUBLIC_API_URL",
+		"NEXT_PUBLIC_WEB_URL",
+		"NEXT_PUBLIC_STREAMS_URL",
+		"STREAMS_URL",
+		"RELAY_URL",
+		"REALTIME_URL",
+	]) {
+		process.env[name] = ANVIL_BACKEND_URL;
+	}
+	for (const name of [
+		"NEXT_PUBLIC_POSTHOG_KEY",
+		"SENTRY_DSN_DESKTOP",
+		"SENTRY_DSN_HOST_SERVICE",
+		"SENTRY_AUTH_TOKEN",
+	]) {
+		process.env[name] = "";
+	}
 }
 
 const DEV_SERVER_PORT = Number(process.env.DESKTOP_VITE_PORT);

@@ -1,4 +1,5 @@
 export {
+	type AnvilPgliteAssets,
 	anvilPgliteDir,
 	getAnvilPglite,
 	migrateAnvilPglite,

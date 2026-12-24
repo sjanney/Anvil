@@ -5,16 +5,27 @@ import {
 } from "lib/trpc/routers/auth/utils/auth-functions";
 import { z } from "zod";
 
-const sessionSchema = z.object({
+export const anvilLocalSessionSchema = z.object({
 	token: z.string().min(1),
 	expiresAt: z.iso.datetime(),
 	organizationId: z.uuid(),
 });
 
-export async function installAnvilLocalSession(file: string): Promise<void> {
-	const { token, expiresAt, organizationId } = sessionSchema.parse(
-		JSON.parse(await readFile(file, "utf8")),
+export type AnvilLocalSession = z.infer<typeof anvilLocalSessionSchema>;
+
+export async function installAnvilLocalSessionFile(
+	file: string,
+): Promise<void> {
+	await installAnvilLocalSession(
+		anvilLocalSessionSchema.parse(JSON.parse(await readFile(file, "utf8"))),
 	);
+}
+
+export async function installAnvilLocalSession({
+	token,
+	expiresAt,
+	organizationId,
+}: AnvilLocalSession): Promise<void> {
 	await saveToken({ token, expiresAt });
 	await saveOrganizationIds({
 		token,
