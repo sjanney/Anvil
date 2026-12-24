@@ -101,8 +101,17 @@ test("resume continues from the highest step, not from the last copy", async () 
 	using host = setup();
 	const runs = host.open();
 	runs.enqueue("project", spec("trainer"), "run");
-	for (const step of [500, 1000, 1500])
-		checkpoint(join(host.repo, "out", `checkpoint-${step}`), step);
+	// Copies made in name order: the one of step 500 has the newest time.
+	for (const [time, step] of [1000, 1500, 500].entries()) {
+		const folder = join(
+			host.root,
+			"run",
+			"checkpoints",
+			`out-checkpoint-${step}`,
+		);
+		checkpoint(folder, step);
+		utimesSync(folder, time + 1, time + 1);
+	}
 	host.children[0]?.emit("close", 1);
 	await until(() => runs.find("run")?.status === "failed");
 	const resumed = await runs.resume("run");
