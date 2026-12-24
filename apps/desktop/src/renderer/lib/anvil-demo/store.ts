@@ -1,6 +1,7 @@
 import {
 	DEFAULT_TRAINING_LIMITS,
 	type Machine,
+	type ProviderId,
 	type SpendingLimits,
 	type TrainingLimits,
 } from "@anvil/core";
@@ -27,7 +28,7 @@ export interface DemoData {
 	python: string | null;
 	limits: TrainingLimits;
 	machines: Machine[];
-	runpodConnected: boolean;
+	connected: ProviderId[];
 	spendingLimits: SpendingLimits;
 	proposals: ReturnType<typeof makeDemoProposal>[];
 }
@@ -55,7 +56,7 @@ export const useAnvilDemoStore = create<{
 				python: "/usr/bin/python3",
 				limits: DEFAULT_TRAINING_LIMITS,
 				machines: makeDemoMachines(now),
-				runpodConnected: true,
+				connected: ["runpod"],
 				spendingLimits: { maxUsdPerMonth: 20, maxUsdPerRun: 5 },
 				proposals: [makeDemoProposal(now)],
 			},

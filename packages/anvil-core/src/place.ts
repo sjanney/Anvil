@@ -20,6 +20,17 @@ export const LOCAL_PLACE: RunPlace = { kind: "local" };
 export const isPaidPlace = (place: RunPlace | null | undefined) =>
 	place?.kind === "provider";
 
+/** The page of a run at its provider, where a saved model can be deployed. */
+export function providerRunUrl(
+	place: RunPlace | null | undefined,
+	remoteId: string | null | undefined,
+) {
+	if (place?.kind !== "provider" || place.provider !== "baseten") return null;
+	const [, project, job] =
+		/^([A-Za-z0-9_-]+)\/([A-Za-z0-9_-]+)$/.exec(remoteId ?? "") ?? [];
+	return job ? `https://app.baseten.co/training/${project}/logs/${job}` : null;
+}
+
 /** A `user@host` or a Host alias. A leading dash would become an SSH option. */
 export const sshTargetSchema = z
 	.string()

@@ -35,6 +35,7 @@ function fakeCloud() {
 			gone: async () => null,
 			release: async () => {
 				cloud.released.push(runId);
+				return null;
 			},
 		}),
 	};

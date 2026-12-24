@@ -260,18 +260,32 @@ Anvil brings the results back when the machine answers.
 
 ### Rented GPUs
 
-Connect Runpod in **Compute** with an API key, which Anvil keeps in the system
-keychain. Each run gets its own pod. Anvil terminates it when the run ends, and the pod
-is set to delete itself after its time limit.
+Connect a provider in **Compute** with an API key, which Anvil keeps in the system
+keychain. Each run gets its own machine, and Anvil turns it off when the run ends. The
+machine also stops by itself after its time limit, when your computer is off.
+
+| Provider | A run is | Before you start |
+| --- | --- | --- |
+| Runpod | A pod | An API key |
+| Baseten | A training job in the project **Anvil** | An API key. Baseten must also turn on Training Jobs and SSH access for your organization: ask support@baseten.co |
 
 Paid runs are off until you set two limits in **Compute → Limits**: the most for one run
 and the most for a month. A paid run from an agent or the command line is a proposal
-that you approve. **Costs** shows each charge. Costs are estimates until the bill of
-Runpod confirms them.
+that you approve. `anvil run propose --gpu H100 --provider baseten` makes one. **Costs**
+shows each charge. Costs are estimates until the bill of the provider confirms them.
+
+**Baseten.** A job can wait up to an hour for a free GPU. Waiting costs nothing. When a
+run succeeds, Anvil copies its newest checkpoint to Baseten's storage before it stops the
+job. This can take up to 3 minutes of paid time. **Deploy on Baseten** then opens the job
+in your browser, where you choose the GPU and start the deployment.
+
+> [!WARNING]
+> A deployment on Baseten costs money until you delete it there. The limits and the Costs
+> page of Anvil do not include it.
 
 > [!NOTE]
-> SSH machines and Runpod are new, and were tested with simulated machines only. Start
-> with one small run, and check in Runpod that its pod is gone afterwards.
+> SSH machines and providers are new, and were tested with simulated machines only. Start
+> with one small run, and check at the provider that its machine is gone afterwards.
 
 ### An Anvil on another machine
 

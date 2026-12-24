@@ -28,6 +28,8 @@ export interface ShellResult {
 /** Runs POSIX sh on another machine. */
 export interface Shell {
 	run(script: string, options?: ShellOptions): Promise<ShellResult>;
+	/** Frees what the connection holds on this computer. */
+	close?(): void;
 }
 
 /** The machine did not answer. A run there can still be training. */

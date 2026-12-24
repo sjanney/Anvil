@@ -35,8 +35,8 @@ export interface RemoteMachine {
 	open(signal: AbortSignal): Promise<{ shell: Shell; python: string }>;
 	/** Why the machine can never answer again, or null. */
 	gone(): Promise<string | null>;
-	/** Gives the machine back. */
-	release(): Promise<void>;
+	/** Gives the machine back. A note in the answer goes to the log of the run. */
+	release(succeeded: boolean): Promise<string | null>;
 	/** A rented machine that cannot be told to stop is given back. */
 	readonly rented: boolean;
 }
@@ -461,7 +461,8 @@ export class RemoteRun extends EventEmitter implements RemoteRunProcess {
 		this.done = true;
 		this.live = false;
 		try {
-			await this.options.machine.release();
+			const note = await this.options.machine.release(code === 0);
+			if (note) this.note(note);
 		} catch (error) {
 			this.note(error instanceof Error ? error.message : String(error));
 		}

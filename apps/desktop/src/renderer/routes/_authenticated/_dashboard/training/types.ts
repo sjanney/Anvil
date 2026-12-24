@@ -12,6 +12,8 @@ import type {
 
 /** Absent from a host older than remote training. */
 interface RemoteFields {
+	/** The ID of the machine at its provider. */
+	remoteId?: string | null;
 	/** Null or absent for a run on this machine. */
 	place?: RunPlace | null;
 	startedBy?: RunStarter | null;

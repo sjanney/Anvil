@@ -3,6 +3,7 @@ import {
 	type Costs,
 	DEFAULT_SPENDING_LIMITS,
 	maxRunUsd,
+	type ProviderId,
 	paidMachineMinutes,
 	type SpendingLimits,
 	spendingProblem,
@@ -200,10 +201,11 @@ export class AnvilSpending {
 			.all();
 	}
 
-	hasCharges() {
+	hasCharges(provider: ProviderId) {
 		return !!this.db
 			.select({ id: anvilCharges.runId })
 			.from(anvilCharges)
+			.where(eq(anvilCharges.provider, provider))
 			.limit(1)
 			.get();
 	}
@@ -219,6 +221,17 @@ export class AnvilSpending {
 			.update(anvilTrainingRuns)
 			.set({ remoteId })
 			.where(eq(anvilTrainingRuns.id, runId))
+			.run();
+	}
+
+	/** The provider starts to charge now, and not when the run started. */
+	restart(runId: string, startedAt = Date.now()) {
+		this.db
+			.update(anvilCharges)
+			.set({ startedAt })
+			.where(
+				and(eq(anvilCharges.runId, runId), isNull(anvilCharges.finishedAt)),
+			)
 			.run();
 	}
 

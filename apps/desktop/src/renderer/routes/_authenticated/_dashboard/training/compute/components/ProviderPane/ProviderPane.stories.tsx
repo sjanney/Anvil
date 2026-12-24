@@ -109,6 +109,24 @@ export const ConnectClearsTheKey: Story = {
 	},
 };
 
+export const ConnectBaseten: Story = {
+	args: {
+		status: {
+			provider: "baseten",
+			supported: true,
+			connected: false,
+			problem: null,
+		},
+		runs: [],
+	},
+	play: async ({ canvas }) => {
+		await expect(
+			await canvas.findByRole("link", { name: "Create an API key on Baseten" }),
+		).toHaveAttribute("href", "https://app.baseten.co/settings/api_keys");
+		await canvas.findByText(/must turn on Training Jobs and SSH access/);
+	},
+};
+
 export const NotAvailableYet: Story = {
 	args: {
 		status: {

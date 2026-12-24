@@ -13,6 +13,8 @@ export interface Rental {
 	outputDir: string;
 	/** Called as soon as the machine exists, before anything else can fail. */
 	onRented: (remoteId: string) => void;
+	/** The machine left the queue of the provider, so it starts to cost money. */
+	onQueueLeft: () => void;
 }
 
 /** A service that rents machines for one run each. */

@@ -3878,6 +3878,14 @@
 					"aliases": [],
 					"type": "string",
 					"required": false
+				},
+				{
+					"name": "provider",
+					"aliases": [],
+					"type": "string",
+					"required": false,
+					"default": "runpod",
+					"enum": ["runpod", "baseten"]
 				}
 			],
 			"args": [

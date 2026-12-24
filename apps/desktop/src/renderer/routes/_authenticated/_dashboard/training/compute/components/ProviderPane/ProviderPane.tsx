@@ -96,7 +96,9 @@ export function ProviderPane({
 					{error}
 				</p>
 			)}
-			{supported && !connected && <ConnectProvider onConnect={onConnect} />}
+			{supported && !connected && (
+				<ConnectProvider provider={provider} onConnect={onConnect} />
+			)}
 			{isReady && costs && (
 				<MonthSpending
 					costs={costs}
