@@ -108,6 +108,12 @@ beforeEach(() => {
 const stepEvents = () =>
 	captured.filter(({ event }) => event === "onboarding_requirement_met");
 
+// Other suites in this process can send their own events into the same stub.
+const onboardingEvents = () =>
+	captured.filter(({ event }) =>
+		["cloud_onboarding_eligible", "onboarding_requirement_met"].includes(event),
+	);
+
 describe("onboarding.requirements", () => {
 	test("returns which steps are met", async () => {
 		expect(await callerIn("org-1").onboarding.requirements()).toEqual({
@@ -238,11 +244,9 @@ describe("onboarding.requirements", () => {
 	test("sends the plan of the organization on the event, not the session's", async () => {
 		await callerIn("org-1").onboarding.requirements();
 
-		expect(captured.map(({ properties }) => properties.plan)).toEqual([
-			"pro",
-			"pro",
-			"pro",
-		]);
+		expect(onboardingEvents().map(({ properties }) => properties.plan)).toEqual(
+			["pro", "pro", "pro"],
+		);
 	});
 
 	test("says which app asked, so funnels can break down by it", async () => {
@@ -251,7 +255,7 @@ describe("onboarding.requirements", () => {
 		}).onboarding.requirements();
 
 		expect(
-			captured.map(({ properties }) => [
+			onboardingEvents().map(({ properties }) => [
 				properties.app_name,
 				properties.app_version,
 			]),
