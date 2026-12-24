@@ -1,9 +1,14 @@
 import { randomBytes } from "node:crypto";
 import {
-	chmodSync,
+	closeSync,
 	existsSync,
+	fchmodSync,
+	fsyncSync,
 	mkdirSync,
+	openSync,
 	readFileSync,
+	renameSync,
+	rmSync,
 	writeFileSync,
 } from "node:fs";
 import path from "node:path";
@@ -19,14 +24,46 @@ export type LocalSecrets = Record<
 	string
 >;
 
+/** The saved secrets. A damaged file is moved aside, never deleted. */
+function readSecrets(file: string): Partial<LocalSecrets> {
+	if (!existsSync(file)) return {};
+	const text = readFileSync(file, "utf8");
+	try {
+		const stored: unknown = JSON.parse(text);
+		if (stored && typeof stored === "object" && !Array.isArray(stored)) {
+			return stored;
+		}
+	} catch {}
+	const aside = `${file}.damaged-${Date.now()}`;
+	renameSync(file, aside);
+	console.warn(`[anvil-local] moved a damaged secrets file to ${aside}`);
+	return {};
+}
+
+/** Replaces the file in one step, so a crash or a full disk cannot leave half of it. */
+function saveSecrets(file: string, secrets: LocalSecrets): void {
+	const temporary = `${file}.${process.pid}.tmp`;
+	try {
+		const handle = openSync(temporary, "w", 0o600);
+		try {
+			fchmodSync(handle, 0o600);
+			writeFileSync(handle, JSON.stringify(secrets, null, "\t"));
+			fsyncSync(handle);
+		} finally {
+			closeSync(handle);
+		}
+		renameSync(temporary, file);
+	} catch (error) {
+		rmSync(temporary, { force: true });
+		throw error;
+	}
+}
+
 /** Reads the machine's secrets, generating and saving (mode 0600) any that are missing. */
 export function loadOrCreateSecrets(dataDir: string): LocalSecrets {
 	mkdirSync(dataDir, { recursive: true, mode: 0o700 });
 	const file = path.join(dataDir, SECRETS_FILE);
-	const stored: Partial<LocalSecrets> = existsSync(file)
-		? JSON.parse(readFileSync(file, "utf8"))
-		: {};
-	const secrets = { ...stored } as LocalSecrets;
+	const secrets = { ...readSecrets(file) } as LocalSecrets;
 	let changed = false;
 	for (const name of GENERATED_SECRET_NAMES) {
 		if (!secrets[name]) {
@@ -38,10 +75,7 @@ export function loadOrCreateSecrets(dataDir: string): LocalSecrets {
 		secrets.SECRETS_ENCRYPTION_KEY = randomBytes(32).toString("base64");
 		changed = true;
 	}
-	if (changed) {
-		writeFileSync(file, JSON.stringify(secrets, null, "\t"), { mode: 0o600 });
-		chmodSync(file, 0o600);
-	}
+	if (changed) saveSecrets(file, secrets);
 	return secrets;
 }
 

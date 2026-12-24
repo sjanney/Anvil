@@ -1,5 +1,12 @@
 import { afterEach, describe, expect, test } from "bun:test";
-import { mkdtempSync, rmSync, statSync } from "node:fs";
+import {
+	mkdtempSync,
+	readdirSync,
+	readFileSync,
+	rmSync,
+	statSync,
+	writeFileSync,
+} from "node:fs";
 import { tmpdir } from "node:os";
 import path from "node:path";
 import { buildLocalEnv, loadOrCreateSecrets } from "./local-env";
@@ -14,6 +21,26 @@ describe("local env", () => {
 		expect(first.BETTER_AUTH_SECRET.length).toBeGreaterThan(30);
 		expect(loadOrCreateSecrets(dir)).toEqual(first);
 		expect(statSync(path.join(dir, "secrets.json")).mode & 0o777).toBe(0o600);
+	});
+
+	test("replaces a damaged file and keeps it beside the new one", () => {
+		dir = mkdtempSync(path.join(tmpdir(), "anvil-local-"));
+		const file = path.join(dir, "secrets.json");
+		writeFileSync(file, '{"BETTER_AUTH_SECRET": "ab', { mode: 0o600 });
+		const secrets = loadOrCreateSecrets(dir);
+		expect(secrets.BETTER_AUTH_SECRET.length).toBeGreaterThan(30);
+		expect(loadOrCreateSecrets(dir)).toEqual(secrets);
+
+		const files = readdirSync(dir).sort();
+		expect(files).toEqual([
+			"secrets.json",
+			expect.stringMatching(/^secrets\.json\.damaged-\d+$/),
+		]);
+		const aside = path.join(dir, files[1] as string);
+		expect(readFileSync(aside, "utf8")).toBe('{"BETTER_AUTH_SECRET": "ab');
+		for (const kept of [file, aside]) {
+			expect(statSync(kept).mode & 0o777).toBe(0o600);
+		}
 	});
 
 	test("points every service URL at the local server and the database at PGlite", () => {

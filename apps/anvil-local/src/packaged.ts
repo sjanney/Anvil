@@ -2,6 +2,7 @@ import { loadRoute, routes } from "anvil:routes";
 import { readFile } from "node:fs/promises";
 import path from "node:path";
 import { pathToFileURL } from "node:url";
+import { exitWhenCloseHangs } from "./exit-deadline";
 import { withLocalBackend } from "./local-backend";
 import { reportToApp } from "./packaged-report";
 
@@ -14,6 +15,7 @@ const appClosed = new Promise<void>((resolve) => {
 	process.once("SIGTERM", () => resolve());
 	process.once("SIGINT", () => resolve());
 });
+void exitWhenCloseHangs(appClosed, (code) => process.exit(code));
 
 const resources = path.dirname(process.execPath);
 const pglite = (file: string) => path.join(resources, "pglite", file);
