@@ -143,6 +143,31 @@ export const Overfitting: Story = {
 	},
 };
 
+export const RowsLeftOut: Story = {
+	args: {
+		run: {
+			...LORA_RANK_16_RECORD,
+			progress: {
+				samples: [],
+				checkpoints: [],
+				dataReport: {
+					used: 900,
+					held_out: 100,
+					skipped: { too_long: 12, empty_content: 3 },
+					model: {
+						id: "HuggingFaceTB/SmolLM2-135M-Instruct",
+						revision: "12fd25f77366fa6b3b4b768ec3050bf629380bac",
+					},
+				},
+			},
+		},
+	},
+	play: async ({ canvas }) => {
+		await expect(canvas.getByText("Data rows")).toBeVisible();
+		await expect(canvas.getByText("15")).toBeVisible();
+	},
+};
+
 export const CloseToTheBest: Story = {
 	args: {
 		run: {

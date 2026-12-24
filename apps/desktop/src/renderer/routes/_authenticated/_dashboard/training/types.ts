@@ -23,6 +23,15 @@ interface RemoteFields {
 	contactLostAt?: number | null;
 }
 
+export interface RunDataReport {
+	used: number;
+	held_out: number;
+	/** The number of rows left out, for each reason. */
+	skipped: Record<string, number>;
+	model?: { id: string; revision: string | null };
+	dataset?: { id: string; revision: string | null };
+}
+
 export interface RunRecord extends RemoteFields {
 	id: string;
 	projectId: string;
@@ -41,7 +50,12 @@ export interface RunRecord extends RemoteFields {
 	assignedGpuIds?: number[] | null;
 	configuration?: RunConfiguration | null;
 	provenance?: RunProvenance | null;
-	progress?: { samples: RunMetricSample[]; checkpoints: RunCheckpoint[] };
+	progress?: {
+		samples: RunMetricSample[];
+		checkpoints: RunCheckpoint[];
+		/** Set by the built-in recipe. Absent from a host older than this field. */
+		dataReport?: RunDataReport | null;
+	};
 	logTail: string;
 	logTruncated: boolean;
 	artifacts: {

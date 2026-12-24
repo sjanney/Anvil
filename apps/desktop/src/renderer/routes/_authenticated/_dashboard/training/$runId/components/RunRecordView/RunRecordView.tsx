@@ -22,6 +22,7 @@ import type { Relaunch } from "../../hooks/useRelaunchRun";
 import { LostContactNote } from "./components/LostContactNote";
 import { MissingMetrics } from "./components/MissingMetrics";
 import { RunCheckpoints } from "./components/RunCheckpoints";
+import { RunDataRows } from "./components/RunDataRows";
 import { RunFitNote } from "./components/RunFitNote";
 import { RunMenu } from "./components/RunMenu";
 import { type RunNoteKey, RunNotes } from "./components/RunNotes";
@@ -292,6 +293,9 @@ export function RunRecordView({
 						{run.status === "succeeded" &&
 							!Object.keys(metrics ?? {}).length &&
 							!samples.length && <MissingMetrics />}
+						{run.progress?.dataReport && (
+							<RunDataRows report={run.progress.dataReport} />
+						)}
 						{children}
 						<RunSetup
 							run={run}

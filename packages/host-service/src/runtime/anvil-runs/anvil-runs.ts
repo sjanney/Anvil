@@ -80,6 +80,7 @@ import {
 	extractSnapshot,
 	findDifferences,
 	fingerprintData,
+	pinnedRevisions,
 	readCode,
 	readEnvironment,
 } from "./reproducibility";
@@ -481,7 +482,23 @@ export class AnvilRuns {
 				exact: true,
 			},
 		});
-		return { run, differences: { ...differences, code: false } };
+		// ANVIL: an exact run on this machine reads the data of the saved code.
+		const data =
+			recorded.data && !remotePlace(options.place)
+				? (
+						await fingerprintData(
+							spec.data ?? [],
+							join(this.outputRoot, newId, "source"),
+						)
+					)
+						.filter(
+							({ path, hash }) =>
+								recorded.data?.find((item) => item.path === path)?.hash !==
+								hash,
+						)
+						.map(({ path }) => path)
+				: differences.data;
+		return { run, differences: { ...differences, code: false, data } };
 	}
 
 	/** Starts a new run that continues from a checkpoint of an ended run. */
@@ -1440,6 +1457,10 @@ export class AnvilRuns {
 				next.configuration,
 				{
 					ANVIL_PROJECT_DIR: cwd,
+					...pinnedRevisions(
+						this.outputRoot,
+						next.spec.resume?.runId ?? next.parentRunId,
+					),
 					CUDA_VISIBLE_DEVICES:
 						lease?.devices.map(({ uuid }) => uuid).join(",") ?? "",
 					...(next.spec.resume && {
@@ -1545,7 +1566,11 @@ export class AnvilRuns {
 		// Another machine gets the code from the launch and reports its own Python.
 		const [environment, data, code] = await Promise.all([
 			run.place ? undefined : readEnvironment(run.spec.command, cwd),
-			fingerprintData(run.spec.data ?? [], cwd),
+			// ANVIL: the script of an exact local run reads the saved copy.
+			fingerprintData(
+				run.spec.data ?? [],
+				exact && !run.place ? join(this.outputRoot, run.id, "source") : cwd,
+			),
 			waited && !exact && !run.place
 				? readCode(cwd, run.spec.args, run.id)
 				: null,
