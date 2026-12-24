@@ -1,0 +1,14 @@
+[
+	{ "click": "button=Runs" },
+	{ "waitFor": "button=Seed run A", "timeout": 60000 },
+	{ "click": "button=Seed run A" },
+	{ "waitFor": "heading=Seed run A", "timeout": 60000 },
+	{ "click": "button=Compare Seed run B" },
+	{ "waitFor": "heading=Compare 2 runs", "timeout": 60000 },
+	{ "waitFor": "row~=Validation loss" },
+	{ "read": "row~=Validation loss" },
+	{ "waitFor": "row=What changed" },
+	{ "screenshot": "compare" },
+	{ "click": "button=Clear" },
+	{ "waitGone": "heading=Compare 2 runs" }
+]

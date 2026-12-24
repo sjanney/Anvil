@@ -10,7 +10,10 @@ afterEach(() => {
 test("a terminal names the copy of Anvil that opened it, not one it inherited", () => {
 	process.env.ANVIL_LOCAL = "1";
 	const env = buildV2TerminalEnv({
-		baseEnv: { HOME: "/home/me", ANVIL_LOCAL_DATA_DIR: "/home/me/.anvil/local" },
+		baseEnv: {
+			HOME: "/home/me",
+			ANVIL_LOCAL_DATA_DIR: "/home/me/.anvil/local",
+		},
 		shell: "/bin/bash",
 		supersetHomeDir: "/tmp/copy/desktop",
 		organizationId: "org-1",

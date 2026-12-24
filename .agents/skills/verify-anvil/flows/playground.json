@@ -1,0 +1,18 @@
+[
+	{ "click": "button=Test" },
+	{ "waitFor": "heading=Playground", "timeout": 60000 },
+	{ "click": "combobox=Model" },
+	{ "click": "option~=Seed run A" },
+	{ "waitGone": "option~=Seed run A" },
+	{ "click": "textbox=Prompt" },
+	{ "type": "the model" },
+	{ "click": "button=Generate" },
+	{ "waitFor": "heading=Seed run A", "timeout": 30000 },
+	{
+		"expect": "document.querySelector('form section').innerText.includes('bigram.json') && !document.querySelector('form section').innerText.includes('Loading')",
+		"timeout": 30000
+	},
+	{ "waitFor": "button=Generate" },
+	{ "read": "form section" },
+	{ "screenshot": "answer" }
+]

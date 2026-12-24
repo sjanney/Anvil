@@ -99,6 +99,10 @@ PLATFORM.IS_WINDOWS &&
 app.commandLine.appendSwitch("force-color-profile", "srgb");
 
 if (env.NODE_ENV === "development" && process.env.RENDERER_REMOTE_DEBUG_PORT) {
+	// ANVIL: macOS stops frames in a covered window, and each scripted click then
+	// waits five seconds.
+	app.commandLine.appendSwitch("disable-backgrounding-occluded-windows");
+	app.commandLine.appendSwitch("disable-renderer-backgrounding");
 	app.commandLine.appendSwitch(
 		"remote-debugging-port",
 		process.env.RENDERER_REMOTE_DEBUG_PORT,

@@ -1,0 +1,10 @@
+# Features and their flows
+
+| Feature | Flow | File |
+| --- | --- | --- |
+| Start a run and read its result | `starter-run` | [runs.md](runs.md) |
+| Compare runs | `compare-runs` | [compare.md](compare.md) |
+| Ask a trained model something | `playground` | [playground.md](playground.md) |
+| Agents start and read runs | no flow, use `tool` | [agent-tools.md](agent-tools.md) |
+
+Not covered yet: Evals, Experiments, Models, Compute, Teams, and a chat with a signed-in agent.

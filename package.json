@@ -27,6 +27,7 @@
 		"predev": "bun scripts/check-dev-ports.ts",
 		"dev": "turbo run dev --filter=@superset/api --filter=@superset/web --filter=@superset/desktop --filter=@superset/relay --filter=//",
 		"dev:anvil": "bun --no-env-file apps/anvil-local/src/main.ts --desktop",
+		"verify:anvil": "bun --no-env-file scripts/verify-anvil.ts",
 		"dev:all": "turbo dev --concurrency=15",
 		"predev:desktop": "bun scripts/check-dev-ports.ts",
 		"dev:desktop": "turbo run dev --filter=@superset/api --filter=@superset/desktop --filter=@superset/relay --filter=//",
