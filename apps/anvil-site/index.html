@@ -111,11 +111,27 @@
 							<source media="(max-width: 767px)" srcset="assets/agent-chat-narrow.webp" width="1480" height="1096" />
 							<img src="assets/agent-chat.webp" width="1600" height="1200" loading="lazy" alt="A chat with an agent. Its reply holds live cards: an eval that went from 64% to 82%, and a training run with its loss curve, which you can cancel or open." />
 						</picture></div></section>
-<section class="feature"><div class="feature-copy"><h2 class="heading-lead">Is it better, or just lucky?</h2><p>Run the same training twice with a different seed and you get a different score. That makes it easy to fool yourself.</p><p>So Anvil wants at least two seeds of each setup, and it only says one is better if the results don't overlap.</p><a class="link" href="docs/experiments.html">How experiments work</a></div><div class="stage" style="--backdrop: url(assets/plate-plan.webp)"><picture class="window">
+<section class="feature"><div class="feature-copy"><h2 class="heading-lead">You can write code in here too</h2><p>Anvil has terminals, chats and diffs, so your agent can work on the code in the same window. Here, Claude Code hears that a score looks too low. It fixes the script and adds a test, and you see the changes right next to it.</p><p>The clip is in real time, with nothing cut out. You can run a few agents at once, each in its own Git worktree.</p><a class="link" href="https://github.com/sjanney/Anvil#supported-agents">Which agents work</a></div><div class="stage clip" style="--backdrop: url(assets/plate-foundry.webp)"><div class="window">
+							<video
+								src="assets/coding.mp4"
+								poster="assets/coding.webp"
+								width="1600"
+								height="1000"
+								muted
+								loop
+								playsinline
+								preload="none"
+								aria-label="Claude Code in a terminal in Anvil. It is asked to ignore capital letters in a scoring script. It edits the script, adds a test and runs both, and the diff appears beside the terminal. The score goes from 38% to 75%."
+							></video>
+						</div>
+						<button class="video-toggle" type="button" aria-label="Play the clip" hidden>
+							<svg viewBox="0 0 16 16" aria-hidden="true"><path class="play" d="M5 3v10l8-5z" /><path class="pause" d="M4 3h3v10H4zM9 3h3v10H9z" /></svg>
+						</button></div></section>
+<section class="feature feature-reverse"><div class="feature-copy"><h2 class="heading-lead">Is it better, or just lucky?</h2><p>Run the same training twice with a different seed and you get a different score. That makes it easy to fool yourself.</p><p>So Anvil wants at least two seeds of each setup, and it only says one is better if the results don't overlap.</p><a class="link" href="docs/experiments.html">How experiments work</a></div><div class="stage" style="--backdrop: url(assets/plate-plan.webp)"><picture class="window">
 							<source media="(max-width: 767px)" srcset="assets/experiment-narrow.webp" width="1082" height="1260" />
 							<img src="assets/experiment.webp" width="1800" height="1360" loading="lazy" alt="An experiment with three adapter sizes and two seeds each. Anvil says that rank 16 is better than the baseline with every seed: validation loss 0.001101 instead of 0.02146." />
 						</picture></div></section>
-<section class="feature feature-reverse"><div class="feature-copy"><h2 class="heading-lead">Then go talk to it</h2><p>Here's the fine-tuned model and the one it came from, looking at the same support ticket. One gives you a team and a priority. The other says sorry, it's a text-based AI.</p><p>You can also score both on your own examples and read the ones they got wrong.</p><a class="link" href="docs/playground-and-evals.html">Testing a model</a></div><div class="stage" style="--backdrop: url(assets/plate-foundry.webp)"><picture class="window">
+<section class="feature"><div class="feature-copy"><h2 class="heading-lead">Then go talk to it</h2><p>Here's the fine-tuned model and the one it came from, looking at the same support ticket. One gives you a team and a priority. The other says sorry, it's a text-based AI.</p><p>You can also score both on your own examples and read the ones they got wrong.</p><a class="link" href="docs/playground-and-evals.html">Testing a model</a></div><div class="stage" style="--backdrop: url(assets/plate-tools.webp)"><picture class="window">
 							<source media="(max-width: 767px)" srcset="assets/playground-narrow.webp" width="1580" height="868" />
 							<img src="assets/playground.webp" width="1800" height="1280" loading="lazy" alt="The Playground. Asked to triage a support ticket about a double charge, the fine-tuned model answers: team billing, priority high. The original model says that it can't help with ticket requests." />
 						</picture></div></section>
