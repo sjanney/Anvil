@@ -12,21 +12,28 @@ const MAX_AGE_MS = 7 * 24 * 60 * 60 * 1000;
 /** An agent reports "Attached" before its input is ready for text. */
 const ATTACH_MS = 10_000;
 
+export type Canceler = "user" | "agent";
+
 export interface FinishedRun {
 	id: string;
 	name: string;
 	status: "succeeded" | "failed" | "canceled" | "interrupted";
 	stopReason: RunStopReason | null;
+	/** Unknown when Anvil restarted before the run ended. */
+	canceledBy?: Canceler;
 	experiment?: { id: string; runsLeft: number; minutesLeft: number };
 }
 
-export interface DeclinedProposal {
+interface Reviewed<Status extends string> {
 	id: string;
 	name: string;
-	status: "declined";
+	status: Status;
 }
 
-export type AgentNotice = FinishedRun | DeclinedProposal;
+/** `edited`: the user approved it with other settings. */
+export type ReviewedProposal = Reviewed<"declined"> | Reviewed<"edited">;
+
+export type AgentNotice = FinishedRun | ReviewedProposal;
 
 const stopReasons: Record<RunStopReason, string> = {
 	time_limit: "it reached its time limit",
@@ -44,11 +51,17 @@ export function noticeText(notice: AgentNotice) {
 	const run = `${JSON.stringify(notice.name)} (${notice.id})`;
 	if (notice.status === "declined")
 		return `[Anvil] The user declined the proposed training run ${run}. Do not start it. Ask the user what to change.`;
-	const { status, stopReason, experiment } = notice;
+	if (notice.status === "edited")
+		return `[Anvil] The user changed the settings of the proposed training run ${run} and approved it. Read them with run_get before you use its result. Anvil sends another message when it ends.`;
+	const { status, stopReason, experiment, canceledBy } = notice;
 	const [result, next] =
 		status === "canceled"
 			? [
-					"was canceled",
+					canceledBy === "agent"
+						? "was canceled by another agent"
+						: canceledBy === "user"
+							? "was canceled by the user"
+							: "was canceled",
 					"Do not start it again unless the user asks. Continue without its result, or ask the user what to do.",
 				]
 			: status === "interrupted"

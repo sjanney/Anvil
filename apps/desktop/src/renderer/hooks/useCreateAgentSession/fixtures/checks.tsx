@@ -76,6 +76,14 @@ describe("useCreateAgentSession", () => {
 			params: { workspaceId: "session-1" },
 		});
 	});
+	test("opens the agent in the project that it works on", async () => {
+		await session.createSession("Fix the run", { projectId: "project-1" });
+		expect(submit).toHaveBeenCalledWith(
+			expect.objectContaining({
+				snapshot: expect.objectContaining({ projectId: "project-1" }),
+			}),
+		);
+	});
 	test("falls back to a terminal agent when the remembered choice cannot run the CLI", async () => {
 		storedAgent = "superset";
 		await session.createSession("Coordinate agents");

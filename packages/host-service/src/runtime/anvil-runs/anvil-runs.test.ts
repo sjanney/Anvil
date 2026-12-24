@@ -762,3 +762,70 @@ test("only a run of the experiment can be its baseline", async () => {
 		baselineRunId: "inside",
 	});
 });
+
+test("a repeated request with the same new ID starts one run", async () => {
+	using host = setup();
+	const runs = host.open();
+	runs.enqueue("project", spec("first"), "first");
+	host.children[0]?.emit("close", 0);
+	const again = () => runs.rerun("first", { newId: "second" });
+	const [first, second] = [await again(), await again()];
+	expect(first.run?.id).toBe("second");
+	expect(second.run?.id).toBe("second");
+	expect(runs.list()).toHaveLength(2);
+});
+
+test("an agent hears that the user changed its proposal", async () => {
+	using host = setup();
+	const heard: string[] = [];
+	const runs = host.open(undefined, {
+		notifyAgent: (_, { id, status }) => heard.push(`${id} ${status}`),
+	});
+	const propose = () =>
+		runs.propose("project", undefined, spec("idea"), { notify: agent });
+	const same = propose();
+	await runs.approve(same.id, spec("idea"));
+	const edited = propose();
+	await runs.approve(edited.id, spec("other"));
+	expect(heard).toEqual([`${edited.id} edited`]);
+});
+
+test("finds data that only the main project folder has", () => {
+	using host = setup();
+	const worktree = join(host.root, "worktree");
+	mkdirSync(worktree);
+	host.db
+		.insert(schema.workspaces)
+		.values({
+			id: "workspace",
+			projectId: "project",
+			worktreePath: worktree,
+			branch: "idea",
+		})
+		.run();
+	writeFileSync(join(host.root, "ignored.jsonl"), "{}");
+	writeFileSync(join(worktree, "own.jsonl"), "{}");
+	const find = (path: string) =>
+		host.open().findData("project", "workspace", path);
+	expect(find("own.jsonl")).toBe("own.jsonl");
+	expect(find("ignored.jsonl")).toBe(join(host.root, "ignored.jsonl"));
+	expect(find("missing.jsonl")).toBeNull();
+});
+
+test("a workspace has an active experiment only when there is exactly one", () => {
+	using host = setup();
+	const { experiments } = host.open();
+	const start = () =>
+		experiments.start("project", "workspace", {
+			goal: "Lower the loss",
+			metric: "loss",
+			direction: "min",
+			maxRuns: 2,
+			maxMinutes: 60,
+		});
+	expect(experiments.activeIn("workspace")).toBeUndefined();
+	const { id } = start();
+	expect(experiments.activeIn("workspace")).toBe(id);
+	start();
+	expect(experiments.activeIn("workspace")).toBeUndefined();
+});
