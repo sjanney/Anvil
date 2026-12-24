@@ -13,14 +13,19 @@
 		<meta property="og:title" content="Download Anvil" />
 		<meta
 			property="og:description"
-			content="Free for Mac and Linux. No account to make."
+			content="Free and open source, for Mac and Linux."
 		/>
-		<meta
-			property="og:image"
-			content="https://raw.githubusercontent.com/sjanney/Anvil/main/docs/anvil/assets/social-preview.png"
-		/>
+		<meta property="og:url" content="https://anvil-ide.vercel.app/download.html" />
+		<meta property="og:site_name" content="Anvil" />
+		<meta property="og:image" content="https://anvil-ide.vercel.app/assets/social-preview.png" />
+		<meta property="og:image:width" content="1280" />
+		<meta property="og:image:height" content="640" />
+		<meta property="og:image:alt" content="Anvil: train open models with Claude Code, Codex, and any coding agent" />
 		<meta name="twitter:card" content="summary_large_image" />
+		<link rel="canonical" href="https://anvil-ide.vercel.app/download.html" />
+		<link rel="icon" href="favicon.ico" sizes="32x32" />
 		<link rel="icon" href="assets/icon.svg" type="image/svg+xml" />
+		<link rel="apple-touch-icon" href="apple-touch-icon.png" />
 		<link
 			rel="preload"
 			href="assets/fonts/inter.woff2"
@@ -50,6 +55,16 @@
 				<div class="header-actions">
 					<a class="button button-small button-outline" href="https://github.com/sjanney/Anvil">GitHub</a>
 					<a class="button button-small button-primary" href="download.html">Download</a>
+					<details class="site-menu">
+						<summary aria-label="Menu"><svg class="icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M2 5h12M2 11h12" /></svg></summary>
+						<nav aria-label="Menu">
+							<a href="./#features">What it does</a>
+							<a href="roadmap.html">Roadmap</a>
+							<a href="blog/">Blog</a>
+							<a href="docs/">Docs</a>
+							<a href="https://github.com/sjanney/Anvil">GitHub</a>
+						</nav>
+					</details>
 				</div>
 			</div>
 		</header>
@@ -58,7 +73,7 @@
 <div class="opening-copy">
 <h1>Download Anvil</h1>
 <div class="opening-side">
-<p>It's free, and there's no account to make. You bring your own coding agent.</p>
+<p>Free and open source, with no Anvil account to create. You bring your own coding agent.</p>
 </div>
 </div>
 <div class="platform-cards">
@@ -67,8 +82,8 @@
 <div class="platform-actions"><a class="button button-primary" href="https://github.com/sjanney/Anvil/releases/latest/download/Anvil-arm64.dmg">Apple chip <svg class="icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2.5v8M4.5 7.5 8 11l3.5-3.5M3 13.5h10" /></svg></a><a class="button button-secondary" href="https://github.com/sjanney/Anvil/releases/latest/download/Anvil-x64.dmg">Intel chip <svg class="icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2.5v8M4.5 7.5 8 11l3.5-3.5M3 13.5h10" /></svg></a></div>
 </article>
 <article class="platform-card is-soon" id="windows"><i class="platform-mark" style="--mark: url(assets/platforms/windows.svg)"></i><h2 class="heading-lead">Windows</h2>
-<p>Coming soon. It doesn't work there yet, and I could use help from someone with a Windows PC.</p>
-<div class="platform-actions"><a class="button button-outline" href="https://github.com/sjanney/Anvil/issues/41">Follow it on GitHub</a></div>
+<p>Coming soon. If you have a Windows PC, you can help test it.</p>
+<div class="platform-actions"><a class="button button-outline" href="https://github.com/sjanney/Anvil/issues/41">Follow progress on GitHub</a></div>
 </article>
 <article class="platform-card" id="linux"><i class="platform-mark" style="--mark: url(assets/platforms/linux.svg)"></i><h2 class="heading-lead">Linux</h2>
 <p>For 64-bit Intel and AMD computers. This is the one to get if you have an NVIDIA GPU.</p>
@@ -78,16 +93,16 @@
 </section>
 <section class="band" id="first-open" aria-labelledby="first-open-title">
 <div class="container split">
-<div class="goal-copy"><h2 class="heading-section" id="first-open-title">Opening it the first time</h2><p>Your Mac will complain, because Apple hasn't notarized Anvil. You only have to do this once.</p></div>
+<div class="goal-copy"><h2 class="heading-section" id="first-open-title">Opening it the first time</h2><p>Anvil isn't notarized by Apple, so macOS asks you to allow it. You only do this once.</p></div>
 <ol class="steps">
 <li><b>Install it</b><p>Open the file you downloaded and drag Anvil into Applications.</p></li>
-<li><b>Open Anvil and click Done</b><p>macOS says it can't verify the app. That's the message you're expecting.</p></li>
+<li><b>Open Anvil and click Done</b><p>macOS says it can't verify the app. This is expected.</p></li>
 <li><b>Allow it</b><p>Open System Settings, go to Privacy &amp; Security, and choose Open Anyway next to the message about Anvil.</p></li>
 </ol>
 </div>
 <div class="container split">
 <div class="goal-copy"><h3 class="heading-lead">On Linux</h3></div>
-<div><p>Let the AppImage run as a program, then open it.</p><pre class="command">chmod +x Anvil-x86_64.AppImage
+<div><p>Let the AppImage run as a program, then open it.</p><pre tabindex="0" class="command">chmod +x Anvil-x86_64.AppImage
 ./Anvil-x86_64.AppImage</pre></div>
 </div>
 </section>
@@ -96,12 +111,12 @@
 <dl class="download-notes">
 <div><dt>Git and Python 3</dt><dd>Anvil shows you which Python it found, and you can point it at another one.</dd></div>
 <div><dt>A coding agent</dt><dd>Claude Code, Codex or one of the others. You sign in to it with your own account.</dd></div>
-<div><dt>The training packages, for fine-tuning</dt><dd>They take up to 5 GB. If one is missing, Anvil gives you the command before the run starts.<pre class="command"><span class="muted"># Mac with an Apple chip</span>
-python3 -m pip install mlx-lm datasets
+<div><dt>The training packages, for fine-tuning</dt><dd>They take up to 5 GB. If one is missing, Anvil gives you the command before the run starts.<pre tabindex="0" class="command"><span class="muted"># Mac with an Apple chip</span>
+python3 -m pip install mlx-lm datasets torch transformers
 
 <span class="muted"># NVIDIA GPU, or no GPU</span>
 python3 -m pip install torch transformers peft datasets</pre></dd></div>
-<div><dt>A bigger GPU, for bigger models</dt><dd>Small fine-tunes are fine on an Apple chip. For anything much bigger you'll want an NVIDIA GPU on Linux. I don't have one, so that part has only been tested with readings recorded from other cards.</dd></div>
+<div><dt>A bigger GPU, for bigger models</dt><dd>Small fine-tunes are fine on an Apple chip. For bigger models, use an NVIDIA GPU on Linux. That part has only been tested with recorded GPU readings so far, so start with a small run.</dd></div>
 </dl>
 </section>
 <section class="band" id="files" aria-labelledby="files-title">
@@ -109,7 +124,7 @@ python3 -m pip install torch transformers peft datasets</pre></dd></div>
 <div class="goal-copy"><h2 class="heading-section" id="files-title">Good to know</h2></div>
 <dl class="download-notes">
 <div><dt>Your data stays on your disk</dt><dd>So do your runs and checkpoints. Your agent still sends what it reads to the company that makes it, and if you train on another machine, that machine gets a copy of the code and data.</dd></div>
-<div><dt>New versions</dt><dd>Anvil looks for them on GitHub, so you don't have to keep checking this page.</dd></div>
+<div><dt>New versions</dt><dd>Anvil looks for them on GitHub and downloads them for you.</dd></div>
 <div><dt>Checking your download</dt><dd>Every release has <a class="link" href="https://github.com/sjanney/Anvil/releases/latest/download/SHA256SUMS">a list of checksums</a>, next to <a class="link" href="https://github.com/sjanney/Anvil/releases">all the files and older versions</a>.</dd></div>
 </dl>
 </div>
@@ -148,7 +163,7 @@ python3 -m pip install torch transformers peft datasets</pre></dd></div>
 						<a href="docs/contributing.html">Contributing</a>
 					</nav>
 					<nav aria-labelledby="footer-trust">
-						<h2 id="footer-trust">Fine print</h2>
+						<h2 id="footer-trust">Legal</h2>
 						<a href="docs/security.html">Security policy</a>
 						<a href="docs/license.html">MIT license</a>
 						<a href="https://github.com/paradevai/paradev">Built on Paradev</a>

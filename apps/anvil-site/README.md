@@ -3,7 +3,9 @@
 Live at <https://anvil-ide.vercel.app>.
 
 Static pages with no dependencies. Only the docs pages are made by a script, and the result
-is committed. All paths are relative, so the site works from any folder of any static host.
+is committed. Paths are relative, so the pages work from any folder of any static host. The
+exceptions are `404.html`, which any path can lead to, and the full addresses in the page
+heads, `sitemap.xml` and `robots.txt`.
 
 ```bash
 python3 -m http.server 4870 -d apps/anvil-site    # then open http://localhost:4870
@@ -13,7 +15,8 @@ python3 -m http.server 4870 -d apps/anvil-site    # then open http://localhost:4
 
 `vercel.json` holds the settings for Vercel. Use `apps/anvil-site` as the root directory of the
 project. There is no install or build step. `trailingSlash` sends `/docs` to `/docs/`, which the
-relative links on that page need.
+relative links on that page need. `headers` lets the pages load only their own files, so a
+script or a picture from another site needs a change there first.
 
 A merge does not update the live site. To publish, run this from `apps/anvil-site`:
 
@@ -33,7 +36,9 @@ bun apps/anvil-site/build-docs.ts
 ```
 
 The script holds the list of pages, their titles and pictures. It takes the header and the
-footer from `roadmap.html`, and stops if a section it needs was renamed.
+footer from `roadmap.html`, and stops if a section it needs was renamed. It also writes
+`404.html` and `sitemap.xml`, so run it after you add a page. The address of the site is in
+the script, in `robots.txt` and in the head of each page that is written by hand.
 
 ## Blog
 
@@ -59,7 +64,8 @@ reduced motion, the whole timeline is visible.
   workbench, chat, Compute and Teams pictures use demo mode. The others show real runs of
   SmolLM2-135M on an M4 Pro.
 - `coding.mp4` is Claude Code at work on a small sample project, in real time and without cuts.
-- The `-narrow` files are the crops that phones get.
+- The `-narrow` files are the crops that phones get. `coding-narrow.mp4` puts the terminal above
+  the diff.
 - The workbench backdrop is
   [Forging the Shaft](https://commons.wikimedia.org/wiki/File:Forging_the_Shaft_MET_DT2074.jpg)
   by John Ferguson Weir (The Met, CC0).

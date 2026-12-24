@@ -4,6 +4,7 @@ import { dirname, join, normalize } from "node:path";
 const SITE = import.meta.dir;
 const REPO = join(SITE, "../..");
 const GITHUB = "https://github.com/sjanney/Anvil";
+const SITE_URL = "https://anvil-ide.vercel.app";
 const TRAINING = "docs/anvil/training.md";
 
 interface Page {
@@ -235,7 +236,7 @@ function toHtml(markdown: string, page: Page): string {
 				.replaceAll("[", "&#91;")
 				.replace(/--[\w-]+/g, '<span class="flag">$&</span>'),
 		)
-		.replaceAll("<pre>", '<pre class="command">')
+		.replaceAll("<pre>", '<pre class="command" tabindex="0">')
 		.replaceAll("<table>", '<div class="table-scroll"><table>')
 		.replaceAll("</table>", "</table></div>");
 }
@@ -340,29 +341,33 @@ ${link(PAGES[index + 1], "Next")}
 </nav>`;
 }
 
-/** The header and the footer come from the roadmap page, one folder up. */
-async function readShell() {
+/** The header and the footer come from the roadmap page. */
+async function readShell(root: string) {
 	const html = await Bun.file(join(SITE, "roadmap.html")).text();
 	const pick = (tag: string) => {
 		const found = html.match(new RegExp(`<${tag}[ >][\\s\\S]*?</${tag}>`))?.[0];
 		if (!found) throw new Error(`roadmap.html has no <${tag}>`);
 		return found
 			.replaceAll(' aria-current="page"', "")
-			.replace(/href="(?!https?:|#)(?:\.\/)?([^"]*)"/g, 'href="../$1"')
 			.replace(
-				'<a href="../docs/">Docs',
-				'<a href="../docs/" aria-current="page">Docs',
+				/href="(?!https?:|#)(?:\.\/)?([^"]*)"/g,
+				(_, path) => `href="${root}${path}"`,
 			);
 	};
 	return { header: pick("header"), footer: pick("footer") };
 }
 
-const shell = await readShell();
+const shell = await readShell("../");
+shell.header = shell.header.replaceAll(
+	'<a href="../docs/">Docs',
+	'<a href="../docs/" aria-current="page">Docs',
+);
 mkdirSync(join(SITE, "docs"), { recursive: true });
 for (const [index, page] of PAGES.entries()) {
 	const content = await bodyOf(page);
 	const body = page.slug === "index" ? `${content}${startHtml()}` : content;
 	const source = `${GITHUB}/blob/main/${page.file}`;
+	const url = `${SITE_URL}/docs/${page.slug === "index" ? "" : `${page.slug}.html`}`;
 	await Bun.write(
 		join(SITE, "docs", `${page.slug}.html`),
 		`<!doctype html>
@@ -377,9 +382,17 @@ for (const [index, page] of PAGES.entries()) {
 <meta property="og:type" content="website" />
 <meta property="og:title" content="${page.title} | Anvil" />
 <meta property="og:description" content="${escapeHtml(page.lead)}" />
-<meta property="og:image" content="https://raw.githubusercontent.com/sjanney/Anvil/main/docs/anvil/assets/social-preview.png" />
+<meta property="og:url" content="${url}" />
+<meta property="og:site_name" content="Anvil" />
+<meta property="og:image" content="${SITE_URL}/assets/social-preview.png" />
+<meta property="og:image:width" content="1280" />
+<meta property="og:image:height" content="640" />
+<meta property="og:image:alt" content="Anvil: train open models with Claude Code, Codex, and any coding agent" />
 <meta name="twitter:card" content="summary_large_image" />
+<link rel="canonical" href="${url}" />
+<link rel="icon" href="../favicon.ico" sizes="32x32" />
 <link rel="icon" href="../assets/icon.svg" type="image/svg+xml" />
+<link rel="apple-touch-icon" href="../apple-touch-icon.png" />
 <link rel="preload" href="../assets/fonts/inter.woff2" as="font" type="font/woff2" crossorigin />
 <link rel="stylesheet" href="../styles.css" />
 </head>
@@ -409,4 +422,55 @@ ${shell.footer}
 `,
 	);
 }
-console.log(`${PAGES.length} pages`);
+
+// Any path can lead to this page, so its links start at the root of the site.
+const rootShell = await readShell("/");
+await Bun.write(
+	join(SITE, "404.html"),
+	`<!doctype html>
+<!-- Made by build-docs.ts. Edit that file instead. -->
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Page not found | Anvil</title>
+<meta name="robots" content="noindex" />
+<meta name="theme-color" content="#f5f2ec" />
+<link rel="icon" href="/favicon.ico" sizes="32x32" />
+<link rel="icon" href="/assets/icon.svg" type="image/svg+xml" />
+<link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+${rootShell.header}
+<main class="not-found container" id="main">
+<h1>Page not found</h1>
+<p>This page doesn't exist, or it has moved.</p>
+<div class="actions"><a class="button button-primary" href="/">Go to the home page</a><a class="button button-secondary" href="/docs/">Read the docs</a></div>
+</main>
+${rootShell.footer}
+</body>
+</html>
+`,
+);
+
+const paths = [
+	"",
+	"download.html",
+	"roadmap.html",
+	"blog/",
+	...[...new Bun.Glob("*.html").scanSync(join(SITE, "blog"))]
+		.filter((name) => name !== "index.html")
+		.sort()
+		.map((name) => `blog/${name}`),
+	...PAGES.map(({ slug }) => `docs/${slug === "index" ? "" : `${slug}.html`}`),
+];
+await Bun.write(
+	join(SITE, "sitemap.xml"),
+	`<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+${paths.map((path) => `<url><loc>${SITE_URL}/${path}</loc></url>`).join("\n")}
+</urlset>
+`,
+);
+console.log(`${PAGES.length} docs pages, 404.html and sitemap.xml`);

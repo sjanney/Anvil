@@ -10,9 +10,17 @@
 <meta property="og:type" content="website" />
 <meta property="og:title" content="Questions | Anvil" />
 <meta property="og:description" content="Short answers about hardware, data, agents and privacy." />
-<meta property="og:image" content="https://raw.githubusercontent.com/sjanney/Anvil/main/docs/anvil/assets/social-preview.png" />
+<meta property="og:url" content="https://anvil-ide.vercel.app/docs/questions.html" />
+<meta property="og:site_name" content="Anvil" />
+<meta property="og:image" content="https://anvil-ide.vercel.app/assets/social-preview.png" />
+<meta property="og:image:width" content="1280" />
+<meta property="og:image:height" content="640" />
+<meta property="og:image:alt" content="Anvil: train open models with Claude Code, Codex, and any coding agent" />
 <meta name="twitter:card" content="summary_large_image" />
+<link rel="canonical" href="https://anvil-ide.vercel.app/docs/questions.html" />
+<link rel="icon" href="../favicon.ico" sizes="32x32" />
 <link rel="icon" href="../assets/icon.svg" type="image/svg+xml" />
+<link rel="apple-touch-icon" href="../apple-touch-icon.png" />
 <link rel="preload" href="../assets/fonts/inter.woff2" as="font" type="font/woff2" crossorigin />
 <link rel="stylesheet" href="../styles.css" />
 </head>
@@ -35,6 +43,16 @@
 				<div class="header-actions">
 					<a class="button button-small button-outline" href="https://github.com/sjanney/Anvil">GitHub</a>
 					<a class="button button-small button-primary" href="../download.html">Download</a>
+					<details class="site-menu">
+						<summary aria-label="Menu"><svg class="icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M2 5h12M2 11h12" /></svg></summary>
+						<nav aria-label="Menu">
+							<a href="../#features">What it does</a>
+							<a href="../roadmap.html">Roadmap</a>
+							<a href="../blog/">Blog</a>
+							<a href="../docs/" aria-current="page">Docs</a>
+							<a href="https://github.com/sjanney/Anvil">GitHub</a>
+						</nav>
+					</details>
 				</div>
 			</div>
 		</header>
@@ -56,7 +74,7 @@
 <p>No. The starter model trains on any CPU in a few seconds, and small LoRA runs work on Apple chips. Bigger models need an NVIDIA GPU on Linux or a Mac with enough memory. The Models page can filter to what fits your machine.</p>
 </details>
 <details class="question" id="which-platforms-does-it-run-on"><summary>Which platforms does it run on?</summary>
-<p>Mainly macOS. Training also runs on a Linux host, and you need Linux for NVIDIA GPUs. Windows isn't supported.</p>
+<p>Mainly macOS. Training also runs on a Linux host, and you need Linux for NVIDIA GPUs. Windows isn't supported yet. It's planned, and you can follow it in <a class="link" href="https://github.com/sjanney/Anvil/issues/41">issue #41</a>.</p>
 </details>
 <details class="question" id="what-data-can-i-fine-tune-on"><summary>What data can I fine-tune on?</summary>
 <p>A JSONL, CSV or Parquet file in your project, or a dataset on Hugging Face. Each row needs a prompt and an answer, a list of messages, or plain text.</p>
@@ -144,7 +162,7 @@
 						<a href="../docs/contributing.html">Contributing</a>
 					</nav>
 					<nav aria-labelledby="footer-trust">
-						<h2 id="footer-trust">Fine print</h2>
+						<h2 id="footer-trust">Legal</h2>
 						<a href="../docs/security.html">Security policy</a>
 						<a href="../docs/license.html">MIT license</a>
 						<a href="https://github.com/paradevai/paradev">Built on Paradev</a>

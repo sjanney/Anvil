@@ -209,7 +209,7 @@ No. The starter model trains on any CPU in a few seconds, and small LoRA runs wo
 <summary>Which platforms does it run on?</summary>
 <br />
 
-Mainly macOS. Training also runs on a Linux host, and you need Linux for NVIDIA GPUs. Windows isn't supported.
+Mainly macOS. Training also runs on a Linux host, and you need Linux for NVIDIA GPUs. Windows isn't supported yet. It's planned, and you can follow it in [issue #41](https://github.com/sjanney/Anvil/issues/41).
 
 </details>
 
