@@ -33,6 +33,7 @@ import { useArchivedCloudWorkspace } from "../hooks/useArchivedCloudWorkspace";
 import { useRemoteHostStatus } from "../hooks/useRemoteHostStatus";
 import { useWorkspaceMissVerdict } from "../hooks/useWorkspaceMissVerdict";
 import { WorkspaceProvider } from "../providers/WorkspaceProvider";
+import { ChatLaunchTransition } from "./components/ChatLaunchTransition";
 
 export const Route = createFileRoute(
 	"/_authenticated/_dashboard/workspace/$workspaceId",
@@ -54,7 +55,13 @@ function WorkspaceLayout() {
 				replace
 			/>
 		);
-	return <LiveWorkspaceLayout />;
+	// ANVIL: a sent prompt moves from the New chat page into the chat.
+	return (
+		<>
+			<LiveWorkspaceLayout />
+			<ChatLaunchTransition workspaceId={workspaceId} />
+		</>
+	);
 }
 
 function LiveWorkspaceLayout() {

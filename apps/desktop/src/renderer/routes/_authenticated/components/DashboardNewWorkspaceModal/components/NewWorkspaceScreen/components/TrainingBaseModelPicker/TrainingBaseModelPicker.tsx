@@ -8,8 +8,11 @@ import {
 	DialogTitle,
 } from "@superset/ui/dialog";
 import { useState } from "react";
-import { LuBoxes, LuChevronDown, LuX } from "react-icons/lu";
+import { LuBoxes, LuX } from "react-icons/lu";
+import { ModelIcon } from "renderer/routes/_authenticated/_dashboard/components/ModelIcon";
 import { HubBrowser } from "renderer/routes/_authenticated/_dashboard/training/components/HubBrowser";
+import { FormPickerTrigger } from "renderer/routes/_authenticated/components/FormPickerTrigger";
+import { PickerChevron } from "../../../DashboardNewWorkspaceForm/components/PickerChevron";
 
 export function TrainingBaseModelPicker({
 	model,
@@ -21,28 +24,31 @@ export function TrainingBaseModelPicker({
 	const { t } = useLingui();
 	const [open, setOpen] = useState(false);
 	return (
-		<div className="flex min-w-0 items-center gap-1">
-			<Button
-				type="button"
-				variant="outline"
-				size="sm"
-				className="min-w-0 rounded-full"
-				onClick={() => setOpen(true)}
-			>
-				<LuBoxes aria-hidden />
-				<span className="truncate">{model ?? <Trans>Base model</Trans>}</span>
-				<LuChevronDown aria-hidden />
-			</Button>
+		<div className="flex min-w-0 items-center">
+			<FormPickerTrigger title={model} onClick={() => setOpen(true)}>
+				{model ? (
+					<ModelIcon
+						id={model}
+						className="size-4 rounded-[4px] text-[8px] [&_img]:size-3"
+					/>
+				) : (
+					<LuBoxes aria-hidden className="size-3.5 shrink-0" />
+				)}
+				<span className="max-w-48 truncate">
+					{model ? model.split("/").at(-1) : <Trans>Base model</Trans>}
+				</span>
+				<PickerChevron />
+			</FormPickerTrigger>
 			{model && (
 				<Button
 					type="button"
 					variant="ghost"
 					size="icon"
-					className="size-7 shrink-0 rounded-full"
+					className="size-6 shrink-0 rounded-md text-muted-foreground"
 					aria-label={t`Clear`}
 					onClick={() => onChange(undefined)}
 				>
-					<LuX aria-hidden />
+					<LuX aria-hidden className="size-3" />
 				</Button>
 			)}
 			<Dialog open={open} onOpenChange={setOpen}>

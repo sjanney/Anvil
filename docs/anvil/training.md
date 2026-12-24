@@ -5,9 +5,10 @@ Python 3.
 
 ## Train a first model
 
-Open **New chat**. **Training setup** shows if an agent is signed in, and which
-Python and GPU Anvil found. Sign in to Claude Code or Codex through its own flow
-and select the agent. Choose **Train a tiny model from scratch** and send the
+Open **New chat**. If the selected agent is not signed in, a strip above the
+composer says so: sign in to Claude Code or Codex through its own flow, or select
+**I use an API key**. **Compute** shows which Python and GPU Anvil found.
+Choose **Train a tiny model from scratch** and send the
 prompt. The agent starts a 60-step run on sample text with `anvil run starter`,
 in a local starter project if you selected none. It uses only Python 3. Add
 `--review` to approve the run first.

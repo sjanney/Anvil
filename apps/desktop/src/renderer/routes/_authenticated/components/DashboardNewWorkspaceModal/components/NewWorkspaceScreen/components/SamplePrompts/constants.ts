@@ -170,7 +170,7 @@ const PROMPT_PLACEHOLDERS: {
 }[] = [
 	{
 		text: msg({
-			message: "What do you want to train?",
+			message: "Describe a model, a dataset or a behavior",
 		}),
 	},
 	{
