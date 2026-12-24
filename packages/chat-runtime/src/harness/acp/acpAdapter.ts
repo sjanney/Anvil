@@ -306,10 +306,19 @@ function providerChangeNotice({ from, to }: ProviderChange): string {
 	return `${change} It continues in a copy of the conversation. The original is unchanged.`;
 }
 
+export type AcpToolServer = {
+	name: string;
+	command: string;
+	args: string[];
+	env: { name: string; value: string }[];
+};
+
 export type AcpAdapterOptions = SpawnAcpOptions & {
 	launch?: () => Promise<
 		Pick<SpawnAcpOptions, "command" | "args" | "env"> & {
 			loginCommand?: string;
+			/** ANVIL: tool servers that each session gets. */
+			mcpServers?: AcpToolServer[];
 		}
 	>;
 	/** Selected for a new session that asks for no mode, when the agent offers it. */
@@ -610,6 +619,8 @@ export class AcpAdapter implements HarnessAdapter {
 	private compactionsSettled: Promise<void> = Promise.resolve();
 	private settleCompactions: (() => void) | null = null;
 
+	private mcpServers: AcpToolServer[] = [];
+
 	constructor(private readonly options: AcpAdapterOptions) {
 		this.main = new SessionStream({
 			idPrefix: "",
@@ -662,7 +673,7 @@ export class AcpAdapter implements HarnessAdapter {
 		// ACP exposes models on session/new; no prompt or mode change is sent.
 		const response = await this.client.request(
 			"session/new",
-			{ cwd, mcpServers: [] },
+			{ cwd, mcpServers: this.mcpServers },
 			this.options.startupTimeoutMs ?? STARTUP_TIMEOUT_MS,
 		);
 		const session = acpNewSessionResponseSchema.parse(response);
@@ -1175,7 +1186,7 @@ export class AcpAdapter implements HarnessAdapter {
 			{
 				sessionId,
 				cwd: this.cwd,
-				mcpServers: [],
+				mcpServers: this.mcpServers,
 				...(cut ? { _meta: airForkPointMeta(cut.upToMessageId) } : {}),
 			},
 			timeoutMs,
@@ -1259,6 +1270,7 @@ export class AcpAdapter implements HarnessAdapter {
 		const launch = await this.options.launch?.();
 		if (this.disposed) return;
 		this.loginCommand = launch?.loginCommand;
+		this.mcpServers = launch?.mcpServers ?? [];
 		const client = new AcpRpcClient({
 			createTransport: (handlers) => {
 				const transport = (this.options.createTransport ?? spawnAcpTransport)(
@@ -1355,7 +1367,7 @@ export class AcpAdapter implements HarnessAdapter {
 						{
 							sessionId,
 							cwd: startOptions.cwd,
-							mcpServers: [],
+							mcpServers: this.mcpServers,
 							...(this.negotiatedVersion >= 2
 								? { replayFrom: { type: "start" } }
 								: {}),
@@ -1403,7 +1415,7 @@ export class AcpAdapter implements HarnessAdapter {
 						);
 						response = await client.request(
 							"session/new",
-							{ cwd: startOptions.cwd, mcpServers: [] },
+							{ cwd: startOptions.cwd, mcpServers: this.mcpServers },
 							startupTimeoutMs,
 						);
 					}
@@ -1422,7 +1434,7 @@ export class AcpAdapter implements HarnessAdapter {
 			} else {
 				response = await client.request(
 					"session/new",
-					{ cwd: startOptions.cwd, mcpServers: [] },
+					{ cwd: startOptions.cwd, mcpServers: this.mcpServers },
 					startupTimeoutMs,
 				);
 			}
