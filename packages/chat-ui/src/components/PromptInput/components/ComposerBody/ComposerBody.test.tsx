@@ -257,3 +257,32 @@ test("⌘↩ on an empty composer asks to steer the queue, and plain Enter does 
 	expect(onEmptyModifierSubmit).toHaveBeenCalledTimes(1);
 	expect(onSubmit).not.toHaveBeenCalled();
 });
+
+test("one undo brings back the words that replaceText replaced", async () => {
+	const { UNDO_COMMAND } = await import("lexical");
+	const { createRef } = await import("react");
+	const ref = createRef<import("../../types").PromptInputHandle>();
+	const view = render(
+		<PromptInput
+			commands={[]}
+			draft={{
+				segments: [{ type: "text", text: "my own words" }],
+				attachments: [],
+			}}
+			mentionProviders={[]}
+			ref={ref}
+		/>,
+	);
+	const editable = view.container.querySelector(
+		"[contenteditable]",
+	) as HTMLElement;
+	await act(async () => ref.current?.replaceText("a template"));
+	expect(editable.textContent).toBe("a template");
+	await act(async () => {
+		getNearestEditorFromDOMNode(editable)?.dispatchCommand(
+			UNDO_COMMAND,
+			undefined,
+		);
+	});
+	expect(editable.textContent).toBe("my own words");
+});

@@ -342,6 +342,17 @@ export function ComposerBody({
 				if (restored.usedDictation) usedDictationRef.current = true;
 				editor.focus();
 			},
+			replaceText(text: string) {
+				// ANVIL: discrete, so the caller can measure the new height at once.
+				editor.update(
+					() => {
+						$getRoot().clear();
+						$appendDraftSegments([{ type: "text", text }]);
+					},
+					{ discrete: true, tag: HISTORY_PUSH_TAG },
+				);
+				focusAtEnd();
+			},
 			isEmpty() {
 				return (
 					editor
@@ -1175,8 +1186,10 @@ export function ComposerBody({
 				}
 				placeholder={
 					<span
+						// ANVIL: a changed placeholder fades in.
+						key={placeholder}
 						className={cn(
-							"pointer-events-none absolute text-sm leading-[1.625]",
+							"fade-in pointer-events-none absolute animate-in text-sm leading-[1.625] duration-150",
 							inline
 								? "top-[3px] left-0 text-muted-foreground"
 								: field
