@@ -61,6 +61,16 @@ async function exec(command: string[]): Promise<Result> {
 	return { ok: status === 0, output: `${stdout}\n${stderr}` };
 }
 
+/** The end of a turbo run is about caches, so prefer the lines that name a failure. */
+function failureLines(output: string): string {
+	const named = output
+		.split("\n")
+		.filter((line) => /\(fail\)|\berror\b(:|\[| TS)|^Failed:/.test(line));
+	return named.length
+		? named.slice(0, 40).join("\n")
+		: output.trimEnd().slice(-4000);
+}
+
 const command = (name: string, ...parts: string[]): Check => ({
 	name,
 	run: () => exec(parts),
@@ -149,7 +159,7 @@ for (const name of named.length ? named : Object.keys(GROUPS)) {
 				console.log(`${ok ? "ok  " : "FAIL"}  ${check.name}  ${seconds}s`);
 				if (ok) return;
 				failed.push(check.name);
-				console.log(isCi ? output : output.trimEnd().slice(-4000));
+				console.log(isCi ? output : failureLines(output));
 				if (!isCi) console.log(`Full output: ${log}`);
 			}),
 		);

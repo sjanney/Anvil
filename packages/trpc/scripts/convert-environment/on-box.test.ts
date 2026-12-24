@@ -1,4 +1,4 @@
-import { afterAll, expect, test } from "bun:test";
+import { afterAll, test as anyTest, expect } from "bun:test";
 import * as fs from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
@@ -6,6 +6,9 @@ import {
 	renderContractShell,
 	SANDBOX_PATHS,
 } from "@superset/shared/sandbox/contract";
+
+// ANVIL: the scripts under test run on Linux, and rootdiff.py needs it.
+const test = anyTest.skipIf(process.platform !== "linux");
 
 const dir = fs.mkdtempSync(join(tmpdir(), "on-box-"));
 afterAll(() => fs.rmSync(dir, { recursive: true, force: true }));
