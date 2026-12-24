@@ -16,6 +16,7 @@ import { Link } from "@tanstack/react-router";
 import { useState } from "react";
 import { LuCheck, LuCopy } from "react-icons/lu";
 import { useCopyToClipboard } from "renderer/hooks/useCopyToClipboard";
+import { ProviderLogo } from "../../../../../../components/ProviderLogo";
 import { PROVIDER_NAMES } from "../../../../../../utils/providerNames";
 import { shortGpuName } from "../../../../../../utils/shortGpuName";
 import { TABLE_CELL, TABLE_HEAD } from "../../../../../constants";
@@ -145,8 +146,11 @@ export function ChargeTable({
 											</Link>
 										</th>
 										<td className={cn(cell, "text-muted-foreground")}>
-											{PROVIDER_NAMES[charge.provider]},{" "}
-											{shortGpuName(charge.gpuType)}
+											<span className="flex items-center gap-2">
+												<ProviderLogo provider={charge.provider} />
+												{PROVIDER_NAMES[charge.provider]},{" "}
+												{shortGpuName(charge.gpuType)}
+											</span>
 										</td>
 										<td className={cn(cell, "text-muted-foreground")}>
 											{charge.startedBy === "agent" ? (

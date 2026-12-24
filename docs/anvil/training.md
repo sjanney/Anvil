@@ -283,6 +283,9 @@ in your browser, where you choose the GPU and start the deployment.
 > A deployment on Baseten costs money until you delete it there. The limits and the Costs
 > page of Anvil do not include it.
 
+The names and logos of Runpod and Baseten belong to them. They show where a run trains, and do
+not mean a partnership or an endorsement.
+
 > [!NOTE]
 > SSH machines and providers are new, and were tested with simulated machines only. Start
 > with one small run, and check at the provider that its machine is gone afterwards.

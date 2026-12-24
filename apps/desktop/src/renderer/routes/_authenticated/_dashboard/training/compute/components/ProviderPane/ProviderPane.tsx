@@ -2,6 +2,7 @@ import type { Costs, ProviderGpu, ProviderStatus } from "@anvil/core";
 import { Plural, Trans } from "@lingui/react/macro";
 import { Button } from "@superset/ui/button";
 import type { ReactNode } from "react";
+import { ProviderLogo } from "../../../../components/ProviderLogo";
 import { PROVIDER_NAMES } from "../../../../utils/providerNames";
 import { runCost } from "../../../../utils/runCost";
 import { isContactLost, placeKey } from "../../../../utils/runPlace";
@@ -53,7 +54,16 @@ export function ProviderPane({
 	const isReady = supported && connected;
 
 	return (
-		<ComputePane back={back} title={name} actions={isReady && <NewRunButton />}>
+		<ComputePane
+			back={back}
+			title={
+				<span className="flex items-center gap-2">
+					<ProviderLogo provider={provider} />
+					{name}
+				</span>
+			}
+			actions={isReady && <NewRunButton />}
+		>
 			{!supported ? (
 				<ComputeVerdict title={<Trans>{name} is not available yet</Trans>}>
 					<Trans>
