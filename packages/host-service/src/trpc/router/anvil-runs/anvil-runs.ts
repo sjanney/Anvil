@@ -3,6 +3,8 @@ import {
 	experimentInputSchema,
 	guidedRunSchema,
 	guidedRunSpec,
+	isDatasetFile,
+	type RunPlace,
 	type RunSpec,
 	runPlaceSchema,
 	runSpecSchema,
@@ -54,20 +56,84 @@ const runId = z.object({ id: z.uuid() });
 const byAgent = { terminalId: z.string().min(1).max(200).optional() };
 const note = z.string().trim().max(4000);
 const runLinks = z.object({
-	experimentId: z.uuid().optional(),
+	/** An agent's run joins the active experiment of its workspace, unless this is "none". */
+	experimentId: z.uuid().or(z.literal("none")).optional(),
 	hypothesis: note.optional(),
 	/** Terminal of the agent that Anvil wakes when the run ends. */
 	terminalId: z.string().min(1).max(200).optional(),
 });
 
 function links(
-	{ terminalId, ...rest }: z.output<typeof runLinks>,
+	{ terminalId, experimentId, ...rest }: z.output<typeof runLinks>,
 	store: TerminalAgentStore,
 ) {
 	const agent = terminalId
 		? store.getChatOrTerminalAgent(terminalId)
 		: undefined;
-	return { ...rest, notify: agent?.endedAt === undefined ? agent : undefined };
+	return {
+		...rest,
+		experimentId: experimentId === "none" ? undefined : experimentId,
+		notify: agent?.endedAt === undefined ? agent : undefined,
+	};
+}
+
+/** Links of a new run, which counts in the experiment that its agent works on. */
+function newLinks(
+	runs: AnvilRuns,
+	input: z.output<typeof runLinks> & { workspaceId?: string },
+	store: TerminalAgentStore,
+) {
+	const { terminalId, experimentId, hypothesis, workspaceId } = input;
+	return links(
+		{
+			terminalId,
+			hypothesis,
+			experimentId:
+				experimentId ??
+				(terminalId && workspaceId
+					? runs.experiments.activeIn(workspaceId)
+					: undefined),
+		},
+		store,
+	);
+}
+
+/** Tells an agent if it can end its turn and wait for a message. */
+function withNotice<T extends object>(
+	run: T,
+	{ terminalId }: { terminalId?: string },
+	{ notify }: { notify?: unknown },
+) {
+	return {
+		...run,
+		willNotify: Boolean(notify),
+		notifyReason: notify
+			? "Anvil sends you a message when this run ends. End your turn, and do not poll."
+			: `${
+					terminalId
+						? "Anvil does not know an open agent session with this terminal."
+						: "This command did not come from an agent session in Anvil."
+				} No message will come. Wait with: anvil run wait <run id>`,
+	};
+}
+
+/** A run with missing data fails after it waited in the queue, and uses up budget. */
+function assertData(
+	runs: AnvilRuns,
+	target: { projectId: string; workspaceId?: string; place?: RunPlace },
+	spec: RunSpec,
+) {
+	if (remotePlace(target.place)) return;
+	for (const path of spec.data ?? []) {
+		const found = runs.findData(target.projectId, target.workspaceId, path);
+		if (found === path) continue;
+		throw new TRPCError({
+			code: "PRECONDITION_FAILED",
+			message: found
+				? `${path} is not in this workspace, because Git ignores it. It is in the main project folder. Use the full path in the arguments and in data: ${found}`
+				: `The data does not exist: ${path}. Give a path relative to the project, or a full path.`,
+		});
+	}
 }
 
 function assertTarget(
@@ -89,6 +155,9 @@ function startedBy({ terminalId }: { terminalId?: string }, freeOnly = false) {
 	return terminalId || freeOnly ? ("agent" as const) : ("user" as const);
 }
 
+/** The ID of the new run. A repeated request with the same ID starts nothing. */
+const newRunId = z.uuid().optional();
+
 /** Agent tools and CLI commands set it, so they can never spend money. */
 const freeOnly = z.boolean().optional();
 
@@ -96,6 +165,55 @@ function withTimeLimit(spec: RunSpec, maxMinutes: number | undefined): RunSpec {
 	return maxMinutes
 		? { ...spec, limits: { ...spec.limits, maxMinutes } }
 		: spec;
+}
+
+const guidedInput = runLinks.extend({
+	projectId: z.string().min(1),
+	workspaceId: z.string().min(1).optional(),
+	run: guidedRunSchema,
+	place: runPlaceSchema.optional(),
+	maxMinutes: z.number().int().min(1).optional(),
+});
+
+/** Checks what a built-in recipe needs, and builds its spec. */
+async function guidedSpec(
+	runs: AnvilRuns,
+	{ run, place, maxMinutes, ...target }: z.output<typeof guidedInput>,
+) {
+	assertTarget(runs, target);
+	let interpreter = runs.pythonPath() ?? undefined;
+	const remote = remotePlace(place);
+	if (remote) {
+		// The spec says python3, and each machine runs its own in its place.
+		interpreter = undefined;
+		// launch checks that the machine can do the run.
+		const hasGpu =
+			remote.kind === "provider" ||
+			!!runs.places.machines.require(remote.machineId).lastCheck?.gpus.length;
+		if (run.recipe === "lora" && hasGpu) run.gpuCount = 1;
+	} else {
+		if (run.recipe === "linear-regression" && !(await runs.compute()).python) {
+			throw new TRPCError({
+				code: "PRECONDITION_FAILED",
+				message: "The built-in recipe requires Python 3.",
+			});
+		}
+		if (run.recipe === "lora") {
+			if (isDatasetFile(run.dataset)) {
+				const { projectId, workspaceId } = target;
+				const found = runs.findData(projectId, workspaceId, run.dataset);
+				if (!found)
+					throw new TRPCError({
+						code: "PRECONDITION_FAILED",
+						message: `The dataset file does not exist: ${run.dataset}. Give a path relative to the project, or a full path.`,
+					});
+				run.dataset = found;
+			}
+			await assertLoraPackages(interpreter);
+			if ((await runs.compute()).gpus.length > 0) run.gpuCount = 1;
+		}
+	}
+	return withTimeLimit(guidedRunSpec(run, interpreter), maxMinutes);
 }
 
 export const anvilRunsRouter = router({
@@ -163,8 +281,9 @@ export const anvilRunsRouter = router({
 			}),
 		)
 		.mutation(async ({ ctx, input }) => {
-			const { projectId, workspaceId, spec, place, ...rest } = input;
+			const { projectId, workspaceId, spec, place } = input;
 			assertTarget(ctx.anvilRuns, input);
+			assertData(ctx.anvilRuns, input, spec);
 			// The host looks up the price that the person will see.
 			const priced = await ctx.anvilRuns.price(spec, { place });
 			const proposal = ctx.anvilRuns.propose(
@@ -172,7 +291,7 @@ export const anvilRunsRouter = router({
 				workspaceId,
 				priced.spec,
 				{
-					...links(rest, ctx.terminalAgentStore),
+					...newLinks(ctx.anvilRuns, input, ctx.terminalAgentStore),
 					place,
 					usdPerHour: priced.usdPerHour,
 				},
@@ -213,7 +332,11 @@ export const anvilRunsRouter = router({
 		}),
 	evaluate: localRun
 		.input(
-			evaluationInput.extend({ id: z.uuid(), projectId: z.string().min(1) }),
+			evaluationInput.extend({
+				...runLinks.shape,
+				id: z.uuid(),
+				projectId: z.string().min(1),
+			}),
 		)
 		.mutation(async ({ ctx, input }) => {
 			if (!ctx.anvilRuns.hasProject(input.projectId)) {
@@ -222,7 +345,8 @@ export const anvilRunsRouter = router({
 					message: "The project is unavailable on this host.",
 				});
 			}
-			return ctx.anvilRuns.launch(
+			const linked = links(input, ctx.terminalAgentStore);
+			const run = await ctx.anvilRuns.launch(
 				input.projectId,
 				undefined,
 				evaluationSpec(
@@ -231,7 +355,9 @@ export const anvilRunsRouter = router({
 					ctx.anvilRuns.pythonPath() ?? undefined,
 				),
 				{
+					...linked,
 					id: input.id,
+					startedBy: startedBy(input),
 					configuration: {
 						recipe: "evaluation",
 						model: input.checkpoint
@@ -240,6 +366,7 @@ export const anvilRunsRouter = router({
 					},
 				},
 			);
+			return run && withNotice(run, input, linked);
 		}),
 
 	setTrainingPython: localRun
@@ -331,15 +458,18 @@ export const anvilRunsRouter = router({
 				place: runPlaceSchema.optional(),
 			}),
 		)
-		.mutation(({ ctx, input }) => {
-			const { id, projectId, workspaceId, spec, place, ...rest } = input;
+		.mutation(async ({ ctx, input }) => {
+			const { id, projectId, workspaceId, spec, place } = input;
 			assertTarget(ctx.anvilRuns, input);
-			return ctx.anvilRuns.launch(projectId, workspaceId, spec, {
-				...links(rest, ctx.terminalAgentStore),
+			assertData(ctx.anvilRuns, input, spec);
+			const linked = newLinks(ctx.anvilRuns, input, ctx.terminalAgentStore);
+			const run = await ctx.anvilRuns.launch(projectId, workspaceId, spec, {
+				...linked,
 				id,
 				place,
-				startedBy: startedBy(rest),
+				startedBy: startedBy(input),
 			});
+			return run && withNotice(run, input, linked);
 		}),
 	rerun: localRun
 		.input(
@@ -348,20 +478,24 @@ export const anvilRunsRouter = router({
 				seed: runSpecSchema.shape.seed,
 				name: runSpecSchema.shape.name.optional(),
 				exact: z.boolean().optional(),
+				newId: newRunId,
 				place: runPlaceSchema.optional(),
 				freeOnly,
 			}),
 		)
-		.mutation(({ ctx, input }) => {
-			const { id, seed, name, exact, place, freeOnly, ...rest } = input;
-			return ctx.anvilRuns.rerun(id, {
-				...links(rest, ctx.terminalAgentStore),
+		.mutation(async ({ ctx, input }) => {
+			const { id, seed, name, exact, newId, place, freeOnly, ...rest } = input;
+			const linked = links(rest, ctx.terminalAgentStore);
+			const { run, differences } = await ctx.anvilRuns.rerun(id, {
+				...linked,
+				newId,
 				place,
 				startedBy: startedBy(rest, freeOnly),
 				seed,
 				name,
 				exact,
 			});
+			return { run: run && withNotice(run, rest, linked), differences };
 		}),
 	resume: localRun
 		.input(
@@ -370,21 +504,33 @@ export const anvilRunsRouter = router({
 				checkpoint: z.string().min(1).max(255).optional(),
 				name: runSpecSchema.shape.name.optional(),
 				maxMinutes: z.number().int().min(1).optional(),
+				newId: newRunId,
 				place: runPlaceSchema.optional(),
 				freeOnly,
 			}),
 		)
-		.mutation(({ ctx, input }) => {
-			const { id, checkpoint, name, maxMinutes, place, freeOnly, ...rest } =
-				input;
-			return ctx.anvilRuns.resume(id, {
-				...links(rest, ctx.terminalAgentStore),
+		.mutation(async ({ ctx, input }) => {
+			const {
+				id,
+				checkpoint,
+				name,
+				maxMinutes,
+				newId,
+				place,
+				freeOnly,
+				...rest
+			} = input;
+			const linked = links(rest, ctx.terminalAgentStore);
+			const run = await ctx.anvilRuns.resume(id, {
+				...linked,
+				newId,
 				place,
 				startedBy: startedBy(rest, freeOnly),
 				checkpoint,
 				name,
 				maxMinutes,
 			});
+			return run && withNotice(run, rest, linked);
 		}),
 	note: localRun
 		.input(
@@ -441,73 +587,44 @@ export const anvilRunsRouter = router({
 			),
 	}),
 	launchGuided: localRun
-		.input(
-			runLinks.extend({
-				id: z.uuid().optional(),
-				projectId: z.string().min(1),
-				workspaceId: z.string().min(1).optional(),
-				run: guidedRunSchema,
-				place: runPlaceSchema.optional(),
-				maxMinutes: z.number().int().min(1).optional(),
-			}),
-		)
+		.input(guidedInput.extend({ id: z.uuid().optional() }))
 		.mutation(async ({ ctx, input }) => {
-			const {
+			const { id, projectId, workspaceId, place } = input;
+			const spec = await guidedSpec(ctx.anvilRuns, input);
+			const linked = newLinks(ctx.anvilRuns, input, ctx.terminalAgentStore);
+			const run = await ctx.anvilRuns.launch(projectId, workspaceId, spec, {
+				...linked,
 				id,
-				projectId,
-				workspaceId,
-				run: _,
 				place,
-				maxMinutes,
-				...rest
-			} = input;
-			assertTarget(ctx.anvilRuns, input);
-			let interpreter = ctx.anvilRuns.pythonPath() ?? undefined;
-			const remote = remotePlace(place);
-			if (remote) {
-				// The spec says python3, and each machine runs its own in its place.
-				interpreter = undefined;
-				// launch checks that the machine can do the run.
-				const hasGpu =
-					remote.kind === "provider" ||
-					!!ctx.anvilRuns.places.machines.require(remote.machineId).lastCheck
-						?.gpus.length;
-				if (input.run.recipe === "lora" && hasGpu) input.run.gpuCount = 1;
-			} else {
-				if (
-					input.run.recipe === "linear-regression" &&
-					!(await ctx.anvilRuns.compute()).python
-				) {
-					throw new TRPCError({
-						code: "PRECONDITION_FAILED",
-						message: "The built-in recipe requires Python 3.",
-					});
-				}
-				if (input.run.recipe === "lora") {
-					await assertLoraPackages(interpreter);
-					if ((await ctx.anvilRuns.compute()).gpus.length > 0)
-						input.run.gpuCount = 1;
-				}
-			}
-			return ctx.anvilRuns.launch(
+				startedBy: startedBy(input),
+				configuration:
+					input.run.recipe === "linear-regression"
+						? { recipe: input.run.recipe }
+						: {
+								recipe: input.run.recipe,
+								model: input.run.model,
+								dataset: input.run.dataset,
+							},
+			});
+			return run && withNotice(run, input, linked);
+		}),
+	proposeGuided: localRun
+		.input(guidedInput)
+		.mutation(async ({ ctx, input }) => {
+			const { projectId, workspaceId, place } = input;
+			const spec = await guidedSpec(ctx.anvilRuns, input);
+			const priced = await ctx.anvilRuns.price(spec, { place });
+			const proposal = ctx.anvilRuns.propose(
 				projectId,
 				workspaceId,
-				withTimeLimit(guidedRunSpec(input.run, interpreter), maxMinutes),
+				priced.spec,
 				{
-					...links(rest, ctx.terminalAgentStore),
-					id,
+					...newLinks(ctx.anvilRuns, input, ctx.terminalAgentStore),
 					place,
-					startedBy: startedBy(rest),
-					configuration:
-						input.run.recipe === "linear-regression"
-							? { recipe: input.run.recipe }
-							: {
-									recipe: input.run.recipe,
-									model: input.run.model,
-									dataset: input.run.dataset,
-								},
+					usdPerHour: priced.usdPerHour,
 				},
 			);
+			return { ...proposal, anvilProposalId: proposal.id };
 		}),
 
 	cancel: localRun.input(runId.extend(byAgent)).mutation(({ ctx, input }) => {

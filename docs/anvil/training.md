@@ -89,13 +89,33 @@ Ask for a fine-tune and the agent starts the built-in LoRA recipe with
 `run_fine_tune`. It needs no script.
 
 Anvil messages the agent when its run ends, also if you cancel the run, decline
-the proposal, or quit Anvil during the run. A message waits up to 7 days for the
+or change the proposal, or quit Anvil during the run. A message waits up to 7 days for the
 agent to finish its turn or for you to open its chat again.
 
-For another agent, add a local stdio MCP server with the command `anvil` and the
-arguments `["run", "mcp"]`. `run_launch` starts a run and `run_propose` asks for
-approval first. Other tools cancel and read runs, search models and datasets, and
-report compute status. They reach only the host on the same machine.
+Claude and Codex get Anvil's tools when they start in Anvil, in chats and in
+terminals. There is nothing to set up. For another agent, add a local stdio MCP
+server with the command `anvil` and the arguments `["run", "mcp"]`. The tools reach
+only the host on the same machine.
+
+| Tools | Do |
+| --- | --- |
+| `run_launch`, `run_fine_tune`, `run_propose`, `run_again`, `run_resume`, `run_cancel` | Start, repeat and stop runs |
+| `run_list`, `run_get`, `run_logs`, `checkpoints_list`, `run_note` | Read runs and save notes |
+| `run_evaluate`, `run_answers`, `model_ask`, `runs_compare`, `run_code_diff` | Judge models and runs |
+| `models_search`, `datasets_search`, `dataset_preview`, `projects_list`, `places_list`, `compute_status` | Find models, data and machines |
+| `experiment_*`, `team_*`, `task_*` | Experiments and agent teams |
+
+Answers are short by default. `run_get` with `full` gives everything.
+
+- **Messages.** The answer to a start says if Anvil will message the agent
+  (`willNotify`), and why not. `anvil run wait <id>` waits for a run in a script.
+- **Retries.** A start with the same `requestId` starts one run, so an agent can
+  safely repeat a call that failed.
+- **Experiments.** A run that an agent starts joins the active experiment of its
+  workspace, and uses its budget. The experiment `none` leaves a run out of it.
+- **Data.** Anvil refuses a run on this machine if a file in `data` does not exist.
+  If Git ignores the file and it is only in the main project folder, the error gives
+  its full path.
 
 ## Agent teams
 
@@ -250,7 +270,9 @@ to be running.
 | `anvil run fine-tune --model <id> --dataset <file or id>` | Fine-tune a model with the LoRA recipe |
 | `anvil run launch spec.json --project <name>` | Start a run from a spec. Use `-` to read it from stdin |
 | `anvil run propose spec.json` | Ask for approval first |
-| `anvil run list`, `get <id>`, `logs <id>`, `cancel <id>` | Read and stop runs |
+| `anvil run list`, `get <id>`, `logs <id>`, `cancel <id>` | Read and stop runs. `--full` gives everything |
+| `anvil run wait <id>` | Wait until a run ends |
+| `anvil run evaluate`, `anvil run ask <prompt>` | Score or try a model or a checkpoint |
 | `anvil run again <id>`, `resume <id>`, `compare <id> <id>` | Repeat, continue and compare runs |
 | `anvil run limits` | Show or change the limits |
 

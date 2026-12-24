@@ -2,12 +2,13 @@ import type { ToolCall } from "@superset/chat/protocol";
 import { toolCallCommand, unwrapShellCommand } from "../shellIntent";
 
 const RUN_COMMAND =
-	/(?:^|[\s;&|(])(?:\S*\/)?(?:anvil|paradev|superset)\s+run\s+(launch|starter|fine-tune|again|resume|get|logs|cancel|note)\b([^;&|\n]*)/;
+	/(?:^|[\s;&|(])(?:\S*\/)?(?:anvil|paradev|superset)\s+run\s+(launch|starter|fine-tune|evaluate|again|resume|wait|get|logs|cancel|note)\b([^;&|\n]*)/;
 const STARTS_RUN = new Set([
 	"launch",
 	"starter",
 	"fine-tune",
 	"fine_tune",
+	"evaluate",
 	"again",
 	"resume",
 ]);
@@ -32,7 +33,7 @@ const PROPOSAL_ID = /anvilProposalId(?:"\s*:\s*"|=)([^"\s]+)/;
 
 function anvilTool(item: ToolCall): string | undefined {
 	const name = item.mcpServer?.tool ?? item.toolName.split("__").at(-1);
-	return /^run_(?:launch|fine_tune|again|resume|propose|get|logs|cancel|note)$/.exec(
+	return /^run_(?:launch|fine_tune|evaluate|again|resume|propose|get|logs|cancel|note)$/.exec(
 		name ?? "",
 	)?.[0];
 }
@@ -66,13 +67,15 @@ function launchedRun(item: ToolCall) {
 }
 
 const PROPOSAL_COMMAND =
-	/(?:^|[\s;&|(])(?:\S*\/)?(?:anvil|paradev|superset)\s+run\s+(?:propose|starter)\b/;
+	/(?:^|[\s;&|(])(?:\S*\/)?(?:anvil|paradev|superset)\s+run\s+(?:propose|starter|fine-tune)\b/;
 
 export function anvilProposalCall(item: ToolCall): string | null {
 	if (item.status !== "completed") return null;
 	const command = toolCallCommand(item);
+	const tool = anvilTool(item);
 	const recognized =
-		anvilTool(item) === "run_propose" ||
+		tool === "run_propose" ||
+		tool === "run_fine_tune" ||
 		(command && PROPOSAL_COMMAND.test(unwrapShellCommand(command)));
 	if (!recognized) return null;
 	const marker = PROPOSAL_ID.exec(outputText(item))?.[1];
@@ -82,8 +85,9 @@ export function anvilProposalCall(item: ToolCall): string | null {
 /** Whether the call started the run it shows, and did not only read it. */
 export function launchesAnvilRun(item: ToolCall): boolean {
 	const tool = anvilTool(item);
-	if (tool) return tool === "run_launch" || tool === "run_fine_tune";
+	if (tool)
+		return ["run_launch", "run_fine_tune", "run_evaluate"].includes(tool);
 	const command = toolCallCommand(item);
 	const verb = command && RUN_COMMAND.exec(unwrapShellCommand(command))?.[1];
-	return verb === "launch" || verb === "starter" || verb === "fine-tune";
+	return ["launch", "starter", "fine-tune", "evaluate"].includes(verb || "");
 }

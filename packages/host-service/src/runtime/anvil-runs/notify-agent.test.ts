@@ -113,3 +113,17 @@ test("tells the agent not to restart work that the user stopped", () => {
 	);
 	expect(noticeText({ ...run, status: "interrupted" })).toContain("run_resume");
 });
+
+test("says who canceled a run, and that an approved proposal changed", () => {
+	const run = { id: "id", name: "Run", stopReason: null };
+	const canceled = { ...run, status: "canceled" as const };
+	expect(noticeText({ ...canceled, canceledBy: "user" })).toContain(
+		"canceled by the user",
+	);
+	expect(noticeText({ ...canceled, canceledBy: "agent" })).toContain(
+		"canceled by another agent",
+	);
+	expect(noticeText({ ...run, status: "edited" })).toContain(
+		"changed the settings",
+	);
+});

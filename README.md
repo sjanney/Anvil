@@ -162,6 +162,7 @@ anvil run logs RUN_ID
 anvil run again RUN_ID --seed 2
 anvil run resume RUN_ID
 anvil run compare RUN_ID RUN_ID
+anvil run evaluate --model MODEL --examples test.jsonl --name "Test"
 anvil run mcp
 ```
 

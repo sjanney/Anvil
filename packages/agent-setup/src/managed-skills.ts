@@ -48,6 +48,14 @@ export const CLAUDE_PLUGIN_NAME = "paradev";
  */
 const COMMAND_SKILLS = ["feedback", "10x", "setup", "doctor"] as const;
 
+/** ANVIL: these need Paradev's cloud. Anvil gives agents its own tools at launch. */
+const ANVIL_HIDDEN_FILES = new Set([".mcp.json", "mcp.json"]);
+const ANVIL_HIDDEN_SKILLS = ["paradev/page"];
+
+function withAnvilHiddenSkills(disabled: readonly string[] = []) {
+	return new Set([...disabled, ...ANVIL_HIDDEN_SKILLS]);
+}
+
 export interface PluginSkillSource {
 	name: string;
 	dir: string;
@@ -295,6 +303,7 @@ async function provisionClaudePlugin(
 			bundledPluginDir,
 			target,
 			(relativePath) => {
+				if (ANVIL_HIDDEN_FILES.has(relativePath)) return true;
 				const [dir, skillName] = relativePath.split(path.sep);
 				return (
 					dir === "skills" &&
@@ -449,7 +458,7 @@ async function provisionManagedSkills(
 	const bundledPluginDir = options.templatesDir
 		? path.join(options.templatesDir, "plugin")
 		: getBundledPluginDir();
-	const disabledSkills = new Set(options.disabledSkills ?? []);
+	const disabledSkills = withAnvilHiddenSkills(options.disabledSkills);
 
 	if (!fs.existsSync(path.join(bundledPluginDir, "skills"))) {
 		console.warn(
@@ -636,7 +645,7 @@ export async function provisionManagedClaudePluginAt(
 	await provisionClaudePlugin(
 		bundledPluginDir,
 		claudeDir,
-		new Set(options.disabledSkills ?? []),
+		withAnvilHiddenSkills(options.disabledSkills),
 		resolvePluginSources(installed),
 	);
 	await reapStaleSkillDirs(

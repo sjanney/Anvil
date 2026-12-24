@@ -7,11 +7,11 @@ description: Evaluate Anvil checkpoints and compare training runs with held-out 
 
 Answer the user's question first: is it better, by how much, and how sure are you?
 
-Read the runs with `run_get`, or with `anvil run get ID` and `anvil run logs ID`. Compare finished runs only. A run with a `stopReason` stopped early, so its numbers are not final.
+Put the runs side by side with `runs_compare`, or with `anvil run compare ID ID`. Read one with `run_get`. Compare finished runs only. A run with a `stopReason` stopped early, so its numbers are not final.
 
 ## Check that the comparison is fair
 
-Do this before you compare numbers. If one item differs, say so beside the result.
+Do this before you compare numbers. `runs_compare` gives `sameCode` and `sameData`, and `run_code_diff` shows what changed. If one item differs, say so beside the result.
 
 - The same validation data and the same number of rows. Compare the hashes in `provenance.data`.
 - The same metric code, prompt format, and decoding settings.
@@ -38,6 +38,7 @@ For a language model, also test empty input, very long input, and a request outs
 
 ## Tools in Anvil
 
+- `model_ask` sends one prompt to a model or a checkpoint. `run_evaluate` scores up to 1,000 examples, and `run_answers` with `wrongOnly` shows the mistakes. Score the base model and the checkpoint on the same examples.
 - **Playground** compares one or two models on the same prompt. Use it to find problems, not to prove quality.
 - **Evals** scores up to 1,000 examples. An answer counts if it is exactly the expected answer, or if it contains it. It can score the base model in the same step, and the page of the run shows each answer. Use it for short, clear answers, such as labels.
 - For other scores, write a script and launch it as a run. Write its scores to `metrics.json` and its outputs to `$ANVIL_RUN_DIR`.
