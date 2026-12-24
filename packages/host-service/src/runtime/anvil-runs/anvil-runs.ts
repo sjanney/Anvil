@@ -31,6 +31,7 @@ import {
 	desc,
 	eq,
 	getTableColumns,
+	gte,
 	inArray,
 	isNotNull,
 	isNull,
@@ -1396,6 +1397,11 @@ export class AnvilRuns {
 					isNull(anvilTrainingRuns.place),
 					isNotNull(anvilTrainingRuns.startedAt),
 					ne(anvilTrainingRuns.id, run.id),
+					// Only a run that was active since then can have written one.
+					or(
+						isNull(anvilTrainingRuns.finishedAt),
+						gte(anvilTrainingRuns.finishedAt, since - STOP_GRACE_MS),
+					),
 				),
 			)
 			.all()
@@ -2006,7 +2012,7 @@ export class AnvilRuns {
 		);
 		return kept.length === found.length
 			? `[anvil] Saved ${kept.length} checkpoint(s) with the run.\n`
-			: `[anvil] Saved ${kept.length} of ${found.length} checkpoints with the run. The others stay in the project folder because the disk is almost full.\n`;
+			: `[anvil] Saved ${kept.length} of ${found.length} checkpoints with the run. The others stay in the project folder because the disk is almost full or a checkpoint of that name is there.\n`;
 	}
 
 	private async prune(id: string, keepLast: number) {

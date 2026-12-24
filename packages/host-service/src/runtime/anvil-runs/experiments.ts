@@ -3,7 +3,7 @@ import { join } from "node:path";
 import { type ExperimentInput, experimentResults } from "@anvil/core";
 import { and, asc, desc, eq, inArray } from "drizzle-orm";
 import { anvilExperiments, anvilTrainingRuns, type HostDb } from "../../db";
-import { readRunArtifacts } from "./artifacts";
+import { readRunMetrics } from "./artifacts";
 import { TrainingError } from "./training-error";
 
 export type Experiment = typeof anvilExperiments.$inferSelect;
@@ -108,8 +108,7 @@ export class AnvilExperiments {
 		const runs = await Promise.all(
 			rows.map(async (row) => ({
 				row,
-				metrics: (await readRunArtifacts(join(this.outputRoot, row.id)))
-					.metrics,
+				metrics: await readRunMetrics(join(this.outputRoot, row.id)),
 			})),
 		);
 		return {

@@ -143,7 +143,8 @@ export async function keepCheckpoints(
 	)) {
 		const target = join(runDir, "checkpoints", name);
 		if (existsSync(target)) {
-			kept.push(name);
+			// Never write over it. It counts only if it is a copy of this one.
+			if (isCopy(path, target, files)) kept.push(name);
 			continue;
 		}
 		if (bytes > left) continue;
@@ -184,6 +185,17 @@ export async function keepCheckpoints(
 	)[0];
 	if (newest) saveTrainerHistory(runDir, newest.log_history);
 	return kept;
+}
+
+function isCopy(source: string, target: string, files: string[]) {
+	const read = (folder: string, file: string) =>
+		statSync(join(folder, file), { throwIfNoEntry: false });
+	return files.every((file) => {
+		const [from, to] = [read(source, file), read(target, file)];
+		return (
+			from?.size === to?.size && from?.mtime.getTime() === to?.mtime.getTime()
+		);
+	});
 }
 
 /** A list of checkpoints shows when the script wrote them, not when Anvil copied them. */
