@@ -61,14 +61,19 @@ async function exec(command: string[]): Promise<Result> {
 	return { ok: status === 0, output: `${stdout}\n${stderr}` };
 }
 
-/** The end of a turbo run is about caches, so prefer the lines that name a failure. */
+/** Clearest first: a test that passes can print "error:" too. */
+const FAILURE_LINES = [
+	/\(fail\)|^ FAIL |\berror TS\d+|^Failed:/,
+	/\berror\b[:[]/,
+];
+
 function failureLines(output: string): string {
-	const named = output
-		.split("\n")
-		.filter((line) => /\(fail\)|\berror\b(:|\[| TS)|^Failed:/.test(line));
-	return named.length
-		? named.slice(0, 40).join("\n")
-		: output.trimEnd().slice(-4000);
+	const lines = output.split("\n");
+	for (const pattern of FAILURE_LINES) {
+		const named = lines.filter((line) => pattern.test(line));
+		if (named.length) return named.slice(0, 40).join("\n");
+	}
+	return output.trimEnd().slice(-4000);
 }
 
 const command = (name: string, ...parts: string[]): Check => ({
