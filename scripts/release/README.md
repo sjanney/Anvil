@@ -3,6 +3,16 @@
 The release toolchain is `scripts/release/*.ts` (TypeScript, run by Bun — no build
 step). One entry point: **`bun run release`**.
 
+## Anvil: release from GitHub
+
+1. Open **Actions → Release Desktop App → Run workflow**, keep `main`, and type the
+   version, for example `2.0.22`. Leave it empty for a test build with no release.
+2. When the run is green, open **Releases**, try the draft, and choose **Publish**.
+
+The version is set in the build only, so `main` needs no version PR. Publishing makes
+the `desktop-v<version>` tag. The rest of this file describes the command-line way
+from Paradev. Before you use it, run `gh repo set-default sjanney/Anvil`.
+
 ## Model
 
 - **desktop == host-service == cli** at each desktop release — one unified plain
