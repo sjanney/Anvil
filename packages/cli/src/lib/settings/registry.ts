@@ -150,7 +150,7 @@ export const SETTINGS: SettingDefinition[] = [
 		section: "git",
 		store: "hostService",
 		description:
-			"Directory where workspace worktrees are created (default: ~/.paradev/worktrees)",
+			"Directory where workspace worktrees are created (default: worktrees in the Anvil data folder)",
 		defaultValue: null,
 	},
 	// Notifications

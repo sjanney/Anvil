@@ -8,6 +8,7 @@ import {
 	DialogTitle,
 } from "@superset/ui/dialog";
 import { useState } from "react";
+import { defaultProjectsDir } from "renderer/lib/default-folders";
 import { electronTrpc } from "renderer/lib/electron-trpc";
 import { getHostServiceClientByUrl } from "renderer/lib/host-service-client";
 import { showHostServiceUnavailableToast } from "renderer/lib/host-service-unavailable";
@@ -47,7 +48,7 @@ export function TemplateGalleryModal({
 	const hostService = useLocalHostService();
 	const finalizeSetup = useFinalizeProjectSetup();
 	const { data: homeDir } = electronTrpc.window.getHomeDir.useQuery();
-	const parentDir = homeDir ? `${homeDir}/.paradev/projects` : null;
+	const parentDir = homeDir ? defaultProjectsDir(homeDir) : null;
 	const [cloningId, setCloningId] = useState<string | null>(null);
 	const [createError, setCreateError] = useState<string | null>(null);
 

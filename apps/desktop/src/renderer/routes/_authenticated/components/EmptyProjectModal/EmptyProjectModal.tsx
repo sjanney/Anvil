@@ -16,6 +16,7 @@ import { Label } from "@superset/ui/label";
 import { toast } from "@superset/ui/sonner";
 import { useEffect, useState } from "react";
 import { LuFolderOpen, LuLoaderCircle } from "react-icons/lu";
+import { defaultProjectsDir } from "renderer/lib/default-folders";
 import { electronTrpc } from "renderer/lib/electron-trpc";
 import { getHostServiceClientByUrl } from "renderer/lib/host-service-client";
 import { showHostServiceUnavailableToast } from "renderer/lib/host-service-unavailable";
@@ -53,7 +54,7 @@ export function EmptyProjectModal({
 
 	useEffect(() => {
 		if (parentDir || !homeDir) return;
-		setParentDir(`${homeDir}/.paradev/projects`);
+		setParentDir(defaultProjectsDir(homeDir));
 	}, [homeDir, parentDir]);
 
 	const reset = () => {
