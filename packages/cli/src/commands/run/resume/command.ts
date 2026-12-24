@@ -6,6 +6,7 @@ import {
 	runLinks,
 	runOptions,
 	runOverSsh,
+	startedMessage,
 	toFlags,
 } from "../local";
 
@@ -49,6 +50,6 @@ export default command({
 			freeOnly: true,
 			...runLinks(options),
 		});
-		return { data, message: data ? `${data.id} (${data.status})` : undefined };
+		return { data, message: startedMessage(data) };
 	},
 });

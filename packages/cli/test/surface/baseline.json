@@ -3303,6 +3303,49 @@
 				}
 			]
 		},
+		"run ask": {
+			"runnable": true,
+			"sandbox": false,
+			"options": [
+				{
+					"name": "checkpoint",
+					"aliases": [],
+					"type": "string",
+					"required": false
+				},
+				{
+					"name": "checkpoint-run",
+					"aliases": [],
+					"type": "string",
+					"required": false
+				},
+				{
+					"name": "data-dir",
+					"aliases": [],
+					"type": "string",
+					"required": false
+				},
+				{
+					"name": "max-tokens",
+					"aliases": [],
+					"type": "number",
+					"required": false,
+					"int": true
+				},
+				{
+					"name": "model",
+					"aliases": [],
+					"type": "string",
+					"required": false
+				}
+			],
+			"args": [
+				{
+					"name": "prompt",
+					"required": true
+				}
+			]
+		},
 		"run cancel": {
 			"runnable": true,
 			"sandbox": false,
@@ -3354,6 +3397,73 @@
 					"required": true
 				}
 			]
+		},
+		"run evaluate": {
+			"runnable": true,
+			"sandbox": false,
+			"options": [
+				{
+					"name": "checkpoint",
+					"aliases": [],
+					"type": "string",
+					"required": false
+				},
+				{
+					"name": "checkpoint-run",
+					"aliases": [],
+					"type": "string",
+					"required": false
+				},
+				{
+					"name": "contains",
+					"aliases": [],
+					"type": "boolean",
+					"required": false
+				},
+				{
+					"name": "data-dir",
+					"aliases": [],
+					"type": "string",
+					"required": false
+				},
+				{
+					"name": "examples",
+					"aliases": [],
+					"type": "string",
+					"required": true
+				},
+				{
+					"name": "experiment",
+					"aliases": [],
+					"type": "string",
+					"required": false
+				},
+				{
+					"name": "hypothesis",
+					"aliases": [],
+					"type": "string",
+					"required": false
+				},
+				{
+					"name": "model",
+					"aliases": [],
+					"type": "string",
+					"required": false
+				},
+				{
+					"name": "name",
+					"aliases": [],
+					"type": "string",
+					"required": true
+				},
+				{
+					"name": "project",
+					"aliases": [],
+					"type": "string",
+					"required": false
+				}
+			],
+			"args": []
 		},
 		"run experiment": {
 			"runnable": false,
@@ -3563,6 +3673,13 @@
 					"required": false
 				},
 				{
+					"name": "max-minutes",
+					"aliases": [],
+					"type": "number",
+					"required": false,
+					"int": true
+				},
+				{
 					"name": "model",
 					"aliases": [],
 					"type": "string",
@@ -3578,6 +3695,12 @@
 					"name": "project",
 					"aliases": [],
 					"type": "string",
+					"required": false
+				},
+				{
+					"name": "propose",
+					"aliases": [],
+					"type": "boolean",
 					"required": false
 				},
 				{
@@ -3618,6 +3741,12 @@
 					"name": "data-dir",
 					"aliases": [],
 					"type": "string",
+					"required": false
+				},
+				{
+					"name": "full",
+					"aliases": [],
+					"type": "boolean",
 					"required": false
 				},
 				{
@@ -3739,7 +3868,38 @@
 					"required": false
 				},
 				{
+					"name": "experiment",
+					"aliases": [],
+					"type": "string",
+					"required": false
+				},
+				{
+					"name": "full",
+					"aliases": [],
+					"type": "boolean",
+					"required": false
+				},
+				{
+					"name": "limit",
+					"aliases": [],
+					"type": "number",
+					"required": false,
+					"int": true
+				},
+				{
+					"name": "project",
+					"aliases": [],
+					"type": "string",
+					"required": false
+				},
+				{
 					"name": "ssh",
+					"aliases": [],
+					"type": "string",
+					"required": false
+				},
+				{
+					"name": "status",
 					"aliases": [],
 					"type": "string",
 					"required": false
@@ -3972,6 +4132,37 @@
 				}
 			],
 			"args": []
+		},
+		"run wait": {
+			"runnable": true,
+			"sandbox": false,
+			"options": [
+				{
+					"name": "data-dir",
+					"aliases": [],
+					"type": "string",
+					"required": false
+				},
+				{
+					"name": "ssh",
+					"aliases": [],
+					"type": "string",
+					"required": false
+				},
+				{
+					"name": "timeout",
+					"aliases": [],
+					"type": "number",
+					"required": false,
+					"int": true
+				}
+			],
+			"args": [
+				{
+					"name": "id",
+					"required": true
+				}
+			]
 		},
 		"schema": {
 			"runnable": true,

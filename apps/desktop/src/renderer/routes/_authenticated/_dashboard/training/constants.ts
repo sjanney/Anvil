@@ -1,5 +1,5 @@
 export const TRAINING_AGENT_PROMPT =
-	"Use the bundled Anvil training skill to help me plan a run. Ask what I want to train and what data I want to use. Choose settings that fit my hardware, launch the run, and tell me how it goes.";
+	"Use the bundled Anvil training skill to help me plan a run. Ask what I want to train and what data I want to use. Check the data, choose settings that fit my hardware, and do a short smoke run. Then tell me the settings, start the full run, and tell me how it goes.";
 
 /** One color for each run in a comparison, in the order of the selection. */
 export const RUN_COLORS = [
