@@ -26,7 +26,7 @@ import {
 	YAxis,
 } from "recharts";
 import { AnvilMetricNumber } from "../../../components/AnvilMetricNumber";
-import { RUN_COLORS } from "../../constants";
+import { RUN_COLORS, RUN_DASHES } from "../../constants";
 import {
 	defaultMetric,
 	metricFormat,
@@ -192,7 +192,7 @@ export function RunProgressChart({
 								dataKey={`run${index}`}
 								stroke={RUN_COLORS[index % RUN_COLORS.length]}
 								strokeWidth={2}
-								strokeLinecap="round"
+								strokeDasharray={RUN_DASHES[index % RUN_DASHES.length]}
 								isAnimationActive={!reducedMotion}
 								animationDuration={REDRAW_MS}
 								animationEasing="ease-out"
@@ -234,13 +234,17 @@ export function RunProgressChart({
 							key={`${entry.name}-${index}`}
 							className="inline-flex items-center gap-1.5"
 						>
-							<span
-								aria-hidden
-								className="size-2 rounded-full"
-								style={{
-									backgroundColor: RUN_COLORS[index % RUN_COLORS.length],
-								}}
-							/>
+							<svg aria-hidden="true" className="h-2 w-6 shrink-0">
+								<line
+									x1="0"
+									y1="4"
+									x2="100%"
+									y2="4"
+									strokeWidth={2}
+									stroke={RUN_COLORS[index % RUN_COLORS.length]}
+									strokeDasharray={RUN_DASHES[index % RUN_DASHES.length]}
+								/>
+							</svg>
 							{entry.name}
 						</li>
 					))}

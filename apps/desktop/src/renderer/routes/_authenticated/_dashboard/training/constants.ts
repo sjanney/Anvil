@@ -6,9 +6,12 @@ export const RUN_COLORS = [
 	"var(--link)",
 	"var(--chart-2)",
 	"var(--chart-3)",
-	"var(--chart-4)",
-	"var(--chart-5)",
+	// The last two are pale in light themes. Text color in the mix gives them contrast.
+	"color-mix(in oklab, var(--chart-4) 62%, var(--foreground))",
+	"color-mix(in oklab, var(--chart-5) 62%, var(--foreground))",
 ];
+/** The line pattern of each run, so color is not the only sign. */
+export const RUN_DASHES = [undefined, "7 3", "2 3", "10 3 2 3", "4 2"];
 
 /** A tab in the header of a pane. */
 export const PANE_TAB =
