@@ -1,0 +1,290 @@
+import { Database } from "bun:sqlite";
+import { expect, test } from "bun:test";
+import { EventEmitter } from "node:events";
+import {
+	existsSync,
+	mkdirSync,
+	mkdtempSync,
+	readdirSync,
+	rmSync,
+	symlinkSync,
+	utimesSync,
+	writeFileSync,
+} from "node:fs";
+import { tmpdir } from "node:os";
+import { join, resolve } from "node:path";
+import { PassThrough } from "node:stream";
+import { runSpecSchema } from "@anvil/core";
+import { runMigrations } from "@superset/shared/sqlite-migrations";
+import { drizzle } from "drizzle-orm/bun-sqlite";
+import type { HostDb } from "../../db";
+import * as schema from "../../db/schema";
+import { AnvilRuns } from "./anvil-runs";
+import { evaluationSpec } from "./local-model";
+
+/** A queue with fake training processes, in folders that the test removes. */
+function setup() {
+	const root = mkdtempSync(join(tmpdir(), "anvil-checkpoints-"));
+	const repo = mkdtempSync(join(tmpdir(), "anvil-project-"));
+	const sqlite = new Database(":memory:");
+	const db = drizzle(sqlite, { schema });
+	runMigrations(db, resolve(import.meta.dir, "../../../drizzle"));
+	db.insert(schema.projects).values({ id: "project", repoPath: repo }).run();
+	const children: EventEmitter[] = [];
+	const open = () =>
+		new AnvilRuns(
+			db as unknown as HostDb,
+			root,
+			() => {
+				const child = Object.assign(new EventEmitter(), {
+					stdin: new PassThrough(),
+					stdout: new PassThrough(),
+					stderr: new PassThrough(),
+				});
+				children.push(child);
+				return child;
+			},
+			undefined,
+			{
+				freeDiskBytes: () => null,
+				discoverGpus: async () => [],
+				reserveGpus: async () => ({
+					devices: [{ index: 0, uuid: "gpu", name: "GPU", memoryMiB: null }],
+					compromised: new AbortController().signal,
+					release: async () => {},
+				}),
+			},
+		);
+	return {
+		root,
+		repo,
+		db,
+		children,
+		open,
+		[Symbol.dispose]() {
+			sqlite.close();
+			rmSync(root, { recursive: true, force: true });
+			rmSync(repo, { recursive: true, force: true });
+		},
+	};
+}
+
+const spec = (name: string, rest = {}) =>
+	runSpecSchema.parse({ version: 1, name, command: "python3", ...rest });
+
+async function until(done: () => unknown) {
+	for (let tries = 0; tries < 400 && !done(); tries += 1) await Bun.sleep(5);
+	expect(done()).toBeTruthy();
+}
+
+/** What Trainer saves. A score makes it comparable with the others. */
+function checkpoint(folder: string, step: number, loss?: number) {
+	mkdirSync(folder, { recursive: true });
+	writeFileSync(join(folder, "config.json"), "{}");
+	writeFileSync(join(folder, "model.safetensors"), "weights");
+	// On Linux a new file can look a few milliseconds older than the clock.
+	const written = new Date(Date.now() + 1000);
+	utimesSync(join(folder, "model.safetensors"), written, written);
+	writeFileSync(
+		join(folder, "trainer_state.json"),
+		JSON.stringify({
+			global_step: step,
+			log_history: loss === undefined ? [] : [{ step, eval_loss: loss }],
+		}),
+	);
+}
+
+const names = async (runs: AnvilRuns, id: string) =>
+	(await runs.progress(id)).checkpoints.map(({ name }) => name);
+
+test("resume continues from the highest step, not from the last copy", async () => {
+	using host = setup();
+	const runs = host.open();
+	runs.enqueue("project", spec("trainer"), "run");
+	for (const step of [500, 1000, 1500])
+		checkpoint(join(host.repo, "out", `checkpoint-${step}`), step);
+	host.children[0]?.emit("close", 1);
+	await until(() => runs.find("run")?.status === "failed");
+	const resumed = await runs.resume("run");
+	expect(resumed?.spec.resume?.checkpoint).toBe("out-checkpoint-1500");
+	await runs.stop();
+});
+
+test("shows the checkpoints of a run that was interrupted by a quit", async () => {
+	using host = setup();
+	const first = host.open();
+	first.enqueue("project", spec("trainer"), "run");
+	checkpoint(join(host.repo, "out", "checkpoint-2"), 2);
+	await first.stop();
+	const runs = host.open();
+	await until(() => existsSync(join(host.root, "run", "checkpoints")));
+	await until(async () => (await names(runs, "run")).length);
+	expect(await names(runs, "run")).toEqual(["out-checkpoint-2"]);
+	await runs.stop();
+});
+
+test("a run with 180 checkpoints shows its last and its best one", async () => {
+	using host = setup();
+	const runs = host.open();
+	runs.enqueue("project", spec("long"), "run");
+	for (let step = 50; step <= 9000; step += 50)
+		checkpoint(
+			join(host.root, "run", "checkpoints", `step-${step}`),
+			step,
+			step === 50 ? 0.1 : 1,
+		);
+	const { checkpoints } = await runs.progress("run");
+	expect(checkpoints[0]?.name).toBe("step-9000");
+	expect(checkpoints.filter(({ best }) => best)).toMatchObject([
+		{ name: "step-50", validationLoss: 0.1 },
+	]);
+	expect((await runs.artifacts("run")).checkpoints).toContain("step-9000");
+	await runs.stop();
+});
+
+test("does not guess the owner of a checkpoint of two runs side by side", async () => {
+	using host = setup();
+	const runs = host.open();
+	runs.enqueue("project", spec("silent"), "silent");
+	runs.enqueue("project", spec("writer", { gpuCount: 1 }), "writer");
+	await until(() => host.children.length === 2);
+	const folder = join(host.repo, "out", "checkpoint-2");
+	checkpoint(folder, 2);
+	host.children[0]?.emit("close", 0);
+	await until(() => runs.find("silent")?.status === "succeeded");
+	expect(await names(runs, "silent")).toEqual([]);
+	expect(runs.find("silent")?.logTail).toContain('the run "writer"');
+	expect(existsSync(join(folder, "model.safetensors"))).toBe(true);
+	await runs.stop();
+});
+
+test("copies a checkpoint with its subfolders, and follows no link out of it", async () => {
+	using host = setup();
+	const runs = host.open();
+	runs.enqueue("project", spec("deepspeed"), "run");
+	const folder = join(host.repo, "out", "checkpoint-2");
+	checkpoint(folder, 2);
+	mkdirSync(join(folder, "global_step2"));
+	writeFileSync(join(folder, "global_step2", "optimizer.pt"), "state");
+	symlinkSync(host.repo, join(folder, "outside"));
+	// The final model holds the checkpoint folders. Each one is listed on its own.
+	writeFileSync(join(host.repo, "out", "config.json"), "{}");
+	writeFileSync(join(host.repo, "out", "model.safetensors"), "weights");
+	const written = new Date(Date.now() + 2000);
+	utimesSync(join(host.repo, "out", "model.safetensors"), written, written);
+	host.children[0]?.emit("close", 0);
+	await until(() => runs.find("run")?.status === "succeeded");
+	const saved = join(host.root, "run", "checkpoints");
+	expect(readdirSync(join(saved, "out-checkpoint-2")).sort()).toEqual([
+		"config.json",
+		"global_step2",
+		"model.safetensors",
+		"trainer_state.json",
+	]);
+	expect(
+		existsSync(join(saved, "out-checkpoint-2", "global_step2", "optimizer.pt")),
+	).toBe(true);
+	expect(existsSync(join(saved, "out", "checkpoint-2"))).toBe(false);
+	expect(await names(runs, "run")).toEqual(["out", "out-checkpoint-2"]);
+	await runs.stop();
+});
+
+test("removes old checkpoints only when asked, and never one that is needed", async () => {
+	using host = setup();
+	const runs = host.open();
+	const id = "0b8a6c9e-9d5e-4f55-9a54-0d4b3c1a2f10";
+	runs.enqueue("project", spec("run"), id);
+	const saved = join(host.root, id, "checkpoints");
+	const losses = [0.5, 0.4, 0.1, 0.3, 0.6, 0.7, 0.8];
+	for (const [index, loss] of losses.entries())
+		checkpoint(join(saved, `step-${index + 1}`), index + 1, loss);
+	// Nothing says how good this one is, so it may be the best.
+	checkpoint(join(saved, "final"), 0);
+	rmSync(join(saved, "final", "trainer_state.json"));
+	runs.setLimits({ keepLastCheckpoints: 2 });
+	await runs.keepCheckpoint(id, "step-1", true);
+	runs.propose(
+		"project",
+		undefined,
+		spec("later", { resume: { runId: id, checkpoint: "step-2" } }),
+	);
+	host.children[0]?.emit("close", 0);
+	await until(() => runs.find(id)?.status === "succeeded");
+	expect(readdirSync(saved).sort()).toEqual([
+		"final",
+		"step-1",
+		"step-2",
+		"step-3",
+		"step-6",
+		"step-7",
+	]);
+	expect(runs.find(id)?.logTail).toContain("Removed 2 old checkpoint(s)");
+	await runs.stop();
+});
+
+test("removes nothing when no checkpoint has a score", async () => {
+	using host = setup();
+	const runs = host.open();
+	runs.enqueue("project", spec("run"), "run");
+	const saved = join(host.root, "run", "checkpoints");
+	for (const step of [1, 2, 3]) checkpoint(join(saved, `step-${step}`), step);
+	runs.setLimits({ keepLastCheckpoints: 1 });
+	host.children[0]?.emit("close", 0);
+	await until(() => runs.find("run")?.status === "succeeded");
+	expect(readdirSync(saved)).toHaveLength(3);
+	await runs.stop();
+});
+
+test("opens the checkpoints of runs older than the newest 100", async () => {
+	using host = setup();
+	const runs = host.open();
+	host.db
+		.insert(schema.anvilTrainingRuns)
+		.values(
+			Array.from({ length: 101 }, (_, index) => ({
+				id: `run-${index}`,
+				projectId: "project",
+				spec: spec("old"),
+				status: "succeeded" as const,
+				createdAt: index,
+				finishedAt: index,
+			})),
+		)
+		.run();
+	checkpoint(join(host.root, "run-0", "checkpoints", "step-1"), 1);
+	expect(await runs.openCheckpoints()).toMatchObject([
+		{ runId: "run-0", name: "step-1" },
+	]);
+	await runs.stop();
+});
+
+test("keeps a run that a waiting evaluation needs, and names it", async () => {
+	using host = setup();
+	const runs = host.open();
+	runs.enqueue("project", spec("trained"), "trained");
+	const folder = join(host.root, "trained", "checkpoints", "step-1");
+	checkpoint(folder, 1);
+	host.children[0]?.emit("close", 0);
+	runs.enqueue("project", spec("busy"), "busy");
+	runs.enqueue(
+		"project",
+		evaluationSpec(
+			{
+				name: "Held-out check",
+				examples: [{ prompt: "a", expected: "b" }],
+				scoring: "exact",
+			},
+			{ model: folder },
+		),
+		"eval",
+	);
+	await expect(runs.remove("trained")).rejects.toThrow("Held-out check");
+	await expect(runs.removeCheckpoint("trained", "step-1")).rejects.toThrow(
+		"Held-out check",
+	);
+	expect(existsSync(folder)).toBe(true);
+	runs.cancel("eval");
+	await runs.remove("trained");
+	expect(existsSync(folder)).toBe(false);
+	await runs.stop();
+});

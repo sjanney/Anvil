@@ -1,35 +1,29 @@
 import { constants } from "node:fs";
-import { lstat, open, readdir, readFile, stat } from "node:fs/promises";
+import { lstat, open, readFile } from "node:fs/promises";
 import { join } from "node:path";
-import {
-	type CheckpointFormat,
-	type RunCheckpoint,
-	type RunMetricSample,
-	runMetricsSchema,
-} from "@anvil/core";
+import { type RunMetricSample, runMetricsSchema } from "@anvil/core";
 import { z } from "zod";
+import {
+	type CheckpointMarks,
+	describeCheckpoint,
+	limitCheckpoints,
+	readCheckpoints,
+} from "./checkpoints";
 import { LOG_METRICS_FILE } from "./log-metrics";
 
 const MAX_METRICS_BYTES = 64 * 1024;
 
-export async function readRunArtifacts(directory: string) {
+export async function readRunArtifacts(
+	directory: string,
+	marks?: CheckpointMarks,
+) {
 	const [metrics, checkpoints] = await Promise.all([
 		readRunMetrics(directory),
-		readdir(join(directory, "checkpoints"), { withFileTypes: true }).catch(
-			() => [],
-		),
+		readCheckpoints(directory, marks),
 	]);
 	return {
 		metrics,
-		checkpoints: checkpoints
-			.filter(
-				(entry) =>
-					(entry.isFile() || entry.isDirectory()) &&
-					!entry.name.startsWith("."),
-			)
-			.map((entry) => entry.name)
-			.sort()
-			.slice(0, 100),
+		checkpoints: limitCheckpoints(checkpoints).map(({ name }) => name),
 	};
 }
 
@@ -83,10 +77,15 @@ async function readMetrics(file: string) {
 const HISTORY_BYTES = 256 * 1024;
 const MAX_SAMPLES = 600;
 
-export async function readRunProgress(directory: string) {
+export async function readRunProgress(
+	directory: string,
+	marks?: CheckpointMarks,
+) {
 	const [samples, checkpoints] = await Promise.all([
 		readSamples(directory),
-		readCheckpointDetails(join(directory, "checkpoints")),
+		readCheckpoints(directory, marks).then((all) =>
+			Promise.all(limitCheckpoints(all).map(describeCheckpoint)),
+		),
 	]);
 	return { samples, checkpoints };
 }
@@ -139,82 +138,6 @@ function parseMetricSample(line: string): RunMetricSample | null {
 	} catch {
 		return null;
 	}
-}
-
-async function readCheckpointDetails(
-	directory: string,
-): Promise<RunCheckpoint[]> {
-	try {
-		if (!(await lstat(directory)).isDirectory()) return [];
-		const names = await readdir(directory);
-		const results = await Promise.all(
-			names
-				.filter((name) => !name.startsWith("."))
-				.sort()
-				.slice(0, 100)
-				.map(async (name) => {
-					const path = join(directory, name);
-					const info = await lstat(path).catch(() => null);
-					if (!info || (!info.isFile() && !info.isDirectory())) return null;
-					return {
-						name,
-						updatedAt: info.mtimeMs,
-						...(info.isFile()
-							? {
-									sizeBytes: info.size,
-									format:
-										name === "bigram.json" ? ("tiny-text" as const) : null,
-									baseModel: null,
-								}
-							: await describeFolder(path)),
-					};
-				}),
-		);
-		return results.filter((checkpoint) => checkpoint !== null);
-	} catch {
-		return [];
-	}
-}
-
-const adapterConfig = z.object({
-	base_model_name_or_path: z.string().nullish(),
-	model: z.string().nullish(),
-});
-
-async function describeFolder(directory: string): Promise<{
-	sizeBytes: number | null;
-	format: CheckpointFormat | null;
-	baseModel: string | null;
-}> {
-	const files = await readdir(directory).catch((): string[] => []);
-	const sizes = await Promise.all(
-		files.map((name) =>
-			stat(join(directory, name)).then(
-				({ size }) => size,
-				() => 0,
-			),
-		),
-	);
-	const sizeBytes = sizes.reduce((sum, size) => sum + size, 0);
-	const hasWeights = files.some((name) => name.endsWith(".safetensors"));
-	if (hasWeights && files.includes("adapter_config.json")) {
-		try {
-			const config = adapterConfig.parse(
-				JSON.parse(
-					await readFile(join(directory, "adapter_config.json"), "utf8"),
-				),
-			);
-			const baseModel = config.base_model_name_or_path ?? config.model;
-			if (baseModel) return { sizeBytes, format: "adapter", baseModel };
-		} catch {
-			return { sizeBytes, format: null, baseModel: null };
-		}
-	}
-	return {
-		sizeBytes,
-		format: hasWeights && files.includes("config.json") ? "model" : null,
-		baseModel: null,
-	};
 }
 
 const answerSchema = z.object({

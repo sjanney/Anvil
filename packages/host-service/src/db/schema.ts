@@ -509,6 +509,12 @@ export const anvilTrainingRuns = sqliteTable(
 		billedUsd: real("billed_usd"),
 		/** Set while a remote run does not answer. The run may still train. */
 		contactLostAt: integer("contact_lost_at"),
+		/** Checkpoints that a person asked Anvil to keep. */
+		keptCheckpoints: text("kept_checkpoints", { mode: "json" }).$type<
+			string[]
+		>(),
+		/** Null until Anvil has looked for checkpoints outside the run folder. */
+		checkpointsSearchedAt: integer("checkpoints_searched_at"),
 	},
 	(table) => [
 		index("anvil_training_runs_experiment_idx").on(table.experimentId),

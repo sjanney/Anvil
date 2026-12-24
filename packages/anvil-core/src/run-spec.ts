@@ -106,6 +106,13 @@ export interface RunCheckpoint {
 	format: CheckpointFormat | null;
 	/** The model that an adapter changes. */
 	baseModel: string | null;
+	/** The training step that saved it, when Anvil knows it. */
+	step?: number;
+	validationLoss?: number;
+	/** The best score of its run. */
+	best?: boolean;
+	/** A person asked Anvil to keep it. */
+	kept?: boolean;
 }
 
 export type CheckpointFormat = "tiny-text" | "adapter" | "model";
@@ -163,6 +170,8 @@ export const trainingLimitsSchema = z.strictObject({
 	maxQueuedRuns: z.number().int().min(1).max(1000),
 	minFreeDiskGiB: z.number().min(0).max(100_000),
 	stallMinutes: z.number().int().min(1).max(43_200),
+	/** When a run ends, keep its best checkpoint and this many of the last. 0 keeps all. */
+	keepLastCheckpoints: z.number().int().min(0).max(1000),
 });
 
 export type TrainingLimits = z.output<typeof trainingLimitsSchema>;
@@ -172,6 +181,7 @@ export const DEFAULT_TRAINING_LIMITS: TrainingLimits = {
 	maxQueuedRuns: 20,
 	minFreeDiskGiB: 10,
 	stallMinutes: 30,
+	keepLastCheckpoints: 0,
 };
 
 /** For built-in runs that save a few kilobytes. */

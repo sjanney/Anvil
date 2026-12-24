@@ -1,6 +1,6 @@
 import { execFile } from "node:child_process";
 import { promisify } from "node:util";
-import { deflateSync } from "node:zlib";
+import { deflateSync, inflateSync } from "node:zlib";
 import { runSpecSchema, SMALL_RUN_DISK_GIB } from "@anvil/core";
 import { z } from "zod";
 import { hubRepoId } from "./hugging-face";
@@ -185,6 +185,17 @@ export function evaluationSpec(
 		],
 		limits: { minFreeDiskGiB: SMALL_RUN_DISK_GIB },
 	});
+}
+
+/** The model paths inside an evaluation spec, which its arguments hold compressed. */
+export function evaluationPayload({ args }: { args: string[] }) {
+	try {
+		return inflateSync(
+			Buffer.from(args.slice(3).join(""), "base64"),
+		).toString();
+	} catch {
+		return "";
+	}
 }
 
 /** The last line of a traceback says what went wrong. */

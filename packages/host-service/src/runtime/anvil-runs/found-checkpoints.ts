@@ -1,27 +1,83 @@
 import {
 	constants,
 	type Dirent,
+	existsSync,
 	readdirSync,
 	readFileSync,
 	statSync,
 } from "node:fs";
-import { copyFile, mkdir, rename, rm } from "node:fs/promises";
-import { join, relative } from "node:path";
+import { copyFile, mkdir, rename, rm, stat, utimes } from "node:fs/promises";
+import { dirname, join, relative } from "node:path";
+import { newestFirst, stepFromName } from "@anvil/core";
 import { saveTrainerHistory } from "./log-metrics";
 
 const MAX_DEPTH = 3;
 const MAX_FOLDERS = 2000;
-const SKIPPED = /^(\.|node_modules$|venv$|__pycache__$|site-packages$)/;
+// A `tmp-checkpoint-` folder is one that Trainer is still writing.
+const SKIPPED =
+	/^(\.|node_modules$|venv$|__pycache__$|site-packages$|tmp-checkpoint-)/;
 
 export interface FoundCheckpoint {
 	path: string;
 	name: string;
+	/** Paths inside the folder. */
 	files: string[];
 	bytes: number;
+	/** When the script wrote the weights. */
+	written: number;
+	/** Links are not followed, so they are not copied. */
+	links: number;
+}
+
+/** A checkpoint inside another one has its own entry, so no copy holds it. */
+function isNestedCheckpoint(path: string, name: string) {
+	if (stepFromName(name) === null) return false;
+	try {
+		return isCheckpointFolder(
+			readdirSync(path, { withFileTypes: true })
+				.filter((entry) => entry.isFile())
+				.map((entry) => entry.name),
+		);
+	} catch {
+		return false;
+	}
+}
+
+function isCheckpointFolder(files: string[]) {
+	return (
+		files.some((name) => name.endsWith(".safetensors")) &&
+		(files.includes("config.json") || files.includes("adapter_config.json"))
+	);
+}
+
+/** Everything in a checkpoint folder, subfolders included. */
+function listFiles(root: string) {
+	const files: string[] = [];
+	let links = 0;
+	const folders = [""];
+	for (const folder of folders) {
+		for (const entry of readdirSync(join(root, folder), {
+			withFileTypes: true,
+		})) {
+			const path = folder ? `${folder}/${entry.name}` : entry.name;
+			if (entry.isFile()) files.push(path);
+			else if (entry.isSymbolicLink()) links += 1;
+			else if (
+				entry.isDirectory() &&
+				!isNestedCheckpoint(join(root, path), entry.name)
+			)
+				folders.push(path);
+		}
+	}
+	return { files, links };
 }
 
 /** Hugging Face checkpoints that a script saved outside its run folder. */
-export function findCheckpoints(root: string, since: number) {
+export function findCheckpoints(
+	root: string,
+	since: number,
+	until = Number.POSITIVE_INFINITY,
+) {
 	const found: FoundCheckpoint[] = [];
 	const folders = [{ path: root, depth: 0 }];
 	for (
@@ -40,25 +96,28 @@ export function findCheckpoints(root: string, since: number) {
 			for (const entry of entries)
 				if (entry.isDirectory() && !SKIPPED.test(entry.name))
 					folders.push({ path: join(path, entry.name), depth: depth + 1 });
-		const files = entries
+		const names = entries
 			.filter((entry) => entry.isFile())
 			.map(({ name }) => name);
-		const weights = files.filter((name) => name.endsWith(".safetensors"));
-		const isCheckpoint =
-			weights.length > 0 &&
-			(files.includes("config.json") || files.includes("adapter_config.json"));
-		if (!isCheckpoint || depth === 0) continue;
+		if (depth === 0 || !isCheckpointFolder(names)) continue;
 		try {
-			const stats = files.map((name) => statSync(join(path, name)));
 			const written = Math.max(
-				...weights.map((name) => statSync(join(path, name)).mtimeMs),
+				...names
+					.filter((name) => name.endsWith(".safetensors"))
+					.map((name) => statSync(join(path, name)).mtimeMs),
 			);
-			if (written < since) continue;
+			if (written < since || written > until) continue;
+			const { files, links } = listFiles(path);
 			found.push({
 				path,
 				name: relative(root, path).split("/").join("-"),
 				files,
-				bytes: stats.reduce((sum, { size }) => sum + size, 0),
+				links,
+				written,
+				bytes: files.reduce(
+					(sum, file) => sum + statSync(join(path, file)).size,
+					0,
+				),
 			});
 		} catch {
 			// The script removed the folder.
@@ -78,20 +137,29 @@ export async function keepCheckpoints(
 ) {
 	const kept: string[] = [];
 	let left = freeBytes ?? Number.POSITIVE_INFINITY;
-	for (const { path, name, files, bytes } of found) {
-		if (bytes > left) break;
-		left -= bytes;
+	// The newest first, so that they are the ones kept on a full disk.
+	for (const { path, name, files, bytes, written } of newestFirst(
+		found.map((entry) => ({ ...entry, updatedAt: entry.written })),
+	)) {
 		const target = join(runDir, "checkpoints", name);
+		if (existsSync(target)) {
+			kept.push(name);
+			continue;
+		}
+		if (bytes > left) continue;
+		left -= bytes;
 		const partial = join(runDir, "checkpoints", `.${name}`);
 		try {
 			await rm(partial, { recursive: true, force: true });
 			await mkdir(partial, { recursive: true, mode: 0o700 });
-			for (const file of files)
-				await copyFile(
-					join(path, file),
-					join(partial, file),
-					constants.COPYFILE_FICLONE,
-				);
+			for (const file of files) {
+				const copy = join(partial, file);
+				await mkdir(dirname(copy), { recursive: true, mode: 0o700 });
+				await copyFile(join(path, file), copy, constants.COPYFILE_FICLONE);
+				await keepTime(join(path, file), copy);
+			}
+			const time = new Date(written);
+			await utimes(partial, time, time);
 			await rename(partial, target);
 			kept.push(name);
 		} catch {
@@ -116,4 +184,10 @@ export async function keepCheckpoints(
 	)[0];
 	if (newest) saveTrainerHistory(runDir, newest.log_history);
 	return kept;
+}
+
+/** A list of checkpoints shows when the script wrote them, not when Anvil copied them. */
+async function keepTime(source: string, copy: string) {
+	const { atime, mtime } = await stat(source);
+	await utimes(copy, atime, mtime);
 }

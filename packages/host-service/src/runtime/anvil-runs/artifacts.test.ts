@@ -42,6 +42,9 @@ test("returns complete, deduplicated samples and real checkpoint metadata", asyn
 				updatedAt: expect.any(Number),
 				format: null,
 				baseModel: null,
+				step: 2,
+				validationLoss: 0.6,
+				best: true,
 			},
 		]);
 	} finally {
