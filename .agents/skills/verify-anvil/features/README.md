@@ -2,6 +2,7 @@
 
 | Feature | Flow | File |
 | --- | --- | --- |
+| Start a chat from the New chat page | `new-chat` | [new-chat.md](new-chat.md) |
 | Start a run and read its result | `starter-run` | [runs.md](runs.md) |
 | Compare runs | `compare-runs` | [compare.md](compare.md) |
 | Ask a trained model something | `playground` | [playground.md](playground.md) |

@@ -1,0 +1,39 @@
+[
+	{ "click": "button=New chat" },
+	{ "waitFor": "button=Fine-tune with LoRA" },
+	{ "click": "button=I use an API key", "optional": true, "timeout": 4000 },
+	{ "hover": "button=Fine-tune with LoRA" },
+	{ "waitFor": "text~=Help me fine-tune a small open model" },
+	{ "screenshot": "preview" },
+	{ "click": "button=Fine-tune with LoRA" },
+	{
+		"expect": "document.querySelector('.prompt-input-editor').textContent.startsWith('Help me fine-tune')"
+	},
+	{ "waitFor": "link=View all" },
+	{ "wait": 300 },
+	{ "screenshot": "picked" },
+	{ "press": "Meta+Z" },
+	{
+		"expect": "document.querySelector('.prompt-input-editor').textContent === ''"
+	},
+	{ "press": "ArrowDown" },
+	{
+		"expect": "document.activeElement.textContent === 'Fine-tune with LoRA'"
+	},
+	{ "press": "ArrowUp" },
+	{ "type": "Say hello" },
+	{
+		"expect": "document.querySelector('[data-start-row]').closest('[inert]') !== null"
+	},
+	{ "press": "Enter" },
+	{ "wait": 60 },
+	{ "screenshot": "send" },
+	{ "waitFor": "button~=Sign in to Claude", "timeout": 30000 },
+	{ "screenshot": "chat" },
+	{ "click": "button=New chat" },
+	{ "wait": 60 },
+	{ "screenshot": "return" },
+	{ "waitFor": "button=Fine-tune with LoRA" },
+	{ "wait": 600 },
+	{ "screenshot": "end" }
+]
