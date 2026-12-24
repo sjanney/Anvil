@@ -13,12 +13,12 @@ PR titles become the squash-merge commit subject, so use conventional commit for
 <!--
 What you ran or clicked to verify this works. Screenshots are strongly preferred
 for anything user-visible — before/after for bug fixes. See "Capturing screenshots
-via CDP" in CONTRIBUTING.md for how to capture them from the dev app.
+via CDP" in CONTRIBUTING.md: `bun run verify:anvil` saves them for you.
 -->
 
 ## Checklist
 
 - [ ] PR title follows conventional commits (`type(scope): subject`)
-- [ ] `bun run lint` and `bun run typecheck` pass (CI fails on lint warnings too)
+- [ ] `bun run check` passes (CI runs the same script, and fails on lint warnings too)
 - [ ] "Allow edits from maintainers" is checked on fork PRs
 - [ ] Edits to files that come from Paradev are small and marked with `ANVIL:`
