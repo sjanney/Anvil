@@ -50,7 +50,8 @@ export function UpdatesPill({ isCollapsed = false }: UpdatesPillProps) {
 
 	const isDownloading = phase === "downloading";
 	const isError = phase === "error";
-	const isReady = phase === "ready";
+	const isAvailable = phase === "available";
+	const isReady = phase === "ready" || isAvailable;
 	const isInstalling = phase === "installing";
 	const isUpdated = phase === "updated";
 	const isBusy = isDownloading || isInstalling || isUpdated;
@@ -66,7 +67,9 @@ export function UpdatesPill({ isCollapsed = false }: UpdatesPillProps) {
 				? `${(error ?? "Update failed").replace(/[.\s]+$/, "")}. Click to retry`
 				: isUpdated
 					? `Updated${shortVersion ? ` to${shortVersion}` : ""}`
-					: `Install${shortVersion || " update"}. Sessions keep running`;
+					: isAvailable
+						? `Download${shortVersion}`
+						: `Install${shortVersion || " update"}. Sessions keep running`;
 
 	const pill = isCollapsed ? (
 		<Tooltip delayDuration={1000}>

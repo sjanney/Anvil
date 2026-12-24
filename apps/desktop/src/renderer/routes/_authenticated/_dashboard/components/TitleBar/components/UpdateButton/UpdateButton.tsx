@@ -29,7 +29,8 @@ export function UpdateButton() {
 
 	if (!phase) return null;
 
-	const isActionable = phase === "ready" || phase === "error";
+	const isOffer = phase === "ready" || phase === "available";
+	const isActionable = isOffer || phase === "error";
 	const versionLabel = version ? `v${formatUpdateVersion(version)}` : null;
 
 	const label = {
@@ -38,6 +39,7 @@ export function UpdateButton() {
 				? formatPercent(Math.floor(percent) / 100, { maximumFractionDigits: 0 })
 				: t({ message: "Updating…" }),
 		ready: t({ message: "Update" }),
+		available: t({ message: "Update" }),
 		installing: t({ message: "Updating…" }),
 		error: t({ message: "Retry" }),
 		updated: t({ message: "Updated" }),
@@ -46,6 +48,7 @@ export function UpdateButton() {
 	const hint = {
 		downloading: t({ message: "Downloading update" }),
 		ready: t({ message: "Install the update. Sessions keep running" }),
+		available: t({ message: "Open the download page" }),
 		installing: t({ message: "Updating…" }),
 		error: `${error ?? t({ message: "Update failed" })} · ${t({ message: "Retry" })}`,
 		updated: t({ message: "Updated" }),
@@ -70,7 +73,7 @@ export function UpdateButton() {
 								"relative flex h-6 w-[76px] shrink-0 items-center justify-center gap-1 overflow-hidden rounded-md text-xs font-medium tabular-nums outline-none transition-[background-color,color,opacity] focus-visible:ring-1 focus-visible:ring-ring",
 								!isActionable && "cursor-default",
 								isLeaving && "opacity-0",
-								phase === "ready" &&
+								isOffer &&
 									"bg-highlight text-highlight-foreground hover:bg-highlight/90",
 								(phase === "downloading" || phase === "installing") &&
 									"bg-fill-hover/60 text-foreground",
@@ -86,7 +89,7 @@ export function UpdateButton() {
 									className="opacity-40"
 								/>
 							)}
-							{phase === "ready" && (
+							{isOffer && (
 								<LuArrowUp
 									className="relative size-3.5"
 									strokeWidth={ICON_STROKE_WIDTH}

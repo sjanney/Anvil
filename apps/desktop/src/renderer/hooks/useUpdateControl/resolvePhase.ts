@@ -3,6 +3,7 @@ import { AUTO_UPDATE_STATUS } from "shared/auto-update";
 export type UpdatePhase =
 	| "downloading"
 	| "ready"
+	| "available"
 	| "installing"
 	| "error"
 	| "updated";
@@ -17,6 +18,8 @@ export function resolvePhase(
 			return "downloading";
 		case AUTO_UPDATE_STATUS.READY:
 			return isInstalling ? "installing" : "ready";
+		case AUTO_UPDATE_STATUS.AVAILABLE:
+			return "available";
 		case AUTO_UPDATE_STATUS.ERROR:
 			return "error";
 		case AUTO_UPDATE_STATUS.UPDATED:

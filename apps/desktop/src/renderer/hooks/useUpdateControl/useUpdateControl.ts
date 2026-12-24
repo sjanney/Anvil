@@ -26,7 +26,7 @@ interface UpdateControl {
 	version: string | undefined;
 	percent: number | null;
 	error: string | undefined;
-	/** Installs when ready, checks again after an error, else does nothing */
+	/** Installs when ready, opens the page of an available release, checks again after an error, else does nothing */
 	activate: () => void;
 	preUpdateConfirm: {
 		open: boolean;
@@ -95,6 +95,8 @@ export function useUpdateControl(): UpdateControl {
 				return;
 			}
 			startInstall();
+		} else if (phase === "available") {
+			installMutation.mutate();
 		} else if (phase === "error") {
 			checkMutation.mutate();
 		}

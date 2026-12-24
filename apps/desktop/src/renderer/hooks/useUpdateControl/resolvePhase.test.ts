@@ -23,6 +23,12 @@ describe("resolvePhase", () => {
 		expect(resolvePhase(AUTO_UPDATE_STATUS.ERROR, true, false)).toBe("error");
 	});
 
+	test("a newer release stays available after its page was opened", () => {
+		expect(resolvePhase(AUTO_UPDATE_STATUS.AVAILABLE, true, false)).toBe(
+			"available",
+		);
+	});
+
 	test("the updated confirmation shows until it is done", () => {
 		expect(resolvePhase(AUTO_UPDATE_STATUS.UPDATED, false, false)).toBe(
 			"updated",
