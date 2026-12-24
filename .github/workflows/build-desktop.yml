@@ -12,6 +12,11 @@ on:
         required: false
         type: string
         default: ""
+      version:
+        description: "Version to build (e.g., 2.0.22). Empty keeps package.json."
+        required: false
+        type: string
+        default: ""
       electron_builder_config:
         description: "Electron builder config file"
         required: false
@@ -70,6 +75,12 @@ jobs:
       - name: Install desktop native dependencies
         working-directory: apps/desktop
         run: bun run install:deps
+
+      - name: Set version # ANVIL
+        if: inputs.version != ''
+        env:
+          VERSION: ${{ inputs.version }}
+        run: bun scripts/release/set-version.ts "$VERSION"
 
       - name: Set version suffix
         if: inputs.version_suffix != ''
@@ -319,6 +330,12 @@ jobs:
       - name: Install desktop native dependencies
         working-directory: apps/desktop
         run: bun run install:deps
+
+      - name: Set version # ANVIL
+        if: inputs.version != ''
+        env:
+          VERSION: ${{ inputs.version }}
+        run: bun scripts/release/set-version.ts "$VERSION"
 
       - name: Set version suffix
         if: inputs.version_suffix != ''
