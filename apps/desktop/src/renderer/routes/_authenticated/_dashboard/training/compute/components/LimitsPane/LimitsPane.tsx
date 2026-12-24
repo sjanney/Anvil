@@ -8,8 +8,11 @@ import { ComputePane } from "../ComputePane";
 import { ComputeVerdict } from "../ComputeVerdict";
 import { SpendingFields } from "./components/SpendingFields";
 
-export interface LimitsValue extends Omit<TrainingLimits, "maxQueuedRuns"> {
+export interface LimitsValue
+	extends Omit<TrainingLimits, "maxQueuedRuns" | "keepLastCheckpoints"> {
 	interpreter: string | null;
+	/** Absent for a host that cannot remove old checkpoints. */
+	keepLastCheckpoints?: number;
 }
 
 function readSpending(form: HTMLFormElement): SpendingLimits {
@@ -27,6 +30,9 @@ function readForm(form: HTMLFormElement): LimitsValue {
 		maxRunMinutes: Math.round(Number(data.get("hours")) * 60),
 		stallMinutes: Math.round(Number(data.get("stall"))),
 		minFreeDiskGiB: Number(data.get("disk")),
+		...(data.has("checkpoints") && {
+			keepLastCheckpoints: Math.round(Number(data.get("checkpoints"))),
+		}),
 	};
 }
 
@@ -55,6 +61,7 @@ export function LimitsPane({
 		value.maxRunMinutes,
 		value.stallMinutes,
 		value.minFreeDiskGiB,
+		value.keepLastCheckpoints,
 		spending?.maxUsdPerMonth,
 		spending?.maxUsdPerRun,
 	]);
@@ -104,6 +111,24 @@ export function LimitsPane({
 			max: 100_000,
 			defaultValue: value.minFreeDiskGiB,
 		},
+		...(value.keepLastCheckpoints === undefined
+			? []
+			: [
+					{
+						name: "checkpoints",
+						label: <Trans>Last checkpoints to keep</Trans>,
+						hint: (
+							<Trans>
+								0 keeps all. Otherwise, when a run ends, Anvil deletes older
+								checkpoints. It keeps the best one, those you keep and those
+								another run needs.
+							</Trans>
+						),
+						min: 0,
+						max: 1000,
+						defaultValue: value.keepLastCheckpoints,
+					},
+				]),
 	];
 
 	const submit = (event: FormEvent<HTMLFormElement>) => {
@@ -165,6 +190,7 @@ export function LimitsPane({
 							form.maxRunMinutes,
 							form.stallMinutes,
 							form.minFreeDiskGiB,
+							form.keepLastCheckpoints,
 							money?.maxUsdPerMonth,
 							money?.maxUsdPerRun,
 						]) !== saved,

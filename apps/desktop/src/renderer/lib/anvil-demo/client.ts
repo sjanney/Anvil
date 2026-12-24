@@ -306,6 +306,8 @@ function respond(path: string, input: Record<string, unknown>) {
 				runs: state.runs.filter(({ id }) => id !== input.id),
 			}));
 			return null;
+		case "anvilRuns.keepCheckpoint":
+			return null;
 		case "anvilRuns.removeCheckpoint":
 			update((state) => ({
 				...state,

@@ -11,6 +11,9 @@ export interface TestModel {
 	/** The checkpoint within its run. */
 	checkpoint: string | null;
 	updatedAt: number | null;
+	/** Absent from a host older than these marks. */
+	best?: boolean;
+	kept?: boolean;
 	/** The model that this checkpoint was trained from. */
 	baseModel: string | null;
 	input: { model: string } | { checkpointRunId: string; checkpoint: string };
@@ -37,6 +40,8 @@ export function useTestModels(
 				kind: "checkpoint" as const,
 				checkpoint: saved.name,
 				updatedAt: saved.updatedAt,
+				best: saved.best,
+				kept: saved.kept,
 				baseModel: saved.baseModel,
 				input: { checkpointRunId: saved.runId, checkpoint: saved.name },
 			})),
