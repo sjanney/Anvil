@@ -2,6 +2,7 @@ import { Trans } from "@lingui/react/macro";
 import { Badge } from "@superset/ui/badge";
 import { cn } from "@superset/ui/utils";
 import { useEffect, useRef } from "react";
+import { UpdateButton } from "renderer/components/UpdateButton";
 import { ZoomStable } from "renderer/components/ZoomStable";
 import { useZoomFactor } from "renderer/hooks/useZoomFactor";
 import { useAnvilDemoStore } from "renderer/lib/anvil-demo/store";
@@ -30,7 +31,6 @@ import {
 	WindowControlsInset,
 } from "../WindowControlsInset";
 import { NewWorkspaceButton } from "./components/NewWorkspaceButton";
-import { UpdateButton } from "./components/UpdateButton";
 import { WorkspaceSwitcherButton } from "./components/WorkspaceSwitcherButton";
 import { shellFrameColor } from "./utils/shellFrameColor";
 
@@ -141,7 +141,7 @@ export function TitleBar() {
 							{isListPanelCollapsed && <NewWorkspaceButton />}
 							<PortsDropdown align="start" />
 							<OfflineBadge />
-							<UpdateButton />
+							<UpdateButton className="px-1.5" />
 							{isDemo && (
 								<Badge className="ml-2 whitespace-nowrap" variant="secondary">
 									<Trans>Demo mode</Trans>

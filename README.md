@@ -253,7 +253,7 @@ It doesn't send your training data, and there are no analytics or crash reports 
 - **Hugging Face**, when you search for or download a model or dataset.
 - **models.dev**, to download a public list of AI models and their limits.
 - **Your coding agent** sends what it reads to its own provider.
-- **GitHub**, to look for a new version of Anvil when you use the installed app, and for the pull requests of your projects if you use the `gh` command.
+- **GitHub**, to look for and download new versions of Anvil when you use the installed app, and for the pull requests of your projects if you use the `gh` command.
 - **Your SSH machines and Runpod**, only if you add them. A run there gets a copy of the code and data that it needs.
 
 Improvements are tracked in [issue #13](https://github.com/sjanney/Anvil/issues/13).

@@ -18,6 +18,7 @@ import { builderProductName } from "./scripts/builder-product-name";
 import { LINUX_LIBC_DEPENDS } from "./scripts/linux-libc-floor";
 import { localizeMacDisplayName } from "./scripts/localize-display-name";
 import { normalizeLinuxFileModes } from "./scripts/normalize-linux-file-modes";
+import { signMacApp } from "./scripts/sign-mac-app";
 
 const currentYear = new Date().getFullYear();
 const productName = pkg.productName;
@@ -149,9 +150,11 @@ const config: Configuration = {
 		category: "public.app-category.utilities",
 		target: "default",
 		electronLanguages: macElectronLanguages,
-		// ANVIL: ad-hoc signed, no Apple account. Hardened runtime would stop
-		// an ad-hoc app from loading the Electron framework.
+		// ANVIL: no Apple account. Ad-hoc signed unless signMacApp gets Anvil's
+		// certificate. Hardened runtime would stop either kind of app from
+		// loading the Electron framework.
 		identity: "-",
+		sign: signMacApp,
 		hardenedRuntime: false,
 		gatekeeperAssess: false,
 		notarize: false, // ANVIL

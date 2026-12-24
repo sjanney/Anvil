@@ -1,10 +1,7 @@
 name: Release Desktop App
-run-name: ${{ inputs.version && format('Release {0}', inputs.version) || (github.event_name == 'workflow_dispatch' && 'Test build' || github.ref_name) }} # ANVIL
+run-name: ${{ inputs.version && format('Release {0}', inputs.version) || 'Test build' }} # ANVIL
 
 on:
-  push:
-    tags:
-      - "desktop-v*.*.*"
   workflow_dispatch:
     inputs:
       version:
@@ -33,7 +30,6 @@ jobs:
       - id: plan
         env:
           GH_TOKEN: ${{ github.token }}
-          EVENT: ${{ github.event_name }}
           REF: ${{ github.ref }}
           VERSION: ${{ inputs.version }}
         run: |
@@ -53,6 +49,9 @@ jobs:
       electron_builder_config: electron-builder.ts
       artifact_prefix: desktop
       artifact_retention_days: 30
+      # Only main can read the secrets of "production".
+      environment: ${{ needs.plan.outputs.tag != '' && 'production' || 'test' }}
+      signed: ${{ needs.plan.outputs.tag != '' }}
     secrets: inherit
 
   release:

@@ -12,7 +12,7 @@ import {
 	usePaymentFailedCard,
 	useReleaseNotesCard,
 } from "renderer/components/SidebarCardSlot";
-import { UpdatesPill } from "renderer/components/UpdatesPill";
+import { UpdateButton } from "renderer/components/UpdateButton";
 import { useCloudWorkspaces } from "renderer/hooks/useCloudWorkspaces";
 import { useMatchRoute } from "renderer/hooks/useMatchRoute";
 import { useParadevShell } from "renderer/hooks/useParadevShell";
@@ -425,7 +425,10 @@ const DashboardSidebarContent = memo(function DashboardSidebarContent({
 				</div>
 			)}
 
-			<UpdatesPill isCollapsed={isCollapsed} />
+			<UpdateButton
+				iconOnly={isCollapsed}
+				tooltipSide={isCollapsed ? "right" : "top"}
+			/>
 			{/* ANVIL: no Paradev mobile and remote promo */}
 			{!isParadevShell && (
 				<Tooltip delayDuration={300}>

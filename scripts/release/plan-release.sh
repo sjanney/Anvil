@@ -1,17 +1,9 @@
 #!/usr/bin/env bash
 # Decides what a run of release-desktop.yml does. Prints lines for GITHUB_OUTPUT.
-# Input: EVENT, REF, VERSION, CURRENT (package.json), RELEASES (one tag a line).
+# Input: REF, VERSION, CURRENT (package.json), RELEASES (one tag a line).
 set -euo pipefail
 
 fail() { echo "::error::$1" >&2; exit 1; }
-
-if [[ "$EVENT" == push ]]; then
-  tag="${REF#refs/tags/}"
-  # Publishing a draft creates its tag, and that release is already built.
-  if grep -qxF -- "$tag" <<<"$RELEASES"; then echo "build=false"; exit 0; fi
-  printf 'build=true\ntag=%s\n' "$tag"
-  exit 0
-fi
 
 if [[ -z "$VERSION" ]]; then echo "build=true"; exit 0; fi
 

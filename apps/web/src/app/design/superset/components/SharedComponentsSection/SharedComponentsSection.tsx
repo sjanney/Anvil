@@ -95,8 +95,8 @@ export async function SharedComponentsSection() {
 			),
 		},
 		{
-			name: "UpdatesPill",
-			path: "renderer/components/UpdatesPill",
+			name: "UpdateButton",
+			path: "renderer/components/UpdateButton",
 			sites: 2,
 			note: i18n._(
 				msg({
