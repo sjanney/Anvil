@@ -9,7 +9,7 @@ import {
 	useRouter,
 	useRouterState,
 } from "@tanstack/react-router";
-import { useEffect, useState } from "react";
+import { useEffect } from "react";
 import { DndProvider } from "react-dnd";
 import { HiOutlineWifi } from "react-icons/hi2";
 import { Paywall } from "renderer/components/Paywall";
@@ -18,7 +18,6 @@ import { env } from "renderer/env.renderer";
 import { useDelayElapsed } from "renderer/hooks/useDelayElapsed";
 import { useSessionRecovery } from "renderer/hooks/useSessionRecovery";
 import { useSettingsExternalChangeListener } from "renderer/hooks/useSettingsExternalChangeListener";
-import { useSignOut } from "renderer/hooks/useSignOut";
 import { dragDropManager } from "renderer/lib/dnd";
 import { electronTrpc } from "renderer/lib/electron-trpc";
 import { reportRendererError } from "renderer/lib/report-renderer-error";
@@ -122,8 +121,6 @@ function AuthenticatedLayout() {
 		isAuthPending,
 		SESSION_PENDING_TIMEOUT_MS,
 	);
-	const signOut = useSignOut();
-	const [isSigningOut, setIsSigningOut] = useState(false);
 
 	useSettingsExternalChangeListener();
 
@@ -193,27 +190,12 @@ function AuthenticatedLayout() {
 								Still restoring your session
 							</h2>
 							<p className="text-sm text-muted-foreground">
-								Paradev can't confirm your sign-in with the server.
+								Anvil can't reach your local account.
 							</p>
 						</div>
 						<div className="flex gap-2">
 							<Button variant="outline" size="sm" onClick={() => refetch()}>
 								Retry
-							</Button>
-							<Button
-								variant="outline"
-								size="sm"
-								disabled={isSigningOut}
-								onClick={async () => {
-									setIsSigningOut(true);
-									try {
-										await signOut();
-									} finally {
-										void navigate({ to: "/sign-in", replace: true });
-									}
-								}}
-							>
-								Sign out
 							</Button>
 						</div>
 					</>

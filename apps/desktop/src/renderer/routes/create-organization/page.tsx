@@ -18,7 +18,6 @@ import type { ReactNode } from "react";
 import { useEffect, useState } from "react";
 import { useForm } from "react-hook-form";
 import { Redirect } from "renderer/components/Redirect";
-import { useSignOut } from "renderer/hooks/useSignOut";
 import { apiTrpcClient } from "renderer/lib/api-trpc-client";
 import { authClient } from "renderer/lib/auth-client";
 import { electronTrpcClient } from "renderer/lib/trpc-client";
@@ -51,7 +50,6 @@ function CreateOrganization() {
 	const { data: session } = authClient.useSession();
 	const isSignedIn = !!session?.user;
 	const activeOrganizationId = session?.session?.activeOrganizationId;
-	const signOut = useSignOut();
 	const navigate = useNavigate();
 
 	const [isSubmitting, setIsSubmitting] = useState(false);
@@ -103,10 +101,6 @@ function CreateOrganization() {
 
 		return () => clearTimeout(timer);
 	}, [slugValue]);
-
-	async function handleSignOut(): Promise<void> {
-		await signOut();
-	}
 
 	function renderSlugStatus(): ReactNode {
 		if (isCheckingSlug) {
@@ -187,17 +181,13 @@ function CreateOrganization() {
 					right: "calc(1rem + (100vw - env(titlebar-area-width, 100vw)))",
 				}}
 			>
-				{hasActiveOrganization ? (
+				{hasActiveOrganization && (
 					<Button
 						variant="ghost"
 						onClick={() => navigate({ to: "/" })}
 						type="button"
 					>
 						<Trans>Cancel</Trans>
-					</Button>
-				) : (
-					<Button variant="ghost" onClick={handleSignOut} type="button">
-						<Trans>Sign Out</Trans>
 					</Button>
 				)}
 			</div>

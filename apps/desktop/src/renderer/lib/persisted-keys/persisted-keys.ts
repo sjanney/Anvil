@@ -77,6 +77,8 @@ export const DEAD_KEYS: DeadKey[] = [
 	// File explorer and search dialog zustand stores had no consumers
 	{ key: "file-explorer-store", match: "exact" },
 	{ key: "search-dialog-store", match: "exact" },
+	// ANVIL: no sign-in providers to remember
+	{ key: "superset-last-auth-method", match: "exact" },
 ];
 
 function matchesDeadKey(key: string): boolean {

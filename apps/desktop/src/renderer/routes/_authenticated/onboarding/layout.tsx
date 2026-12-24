@@ -15,7 +15,6 @@ import { electronTrpc } from "renderer/lib/electron-trpc";
 import { WindowControlsInset } from "../_dashboard/components/WindowControlsInset";
 import { CODING_AGENT_NAMES } from "../components/CodingAgentSetup";
 import { useOnboardingRestartStore } from "../stores/onboardingRestartStore";
-import { OnboardingHelpLinks } from "./components/OnboardingHelpLinks";
 import { OnboardingLanguagePicker } from "./components/OnboardingLanguagePicker";
 import { OnboardingNavigation } from "./components/OnboardingNavigation";
 import { SetupStepContinue } from "./components/SetupStepContinue";
@@ -169,7 +168,6 @@ function OnboardingFlowLayout() {
 				style={{ paddingLeft: isMac ? "88px" : "16px" }}
 			>
 				{SUPPORTED_LOCALES.length > 1 && <OnboardingLanguagePicker />}
-				<OnboardingHelpLinks />
 				<WindowControlsInset />
 			</div>
 			<div className="flex-1 overflow-auto">
