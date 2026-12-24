@@ -89,19 +89,23 @@ export function toFlags(
 	);
 }
 
-export function localRunClient(dataDir?: string) {
+/**
+ * The Anvil that a command talks to. A terminal of Anvil names its own copy, and
+ * a command there never falls back to another copy that happens to run.
+ */
+export function findLocalHost(
+	dataDir?: string,
+	env: Record<string, string | undefined> = process.env,
+) {
+	const ownDataDir = dataDir ?? env.ANVIL_LOCAL_DATA_DIR?.trim();
 	const localHome = join(
-		resolve(
-			dataDir ??
-				process.env.ANVIL_LOCAL_DATA_DIR ??
-				join(homedir(), ".anvil", "local"),
-		),
+		resolve(ownDataDir || join(homedir(), ".anvil", "local")),
 		"desktop",
 	);
-	const homes = dataDir
+	const homes = ownDataDir
 		? [localHome]
 		: [...new Set([localHome, resolveAppHomeDir()])];
-	const organizationId = readPublicEnv("ORGANIZATION_ID")?.trim();
+	const organizationId = readPublicEnv("ORGANIZATION_ID", env)?.trim();
 	for (const home of homes) {
 		const root = join(home, "host");
 		if (!existsSync(root)) continue;
@@ -118,8 +122,7 @@ export function localRunClient(dataDir?: string) {
 				: active.length === 1
 					? active[0]
 					: undefined;
-		if (selected)
-			return resolveLocalHostTarget(selected, undefined, home).client;
+		if (selected) return { organizationId: selected, home };
 		if (active.length > 1) {
 			throw new CLIError(
 				"Multiple local hosts are running",
@@ -129,8 +132,15 @@ export function localRunClient(dataDir?: string) {
 	}
 	throw new CLIError(
 		"Anvil's local host is not running",
-		"Start Anvil with bun run dev:anvil",
+		ownDataDir
+			? `Start the Anvil that keeps its data in ${resolve(ownDataDir)}`
+			: "Open Anvil, or start it with bun run dev:anvil",
 	);
+}
+
+export function localRunClient(dataDir?: string) {
+	const { organizationId, home } = findLocalHost(dataDir);
+	return resolveLocalHostTarget(organizationId, undefined, home).client;
 }
 
 export async function runOverSsh(

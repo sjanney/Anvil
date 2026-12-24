@@ -238,8 +238,9 @@ to be running.
 | `anvil run again <id>`, `resume <id>`, `compare <id> <id>` | Repeat, continue and compare runs |
 | `anvil run limits` | Show or change the limits |
 
-If you started the app with `ANVIL_LOCAL_DATA_DIR`, set it in the terminal too,
-or pass `--data-dir`.
+A command in a terminal of the app always uses the Anvil that opened the terminal. In
+another terminal, set `ANVIL_LOCAL_DATA_DIR` or pass `--data-dir` to reach an Anvil that
+keeps its data outside `~/.anvil/local`.
 
 ## Other machines
 

@@ -20,6 +20,7 @@ export {
 
 import fs from "node:fs";
 import os from "node:os";
+import path from "node:path";
 import { resolveAppHomeDir } from "@superset/agent-setup";
 import { TERMINAL_IDENTITY_ENV_KEYS } from "@superset/shared/constants";
 import { addPublicEnvAliases } from "@superset/shared/public-env";
@@ -313,6 +314,12 @@ export function buildV2TerminalEnv(
 
 	if (supersetHomeDir) {
 		env.SUPERSET_HOME_DIR = supersetHomeDir;
+	}
+	// ANVIL: names the copy of Anvil that owns this terminal, so `anvil run` and
+	// its MCP server never reach another copy on the same machine.
+	delete env.ANVIL_LOCAL_DATA_DIR;
+	if (process.env.ANVIL_LOCAL === "1" && supersetHomeDir) {
+		env.ANVIL_LOCAL_DATA_DIR = path.dirname(supersetHomeDir);
 	}
 	addPublicEnvAliases(env);
 
