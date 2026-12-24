@@ -5,6 +5,7 @@ import { Link } from "@tanstack/react-router";
 import type { ReactNode } from "react";
 import { LuCopy, LuDices } from "react-icons/lu";
 import { AnvilDisclosure } from "renderer/routes/_authenticated/_dashboard/components/AnvilDisclosure";
+import { RunCommand } from "renderer/routes/_authenticated/_dashboard/components/RunCommand";
 import { useGpuLabel } from "renderer/routes/_authenticated/_dashboard/hooks/useGpuLabel";
 import type { RunCost } from "../../../../../../utils/runCost";
 import type { RunRecord } from "../../../../../types";
@@ -48,9 +49,7 @@ export function RunSetup({
 		{
 			key: "command",
 			label: <Trans>Command</Trans>,
-			value: (
-				<span className={mono}>{[spec.command, ...spec.args].join(" ")}</span>
-			),
+			value: <RunCommand command={spec.command} args={spec.args} />,
 		},
 		{
 			key: "seed",

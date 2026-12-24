@@ -1420,6 +1420,12 @@ msgstr "{minutes}m"
 msgid "{minutes}m {rest}s"
 msgstr "{minutes} min {rest} s"
 
+msgid "{most, plural, one {Use # character or fewer.} other {Use # characters or fewer.}}"
+msgstr "{most, plural, one {Gebruik maximaal # teken.} other {Gebruik maximaal # tekens.}}"
+
+msgid "{most, plural, one {Use # item or fewer.} other {Use # items or fewer.}}"
+msgstr "{most, plural, one {Gebruik maximaal # item.} other {Gebruik maximaal # items.}}"
+
 msgid "{myFailedCount} of your automations failed their last run"
 msgstr "Bij {myFailedCount} van je automatiseringen is de laatste run mislukt"
 
@@ -3846,6 +3852,9 @@ msgstr "Agent vragen"
 msgid "Ask agent which is better"
 msgstr "Agent vragen welke run beter is"
 
+msgid "Ask an agent"
+msgstr "Vraag een agent"
+
 msgid "Ask an agent for a design doc or a report. It builds the page and publishes it."
 msgstr "Vraag een agent om een ontwerpdocument of rapport. Hij maakt de pagina en publiceert die."
 
@@ -5277,6 +5286,9 @@ msgstr "Kies een vechter"
 
 msgid "Choose a folder"
 msgstr "Kies een map"
+
+msgid "Choose a GPU count or specific GPUs, not both."
+msgstr "Kies een aantal GPU's of specifieke GPU's, niet allebei."
 
 msgid "Choose a model"
 msgstr "Kies een model"
@@ -6977,6 +6989,9 @@ msgstr "Kan cloudwerkruimte niet vastleggen"
 msgid "Could not record environment"
 msgstr "Omgeving kon niet worden opgeslagen"
 
+msgid "Could not refresh. Trying again."
+msgstr "Vernieuwen is mislukt. We proberen het opnieuw."
+
 msgid "Could not reinstall {name}"
 msgstr "Kan {name} niet opnieuw installeren"
 
@@ -7256,6 +7271,12 @@ msgstr "Kan de berichten van deze chat niet laden. Opnieuw proberen…"
 
 msgid "Couldn't load this Dev."
 msgstr "Deze Dev kon niet worden geladen."
+
+msgid "Couldn't load this experiment"
+msgstr "Dit experiment kan niet worden geladen"
+
+msgid "Couldn't load this run"
+msgstr "Deze run kan niet worden geladen"
 
 msgid "Couldn't load this run's payload."
 msgstr "Kan de payload van deze run niet laden."
@@ -9284,14 +9305,29 @@ msgstr "Gesprek wordt beëindigd"
 msgid "Ensure no regression"
 msgstr "Zorg dat er geen regressie is"
 
+msgid "Enter {least} or more."
+msgstr "Voer {least} of meer in."
+
+msgid "Enter {limit} or less."
+msgstr "Voer {limit} of minder in."
+
 msgid "Enter a command."
 msgstr "Voer een commando in."
 
 msgid "Enter a full email address"
 msgstr "Voer een volledig e-mailadres in"
 
+msgid "Enter a list."
+msgstr "Voer een lijst in."
+
 msgid "Enter a number"
 msgstr "Voer een getal in"
+
+msgid "Enter a number greater than {least}."
+msgstr "Voer een getal groter dan {least} in."
+
+msgid "Enter a number."
+msgstr "Voer een getal in."
 
 msgid "Enter a parent directory on {hostName}"
 msgstr "Voer een bovenliggende map op {hostName} in"
@@ -9317,6 +9353,9 @@ msgstr "Voer een waarde in."
 msgid "Enter a whole number"
 msgstr "Voer een geheel getal in"
 
+msgid "Enter a whole number."
+msgstr "Voer een geheel getal in."
+
 msgid "Enter an amount from {minimum} to {maximum}."
 msgstr "Voer een bedrag in van {minimum} tot {maximum}."
 
@@ -9325,6 +9364,9 @@ msgstr "Nieuwe waarde invoeren"
 
 msgid "Enter one argument per line."
 msgstr "Voer één argument per regel in."
+
+msgid "Enter text."
+msgstr "Voer tekst in."
 
 msgid "Enter this code on the ChatGPT sign-in page:"
 msgstr "Voer deze code in op de inlogpagina van ChatGPT:"
@@ -11375,6 +11417,9 @@ msgstr "Verbergen in zijbalk"
 msgid "Hide from Sidebar"
 msgstr "Uit de zijbalk verbergen"
 
+msgid "Hide full script"
+msgstr "Volledig script verbergen"
+
 msgid "Hide log"
 msgstr "Log verbergen"
 
@@ -12519,6 +12564,9 @@ msgstr "Meedoen…"
 msgid "Jump to file"
 msgstr "Naar bestand springen"
 
+msgid "Jump to latest"
+msgstr "Naar de nieuwste"
+
 msgid "Jump to user message {position}"
 msgstr "Naar gebruikersbericht {position}"
 
@@ -13020,6 +13068,9 @@ msgstr "Agents opsommen die op een host zijn geconfigureerd en een agentsessie i
 
 msgid "List all my assigned tasks"
 msgstr "Toon alle taken die aan mij zijn toegewezen"
+
+msgid "List each GPU only once."
+msgstr "Noem elke GPU maar één keer."
 
 msgid "List members of your active organization."
 msgstr "Leden van je actieve organisatie opsommen."
@@ -19086,6 +19137,9 @@ msgstr "de agent verwijderen"
 msgid "remove the PR link"
 msgstr "de PR-koppeling verwijderen"
 
+msgid "Remove the unknown setting {names}."
+msgstr "Verwijder de onbekende instelling {names}."
+
 msgid "Remove this machine?"
 msgstr "Deze computer verwijderen?"
 
@@ -20157,6 +20211,9 @@ msgstr "Bezig…"
 msgctxt "training section"
 msgid "Runs"
 msgstr "Runs"
+
+msgid "Runs ({waitingRuns} waiting for approval)"
+msgstr "Runs ({waitingRuns} wachten op goedkeuring)"
 
 msgid "Runs a local command on your machine"
 msgstr "Voert een lokaal commando uit op je machine"
@@ -21500,6 +21557,9 @@ msgstr "Minder bestanden tonen"
 
 msgid "Show file tree"
 msgstr "Bestandsboom tonen"
+
+msgid "Show full script"
+msgstr "Volledig script tonen"
 
 msgid "Show how much quota each model provider has used, at the bottom of the sidebar"
 msgstr "Onder in de zijbalk tonen hoeveel quotum elke modelaanbieder heeft gebruikt"
@@ -24518,6 +24578,9 @@ msgstr "Deze gebruiker draait de hostservice voor dit apparaat en kan niet worde
 msgid "This user runs the host service for this device and must remain an owner."
 msgstr "Deze gebruiker draait de hostservice voor dit apparaat en moet eigenaar blijven."
 
+msgid "This value is not valid."
+msgstr "Deze waarde is ongeldig."
+
 msgid "This version of Anvil cannot train there. A machine that you can reach with SSH works under Other machines."
 msgstr "Deze versie van Anvil kan daar niet trainen. Een computer die je via SSH bereikt, werkt onder Andere computers."
 
@@ -26094,6 +26157,9 @@ msgstr "Wachten op activiteitsgegevens"
 msgctxt "Paradev tool"
 msgid "Waiting for agent"
 msgstr "Wachten op agent"
+
+msgid "Waiting for approval"
+msgstr "Wacht op goedkeuring"
 
 msgid "Waiting for approval…"
 msgstr "Wachten op goedkeuring…"

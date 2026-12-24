@@ -41,6 +41,8 @@ import {
 import { useDashboardNavigation } from "renderer/routes/_authenticated/_dashboard/hooks/useDashboardNavigation";
 import { useFailedAutomations } from "renderer/routes/_authenticated/_dashboard/hooks/useFailedAutomations";
 import { useOpenNewWorkspaceInViewedProject } from "renderer/routes/_authenticated/_dashboard/hooks/useOpenNewWorkspaceInViewedProject";
+// ANVIL: runs that wait for approval mark the Runs icon.
+import { usePendingProposalCount } from "renderer/routes/_authenticated/_dashboard/hooks/usePendingProposalCount";
 import { STROKE_WIDTH_THICK } from "renderer/screens/main/components/WorkspaceSidebar/constants";
 import { COLLAPSED_WORKSPACE_SIDEBAR_WIDTH } from "renderer/stores/workspace-sidebar-state";
 import { useCommandPaletteToggle } from "../../hooks/useCommandPaletteToggle";
@@ -71,6 +73,7 @@ export function DashboardSidebarHeader({
 		(useFeatureFlagEnabled(FEATURE_FLAGS.PLUGINS) ?? false) ||
 		env.NODE_ENV === "development";
 	const { myFailedCount } = useFailedAutomations();
+	const waitingRuns = usePendingProposalCount(); // ANVIL:
 
 	if (isCollapsed) {
 		return (
@@ -164,11 +167,23 @@ export function DashboardSidebarHeader({
 						<TooltipTrigger asChild>
 							<Link
 								to="/training"
-								aria-label={t({ message: "Runs", context: "training section" })}
-								className="flex size-7 items-center justify-center rounded-md text-muted-foreground hover:bg-fill-hover"
+								aria-label={
+									waitingRuns > 0
+										? t({
+												message: `Runs (${waitingRuns} waiting for approval)`,
+											})
+										: t({ message: "Runs", context: "training section" })
+								}
+								className="relative flex size-7 items-center justify-center rounded-md text-muted-foreground hover:bg-fill-hover"
 								activeProps={{ className: "bg-fill-selected" }}
 							>
 								<LuActivity className="size-3.5" />
+								{waitingRuns > 0 && (
+									<span
+										aria-hidden
+										className="absolute top-1 right-1 size-1.5 rounded-full bg-highlight"
+									/>
+								)}
 							</Link>
 						</TooltipTrigger>
 						<TooltipContent side="right">

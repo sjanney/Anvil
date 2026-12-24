@@ -7,7 +7,10 @@ export function AnvilRunFailure({
 	logTail,
 	exitCode,
 	stopReason,
+	showLine = true,
 }: {
+	/** False where the output itself is on screen. */
+	showLine?: boolean;
 	logTail: string;
 	exitCode: number | null;
 	stopReason?: RunStopReason | null;
@@ -49,7 +52,7 @@ export function AnvilRunFailure({
 					<Trans>The run stopped with an error.</Trans>
 				)}
 			</p>
-			{line && (
+			{showLine && line && (
 				<p className="cursor-text select-text break-words font-mono text-muted-foreground text-xs leading-5">
 					{line}
 				</p>

@@ -1420,6 +1420,12 @@ msgstr "{minutes}dk"
 msgid "{minutes}m {rest}s"
 msgstr "{minutes} dk {rest} sn"
 
+msgid "{most, plural, one {Use # character or fewer.} other {Use # characters or fewer.}}"
+msgstr "{most, plural, one {En fazla # karakter kullanın.} other {En fazla # karakter kullanın.}}"
+
+msgid "{most, plural, one {Use # item or fewer.} other {Use # items or fewer.}}"
+msgstr "{most, plural, one {En fazla # öğe kullanın.} other {En fazla # öğe kullanın.}}"
+
 msgid "{myFailedCount} of your automations failed their last run"
 msgstr "Otomasyonlarınızdan {myFailedCount} tanesi son çalıştırmasında başarısız oldu"
 
@@ -3846,6 +3852,9 @@ msgstr "Ajana sor"
 msgid "Ask agent which is better"
 msgstr "Ajana hangi çalıştırmanın daha iyi olduğunu sor"
 
+msgid "Ask an agent"
+msgstr "Bir ajana sor"
+
 msgid "Ask an agent for a design doc or a report. It builds the page and publishes it."
 msgstr "Bir ajandan tasarım belgesi veya rapor isteyin. Sayfayı oluşturup yayınlar."
 
@@ -5277,6 +5286,9 @@ msgstr "Bir dövüşçü seç"
 
 msgid "Choose a folder"
 msgstr "Bir klasör seçin"
+
+msgid "Choose a GPU count or specific GPUs, not both."
+msgstr "GPU sayısı veya belirli GPU'lar seçin, ikisini birden değil."
 
 msgid "Choose a model"
 msgstr "Bir model seç"
@@ -6977,6 +6989,9 @@ msgstr "Bulut çalışma alanı kaydedilemedi"
 msgid "Could not record environment"
 msgstr "Ortam kaydedilemedi"
 
+msgid "Could not refresh. Trying again."
+msgstr "Yenilenemedi. Yeniden deneniyor."
+
 msgid "Could not reinstall {name}"
 msgstr "{name} yeniden yüklenemedi"
 
@@ -7256,6 +7271,12 @@ msgstr "Bu sohbetin mesajları yüklenemedi. Yeniden deneniyor…"
 
 msgid "Couldn't load this Dev."
 msgstr "Bu Dev yüklenemedi."
+
+msgid "Couldn't load this experiment"
+msgstr "Bu deney yüklenemedi"
+
+msgid "Couldn't load this run"
+msgstr "Bu çalıştırma yüklenemedi"
 
 msgid "Couldn't load this run's payload."
 msgstr "Bu çalıştırmanın yükü yüklenemedi."
@@ -9284,14 +9305,29 @@ msgstr "Arama sonlandırılıyor"
 msgid "Ensure no regression"
 msgstr "Regresyon olmadığından emin ol"
 
+msgid "Enter {least} or more."
+msgstr "{least} veya daha büyük bir değer girin."
+
+msgid "Enter {limit} or less."
+msgstr "{limit} veya daha küçük bir değer girin."
+
 msgid "Enter a command."
 msgstr "Bir komut girin."
 
 msgid "Enter a full email address"
 msgstr "Tam bir e-posta adresi girin"
 
+msgid "Enter a list."
+msgstr "Bir liste girin."
+
 msgid "Enter a number"
 msgstr "Bir sayı girin"
+
+msgid "Enter a number greater than {least}."
+msgstr "{least} değerinden büyük bir sayı girin."
+
+msgid "Enter a number."
+msgstr "Bir sayı girin."
 
 msgid "Enter a parent directory on {hostName}"
 msgstr "{hostName} üzerinde bir üst dizin girin"
@@ -9317,6 +9353,9 @@ msgstr "Bir değer girin."
 msgid "Enter a whole number"
 msgstr "Bir tam sayı girin"
 
+msgid "Enter a whole number."
+msgstr "Bir tam sayı girin."
+
 msgid "Enter an amount from {minimum} to {maximum}."
 msgstr "{minimum} ile {maximum} arasında bir tutar girin."
 
@@ -9325,6 +9364,9 @@ msgstr "Yeni değer girin"
 
 msgid "Enter one argument per line."
 msgstr "Her satıra bir argüman girin."
+
+msgid "Enter text."
+msgstr "Metin girin."
 
 msgid "Enter this code on the ChatGPT sign-in page:"
 msgstr "Bu kodu ChatGPT oturum açma sayfasına girin:"
@@ -11375,6 +11417,9 @@ msgstr "Kenar çubuğunda gizle"
 msgid "Hide from Sidebar"
 msgstr "Kenar çubuğundan gizle"
 
+msgid "Hide full script"
+msgstr "Betiğin tamamını gizle"
+
 msgid "Hide log"
 msgstr "Günlüğü gizle"
 
@@ -12519,6 +12564,9 @@ msgstr "Katılınıyor…"
 msgid "Jump to file"
 msgstr "Dosyaya git"
 
+msgid "Jump to latest"
+msgstr "En sona git"
+
 msgid "Jump to user message {position}"
 msgstr "{position} numaralı kullanıcı mesajına git"
 
@@ -13020,6 +13068,9 @@ msgstr "Bir host'ta yapılandırılmış ajanları listeleyin ve bir çalışma 
 
 msgid "List all my assigned tasks"
 msgstr "Bana atanmış tüm görevleri listele"
+
+msgid "List each GPU only once."
+msgstr "Her GPU'yu yalnızca bir kez belirtin."
 
 msgid "List members of your active organization."
 msgstr "Etkin kuruluşunuzun üyelerini listeleyin."
@@ -19086,6 +19137,9 @@ msgstr "ajanı kaldırma"
 msgid "remove the PR link"
 msgstr "PR bağlantısını kaldırma"
 
+msgid "Remove the unknown setting {names}."
+msgstr "Bilinmeyen {names} ayarını kaldırın."
+
 msgid "Remove this machine?"
 msgstr "Bu makine kaldırılsın mı?"
 
@@ -20157,6 +20211,9 @@ msgstr "Çalışıyor…"
 msgctxt "training section"
 msgid "Runs"
 msgstr "Çalıştırmalar"
+
+msgid "Runs ({waitingRuns} waiting for approval)"
+msgstr "Çalıştırmalar ({waitingRuns} tanesi onay bekliyor)"
 
 msgid "Runs a local command on your machine"
 msgstr "Makinenizde yerel bir komut çalıştırır"
@@ -21500,6 +21557,9 @@ msgstr "Daha az dosya göster"
 
 msgid "Show file tree"
 msgstr "Dosya ağacını göster"
+
+msgid "Show full script"
+msgstr "Betiğin tamamını göster"
 
 msgid "Show how much quota each model provider has used, at the bottom of the sidebar"
 msgstr "Her model sağlayıcısının ne kadar kota kullandığını kenar çubuğunun altında göster"
@@ -24518,6 +24578,9 @@ msgstr "Bu kullanıcı bu cihazın host hizmetini çalıştırıyor ve kaldırı
 msgid "This user runs the host service for this device and must remain an owner."
 msgstr "Bu kullanıcı bu cihazın host hizmetini çalıştırıyor ve sahip olarak kalmalı."
 
+msgid "This value is not valid."
+msgstr "Bu değer geçerli değil."
+
 msgid "This version of Anvil cannot train there. A machine that you can reach with SSH works under Other machines."
 msgstr "Anvil'in bu sürümü orada eğitim yapamaz. SSH ile ulaşabildiğiniz bir makine Diğer makineler altında çalışır."
 
@@ -26094,6 +26157,9 @@ msgstr "Etkinlik verileri bekleniyor"
 msgctxt "Paradev tool"
 msgid "Waiting for agent"
 msgstr "Ajan bekleniyor"
+
+msgid "Waiting for approval"
+msgstr "Onay bekliyor"
 
 msgid "Waiting for approval…"
 msgstr "Onay bekleniyor…"

@@ -9,4 +9,5 @@ export {
 	repeatSeedsPrompt,
 	reviewRunPrompt,
 	runExperimentPrompt,
+	trainDatasetPrompt,
 } from "./runPrompts";

@@ -11,6 +11,7 @@ import { AnvilSectionIntro } from "../../components/AnvilSectionIntro";
 import { ModelPicker } from "../components/ModelPicker";
 import { TestNavigation } from "../components/TestNavigation";
 import { TrainingWorkspace } from "../components/TrainingWorkspace";
+import { useDraftState } from "../hooks/useDraftState";
 import { type TestModel, useTestModels } from "../hooks/useTestModels";
 import {
 	type PlaygroundResult,
@@ -36,14 +37,23 @@ export const Route = createFileRoute(
 function TrainingPlaygroundPage() {
 	const { t } = useLingui();
 	const { client } = useAnvilHost();
-	const { models, initial, isLoading, baseOf } = useTestModels(
-		Route.useSearch(),
-	);
-	const [chosen, setChosen] = useState<TestModel>();
-	const [compared, setCompared] = useState<TestModel | null>();
-	const model = chosen ?? initial;
+	const search = Route.useSearch();
+	const { models, initial, isLoading, baseOf } = useTestModels(search);
+	const [prompt, setPrompt] = useDraftState("playground.prompt", "");
+	const [saved, setSaved] = useDraftState<{
+		asked: string;
+		model?: string;
+		compared?: string | null;
+	} | null>("playground.models", null);
+	// A link to a model wins over the models chosen before it.
+	const asked = [search.model, search.run, search.checkpoint].join("/");
+	const chosen: Partial<NonNullable<typeof saved>> =
+		saved && (asked === "//" || saved.asked === asked) ? saved : {};
+	const find = (key?: string) => models.find((entry) => entry.key === key);
+	const model = find(chosen.model) ?? initial;
 	// A checkpoint is most useful next to the model it was trained from.
-	const comparison = compared === undefined ? baseOf(model) : compared;
+	const comparison =
+		chosen.compared === null ? null : (find(chosen.compared) ?? baseOf(model));
 	const [session, setSession] = useState<{
 		prompt: string;
 		results: PlaygroundResult[];
@@ -52,21 +62,19 @@ function TrainingPlaygroundPage() {
 
 	async function submit(event: FormEvent<HTMLFormElement>) {
 		event.preventDefault();
-		const prompt = String(
-			new FormData(event.currentTarget).get("prompt") ?? "",
-		).trim();
-		if (!prompt || !client || !model || session?.pending) return;
+		const asking = prompt.trim();
+		if (!asking || !client || !model || session?.pending) return;
 		const queue = [model, comparison].filter(
 			(entry, index, all): entry is TestModel =>
 				!!entry && all.findIndex((other) => other?.key === entry.key) === index,
 		);
 		const results: PlaygroundResult[] = [];
 		for (const entry of queue) {
-			setSession({ prompt, results: [...results], pending: entry });
+			setSession({ prompt: asking, results: [...results], pending: entry });
 			try {
 				const { text } = await client.anvilRuns.playground.mutate({
 					...entry.input,
-					prompt,
+					prompt: asking,
 					maxTokens: MAX_TOKENS,
 				});
 				results.push({ model: entry, text });
@@ -74,7 +82,7 @@ function TrainingPlaygroundPage() {
 				results.push({ model: entry, error: errorMessage(failure) });
 			}
 		}
-		setSession({ prompt, results, pending: null });
+		setSession({ prompt: asking, results, pending: null });
 	}
 
 	function submitOnEnter(event: KeyboardEvent<HTMLTextAreaElement>) {
@@ -120,10 +128,7 @@ function TrainingPlaygroundPage() {
 							id="playground-model"
 							models={models}
 							value={model}
-							onSelect={(next) => {
-								setChosen(next);
-								setCompared(undefined);
-							}}
+							onSelect={(next) => setSaved({ asked, model: next.key })}
 						/>
 					</div>
 					<div className="min-w-0 space-y-2">
@@ -134,8 +139,10 @@ function TrainingPlaygroundPage() {
 							id="playground-comparison"
 							models={models.filter(({ key }) => key !== model?.key)}
 							value={comparison ?? undefined}
-							onClear={() => setCompared(null)}
-							onSelect={setCompared}
+							onClear={() => setSaved({ ...chosen, asked, compared: null })}
+							onSelect={(next) =>
+								setSaved({ ...chosen, asked, compared: next.key })
+							}
 						/>
 					</div>
 				</div>
@@ -165,6 +172,8 @@ function TrainingPlaygroundPage() {
 						<Textarea
 							id="playground-prompt"
 							name="prompt"
+							value={prompt}
+							onChange={(event) => setPrompt(event.target.value)}
 							aria-label={t`Prompt`}
 							className="min-h-[4.5rem] min-w-40 flex-1 resize-y rounded-lg bg-background"
 							required

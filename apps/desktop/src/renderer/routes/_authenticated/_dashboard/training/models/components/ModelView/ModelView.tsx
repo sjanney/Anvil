@@ -8,6 +8,7 @@ import {
 	LuDownload,
 	LuLayers,
 	LuPlay,
+	LuSparkles,
 	LuTrash2,
 	LuX,
 } from "react-icons/lu";
@@ -49,6 +50,7 @@ export interface ModelViewProps {
 	onCancelDownload: () => void;
 	onDelete: () => void;
 	onFineTune: () => void;
+	onAskAgent: () => void;
 }
 
 export function ModelView({
@@ -66,6 +68,7 @@ export function ModelView({
 	onCancelDownload,
 	onDelete,
 	onFineTune,
+	onAskAgent,
 }: ModelViewProps) {
 	const { t } = useLingui();
 	const separator = id.indexOf("/");
@@ -138,6 +141,10 @@ export function ModelView({
 								<Trans>Download</Trans>
 							</Button>
 						)}
+						<Button size="xs" variant="outline" onClick={onAskAgent}>
+							<LuSparkles aria-hidden />
+							<Trans>Ask an agent</Trans>
+						</Button>
 						<Button size="xs" onClick={onFineTune}>
 							<LuLayers aria-hidden />
 							<Trans>Fine-tune</Trans>

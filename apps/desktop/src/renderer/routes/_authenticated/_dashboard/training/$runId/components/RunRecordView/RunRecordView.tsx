@@ -11,6 +11,7 @@ import type { RunWait } from "../../../../hooks/useRunWaits";
 import { PROVIDER_NAMES } from "../../../../utils/providerNames";
 import type { RunCost } from "../../../../utils/runCost";
 import { isContactLost } from "../../../../utils/runPlace";
+import { RetryNote } from "../../../components/RetryNote";
 import { RunProgressChart } from "../../../components/RunProgressChart";
 import { TrainingPaneHeader } from "../../../components/TrainingPaneHeader";
 import { PANE_TAB } from "../../../constants";
@@ -45,6 +46,8 @@ export interface RunRecordViewProps {
 	waitAction?: ReactNode;
 	now: number;
 	isCanceling: boolean;
+	/** What is on screen is old, and Anvil is asking again. */
+	isRetrying?: boolean;
 	isRelaunching: boolean;
 	isAskingAgent: boolean;
 	isSavingNote: boolean;
@@ -76,6 +79,7 @@ export function RunRecordView({
 	waitAction,
 	now,
 	isCanceling,
+	isRetrying = false,
 	isRelaunching,
 	isAskingAgent,
 	isSavingNote,
@@ -207,6 +211,7 @@ export function RunRecordView({
 					</>
 				}
 			/>
+			{isRetrying && <RetryNote className="px-4 pt-2" />}
 			<Tabs
 				key={run.id}
 				defaultValue="overview"
@@ -335,9 +340,13 @@ export function RunRecordView({
 				</TabsContent>
 				<TabsContent
 					value="output"
-					className="min-h-0 overflow-y-auto px-4 pt-2 pb-10"
+					className="flex min-h-0 flex-col px-4 pt-2 pb-4"
 				>
-					{output}
+					<RunOutput
+						fill
+						logTail={run.logTail}
+						logTruncated={run.logTruncated}
+					/>
 				</TabsContent>
 			</Tabs>
 		</div>

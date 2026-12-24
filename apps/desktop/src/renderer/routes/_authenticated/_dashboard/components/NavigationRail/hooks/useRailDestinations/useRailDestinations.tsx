@@ -16,6 +16,8 @@ import { env } from "renderer/env.renderer";
 import { useUnreadChatCount } from "renderer/routes/_authenticated/_dashboard/chats/hooks/useUnreadChatCount";
 import type { useDashboardNavigation } from "renderer/routes/_authenticated/_dashboard/hooks/useDashboardNavigation";
 import { useFailedAutomations } from "renderer/routes/_authenticated/_dashboard/hooks/useFailedAutomations";
+// ANVIL: runs that wait for approval mark the Runs icon.
+import { usePendingProposalCount } from "renderer/routes/_authenticated/_dashboard/hooks/usePendingProposalCount";
 import { SolarCheckCircleIcon } from "../../components/SolarCheckCircleIcon";
 import {
 	isRailDestinationPinned,
@@ -52,6 +54,7 @@ export function useRailDestinations(
 		env.NODE_ENV === "development";
 	const { myFailedCount } = useFailedAutomations();
 	const unreadChats = useUnreadChatCount();
+	const waitingRuns = usePendingProposalCount(); // ANVIL:
 
 	const destinations: (Omit<RailDestination, "isPinned"> & {
 		isAvailable?: boolean;
@@ -66,6 +69,12 @@ export function useRailDestinations(
 		{
 			id: "training",
 			label: t({ message: "Runs", context: "training section" }),
+			// ANVIL:
+			alertLabel:
+				waitingRuns > 0
+					? t({ message: `Runs (${waitingRuns} waiting for approval)` })
+					: undefined,
+			alertClassName: "bg-highlight",
 			icon: LuActivity,
 			isActive: navigation.isTrainingOpen,
 			onClick: navigation.openTraining,

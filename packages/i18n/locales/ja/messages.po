@@ -1420,6 +1420,12 @@ msgstr "{minutes}分"
 msgid "{minutes}m {rest}s"
 msgstr "{minutes}分{rest}秒"
 
+msgid "{most, plural, one {Use # character or fewer.} other {Use # characters or fewer.}}"
+msgstr "{most, plural, other {#文字以内にしてください。}}"
+
+msgid "{most, plural, one {Use # item or fewer.} other {Use # items or fewer.}}"
+msgstr "{most, plural, other {#項目以内にしてください。}}"
+
 msgid "{myFailedCount} of your automations failed their last run"
 msgstr "自分のオートメーションのうち{myFailedCount}件が前回の実行に失敗しました"
 
@@ -3846,6 +3852,9 @@ msgstr "エージェントに質問"
 msgid "Ask agent which is better"
 msgstr "どの実行が優れているかエージェントに聞く"
 
+msgid "Ask an agent"
+msgstr "エージェントに依頼"
+
 msgid "Ask an agent for a design doc or a report. It builds the page and publishes it."
 msgstr "エージェントにデザインドキュメントやレポートを頼みます。ページを作って公開します。"
 
@@ -5277,6 +5286,9 @@ msgstr "ファイターを選ぶ"
 
 msgid "Choose a folder"
 msgstr "フォルダを選択"
+
+msgid "Choose a GPU count or specific GPUs, not both."
+msgstr "GPU の数か特定の GPU のどちらか一方を選んでください。"
 
 msgid "Choose a model"
 msgstr "モデルを選択"
@@ -6977,6 +6989,9 @@ msgstr "クラウドワークスペースを記録できませんでした"
 msgid "Could not record environment"
 msgstr "環境を保存できませんでした"
 
+msgid "Could not refresh. Trying again."
+msgstr "更新できませんでした。再試行しています。"
+
 msgid "Could not reinstall {name}"
 msgstr "{name} を再インストールできませんでした"
 
@@ -7256,6 +7271,12 @@ msgstr "このチャットのメッセージを読み込めませんでした。
 
 msgid "Couldn't load this Dev."
 msgstr "この Dev を読み込めませんでした。"
+
+msgid "Couldn't load this experiment"
+msgstr "この実験を読み込めませんでした"
+
+msgid "Couldn't load this run"
+msgstr "この実行を読み込めませんでした"
 
 msgid "Couldn't load this run's payload."
 msgstr "この実行のペイロードを読み込めませんでした。"
@@ -9284,14 +9305,29 @@ msgstr "通話を終了中"
 msgid "Ensure no regression"
 msgstr "デグレがないことを確認して"
 
+msgid "Enter {least} or more."
+msgstr "{least} 以上を入力してください。"
+
+msgid "Enter {limit} or less."
+msgstr "{limit} 以下を入力してください。"
+
 msgid "Enter a command."
 msgstr "コマンドを入力してください。"
 
 msgid "Enter a full email address"
 msgstr "完全なメールアドレスを入力してください"
 
+msgid "Enter a list."
+msgstr "リストを入力してください。"
+
 msgid "Enter a number"
 msgstr "数値を入力"
+
+msgid "Enter a number greater than {least}."
+msgstr "{least} より大きい数値を入力してください。"
+
+msgid "Enter a number."
+msgstr "数値を入力してください。"
 
 msgid "Enter a parent directory on {hostName}"
 msgstr "{hostName}の親ディレクトリを入力してください"
@@ -9317,6 +9353,9 @@ msgstr "値を入力してください。"
 msgid "Enter a whole number"
 msgstr "整数を入力"
 
+msgid "Enter a whole number."
+msgstr "整数を入力してください。"
+
 msgid "Enter an amount from {minimum} to {maximum}."
 msgstr "{minimum}〜{maximum} の金額を入力してください。"
 
@@ -9325,6 +9364,9 @@ msgstr "新しい値を入力"
 
 msgid "Enter one argument per line."
 msgstr "1 行に 1 つの引数を入力してください。"
+
+msgid "Enter text."
+msgstr "テキストを入力してください。"
 
 msgid "Enter this code on the ChatGPT sign-in page:"
 msgstr "ChatGPT のサインインページでこのコードを入力してください:"
@@ -11375,6 +11417,9 @@ msgstr "サイドバーから非表示"
 msgid "Hide from Sidebar"
 msgstr "サイドバーから非表示"
 
+msgid "Hide full script"
+msgstr "スクリプト全体を隠す"
+
 msgid "Hide log"
 msgstr "ログを隠す"
 
@@ -12519,6 +12564,9 @@ msgstr "参加中…"
 msgid "Jump to file"
 msgstr "ファイルへジャンプ"
 
+msgid "Jump to latest"
+msgstr "最新へ移動"
+
 msgid "Jump to user message {position}"
 msgstr "ユーザーメッセージ{position}に移動"
 
@@ -13020,6 +13068,9 @@ msgstr "ホストに設定されたエージェントを一覧し、ワークス
 
 msgid "List all my assigned tasks"
 msgstr "自分に割り当てられたタスクをすべて出して"
+
+msgid "List each GPU only once."
+msgstr "各 GPU は 1 回だけ指定してください。"
 
 msgid "List members of your active organization."
 msgstr "アクティブな組織のメンバーを一覧します。"
@@ -19086,6 +19137,9 @@ msgstr "エージェントを削除する"
 msgid "remove the PR link"
 msgstr "PRリンクを削除する"
 
+msgid "Remove the unknown setting {names}."
+msgstr "不明な設定 {names} を削除してください。"
+
 msgid "Remove this machine?"
 msgstr "このマシンを削除しますか？"
 
@@ -20157,6 +20211,9 @@ msgstr "実行中…"
 msgctxt "training section"
 msgid "Runs"
 msgstr "実行"
+
+msgid "Runs ({waitingRuns} waiting for approval)"
+msgstr "実行（{waitingRuns} 件が承認待ち）"
 
 msgid "Runs a local command on your machine"
 msgstr "マシン上でローカルコマンドを実行します"
@@ -21500,6 +21557,9 @@ msgstr "表示するファイルを減らす"
 
 msgid "Show file tree"
 msgstr "ファイルツリーを表示"
+
+msgid "Show full script"
+msgstr "スクリプト全体を表示"
 
 msgid "Show how much quota each model provider has used, at the bottom of the sidebar"
 msgstr "各モデルプロバイダーが使用したクォータをサイドバーの下部に表示します"
@@ -24518,6 +24578,9 @@ msgstr "このユーザーはこのデバイスのホストサービスを実行
 msgid "This user runs the host service for this device and must remain an owner."
 msgstr "このユーザーはこのデバイスのホストサービスを実行しているため、オーナーのままである必要があります。"
 
+msgid "This value is not valid."
+msgstr "この値は無効です。"
+
 msgid "This version of Anvil cannot train there. A machine that you can reach with SSH works under Other machines."
 msgstr "このバージョンの Anvil はそこではトレーニングできません。SSH で接続できるマシンは「他のマシン」で使えます。"
 
@@ -26094,6 +26157,9 @@ msgstr "アクティビティデータを待機中"
 msgctxt "Paradev tool"
 msgid "Waiting for agent"
 msgstr "エージェントを待っています"
+
+msgid "Waiting for approval"
+msgstr "承認待ち"
 
 msgid "Waiting for approval…"
 msgstr "承認を待っています…"

@@ -34,6 +34,8 @@ import { LuBot, LuFolderPlus } from "react-icons/lu";
 import type { AnvilPlaces } from "../../../hooks/useAnvilPlaces";
 import { usePlaceName } from "../../../hooks/usePlaceName";
 import { rentedGpus } from "../../../utils/paidRun";
+import { useDraftState } from "../../hooks/useDraftState";
+import { FieldIssue, type Issue } from "../FieldIssue";
 import {
 	FINE_TUNE_DEFAULTS,
 	type FineTuneDraft,
@@ -93,25 +95,18 @@ interface NewRunDialogProps {
 	onLaunch: (input: LaunchInput) => void;
 	onAskAgent: () => void;
 	onAddProject: () => void;
+	/** Set to keep what was typed after the dialog closes. */
+	draftKey?: string;
 }
 
-function specProblem(text: string): string | null {
+function specProblem(text: string): "json" | Issue[] | null {
 	let json: unknown;
 	try {
 		json = JSON.parse(text);
 	} catch {
 		return "json";
 	}
-	const parsed = runSpecSchema.safeParse(json);
-	return parsed.success
-		? null
-		: parsed.error.issues
-				.map((issue) =>
-					issue.path.length > 0
-						? `${issue.path.join(".")}: ${issue.message}`
-						: issue.message,
-				)
-				.join("\n");
+	return runSpecSchema.safeParse(json).error?.issues ?? null;
 }
 
 function parseSpec(text: string) {
@@ -137,21 +132,33 @@ export function NewRunDialog({
 	onLaunch,
 	onAskAgent,
 	onAddProject,
+	draftKey,
 }: NewRunDialogProps) {
 	const { t } = useLingui();
 	const { formatCurrency } = useFormat();
 	const placeName = usePlaceName();
-	const [chosenPlace, setPlace] = useState("local");
-	const [chosenMinutes, setMinutes] = useState<number | null>(null);
-	const [chosenProjectId, setChosenProjectId] = useState("");
-	const [spec, setSpec] = useState("");
-	const [problem, setProblem] = useState<string | null>(null);
-	const [advanced, setAdvanced] = useState(false);
-	const [recipe, setRecipe] = useState<TrainingRecipe>("lora");
-	const [fineTune, setFineTune] = useState<FineTuneDraft>({
-		...FINE_TUNE_DEFAULTS,
-		...initialFineTune,
-	});
+	const kept = (field: string) => (draftKey ? `${draftKey}.${field}` : null);
+	const [chosenPlace, setPlace] = useDraftState(kept("place"), "local");
+	const [chosenMinutes, setMinutes] = useDraftState<number | null>(
+		kept("minutes"),
+		null,
+	);
+	const [chosenProjectId, setChosenProjectId] = useDraftState(
+		kept("projectId"),
+		"",
+	);
+	const [spec, setSpec] = useDraftState(kept("spec"), "");
+	const [problem, setProblem] = useState<ReturnType<typeof specProblem>>(null);
+	const [issues, setIssues] = useState<Record<string, Issue>>({});
+	const [advanced, setAdvanced] = useDraftState(kept("advanced"), false);
+	const [recipe, setRecipe] = useDraftState<TrainingRecipe>(
+		kept("recipe"),
+		"lora",
+	);
+	const [fineTune, setFineTune] = useDraftState<FineTuneDraft>(
+		kept("fineTune"),
+		{ ...FINE_TUNE_DEFAULTS, ...initialFineTune },
+	);
 	const [draft, setDraft] = useState<GuidedRun | null>(null);
 	const isTinyText = recipe === "tiny-text";
 	const [reviewing, setReviewing] = useState(false);
@@ -239,12 +246,12 @@ export function NewRunDialog({
 						? [Number(device)]
 						: [],
 			});
-			setProblem(
-				parsed.success
-					? null
-					: parsed.error.issues
-							.map(({ path, message }) => `${path.join(".")}: ${message}`)
-							.join("\n"),
+			setIssues(
+				Object.fromEntries(
+					parsed.error?.issues
+						.toReversed()
+						.map((issue) => [String(issue.path[0]), issue]) ?? [],
+				),
 			);
 			if (!parsed.success) return;
 			setDraft(parsed.data);
@@ -276,6 +283,7 @@ export function NewRunDialog({
 				if (!next) {
 					setReviewing(false);
 					setProblem(null);
+					setIssues({});
 				}
 				onOpenChange(next);
 			}}
@@ -285,7 +293,8 @@ export function NewRunDialog({
 				// The menu that opens this dialog takes the focus back while it closes.
 				onFocusOutside={(event) => event.preventDefault()}
 			>
-				<form onSubmit={submit} className="flex flex-col gap-5">
+				{/* The app says what is wrong, in its language. */}
+				<form onSubmit={submit} noValidate className="flex flex-col gap-5">
 					<DialogHeader>
 						<DialogTitle>
 							<Trans>New run</Trans>
@@ -346,6 +355,7 @@ export function NewRunDialog({
 								onClick={() => {
 									setAdvanced(!advanced);
 									setProblem(null);
+									setIssues({});
 								}}
 							>
 								{showSpec ? (
@@ -380,6 +390,7 @@ export function NewRunDialog({
 								value={spec}
 								spellCheck={false}
 								aria-invalid={problem !== null}
+								aria-describedby={problem ? "anvil-run-spec-error" : undefined}
 								placeholder={EXAMPLE_SPEC}
 								onChange={(event) => {
 									setSpec(event.target.value);
@@ -387,6 +398,29 @@ export function NewRunDialog({
 								}}
 								className="min-h-48 font-mono text-xs leading-5"
 							/>
+							{problem === "json" ? (
+								<FieldError id="anvil-run-spec-error" className="text-xs">
+									<Trans>The run spec is not valid JSON.</Trans>
+								</FieldError>
+							) : (
+								problem && (
+									<ul id="anvil-run-spec-error" className="space-y-1">
+										{problem.map((issue) => (
+											<li
+												key={`${issue.path.join(".")}:${issue.code}`}
+												className="flex flex-wrap items-baseline gap-x-2"
+											>
+												{issue.path.length > 0 && (
+													<code className="text-muted-foreground text-xs">
+														{issue.path.join(".")}
+													</code>
+												)}
+												<FieldIssue issue={issue} />
+											</li>
+										))}
+									</ul>
+								)
+							)}
 						</div>
 					) : reviewing && draft ? (
 						<RunReview
@@ -403,6 +437,7 @@ export function NewRunDialog({
 							onRecipe={(next) => {
 								setRecipe(next);
 								setDraft(null);
+								setIssues({});
 							}}
 							fineTune={fineTune}
 							onFineTune={setFineTune}
@@ -410,6 +445,8 @@ export function NewRunDialog({
 							compute={compute}
 							draft={draft}
 							isRemote={isRemote}
+							draftKey={draftKey}
+							issues={issues}
 						/>
 					)}
 					{!reviewing && hasTimeLimit && (
@@ -439,15 +476,6 @@ export function NewRunDialog({
 								machine.
 							</Trans>
 						</p>
-					)}
-					{problem !== null && (
-						<FieldError className="whitespace-pre-wrap text-xs">
-							{problem === "json" ? (
-								<Trans>The run spec is not valid JSON.</Trans>
-							) : (
-								problem
-							)}
-						</FieldError>
 					)}
 					{launchError !== null && (
 						<FieldError className="text-xs">{launchError}</FieldError>

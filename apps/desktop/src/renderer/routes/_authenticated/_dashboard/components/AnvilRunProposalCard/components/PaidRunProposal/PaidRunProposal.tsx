@@ -1,10 +1,11 @@
-import { type Costs, spendingProblem } from "@anvil/core";
+import { type Costs, type RunSpec, spendingProblem } from "@anvil/core";
 import { Trans } from "@lingui/react/macro";
 import { useFormat } from "@superset/i18n/use-format";
 import { Button } from "@superset/ui/button";
 import { LuCloud } from "react-icons/lu";
 import { paidRunMaxUsd } from "../../../../utils/paidRun";
 import { PaidRunFacts } from "../../../PaidRunFacts";
+import { RunCommand } from "../../../RunCommand";
 
 /** A run on a rented GPU that an agent asks for. Nothing starts until a person approves. */
 export function PaidRunProposal({
@@ -26,7 +27,7 @@ export function PaidRunProposal({
 	usdPerHour: number | null;
 	/** Undefined until the host says how long a run may take. */
 	maxMinutes: number | undefined;
-	command: string;
+	command: Pick<RunSpec, "command" | "args">;
 	costs: Costs | undefined;
 	isResolving: boolean;
 	error: string | null;
@@ -62,11 +63,7 @@ export function PaidRunProposal({
 					placeName={placeName}
 					usdPerHour={usdPerHour}
 					maxMinutes={maxMinutes}
-					command={
-						<span className="select-text break-all font-mono text-xs">
-							{command}
-						</span>
-					}
+					command={<RunCommand {...command} />}
 					costs={costs}
 					error={error}
 				/>

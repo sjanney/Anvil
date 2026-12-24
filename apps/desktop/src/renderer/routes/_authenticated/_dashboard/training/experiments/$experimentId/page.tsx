@@ -1,6 +1,7 @@
 import { Trans } from "@lingui/react/macro";
 import { createFileRoute, useNavigate } from "@tanstack/react-router";
 import { StateScreenShell } from "renderer/routes/_authenticated/_dashboard/components/StateScreenShell";
+import { RetryNote } from "../../components/RetryNote";
 import { RunAgentToggle } from "../../components/RunAgentToggle";
 import { useExperiment } from "../../hooks/useExperiment";
 import { useRunCurves } from "../../hooks/useRunCurves";
@@ -17,7 +18,8 @@ export const Route = createFileRoute(
 function ExperimentPage() {
 	const { experimentId } = Route.useParams();
 	const navigate = useNavigate();
-	const { experiment, stop } = useExperiment(experimentId);
+	const { experiment, stop, isMissing, loadError, isRetrying } =
+		useExperiment(experimentId);
 	const agent = useRunAgent();
 	const curves = useRunCurves(
 		experiment.data?.results.candidates.flatMap(({ runIds }) =>
@@ -26,37 +28,47 @@ function ExperimentPage() {
 	);
 	const { data } = experiment;
 
-	if (!data) {
+	if (!data || isMissing) {
 		return (
 			<StateScreenShell>
-				{!experiment.isPending && (
+				{isMissing ? (
 					<div className="flex h-full items-center justify-center text-muted-foreground text-sm">
 						<Trans>This experiment is not on this machine.</Trans>
 					</div>
+				) : (
+					loadError != null && (
+						<div className="flex h-full flex-col items-center justify-center gap-1 text-muted-foreground text-sm">
+							<Trans>Couldn't load this experiment</Trans>
+							<RetryNote />
+						</div>
+					)
 				)}
 			</StateScreenShell>
 		);
 	}
 	return (
-		<ExperimentRecordView
-			experiment={data}
-			curves={curves}
-			isStopping={stop.isPending}
-			isAskingAgent={agent.isStarting}
-			agentToggle={<RunAgentToggle />}
-			onBack={() => navigate({ to: "/training/experiments" })}
-			onStop={() => stop.mutate()}
-			onAskAgent={() => agent.ask(runExperimentPrompt(data))}
-			onRepeatSeeds={() => agent.ask(repeatSeedsPrompt(data))}
-			onOpenRun={(runId) =>
-				navigate({ to: "/training/$runId", params: { runId } })
-			}
-			onCompare={(runIds) =>
-				navigate({
-					to: "/training/compare",
-					search: { runs: runIds.join(",") },
-				})
-			}
-		/>
+		<div className="flex min-h-0 min-w-0 flex-1 flex-col">
+			{isRetrying && <RetryNote className="px-4 pt-2" />}
+			<ExperimentRecordView
+				experiment={data}
+				curves={curves}
+				isStopping={stop.isPending}
+				isAskingAgent={agent.isStarting}
+				agentToggle={<RunAgentToggle />}
+				onBack={() => navigate({ to: "/training/experiments" })}
+				onStop={() => stop.mutate()}
+				onAskAgent={() => agent.ask(runExperimentPrompt(data))}
+				onRepeatSeeds={() => agent.ask(repeatSeedsPrompt(data))}
+				onOpenRun={(runId) =>
+					navigate({ to: "/training/$runId", params: { runId } })
+				}
+				onCompare={(runIds) =>
+					navigate({
+						to: "/training/compare",
+						search: { runs: runIds.join(",") },
+					})
+				}
+			/>
+		</div>
 	);
 }

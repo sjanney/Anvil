@@ -22,7 +22,10 @@ export function ExampleEditor({
 	onRowsChange,
 	loaded,
 	onLoad,
+	values = {},
 }: {
+	/** What the rows held before, by field name. */
+	values?: Record<string, string>;
 	rows: string[];
 	onRowsChange: (rows: string[]) => void;
 	loaded: LoadedExamples | null;
@@ -137,6 +140,7 @@ export function ExampleEditor({
 								<Textarea
 									id={`eval-prompt-${id}`}
 									name={`prompt-${id}`}
+									defaultValue={values[`prompt-${id}`]}
 									rows={2}
 									required
 									maxLength={4096}
@@ -150,6 +154,7 @@ export function ExampleEditor({
 								<Textarea
 									id={`eval-expected-${id}`}
 									name={`expected-${id}`}
+									defaultValue={values[`expected-${id}`]}
 									rows={2}
 									required
 									maxLength={4096}

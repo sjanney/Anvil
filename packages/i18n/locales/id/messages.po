@@ -1420,6 +1420,12 @@ msgstr "{minutes}m"
 msgid "{minutes}m {rest}s"
 msgstr "{minutes} mnt {rest} dtk"
 
+msgid "{most, plural, one {Use # character or fewer.} other {Use # characters or fewer.}}"
+msgstr "{most, plural, other {Gunakan paling banyak # karakter.}}"
+
+msgid "{most, plural, one {Use # item or fewer.} other {Use # items or fewer.}}"
+msgstr "{most, plural, other {Gunakan paling banyak # item.}}"
+
 msgid "{myFailedCount} of your automations failed their last run"
 msgstr "{myFailedCount} otomatisasi Anda gagal pada run terakhirnya"
 
@@ -3846,6 +3852,9 @@ msgstr "Tanya agen"
 msgid "Ask agent which is better"
 msgstr "Tanya agen proses mana yang lebih baik"
 
+msgid "Ask an agent"
+msgstr "Tanya agen"
+
 msgid "Ask an agent for a design doc or a report. It builds the page and publishes it."
 msgstr "Minta agen membuat dokumen desain atau laporan. Agen membuat halamannya lalu menerbitkannya."
 
@@ -5277,6 +5286,9 @@ msgstr "Pilih petarung"
 
 msgid "Choose a folder"
 msgstr "Pilih folder"
+
+msgid "Choose a GPU count or specific GPUs, not both."
+msgstr "Pilih jumlah GPU atau GPU tertentu, jangan keduanya."
 
 msgid "Choose a model"
 msgstr "Pilih model"
@@ -6977,6 +6989,9 @@ msgstr "Tidak bisa mencatat workspace cloud"
 msgid "Could not record environment"
 msgstr "Tidak dapat menyimpan environment"
 
+msgid "Could not refresh. Trying again."
+msgstr "Gagal menyegarkan. Mencoba lagi."
+
 msgid "Could not reinstall {name}"
 msgstr "Tidak bisa memasang ulang {name}"
 
@@ -7256,6 +7271,12 @@ msgstr "Tidak dapat memuat pesan chat ini. Mencoba lagi…"
 
 msgid "Couldn't load this Dev."
 msgstr "Tidak dapat memuat Dev ini."
+
+msgid "Couldn't load this experiment"
+msgstr "Tidak dapat memuat eksperimen ini"
+
+msgid "Couldn't load this run"
+msgstr "Tidak dapat memuat proses ini"
 
 msgid "Couldn't load this run's payload."
 msgstr "Tidak dapat memuat payload run ini."
@@ -9284,14 +9305,29 @@ msgstr "Mengakhiri panggilan"
 msgid "Ensure no regression"
 msgstr "Pastikan tidak ada regresi"
 
+msgid "Enter {least} or more."
+msgstr "Masukkan {least} atau lebih."
+
+msgid "Enter {limit} or less."
+msgstr "Masukkan {limit} atau kurang."
+
 msgid "Enter a command."
 msgstr "Masukkan perintah."
 
 msgid "Enter a full email address"
 msgstr "Masukkan alamat email lengkap"
 
+msgid "Enter a list."
+msgstr "Masukkan daftar."
+
 msgid "Enter a number"
 msgstr "Masukkan angka"
+
+msgid "Enter a number greater than {least}."
+msgstr "Masukkan angka yang lebih besar dari {least}."
+
+msgid "Enter a number."
+msgstr "Masukkan angka."
 
 msgid "Enter a parent directory on {hostName}"
 msgstr "Masukkan direktori induk di {hostName}"
@@ -9317,6 +9353,9 @@ msgstr "Masukkan sebuah nilai."
 msgid "Enter a whole number"
 msgstr "Masukkan bilangan bulat"
 
+msgid "Enter a whole number."
+msgstr "Masukkan bilangan bulat."
+
 msgid "Enter an amount from {minimum} to {maximum}."
 msgstr "Masukkan jumlah dari {minimum} hingga {maximum}."
 
@@ -9325,6 +9364,9 @@ msgstr "Masukkan nilai baru"
 
 msgid "Enter one argument per line."
 msgstr "Masukkan satu argumen per baris."
+
+msgid "Enter text."
+msgstr "Masukkan teks."
 
 msgid "Enter this code on the ChatGPT sign-in page:"
 msgstr "Masukkan kode ini di halaman masuk ChatGPT:"
@@ -11375,6 +11417,9 @@ msgstr "Sembunyikan dari sidebar"
 msgid "Hide from Sidebar"
 msgstr "Sembunyikan dari Sidebar"
 
+msgid "Hide full script"
+msgstr "Sembunyikan skrip lengkap"
+
 msgid "Hide log"
 msgstr "Sembunyikan log"
 
@@ -12519,6 +12564,9 @@ msgstr "Bergabung…"
 msgid "Jump to file"
 msgstr "Lompat ke file"
 
+msgid "Jump to latest"
+msgstr "Lompat ke yang terbaru"
+
 msgid "Jump to user message {position}"
 msgstr "Lompat ke pesan pengguna {position}"
 
@@ -13020,6 +13068,9 @@ msgstr "Menampilkan agen yang dikonfigurasi di sebuah host dan menjalankan sesi 
 
 msgid "List all my assigned tasks"
 msgstr "Tampilkan semua tugas yang ditugaskan ke saya"
+
+msgid "List each GPU only once."
+msgstr "Cantumkan setiap GPU sekali saja."
 
 msgid "List members of your active organization."
 msgstr "Menampilkan anggota organisasi aktif Anda."
@@ -19086,6 +19137,9 @@ msgstr "menghapus agen"
 msgid "remove the PR link"
 msgstr "menghapus tautan PR"
 
+msgid "Remove the unknown setting {names}."
+msgstr "Hapus pengaturan tak dikenal {names}."
+
 msgid "Remove this machine?"
 msgstr "Hapus mesin ini?"
 
@@ -20157,6 +20211,9 @@ msgstr "Berjalan…"
 msgctxt "training section"
 msgid "Runs"
 msgstr "Proses pelatihan"
+
+msgid "Runs ({waitingRuns} waiting for approval)"
+msgstr "Proses pelatihan ({waitingRuns} menunggu persetujuan)"
 
 msgid "Runs a local command on your machine"
 msgstr "Menjalankan perintah lokal di mesin Anda"
@@ -21500,6 +21557,9 @@ msgstr "Tampilkan lebih sedikit file"
 
 msgid "Show file tree"
 msgstr "Tampilkan pohon file"
+
+msgid "Show full script"
+msgstr "Tampilkan skrip lengkap"
 
 msgid "Show how much quota each model provider has used, at the bottom of the sidebar"
 msgstr "Tampilkan berapa banyak kuota yang telah dipakai setiap penyedia model, di bagian bawah bilah samping"
@@ -24518,6 +24578,9 @@ msgstr "Pengguna ini menjalankan layanan host untuk perangkat ini dan tidak bisa
 msgid "This user runs the host service for this device and must remain an owner."
 msgstr "Pengguna ini menjalankan layanan host untuk perangkat ini dan harus tetap menjadi pemilik."
 
+msgid "This value is not valid."
+msgstr "Nilai ini tidak valid."
+
 msgid "This version of Anvil cannot train there. A machine that you can reach with SSH works under Other machines."
 msgstr "Versi Anvil ini tidak dapat berlatih di sana. Mesin yang bisa Anda jangkau lewat SSH berfungsi di Mesin lain."
 
@@ -26094,6 +26157,9 @@ msgstr "Menunggu data aktivitas"
 msgctxt "Paradev tool"
 msgid "Waiting for agent"
 msgstr "Sedang menunggu agen"
+
+msgid "Waiting for approval"
+msgstr "Menunggu persetujuan"
 
 msgid "Waiting for approval…"
 msgstr "Menunggu persetujuan…"

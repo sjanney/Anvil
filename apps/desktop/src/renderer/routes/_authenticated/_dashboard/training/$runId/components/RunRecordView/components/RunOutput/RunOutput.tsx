@@ -1,17 +1,30 @@
 import { Trans } from "@lingui/react/macro";
-import { useEffect, useRef } from "react";
+import { Button } from "@superset/ui/button";
+import { cn } from "@superset/ui/utils";
+import { useLayoutEffect, useRef, useState } from "react";
+import { LuArrowDown } from "react-icons/lu";
+
+/** How close to the end still counts as reading the end. */
+const END_SLACK = 8;
 
 interface RunOutputProps {
 	logTail: string;
 	logTruncated: boolean;
+	/** Takes all the height that its parent has. */
+	fill?: boolean;
 }
 
-export function RunOutput({ logTail, logTruncated }: RunOutputProps) {
+export function RunOutput({ logTail, logTruncated, fill }: RunOutputProps) {
 	const ref = useRef<HTMLPreElement>(null);
-	useEffect(() => {
-		const element = ref.current;
-		if (element && logTail) element.scrollTop = element.scrollHeight;
-	}, [logTail]);
+	const [isAtEnd, setAtEnd] = useState(true);
+	const [shown, setShown] = useState(logTail);
+	// A long log drops its oldest lines. Away from the end, that would move the text.
+	if (shown !== logTail && (isAtEnd || logTail.startsWith(shown)))
+		setShown(logTail);
+	useLayoutEffect(() => {
+		const log = ref.current;
+		if (log && isAtEnd && shown) log.scrollTop = log.scrollHeight;
+	}, [shown, isAtEnd]);
 	if (!logTail.trim()) {
 		return (
 			<p className="text-muted-foreground text-sm">
@@ -20,18 +33,42 @@ export function RunOutput({ logTail, logTruncated }: RunOutputProps) {
 		);
 	}
 	return (
-		<div className="flex flex-col gap-2">
+		<div className={cn("flex flex-col gap-2", fill && "h-full min-h-0")}>
 			{logTruncated && (
 				<p className="text-muted-foreground text-xs">
 					<Trans>Only the latest output is kept.</Trans>
 				</p>
 			)}
-			<pre
-				ref={ref}
-				className="max-h-[420px] cursor-text select-text overflow-auto whitespace-pre-wrap break-words rounded-lg border border-border bg-muted/30 px-3.5 py-3 font-mono text-xs leading-5"
-			>
-				{logTail}
-			</pre>
+			<div className={cn("relative flex flex-col", fill && "min-h-0 flex-1")}>
+				<pre
+					ref={ref}
+					onScroll={({ currentTarget: log }) =>
+						setAtEnd(
+							log.scrollHeight - log.scrollTop - log.clientHeight < END_SLACK,
+						)
+					}
+					className={cn(
+						"cursor-text select-text overflow-auto whitespace-pre-wrap break-words rounded-lg border border-border bg-muted/30 px-3.5 py-3 font-mono text-xs leading-5",
+						fill ? "min-h-0 flex-1" : "max-h-[420px]",
+					)}
+				>
+					{shown}
+				</pre>
+				{!isAtEnd && (
+					<Button
+						variant="outline"
+						size="xs"
+						className="absolute right-3 bottom-2 bg-background dark:bg-background"
+						onClick={() => {
+							setShown(logTail);
+							setAtEnd(true);
+						}}
+					>
+						<LuArrowDown aria-hidden />
+						<Trans>Jump to latest</Trans>
+					</Button>
+				)}
+			</div>
 		</div>
 	);
 }

@@ -17,6 +17,8 @@ import {
 import { Textarea } from "@superset/ui/textarea";
 import { cn } from "@superset/ui/utils";
 import { useState } from "react";
+import { useDraftState } from "../../../../hooks/useDraftState";
+import { FieldIssue, type Issue } from "../../../FieldIssue";
 import { type FineTuneDraft, FineTuneFields } from "../FineTuneFields";
 import { HubDialog } from "../HubDialog";
 import { RecipeName } from "../RecipeName";
@@ -40,6 +42,9 @@ interface GuidedRunFieldsProps {
 	draft: GuidedRun | null;
 	/** Another machine picks its own device. */
 	isRemote?: boolean;
+	draftKey?: string;
+	/** What is wrong, by field. */
+	issues?: Record<string, Issue>;
 }
 
 export function GuidedRunFields({
@@ -51,15 +56,41 @@ export function GuidedRunFields({
 	compute,
 	draft,
 	isRemote = false,
+	draftKey,
+	issues = {},
 }: GuidedRunFieldsProps) {
 	const { t } = useLingui();
 	const custom = recipe === "project-script";
 	const previous = draft?.recipe === "project-script" ? draft : null;
-	const [model, setModel] = useState(previous?.model ?? "");
-	const [dataset, setDataset] = useState(previous?.dataset ?? "");
+	const kept = (field: string) => (draftKey ? `${draftKey}.${field}` : null);
+	const [model, setModel] = useDraftState(kept("model"), previous?.model ?? "");
+	const [dataset, setDataset] = useDraftState(
+		kept("dataset"),
+		previous?.dataset ?? "",
+	);
+	const [command, setCommand] = useDraftState(
+		kept("command"),
+		previous?.command ?? "python3",
+	);
+	const [args, setArgs] = useDraftState(
+		kept("args"),
+		previous?.args.join("\n") ?? "",
+	);
+	const [device, setDevice] = useDraftState(
+		kept("device"),
+		previous?.gpuIds.length ? String(previous.gpuIds[0]) : "cpu",
+	);
 	const [catalog, setCatalog] = useState<"models" | "datasets" | null>(null);
-	const [typedName, setTypedName] = useState<string | null>(
+	const [typedName, setTypedName] = useDraftState<string | null>(
+		kept("name"),
 		draft?.name ?? null,
+	);
+	const invalid = (field: string) => ({
+		"aria-invalid": !!issues[field],
+		"aria-describedby": issues[field] ? `anvil-${field}-error` : undefined,
+	});
+	const issue = (field: string) => (
+		<FieldIssue issue={issues[field]} id={`anvil-${field}-error`} />
 	);
 	const suggestedName = {
 		lora: suggestRunName(fineTune.model, fineTune.dataset),
@@ -107,13 +138,16 @@ export function GuidedRunFields({
 					onChange={(event) => setTypedName(event.target.value)}
 					maxLength={120}
 					required
+					{...invalid("name")}
 				/>
+				{issue("name")}
 			</div>
 			{recipe === "lora" && (
 				<FineTuneFields
 					value={fineTune}
 					onChange={onFineTune}
 					downloadedModels={downloadedModels}
+					issues={issues}
 				/>
 			)}
 			{custom && (
@@ -125,21 +159,19 @@ export function GuidedRunFields({
 						<Input
 							id="anvil-command"
 							name="command"
-							defaultValue={previous?.command ?? "python3"}
+							value={command}
+							onChange={(event) => setCommand(event.target.value)}
 							maxLength={4096}
 							required
+							{...invalid("command")}
 						/>
+						{issue("command")}
 					</div>
 					<div className={cn("space-y-2", isRemote && "hidden")}>
 						<Label htmlFor="anvil-device">
 							<Trans>Device</Trans>
 						</Label>
-						<Select
-							name="device"
-							defaultValue={
-								previous?.gpuIds.length ? String(previous.gpuIds[0]) : "cpu"
-							}
-						>
+						<Select name="device" value={device} onValueChange={setDevice}>
 							<SelectTrigger id="anvil-device" className="w-full">
 								<SelectValue />
 							</SelectTrigger>
@@ -164,7 +196,9 @@ export function GuidedRunFields({
 						<Textarea
 							id="anvil-args"
 							name="args"
-							defaultValue={previous?.args.join("\n")}
+							value={args}
+							onChange={(event) => setArgs(event.target.value)}
+							{...invalid("args")}
 							placeholder={"train.py\n--epochs=3"}
 							rows={3}
 							spellCheck={false}
@@ -172,6 +206,7 @@ export function GuidedRunFields({
 						<p className="text-muted-foreground text-xs">
 							<Trans>Enter one argument per line.</Trans>
 						</p>
+						{issue("args")}
 					</div>
 					<div className="space-y-2">
 						<Label htmlFor="anvil-model">
@@ -185,6 +220,7 @@ export function GuidedRunFields({
 								onChange={(event) => setModel(event.target.value)}
 								placeholder={t`Optional`}
 								maxLength={512}
+								{...invalid("model")}
 							/>
 							<Button
 								type="button"
@@ -195,6 +231,7 @@ export function GuidedRunFields({
 								<Trans>Browse</Trans>
 							</Button>
 						</div>
+						{issue("model")}
 					</div>
 					<div className="space-y-2">
 						<Label htmlFor="anvil-dataset">
@@ -208,6 +245,7 @@ export function GuidedRunFields({
 								onChange={(event) => setDataset(event.target.value)}
 								placeholder={t`Optional`}
 								maxLength={512}
+								{...invalid("dataset")}
 							/>
 							<Button
 								type="button"
@@ -218,6 +256,7 @@ export function GuidedRunFields({
 								<Trans>Browse</Trans>
 							</Button>
 						</div>
+						{issue("dataset")}
 					</div>
 					<p className="text-muted-foreground text-xs sm:col-span-2">
 						<Trans>

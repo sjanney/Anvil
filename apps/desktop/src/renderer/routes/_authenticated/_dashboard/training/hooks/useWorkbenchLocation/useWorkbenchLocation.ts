@@ -21,12 +21,16 @@ export function useWorkbenchLocation() {
 		dataset?: string;
 		status?: TrainingRunsFilter;
 		projectId?: string;
+		proposal?: string;
+		model?: string;
 	};
 	const isCompare = pathname === "/training/compare";
 	return {
 		pathname,
 		isWorkbench: !OTHER_SECTIONS.test(pathname),
-		isIndex: pathname === "/training",
+		// A run plan opens on the index, which is then a page like any other.
+		isIndex: pathname === "/training" && !search.proposal,
+		proposalId: search.proposal ?? null,
 		runId: params.runId ?? null,
 		experimentId: params.experimentId ?? null,
 		comparedIds: isCompare
@@ -34,6 +38,7 @@ export function useWorkbenchLocation() {
 			: [],
 		newRun: search.newRun === true,
 		dataset: search.dataset,
+		model: search.model,
 		status: pathname === "/training" ? search.status : undefined,
 		projectId: pathname === "/training" ? search.projectId : undefined,
 	};

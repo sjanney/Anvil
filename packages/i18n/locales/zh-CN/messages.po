@@ -1420,6 +1420,12 @@ msgstr "{minutes}分"
 msgid "{minutes}m {rest}s"
 msgstr "{minutes} 分 {rest} 秒"
 
+msgid "{most, plural, one {Use # character or fewer.} other {Use # characters or fewer.}}"
+msgstr "{most, plural, other {最多使用 # 个字符。}}"
+
+msgid "{most, plural, one {Use # item or fewer.} other {Use # items or fewer.}}"
+msgstr "{most, plural, other {最多使用 # 项。}}"
+
 msgid "{myFailedCount} of your automations failed their last run"
 msgstr "你有{myFailedCount}个自动化上次运行失败"
 
@@ -3846,6 +3852,9 @@ msgstr "询问智能体"
 msgid "Ask agent which is better"
 msgstr "询问智能体哪次运行更好"
 
+msgid "Ask an agent"
+msgstr "询问智能体"
+
 msgid "Ask an agent for a design doc or a report. It builds the page and publishes it."
 msgstr "让智能体写一份设计文档或报告。它会生成页面并发布。"
 
@@ -5277,6 +5286,9 @@ msgstr "选择一名斗士"
 
 msgid "Choose a folder"
 msgstr "选择文件夹"
+
+msgid "Choose a GPU count or specific GPUs, not both."
+msgstr "请选择 GPU 数量或指定 GPU，不能两者都选。"
 
 msgid "Choose a model"
 msgstr "选择模型"
@@ -6977,6 +6989,9 @@ msgstr "无法记录云端工作区"
 msgid "Could not record environment"
 msgstr "无法保存环境"
 
+msgid "Could not refresh. Trying again."
+msgstr "刷新失败。正在重试。"
+
 msgid "Could not reinstall {name}"
 msgstr "无法重新安装 {name}"
 
@@ -7256,6 +7271,12 @@ msgstr "无法加载此聊天的消息。正在重试…"
 
 msgid "Couldn't load this Dev."
 msgstr "无法加载这个 Dev。"
+
+msgid "Couldn't load this experiment"
+msgstr "无法加载此实验"
+
+msgid "Couldn't load this run"
+msgstr "无法加载此次运行"
 
 msgid "Couldn't load this run's payload."
 msgstr "无法加载此次运行的负载。"
@@ -9284,14 +9305,29 @@ msgstr "正在结束通话"
 msgid "Ensure no regression"
 msgstr "确保没有回归"
 
+msgid "Enter {least} or more."
+msgstr "请输入 {least} 或更大的值。"
+
+msgid "Enter {limit} or less."
+msgstr "请输入 {limit} 或更小的值。"
+
 msgid "Enter a command."
 msgstr "请输入命令。"
 
 msgid "Enter a full email address"
 msgstr "请输入完整的邮箱地址"
 
+msgid "Enter a list."
+msgstr "请输入列表。"
+
 msgid "Enter a number"
 msgstr "输入数字"
+
+msgid "Enter a number greater than {least}."
+msgstr "请输入大于 {least} 的数字。"
+
+msgid "Enter a number."
+msgstr "请输入数字。"
 
 msgid "Enter a parent directory on {hostName}"
 msgstr "请输入{hostName}上的父目录"
@@ -9317,6 +9353,9 @@ msgstr "请输入一个值。"
 msgid "Enter a whole number"
 msgstr "输入整数"
 
+msgid "Enter a whole number."
+msgstr "请输入整数。"
+
 msgid "Enter an amount from {minimum} to {maximum}."
 msgstr "请输入 {minimum} 至 {maximum} 之间的金额。"
 
@@ -9325,6 +9364,9 @@ msgstr "输入新值"
 
 msgid "Enter one argument per line."
 msgstr "每行输入一个参数。"
+
+msgid "Enter text."
+msgstr "请输入文本。"
 
 msgid "Enter this code on the ChatGPT sign-in page:"
 msgstr "在 ChatGPT 登录页面输入此代码："
@@ -11375,6 +11417,9 @@ msgstr "从侧边栏隐藏"
 msgid "Hide from Sidebar"
 msgstr "从侧边栏隐藏"
 
+msgid "Hide full script"
+msgstr "隐藏完整脚本"
+
 msgid "Hide log"
 msgstr "隐藏日志"
 
@@ -12519,6 +12564,9 @@ msgstr "正在加入…"
 msgid "Jump to file"
 msgstr "跳转到文件"
 
+msgid "Jump to latest"
+msgstr "跳到最新"
+
 msgid "Jump to user message {position}"
 msgstr "跳转到用户消息{position}"
 
@@ -13020,6 +13068,9 @@ msgstr "列出主机上配置的智能体，并在工作区中启动智能体会
 
 msgid "List all my assigned tasks"
 msgstr "列出分配给我的所有任务"
+
+msgid "List each GPU only once."
+msgstr "每个 GPU 只能列出一次。"
 
 msgid "List members of your active organization."
 msgstr "列出当前组织的成员。"
@@ -19086,6 +19137,9 @@ msgstr "移除智能体"
 msgid "remove the PR link"
 msgstr "移除PR链接"
 
+msgid "Remove the unknown setting {names}."
+msgstr "请移除未知设置 {names}。"
+
 msgid "Remove this machine?"
 msgstr "移除这台机器？"
 
@@ -20157,6 +20211,9 @@ msgstr "运行中…"
 msgctxt "training section"
 msgid "Runs"
 msgstr "运行"
+
+msgid "Runs ({waitingRuns} waiting for approval)"
+msgstr "运行（{waitingRuns} 项等待批准）"
 
 msgid "Runs a local command on your machine"
 msgstr "在你的机器上运行本地命令"
@@ -21500,6 +21557,9 @@ msgstr "显示更少文件"
 
 msgid "Show file tree"
 msgstr "显示文件树"
+
+msgid "Show full script"
+msgstr "显示完整脚本"
 
 msgid "Show how much quota each model provider has used, at the bottom of the sidebar"
 msgstr "在侧边栏底部显示每个模型提供商已用的配额"
@@ -24518,6 +24578,9 @@ msgstr "此用户在此设备上运行主机服务，无法被移除。"
 msgid "This user runs the host service for this device and must remain an owner."
 msgstr "此用户在此设备上运行主机服务，必须保持所有者身份。"
 
+msgid "This value is not valid."
+msgstr "此值无效。"
+
 msgid "This version of Anvil cannot train there. A machine that you can reach with SSH works under Other machines."
 msgstr "此版本的 Anvil 无法在那里训练。可通过 SSH 连接的机器可在“其他机器”中使用。"
 
@@ -26094,6 +26157,9 @@ msgstr "正在等待活动数据"
 msgctxt "Paradev tool"
 msgid "Waiting for agent"
 msgstr "正在等待智能体"
+
+msgid "Waiting for approval"
+msgstr "等待批准"
 
 msgid "Waiting for approval…"
 msgstr "正在等待批准…"

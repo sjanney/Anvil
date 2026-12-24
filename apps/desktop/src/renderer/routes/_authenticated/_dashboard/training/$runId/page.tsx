@@ -13,6 +13,7 @@ import { useAnvilRun } from "renderer/routes/_authenticated/_dashboard/hooks/use
 import { useRunPlace } from "renderer/routes/_authenticated/_dashboard/hooks/useRunPlace";
 import { useRunWaits } from "renderer/routes/_authenticated/_dashboard/hooks/useRunWaits";
 import { runCost } from "renderer/routes/_authenticated/_dashboard/utils/runCost";
+import { RetryNote } from "../components/RetryNote";
 import { RunAgentToggle } from "../components/RunAgentToggle";
 import { useDeleteRun } from "../hooks/useDeleteRun";
 import { useRunHistory } from "../hooks/useRunHistory";
@@ -40,7 +41,7 @@ function RunPage() {
 	const { runId } = Route.useParams();
 	const navigate = useNavigate();
 	const { activeHostUrl, client } = useAnvilHost();
-	const { run, cancel, isLoading } = useAnvilRun(runId);
+	const { run, cancel, isMissing, loadError, isRetrying } = useAnvilRun(runId);
 	const relaunch = useRelaunchRun(runId);
 	const paidRelaunch = usePaidRelaunch(run, relaunch.mutate);
 	const history = useRunHistory();
@@ -76,10 +77,17 @@ function RunPage() {
 	if (!run) {
 		return (
 			<StateScreenShell>
-				{!isLoading && (
+				{isMissing ? (
 					<div className="flex h-full items-center justify-center text-muted-foreground text-sm">
 						<Trans>This training run is not on this machine.</Trans>
 					</div>
+				) : (
+					loadError != null && (
+						<div className="flex h-full flex-col items-center justify-center gap-1 text-muted-foreground text-sm">
+							<Trans>Couldn't load this run</Trans>
+							<RetryNote />
+						</div>
+					)
 				)}
 			</StateScreenShell>
 		);
@@ -160,6 +168,7 @@ function RunPage() {
 			isRepeated={hasRepeat(comparable, history)}
 			now={now.getTime()}
 			isCanceling={cancel.isPending}
+			isRetrying={isRetrying}
 			isRelaunching={relaunch.isPending}
 			isAskingAgent={agent.isStarting}
 			isSavingNote={notes.isPending}

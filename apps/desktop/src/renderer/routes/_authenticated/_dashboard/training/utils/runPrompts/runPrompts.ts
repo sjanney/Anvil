@@ -57,3 +57,6 @@ export const repeatSeedsPrompt = ({ id, goal }: { id: string; goal: string }) =>
 
 export const prepareDatasetPrompt = (dataset: string) =>
 	`Prepare the Hugging Face dataset ${dataset} for fine-tuning in Anvil. Look at its splits and columns, ask me what the model should learn, then write a JSONL file in this project with \`prompt\` and \`completion\` columns, or with \`messages\` for conversations. Show me a few rows before you start a run.`;
+
+export const trainDatasetPrompt = (dataset: string) =>
+	`Help me fine-tune a model on the dataset ${dataset} in Anvil. Look at its rows, ask what I want the model to do, choose a base model that this machine can train, then run a short training with validation metrics and a checkpoint. Report the results.`;

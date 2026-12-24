@@ -1,6 +1,7 @@
 import { Trans } from "@lingui/react/macro";
 import { errorMessage } from "@superset/i18n/errors";
 import { Button } from "@superset/ui/button";
+import { useNavigate } from "@tanstack/react-router";
 import type { ReactNode } from "react";
 import { useTrainingCompute } from "../../../../hooks/useTrainingCompute";
 import type { HubEntry } from "../../../hooks/useHubCatalog";
@@ -27,6 +28,7 @@ export function ModelPane({
 	back?: ReactNode;
 	onDeleted: () => void;
 }) {
+	const navigate = useNavigate();
 	const { data: compute } = useTrainingCompute();
 	const history = useRunHistory();
 	const startChat = useStartTrainingChat();
@@ -71,7 +73,13 @@ export function ModelPane({
 			onDownload={() => models.download.mutate(id)}
 			onCancelDownload={() => models.cancel.mutate(id)}
 			onDelete={() => models.confirmRemove(id, onDeleted)}
-			onFineTune={() => startChat(BASE_MODEL_PROMPT, id)}
+			onFineTune={() =>
+				void navigate({
+					to: "/training",
+					search: { newRun: true, model: id },
+				})
+			}
+			onAskAgent={() => startChat(BASE_MODEL_PROMPT, id)}
 		/>
 	);
 }

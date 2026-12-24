@@ -1,4 +1,4 @@
-import { useQuery } from "@tanstack/react-query";
+import { keepPreviousData, useQuery } from "@tanstack/react-query";
 import { useAnvilHost } from "renderer/lib/anvil-demo/useAnvilHost";
 
 const POLL_MS = 10_000;
@@ -10,8 +10,8 @@ export function useExperiments() {
 		queryFn: () =>
 			client?.anvilRuns.experiments.list.query({}) ?? Promise.resolve([]),
 		enabled: !!client,
-		refetchInterval: (query) =>
-			query.state.status === "error" ? false : POLL_MS,
+		refetchInterval: POLL_MS,
+		placeholderData: keepPreviousData,
 		retry: false,
 	});
 }
