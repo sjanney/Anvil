@@ -1,0 +1,64 @@
+# Anvil landing page
+
+Static pages with no dependencies. Only the docs pages are made by a script, and the result
+is committed. All paths are relative, so the site works from any folder of any static host.
+
+```bash
+python3 -m http.server 4870 -d apps/anvil-site    # then open http://localhost:4870
+```
+
+## Hosting
+
+`vercel.json` holds the settings for Vercel. Use `apps/anvil-site` as the root directory of the
+project. There is no install or build step. `trailingSlash` sends `/docs` to `/docs/`, which the
+relative links on that page need.
+
+## Docs pages
+
+The pages in `docs/` come from the Markdown in this repository: the training guide, the FAQ
+in the main README, `CONTRIBUTING.md`, `SECURITY.md` and `LICENSE.md`. Do not edit the HTML.
+Edit the Markdown, then run:
+
+```bash
+bun apps/anvil-site/build-docs.ts
+```
+
+The script holds the list of pages, their titles and pictures. It takes the header and the
+footer from `roadmap.html`, and stops if a section it needs was renamed.
+
+## Blog
+
+A post is an HTML file in `blog/`, with a card in `blog/index.html`. Copy `blog/medidog.html` to
+start a new one. If the menu or the footer changes, change it in these files too.
+
+## Download page
+
+`download.html` links to the newest release by file name, so a release doesn't need a change
+here. The Mac steps match the ones in the main README. The Apple and Linux marks come from
+Simple Icons (CC0); all marks belong to their owners.
+
+## Roadmap
+
+`roadmap.html` is written by hand from the GitHub milestones and the "Done when" lists of
+their issues. When an issue closes, move its goal to Released with the date, and update the
+counts in the overview at the top. `roadmap.js` draws the line on scroll. Without it, or with
+reduced motion, the whole timeline is visible.
+
+## Pictures
+
+- The app pictures and the clip are captures of the real app in a custom cream theme. The
+  workbench, chat, Compute and Teams pictures use demo mode. The others show real runs of
+  SmolLM2-135M on an M4 Pro.
+- The `-narrow` files are the crops that phones get.
+- The workbench backdrop is
+  [Forging the Shaft](https://commons.wikimedia.org/wiki/File:Forging_the_Shaft_MET_DT2074.jpg)
+  by John Ferguson Weir (The Met, CC0).
+- The `plate-` files are tinted details of the Forges plates in Diderot's Encyclopédie, in
+  the public domain:
+  [tools](https://commons.wikimedia.org/wiki/File:Encyclopedie_volume_3-209.jpg),
+  [chimneys](https://commons.wikimedia.org/wiki/File:Encyclopedie_volume_3-210.jpg),
+  [plan](https://commons.wikimedia.org/wiki/File:Encyclopedie_volume_3-208.jpg) and
+  [foundry](https://commons.wikimedia.org/wiki/File:Encyclopedie_volume_3-224a.png).
+- The Medidog clips and text come from the project's own page. `in-anvil.webp` is a real screenshot, cut
+  so that no account details show. Update the numbers beside it when the final test has run.
+- The agent marks come from `packages/ui/src/assets/icons/preset-icons` and belong to their owners.

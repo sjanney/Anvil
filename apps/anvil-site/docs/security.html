@@ -1,0 +1,155 @@
+<!doctype html>
+<!-- Made by build-docs.ts from SECURITY.md. Edit that file instead. -->
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Security policy | Anvil</title>
+<meta name="description" content="How to report a vulnerability, and what to know before you start a run." />
+<meta name="theme-color" content="#f5f2ec" />
+<meta property="og:type" content="website" />
+<meta property="og:title" content="Security policy | Anvil" />
+<meta property="og:description" content="How to report a vulnerability, and what to know before you start a run." />
+<meta property="og:image" content="https://raw.githubusercontent.com/sjanney/Anvil/main/docs/anvil/assets/social-preview.png" />
+<meta name="twitter:card" content="summary_large_image" />
+<link rel="icon" href="../assets/icon.svg" type="image/svg+xml" />
+<link rel="preload" href="../assets/fonts/inter.woff2" as="font" type="font/woff2" crossorigin />
+<link rel="stylesheet" href="../styles.css" />
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header">
+			<div class="container site-header-inner">
+				<a class="wordmark" href="../" aria-label="Anvil, home">
+					<svg viewBox="4 16 56 38" aria-hidden="true">
+						<path d="M4 16H60V28H41V44H50V54H14V44H23V28C12 28 5.5 24 4 16Z" />
+					</svg>
+					Anvil
+				</a>
+				<nav class="site-nav" aria-label="Main">
+					<a href="../#features">What it does</a>
+					<a href="../roadmap.html">Roadmap</a>
+					<a href="../blog/">Blog</a>
+					<a href="../docs/" aria-current="page">Docs</a>
+				</nav>
+				<div class="header-actions">
+					<a class="button button-small button-outline" href="https://github.com/sjanney/Anvil">GitHub</a>
+					<a class="button button-small button-primary" href="../download.html">Download</a>
+				</div>
+			</div>
+		</header>
+<div class="docs container">
+<main class="docs-page" id="main">
+<header class="docs-title">
+<a class="docs-jump link" href="#docs-nav">All pages</a>
+<h1>Security policy</h1>
+<p>How to report a vulnerability, and what to know before you start a run.</p>
+</header>
+<div class="prose">
+<p>Thank you for helping keep Anvil's users safe by reporting vulnerabilities responsibly.</p>
+<h2 id="reporting-a-vulnerability">Reporting a vulnerability</h2>
+<p>Please do not report security vulnerabilities through public GitHub issues or social media.</p>
+<p>Use GitHub's private vulnerability reporting: the <a class="link" href="https://github.com/sjanney/Anvil/security/advisories/new">&quot;Report a vulnerability&quot;</a> button under the Security tab of this repository.</p>
+<p>Please include as much of the following as you can:</p>
+<ul>
+<li>A description of the issue and its impact</li>
+<li>Steps to reproduce, or a proof of concept</li>
+<li>Affected component (desktop app, CLI, host service, training runs) and the commit you tested</li>
+<li>Any suggested remediation</li>
+</ul>
+<p>Anvil is maintained by volunteers. We will answer as soon as we can, keep you informed while we work on a fix, and credit you if you would like. Please give us a reasonable window to fix the issue before you disclose it, and avoid accessing other people's data.</p>
+<h2 id="what-to-know-about-training-runs">What to know about training runs</h2>
+<p>A run executes a command on your machine with your user's permissions. This is by design, and there is no sandbox:</p>
+<ul>
+<li>Only run specs, scripts and models that you trust. Model repositories and pickle checkpoints can contain code.</li>
+<li>An agent can start runs without an approval step. Ask it to propose the run if you want to review it first.</li>
+<li>Run specs are saved in the run history. Do not put tokens or passwords in them.</li>
+</ul>
+<h2 id="scope">Scope</h2>
+<p>In scope: the Anvil desktop app, CLI, local API, and host service in this repository.</p>
+<p>Out of scope:</p>
+<ul>
+<li>Paradev's hosted services, such as paradev.com and its API. Report those <a class="link" href="https://github.com/paradevai/paradev/security/policy">to Paradev</a>. If a bug is in code that Anvil shares with Paradev, please tell both projects.</li>
+<li>Findings that require a compromised device or physical access</li>
+<li>Third-party services and models (report those to the vendor)</li>
+</ul>
+<h2 id="supported-versions">Supported versions</h2>
+<p>Only the latest commit on <code>main</code> receives security fixes.</p>
+</div>
+<p class="docs-source"><a class="link" href="https://github.com/sjanney/Anvil/blob/main/SECURITY.md">View the source on GitHub</a></p>
+<nav class="docs-pager" aria-label="Next and previous page">
+<a href="contributing.html"><span class="muted">Previous</span>Contributing</a>
+<a href="license.html"><span class="muted">Next</span>MIT license</a>
+</nav>
+</main>
+<nav class="docs-nav" id="docs-nav" aria-label="Documentation">
+<h2>Start</h2>
+<a href="./">Getting started</a>
+<a href="questions.html">Questions</a>
+<h2>Training</h2>
+<a href="fine-tuning.html">Fine-tuning</a>
+<a href="playground-and-evals.html">Playground and evals</a>
+<a href="models-and-datasets.html">Models and datasets</a>
+<a href="experiments.html">Experiments</a>
+<a href="compare-runs.html">Compare runs</a>
+<a href="managing-runs.html">Managing runs</a>
+<h2>Agents</h2>
+<a href="agents.html">Training with an agent</a>
+<a href="agent-teams.html">Agent teams</a>
+<h2>Reference</h2>
+<a href="command-line.html">Command line</a>
+<a href="your-own-script.html">Your own script</a>
+<a href="other-machines.html">Other machines</a>
+<h2>Project</h2>
+<a href="contributing.html">Contributing</a>
+<a href="security.html" aria-current="page">Security policy</a>
+<a href="license.html">MIT license</a>
+</nav>
+<nav class="docs-contents" aria-label="On this page">
+<h2>On this page</h2>
+<a href="#reporting-a-vulnerability">Reporting a vulnerability</a>
+<a href="#what-to-know-about-training-runs">What to know about training runs</a>
+<a href="#scope">Scope</a>
+<a href="#supported-versions">Supported versions</a>
+</nav>
+</div>
+<footer class="site-footer">
+			<div class="container">
+				<div class="footer-columns">
+					<nav aria-labelledby="footer-features">
+						<h2 id="footer-features">What it does</h2>
+						<a href="../docs/fine-tuning.html">Fine-tuning</a>
+						<a href="../docs/experiments.html">Experiments</a>
+						<a href="../docs/playground-and-evals.html">Playground and evals</a>
+						<a href="../docs/compare-runs.html">Compare runs</a>
+						<a href="../docs/agent-teams.html">Agent teams</a>
+					</nav>
+					<nav aria-labelledby="footer-learn">
+						<h2 id="footer-learn">Learn</h2>
+						<a href="../docs/">Getting started</a>
+						<a href="../docs/command-line.html">Command line</a>
+						<a href="../docs/your-own-script.html">Your own script</a>
+						<a href="../docs/questions.html">Questions</a>
+						<a href="../blog/">Blog</a>
+					</nav>
+					<nav aria-labelledby="footer-project">
+						<h2 id="footer-project">Project</h2>
+						<a href="../download.html">Download</a>
+						<a href="../roadmap.html">Roadmap</a>
+						<a href="https://github.com/sjanney/Anvil">GitHub</a>
+						<a href="https://github.com/sjanney/Anvil/releases">Releases</a>
+						<a href="https://github.com/sjanney/Anvil/issues">Issues</a>
+						<a href="../docs/contributing.html">Contributing</a>
+					</nav>
+					<nav aria-labelledby="footer-trust">
+						<h2 id="footer-trust">Fine print</h2>
+						<a href="../docs/security.html">Security policy</a>
+						<a href="../docs/license.html">MIT license</a>
+						<a href="https://github.com/paradevai/paradev">Built on Paradev</a>
+					</nav>
+					<nav aria-labelledby="footer-pictures"><h2 id="footer-pictures">Pictures</h2><a href="https://commons.wikimedia.org/wiki/File:Encyclopedie_volume_3-208.jpg">Forges, from Diderot's Encyclopédie</a></nav>
+				</div>
+			</div>
+		</footer>
+</body>
+</html>
