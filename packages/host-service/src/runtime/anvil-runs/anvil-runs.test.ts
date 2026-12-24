@@ -641,6 +641,9 @@ test("keeps the checkpoints and history that Trainer saved in the project", asyn
 		mkdirSync(folder, { recursive: true });
 		writeFileSync(join(folder, "config.json"), "{}");
 		writeFileSync(join(folder, "model.safetensors"), "weights");
+		// On Linux a new file can look a few milliseconds older than the clock.
+		const written = new Date(Date.now() + 1000);
+		utimesSync(join(folder, "model.safetensors"), written, written);
 		writeFileSync(
 			join(folder, "trainer_state.json"),
 			JSON.stringify({
