@@ -47,6 +47,7 @@ change touches a feature in it, run that flow and also check the entry points it
 ## Evidence
 
 Each flow saves its screenshots in `plans/local/verify-anvil/<flow>/`, which `stop` keeps.
+CI runs `flow all` on each pull request and keeps the pictures in `app-screenshots`.
 Look at the pictures: a flow can pass on a broken layout. For a bug, show the failure before
 the fix and the same steps passing after it. Report which surfaces you did not check.
 
@@ -57,5 +58,6 @@ the fix and the same steps passing after it. Report which surfaces you did not c
   one that answers. It then spends real usage, so ask first.
 - Models and datasets download again, for the same reason.
 - LoRA needs the Python packages in `docs/anvil/training.md`. The seed runs need only Python 3.
-- The copy is a development build. Packaging, updates and signing need a release build.
+- The copy is a development build. For a packaged app, use `scripts/smoke-app.ts`, which each
+  release runs. Updates and signing need a real release.
 - It was checked on macOS only.

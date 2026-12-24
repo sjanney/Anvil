@@ -1,0 +1,19 @@
+[
+	{ "click": "button=Runs" },
+	{ "waitFor": "button=Seed run A", "timeout": 60000 },
+	{ "click": "button=Seed run A" },
+	{ "waitFor": "heading=Seed run A", "timeout": 60000 },
+	{ "click": "button=What did this run show?" },
+	{ "type": "The loss stops at 1.9" },
+	{ "click": "button=Seed run B" },
+	{ "waitFor": "heading=Seed run B" },
+	{ "waitGone": "textbox=Learned" },
+	{ "click": "button=Seed run A" },
+	{ "waitFor": "textbox=Learned" },
+	{
+		"expect": "document.querySelector('textarea[aria-label=Learned]').value === 'The loss stops at 1.9'"
+	},
+	{ "screenshot": "draft" },
+	{ "click": "button=Cancel" },
+	{ "waitFor": "button=What did this run show?" }
+]

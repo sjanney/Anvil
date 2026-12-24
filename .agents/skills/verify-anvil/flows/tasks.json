@@ -1,0 +1,23 @@
+[
+	{ "click": "button=More" },
+	{ "click": "menuitem=Tasks" },
+	{ "click": "button=New task" },
+	{ "waitFor": "button=Create task" },
+	{ "type": "Check the seed runs" },
+	{ "press": "Meta+Enter" },
+	{ "waitFor": "heading=Activity", "timeout": 30000 },
+	{ "click": "button=Backlog" },
+	{ "click": "menuitem=Done" },
+	{ "waitFor": "button=Done" },
+	{ "wait": 500 },
+	{ "eval": "location.reload()" },
+	{ "waitGone": "button=Done" },
+	{ "waitFor": "button=Done", "timeout": 30000 },
+	{ "screenshot": "done" },
+	{ "click": "button=More actions" },
+	{ "click": "menuitem=Delete" },
+	{ "waitFor": "heading=Delete this task?" },
+	{ "click": "button=Delete" },
+	{ "waitFor": "button=New task" },
+	{ "waitGone": "text=Check the seed runs" }
+]
