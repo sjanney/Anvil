@@ -1,4 +1,6 @@
-# Anvil landing page
+# Anvil website
+
+Live at <https://anvil-ide.vercel.app>.
 
 Static pages with no dependencies. Only the docs pages are made by a script, and the result
 is committed. All paths are relative, so the site works from any folder of any static host.
@@ -12,6 +14,13 @@ python3 -m http.server 4870 -d apps/anvil-site    # then open http://localhost:4
 `vercel.json` holds the settings for Vercel. Use `apps/anvil-site` as the root directory of the
 project. There is no install or build step. `trailingSlash` sends `/docs` to `/docs/`, which the
 relative links on that page need.
+
+A merge does not update the live site. To publish, run this from `apps/anvil-site`:
+
+```bash
+vercel link --project anvil-ide    # once
+vercel deploy --prod
+```
 
 ## Docs pages
 
@@ -46,9 +55,10 @@ reduced motion, the whole timeline is visible.
 
 ## Pictures
 
-- The app pictures and the clip are captures of the real app in a custom cream theme. The
+- The app pictures and the clips are captures of the real app in a custom cream theme. The
   workbench, chat, Compute and Teams pictures use demo mode. The others show real runs of
   SmolLM2-135M on an M4 Pro.
+- `coding.mp4` is Claude Code at work on a small sample project, in real time and without cuts.
 - The `-narrow` files are the crops that phones get.
 - The workbench backdrop is
   [Forging the Shaft](https://commons.wikimedia.org/wiki/File:Forging_the_Shaft_MET_DT2074.jpg)
