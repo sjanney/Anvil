@@ -204,6 +204,11 @@ jobs:
             exit 1
           }
           "$CLI_BIN" --version
+          BACKEND="$APP_DIR/Contents/Resources/resources/backend" # ANVIL
+          test -x "$BACKEND/anvil-backend" && test -f "$BACKEND/pglite/pglite.wasm" && test -d "$BACKEND/migrations" || {
+            echo "::error::The local backend is missing from $BACKEND"
+            exit 1
+          }
           PDEV_BIN="$APP_DIR/Contents/Resources/resources/bin/pdev/pdev"
           test -x "$PDEV_BIN" || {
             echo "::error::Bundled pdev is missing or not executable at $PDEV_BIN"
@@ -393,6 +398,11 @@ jobs:
             exit 1
           fi
           "$CLI_BIN" --version
+          BACKEND=release/linux-unpacked/resources/resources/backend # ANVIL
+          test -x "$BACKEND/anvil-backend" && test -f "$BACKEND/pglite/pglite.wasm" && test -d "$BACKEND/migrations" || {
+            echo "::error::The local backend is missing from $BACKEND"
+            exit 1
+          }
           PDEV_BIN=$(find release -path "*/resources/resources/bin/pdev/pdev" -type f | head -1)
           if [ -z "$PDEV_BIN" ] || [ ! -x "$PDEV_BIN" ]; then
             echo "::error::Bundled pdev is missing or not executable under release/"

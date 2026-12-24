@@ -1,13 +1,16 @@
+import { loadRoute, routes } from "anvil:routes";
 import { readFile } from "node:fs/promises";
 import path from "node:path";
 import { pathToFileURL } from "node:url";
-import { loadRoute, routes } from "anvil:routes";
 import { withLocalBackend } from "./local-backend";
 import { reportToApp } from "./packaged-report";
 
 // The app closes this pipe when it exits, also when it crashes.
 const appClosed = new Promise<void>((resolve) => {
-	process.stdin.on("end", resolve).on("error", () => resolve()).resume();
+	process.stdin
+		.on("end", resolve)
+		.on("error", () => resolve())
+		.resume();
 	process.once("SIGTERM", () => resolve());
 	process.once("SIGINT", () => resolve());
 });

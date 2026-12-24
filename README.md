@@ -251,6 +251,7 @@ For Git projects, Anvil saves the code at launch, including uncommitted changes.
 It doesn't send your training data, and there are no analytics or crash reports when you start it with `bun run dev:anvil`. It does connect to these:
 
 - **Hugging Face**, when you search for or download a model or dataset.
+- **models.dev**, to download a public list of AI models and their limits.
 - **Your coding agent** sends what it reads to its own provider.
 - **GitHub**, for the pull requests of your projects, if you use the `gh` command.
 - **Your SSH machines and Runpod**, only if you add them. A run there gets a copy of the code and data that it needs.

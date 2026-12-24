@@ -86,11 +86,11 @@ import { resolveAppLocale } from "./lib/language";
 import { localDb } from "./lib/local-db";
 import { menuEmitter } from "./lib/menu-events";
 import { allowRendererToReachDeviceHub } from "./lib/mobile-hub-origin";
+import { openLocalBackend } from "./lib/open-local-backend";
 import {
 	adoptDesktopInstalls,
 	finishPendingOrganizationForget,
 } from "./lib/plugin-installs";
-import { openLocalBackend } from "./lib/open-local-backend";
 import { portForwardManager } from "./lib/port-forward";
 import { ensureProjectIconsDir, getProjectIconPath } from "./lib/project-icons";
 import { runQuitCleanup } from "./lib/quit-sequence";
