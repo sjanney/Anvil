@@ -1,4 +1,4 @@
-import type { RunStatus } from "@anvil/core";
+import type { ExperimentResults, RunStatus } from "@anvil/core";
 import type { RunRecord } from "renderer/routes/_authenticated/_dashboard/training/types";
 
 const MINUTE = 60_000;
@@ -500,6 +500,16 @@ export function makeDemoExperiment(runs: RunRecord[], now: number) {
 		})),
 	};
 }
+
+export type DemoExperiment = Omit<
+	ReturnType<typeof makeDemoExperiment>,
+	"status" | "target" | "results" | "direction"
+> & {
+	status: "active" | "stopped";
+	direction: "min" | "max";
+	target: number | null;
+	results: ExperimentResults;
+};
 
 export const DEMO_ANSWERS = [
 	{

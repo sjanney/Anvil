@@ -9,7 +9,7 @@ import type { SessionClient } from "@superset/chat/client";
 import type { TeamDetails } from "renderer/routes/_authenticated/_dashboard/training/teams/types";
 import type { RunRecord } from "renderer/routes/_authenticated/_dashboard/training/types";
 import { create } from "zustand";
-import { DEMO_MODELS, makeDemoRuns } from "./fixtures";
+import { DEMO_MODELS, type DemoExperiment, makeDemoRuns } from "./fixtures";
 import {
 	makeDemoMachines,
 	makeDemoProposal,
@@ -31,6 +31,9 @@ export interface DemoData {
 	connected: ProviderId[];
 	spendingLimits: SpendingLimits;
 	proposals: ReturnType<typeof makeDemoProposal>[];
+	/** Experiments started in the demo, beside the sample one. */
+	experiments: DemoExperiment[];
+	stoppedExperiments: string[];
 }
 
 export const useAnvilDemoStore = create<{
@@ -59,6 +62,8 @@ export const useAnvilDemoStore = create<{
 				connected: ["runpod"],
 				spendingLimits: { maxUsdPerMonth: 20, maxUsdPerRun: 5 },
 				proposals: [makeDemoProposal(now)],
+				experiments: [],
+				stoppedExperiments: [],
 			},
 		});
 	},
