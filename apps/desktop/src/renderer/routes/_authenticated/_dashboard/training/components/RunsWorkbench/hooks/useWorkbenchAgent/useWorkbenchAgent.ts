@@ -64,6 +64,9 @@ export function useWorkbenchAgent({
 				? DEMO_WORKSPACE_ID
 				: workspaceId;
 	const openChatId = chatId && canReach(chatId) ? chatId : null;
+	// The new chat is here. If someone deletes it, the page must not wait for it.
+	if (startingPage === pageKey && !isPending && linkedId && canReach(linkedId))
+		setStartingPage(null);
 
 	const subjects = run ? [run] : comparedRuns;
 	const [projectId, ...otherProjects] = new Set(
@@ -75,9 +78,9 @@ export function useWorkbenchAgent({
 		projectId: otherProjects.length === 0 ? projectId : undefined,
 	};
 
-	const ask = (prompt: string) => {
+	const ask = async (prompt: string) => {
 		if (!hasRoom) {
-			void createSession(prompt, session);
+			await createSession(prompt, session);
 			return;
 		}
 		setOpen(true);
@@ -85,11 +88,14 @@ export function useWorkbenchAgent({
 			setQueued({ pageKey, prompts: [[{ type: "text", text: prompt }]] });
 			return;
 		}
+		// One chat starts at a time.
+		if (isPending) return;
 		setStartingPage(pageKey);
-		void createSession(prompt, {
+		const isStarted = await createSession(prompt, {
 			...session,
 			onStarted: (id) => linkChat(pageKey, id),
 		});
+		if (!isStarted) setStartingPage(null);
 	};
 
 	const suggestions = run
@@ -97,34 +103,34 @@ export function useWorkbenchAgent({
 			? [
 					{
 						label: t`Find the cause, fix it and rerun`,
-						onSelect: () => ask(fixRunPrompt(run)),
+						onSelect: () => void ask(fixRunPrompt(run)),
 					},
 				]
 			: run.status === "succeeded"
 				? [
 						{
 							label: t`What should I try next?`,
-							onSelect: () => ask(nextRunPrompt(run)),
+							onSelect: () => void ask(nextRunPrompt(run)),
 						},
 					]
 				: [
 						{
 							label: t`How is it going?`,
-							onSelect: () => ask(reviewRunPrompt(run)),
+							onSelect: () => void ask(reviewRunPrompt(run)),
 						},
 					]
 		: experiment
 			? [
 					{
 						label: t`Continue this experiment`,
-						onSelect: () => ask(runExperimentPrompt(experiment)),
+						onSelect: () => void ask(runExperimentPrompt(experiment)),
 					},
 				]
 			: comparedRuns.length > 1
 				? [
 						{
 							label: t`Which one should I keep?`,
-							onSelect: () => ask(compareRunsPrompt(comparedRuns)),
+							onSelect: () => void ask(compareRunsPrompt(comparedRuns)),
 						},
 					]
 				: [];
@@ -132,7 +138,7 @@ export function useWorkbenchAgent({
 	const isStartingHere =
 		startingPage === pageKey && (isPending || linkedId !== undefined);
 	const context: RunAgent = {
-		ask,
+		ask: (prompt) => void ask(prompt),
 		isStarting: isPending,
 		pane: hasRoom ? { isOpen, setOpen } : null,
 	};
@@ -142,11 +148,12 @@ export function useWorkbenchAgent({
 		pane: {
 			workspaceId: openChatId,
 			isStarting: isStartingHere,
+			isBusy: isPending && !openChatId,
 			suggestions,
 			pendingPrompts: queued?.pageKey === pageKey ? queued.prompts : NO_PROMPTS,
 			onPendingPromptsSent: () => setQueued(null),
 			onAsk: (question: string) =>
-				ask(
+				void ask(
 					experiment
 						? aboutExperimentPrompt(experiment, question)
 						: aboutRunsPrompt(subjects, question),

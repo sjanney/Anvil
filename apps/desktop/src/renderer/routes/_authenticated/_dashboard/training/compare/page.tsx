@@ -1,10 +1,12 @@
 import { Trans } from "@lingui/react/macro";
 import { useQueries, useQuery } from "@tanstack/react-query";
 import { createFileRoute, useNavigate } from "@tanstack/react-router";
+import { useDocumentVisible } from "renderer/hooks/useDocumentVisible";
 import { useNow } from "renderer/hooks/useNow";
 import { useAnvilHost } from "renderer/lib/anvil-demo/useAnvilHost";
 import { StateScreenShell } from "renderer/routes/_authenticated/_dashboard/components/StateScreenShell";
 import { useRunPlace } from "renderer/routes/_authenticated/_dashboard/hooks/useRunPlace";
+import { activeRunPoll } from "../../utils/activeRunPoll";
 import { RunAgentToggle } from "../components/RunAgentToggle";
 import { useRunAgent } from "../providers/RunAgentProvider";
 import { compareRunsPrompt } from "../utils/runPrompts";
@@ -27,6 +29,7 @@ function ComparePage() {
 	const { runs: runsParam } = Route.useSearch();
 	const runIds = [...new Set(runsParam.split(",").filter(Boolean))];
 	const { activeHostUrl, client } = useAnvilHost();
+	const isVisible = useDocumentVisible();
 	const agent = useRunAgent();
 	const now = useNow(CLOCK_TICK_MS);
 	const results = useQueries({
@@ -35,16 +38,8 @@ function ComparePage() {
 			queryFn: () => (client ? client.anvilRuns.get.query({ id }) : null),
 			enabled: !!client,
 			retry: false,
-			refetchInterval: (query: {
-				state: { data?: { status: string } | null };
-			}) => {
-				const status = query.state.data?.status;
-				return status === "queued" ||
-					status === "running" ||
-					status === "canceling"
-					? ACTIVE_POLL_MS
-					: false;
-			},
+			refetchInterval: activeRunPoll(ACTIVE_POLL_MS),
+			refetchIntervalInBackground: isVisible,
 		})),
 	});
 	const projects = useQuery({

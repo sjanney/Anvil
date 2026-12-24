@@ -19,6 +19,8 @@ const ANNOUNCED: ReadonlySet<RunStatus> = new Set([
 	"interrupted",
 ]);
 
+export const isActiveStatus = (status: RunStatus) => ACTIVE.has(status);
+
 /** The runs that ended since the last look, also those that started and ended between two looks. */
 export function runEvents(
 	previous: ReadonlyMap<string, RunStatus>,

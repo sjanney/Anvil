@@ -12,16 +12,19 @@ export interface AgentSuggestion {
 /** The first message to an agent about the open run. */
 export function AgentStart({
 	suggestions,
+	isBusy,
 	onAsk,
 }: {
 	suggestions: AgentSuggestion[];
+	/** The question stays in the box until a chat can start. */
+	isBusy: boolean;
 	onAsk: (question: string) => void;
 }) {
 	const { t } = useLingui();
 	const [question, setQuestion] = useState("");
 	const submit = (event: FormEvent) => {
 		event.preventDefault();
-		if (question.trim()) onAsk(question.trim());
+		if (question.trim() && !isBusy) onAsk(question.trim());
 	};
 	const submitOnEnter = (event: KeyboardEvent<HTMLTextAreaElement>) => {
 		if (
@@ -48,6 +51,7 @@ export function AgentStart({
 							variant="outline"
 							size="xs"
 							className="h-auto min-h-7 whitespace-normal text-left font-normal"
+							disabled={isBusy}
 							onClick={onSelect}
 						>
 							{label}
@@ -74,7 +78,7 @@ export function AgentStart({
 						type="submit"
 						size="icon-xs"
 						aria-label={t`Send`}
-						disabled={!question.trim()}
+						disabled={isBusy || !question.trim()}
 					>
 						<LuArrowUp aria-hidden className="size-4" />
 					</Button>

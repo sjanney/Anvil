@@ -280,6 +280,8 @@ export function NewRunDialog({
 		<Dialog
 			open={open}
 			onOpenChange={(next) => {
+				// The dialog shows if the launch failed, and stops a second one.
+				if (!next && isLaunching) return;
 				if (!next) {
 					setReviewing(false);
 					setProblem(null);
@@ -498,6 +500,7 @@ export function NewRunDialog({
 								variant="ghost"
 								size="sm"
 								className="text-muted-foreground"
+								disabled={isLaunching}
 								onClick={onAskAgent}
 							>
 								<LuBot className="size-3.5" />
@@ -507,6 +510,14 @@ export function NewRunDialog({
 						<Button
 							type="submit"
 							size="sm"
+							onKeyDown={(event) => {
+								// A held Enter on Review must not press Start.
+								if (event.repeat) event.preventDefault();
+							}}
+							onClick={(event) => {
+								// The second click of a double click.
+								if (event.detail > 1) event.preventDefault();
+							}}
 							disabled={
 								!projectId ||
 								(showSpec && !spec.trim()) ||

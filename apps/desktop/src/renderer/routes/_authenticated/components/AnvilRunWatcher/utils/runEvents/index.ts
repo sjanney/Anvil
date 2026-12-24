@@ -1,1 +1,1 @@
-export { runEvents, type WatchedRun } from "./runEvents";
+export { isActiveStatus, runEvents, type WatchedRun } from "./runEvents";

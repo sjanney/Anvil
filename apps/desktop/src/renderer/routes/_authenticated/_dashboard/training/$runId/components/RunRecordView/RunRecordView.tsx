@@ -267,6 +267,7 @@ export function RunRecordView({
 							/>
 							<RunNotes
 								key={run.id}
+								runId={run.id}
 								hypothesis={run.hypothesis ?? null}
 								conclusion={run.conclusion ?? null}
 								isEnded={!isActive}

@@ -44,6 +44,7 @@ function OpenNewRun({
 		if (!dataset && !model) return;
 		clearDrafts(`${DRAFT}.recipe`);
 		clearDrafts(`${DRAFT}.advanced`);
+		clearDrafts(`${DRAFT}.name`);
 		patchDraft<FineTuneDraft>(`${DRAFT}.fineTune`, FINE_TUNE_DEFAULTS, {
 			...(dataset && { dataset }),
 			...(model && { model }),

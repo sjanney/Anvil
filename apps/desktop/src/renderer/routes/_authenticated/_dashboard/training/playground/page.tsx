@@ -12,6 +12,7 @@ import { ModelPicker } from "../components/ModelPicker";
 import { TestNavigation } from "../components/TestNavigation";
 import { TrainingWorkspace } from "../components/TrainingWorkspace";
 import { useDraftState } from "../hooks/useDraftState";
+import { useModelLink } from "../hooks/useModelLink";
 import { type TestModel, useTestModels } from "../hooks/useTestModels";
 import {
 	type PlaygroundResult,
@@ -41,14 +42,14 @@ function TrainingPlaygroundPage() {
 	const { models, initial, isLoading, baseOf } = useTestModels(search);
 	const [prompt, setPrompt] = useDraftState("playground.prompt", "");
 	const [saved, setSaved] = useDraftState<{
-		asked: string;
+		link: string | null;
 		model?: string;
 		compared?: string | null;
 	} | null>("playground.models", null);
 	// A link to a model wins over the models chosen before it.
-	const asked = [search.model, search.run, search.checkpoint].join("/");
+	const link = useModelLink(search);
 	const chosen: Partial<NonNullable<typeof saved>> =
-		saved && (asked === "//" || saved.asked === asked) ? saved : {};
+		saved && (link === null || saved.link === link) ? saved : {};
 	const find = (key?: string) => models.find((entry) => entry.key === key);
 	const model = find(chosen.model) ?? initial;
 	// A checkpoint is most useful next to the model it was trained from.
@@ -128,7 +129,7 @@ function TrainingPlaygroundPage() {
 							id="playground-model"
 							models={models}
 							value={model}
-							onSelect={(next) => setSaved({ asked, model: next.key })}
+							onSelect={(next) => setSaved({ link, model: next.key })}
 						/>
 					</div>
 					<div className="min-w-0 space-y-2">
@@ -139,9 +140,9 @@ function TrainingPlaygroundPage() {
 							id="playground-comparison"
 							models={models.filter(({ key }) => key !== model?.key)}
 							value={comparison ?? undefined}
-							onClear={() => setSaved({ ...chosen, asked, compared: null })}
+							onClear={() => setSaved({ ...chosen, link, compared: null })}
 							onSelect={(next) =>
-								setSaved({ ...chosen, asked, compared: next.key })
+								setSaved({ ...chosen, link, compared: next.key })
 							}
 						/>
 					</div>
