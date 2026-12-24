@@ -344,8 +344,7 @@ exists.
 
 ## Screenshot tests
 
-A trial. A few desktop chat stories are also compared with a stored picture, so a change that
-makes them look different shows in CI. The step reports only and does not fail the job.
+A trial from Paradev. A few desktop chat stories can also be compared with a stored picture.
 
 **Opt a story in.** Add the `screenshot` tag to the story (or to the `meta` for every story in
 the file):
@@ -361,31 +360,14 @@ Each tagged story gives two pictures, dark and light, in
 `apps/storybook/__screenshots__/linux/<Component>/<Story>-<theme>.png`. The picture is the
 desktop story frame. The test freezes the clock with `freezeTime`, stops animations, hides the
 caret and uses UTC and `en-US`. A story in another locale sets `globals: { locale: "de" }`.
-Keep the set small: the step runs in about 20 seconds on CI for 21 stories.
+Keep the set small.
 
 **Run it.** `bun run --cwd apps/storybook test:screenshots` (run `generate` there first on a clean
 checkout). Fonts differ between machines, so only the CI runner makes the baselines. A run
 without `CI=true` writes its own pictures to `__screenshots__/local-<platform>`, which git
 ignores, so a local run on Linux cannot change the CI baselines.
 
-**Update a baseline in a pull request.** When CI step "Compare story screenshots" reports a
-change, the job summary lists the stories and the `story-screenshot-diffs` artifact has the new
-picture (`-actual`) and, when the size did not change, the difference (`-diff`). If the change
-is correct, add the label `update-screenshots` to the pull request, or run the workflow
-"Story screenshot baselines" on your branch:
-
-```bash
-gh workflow run story-screenshots.yml --ref <branch>
-```
-
-It makes all baselines on the CI runner and pushes one commit to the branch. GitHub does not
-start CI for a commit that a workflow pushes, so pull it and push your next commit to get a run.
-It cannot push to a branch in a fork.
-
-**Make the step blocking.** In `.github/workflows/ci.yml`, job `stories`, remove
-`continue-on-error: true` from step "Compare story screenshots". Do it only after the step has
-given zero difference on repeated runs of the same commit. Do not raise the comparator
-threshold to make a story pass: find what moves.
+Anvil's CI does not run this comparison, and there is no workflow that makes new baselines.
 
 ## When to write a story
 
