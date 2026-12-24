@@ -18,14 +18,18 @@ bun run dev:anvil
 
 You need [Bun](https://bun.sh/) 1.4.3 or later (pinned in `.bun-version`), Git 2.20 or later, and Python 3. macOS is the primary platform.
 
-The API listens on `127.0.0.1:4791`, and the data is in `~/.anvil/local`. To run a second copy, or to test with empty data, give it its own folder and ports:
+The API listens on `127.0.0.1:4791`, and the data is in `~/.anvil/local`.
+
+### Run a separate copy
 
 ```bash
-HOME=/tmp/anvil-home ANVIL_LOCAL_DATA_DIR=/tmp/anvil-test ANVIL_LOCAL_PORT=4991 DESKTOP_VITE_PORT=5491 bun run dev:anvil
+bun run verify:anvil start      # its own ports, data and home folder, with two sample runs
+bun run verify:anvil flow all   # drives the window and saves screenshots
+bun run verify:anvil stop       # ends it and deletes its data
 ```
 
-The other `HOME` keeps the copy away from your agents' settings: Anvil writes its hooks and
-skills there. Agents are signed out in it.
+Use this to test a change while your own Anvil stays open, and to test with clean data. Agents
+are signed out in it. The [`verify-anvil` skill](.agents/skills/verify-anvil/SKILL.md) lists the rest.
 
 Where to look:
 
@@ -123,9 +127,9 @@ open apps/desktop/release
 bun run dev:anvil      # Start Anvil with a local account
 bun dev                # Start the api, web, and desktop dev servers
 bun run dev:all        # Start every dev server in the monorepo
-bun test               # Run tests
+bun run verify:anvil   # Start, drive and stop a separate copy
+bun run check          # Every check that CI runs. Add --changed for a faster run
 bun run lint:fix       # Fix lint + format
-bun run typecheck      # Type-check all packages
 bun run check:i18n     # Regenerate and audit translation catalogs
 bun run build          # Build the desktop app
 ```

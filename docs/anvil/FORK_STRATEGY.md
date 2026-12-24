@@ -49,6 +49,8 @@ with small, predictable merges.
 | Help links, release notes card, "Submit a prompt" | Removed: they led to Paradev's team | `menu.ts`, `HelpSubMenu.tsx`, `SettingsSidebar.tsx`, `OnboardingHelpLinks.tsx`, `DashboardSidebar.tsx` |
 | Repository files | README, contributing, security, issue and PR templates written for Anvil. On a merge, keep Anvil's version | `README.md`, `CONTRIBUTING.md`, `SECURITY.md`, `DEVELOPMENT.md`, `CODE_OF_CONDUCT.md`, `.github/` |
 | Paradev's workflows | Deleted, with the files that only they used. Anvil keeps `anvil-ci.yml`, `build-desktop.yml` and `release-desktop.yml`. If a merge brings others back, delete them again | `.github/workflows`, `.github/actions`, `.github/templates`, `scripts/deploy-paradev-staging` |
+| Instructions and tools for coding agents | Written for Anvil. Paradev's skills and commands for its cloud, mobile app, billing and tickets are deleted, and so are the settings that connected agents to its services. On a merge, keep Anvil's version, and delete what comes back | `AGENTS.md`, `.agents/`, `.claude/settings.json`, `.codex/config.toml`, `.mastracode/mcp.json`, `opencode.json`, `.paradev/config.*` |
+| Pages | Need Paradev's cloud storage. Publishing says so, and agents are not sent there instead of an artifact | `page/page.ts`, `page/assets/assets.ts`, `artifact-guard.template.sh` |
 | Star button, changelog feed, first-open email event | The button stars this repo. The other two contacted paradev.com and Resend, and are off in Anvil | `github-star/index.ts`, `useReleaseNotesCard.tsx`, `activation-events.ts` |
 | Build and demo files committed by mistake | Deleted. If a merge brings them back, delete them again | `packages/cli/*.bun-build`, `packages/cli/demo` |
 

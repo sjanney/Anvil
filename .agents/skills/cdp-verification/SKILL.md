@@ -5,8 +5,8 @@ description: Verify UI behavior end-to-end by driving the running desktop app ov
 
 # CDP UI Verification
 
-"Flows" is how to run the steps. "Rules" is what counts as valid evidence. "Mechanics" is how to
-attach to the right renderer and repair auth.
+Start the app with the `verify-anvil` skill. This file is the reference for the steps of a flow, and
+the rules for valid evidence.
 
 ## Flows
 
@@ -14,11 +14,10 @@ Put the steps of a check in one flow file and run the file. Do not send one comm
 click: each command costs a model turn, and a later change needs the same steps again.
 
 ```bash
-RENDERER_REMOTE_DEBUG_PORT=<port> bun run apps/desktop/scripts/cdp-flow.ts plans/local/cdp-flow/<name>.json
+bun run verify:anvil flow plans/local/cdp-flow/<name>.json
 ```
 
-Run it from the repo root, so that `DESKTOP_VITE_PORT` comes from the root `.env`. The driver does
-not start without the two variables. It prints the URL of the renderer it attached to.
+It prints the URL of the renderer it attached to.
 
 A flow is a JSON array of steps. The driver checks the full flow before the first step: a step with
 two actions, an unknown key, or an option that the step does not use is an error. It waits for each
@@ -88,7 +87,6 @@ To write and keep a flow:
 - After a later code change, run the saved flow again. Do not do the same check by hand.
 - Keep flows and their output in `plans/local/`. A cloud workspace keeps `/workspace` when it
   restarts, but not `/tmp`.
-- `-` in place of the file name reads the flow from stdin. `--out <dir>` sets the output directory.
 
 `apps/desktop/scripts/cdp-smoke-integrations.ts` is an example of a check that needs its own
 script.
@@ -144,47 +142,13 @@ script.
    update depth exceeded" and "Cannot update a component while rendering" are regressions even when
    the screenshot looks fine.
 
-## Mechanics
+## Attaching by hand
 
-These apply to the Electron desktop app in `apps/desktop`.
+`bun run verify:anvil` finds the right window by itself. For another one, for example
+`RENDERER_REMOTE_DEBUG_PORT=9333 bun run dev:anvil`:
 
-To check a change end-to-end against the real API/DB, drive the running dev app over CDP. Launch with an unused port, for example `RENDERER_REMOTE_DEBUG_PORT=9222 bun dev` (full stack; the app may restore a signed-in session), then attach via the page target's `webSocketDebuggerUrl` over a WebSocket (Bun built-in, no deps). Example: `apps/desktop/scripts/cdp-smoke-integrations.ts`.
-
-**Never assume port 9222 or attach to a renderer from another worktree.** Multiple Paradev workspaces commonly run at once, each with different renderer, API, and CDP ports. Before testing:
-
-1. Read this workspace's final `DESKTOP_VITE_PORT` and `NEXT_PUBLIC_API_URL` values from the root `.env`.
-2. Find the Electron process whose executable/parent command path is inside this workspace. Its renderer command line contains `--remote-debugging-port=<port>`; `lsof -nP -iTCP -sTCP:LISTEN` can confirm the owning PID.
-3. Fetch `http://127.0.0.1:<port>/json/list` and require a `page` target whose URL uses this workspace's `DESKTOP_VITE_PORT`. A responding CDP endpoint alone is not sufficient proof that it belongs to this branch.
-4. Pass the matched values explicitly when using a script, e.g. `RENDERER_REMOTE_DEBUG_PORT=<port> NEXT_PUBLIC_API_URL=<api-origin> bun run apps/desktop/scripts/cdp-smoke-integrations.ts`.
-
-Verify `/api/auth/get-session` from inside the matched renderer before testing.
-
-### Repairing CDP auth
-
-Check which setup script provisioned the workspace before repairing auth:
-
-- `.paradev/setup.local.sh` creates a per-workspace local stack and runs the idempotent `bun run db:seed-dev`, but intentionally leaves sign-in as a separate step. If the account may be missing, rerun `bun run db:seed-dev` while the local DB stack is running.
-- `.paradev/setup.sh` seeds `paradev-dev-data/auth-token.enc` from `auth-token.enc` in the installed app's home, `~/.paradev` (`prod_app_home` in `.paradev/lib/common.sh`), when available. Rerunning it without `--force` can fill a missing token. Do not use `--force` merely to repair auth: it resets `paradev-dev-data/` before reseeding.
-
-The desktop hydrates a persisted token into an in-memory bearer-token closure. A raw `Runtime.evaluate` `fetch` cannot read that closure, and the local-dev sign-in button persists a bearer token but uses `credentials: "omit"`; neither guarantees the cookie required by a raw CDP probe. For a workspace created by `setup.local.sh`, repair the CDP session as follows:
-
-1. Require a localhost API origin; never send dev credentials to a remote or shared API.
-2. From `apps/desktop` (so workspace imports resolve), import `DEV_EMAIL` and `DEV_PASSWORD` from `@superset/shared/dev-credentials`; do not copy their literal values into scripts or logs.
-3. Through `Runtime.evaluate` in the matched renderer, POST them to `${NEXT_PUBLIC_API_URL}/api/auth/sign-in/email` with JSON content type and `credentials: "include"`. Do not print the returned token or response body.
-4. Re-fetch `/api/auth/get-session` with `credentials: "include"` and require both `session` and `session.activeOrganizationId` before running the test.
-
-This credentialed local-dev sign-in creates the browser session cookie needed by subsequent in-renderer fetches. If it fails, report the sign-in/session status codes only. For a non-local setup, use the app's normal sign-in flow; never substitute local dev credentials.
-
-For a non-local workspace, the normal desktop flow intentionally restores an encrypted bearer token into the renderer's in-memory auth client without creating a browser cookie. If the renderer is on an authenticated route but a raw cookie-only probe returns no session, use `Runtime.evaluate` to import `/lib/auth-client.ts` from the renderer dev server and call `authClient.getSession({ fetchOptions: { throw: false } })`. This still verifies `/api/auth/get-session` through the app's real authenticated request path. Return only the status and `session.activeOrganizationId`; never call or print `getAuthToken()`.
-
-Do not use setup `--force` to fix a stale connection string, a missing CDP cookie, or a corrupt generated Next.js cache. First rerun the applicable setup script without force. If every API route returns Next.js's HTML 404, stop the dev stack, move `apps/api/.next` aside, and restart. `--force` is normally only appropriate when the user explicitly intends to replace the copied local/host databases and encrypted auth token. The stale-state signature in the next paragraph is the one explicit exception.
-
-To run the local API against another database (a fresh Neon branch of production, say), passing `DATABASE_URL` in the environment is not enough: in development `apps/api/next.config.ts` reloads the root `.env` with `override: true` and puts the workspace's database back. The signs are "column ... does not exist" from a branch that has the column, and a sign-in that returns a user your edits on the branch no longer match. Change that database only through the root `.env`, or with a local, unpushed change to that guard, and check a query that only the target branch can answer. The Local Admin button signs in whichever user holds `DEV_EMAIL` in that database.
-
-One failure signature where `./.paradev/setup.sh --force` IS the fix (verified 2026-07-28): session restore hangs at "Restoring your session", the Local Admin sign-in button returns a bodyless 500, get-session returns 200, and a raw `select 1` against `DATABASE_URL` may still succeed; the worktree's seeded dev state (Neon branch credentials in `.env`, `auth-token.enc`, copied DBs) has gone stale as a set. Rerunning with `--force` recreates the Neon branch, rewrites `.env`, and reseeds `paradev-dev-data/` together, which restores sign-in. Two side effects to expect: any manual `.env` edits (e.g. a port remap) are wiped and must be re-applied, and `paradev-dev-data/` is reset.
-
-**Use `Runtime.evaluate` (`awaitPromise`, `returnByValue`), not `Network.*` interception**; sniffing misses React-Query-cached responses, and `refetchInterval` is paused while the window is backgrounded. After verifying the session through the applicable cookie or bearer path above, run requests inside the renderer. `API` below is the dev backend origin (`NEXT_PUBLIC_API_URL`, e.g. `http://localhost:5881`):
-
-- Active org: local cookie flow uses `fetch(API + "/api/auth/get-session", {credentials:"include"})`; non-local bearer flow uses `authClient.getSession({ fetchOptions: { throw: false } })`. Require `.session.activeOrganizationId`.
-- A tRPC query (bypasses the cache): GET `API + "/api/trpc/<proc>?batch=1&input=" + encodeURIComponent(JSON.stringify({"0":{json:<input>}}))`; response is `[{result:{data:{json:...}}}]`.
-- `window.location.hash` nav may not remount the route; call the endpoint directly instead.
+- Never assume a port. Fetch `http://127.0.0.1:<port>/json/list` and require a `page` target whose
+  URL has the `DESKTOP_VITE_PORT` of this checkout.
+- Use `Runtime.evaluate` with `awaitPromise` and `returnByValue`. `Network.*` misses answers that
+  React Query keeps in its cache.
+- A change to `window.location.hash` may not open the route. Navigate with clicks.

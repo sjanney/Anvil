@@ -7,8 +7,8 @@ Address all review comments on the current branch's PR.
 
 ## Step 1: Fetch Comments
 
-1. Get PR info: `gh pr view --json number,title,url,state,reviews,comments`
-2. Get inline comments: `gh api repos/{owner}/{repo}/pulls/{number}/comments`
+1. Get PR info: `gh pr view -R sjanney/Anvil <number> --json number,title,url,state,reviews,comments`
+2. Get inline comments: `gh api repos/sjanney/Anvil/pulls/{number}/comments`
 
 Stop if no PR exists or it's closed/merged.
 
@@ -31,6 +31,6 @@ For each comment:
 2. Either make the fix, or draft a reply if it needs discussion
 3. **For BLOCKERs: show the user what you plan to change before editing**
 
-Summarize what you changed and any replies needed.
+Summarize what you changed and any replies needed. Post a reply only when the user asks for it.
 
 $ARGUMENTS

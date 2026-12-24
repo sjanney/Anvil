@@ -55,6 +55,7 @@ import {
 	pageReadableBy,
 	pageSharedWith,
 } from "./access";
+import { assertPagesAvailable } from "./anvil-pages";
 import { pageAssetRouter } from "./assets";
 import { withCommentSummaries } from "./comment-summary";
 import { decodePageCursor, encodePageCursor } from "./cursor";
@@ -461,6 +462,7 @@ export const pageRouter = {
 	create: personProcedure
 		.input(createPageSchema)
 		.mutation(async ({ ctx, input }) => {
+			assertPagesAvailable(); // ANVIL
 			const organizationId = await requireActiveOrgMembership(ctx);
 			const userId = ctx.session.user.id;
 			const title = input.title ?? "Untitled";

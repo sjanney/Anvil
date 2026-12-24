@@ -1,0 +1,20 @@
+[
+	{ "click": "button=Runs" },
+	{ "waitFor": "button=New", "timeout": 60000 },
+	{ "click": "button=New" },
+	{ "click": "menuitem=New run" },
+	{ "waitFor": "dialog=New run", "timeout": 30000 },
+	{ "click": "combobox=Recipe" },
+	{ "click": "option=Tiny text model" },
+	{ "screenshot": "form" },
+	{ "click": "button=Review" },
+	{ "screenshot": "review" },
+	{ "click": "button=Start run" },
+	{ "waitGone": "dialog=New run" },
+	{ "waitFor": "heading=Tiny text model", "timeout": 30000 },
+	{ "waitFor": "row~=Validation loss", "timeout": 60000 },
+	{ "read": "row~=Validation loss" },
+	{ "click": "tab=Checkpoints" },
+	{ "waitFor": "text~=bigram.json" },
+	{ "screenshot": "checkpoints" }
+]

@@ -1,7 +1,10 @@
-import { afterAll, expect, test } from "bun:test";
+import { afterAll, test as anyTest, expect } from "bun:test";
 import * as fs from "node:fs";
 import { tmpdir } from "node:os";
 import { dirname, join } from "node:path";
+
+// ANVIL: rootdiff.py reads extended attributes with os.listxattr, which Python has only on Linux.
+const test = anyTest.skipIf(process.platform !== "linux");
 
 const ROOTDIFF = join(import.meta.dir, "on-box", "rootdiff.py");
 const dir = fs.mkdtempSync(join(tmpdir(), "rootdiff-"));
@@ -264,7 +267,7 @@ test("tree leaves sockets out and counts them, since tar does not copy them", ()
 	expect(after.trim().endsWith("skipped=1")).toBe(true);
 });
 
-test.skipIf(process.getuid?.() === 0)(
+anyTest.skipIf(process.getuid?.() === 0 || process.platform !== "linux")(
 	"an unreadable directory fails the walk instead of dropping its subtree",
 	() => {
 		const top = join(dir, "unreadable");
@@ -1358,7 +1361,7 @@ test("colord's device database follows today's image instead of holding", () => 
 	expect(report.notCopied).toContain("/var/lib/colord");
 });
 
-test.skipIf(process.platform !== "linux")(
+anyTest.skipIf(process.platform !== "linux")(
 	"tree holds no entry lines: its memory does not grow with the size of each entry, and hashing in chunks changes nothing",
 	() => {
 		const make = (top: string, xattrBytes: number) => {

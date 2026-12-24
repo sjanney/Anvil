@@ -38,8 +38,8 @@ Paradev's menus show `superset:<skill>` as an alias of `paradev:<skill>`. Detail
 
 ## Per-tool notes
 
-- **Codex** layers trusted repo settings from `.codex/config.toml`; launch it normally from the repo
-  instead of replacing `CODEX_HOME`. It discovers `.agents/skills/` automatically; invoke one
+- **Claude Code** offers the pstack plugin from `.claude/settings.json` after you trust the folder.
+- **Codex** discovers `.agents/skills/` automatically; invoke one
   explicitly with `$<skill-name>`.
 - **OpenCode** uses `opencode.json`.
 - **Mistral Vibe** reads `AGENTS.md` + `.agents/skills/` natively (trust via `--trust`; no
