@@ -10,8 +10,26 @@ step). One entry point: **`bun run release`**.
 2. When the run is green, open **Releases**, try the draft, and choose **Publish**.
 
 The version is set in the build only, so `main` needs no version PR. Publishing makes
-the `desktop-v<version>` tag. The rest of this file describes the command-line way
-from Paradev. Before you use it, run `gh repo set-default sjanney/Anvil`.
+the `desktop-v<version>` tag, and installed apps then download the new version.
+
+### The signing certificate
+
+Releases are signed with Anvil's own certificate, which costs nothing. An installed Mac
+app accepts an update only if the same certificate signed it, so the certificate must
+never change or get lost.
+
+- `scripts/release/create-signing-certificate.sh` makes it. Run it once, on a Mac.
+- The backup is the entry "Anvil release signing" in the owner's Passwords app.
+- GitHub keeps it in the `production` environment, which only `main` can read.
+- `apps/desktop/signing-certificate.sha1` is its public fingerprint. A release that is
+  signed with anything else fails.
+
+Apple does not know this certificate, so macOS still asks for approval when a person
+opens an app that a browser downloaded. Linux has no such signature: the app checks the
+download against the checksum in the release.
+
+The rest of this file is from Paradev. `bun run release desktop` does not make an Anvil
+release, because a pushed tag starts nothing here.
 
 ## Model
 

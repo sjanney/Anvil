@@ -92,6 +92,11 @@ export default defineConfig({
 				process.env.SKIP_ENV_VALIDATION,
 				"",
 			),
+			// ANVIL
+			"process.env.ANVIL_UPDATE_FEED_URL": defineEnv(
+				process.env.ANVIL_UPDATE_FEED_URL,
+				"",
+			),
 			"process.env.NEXT_PUBLIC_API_URL": defineEnv(
 				process.env.NEXT_PUBLIC_API_URL,
 				"https://api.paradev.com",

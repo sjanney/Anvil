@@ -82,12 +82,9 @@ function isPrereleaseBuild(): boolean {
 const IS_PRERELEASE = isPrereleaseBuild();
 const IS_AUTO_UPDATE_PLATFORM = PLATFORM.IS_MAC || PLATFORM.IS_LINUX;
 
-// Use explicit feed URLs to ensure we always fetch platform-specific manifests
-// (for example latest-mac.yml and latest-linux.yml) from the correct release.
-// - Stable: fetches from /releases/latest/download/ (latest non-prerelease)
-// - Canary: fetches from /releases/download/desktop-canary/ (rolling canary tag)
-// ANVIL: no Anvil feed exists yet, and upstream's feed would replace Anvil with Paradev.
-const UPDATE_FEED_URL: string = "";
+// ANVIL: set at build time, and only for builds signed with Anvil's certificate.
+// Squirrel.Mac refuses every update for an app signed any other way.
+const UPDATE_FEED_URL: string = process.env.ANVIL_UPDATE_FEED_URL ?? "";
 
 export type { AutoUpdateStatusEvent } from "shared/auto-update";
 
