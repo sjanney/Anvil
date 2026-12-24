@@ -1,8 +1,8 @@
 <div align="center">
 
-<a href="docs/anvil/training.md"><img src="docs/anvil/assets/readme/banner.png" alt="Anvil: train open models with Claude Code, Codex, and any coding agent. The app shows a list of runs, and an open run with its loss curves that is better than every earlier run, but not proven yet." width="100%" /></a>
+<a href="https://anvil-ide.vercel.app"><img src="docs/anvil/assets/readme/banner.png" alt="Anvil: train open models with Claude Code, Codex, and any coding agent. The app shows a list of runs, and an open run with its loss curves that is better than every earlier run, but not proven yet." width="100%" /></a>
 
-[**Get started**](#get-started) &nbsp;&bull;&nbsp; [Training guide](docs/anvil/training.md) &nbsp;&bull;&nbsp; [Roadmap](#roadmap) &nbsp;&bull;&nbsp; [Contributing](CONTRIBUTING.md)
+[**Website**](https://anvil-ide.vercel.app) &nbsp;&bull;&nbsp; [Get started](#get-started) &nbsp;&bull;&nbsp; [Training guide](docs/anvil/training.md) &nbsp;&bull;&nbsp; [Roadmap](#roadmap) &nbsp;&bull;&nbsp; [Contributing](CONTRIBUTING.md)
 
 [![GitHub stars](https://img.shields.io/github/stars/sjanney/Anvil?style=flat&logo=github&color=f26b2b&labelColor=171512)](https://github.com/sjanney/Anvil/stargazers)
 [![CI](https://img.shields.io/github/actions/workflow/status/sjanney/Anvil/anvil-ci.yml?branch=main&style=flat&label=CI&labelColor=171512)](https://github.com/sjanney/Anvil/actions/workflows/anvil-ci.yml)
