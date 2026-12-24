@@ -1,0 +1,205 @@
+<!doctype html>
+<html lang="en">
+	<head>
+		<meta charset="utf-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1" />
+		<title>Teaching a robot dog to carry medicine | Anvil</title>
+		<meta
+			name="description"
+			content="Medidog is a simulated robot dog that learned to carry medical supplies through a flooding valley. Coding agents trained it in Anvil."
+		/>
+		<meta name="theme-color" content="#f5f2ec" />
+		<meta property="og:type" content="website" />
+		<meta property="og:title" content="Teaching a robot dog to carry medicine" />
+		<meta
+			property="og:description"
+			content="Medidog is a simulated robot dog that learned to carry medical supplies through a flooding valley. Coding agents trained it in Anvil."
+		/>
+		<meta
+			property="og:image"
+			content="https://raw.githubusercontent.com/sjanney/Anvil/main/docs/anvil/assets/social-preview.png"
+		/>
+		<meta name="twitter:card" content="summary_large_image" />
+		<link rel="icon" href="../assets/icon.svg" type="image/svg+xml" />
+		<link
+			rel="preload"
+			href="../assets/fonts/inter.woff2"
+			as="font"
+			type="font/woff2"
+			crossorigin
+		/>
+		<link rel="stylesheet" href="../styles.css" />
+		<script src="../main.js" defer></script>
+	</head>
+	<body>
+<a class="skip-link" href="#main">Skip to content</a>
+
+		<header class="site-header">
+			<div class="container site-header-inner">
+				<a class="wordmark" href="../" aria-label="Anvil, home">
+					<svg viewBox="4 16 56 38" aria-hidden="true">
+						<path d="M4 16H60V28H41V44H50V54H14V44H23V28C12 28 5.5 24 4 16Z" />
+					</svg>
+					Anvil
+				</a>
+				<nav class="site-nav" aria-label="Main">
+					<a href="../#features">What it does</a>
+					<a href="../roadmap.html">Roadmap</a>
+					<a href="../blog/" aria-current="page">Blog</a>
+					<a href="../docs/">Docs</a>
+				</nav>
+				<div class="header-actions">
+					<a class="button button-small button-outline" href="https://github.com/sjanney/Anvil">GitHub</a>
+					<a class="button button-small button-primary" href="../download.html">Download</a>
+				</div>
+			</div>
+		</header>
+<main id="main">
+<article>
+<header class="opening container" id="top">
+<div class="opening-copy">
+<div><p class="muted post-date"><a class="link" href="./">Blog</a> <time datetime="2026-12-23">December 23, 2026</time></p>
+<h1>Teaching a robot dog to carry medicine</h1></div>
+<div class="opening-side">
+<p>Medidog is a simulated Boston Dynamics Spot that learned to carry loose medical supplies through a flooding valley. It was trained in Anvil.</p>
+</div>
+</div>
+<div class="made">
+<div class="clip"><video src="../assets/medidog/valley.mp4" poster="../assets/medidog/valley.webp" width="1440" height="756" muted loop playsinline preload="none" aria-label="A yellow robot dog with medical supplies on its back walks past hanging steel, crosses a plank over a river and heads for the forest."></video><button class="video-toggle" type="button" aria-label="Play the clip" hidden><svg viewBox="0 0 16 16" aria-hidden="true"><path class="play" d="M5 3v10l8-5z" /><path class="pause" d="M4 3h3v10H4zM9 3h3v10H9z" /></svg></button></div>
+</div>
+</header>
+<section class="container split post-intro">
+<h2 class="heading-section">What it is</h2>
+<div class="prose">
+<p>I've been messing around with a robot dog. It's a simulated Spot, and its job is to carry medical supplies through a disaster without dropping them. The one thing I really cared about was that going fast should be risky for the supplies and going slow should be risky for the robot. If only one of those is true, it can just crawl or sprint everywhere and never has to think about it.</p>
+<p>About two hours later it was walking out of a ruined city, over a river and up into a forest with four loose supplies on its back. Getting there was messier than that sounds. At one point it learned to stand completely still. It also tripped over a tree.</p>
+<p>I didn't write the code by hand. I wrote the brief and decided where the project should go, and coding agents did the coding and ran the training in <a class="link" href="../">Anvil</a>. Everything here is simulated, and it all ran on my Mac. The dog is the <a class="link" href="https://github.com/google-deepmind/mujoco_menagerie/tree/main/boston_dynamics_spot">Spot model from MuJoCo Menagerie</a>. Boston Dynamics isn't involved.</p>
+</div>
+</section>
+<div class="container">
+<figure class="made-shot">
+<div class="made-stage"><img class="window" src="../assets/medidog/in-anvil.webp" width="2400" height="1324" loading="lazy" alt="Anvil during the training of Medidog. On the left, Claude reports that deliveries are at 71% and starts a test. On the right, the Medidog app shows the dog near its goal, with all four supplies lost." /></div>
+<figcaption>Training it in Anvil. Claude is testing a half-trained version on the left. On the right, the dog is 3 meters from the goal and has dropped everything.</figcaption>
+</figure>
+<div class="post-parts">
+<section class="post-part">
+<div class="clip"><video src="../assets/medidog/walking.mp4" poster="../assets/medidog/walking.webp" width="960" height="540" muted loop playsinline preload="none" aria-label="The dog topples over at training iteration 50, then trots steadily at iteration 400."></video><button class="video-toggle" type="button" aria-label="Play the clip" hidden><svg viewBox="0 0 16 16" aria-hidden="true"><path class="play" d="M5 3v10l8-5z" /><path class="pause" d="M4 3h3v10H4zM9 3h3v10H9z" /></svg></button></div>
+<h2 class="heading-lead">First it had to walk</h2>
+<p>It started out on flat ground. It learns by trial and error with a method called <a class="link" href="https://arxiv.org/abs/1707.06347">PPO</a>, and 2,048 copies of it practice at once in <a class="link" href="https://mujoco.org/">MuJoCo</a>, which is a physics simulator.</p>
+<p>The first run looked great if you only checked how often it fell. That went to about zero almost right away. The problem was that it had stopped walking too, because you can't fall over if you never take a step.</p>
+<p>What fixed it was rewarding the dog for covering ground and making a fall cost less. Three short runs side by side were enough to find a mix that worked, and after about five minutes of training it could trot.</p>
+<p class="muted post-note">The same dog at iteration 50, when it lasts 0.7 seconds, and at iteration 400.</p>
+</section>
+<section class="post-part">
+<div class="post-stills"><img src="../assets/medidog/river.webp" width="960" height="640" loading="lazy" alt="The dog stepping onto a wooden bridge over the river" /><img src="../assets/medidog/city.webp" width="960" height="640" loading="lazy" alt="The dog walking past broken walls and hanging steel in the ruined city" /><img src="../assets/medidog/forest.webp" width="960" height="640" loading="lazy" alt="The dog climbing a grassy hill between trees" /></div>
+<h2 class="heading-lead">From one building to a whole valley</h2>
+<p>The plan was originally just one collapsed building. Partway through I started wondering if that was a good test of anything useful, so I asked for rough, open ground instead. It turned into a 48 by 48 meter valley with a ruined city on one side, a forest on the other and a river in between.</p>
+<p>There are four ways across the water: a bridge, a narrow beam, stepping stones, and slabs that sink while you're standing on them. The river keeps rising, so if the dog is too slow it gets caught. One neural network moves the legs, 50 times a second, and another one sets the pace, five times a second.</p>
+<p class="muted post-note">One trip, from the hospital in the city to the camp on the ridge.</p>
+</section>
+<section class="post-part">
+<div class="clip"><video src="../assets/medidog/stones.mp4" poster="../assets/medidog/stones.webp" width="960" height="556" muted loop playsinline preload="none" aria-label="The dog drops a white box on the road, then crosses a river on stepping stones and walks up the far bank."></video><button class="video-toggle" type="button" aria-label="Play the clip" hidden><svg viewBox="0 0 16 16" aria-hidden="true"><path class="play" d="M5 3v10l8-5z" /><path class="pause" d="M4 3h3v10H4zM9 3h3v10H9z" /></svg></button></div>
+<h2 class="heading-lead">It couldn't see the gaps</h2>
+<p>The stepping stones gave it the most trouble. It senses the ground as a grid of heights with points 9 to 12 cm apart, and some of the gaps were only 3 cm wide, so they landed between the points and the ground looked solid.</p>
+<p>Once the gaps showed up properly, falls on the stones went from 17 to 7 out of 48 tries. But about the same number of dogs reached the goal, because now a lot of them would see a gap, walk up to it and freeze. Falling cost them something and waiting didn't.</p>
+<p>So now if it goes three seconds without making progress, that counts as a failure too. On a later check 27 of 48 made it to the goal, up from 15.</p>
+<p class="muted post-note">A good crossing, although it drops a box on the road before it even gets to the river.</p>
+</section>
+<section class="post-part">
+<div class="clip"><video src="../assets/medidog/load.mp4" poster="../assets/medidog/load.webp" width="960" height="556" muted loop playsinline preload="none" aria-label="Looking down at the tray while the dog crosses a plank over the river and climbs a hill. Near the end, one item slides off."></video><button class="video-toggle" type="button" aria-label="Play the clip" hidden><svg viewBox="0 0 16 16" aria-hidden="true"><path class="play" d="M5 3v10l8-5z" /><path class="pause" d="M4 3h3v10H4zM9 3h3v10H9z" /></svg></button></div>
+<h2 class="heading-lead">Giving it a reason to slow down</h2>
+<p>Then it got too good at carrying things. In one test it delivered as much at 1.4 m/s as it did at 0.9, so there was no reason for it to ever slow down, and that was supposed to be the whole point.</p>
+<p>Nothing is strapped to the tray. It's just friction and a low rim, so the rim got lowered from 24 mm to 10. At 5 mm, things slid off at any speed. The rim height is basically a difficulty setting, and all the numbers below depend on it.</p>
+<p class="muted post-note">Three supplies make this trip and one slides off near the end.</p>
+</section>
+<section class="post-part">
+<div class="clip"><video src="../assets/medidog/building.mp4" poster="../assets/medidog/building.webp" width="960" height="556" muted loop playsinline preload="none" aria-label="The dog crossing rubble, a ramp, a plank, sinking slabs and hanging steel in a collapsed building."></video><button class="video-toggle" type="button" aria-label="Play the clip" hidden><svg viewBox="0 0 16 16" aria-hidden="true"><path class="play" d="M5 3v10l8-5z" /><path class="pause" d="M4 3h3v10H4zM9 3h3v10H9z" /></svg></button></div>
+<h2 class="heading-lead">The collapsed building</h2>
+<p>The building is still in there too. The network that sets the pace has never practiced in it, but it made it through all 72 times on an easier setting, so I probably need to make that harder.</p>
+<p class="muted post-note">Rubble, a plank, sinking slabs and hanging steel, with the ceiling coming down behind it.</p>
+</section>
+<section class="post-part">
+<div class="clip"><video src="../assets/medidog/fall.mp4" poster="../assets/medidog/fall.webp" width="960" height="556" muted loop playsinline preload="none" aria-label="The dog crosses stepping stones, walks up a grassy hill, catches a front leg on a tree and falls flat with its supplies still on its back."></video><button class="video-toggle" type="button" aria-label="Play the clip" hidden><svg viewBox="0 0 16 16" aria-hidden="true"><path class="play" d="M5 3v10l8-5z" /><path class="pause" d="M4 3h3v10H4zM9 3h3v10H9z" /></svg></button></div>
+<h2 class="heading-lead">What still goes wrong</h2>
+<p>It still falls on 12% of trips, mostly on the forest floor. In this one it gets across the stepping stones fine, starts up a grassy hill, catches a front leg on a tree and goes down. At least all four supplies are still on the tray.</p>
+<p class="muted post-note">Fourteen seconds in, with camp right there.</p>
+</section>
+<section class="post-part">
+<div class="clip"><video src="../assets/medidog/control.mp4" poster="../assets/medidog/control.webp" width="960" height="556" muted loop playsinline preload="none" aria-label="The Medidog app, with route choices, a live 3D view of the dog, its speed, flood margin, supplies and joint load."></video><button class="video-toggle" type="button" aria-label="Play the clip" hidden><svg viewBox="0 0 16 16" aria-hidden="true"><path class="play" d="M5 3v10l8-5z" /><path class="pause" d="M4 3h3v10H4zM9 3h3v10H9z" /></svg></button></div>
+<h2 class="heading-lead">Watching it</h2>
+<p>I also wanted to be able to watch it, so there's a web app that shows the dog and the data together, with a few different cameras.</p>
+<p class="muted post-note">You can pick a route, change the pace, shake the ground or shove the dog.</p>
+</section>
+<section class="post-part">
+<div class="clip"><video src="../assets/medidog/fleet.mp4" poster="../assets/medidog/fleet.webp" width="960" height="556" muted loop playsinline preload="none" aria-label="Several dogs walking side by side on lanes of rubble, stairs, logs and slabs."></video><button class="video-toggle" type="button" aria-label="Play the clip" hidden><svg viewBox="0 0 16 16" aria-hidden="true"><path class="play" d="M5 3v10l8-5z" /><path class="pause" d="M4 3h3v10H4zM9 3h3v10H9z" /></svg></button></div>
+<h2 class="heading-lead">Every run at once</h2>
+<p>Later I asked for a view with every run in it at once, so you can see dogs from different stages of training walk the same lanes.</p>
+</section>
+</div>
+</div>
+<section class="band" aria-labelledby="result-title">
+<div class="container split">
+<h2 class="heading-section" id="result-title">Is it better than a steady walk?</h2>
+<div class="prose">
+<p>To see if the network that sets the pace was any good, it went up against the same dog on the same maps, walking at one fixed speed.</p>
+<div class="table-scroll"><table><thead><tr><th>Pace</th><th>Reached camp</th><th>Supplies delivered</th></tr></thead><tbody><tr><td>Steady 0.4 m/s</td><td>49%</td><td>42%</td></tr><tr><td>Steady 0.6 m/s</td><td>77%</td><td>60%</td></tr><tr><td>Steady 0.9 m/s</td><td>83%</td><td>67%</td></tr><tr><td>Steady 1.5 m/s</td><td>82%</td><td>51%</td></tr><tr><td>Its own pace</td><td>86%</td><td>79%</td></tr></tbody></table></div>
+<p>At 0.4 m/s the river catches it on 28% of trips. At 1.5 m/s it reaches camp about as often as it does at 0.9, but it loses a lot more on the way. When it picked its own pace it went around 1.3 m/s on easy ground and slowed to 0.9 on stairs, which it worked out by itself.</p>
+<p>I wouldn't treat these as final numbers. It never trained on those 12 maps, but they were used to pick between versions of the dog, so it's not a completely clean test. There's a proper one on maps that were set aside, and I paused the project before running it.</p>
+<p class="muted post-note">192 missions each for its own pace and 0.9 m/s, 128 for the others.</p>
+</div>
+</div>
+</section>
+<section class="section container split" aria-labelledby="next-title">
+<h2 class="heading-section" id="next-title">What's next</h2>
+<div class="prose">
+<p>None of this has been near a real robot. Boston Dynamics <a class="link" href="https://bostondynamics.com/blog/starting-on-the-right-foot-with-reinforcement-learning/">wrote about using this kind of learning on the real Spot</a>, and they still test on a fleet of robots that runs for over 2,000 hours a week. Even my river is just a water level that goes up, with no current.</p>
+<p>The final test is next. After that I want the planner to use how often the dog really falls on each kind of ground. Right now it's going off guesses, and it thinks the forest is only slightly harder than pavement.</p>
+<p><a class="link" href="https://sjanney.github.io/portfolio-website/medidog.html">The version on my portfolio</a> has the training charts and more to read.</p>
+</div>
+</section>
+</article>
+<section class="closing container">
+<h2>Go train something small.</h2>
+<a class="button button-primary" href="../download.html">Download Anvil</a>
+</section>
+</main>
+<footer class="site-footer">
+			<div class="container">
+				<div class="footer-columns">
+					<nav aria-labelledby="footer-features">
+						<h2 id="footer-features">What it does</h2>
+						<a href="../docs/fine-tuning.html">Fine-tuning</a>
+						<a href="../docs/experiments.html">Experiments</a>
+						<a href="../docs/playground-and-evals.html">Playground and evals</a>
+						<a href="../docs/compare-runs.html">Compare runs</a>
+						<a href="../docs/agent-teams.html">Agent teams</a>
+					</nav>
+					<nav aria-labelledby="footer-learn">
+						<h2 id="footer-learn">Learn</h2>
+						<a href="../docs/">Getting started</a>
+						<a href="../docs/command-line.html">Command line</a>
+						<a href="../docs/your-own-script.html">Your own script</a>
+						<a href="../docs/questions.html">Questions</a>
+						<a href="../blog/">Blog</a>
+					</nav>
+					<nav aria-labelledby="footer-project">
+						<h2 id="footer-project">Project</h2>
+						<a href="../download.html">Download</a>
+						<a href="../roadmap.html">Roadmap</a>
+						<a href="https://github.com/sjanney/Anvil">GitHub</a>
+						<a href="https://github.com/sjanney/Anvil/releases">Releases</a>
+						<a href="https://github.com/sjanney/Anvil/issues">Issues</a>
+						<a href="../docs/contributing.html">Contributing</a>
+					</nav>
+					<nav aria-labelledby="footer-trust">
+						<h2 id="footer-trust">Fine print</h2>
+						<a href="../docs/security.html">Security policy</a>
+						<a href="../docs/license.html">MIT license</a>
+						<a href="https://github.com/paradevai/paradev">Built on Paradev</a>
+					</nav>
+					
+				</div>
+			</div>
+		</footer>
+	</body>
+</html>

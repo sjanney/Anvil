@@ -45,6 +45,7 @@
 				<nav class="site-nav" aria-label="Main">
 					<a href="#features">What it does</a>
 					<a href="roadmap.html">Roadmap</a>
+					<a href="blog/">Blog</a>
 					<a href="docs/">Docs</a>
 				</nav>
 				<div class="header-actions">
@@ -90,7 +91,7 @@
 				</ul>
 </section>
 <div class="chapters container" id="features">
-<section class="feature"><div class="feature-copy"><h2 class="heading-lead">Start with something small</h2><p>Pick a model, give it a file of examples and press start. This is SmolLM2, a tiny 135M model, learning to sort support tickets.</p><p>It took 16 seconds on my M4 Pro. The clip skips some of the waiting.</p><a class="link" href="docs/fine-tuning.html">How fine-tuning works</a></div><div class="stage" style="--backdrop: url(assets/plate-tools.webp)"><div class="window">
+<section class="feature"><div class="feature-copy"><h2 class="heading-lead">Start with something small</h2><p>Pick a model, give it a file of examples and press start. This is SmolLM2, a tiny 135M model, learning to sort support tickets.</p><p>It took 16 seconds on my M4 Pro. The clip skips some of the waiting.</p><a class="link" href="docs/fine-tuning.html">How fine-tuning works</a></div><div class="stage clip" style="--backdrop: url(assets/plate-tools.webp)"><div class="window">
 							<video
 								src="assets/fine-tune.mp4"
 								poster="assets/fine-tune.webp"
@@ -119,6 +120,12 @@
 							<img src="assets/playground.webp" width="1800" height="1280" loading="lazy" alt="The Playground. Asked to triage a support ticket about a double charge, the fine-tuned model answers: team billing, priority high. The original model says that it can't help with ticket requests." />
 						</picture></div></section>
 </div>
+<section class="container" id="made-with-anvil" aria-labelledby="made-title">
+<div class="example">
+<div><h2 class="heading-lead" id="made-title">Something I made with it</h2><p>Medidog is a simulated robot dog that learned to carry medical supplies through a flooding valley. Coding agents wrote the code and ran the training in Anvil.</p><a class="link" href="blog/medidog.html">Read the story</a></div>
+<div class="clip"><video src="assets/medidog/valley.mp4" poster="assets/medidog/valley.webp" width="1440" height="756" muted loop playsinline preload="none" aria-label="A yellow robot dog with medical supplies on its back walks past hanging steel, crosses a plank over a river and heads for the forest."></video><button class="video-toggle" type="button" aria-label="Play the clip" hidden><svg viewBox="0 0 16 16" aria-hidden="true"><path class="play" d="M5 3v10l8-5z" /><path class="pause" d="M4 3h3v10H4zM9 3h3v10H9z" /></svg></button></div>
+</div>
+</section>
 <section class="section container" aria-labelledby="grid-title">
 <h2 class="heading-section" id="grid-title">A few other things in there</h2>
 <div class="card-grid">
@@ -160,6 +167,7 @@
 						<a href="docs/command-line.html">Command line</a>
 						<a href="docs/your-own-script.html">Your own script</a>
 						<a href="docs/questions.html">Questions</a>
+						<a href="blog/">Blog</a>
 					</nav>
 					<nav aria-labelledby="footer-project">
 						<h2 id="footer-project">Project</h2>

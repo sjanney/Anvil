@@ -26,6 +26,11 @@ bun apps/anvil-site/build-docs.ts
 The script holds the list of pages, their titles and pictures. It takes the header and the
 footer from `roadmap.html`, and stops if a section it needs was renamed.
 
+## Blog
+
+A post is an HTML file in `blog/`, with a card in `blog/index.html`. Copy `blog/medidog.html` to
+start a new one. If the menu or the footer changes, change it in these files too.
+
 ## Download page
 
 `download.html` links to the newest release by file name, so a release doesn't need a change
@@ -54,4 +59,6 @@ reduced motion, the whole timeline is visible.
   [chimneys](https://commons.wikimedia.org/wiki/File:Encyclopedie_volume_3-210.jpg),
   [plan](https://commons.wikimedia.org/wiki/File:Encyclopedie_volume_3-208.jpg) and
   [foundry](https://commons.wikimedia.org/wiki/File:Encyclopedie_volume_3-224a.png).
+- The Medidog clips and text come from the project's own page. `in-anvil.webp` is a real screenshot, cut
+  so that no account details show. Update the numbers beside it when the final test has run.
 - The agent marks come from `packages/ui/src/assets/icons/preset-icons` and belong to their owners.

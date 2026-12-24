@@ -1,6 +1,6 @@
-function setUpClip(stage) {
-	const video = stage.querySelector("video");
-	const toggle = stage.querySelector(".video-toggle");
+function setUpClip(clip) {
+	const video = clip.querySelector("video");
+	const toggle = clip.querySelector(".video-toggle");
 	let pausedByUser = matchMedia("(prefers-reduced-motion: reduce)").matches;
 
 	const show = () => {
@@ -39,7 +39,6 @@ function nameDownload(link) {
 	}
 }
 
-for (const video of document.querySelectorAll(".stage video")) {
-	setUpClip(video.closest(".stage"));
-}
-nameDownload(document.querySelector("[data-download]"));
+for (const clip of document.querySelectorAll(".clip")) setUpClip(clip);
+const download = document.querySelector("[data-download]");
+if (download) nameDownload(download);

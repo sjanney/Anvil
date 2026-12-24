@@ -444,6 +444,142 @@ video {
 	display: none;
 }
 
+/* Made with Anvil */
+
+.clip {
+	position: relative;
+}
+
+.example {
+	display: grid;
+	grid-template-columns: minmax(0, 1fr) minmax(0, 420px);
+	align-items: center;
+	gap: var(--rhythm) 60px;
+	padding: 17.5px 17.5px 17.5px 24px;
+	border-radius: var(--radius-card);
+	background: var(--color-card);
+}
+
+.example p {
+	max-width: 520px;
+	margin-bottom: 14px;
+}
+
+.made {
+	margin-top: 44.8px;
+}
+
+.example .clip,
+.made .clip,
+.made-stage {
+	border-radius: var(--radius-card);
+	overflow: hidden;
+}
+
+.made-shot {
+	margin-top: var(--step);
+}
+
+.made-stage {
+	padding: 56px 9%;
+	background:
+		var(--color-warm-stage) url("assets/plate-foundry.webp") center / cover;
+}
+
+.made-shot figcaption {
+	margin-top: 10px;
+	color: var(--color-muted);
+	text-wrap: pretty;
+}
+
+/* Blog */
+
+.post-date {
+	margin-bottom: 12px;
+}
+
+.post-date time {
+	margin-left: 12px;
+}
+
+.post-intro {
+	padding-bottom: calc(var(--rhythm) * 3);
+}
+
+.split > .prose {
+	margin-top: 0;
+}
+
+.post-parts {
+	display: grid;
+	grid-template-columns: repeat(2, minmax(0, 1fr));
+	gap: calc(var(--rhythm) * 3) 40px;
+	padding-block: calc(var(--rhythm) * 3) calc(var(--rhythm) * 4);
+}
+
+.post-part .heading-lead {
+	margin-block: 20px 8px;
+}
+
+.post-part p + p {
+	margin-top: 12px;
+}
+
+.post-part .clip,
+.post-stills {
+	border-radius: var(--radius-card);
+	overflow: hidden;
+}
+
+.post-stills {
+	display: grid;
+	grid-template-columns: 2fr 1fr;
+	gap: 4px;
+	aspect-ratio: 960 / 556;
+}
+
+.post-stills img {
+	height: 100%;
+	object-fit: cover;
+}
+
+.post-stills img:first-child {
+	grid-row: 1 / 3;
+}
+
+.post-note {
+	font-size: 14px;
+}
+
+.post-list {
+	margin-top: 44.8px;
+}
+
+.post-card {
+	display: grid;
+	grid-template-columns: minmax(0, 560px) minmax(0, 520px);
+	align-items: center;
+	gap: var(--rhythm) 40px;
+	padding: 17.5px;
+	border: 1px solid transparent;
+	border-radius: 8px;
+	background: var(--color-card);
+	transition: border-color var(--ease);
+}
+
+.post-card:hover {
+	border-color: var(--color-ink);
+}
+
+.post-card img {
+	border-radius: var(--radius-card);
+}
+
+.post-card .heading-lead {
+	display: block;
+	margin-block: 6px 8px;
+}
+
 /* Cards */
 
 .card-grid {
@@ -1566,6 +1702,20 @@ video {
 
 	.docs-stage .window {
 		width: 100%;
+	}
+
+	.example {
+		grid-template-columns: minmax(0, 1fr);
+		padding: 17.5px;
+	}
+
+	.post-parts,
+	.post-card {
+		grid-template-columns: minmax(0, 1fr);
+	}
+
+	.made-stage {
+		padding: 28px 16px;
 	}
 
 	.stage {
