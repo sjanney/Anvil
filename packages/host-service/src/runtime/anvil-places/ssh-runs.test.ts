@@ -49,6 +49,8 @@ trainer = pathlib.Path("trainer/checkpoint-2")
 trainer.mkdir(parents=True)
 (trainer / "config.json").write_text("{}")
 (trainer / "model.safetensors").write_text("weights")
+(trainer / "global_step2").mkdir()
+(trainer / "global_step2" / "optim.pt").write_text("state")
 (out / "metrics.json").write_text(json.dumps({"loss": 0.25}))
 save()
 `;
@@ -148,6 +150,11 @@ test("a run survives a host restart and brings its results back", async () => {
 	expect(
 		existsSync(
 			output(id, "checkpoints/trainer-checkpoint-2/model.safetensors"),
+		),
+	).toBe(true);
+	expect(
+		existsSync(
+			output(id, "checkpoints/trainer-checkpoint-2/global_step2/optim.pt"),
 		),
 	).toBe(true);
 	expect((await next.progress(id)).samples).toHaveLength(1);
