@@ -452,3 +452,69 @@ jobs:
           path: apps/desktop/release/*-linux.yml
           retention-days: ${{ inputs.artifact_retention_days }}
           if-no-files-found: error
+
+  smoke: # ANVIL
+    name: Open the app - ${{ matrix.name }}
+    needs: [build-macos, build-linux]
+    # One failed system must not hide the result of the others.
+    if: ${{ !cancelled() }}
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { name: macOS (arm64), os: macos-latest, artifact: mac-arm64-zip, older: "Anvil-arm64-mac.zip" }
+          - { name: macOS (x64), os: macos-15-intel, artifact: mac-x64-zip, older: "Anvil-x64-mac.zip" }
+          - { name: Linux (x64), os: ubuntu-latest, artifact: linux-deb, older: "Anvil-x86_64.AppImage" }
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 30
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5 # v4.3.1
+
+      - name: Setup Bun
+        uses: oven-sh/setup-bun@0c5077e51419868618aeaa5fe8019c62421857d6 # v2.2.0
+        with:
+          bun-version-file: .bun-version
+
+      - name: Download this build
+        uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4.3.0
+        with:
+          name: ${{ inputs.artifact_prefix }}-${{ matrix.artifact }}
+          path: ${{ runner.temp }}/new
+
+      - name: Download the latest release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release download --repo "$GITHUB_REPOSITORY" \
+            --pattern "${{ matrix.older }}" --dir "$RUNNER_TEMP/old"
+
+      - name: Open, train, quit and upgrade on macOS
+        if: runner.os == 'macOS'
+        run: |
+          for side in new old; do
+            ditto -x -k "$RUNNER_TEMP/$side"/*.zip "$RUNNER_TEMP/$side/app"
+          done
+          bun scripts/smoke-app.ts "$RUNNER_TEMP/new/app/Anvil.app/Contents/MacOS/Anvil" --out smoke/new
+          bun scripts/smoke-app.ts "$RUNNER_TEMP/new/app/Anvil.app/Contents/MacOS/Anvil" --out smoke/upgrade \
+            --upgrade-from "$RUNNER_TEMP/old/app/Anvil.app/Contents/MacOS/Anvil"
+
+      - name: Open, train, quit and upgrade on Linux
+        if: runner.os == 'Linux'
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y xvfb "$RUNNER_TEMP"/new/*.deb
+          chmod +x "$RUNNER_TEMP"/old/*.AppImage
+          (cd "$RUNNER_TEMP/old" && ./*.AppImage --appimage-extract > /dev/null)
+          APP=$(dpkg -L anvil | grep '/anvil-desktop$' | head -1)
+          xvfb-run -a bun scripts/smoke-app.ts "$APP" --out smoke/new
+          xvfb-run -a bun scripts/smoke-app.ts "$APP" --out smoke/upgrade \
+            --upgrade-from "$RUNNER_TEMP/old/squashfs-root/anvil-desktop"
+
+      - name: Upload screenshots and logs
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        with:
+          name: smoke-${{ matrix.artifact }}
+          path: smoke
+          retention-days: ${{ inputs.artifact_retention_days }}

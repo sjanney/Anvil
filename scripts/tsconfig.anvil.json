@@ -1,0 +1,4 @@
+{
+	"extends": "./release/tsconfig.json",
+	"include": ["smoke-app.ts", "verify-anvil.ts", "check.ts", "anvil-app/*.ts"]
+}

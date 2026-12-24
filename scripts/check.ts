@@ -124,6 +124,7 @@ const GROUPS: Record<string, Check[][]> = {
 			command("lint", "bun", "run", "lint"),
 			command("plugins", "bun", "run", "check:plugins"),
 			command("CLI and MCP parity", "bun", "run", "check:tool-parity"),
+			command("release scripts", "bun", "run", "check:release"),
 			fileSizes,
 		],
 		[translations],
