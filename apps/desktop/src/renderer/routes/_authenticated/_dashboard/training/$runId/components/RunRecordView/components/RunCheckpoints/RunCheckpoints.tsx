@@ -1,3 +1,4 @@
+import { newestFirst } from "@anvil/core";
 import { Trans, useLingui } from "@lingui/react/macro";
 import { useFormat } from "@superset/i18n/use-format";
 import { Button } from "@superset/ui/button";
@@ -12,6 +13,8 @@ import {
 	LuEllipsis,
 	LuFolderOpen,
 	LuListChecks,
+	LuPin,
+	LuPinOff,
 	LuPlay,
 	LuTrash2,
 } from "react-icons/lu";
@@ -26,6 +29,7 @@ interface RunCheckpointsProps {
 	onOpenFolder: (checkpoint: string) => void;
 	onResume: (checkpoint: string) => void;
 	onDelete: (checkpoint: string) => void;
+	onKeep?: (checkpoint: string, keep: boolean) => void;
 }
 
 export function RunCheckpoints({
@@ -34,6 +38,7 @@ export function RunCheckpoints({
 	onOpenFolder,
 	onResume,
 	onDelete,
+	onKeep,
 }: RunCheckpointsProps) {
 	const { t } = useLingui();
 	const { formatNumber, formatRelativeTime } = useFormat();
@@ -41,17 +46,26 @@ export function RunCheckpoints({
 	const details = new Map(
 		run.progress?.checkpoints.map((entry) => [entry.name, entry]),
 	);
-	const checkpoints = run.artifacts.checkpoints
-		.map((name) => ({
-			name,
-			entry: details.get(name),
-			loss: validationAt(run.progress?.samples ?? [], name),
-		}))
-		.toSorted((a, b) => (b.entry?.updatedAt ?? 0) - (a.entry?.updatedAt ?? 0));
+	const checkpoints = newestFirst(
+		run.artifacts.checkpoints.map((name) => {
+			const entry = details.get(name);
+			return {
+				name,
+				entry,
+				step: entry?.step,
+				updatedAt: entry?.updatedAt ?? 0,
+				loss:
+					entry?.validationLoss ??
+					validationAt(run.progress?.samples ?? [], name),
+			};
+		}),
+	);
 	const losses = checkpoints.flatMap(({ loss }) =>
 		loss === null ? [] : [loss],
 	);
-	const best = losses.length > 1 ? Math.min(...losses) : null;
+	// The host marks the best one. An older host does not.
+	const marked = checkpoints.some(({ entry }) => entry?.best);
+	const lowest = losses.length > 1 ? Math.min(...losses) : null;
 	return (
 		<ul className="divide-y divide-border text-[13px]">
 			{checkpoints.map(({ name, entry, loss }) => {
@@ -75,9 +89,16 @@ export function RunCheckpoints({
 								<span className="cursor-text select-text truncate font-mono text-xs">
 									{name}
 								</span>
-								{loss !== null && loss === best && (
+								{(marked
+									? entry?.best && checkpoints.length > 1
+									: loss !== null && loss === lowest) && (
 									<span className="shrink-0 rounded bg-fill-selected px-1.5 text-xs">
 										<Trans>Best</Trans>
+									</span>
+								)}
+								{entry?.kept && (
+									<span className="shrink-0 rounded bg-fill-selected px-1.5 text-xs">
+										<Trans>Kept</Trans>
 									</span>
 								)}
 							</p>
@@ -128,6 +149,23 @@ export function RunCheckpoints({
 										<DropdownMenuItem onSelect={() => onResume(name)}>
 											<LuPlay aria-hidden />
 											<Trans>Resume from here</Trans>
+										</DropdownMenuItem>
+									)}
+									{onKeep && (
+										<DropdownMenuItem
+											onSelect={() => onKeep(name, !entry?.kept)}
+										>
+											{entry?.kept ? (
+												<>
+													<LuPinOff aria-hidden />
+													<Trans>Stop keeping</Trans>
+												</>
+											) : (
+												<>
+													<LuPin aria-hidden />
+													<Trans>Always keep</Trans>
+												</>
+											)}
 										</DropdownMenuItem>
 									)}
 									<DropdownMenuItem onSelect={() => onOpenFolder(name)}>

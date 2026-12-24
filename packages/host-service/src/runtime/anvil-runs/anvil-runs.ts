@@ -4,14 +4,16 @@ import {
 	mkdirSync,
 	readFileSync,
 	statfsSync,
+	statSync,
 	writeFileSync,
 } from "node:fs";
 import { rm } from "node:fs/promises";
-import { dirname, join, resolve } from "node:path";
+import { dirname, join, resolve, sep } from "node:path";
 import {
 	DEFAULT_TRAINING_LIMITS,
 	isPaidPlace,
 	minFreeDiskGiB,
+	newestFirst,
 	type RunConfiguration,
 	type RunPlace,
 	type RunProvenance,
@@ -29,12 +31,16 @@ import {
 	desc,
 	eq,
 	getTableColumns,
+	gte,
 	inArray,
 	isNotNull,
 	isNull,
+	ne,
+	or,
 	sql,
 } from "drizzle-orm";
 import {
+	anvilExperiments,
 	anvilRunProposals,
 	anvilTrainingRuns,
 	type HostDb,
@@ -56,6 +62,14 @@ import {
 	readRunMetrics,
 	readRunProgress,
 } from "./artifacts";
+import {
+	type CheckpointMarks,
+	describeCheckpoint,
+	isPartial,
+	limitCheckpoints,
+	pruneCheckpoints,
+	readCheckpoints,
+} from "./checkpoints";
 import { pythonVersion, readTrainingCompute } from "./compute";
 import {
 	AnvilExperiments,
@@ -70,8 +84,12 @@ import {
 import { discoverGpus, type GpuLease, reserveGpus } from "./gpu";
 import { GpuMonitor } from "./gpu-monitor";
 import { HubDownloads } from "./hugging-face";
-import { LocalPlayground, type ModelSource } from "./local-model";
-import { STOP_GRACE_MS, startRunProcess } from "./local-process";
+import {
+	evaluationPayload,
+	LocalPlayground,
+	type ModelSource,
+} from "./local-model";
+import { ENDED_FILE, STOP_GRACE_MS, startRunProcess } from "./local-process";
 import { LogMetrics } from "./log-metrics";
 import type { AgentNotice, Canceler, FinishedRun } from "./notify-agent";
 import {
@@ -99,6 +117,8 @@ const LOG_TAIL_CHARS = 64 * 1024;
 const LOG_FLUSH_MS = 1000;
 const OUTPUT_DRAIN_MS = 500;
 const SAVE_RETRY_MS = 5000;
+/** A file system can record a time a little after the clock of this process. */
+const END_SLACK_MS = 2000;
 const SUPERVISOR_POLL_MS = 100;
 const WATCHDOG_MS = 15_000;
 const DISK_RETRY_MS = 60_000;
@@ -190,6 +210,8 @@ export class AnvilRuns {
 	private readonly active = new Map<string, ActiveRun>();
 	private readonly finishedMetrics = new Map<string, Record<string, number>>();
 	private ready = false;
+	private readonly abandoned: string[];
+	private searching: Promise<void> | undefined;
 	private stopped = false;
 	private computeProbe:
 		| { expiresAt: number; result: ReturnType<typeof readTrainingCompute> }
@@ -209,8 +231,10 @@ export class AnvilRuns {
 		);
 		this.places = new AnvilPlaces(db, dependencies.places);
 		this.closeAbandonedRuns("running", "interrupted");
-		this.closeAbandonedRuns("canceling", "failed", true);
-		this.closeAbandonedRuns("canceling", "canceled");
+		this.abandoned = [
+			...this.closeAbandonedRuns("canceling", "failed", true),
+			...this.closeAbandonedRuns("canceling", "canceled"),
+		];
 		const previous = this.previousSupervisors();
 		if (environmentReady || previous.length > 0) {
 			void this.startWhenReady(environmentReady, previous);
@@ -220,6 +244,22 @@ export class AnvilRuns {
 	}
 
 	private becomeReady() {
+		const copies = this.searchAgain();
+		if (copies.length === 0) return this.open();
+		// Before a queued run can write over them.
+		this.searching = (async () => {
+			for (const copy of copies) if (!this.stopped) await copy();
+		})()
+			.catch((error) =>
+				console.warn("[anvil-runs] could not keep the checkpoints:", error),
+			)
+			.finally(() => {
+				this.searching = undefined;
+				if (!this.stopped) this.open();
+			});
+	}
+
+	private open() {
 		this.ready = true;
 		this.reattach();
 		this.places.start();
@@ -267,22 +307,82 @@ export class AnvilRuns {
 		);
 	}
 
-	/** Saved checkpoints that the playground and evals can open, newest first. */
+	/** Saved checkpoints of every ended run that the playground and evals can open. */
 	async openCheckpoints() {
-		const runs = this.list().filter(({ finishedAt }) => finishedAt !== null);
-		const saved = await Promise.all(
-			runs.map(async (run) =>
-				(await this.progress(run.id)).checkpoints
-					.filter(({ format }) => format !== null)
-					.map((checkpoint) => ({
-						...checkpoint,
-						runId: run.id,
-						runName: run.spec.name,
-						projectId: run.projectId,
-					})),
-			),
-		);
-		return saved.flat().sort((a, b) => b.updatedAt - a.updatedAt);
+		const runs = this.db
+			.select({
+				id: anvilTrainingRuns.id,
+				projectId: anvilTrainingRuns.projectId,
+				spec: anvilTrainingRuns.spec,
+			})
+			.from(anvilTrainingRuns)
+			.where(isNotNull(anvilTrainingRuns.finishedAt))
+			.all();
+		const saved = [];
+		for (const run of runs) {
+			const checkpoints = await Promise.all(
+				limitCheckpoints(await this.checkpoints(run.id)).map(
+					describeCheckpoint,
+				),
+			);
+			const open = checkpoints.filter(({ format }) => format !== null);
+			if (open.length === 0) continue;
+			saved.push({
+				newest: Math.max(...open.map(({ updatedAt }) => updatedAt)),
+				checkpoints: open.map((checkpoint) => ({
+					...checkpoint,
+					runId: run.id,
+					runName: run.spec.name,
+					projectId: run.projectId,
+				})),
+			});
+		}
+		return saved
+			.sort((a, b) => b.newest - a.newest)
+			.flatMap(({ checkpoints }) => checkpoints);
+	}
+
+	/** Every checkpoint of a run, the newest first. */
+	private checkpoints(id: string) {
+		return readCheckpoints(join(this.outputRoot, id), this.marks(id));
+	}
+
+	private marks(id: string): CheckpointMarks {
+		const run = this.db
+			.select({
+				kept: anvilTrainingRuns.keptCheckpoints,
+				metric: anvilExperiments.metric,
+				direction: anvilExperiments.direction,
+			})
+			.from(anvilTrainingRuns)
+			.leftJoin(
+				anvilExperiments,
+				eq(anvilTrainingRuns.experimentId, anvilExperiments.id),
+			)
+			.where(eq(anvilTrainingRuns.id, id))
+			.get();
+		return {
+			kept: run?.kept ?? [],
+			goal:
+				run?.metric && run.direction
+					? { metric: run.metric, direction: run.direction }
+					: undefined,
+		};
+	}
+
+	/** A person can ask Anvil to keep a checkpoint, so that it is never removed by age. */
+	async keepCheckpoint(id: string, name: string, keep: boolean) {
+		this.require(id);
+		await this.assertSaved(id, name);
+		const kept = new Set(this.marks(id).kept);
+		if (keep) kept.add(name);
+		else kept.delete(name);
+		this.update(id, { keptCheckpoints: [...kept] });
+	}
+
+	private async assertSaved(id: string, name: string) {
+		if (!(await this.checkpoints(id)).some((entry) => entry.name === name))
+			throw new TrainingError("NOT_FOUND", "The checkpoint does not exist.");
 	}
 
 	answers(id: string) {
@@ -518,10 +618,12 @@ export class AnvilRuns {
 		} = {},
 	) {
 		const original = this.require(id);
-		const newest = (await this.progress(id)).checkpoints
-			.filter((entry) => !/^\.|\.(tmp|partial)$/.test(entry.name))
-			.sort((a, b) => b.updatedAt - a.updatedAt)[0]?.name;
-		const chosen = checkpoint ?? newest;
+		const saved = (await this.checkpoints(id)).filter(
+			({ name }) => !isPartial(name),
+		);
+		// A final model without a step has no training state to continue from.
+		const newest = saved.find(({ step }) => step !== null) ?? saved[0];
+		const chosen = checkpoint ?? newest?.name;
 		if (!chosen)
 			throw new TrainingError(
 				"PRECONDITION_FAILED",
@@ -631,9 +733,7 @@ export class AnvilRuns {
 				"PRECONDITION_FAILED",
 				"Wait for the run to end before you resume it.",
 			);
-		const { checkpoints } = await this.progress(runId);
-		if (!checkpoints.some(({ name }) => name === checkpoint))
-			throw new TrainingError("NOT_FOUND", "The checkpoint does not exist.");
+		await this.assertSaved(runId, checkpoint);
 	}
 
 	private checkout(run: Run) {
@@ -807,9 +907,10 @@ export class AnvilRuns {
 		}
 		const run = this.require(checkpointRunId);
 		const { path } = await this.artifacts(checkpointRunId);
-		const saved = (await this.progress(checkpointRunId)).checkpoints.find(
+		const found = (await this.checkpoints(checkpointRunId)).find(
 			({ name }) => name === checkpoint,
 		);
+		const saved = found && (await describeCheckpoint(found));
 		const folder = join(path, "checkpoints", checkpoint);
 		if (saved?.format === "tiny-text")
 			return { tiny: await readTinyTextCheckpoint(path) };
@@ -836,7 +937,8 @@ export class AnvilRuns {
 				"PRECONDITION_FAILED",
 				"This run is part of an active experiment. End the experiment first.",
 			);
-		this.assertNotResumed(id);
+		await this.searching;
+		this.assertNotNeeded(id);
 		await rm(join(this.outputRoot, id), { recursive: true, force: true });
 		const cwd = this.projectPath(run.projectId);
 		if (cwd) await deleteSnapshot(cwd, id);
@@ -854,10 +956,8 @@ export class AnvilRuns {
 				"PRECONDITION_FAILED",
 				"Wait for the run to end before you delete its checkpoints.",
 			);
-		const { checkpoints } = await this.progress(id);
-		if (!checkpoints.some((checkpoint) => checkpoint.name === name))
-			throw new TrainingError("NOT_FOUND", "The checkpoint does not exist.");
-		this.assertNotResumed(id, name);
+		await this.assertSaved(id, name);
+		this.assertNotNeeded(id, name);
 		await rm(join(this.outputRoot, id, "checkpoints", name), {
 			recursive: true,
 			force: true,
@@ -865,25 +965,52 @@ export class AnvilRuns {
 		this.advance();
 	}
 
-	private assertNotResumed(id: string, checkpoint?: string) {
-		const unfinished = this.db
+	/** The waiting run or proposal that reads a checkpoint of the run `id`. */
+	private dependent(id: string, checkpoint?: string) {
+		const folder = join(
+			this.outputRoot,
+			id,
+			...(checkpoint ? ["checkpoints", checkpoint] : []),
+		);
+		// `step-1` must not match `step-10`.
+		const path = new RegExp(
+			`${folder.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}(?![\\w.-])`,
+		);
+		const needs = ({ resume, args }: RunSpec) =>
+			(resume?.runId === id &&
+				(!checkpoint || resume.checkpoint === checkpoint)) ||
+			path.test([...args, evaluationPayload({ args })].join("\n"));
+		const run = this.db
 			.select({ spec: anvilTrainingRuns.spec })
 			.from(anvilTrainingRuns)
 			.where(
-				inArray(anvilTrainingRuns.status, ["queued", "running", "canceling"]),
+				and(
+					inArray(anvilTrainingRuns.status, ["queued", "running", "canceling"]),
+					ne(anvilTrainingRuns.id, id),
+				),
 			)
-			.all();
-		if (
-			unfinished.some(
-				({ spec: { resume } }) =>
-					resume?.runId === id &&
-					(!checkpoint || resume.checkpoint === checkpoint),
-			)
-		)
-			throw new TrainingError(
-				"PRECONDITION_FAILED",
-				"Another run continues from this checkpoint. Wait for it to end.",
-			);
+			.all()
+			.find(({ spec }) => needs(spec));
+		if (run) return { kind: "run" as const, name: run.spec.name };
+		const proposal = this.db
+			.select({ spec: anvilRunProposals.spec })
+			.from(anvilRunProposals)
+			.where(eq(anvilRunProposals.status, "pending"))
+			.all()
+			.find(({ spec }) => needs(spec));
+		return proposal && { kind: "proposal" as const, name: proposal.spec.name };
+	}
+
+	private assertNotNeeded(id: string, checkpoint?: string) {
+		const dependent = this.dependent(id, checkpoint);
+		if (!dependent) return;
+		const { kind, name } = dependent;
+		throw new TrainingError(
+			"PRECONDITION_FAILED",
+			kind === "run"
+				? `The run "${name}" needs a checkpoint of this run. Wait for it to end, or cancel it.`
+				: `The proposal "${name}" needs a checkpoint of this run. Approve or decline it first.`,
+		);
 	}
 
 	/** The disk space of each run, largest first. */
@@ -910,7 +1037,7 @@ export class AnvilRuns {
 	}
 
 	progress(id: string) {
-		return readRunProgress(join(this.outputRoot, id));
+		return readRunProgress(join(this.outputRoot, id), this.marks(id));
 	}
 
 	proposals() {
@@ -1072,7 +1199,7 @@ export class AnvilRuns {
 
 	async artifacts(id: string) {
 		const path = join(this.outputRoot, id);
-		return { path, ...(await readRunArtifacts(path)) };
+		return { path, ...(await readRunArtifacts(path, this.marks(id))) };
 	}
 
 	/** An agent that cancels its own run, `by` its terminal, needs no message about it. */
@@ -1209,7 +1336,7 @@ export class AnvilRuns {
 		from: RunStatus,
 		to: AgentNoticeStatus,
 		stoppedByAnvil = false,
-	) {
+	): string[] {
 		const closed = this.db
 			.update(anvilTrainingRuns)
 			.set({ status: to, finishedAt: Date.now() })
@@ -1224,6 +1351,161 @@ export class AnvilRuns {
 			.returning({ id: anvilTrainingRuns.id })
 			.all();
 		for (const { id } of closed) this.notify(id, to);
+		return closed.map(({ id }) => id);
+	}
+
+	/** Local runs that ended while no host could look for their checkpoints. */
+	private unsearched() {
+		return this.db
+			.select()
+			.from(anvilTrainingRuns)
+			.where(
+				and(
+					isNull(anvilTrainingRuns.place),
+					isNotNull(anvilTrainingRuns.startedAt),
+					isNull(anvilTrainingRuns.checkpointsSearchedAt),
+					or(
+						eq(anvilTrainingRuns.status, "interrupted"),
+						inArray(anvilTrainingRuns.id, this.abandoned),
+					),
+				),
+			)
+			.all();
+	}
+
+	/** Looks for the checkpoints of those runs, and returns the copies to make. */
+	private searchAgain() {
+		return this.unsearched().flatMap((run) => {
+			const save = (log: string[]) =>
+				this.update(run.id, {
+					checkpointsSearchedAt: Date.now(),
+					...(log.length > 0 && {
+						logTail: (run.logTail + log.join("")).slice(-LOG_TAIL_CHARS),
+					}),
+				});
+			try {
+				const { found, notes } = this.search(
+					run,
+					this.searchRoot(run),
+					run.startedAt ?? 0,
+					this.endedAt(run),
+				);
+				if (found.length === 0) {
+					save(notes);
+					return [];
+				}
+				const runDir = join(this.outputRoot, run.id);
+				return async () => save([await this.keep(runDir, found), ...notes]);
+			} catch (error) {
+				console.warn("[anvil-runs] could not look for checkpoints:", error);
+				return [];
+			}
+		});
+	}
+
+	/** An exact rerun trains in its own copy of the code. */
+	private searchRoot(run: StoredRun) {
+		return run.provenance?.exact
+			? join(this.outputRoot, run.id, "source")
+			: this.runFolder(run);
+	}
+
+	/** The latest time at which the script of an ended run can have written. */
+	private endedAt({ id, status, finishedAt }: StoredRun) {
+		try {
+			return (
+				statSync(join(this.outputRoot, id, ENDED_FILE)).mtimeMs + END_SLACK_MS
+			);
+		} catch {
+			// The script had this long to save after the host let go of it.
+			const grace = status === "interrupted" ? STOP_GRACE_MS : 0;
+			return (finishedAt ?? Date.now()) + grace + END_SLACK_MS;
+		}
+	}
+
+	/**
+	 * The checkpoints that the script of a run saved outside its run folder. One
+	 * written while another run used the same folder has no known owner, so it stays.
+	 */
+	private search(
+		run: Pick<StoredRun, "id">,
+		root: string,
+		since: number,
+		until?: number,
+	) {
+		const runDir = join(this.outputRoot, run.id);
+		const isKept = (path: string) =>
+			["checkpoints", "source"].some((name) =>
+				path.startsWith(join(runDir, name)),
+			);
+		const others = this.db
+			.select()
+			.from(anvilTrainingRuns)
+			.where(
+				and(
+					isNull(anvilTrainingRuns.place),
+					isNotNull(anvilTrainingRuns.startedAt),
+					ne(anvilTrainingRuns.id, run.id),
+					// Only a run that was active since then can have written one.
+					or(
+						isNull(anvilTrainingRuns.finishedAt),
+						gte(anvilTrainingRuns.finishedAt, since - STOP_GRACE_MS),
+					),
+				),
+			)
+			.all()
+			// The built-in recipes save only in their own run folder.
+			.filter(
+				({ configuration }) =>
+					!configuration || configuration.recipe === "project-script",
+			)
+			.flatMap((other) => {
+				try {
+					return [
+						{
+							name: other.spec.name,
+							root: this.searchRoot(other),
+							from: other.startedAt ?? 0,
+							to:
+								other.finishedAt === null
+									? Number.POSITIVE_INFINITY
+									: this.endedAt(other) - END_SLACK_MS,
+						},
+					];
+				} catch {
+					return [];
+				}
+			});
+		const unclear = new Map<string, string[]>();
+		const found = findCheckpoints(root, since, until).filter((checkpoint) => {
+			const other = others.find(
+				({ root, from, to }) =>
+					checkpoint.path.startsWith(root + sep) &&
+					checkpoint.written >= from &&
+					checkpoint.written <= to,
+			);
+			if (other)
+				unclear.set(other.name, [
+					...(unclear.get(other.name) ?? []),
+					checkpoint.path,
+				]);
+			return !other;
+		});
+		found.push(
+			...findCheckpoints(runDir, since, until).filter(
+				({ path }) => !isKept(path),
+			),
+		);
+		const notes = [...unclear].map(
+			([name, paths]) =>
+				`[anvil] Did not take ${paths.length} checkpoint(s): the run "${name}" used the same folder when they were written, so Anvil cannot tell which run saved them. They are still in: ${paths.join(", ")}\n`,
+		);
+		const links = found.reduce((sum, { links }) => sum + links, 0);
+		if (links > 0)
+			notes.push(
+				`[anvil] Did not copy ${links} symbolic link(s) in the checkpoints.\n`,
+			);
+		return { found, notes };
 	}
 
 	private get supervisorPidFile() {
@@ -1754,34 +2036,30 @@ export class AnvilRuns {
 		active.keeping = true;
 		active.logMetrics.end();
 		const runDir = join(this.outputRoot, active.id);
-		const isKept = (path: string) =>
-			["checkpoints", "source"].some((name) =>
-				path.startsWith(join(runDir, name)),
-			);
 		// A remote run brings back its own checkpoints.
-		const found = active.remote
-			? []
-			: [
-					...findCheckpoints(active.cwd, active.startedAt),
-					...findCheckpoints(runDir, active.startedAt).filter(
-						({ path }) => !isKept(path),
-					),
-				];
+		const { found, notes } = active.remote
+			? { found: [], notes: [] }
+			: this.search(active, active.cwd, active.startedAt);
+		active.logTail += notes.join("");
 		const finishedAt = Date.now();
-		if (found.length === 0) {
+		const { keepLastCheckpoints } = this.limits();
+		if (found.length === 0 && keepLastCheckpoints === 0) {
 			this.finish(active, exitCode, finishedAt);
 			return;
 		}
-		void this.keep(active, runDir, found).finally(() =>
-			this.finish(active, exitCode, finishedAt),
-		);
+		void (async () => {
+			if (found.length > 0) active.logTail += await this.keep(runDir, found);
+			// While the run still counts as active, nothing new can start from it.
+			if (keepLastCheckpoints > 0 && !this.stopped)
+				active.logTail += await this.prune(active.id, keepLastCheckpoints);
+		})()
+			.catch((error) =>
+				console.error("[anvil-runs] could not keep the checkpoints:", error),
+			)
+			.finally(() => this.finish(active, exitCode, finishedAt));
 	}
 
-	private async keep(
-		active: ActiveRun,
-		runDir: string,
-		found: FoundCheckpoint[],
-	) {
+	private async keep(runDir: string, found: FoundCheckpoint[]) {
 		const free = this.freeDiskBytes();
 		const reserve = (this.limits().minFreeDiskGiB * GIB) / 2;
 		const kept = await keepCheckpoints(
@@ -1789,10 +2067,29 @@ export class AnvilRuns {
 			found,
 			free === null ? null : free - reserve,
 		);
-		active.logTail +=
-			kept.length === found.length
-				? `[anvil] Saved ${kept.length} checkpoint(s) with the run.\n`
-				: `[anvil] Saved ${kept.length} of ${found.length} checkpoints with the run. The others stay in the project folder because the disk is almost full.\n`;
+		return kept.length === found.length
+			? `[anvil] Saved ${kept.length} checkpoint(s) with the run.\n`
+			: `[anvil] Saved ${kept.length} of ${found.length} checkpoints with the run. The others stay in the project folder because the disk is almost full or a checkpoint of that name is there.\n`;
+	}
+
+	private async prune(id: string, keepLast: number) {
+		const { removed, unscored } = await pruneCheckpoints(
+			join(this.outputRoot, id),
+			{
+				keepLast,
+				marks: () => this.marks(id),
+				isNeeded: (name) => Boolean(this.dependent(id, name)),
+			},
+		);
+		if (unscored)
+			return "[anvil] Kept every checkpoint: none has a validation score, so Anvil cannot tell which is best.\n";
+		return removed.length > 0
+			? `[anvil] Removed ${removed.length} old checkpoint(s), as set in Limits: ${newestFirst(
+					removed.map((name) => ({ name, updatedAt: 0 })),
+				)
+					.map(({ name }) => name)
+					.join(", ")}\n`
+			: "";
 	}
 
 	private finish(
@@ -1815,6 +2112,10 @@ export class AnvilRuns {
 				logTail: active.logTail,
 				logTruncated: active.logTruncated,
 				contactLostAt: null,
+				// An interrupted script can still be writing. The next start looks.
+				...(status !== "interrupted" && {
+					checkpointsSearchedAt: finishedAt,
+				}),
 			});
 		} catch (error) {
 			console.error("[anvil-runs] could not save the run result:", error);

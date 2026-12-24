@@ -129,6 +129,8 @@ export function ModelPicker({
 												<span className="block truncate text-muted-foreground text-xs">
 													{[
 														model.checkpoint,
+														model.best && t`Best`,
+														model.kept && t`Kept`,
 														model.updatedAt &&
 															formatRelativeTime(model.updatedAt),
 													]

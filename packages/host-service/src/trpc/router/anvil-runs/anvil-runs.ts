@@ -428,6 +428,13 @@ export const anvilRunsRouter = router({
 		.mutation(({ ctx, input }) =>
 			ctx.anvilRuns.removeCheckpoint(input.id, input.name),
 		),
+	keepCheckpoint: localRun
+		.input(
+			runId.extend({ name: z.string().min(1).max(255), keep: z.boolean() }),
+		)
+		.mutation(({ ctx, input }) =>
+			ctx.anvilRuns.keepCheckpoint(input.id, input.name, input.keep),
+		),
 	get: localRun.input(runId).query(async ({ ctx, input }) => {
 		const run = ctx.anvilRuns.find(input.id);
 		if (!run)

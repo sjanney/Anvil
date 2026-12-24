@@ -186,6 +186,22 @@ If the script writes no metrics files, Anvil reads its output instead. It knows
 the logs of Hugging Face Trainer, and lines such as `step 10 loss 0.5`. It also
 finds checkpoints that Trainer saves in the project.
 
+### Checkpoints
+
+Anvil copies the checkpoints of a script into the folder of its run, with their
+subfolders. It does not follow symbolic links. If two runs used the same folder
+when a checkpoint was written, Anvil does not guess which one saved it. The
+output of the run says where the files are.
+
+Checkpoints are in order of their training step: from `anvil_checkpoint.json`,
+then `trainer_state.json`, then the number in the name. **Best** is the lowest
+validation loss, or the best value of the metric of an experiment.
+
+Anvil keeps every checkpoint. To remove old ones, set **Last checkpoints to
+keep** under **Compute**, **Limits**. When a run ends, Anvil then keeps the best
+checkpoint and that many of the last ones. It also keeps every checkpoint that
+you chose to **Always keep**, that another run needs, or that has no score.
+
 Without `gpuCount` or `gpuIds`, CUDA devices are hidden and the script runs on
 the CPU. A script can always use the GPU of a Mac.
 

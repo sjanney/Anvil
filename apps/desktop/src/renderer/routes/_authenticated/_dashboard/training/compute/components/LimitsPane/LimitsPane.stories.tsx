@@ -18,6 +18,7 @@ const meta = {
 			maxRunMinutes: 1440,
 			stallMinutes: 30,
 			minFreeDiskGiB: 10,
+			keepLastCheckpoints: 0,
 		},
 		spending: { maxUsdPerMonth: 20, maxUsdPerRun: 5 },
 		isSaving: false,

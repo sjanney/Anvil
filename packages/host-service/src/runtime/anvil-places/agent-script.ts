@@ -3,7 +3,7 @@
  * needs only Python 3 and keeps the training alive without a connection.
  */
 export const agentScript = String.raw`
-import base64, fcntl, json, os, platform, signal, stat, subprocess, sys, tarfile, time
+import base64, fcntl, json, os, platform, re, signal, stat, subprocess, sys, tarfile, time
 
 ROOT = os.path.dirname(os.path.abspath(__file__))
 MAX_DEPTH = 3
@@ -204,9 +204,13 @@ def poll():
     result["activity"] = "|".join(marks)
     json.dump(result, sys.stdout)
 
-def regular_files(root):
+# A checkpoint inside another one has its own entry, so no copy holds it.
+STEP_NAME = re.compile(r"(?:(?:^|[-_])(?:checkpoint|ckpt|step|global_step|iter|iteration|epoch)[-_]?|^)\d+(?:\.\w+)?$", re.I)
+
+def regular_files(root, skip_checkpoints=False):
     for folder, folders, files in os.walk(root):
-        folders[:] = [name for name in folders if not os.path.islink(os.path.join(folder, name))]
+        folders[:] = [name for name in folders if not os.path.islink(os.path.join(folder, name))
+                      and not (skip_checkpoints and is_step_checkpoint(os.path.join(folder, name), name))]
         for name in files:
             file = os.path.join(folder, name)
             info = os.lstat(file)
@@ -225,7 +229,7 @@ def found_checkpoints(root, since):
             continue
         for entry in entries:
             name = entry.name
-            skipped = name.startswith(".") or name in ("node_modules", "venv", "__pycache__", "site-packages")
+            skipped = name.startswith((".", "tmp-checkpoint-")) or name in ("node_modules", "venv", "__pycache__", "site-packages")
             top_checkpoints = root == path("out") and depth == 0 and name == "checkpoints"
             if depth < MAX_DEPTH and not skipped and not top_checkpoints and entry.is_dir(follow_symlinks=False):
                 queue.append((entry.path, depth + 1))
@@ -236,8 +240,16 @@ def found_checkpoints(root, since):
             continue
         if max(entry.stat().st_mtime for entry in weights) < since:
             continue
-        for entry in files:
-            yield entry.path, entry.stat(follow_symlinks=False)
+        yield from regular_files(folder, skip_checkpoints=True)
+
+def is_step_checkpoint(folder, name):
+    if not STEP_NAME.search(name):
+        return False
+    try:
+        names = [entry.name for entry in os.scandir(folder) if entry.is_file(follow_symlinks=False)]
+    except OSError:
+        return False
+    return any(item.endswith(".safetensors") for item in names) and bool({"config.json", "adapter_config.json"} & set(names))
 
 def results():
     clock = read_json("clock.json")

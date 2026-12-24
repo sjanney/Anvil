@@ -3,12 +3,14 @@ import type { RunConfiguration, RunSpec } from "@anvil/core";
 import { stripTerminalRuntimeEnv } from "../../terminal/env-strip";
 
 export const STOP_GRACE_MS = 30_000;
+/** Its time is when the training process ended. */
+export const ENDED_FILE = ".ended";
 
 // The pipe closes even if the host crashes. Keep it out of the trainer's fd table.
 // Do not use process.stdout or console here: Node makes the shared pipe non-blocking.
 const supervise = `
 const { spawn } = require("node:child_process");
-const { writeSync } = require("node:fs");
+const { writeFileSync, writeSync } = require("node:fs");
 const { signals } = require("node:os").constants;
 const [command, ...args] = JSON.parse(process.argv[1]);
 const { ELECTRON_RUN_AS_NODE, ...env } = process.env;
@@ -31,6 +33,8 @@ function stop() {
 process.stdin.on("end", stop).resume();
 child.on("error", (error) => report(error.message));
 child.on("close", (code, signal) => {
+  // ANVIL: a later host reads when the script stopped writing, even if this host was gone.
+  try { writeFileSync(env.ANVIL_RUN_DIR + "/${ENDED_FILE}", ""); } catch {}
   if (signal && !timer) report("The training process was stopped by " + signal + "." + (signal === "SIGKILL" ? " The system may be out of memory." : ""));
   clearTimeout(timer);
   signalGroup("SIGKILL");

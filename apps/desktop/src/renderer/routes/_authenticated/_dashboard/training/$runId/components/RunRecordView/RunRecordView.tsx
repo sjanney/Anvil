@@ -59,6 +59,7 @@ export interface RunRecordViewProps {
 	/** Without a name, opens the folder of the run. */
 	onOpenFolder: (checkpoint?: string) => void;
 	onDelete: (checkpoint?: string) => void;
+	onKeep?: (checkpoint: string, keep: boolean) => void;
 	/** What changed since an earlier run. Without it, there is no Code tab. */
 	code?: ReactNode;
 	/** Opens the agent pane. */
@@ -88,6 +89,7 @@ export function RunRecordView({
 	onSaveNote,
 	onOpenFolder,
 	onDelete,
+	onKeep,
 	code,
 	agentToggle,
 	children,
@@ -332,6 +334,7 @@ export function RunRecordView({
 							onRelaunch({ from: "checkpoint", checkpoint })
 						}
 						onDelete={onDelete}
+						onKeep={onKeep}
 					/>
 				</TabsContent>
 				<TabsContent value="code" className="flex min-h-0 flex-col">
