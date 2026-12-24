@@ -45,7 +45,7 @@ with small, predictable merges.
 | CLI | Shown name `anvil`; `paradev` and `superset` stay as aliases | `cli.config.ts`, `bin-aliases.ts`, `bundled-cli.ts` |
 | Icons and mark | Replaced files; SVG sources in `docs/anvil/assets`. The mark is `renderer/components/AnvilMark` | icon files, `SupersetLogo.tsx` |
 | Hardcoded names outside the catalogs | "Paradev" changed to "Anvil" in string literals: CLI output, host service errors, agent wrappers, prompts, checkpoint commit author. One-word swaps, not marked line by line | `packages/cli`, `packages/host-service`, `packages/agent-setup`, `packages/shared`, `apps/desktop` |
-| Updates | Turned off until Anvil has a release feed; upstream's feed would replace Anvil with Paradev | `auto-updater.ts`, `electron-builder*.ts` |
+| Updates | The app only says that a newer Anvil release exists and opens its page. Paradev's updater stays off: it needs an Apple-signed app, and upstream's feed would replace Anvil with Paradev | `latest-release.ts`, `auto-updater.ts`, `electron-builder*.ts` |
 | Help links, release notes card, "Submit a prompt" | Removed: they led to Paradev's team | `menu.ts`, `HelpSubMenu.tsx`, `SettingsSidebar.tsx`, `OnboardingHelpLinks.tsx`, `DashboardSidebar.tsx` |
 | Repository files | README, contributing, security, issue and PR templates written for Anvil. On a merge, keep Anvil's version | `README.md`, `CONTRIBUTING.md`, `SECURITY.md`, `DEVELOPMENT.md`, `CODE_OF_CONDUCT.md`, `.github/` |
 | Paradev's workflows | Deleted, with the files that only they used. Anvil keeps `anvil-ci.yml`, `build-desktop.yml` and `release-desktop.yml`. If a merge brings others back, delete them again | `.github/workflows`, `.github/actions`, `.github/templates`, `scripts/deploy-paradev-staging` |

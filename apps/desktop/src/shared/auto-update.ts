@@ -3,6 +3,8 @@ export const AUTO_UPDATE_STATUS = {
 	CHECKING: "checking",
 	DOWNLOADING: "downloading",
 	READY: "ready",
+	/** ANVIL: a newer release exists; the user downloads it from its page */
+	AVAILABLE: "available",
 	/** Transient: the app just relaunched on a new version after an install */
 	UPDATED: "updated",
 	ERROR: "error",

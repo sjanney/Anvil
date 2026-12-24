@@ -3,12 +3,19 @@ import { statfsSync } from "node:fs";
 import { msg } from "@lingui/core/macro";
 import * as Sentry from "@sentry/electron/main";
 import { i18n } from "@superset/i18n";
-import { app, dialog, autoUpdater as nativeUpdater } from "electron";
+import {
+	app,
+	dialog,
+	autoUpdater as nativeUpdater,
+	net,
+	shell,
+} from "electron";
 import log from "electron-log/main";
 import { autoUpdater, type UpdateCheckResult } from "electron-updater";
 import { env } from "main/env.main";
 import { setSkipQuitConfirmation } from "main/index";
 import { appState } from "main/lib/app-state";
+import { findNewerRelease, releasePageUrl } from "main/lib/latest-release";
 import { supersedeStagedUpdate } from "main/lib/supersede-staged-update";
 import {
 	isEnvironmentUpdateError,
@@ -203,7 +210,71 @@ export function isInstallingUpdate(): boolean {
 	return isInstalling;
 }
 
+// ANVIL: without a feed the app only says that a newer release exists.
+async function checkForNewerRelease(): Promise<string | null> {
+	const version = await findNewerRelease(app.getVersion(), (url, init) =>
+		net.fetch(url, init),
+	);
+	if (version) emitStatus(AUTO_UPDATE_STATUS.AVAILABLE, version);
+	else emitStatus(AUTO_UPDATE_STATUS.IDLE);
+	return version;
+}
+
+function openReleasePage(version: string): void {
+	shell.openExternal(releasePageUrl(version)).catch((error) => {
+		log.error("[auto-updater] Failed to open the release page:", error);
+	});
+}
+
+async function checkForNewerReleaseInteractive(): Promise<void> {
+	const title = i18n._(msg({ message: "Updates" }));
+	try {
+		const version = await checkForNewerRelease();
+		if (!version) {
+			await dialog.showMessageBox({
+				type: "info",
+				title,
+				message: i18n._(msg({ message: "You're up to date!" })),
+			});
+			return;
+		}
+		const { response } = await dialog.showMessageBox({
+			type: "info",
+			title,
+			message: i18n._(msg({ message: "Update available" })),
+			detail: i18n._({
+				...msg({
+					message: "Version {version} is out. You have {current}.",
+				}),
+				values: { version, current: app.getVersion() },
+			}),
+			buttons: [
+				i18n._(msg({ message: "Download" })),
+				i18n._(msg({ message: "Not now" })),
+			],
+			defaultId: 0,
+			cancelId: 1,
+		});
+		if (response === 0) openReleasePage(version);
+	} catch (error) {
+		log.info("[auto-updater] Could not look for a newer release:", error);
+		await dialog.showMessageBox({
+			type: "error",
+			title,
+			message: i18n._(
+				msg({
+					message: "Failed to check for updates. Please try again later.",
+				}),
+			),
+		});
+	}
+}
+
 export function installUpdate(): void {
+	if (currentStatus === AUTO_UPDATE_STATUS.AVAILABLE && currentVersion) {
+		openReleasePage(currentVersion);
+		return;
+	}
 	if (env.NODE_ENV === "development") {
 		// Simulate the real lifecycle so the renderer can be previewed with the
 		// simulate* mutations: installing lingers, then the post-update
@@ -326,17 +397,20 @@ function showUpdateStagedDialog(): void {
 }
 
 export function checkForUpdates(): void {
-	if (
-		env.NODE_ENV === "development" ||
-		!IS_AUTO_UPDATE_PLATFORM ||
-		!UPDATE_FEED_URL
-	) {
+	if (env.NODE_ENV === "development" || !IS_AUTO_UPDATE_PLATFORM) {
 		return;
 	}
 	if (isUpdateCheckDisabledByEnvironment()) {
 		log.info(
 			"[auto-updater] Check skipped: DISABLE_UPDATE_CHECK is set in the environment",
 		);
+		return;
+	}
+	// ANVIL
+	if (!UPDATE_FEED_URL) {
+		checkForNewerRelease().catch((error) => {
+			log.info("[auto-updater] Could not look for a newer release:", error);
+		});
 		return;
 	}
 	if (isInstalling) {
@@ -392,18 +466,6 @@ export function checkForUpdatesInteractive(): void {
 		return;
 	}
 
-	// ANVIL
-	if (!UPDATE_FEED_URL) {
-		dialog.showMessageBox({
-			type: "info",
-			title: i18n._(msg({ message: "Updates" })),
-			message: i18n._(
-				msg({ message: "This build doesn't update automatically yet." }),
-			),
-		});
-		return;
-	}
-
 	if (isUpdateCheckDisabledByEnvironment()) {
 		dialog.showMessageBox({
 			type: "info",
@@ -415,6 +477,12 @@ export function checkForUpdatesInteractive(): void {
 				}),
 			),
 		});
+		return;
+	}
+
+	// ANVIL
+	if (!UPDATE_FEED_URL) {
+		void checkForNewerReleaseInteractive();
 		return;
 	}
 
@@ -555,11 +623,14 @@ export function simulateError(): void {
 }
 
 export function setupAutoUpdater(): void {
-	if (
-		env.NODE_ENV === "development" ||
-		!IS_AUTO_UPDATE_PLATFORM ||
-		!UPDATE_FEED_URL
-	) {
+	if (env.NODE_ENV === "development" || !IS_AUTO_UPDATE_PLATFORM) {
+		return;
+	}
+
+	// ANVIL
+	if (!UPDATE_FEED_URL) {
+		checkForUpdates();
+		setInterval(checkForUpdates, UPDATE_CHECK_INTERVAL_MS).unref();
 		return;
 	}
 
