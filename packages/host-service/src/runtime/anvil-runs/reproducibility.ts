@@ -1,6 +1,6 @@
 import { execFile } from "node:child_process";
 import { createHash } from "node:crypto";
-import { createReadStream } from "node:fs";
+import { createReadStream, existsSync, readFileSync } from "node:fs";
 import {
 	copyFile,
 	lstat,
@@ -11,7 +11,14 @@ import {
 	stat,
 } from "node:fs/promises";
 import { tmpdir } from "node:os";
-import { basename, join, relative, resolve } from "node:path";
+import {
+	basename,
+	delimiter,
+	dirname,
+	join,
+	relative,
+	resolve,
+} from "node:path";
 import { promisify } from "node:util";
 import type { DataFingerprint, RunEnvironment, RunSpec } from "@anvil/core";
 
@@ -236,14 +243,42 @@ packages = {d.metadata["Name"]: d.version for d in importlib.metadata.distributi
 print(json.dumps({"python": platform.python_version(), "platform": platform.platform(), "packages": packages}))
 `.trim();
 
-/** Null for commands other than Python: another interpreter would be a guess. */
+/** The Python that a launcher runs the training with. Null when Anvil cannot tell. */
+async function launcherPython(command: string, cwd: string) {
+	const name = basename(command);
+	if (/^python[\d.]*$/.test(name)) return command;
+	// A shell script usually starts the Python on PATH.
+	if (/^(ba|z)?sh$/.test(name)) return "python3";
+	if (name === "uv") {
+		const { stdout } = await execute(command, ["python", "find"], {
+			cwd,
+			timeout: 15_000,
+		});
+		return stdout.trim();
+	}
+	if (name !== "torchrun" && name !== "accelerate") return null;
+	const folders = command.includes("/")
+		? [dirname(resolve(cwd, command))]
+		: (process.env.PATH ?? "").split(delimiter);
+	const folder = folders.find((entry) => existsSync(join(entry, name)));
+	if (!folder) return null;
+	// The launcher sits beside the Python of its environment.
+	return (
+		["python3", "python"]
+			.map((python) => join(folder, python))
+			.find((path) => existsSync(path)) ?? null
+	);
+}
+
+/** Null for other commands: another interpreter would be a guess. */
 export async function readEnvironment(
 	command: string,
 	cwd: string,
 ): Promise<RunEnvironment | null> {
-	if (!/^python[\d.]*$/.test(basename(command))) return null;
 	try {
-		const { stdout } = await execute(command, ["-c", describePython], {
+		const python = await launcherPython(command, cwd);
+		if (!python) return null;
+		const { stdout } = await execute(python, ["-c", describePython], {
 			cwd,
 			timeout: 15_000,
 			maxBuffer: 4 * 1024 * 1024,
@@ -252,6 +287,28 @@ export async function readEnvironment(
 	} catch {
 		return null;
 	}
+}
+
+/** Makes a repeat or a resume use the model and data versions of the earlier run. */
+export function pinnedRevisions(
+	outputRoot: string,
+	earlierRunId: string | null | undefined,
+) {
+	let pinned = "";
+	try {
+		if (earlierRunId) {
+			const { model, dataset } = JSON.parse(
+				readFileSync(
+					join(outputRoot, earlierRunId, "data_report.json"),
+					"utf8",
+				),
+			);
+			pinned = JSON.stringify({ model, dataset });
+		}
+	} catch {
+		// Only the built-in recipe writes the report.
+	}
+	return { ANVIL_PINNED_REVISIONS: pinned };
 }
 
 export function fingerprintData(paths: readonly string[], cwd: string) {

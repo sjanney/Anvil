@@ -1,8 +1,19 @@
 import { expect, test } from "bun:test";
-import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from "node:fs";
+import {
+	chmodSync,
+	mkdirSync,
+	mkdtempSync,
+	rmSync,
+	writeFileSync,
+} from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
-import { diffSnapshots, fingerprintData, readCode } from "./reproducibility";
+import {
+	diffSnapshots,
+	fingerprintData,
+	readCode,
+	readEnvironment,
+} from "./reproducibility";
 
 test("a snapshot keeps uncommitted code but no environment file or index change", async () => {
 	const repo = mkdtempSync(join(tmpdir(), "anvil-snapshot-"));
@@ -84,5 +95,28 @@ test("a snapshot diff shows uncommitted changes, whatever the Git settings", asy
 		expect(await diffSnapshots(repo, after, large)).toBeNull();
 	} finally {
 		rmSync(repo, { recursive: true, force: true });
+	}
+});
+
+test("a launcher records the packages of the Python that it uses", async () => {
+	const root = mkdtempSync(join(tmpdir(), "anvil-env-"));
+	try {
+		const script = (name: string, body: string) => {
+			writeFileSync(join(root, name), `#!/bin/sh\n${body}\n`);
+			chmodSync(join(root, name), 0o755);
+		};
+		const answer = `echo '{"python":"3.1.0","platform":"p","packages":{}}'`;
+		script("torchrun", "exit 1");
+		script("accelerate", "exit 1");
+		script("python3", answer);
+		script("uv", `echo ${join(root, "python3")}`);
+		for (const launcher of ["torchrun", "accelerate", "uv"])
+			expect(await readEnvironment(`./${launcher}`, root)).toMatchObject({
+				python: "3.1.0",
+			});
+		expect((await readEnvironment("bash", root))?.python).toStartWith("3.");
+		expect(await readEnvironment("./train.sh", root)).toBeNull();
+	} finally {
+		rmSync(root, { recursive: true, force: true });
 	}
 });

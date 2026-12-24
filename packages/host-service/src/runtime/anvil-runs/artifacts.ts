@@ -84,11 +84,35 @@ const HISTORY_BYTES = 256 * 1024;
 const MAX_SAMPLES = 600;
 
 export async function readRunProgress(directory: string) {
-	const [samples, checkpoints] = await Promise.all([
+	const [samples, checkpoints, dataReport] = await Promise.all([
 		readSamples(directory),
 		readCheckpointDetails(join(directory, "checkpoints")),
+		readDataReport(join(directory, "data_report.json")),
 	]);
-	return { samples, checkpoints };
+	return { samples, checkpoints, dataReport };
+}
+
+const revisionSchema = z.object({
+	id: z.string(),
+	revision: z.string().nullable(),
+});
+const dataReportSchema = z.object({
+	used: z.number(),
+	held_out: z.number(),
+	skipped: z.record(z.string(), z.number()),
+	model: revisionSchema.optional(),
+	dataset: revisionSchema.optional(),
+});
+
+/** How many rows the built-in recipe used, held out and left out. */
+async function readDataReport(file: string) {
+	try {
+		const info = await lstat(file);
+		if (!info.isFile() || info.size > MAX_METRICS_BYTES) return null;
+		return dataReportSchema.parse(JSON.parse(await readFile(file, "utf8")));
+	} catch {
+		return null;
+	}
 }
 
 async function readMetricHistory(file: string): Promise<RunMetricSample[]> {

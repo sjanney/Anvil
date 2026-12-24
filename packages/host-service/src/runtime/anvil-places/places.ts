@@ -154,6 +154,7 @@ export class AnvilPlaces {
 						spec,
 						configuration: run.configuration,
 						provenance: run.provenance,
+						parentRunId: run.parentRunId,
 						cwd,
 						outputRoot,
 						interpreter,

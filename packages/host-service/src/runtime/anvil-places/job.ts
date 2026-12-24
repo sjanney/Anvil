@@ -4,6 +4,7 @@ import { mkdir } from "node:fs/promises";
 import { basename, isAbsolute, join, relative, resolve } from "node:path";
 import { promisify } from "node:util";
 import type { RunConfiguration, RunProvenance, RunSpec } from "@anvil/core";
+import { pinnedRevisions } from "../anvil-runs/reproducibility";
 import type { RemoteJob } from "./remote-run";
 
 const execute = promisify(execFile);
@@ -44,6 +45,7 @@ export interface JobInput {
 	spec: RunSpec;
 	configuration: RunConfiguration | null;
 	provenance: RunProvenance | null;
+	parentRunId?: string | null;
 	cwd: string;
 	outputRoot: string;
 	interpreter: string;
@@ -113,6 +115,7 @@ export async function buildJob(
 			// An empty value hides every GPU, so set it only for a choice.
 			...(gpus.length > 0 && { CUDA_VISIBLE_DEVICES: gpus.join(",") }),
 			ANVIL_PROJECT_DIR: projectDir,
+			...pinnedRevisions(outputRoot, spec.resume?.runId ?? input.parentRunId),
 			ANVIL_RUN_DIR: `${folder}/out`,
 			ANVIL_RESUME_FROM: spec.resume
 				? `${folder}/resume/${spec.resume.checkpoint}`
