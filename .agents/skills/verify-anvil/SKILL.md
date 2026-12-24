@@ -34,7 +34,7 @@ the ports, the data folder and the log. Run it first when something looks wrong.
 | Surface | Command |
 | --- | --- |
 | Window | `bun run verify:anvil flow <name>`, or a path to a JSON file with steps |
-| CLI | `bun run verify:anvil cli run list --json` |
+| CLI | `bun run verify:anvil cli run list --json`, signed in to the API of the copy |
 | Agent tools | `bun run verify:anvil tool` lists them. `bun run verify:anvil tool run_get '{"id":"…"}'` calls one over MCP, as an agent does, and prints the size of the answer |
 
 Steps and targets of a flow are in the `cdp-verification` skill, with the rules for good

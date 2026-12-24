@@ -151,13 +151,33 @@ async function check(copy: Copy) {
 	};
 }
 
-function anvil(args: string[], stdio: "inherit" | "pipe" = "inherit") {
+function anvil(
+	args: string[],
+	stdio: "inherit" | "pipe" = "inherit",
+	extra: Record<string, string> = {},
+) {
 	return spawnSync(join(DATA_DIR, "desktop", "bin", "anvil"), args, {
 		cwd: ROOT,
-		env: env(),
+		env: env(extra),
 		stdio,
 		encoding: "utf8",
 	});
+}
+
+/** Signs the CLI in to this copy's own API, as a terminal in the app is. */
+async function cliSession(copy: Copy) {
+	const origin = `http://127.0.0.1:${copy.apiPort}`;
+	const secrets = JSON.parse(
+		readFileSync(join(DATA_DIR, "secrets.json"), "utf8"),
+	);
+	const response = await fetch(`${origin}/anvil/local/session`, {
+		method: "POST",
+		headers: { "x-anvil-local-secret": secrets.LOCAL_SESSION_SECRET },
+	});
+	if (!response.ok)
+		throw new Failure(`The local API gave no session (${response.status}).`);
+	const { token } = (await response.json()) as { token: string };
+	return { SUPERSET_API_URL: origin, SUPERSET_API_KEY: token };
 }
 
 function runFlow(copy: Copy, file: string, name: string) {
@@ -353,8 +373,8 @@ try {
 	else if (command === "doctor") await doctor();
 	else if (command === "flow") await flow(args);
 	else if (command === "cli") {
-		requireCopy();
-		process.exitCode = anvil(args).status ?? 1;
+		const session = await cliSession(requireCopy());
+		process.exitCode = anvil(args, "inherit", session).status ?? 1;
 	} else if (command === "tool") await tool(args[0], args[1]);
 	else if (command === "stop") await stop();
 	else
