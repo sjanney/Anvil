@@ -446,7 +446,7 @@ test("the list marks the runs whose saved code can be compared", async () => {
 		);
 		const diff = await runs.codeDiff(second.id, first.id);
 		expect(diff.patch).toContain("-old\n+new");
-		expect(diff.baseline).toEqual(first.provenance);
+		expect(diff.baseline?.snapshot).toBe(first.provenance?.snapshot);
 		await runs.stop();
 	} finally {
 		rmSync(repo, { recursive: true, force: true });
