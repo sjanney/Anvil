@@ -1,6 +1,6 @@
 ---
 name: anvil-run-experiments
-description: Improve a model toward a goal in Anvil with a series of training runs inside a fixed budget. Use when a user asks to improve a metric, tune hyperparameters, compare ideas, or let an agent run training experiments on its own.
+description: Improve a model or any measured number toward a goal in Anvil with a series of runs inside a fixed budget. Use when a user asks to improve a metric, tune hyperparameters, make a benchmark or build faster, compare ideas, or let an agent run experiments on its own.
 ---
 
 # Run experiments in Anvil
@@ -13,10 +13,12 @@ Read `anvil-train-model` first if the project has no training script that works 
 
 You need four things:
 
-- **Metric**: a number that the script writes to `metrics.json`, measured on validation data.
+- **Metric**: a number that each run reports, measured on validation data when there is any. The run can write it to `metrics.json`, or print it on its own line as `METRIC p95_ms=41.5` or `val_bpb: 0.9979`. `run_seconds` is the time of the run, which Anvil measures.
 - **Direction and target**: for example, `min` and `0.35`. Leave out the target if the user has none.
 - **Budget**: runs and total minutes. The defaults are 10 runs and 360 minutes.
 - **Freedom**: what you may change. The validation data and the metric code are never included.
+
+A run does not have to train a model. For "make the parser faster", launch the benchmark as the run, have it print `METRIC p95_ms=<value>`, and use `p95_ms` with `min`. The rest of this skill is the same: a baseline with three seeds, one change at a time, and the verdict of Anvil.
 
 Take these from the request when you can. Ask one short question if the metric or the budget is unclear. Then call `experiment_start`, and tell the user the budget.
 

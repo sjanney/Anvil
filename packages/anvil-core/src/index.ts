@@ -12,7 +12,11 @@ export {
 } from "./dataset-check";
 export { type DatasetFormat, datasetFormat } from "./dataset-format";
 export * from "./experiment";
-export { readOutputMetrics } from "./output-metrics";
+export {
+	RUN_SECONDS,
+	readOutputMetricLine,
+	readOutputMetrics,
+} from "./output-metrics";
 export * from "./place";
 export {
 	type GuidedRun,

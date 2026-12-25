@@ -1,12 +1,26 @@
 import { randomUUID } from "node:crypto";
 import { join } from "node:path";
-import { type ExperimentInput, experimentResults } from "@anvil/core";
+import {
+	type ExperimentInput,
+	experimentResults,
+	RUN_SECONDS,
+} from "@anvil/core";
 import { and, asc, desc, eq, inArray } from "drizzle-orm";
 import { anvilExperiments, anvilTrainingRuns, type HostDb } from "../../db";
 import { readRunMetrics } from "./artifacts";
 import { TrainingError } from "./training-error";
 
 export type Experiment = typeof anvilExperiments.$inferSelect;
+
+/** What a run reported, and the time it took. A time that the script reports wins. */
+export async function experimentMetrics(
+	outputRoot: string,
+	run: { id: string; status: string; activeMs: number },
+) {
+	const metrics = await readRunMetrics(join(outputRoot, run.id));
+	if (run.status !== "succeeded" || run.activeMs <= 0) return metrics;
+	return { [RUN_SECONDS]: run.activeMs / 1000, ...metrics };
+}
 
 function find(db: HostDb, id: string): Experiment {
 	const experiment = db
@@ -74,6 +88,8 @@ export async function assertMetricIsWritten(
 	const finished = db
 		.select({
 			id: anvilTrainingRuns.id,
+			status: anvilTrainingRuns.status,
+			activeMs: anvilTrainingRuns.activeMs,
 			configuration: anvilTrainingRuns.configuration,
 		})
 		.from(anvilTrainingRuns)
@@ -88,9 +104,10 @@ export async function assertMetricIsWritten(
 	if (finished.length < RUNS_WITHOUT_METRIC) return;
 	const names = new Set<string>();
 	for (const run of finished) {
-		const metrics = await readRunMetrics(join(outputRoot, run.id));
+		const metrics = await experimentMetrics(outputRoot, run);
 		if (metrics && metric in metrics) return;
-		for (const name of Object.keys(metrics ?? {})) names.add(name);
+		for (const name of Object.keys(metrics ?? {}))
+			if (name !== RUN_SECONDS) names.add(name);
 	}
 	throw new TrainingError(
 		"PRECONDITION_FAILED",
@@ -165,7 +182,7 @@ export class AnvilExperiments {
 		const runs = await Promise.all(
 			rows.map(async (row) => ({
 				row,
-				metrics: await readRunMetrics(join(this.outputRoot, row.id)),
+				metrics: await experimentMetrics(this.outputRoot, row),
 			})),
 		);
 		return {

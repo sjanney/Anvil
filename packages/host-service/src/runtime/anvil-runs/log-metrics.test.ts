@@ -1,8 +1,8 @@
 import { expect, test } from "bun:test";
-import { mkdtempSync, rmSync } from "node:fs";
+import { mkdtempSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
-import { readRunProgress } from "./artifacts";
+import { readRunMetrics, readRunProgress } from "./artifacts";
 import { LogMetrics } from "./log-metrics";
 
 async function samplesOf(...chunks: string[]) {
@@ -44,6 +44,25 @@ test("reads the lines of a plain loop, and keeps later epochs after earlier ones
 		{ step: 20, values: { train_loss: 1.5 } },
 		{ step: 30, values: { train_loss: 1 } },
 	]);
+});
+
+test("keeps the last printed value of each name, and metrics.json still wins", async () => {
+	const root = mkdtempSync(join(tmpdir(), "anvil-log-"));
+	try {
+		const log = new LogMetrics(root);
+		log.read("step 10 loss: 2.0\nMETRIC p95_ms=41.5\nbuild_seconds: 12\n");
+		log.read("METRIC p95_ms=39\n");
+		log.end();
+		expect(await readRunMetrics(root)).toEqual({
+			loss: 2,
+			p95_ms: 39,
+			build_seconds: 12,
+		});
+		writeFileSync(join(root, "metrics.json"), '{"accuracy":0.9}');
+		expect(await readRunMetrics(root)).toEqual({ accuracy: 0.9 });
+	} finally {
+		rmSync(root, { recursive: true, force: true });
+	}
 });
 
 test("reads JSON lines, and leaves out what is not a number", async () => {

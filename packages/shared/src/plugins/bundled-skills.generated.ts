@@ -11,7 +11,7 @@ export const BUNDLED_SKILLS = [
 	},
 	{
 		name: "anvil-run-experiments",
-		description: "Improve a model toward a goal within a budget",
+		description: "Improve a model or any measured number toward a goal within a budget",
 	},
 	{
 		name: "anvil-teach-training",

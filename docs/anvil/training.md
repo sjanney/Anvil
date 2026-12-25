@@ -383,8 +383,27 @@ an experiment.
 
 ## Experiments
 
-An experiment has a goal, a metric from `metrics.json`, and a budget of runs and
-minutes. Start one with `anvil run experiment start`, and launch runs with
+An experiment has a goal, a metric, and a budget of runs and minutes. The metric
+is any number that each run reports, in this order:
+
+1. a key of `metrics.json` in `$ANVIL_RUN_DIR`. When this file exists, Anvil reads nothing else.
+2. a line of the output with only a name and a number: `METRIC p95_ms=41.5` or
+   `val_bpb: 0.9979`. The last value of a name counts.
+3. the last value of a name in the chart: `metrics.jsonl`, or what Anvil read from the log.
+4. `run_seconds`: the time the run took. Anvil measures it for every run that succeeds.
+
+A run does not have to train a model. To make a benchmark faster, launch it as a
+run and let it print its number:
+
+```bash
+anvil run experiment start --goal "Make the parser faster" --metric p95_ms --direction min
+echo '{"version":1,"name":"parse-bench","command":"python3","args":["bench.py"]}' > bench.json
+anvil run launch bench.json --experiment <id>   # bench.py prints METRIC p95_ms=41.5
+```
+
+To make the tests faster, use `--metric run_seconds` and a spec that runs the tests.
+
+Start one with `anvil run experiment start`, and launch runs with
 `--experiment <id>`. A proposal can belong to an experiment too. Anvil refuses runs over the budget, groups runs that differ
 only by seed, and decides from the metrics if the target was met. When a run
 ends, Anvil wakes the agent that launched it, between its turns. If that turn
