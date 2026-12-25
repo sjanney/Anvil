@@ -53,7 +53,7 @@ function RunPage() {
 	const waits = useRunWaits(run?.status === "queued");
 	const remove = useDeleteRun();
 	const keepCheckpoint = useKeepCheckpoint(runId);
-	const createBranch = useCreateBranch(runId);
+	const createBranch = useCreateBranch(runId, run?.projectId);
 	const openFolder = electronTrpc.external.openFolderInFinder.useMutation({
 		onError: (error) => toast.error(errorMessage(error)),
 	});

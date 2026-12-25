@@ -261,6 +261,9 @@ the run used committed code, the branch points at that commit and has no message
 of its own. Look at the branch before you push it: new code and settings files
 are in it, whatever they contain.
 
+In the app, **Open workspace** in the message that follows opens the branch in a
+new workspace. There you can check the changes and create a pull request.
+
 Training stops when you quit Anvil. Anvil asks first if a run is active. The run
 then shows that it stopped because Anvil closed, and you can resume it if it
 saved a checkpoint.
