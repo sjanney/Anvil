@@ -103,7 +103,7 @@ import {
 	readEnvironment,
 } from "./reproducibility";
 import type { RemoteRunProcess, RunProcess } from "./run-process";
-import { listSavedFiles } from "./saved-files";
+import { listSavedFiles, previewSavedFiles } from "./saved-files";
 import { folderBytes } from "./storage";
 import { readTinyTextCheckpoint } from "./tiny-text-checkpoint";
 import { TrainingError } from "./training-error";
@@ -749,6 +749,14 @@ export class AnvilRuns {
 				"The project of this run is unavailable on this host.",
 			);
 		return { cwd, workspaceId: undefined };
+	}
+
+	/** The files that a run would save now. Null if Anvil would save no code. */
+	filesToSave(projectId: string, workspaceId?: string) {
+		const cwd = workspaceId
+			? this.workspacePath(projectId, workspaceId)
+			: this.projectPath(projectId);
+		return cwd ? previewSavedFiles(cwd) : null;
 	}
 
 	/** The files that a run saved although they are not in its commit. */

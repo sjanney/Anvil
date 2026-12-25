@@ -3,7 +3,7 @@ import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { readCode } from "./reproducibility";
-import { listSavedFiles } from "./saved-files";
+import { listSavedFiles, previewSavedFiles } from "./saved-files";
 
 let repo: string;
 const git = (...args: string[]) => Bun.$`git ${args}`.cwd(repo).quiet();
@@ -33,6 +33,7 @@ test("lists the new and changed files that a run saved, new ones first", async (
 	write("my rows\té.jsonl", "private");
 	write(".env", "TOKEN=x");
 	mkdirSync(join(repo, "sub"));
+	const preview = await previewSavedFiles(repo);
 	const snapshot = await save();
 	write("later.py", "after the run");
 	const expected = {
@@ -44,6 +45,7 @@ test("lists the new and changed files that a run saved, new ones first", async (
 		totalBytes: 12,
 		committed: 1,
 	};
+	expect(preview).toEqual(expected as never);
 	expect(await listSavedFiles(repo, snapshot)).toEqual(expected as never);
 	expect(await listSavedFiles(join(repo, "sub"), snapshot)).toEqual(
 		expected as never,
@@ -58,4 +60,13 @@ test("every file is new in a repository without a commit", async () => {
 		totalBytes: 4,
 		committed: 0,
 	});
+});
+
+test("there is nothing to show for a folder without Git", async () => {
+	const folder = mkdtempSync(join(tmpdir(), "anvil-plain-"));
+	try {
+		expect(await previewSavedFiles(folder)).toBeNull();
+	} finally {
+		rmSync(folder, { recursive: true, force: true });
+	}
 });

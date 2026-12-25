@@ -1,5 +1,6 @@
 import { execFile } from "node:child_process";
 import { promisify } from "node:util";
+import { readCode } from "./reproducibility";
 
 const execute = promisify(execFile);
 const MAX_FILES = 500;
@@ -48,6 +49,14 @@ async function readTree(cwd: string, tree: string) {
 	);
 }
 
+/** What a run of this checkout would save. Null if Anvil would save nothing. */
+export async function previewSavedFiles(
+	cwd: string,
+): Promise<SavedFiles | null> {
+	const { tree, commit } = await readCode(cwd, []);
+	return tree ? compareTrees(cwd, tree, commit) : null;
+}
+
 export async function listSavedFiles(
 	cwd: string,
 	snapshot: string,
@@ -57,9 +66,17 @@ export async function listSavedFiles(
 	)
 		.trim()
 		.split(" ");
+	return compareTrees(cwd, snapshot, parent ?? null);
+}
+
+async function compareTrees(
+	cwd: string,
+	tree: string,
+	commit: string | null,
+): Promise<SavedFiles> {
 	const [saved, committed] = await Promise.all([
-		readTree(cwd, snapshot),
-		parent ? readTree(cwd, parent) : new Map<string, { id: string }>(),
+		readTree(cwd, tree),
+		commit ? readTree(cwd, commit) : new Map<string, { id: string }>(),
 	]);
 	const files = [...saved].flatMap(([path, { id, sizeBytes }]) => {
 		const before = committed.get(path);

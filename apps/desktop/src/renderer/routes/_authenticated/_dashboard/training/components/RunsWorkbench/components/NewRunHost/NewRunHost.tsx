@@ -12,6 +12,7 @@ import {
 	FINE_TUNE_DEFAULTS,
 	type FineTuneDraft,
 } from "../../../NewRunDialog/components/FineTuneFields";
+import { FilesToSave } from "./components/FilesToSave";
 
 const DRAFT = "newRun";
 
@@ -68,6 +69,7 @@ function OpenNewRun({
 				.map(({ name }) => name)}
 			compute={compute}
 			places={places}
+			filesToSave={(projectId) => <FilesToSave projectId={projectId} />}
 			guidedAvailable={!computeUnavailable}
 			isLaunching={launch.isPending}
 			launchError={launch.error ? errorMessage(launch.error) : null}

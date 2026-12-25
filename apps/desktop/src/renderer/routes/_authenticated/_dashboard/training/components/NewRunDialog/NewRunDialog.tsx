@@ -29,7 +29,7 @@ import {
 	SelectValue,
 } from "@superset/ui/select";
 import { Textarea } from "@superset/ui/textarea";
-import { type FormEvent, useState } from "react";
+import { type FormEvent, type ReactNode, useState } from "react";
 import { LuBot, LuFolderPlus } from "react-icons/lu";
 import type { AnvilPlaces } from "../../../hooks/useAnvilPlaces";
 import { usePlaceName } from "../../../hooks/usePlaceName";
@@ -95,6 +95,8 @@ interface NewRunDialogProps {
 	onLaunch: (input: LaunchInput) => void;
 	onAskAgent: () => void;
 	onAddProject: () => void;
+	/** What Anvil copies from the project when the run starts. */
+	filesToSave?: (projectId: string) => ReactNode;
 	/** Set to keep what was typed after the dialog closes. */
 	draftKey?: string;
 }
@@ -132,6 +134,7 @@ export function NewRunDialog({
 	onLaunch,
 	onAskAgent,
 	onAddProject,
+	filesToSave,
 	draftKey,
 }: NewRunDialogProps) {
 	const { t } = useLingui();
@@ -477,6 +480,7 @@ export function NewRunDialog({
 							</Trans>
 						</p>
 					)}
+					{projectId && filesToSave?.(projectId)}
 					{launchError !== null && (
 						<FieldError className="text-xs">{launchError}</FieldError>
 					)}

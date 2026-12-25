@@ -14,7 +14,15 @@ export interface SavedFilesData {
 }
 
 /** What a run copied from the project although it is not in a commit. */
-export function SavedFiles({ files, total, totalBytes }: SavedFilesData) {
+export function SavedFiles({
+	files,
+	total,
+	totalBytes,
+	isPreview,
+}: SavedFilesData & {
+	/** The run did not start yet. */
+	isPreview?: boolean;
+}) {
 	const formatBytes = useFormatBytes();
 	const shown = files.length;
 	if (total === 0) return null;
@@ -26,11 +34,19 @@ export function SavedFiles({ files, total, totalBytes }: SavedFilesData) {
 					className="size-3.5 transition-transform group-data-[state=open]:rotate-90"
 				/>
 				<span>
-					<Plural
-						value={total}
-						one="# uncommitted file saved with this run"
-						other="# uncommitted files saved with this run"
-					/>
+					{isPreview ? (
+						<Plural
+							value={total}
+							one="Anvil will save # uncommitted file with this run"
+							other="Anvil will save # uncommitted files with this run"
+						/>
+					) : (
+						<Plural
+							value={total}
+							one="# uncommitted file saved with this run"
+							other="# uncommitted files saved with this run"
+						/>
+					)}
 					{` · ${formatBytes(totalBytes)}`}
 				</span>
 			</CollapsibleTrigger>

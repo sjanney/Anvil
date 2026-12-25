@@ -4152,6 +4152,12 @@
 					"required": false
 				},
 				{
+					"name": "project",
+					"aliases": [],
+					"type": "string",
+					"required": false
+				},
+				{
 					"name": "ssh",
 					"aliases": [],
 					"type": "string",
@@ -4161,7 +4167,7 @@
 			"args": [
 				{
 					"name": "id",
-					"required": true
+					"required": false
 				}
 			]
 		},

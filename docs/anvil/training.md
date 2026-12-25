@@ -243,6 +243,7 @@ files, as a commit under `refs/anvil/runs/<run id>` in the local repository. It
 does not change your branch, index, or files. A normal `git push` does not send
 these refs. Ignored files and `.env` files that Git does not track stay out.
 The **Code** tab of a run and `anvil run uncommitted <id>` list the uncommitted files it saved.
+The **New run** form and `anvil run uncommitted` show them before the run starts.
 Anvil saves no snapshot if the changed files are more than 100 MB. When the run
 starts, Anvil also records a fingerprint of each path in `data`, and the Python
 packages for `python`, `torchrun`, `accelerate`, `uv` and shell scripts. For a

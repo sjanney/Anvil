@@ -14,10 +14,13 @@ import { DiffStatText } from "renderer/routes/_authenticated/_dashboard/componen
 import { buildContentKey } from "renderer/routes/_authenticated/_dashboard/utils/buildContentKey";
 import { useDiffCardCodeViewTheme } from "renderer/routes/_authenticated/_dashboard/workspace/$workspaceId/hooks/usePaneRegistry/components/DiffPane/hooks/useDiffCodeViewTheme";
 import { DiffFileHeaderName } from "renderer/screens/main/components/DiffFileHeaderName";
+import {
+	SavedFiles,
+	type SavedFilesData,
+} from "../../../../../components/SavedFiles";
 import { useElementWidth } from "../../../../../hooks/useElementWidth";
 import type { RunRecord, TrainingRunRow } from "../../../../../types";
 import { type Setup, setupChanges } from "../../utils/setupChanges";
-import { SavedFiles, type SavedFilesData } from "./components/SavedFiles";
 import { SetupChanges } from "./components/SetupChanges";
 
 /** Below this width, two columns of code are too narrow to read. */
