@@ -21,14 +21,14 @@ Do this before you compare numbers. `runs_compare` gives `sameCode` and `sameDat
 
 ## Decide if the difference is real
 
-One run for each setup proves nothing, because the seed alone changes the result. Use `run_again` with a new seed until each side has at least two runs, or three for a small difference. Report the mean and the range.
+One run for each setup proves nothing, because the seed alone changes the result. Use `run_again` with a new seed until each side has three runs. Two can prove only a very large difference. Report the mean and the range.
 
 - If the ranges overlap, say that the difference is unproven.
 - For accuracy on `n` examples, the 95% margin is about `1 / sqrt(n)`. With 100 examples that is 10 points, so a 3-point gain means nothing.
 - If you tried many setups, the best one is partly luck. Confirm it with a new seed.
 - Choose settings with the validation set. Use a separate test set one time, at the end.
 
-If the runs belong to an experiment, `experiment_get` groups the seeds and gives a verdict.
+If the runs belong to an experiment, `experiment_get` groups the seeds and gives a verdict, the likely range of the difference, and the seeds that are still needed.
 
 ## Look at the outputs
 
@@ -38,7 +38,7 @@ For a language model, also test empty input, very long input, and a request outs
 
 ## Tools in Anvil
 
-- `model_ask` sends one prompt to a model or a checkpoint. `run_evaluate` scores up to 1,000 examples, and `run_answers` with `wrongOnly` shows the mistakes. Score the base model and the checkpoint on the same examples.
+- `model_ask` sends one prompt to a model or a checkpoint. `run_evaluate` scores up to 1,000 examples, and `run_answers` with `wrongOnly` shows the mistakes. `answers_compare` shows what one model got right and the other did not. Score the base model and the checkpoint on the same examples.
 - **Playground** compares one or two models on the same prompt. Use it to find problems, not to prove quality.
 - **Evals** scores up to 1,000 examples. An answer counts if it is exactly the expected answer, or if it contains it. It can score the base model in the same step, and the page of the run shows each answer. Use it for short, clear answers, such as labels.
 - For other scores, write a script and launch it as a run. Write its scores to `metrics.json` and its outputs to `$ANVIL_RUN_DIR`.

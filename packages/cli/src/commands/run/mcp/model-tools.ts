@@ -1,5 +1,6 @@
 import { randomUUID } from "node:crypto";
 import { readFile } from "node:fs/promises";
+import { compareAnswers } from "@anvil/core";
 import type { McpServer } from "@modelcontextprotocol/sdk/server/mcp.js";
 import { CLIError } from "@superset/cli-framework";
 import { z } from "zod";
@@ -139,6 +140,45 @@ export function registerModelTools(
 		},
 	);
 	server.registerTool(
+		"answers_compare",
+		{
+			description:
+				"Compare the answers of two evaluation runs on the same examples: which examples only the first or only the second model got right, and how many both got right or wrong. Use it to see what training fixed and what it broke.",
+			inputSchema: {
+				first: z.uuid().describe("Run ID, for example of the base model"),
+				second: z.uuid().describe("Run ID, for example of the checkpoint"),
+				limit: z
+					.number()
+					.int()
+					.min(1)
+					.max(200)
+					.default(20)
+					.describe("The most examples to list for each model"),
+			},
+			annotations: reads,
+		},
+		async ({ first, second, limit }) => {
+			const [before = [], after = []] = await Promise.all(
+				[first, second].map((id) => host().anvilRuns.answers.query({ id })),
+			);
+			if (before.length === 0 || after.length === 0)
+				throw new Error(
+					`${before.length === 0 ? first : second} has no answers. Both runs must be finished evaluations.`,
+				);
+			const { onlyFirst, onlySecond, ...counts } = compareAnswers(
+				before,
+				after,
+			);
+			return structured({
+				...counts,
+				onlyFirstRight: onlyFirst.length,
+				onlySecondRight: onlySecond.length,
+				onlyFirst: onlyFirst.slice(0, limit),
+				onlySecond: onlySecond.slice(0, limit),
+			});
+		},
+	);
+	server.registerTool(
 		"model_ask",
 		{
 			description:
@@ -173,6 +213,31 @@ export function registerModelTools(
 			}),
 	);
 	server.registerTool(
+		"dataset_check",
+		{
+			description:
+				"Check a dataset before you train on it. It reads the rows with the code of run_fine_tune, and reports how many rows can train, copies, broken or empty rows, long rows, email addresses, API keys, card numbers and labels. It gives row numbers, not the private text. Of a Hugging Face dataset it reads the first 10,000 rows.",
+			inputSchema: {
+				dataset: z
+					.string()
+					.describe(
+						"A JSONL, JSON, CSV or Parquet file, relative to the project, or a Hugging Face dataset ID",
+					),
+				project: shared.project,
+			},
+			annotations: { ...reads, openWorldHint: true },
+		},
+		async ({ dataset, project }) => {
+			const client = host();
+			return structured({
+				check: await client.anvilRuns.datasetCheck.query({
+					...(await resolveRunTarget(client, project)),
+					dataset,
+				}),
+			});
+		},
+	);
+	server.registerTool(
 		"runs_compare",
 		{
 			description:
@@ -192,6 +257,17 @@ export function registerModelTools(
 		},
 	);
 	server.registerTool(
+		"run_branch",
+		{
+			description:
+				"Make a local Git branch with the code of a run, such as the winner of an experiment. It does not change the checkout and pushes nothing. `leftOut` lists new files that are not code.",
+			inputSchema: { id: z.uuid().describe("Run ID") },
+			annotations: { ...reads, readOnlyHint: false },
+		},
+		async ({ id }) =>
+			structured({ ...(await host().anvilRuns.createBranch.mutate({ id })) }),
+	);
+	server.registerTool(
 		"run_code_diff",
 		{
 			description: "Show how the code changed from one run to another.",
@@ -209,6 +285,26 @@ export function registerModelTools(
 				truncated: patch === null || patch.length > MAX_PATCH,
 			});
 		},
+	);
+	server.registerTool(
+		"run_uncommitted",
+		{
+			description:
+				"List the uncommitted files that a run saved with its code. Without id, list what a run would save now: use it before you start a run, to check that no private file or data is saved. `saved` is null if Anvil would save no code.",
+			inputSchema: {
+				id: z.uuid().optional().describe("Run ID"),
+				project: shared.project,
+			},
+			annotations: reads,
+		},
+		async ({ id, project }) =>
+			structured({
+				saved: id
+					? await host().anvilRuns.savedFiles.query({ id })
+					: await host().anvilRuns.filesToSave.query(
+							await resolveRunTarget(host(), project),
+						),
+			}),
 	);
 	server.registerTool(
 		"projects_list",

@@ -138,7 +138,17 @@ export interface RunProvenance {
 	/** The run used a copy of a saved snapshot, not the live checkout. */
 	exact?: boolean;
 	environment?: RunEnvironment | null;
+	/** This computer. Missing for older runs, and for runs on another machine. */
+	machine?: RunMachine;
 	data?: DataFingerprint[];
+}
+
+export interface RunMachine {
+	system: string;
+	processor: string | null;
+	cores: number;
+	memoryGiB: number;
+	gpuDriver: string | null;
 }
 
 export interface RunEnvironment {
@@ -172,6 +182,8 @@ export const trainingLimitsSchema = z.strictObject({
 	stallMinutes: z.number().int().min(1).max(43_200),
 	/** When a run ends, keep its best checkpoint and this many of the last. 0 keeps all. */
 	keepLastCheckpoints: z.number().int().min(0).max(1000),
+	/** Keep a Mac from going to sleep by itself during a run. */
+	keepAwake: z.boolean(),
 });
 
 export type TrainingLimits = z.output<typeof trainingLimitsSchema>;
@@ -182,6 +194,7 @@ export const DEFAULT_TRAINING_LIMITS: TrainingLimits = {
 	minFreeDiskGiB: 10,
 	stallMinutes: 30,
 	keepLastCheckpoints: 0,
+	keepAwake: true,
 };
 
 /** For built-in runs that save a few kilobytes. */

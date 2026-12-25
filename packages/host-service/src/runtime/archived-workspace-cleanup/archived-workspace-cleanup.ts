@@ -14,6 +14,7 @@ import {
 	DEFAULT_ARCHIVED_WORKSPACE_RETENTION_HOURS,
 	userArchived,
 } from "../../workspaces/archive-state";
+import { findWorkspaceRuns } from "../anvil-runs/workspace-runs";
 import { ARCHIVE_STOP_GRACE_MS } from "../archived-workspace-stop/archived-workspace-stop";
 import {
 	archivedChangesMessage,
@@ -207,6 +208,8 @@ export async function runArchivedWorkspaceCleanup(
 			now,
 			configured,
 		)) {
+			// ANVIL: a run in an archived workspace keeps its files until it ends.
+			if (findWorkspaceRuns(ctx.db, [id]).length > 0) continue;
 			if (!(await prepare(ctx, id))) continue;
 			try {
 				await destroy(ctx, {

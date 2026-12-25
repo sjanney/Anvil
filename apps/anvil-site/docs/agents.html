@@ -76,12 +76,36 @@ run</strong>.</p>
 <p>Ask for a fine-tune and the agent starts the built-in LoRA recipe with
 <code>run_fine_tune</code>. It needs no script.</p>
 <p>Anvil messages the agent when its run ends, also if you cancel the run, decline
-the proposal, or quit Anvil during the run. A message waits up to 7 days for the
+or change the proposal, or quit Anvil during the run. A message waits up to 7 days for the
 agent to finish its turn or for you to open its chat again.</p>
-<p>For another agent, add a local stdio MCP server with the command <code>anvil</code> and the
-arguments <code>&#91;&quot;run&quot;, &quot;mcp&quot;]</code>. <code>run_launch</code> starts a run and <code>run_propose</code> asks for
-approval first. Other tools cancel and read runs, search models and datasets, and
-report compute status. They reach only the host on the same machine.</p>
+<p>Claude and Codex get Anvil's tools when they start in Anvil, in chats and in
+terminals. There is nothing to set up. For another agent, add a local stdio MCP
+server with the command <code>anvil</code> and the arguments <code>&#91;&quot;run&quot;, &quot;mcp&quot;]</code>. The tools reach
+only the host on the same machine.</p>
+<div class="table-scroll"><table>
+<thead>
+<tr><th>Tools</th><th>Do</th></tr>
+</thead>
+<tbody>
+<tr><td><code>run_launch</code>, <code>run_fine_tune</code>, <code>run_propose</code>, <code>run_again</code>, <code>run_resume</code>, <code>run_cancel</code></td><td>Start, repeat and stop runs</td></tr>
+<tr><td><code>run_list</code>, <code>run_get</code>, <code>run_logs</code>, <code>checkpoints_list</code>, <code>run_note</code></td><td>Read runs and save notes</td></tr>
+<tr><td><code>run_evaluate</code>, <code>run_answers</code>, <code>model_ask</code>, <code>runs_compare</code>, <code>run_code_diff</code></td><td>Judge models and runs</td></tr>
+<tr><td><code>models_search</code>, <code>datasets_search</code>, <code>dataset_preview</code>, <code>projects_list</code>, <code>places_list</code>, <code>compute_status</code></td><td>Find models, data and machines</td></tr>
+<tr><td><code>experiment_*</code>, <code>team_*</code>, <code>task_*</code></td><td>Experiments and agent teams</td></tr>
+</tbody>
+</table></div>
+<p>Answers are short by default. <code>run_get</code> with <code>full</code> gives everything.</p>
+<ul>
+<li><strong>Messages.</strong> The answer to a start says if Anvil will message the agent
+(<code>willNotify</code>), and why not. <code>anvil run wait &lt;id&gt;</code> waits for a run in a script.</li>
+<li><strong>Retries.</strong> A start with the same <code>requestId</code> starts one run, so an agent can
+safely repeat a call that failed.</li>
+<li><strong>Experiments.</strong> A run that an agent starts joins the active experiment of its
+workspace, and uses its budget. The experiment <code>none</code> leaves a run out of it.</li>
+<li><strong>Data.</strong> Anvil refuses a run on this machine if a file in <code>data</code> does not exist.
+If Git ignores the file and it is only in the main project folder, the error gives
+its full path.</li>
+</ul>
 </div>
 <p class="docs-source"><a class="link" href="https://github.com/sjanney/Anvil/blob/main/docs/anvil/training.md">View the source on GitHub</a></p>
 <nav class="docs-pager" aria-label="Next and previous page">

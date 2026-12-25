@@ -7,6 +7,8 @@ const MIN_CHECKS = 4;
 /** Smaller changes than this share of the best value are noise. */
 const NOISE = 0.01;
 
+export const isTrainingLoss = (key: string) => TRAINING.test(key);
+
 const keyOf = (samples: readonly RunMetricSample[], pattern: RegExp) =>
 	samples
 		.flatMap(({ values }) => Object.keys(values))

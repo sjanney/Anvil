@@ -35,6 +35,7 @@ export function DashboardSidebarDeleteDialog({
 		setDeleteBranch,
 		hasChanges,
 		hasUnpushedCommits,
+		activeRuns,
 		sharesProjectCheckout,
 		canConfirm,
 		blockingReason,
@@ -63,11 +64,14 @@ export function DashboardSidebarDeleteDialog({
 	}
 
 	const hasWarnings = hasChanges || hasUnpushedCommits;
-	const confirmLabel = hasWarnings
-		? t({
-				message: "Delete anyway",
-			})
-		: t({ message: "Delete" });
+	const confirmLabel =
+		activeRuns.length > 0
+			? t({ message: "Stop training and delete" })
+			: hasWarnings
+				? t({
+						message: "Delete anyway",
+					})
+				: t({ message: "Delete" });
 
 	return (
 		<DestroyConfirmPane
@@ -80,6 +84,7 @@ export function DashboardSidebarDeleteDialog({
 			onDeleteBranchChange={setDeleteBranch}
 			hasChanges={hasChanges}
 			hasUnpushedCommits={hasUnpushedCommits}
+			activeRuns={activeRuns}
 			canConfirm={canConfirm}
 			blockingReason={blockingReason}
 			isHostOffline={isHostOffline}

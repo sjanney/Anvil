@@ -27,6 +27,7 @@ import { HOST_CHAT_RESUME_MARKER_FILE } from "@superset/shared/host-version";
 import type { Hono, MiddlewareHandler } from "hono";
 import { trackChatAgentLaunched } from "../agent-launch-analytics";
 import type { HostDb } from "../db";
+import { createExperimentContinuer } from "../runtime/anvil-runs/restarted-experiment";
 import { reportAttachmentResolveFailure } from "../sentry";
 import { storedChatConfig } from "../trpc/router/agents/agents";
 import { importCloudAttachments } from "../trpc/router/attachments/attachments";
@@ -50,6 +51,8 @@ import {
 } from "./resumeAfterUpdate";
 
 const RECORD_DEBOUNCE_MS = 300;
+/** ANVIL: a long turn has no event that records it, and a crash must know its age. */
+const RECORD_LIVE_MS = 5 * 60_000;
 
 const CLOSED_CHATS_FILE = "chat-closed-mid-turn.json";
 
@@ -176,7 +179,7 @@ export function createChatV3Mount(options: {
 		const chats = new Map<string, ClosedChat>();
 		for (const chat of closedChats.pending()) chats.set(chat.sessionId, chat);
 		for (const chat of built ? closedChatsOf(built) : [])
-			chats.set(chat.sessionId, chat);
+			chats.set(chat.sessionId, { ...chat, cutAt: Date.now() });
 		try {
 			writeClosedChats(closedChatsPath, [...chats.values()]);
 		} catch (error) {
@@ -189,6 +192,10 @@ export function createChatV3Mount(options: {
 		recordTimer = setTimeout(recordClosed, RECORD_DEBOUNCE_MS);
 		recordTimer.unref?.();
 	};
+	const recordLive = setInterval(() => {
+		if (built?.live.unfinished().length) recordClosed();
+	}, RECORD_LIVE_MS);
+	recordLive.unref?.();
 	const observer: LiveSessionObserver = {
 		started: (session) => {
 			options.agents?.started(session);
@@ -229,6 +236,16 @@ export function createChatV3Mount(options: {
 		return built;
 	};
 
+	// ANVIL: a chat at work on an experiment goes on without the prompt.
+	const continueExperiment = createExperimentContinuer({
+		db: options.db,
+		statePath: join(dirname(options.dbPath), "anvil-continued.json"),
+	});
+	const keepsAccount = (sessionId: string) => {
+		const row = runtime().sessions.get(sessionId);
+		return !row?.agentConfigId || storedChatConfig(options.db, row).keeps;
+	};
+
 	const closedChats = createClosedMidTurn({
 		runtime,
 		resolveCwd: createResolveCwd(options.db),
@@ -250,17 +267,15 @@ export function createChatV3Mount(options: {
 				markerPath,
 				runtime,
 				resolveCwd: createResolveCwd(options.db),
-				keepsAccount: (sessionId) => {
-					const row = runtime().sessions.get(sessionId);
-					return !row?.agentConfigId || storedChatConfig(options.db, row).keeps;
-				},
+				keepsAccount,
 			});
 			if (update.resumed > 0) {
 				console.log(
 					`[chat-v3] resumed ${update.resumed} chat(s) after the update`,
 				);
 			}
-			const waiting = [...restoreClosedChats(closedChatsPath), ...update.offer];
+			const restored = restoreClosedChats(closedChatsPath);
+			const waiting = [...restored, ...update.offer];
 			for (const chat of waiting) {
 				closedChats.add(chat);
 				options.agents?.closedMidTurn(chat);
@@ -271,6 +286,14 @@ export function createChatV3Mount(options: {
 				);
 			}
 			recordClosed();
+			for (const chat of restored) {
+				if (!keepsAccount(chat.sessionId)) continue;
+				const text = continueExperiment(chat);
+				if (!text) continue;
+				closedChats.continueNow(chat.sessionId, text).catch((error) => {
+					console.warn("[chat-v3] could not continue an experiment", error);
+				});
+			}
 		},
 		closedMidTurn: () => closedChats.list(),
 		resumeClosedMidTurn: () => closedChats.resume(),
@@ -294,6 +317,7 @@ export function createChatV3Mount(options: {
 			});
 		},
 		dispose: async () => {
+			clearInterval(recordLive);
 			if (recordTimer) clearTimeout(recordTimer);
 			recordTimer = null;
 			const current = built;

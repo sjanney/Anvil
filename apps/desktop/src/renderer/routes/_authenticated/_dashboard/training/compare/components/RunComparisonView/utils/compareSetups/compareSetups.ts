@@ -1,3 +1,4 @@
+import { compareSeeds } from "@anvil/core";
 import type { RunRecord } from "../../../../../types";
 import { metricDirection } from "../../../../../utils/bestRunByMetric";
 import { isCloseResult } from "../../../../../utils/isCloseResult";
@@ -34,6 +35,7 @@ export function compareSetups(
 	if (!direction) return null;
 	const sign = direction === "lower" ? 1 : -1;
 	const groups = new Map<string, { name: string; values: number[] }>();
+	const seeds = new Map<string, Map<number, number>>();
 	for (const run of runs) {
 		const value = run.artifacts.metrics?.[metric];
 		if (value === undefined || !Number.isFinite(value)) continue;
@@ -41,9 +43,11 @@ export function compareSetups(
 		const group = groups.get(key) ?? { name: run.spec.name, values: [] };
 		group.values.push(value);
 		groups.set(key, group);
+		if (run.spec.seed !== undefined)
+			seeds.set(key, (seeds.get(key) ?? new Map()).set(run.spec.seed, value));
 	}
-	const setups = [...groups.values()]
-		.map(({ name, values }) => {
+	const setups = [...groups]
+		.map(([key, { name, values }]) => {
 			const sorted = values.toSorted((a, b) => sign * (a - b));
 			return {
 				name,
@@ -51,15 +55,25 @@ export function compareSetups(
 				mean: values.reduce((sum, value) => sum + value, 0) / values.length,
 				best: sorted[0] as number,
 				worst: sorted.at(-1) as number,
+				seedValues: [...(seeds.get(key)?.values() ?? [])],
 			};
 		})
 		.sort((a, b) => sign * (a.mean - b.mean));
 	const [first, second] = setups;
 	if (!first) return null;
 	if (!second) return { setups, verdict: "single" };
+	const { verdict, reason } = compareSeeds(
+		first.seedValues,
+		second.seedValues,
+		{
+			direction: direction === "lower" ? "min" : "max",
+			// Any of the setups could have come out first by luck.
+			tries: setups.length,
+		},
+	);
+	if (verdict === "better") return { setups, verdict };
 	const overlaps = sign * (first.worst - second.best) >= 0;
-	if (overlaps || isCloseResult(first.mean, second.mean))
-		return { setups, verdict: "close" };
-	const isRepeated = first.runs > 1 && second.runs > 1;
-	return { setups, verdict: isRepeated ? "better" : "repeat" };
+	const isUnclear =
+		reason !== "seeds" || overlaps || isCloseResult(first.mean, second.mean);
+	return { setups, verdict: isUnclear ? "close" : "repeat" };
 }

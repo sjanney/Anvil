@@ -110,6 +110,7 @@ const {
 	PI_EXTENSION_MARKER,
 	removeClaudeManagedHooks,
 } = await import("./agent-wrappers");
+const { getPerTerminalHookCommand } = await import("./anvil-hook-command");
 const { getManagedArtifactGuardHookCommand, getManagedNotifyHookCommand } =
 	await import("./agent-wrappers-common");
 
@@ -1418,7 +1419,9 @@ exit 0
 
 		expect(
 			beforeSubmitPrompt.some(
-				(entry) => entry.command === `${currentHookPath} Start`,
+				(entry) =>
+					entry.command ===
+					getPerTerminalHookCommand("cursor-hook.sh", { arg: "Start" }),
 			),
 		).toBe(true);
 		expect(
@@ -1437,19 +1440,28 @@ exit 0
 		expect(Array.isArray(parsed.hooks.stop)).toBe(true);
 		expect(
 			parsed.hooks.sessionStart.some(
-				(entry) => entry.command === `${currentHookPath} SessionStart`,
+				(entry) =>
+					entry.command ===
+					getPerTerminalHookCommand("cursor-hook.sh", { arg: "SessionStart" }),
 			),
 		).toBe(true);
 		expect(
 			parsed.hooks.sessionEnd.some(
-				(entry) => entry.command === `${currentHookPath} SessionEnd`,
+				(entry) =>
+					entry.command ===
+					getPerTerminalHookCommand("cursor-hook.sh", { arg: "SessionEnd" }),
 			),
 		).toBe(true);
 		expect(Array.isArray(parsed.hooks.beforeShellExecution)).toBe(true);
 		expect(Array.isArray(parsed.hooks.beforeMCPExecution)).toBe(true);
 		for (const event of ["postToolUse", "postToolUseFailure"]) {
 			expect(parsed.hooks[event]).toEqual([
-				{ command: `${currentHookPath} Start`, matcher: "^(Shell|MCP:.+)$" },
+				{
+					command: getPerTerminalHookCommand("cursor-hook.sh", {
+						arg: "Start",
+					}),
+					matcher: "^(Shell|MCP:.+)$",
+				},
 			]);
 			const matcher = new RegExp(
 				requireContent(parsed.hooks[event][0]?.matcher ?? null),
@@ -1464,25 +1476,29 @@ exit 0
 		expect(JSON.parse(content2)).toEqual(JSON.parse(content));
 	});
 
-	it("Anvil and Paradev leave each other's Cursor hooks in place", () => {
+	it("Anvil keeps Paradev's Cursor hooks and replaces its own old ones", () => {
 		const cursorHooksPath = path.join(TEST_HOME_DIR, ".cursor", "hooks.json");
 		const paradev = "/Users/u/.paradev/hooks/cursor-hook.sh";
 		const oldAnvil = "/tmp/worktree/data/desktop/hooks/cursor-hook.sh";
 		const anvil = "/Users/u/.anvil/local/desktop/hooks/cursor-hook.sh";
 		mkdirSync(path.dirname(cursorHooksPath), { recursive: true });
-		const save = (hookPath: string) =>
-			writeFileSync(
-				cursorHooksPath,
-				requireContent(getCursorHooksJsonContent(hookPath)),
-			);
-		writeFileSync(cursorHooksPath, "{}");
-		for (const hookPath of [oldAnvil, paradev, anvil, paradev]) save(hookPath);
-		const { hooks } = JSON.parse(readFileSync(cursorHooksPath, "utf-8")) as {
-			hooks: Record<string, Array<{ command: string }>>;
-		};
-		expect(hooks.stop.map(({ command }) => command).sort()).toEqual([
-			`${anvil} Stop`,
+		writeFileSync(
+			cursorHooksPath,
+			JSON.stringify({
+				hooks: {
+					stop: [
+						{ command: `${oldAnvil} Stop` },
+						{ command: `${paradev} Stop` },
+					],
+				},
+			}),
+		);
+		const { hooks } = JSON.parse(
+			requireContent(getCursorHooksJsonContent(anvil)),
+		) as { hooks: Record<string, Array<{ command: string }>> };
+		expect(hooks.stop.map(({ command }) => command)).toEqual([
 			`${paradev} Stop`,
+			getPerTerminalHookCommand("cursor-hook.sh", { arg: "Stop" }),
 		]);
 	});
 
@@ -1566,7 +1582,8 @@ exit 0
 				hooks.some(
 					(def) =>
 						def.hooks?.length === 1 &&
-						def.hooks[0]?.command === currentHookPath,
+						def.hooks[0]?.command ===
+							getPerTerminalHookCommand("gemini-hook.sh", { reply: "{}" }),
 				),
 			).toBe(true);
 			expect(
@@ -1592,7 +1609,8 @@ exit 0
 				hooks.some(
 					(def) =>
 						def.hooks?.length === 1 &&
-						def.hooks[0]?.command === currentHookPath,
+						def.hooks[0]?.command ===
+							getPerTerminalHookCommand("gemini-hook.sh", { reply: "{}" }),
 				),
 			).toBe(true);
 			expect(

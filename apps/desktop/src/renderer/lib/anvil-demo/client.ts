@@ -124,6 +124,9 @@ function respond(path: string, input: Record<string, unknown>) {
 			};
 		case "project.list":
 			return [...DEMO_PROJECTS].map(([id, name]) => ({ id, name }));
+		case "anvilRuns.filesToSave":
+		case "anvilRuns.savedFiles":
+			return { files: [], total: 0, totalBytes: 0, committed: 0 };
 		case "anvilRuns.list":
 			return demo.runs.map(demoRunRow);
 		case "anvilRuns.get":
@@ -158,6 +161,17 @@ function respond(path: string, input: Record<string, unknown>) {
 			}));
 			return resolved;
 		}
+		case "anvilRuns.trainingSetup":
+			return { state: "idle", problem: null, detail: null, isReady: true };
+		case "anvilRuns.datasetCheck":
+			return {
+				state: "checked",
+				rows: 1200,
+				usable: 1200,
+				limited: false,
+				problems: [],
+				labels: [],
+			};
 		case "anvilRuns.compute":
 			return {
 				python: "Python 3.12.8",
@@ -317,6 +331,10 @@ function respond(path: string, input: Record<string, unknown>) {
 						projectId: run.projectId,
 					})),
 			);
+		case "anvilRuns.oldCheckpoints":
+			return { runs: 3, checkpoints: 9, bytes: 396e6 };
+		case "anvilRuns.removeOldCheckpoints":
+			return { runs: 0, checkpoints: 0, bytes: 0 };
 		case "anvilRuns.answers":
 			return DEMO_ANSWERS;
 		case "anvilRuns.codeDiff": {
@@ -328,6 +346,16 @@ function respond(path: string, input: Record<string, unknown>) {
 				baseline: before,
 			};
 		}
+		case "anvilRuns.resultFiles":
+		case "anvilRuns.exportResult":
+			return {
+				path: "",
+				files: [{ path: "README.md", bytes: 1840 }],
+				leftOut: [],
+				hasCode: false,
+			};
+		case "anvilRuns.createBranch":
+			return { branch: "anvil/demo", commit: "", leftOut: [] };
 		case "anvilRuns.remove":
 			update((state) => ({
 				...state,

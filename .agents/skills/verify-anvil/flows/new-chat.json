@@ -28,7 +28,7 @@
 	{ "press": "Enter" },
 	{ "wait": 60 },
 	{ "screenshot": "send" },
-	{ "waitFor": "button~=Sign in to Claude", "timeout": 30000 },
+	{ "waitFor": "button~=Sign in to Claude", "timeout": 120000 },
 	{ "screenshot": "chat" },
 	{ "click": "button=New chat" },
 	{ "wait": 60 },

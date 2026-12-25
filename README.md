@@ -67,7 +67,7 @@ Pick an open model and a dataset and hit start. You can watch the loss curve as 
 
 ### Know when a result is real
 
-Set a goal, a metric, and a budget of runs and minutes. Anvil groups runs that differ only by seed, and only calls a setup better if every seed agrees. If a win could be luck, it tells you. [Docs →](docs/anvil/training.md#experiments)
+Set a goal, a metric, and a budget of runs and minutes. Anvil groups runs that differ only by seed, and only calls a setup better if the gap is larger than the seeds can explain. If a win could be luck, it tells you, and says how many more seeds to run. [Docs →](docs/anvil/training.md#experiments)
 
 <a href="docs/anvil/training.md#experiments"><img src="docs/anvil/assets/readme/experiment.png" alt="An experiment with three adapter sizes and two seeds each. Anvil says that rank 16 is better than the baseline with every seed, and shows the curves, each seed and the budget that is left." width="100%" /></a>
 
@@ -263,7 +263,11 @@ It doesn't send your training data, and there are no analytics or crash reports 
 - **Hugging Face**, when you search for or download a model or dataset.
 - **models.dev**, to download a public list of AI models and their limits.
 - **Your coding agent** sends what it reads to its own provider.
-- **GitHub**, to look for and download new versions of Anvil when you use the installed app, and for the pull requests of your projects if you use the `gh` command.
+- **The provider of each agent that you are signed in to**, such as Anthropic or OpenAI, every few minutes to show how much of your plan is left. Anvil uses the agent's own login for this.
+- **ChatGPT**, when you dictate a message and Codex is signed in to ChatGPT. It gets the recording. Without that sign-in, your Mac turns the speech into text itself, and the recording stays on it.
+- **GitHub**, to look for and download new versions of Anvil when you use the installed app, for the pull requests of your projects if you use the `gh` command, and for the picture of a project's owner.
+- **The Git server of your project**, to see if its main branch has changed. This only downloads.
+- **The website behind a link in a chat**, when you point at the link, to show a preview.
 - **Your SSH machines, Runpod and Baseten**, only if you add them. A run there gets a copy of the code and data that it needs.
 
 Improvements are tracked in [issue #13](https://github.com/sjanney/Anvil/issues/13).

@@ -34,7 +34,7 @@ type Story = StoryObj<typeof meta>;
 export const Active: Story = {
 	play: async ({ canvas, args }) => {
 		await expect(
-			canvas.getByText(/is better than the baseline with every seed/),
+			canvas.getByText(/is better than the baseline: /),
 		).toBeVisible();
 		await userEvent.click(
 			canvas.getByRole("button", { name: "Stop experiment" }),
@@ -66,6 +66,48 @@ export const NeedsMoreSeeds: Story = {
 			canvas.getByRole("button", { name: "Run more seeds" }),
 		);
 		await expect(args.onRepeatSeeds).toHaveBeenCalledOnce();
+	},
+};
+
+export const TooCloseToCall: Story = {
+	args: {
+		experiment: {
+			...EXPERIMENT,
+			results: {
+				...EXPERIMENT.results,
+				verdict: "unproven",
+				reason: "close",
+				seedsNeeded: 4,
+			},
+		},
+	},
+	play: async ({ canvas }) => {
+		await expect(
+			canvas.getByText(/needs to settle this: about 4/),
+		).toBeVisible();
+		await expect(
+			canvas.getByRole("button", { name: "Run more seeds" }),
+		).toBeVisible();
+	},
+};
+
+export const WrongMetricName: Story = {
+	args: {
+		experiment: {
+			...EXPERIMENT,
+			metric: "val_loss",
+			results: {
+				best: null,
+				baseline: null,
+				verdict: null,
+				targetMet: false,
+				candidates: [],
+				otherMetrics: ["train_loss", "validation_loss"],
+			},
+		},
+	},
+	play: async ({ canvas }) => {
+		await expect(canvas.getByText(/has the metric val_loss/)).toBeVisible();
 	},
 };
 

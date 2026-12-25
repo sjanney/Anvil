@@ -86,6 +86,15 @@ describe("theme state", () => {
 			"catppuccin-latte",
 			"solarized-light",
 			"vellum",
+			"anvil-catppuccin-mocha",
+			"anvil-dracula",
+			"anvil-github-dark-colorblind",
+			"anvil-gruvbox-dark",
+			"anvil-nord",
+			"anvil-one-dark-pro",
+			"anvil-rose-pine",
+			"anvil-solarized-dark",
+			"anvil-tokyo-night",
 			"dracula",
 		]);
 	});

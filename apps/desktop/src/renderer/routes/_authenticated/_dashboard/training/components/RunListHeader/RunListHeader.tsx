@@ -22,20 +22,29 @@ import {
 import { PageHeader } from "../../../components/PageHeader";
 import type { TrainingRunsFilter } from "../../types";
 import type { RunFilter } from "../../utils/filterRuns";
+import type { RunSort } from "../../utils/sortRuns";
+import { RunSortMenu } from "./components/RunSortMenu";
 
 const ALL = "all";
 
 export function RunListHeader({
 	filter,
+	sort,
+	metrics,
 	projects,
 	onFilter,
+	onSort,
 	onNewRun,
 	onNewExperiment,
 	onAskAgent,
 }: {
 	filter: RunFilter;
+	sort: RunSort;
+	/** The metrics that the runs can be sorted by. */
+	metrics: readonly string[];
 	projects: { id: string; name: string }[];
 	onFilter: (filter: RunFilter) => void;
+	onSort: (sort: RunSort) => void;
 	onNewRun: () => void;
 	onNewExperiment: () => void;
 	onAskAgent: () => void;
@@ -60,6 +69,7 @@ export function RunListHeader({
 				aria-label={t`Search runs`}
 				className="no-drag h-8 min-w-0 flex-1 bg-transparent px-1.5 text-[13px] outline-none placeholder:text-muted-foreground"
 			/>
+			<RunSortMenu sort={sort} metrics={metrics} onSort={onSort} />
 			<DropdownMenu>
 				<DropdownMenuTrigger asChild>
 					<Button

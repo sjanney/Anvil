@@ -47,6 +47,27 @@ export const NeedsApproval: Story = {
 
 export const Downloaded: Story = { args: { status: "downloaded" } };
 
+export const Queued: Story = {
+	args: { status: "queued" },
+	play: async ({ canvas }) => {
+		await expect(
+			canvas.getByRole("button", { name: "Waiting" }),
+		).toBeDisabled();
+	},
+};
+
+export const NoConnection: Story = {
+	args: { status: "offline" },
+	play: async ({ canvas }) => {
+		await expect(
+			canvas.getByText(/Could not reach Hugging Face/),
+		).toBeVisible();
+		await expect(
+			canvas.getByRole("button", { name: "Download" }),
+		).toBeEnabled();
+	},
+};
+
 export const UnknownSize: Story = {
 	args: { entry: { ...entry, parameters: null, license: "other" } },
 };

@@ -155,6 +155,7 @@ Your agent can also:
 - `10x`: Audit your Paradev usage and set up the features you're missing
 - `anvil-evaluate-model`: Compare runs and judge if a result is real
 - `anvil-run-experiments`: Improve a model toward a goal within a budget
+- `anvil-teach-training`: Learn how models are trained with short, real runs
 - `anvil-train-model`: Launch, monitor, repeat, and fix training runs
 - `automate`: Turn a recurring chore into a scheduled Paradev automation
 - `browser`: Open, screenshot, read, and drive web pages in a workspace browser pane

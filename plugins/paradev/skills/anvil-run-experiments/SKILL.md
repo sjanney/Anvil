@@ -22,9 +22,11 @@ Take these from the request when you can. Ask one short question if the metric o
 
 ## 2. Measure the baseline
 
-Launch the current setup two times with two seeds, before you change anything. Then call `experiment_baseline` with one of these runs, before you see other results. Without it, the first setup that finishes becomes the baseline. A run that you start joins the active experiment of your workspace, also without its ID. Pass `none` as the experiment for a smoke run, so that it does not use the budget. The gap between the two seeds is the noise. An idea that wins by less than the noise has not won.
+Launch the current setup with three seeds, before you change anything. Two seeds can prove only a very large gain. Then call `experiment_baseline` with one of these runs, before you see other results. Without it, the first setup that finishes becomes the baseline. A run that you start joins the active experiment of your workspace, also without its ID. Pass `none` as the experiment for a smoke run, so that it does not use the budget. The spread between the seeds is the noise. An idea that wins by less than the noise has not won.
 
-Reserve budget now: two runs for the baseline and one or two at the end to confirm the winner.
+Reserve budget now: three runs for the baseline and two at the end to confirm the winner.
+
+After the first run, check that `experiment_get` shows a result. If `otherMetrics` is set, the metric name is wrong. Finish the experiment and start one with a name from that list. After two such runs, Anvil refuses more.
 
 ## 3. Repeat
 
@@ -43,9 +45,11 @@ To launch several runs at one time, vary only the arguments. Do not edit code wh
 
 A single good run is not a win. Repeat the best setup with a new seed by using `run_again`. The `verdict` in `experiment_get` compares it with the baseline:
 
-- `better`: both sides have two or more seeds and the results do not overlap.
-- `unproven`: add a seed, or report that the gain is not proven.
+- `better`: the gap is larger than the seeds can explain. `difference` gives the likely range of the gain.
+- `unproven`: read `reason`. For `seeds` or `close`, run seeds until both setups have `seedsNeeded`. If it is null, the gap is too small to prove, so report that. `same_every_seed` usually means that the script ignores `ANVIL_SEED`.
 - `worse`: return to the best earlier setup.
+
+Each setup that you try makes a lucky win more likely, so Anvil asks for a larger gap when there are more setups.
 
 If you edit any file between the seeds, they are not repeats, because the code is different. The same is true if a file in `data` changed.
 

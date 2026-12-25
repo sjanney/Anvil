@@ -52,6 +52,26 @@ test("returns complete, deduplicated samples and real checkpoint metadata", asyn
 	}
 });
 
+test("text beside the numbers does not hide the numbers", async () => {
+	const out = await mkdtemp(join(tmpdir(), "anvil-metrics-"));
+	try {
+		await writeFile(
+			join(out, "metrics.json"),
+			'{"accuracy":0.91,"model":"smol","tags":["a"]}',
+		);
+		await writeFile(
+			join(out, "metrics.jsonl"),
+			'{"step":1,"loss":2,"phase":"warmup"}\n',
+		);
+		expect(await readRunMetrics(out)).toEqual({ accuracy: 0.91 });
+		expect((await readRunProgress(out)).samples).toEqual([
+			{ step: 1, values: { loss: 2 } },
+		]);
+	} finally {
+		await rm(out, { recursive: true, force: true });
+	}
+});
+
 test("reads the answers of an evaluation and skips a half-written line", async () => {
 	const out = await mkdtemp(join(tmpdir(), "anvil-answers-"));
 	try {

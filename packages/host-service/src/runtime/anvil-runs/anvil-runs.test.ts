@@ -21,6 +21,7 @@ import type { HostDb } from "../../db";
 import * as schema from "../../db/schema";
 import { AnvilRuns, type AnvilRunsDependencies } from "./anvil-runs";
 import { reserveGpus } from "./gpu";
+import { KeepAwake } from "./keep-awake";
 import type { AgentNotice } from "./notify-agent";
 
 const roomyDisk = { freeDiskBytes: () => null };
@@ -425,6 +426,64 @@ test("an experiment enforces its budget and decides itself if the goal is met", 
 	);
 });
 
+test("an experiment stops new runs when no run writes its metric", async () => {
+	using host = setup();
+	const runs = host.open();
+	const { id: experimentId } = runs.experiments.start("project", undefined, {
+		goal: "Lower the loss",
+		metric: "val_loss",
+		direction: "min",
+		maxRuns: 10,
+		maxMinutes: 60,
+	});
+	const train = async (name: string, metrics: string) => {
+		await runs.launch("project", undefined, spec(name), {
+			id: name,
+			experimentId,
+		});
+		writeFileSync(join(host.root, name, "metrics.json"), metrics);
+		host.children.at(-1)?.emit("close", 0);
+	};
+	await train("first", '{"validation_loss":0.9}');
+	await train("second", '{"validation_loss":0.8}');
+	await expect(train("third", "{}")).rejects.toThrow(
+		"They wrote: validation_loss.",
+	);
+	expect((await runs.experiments.get(experimentId)).results).toMatchObject({
+		best: null,
+		otherMetrics: ["validation_loss"],
+	});
+	writeFileSync(join(host.root, "second", "metrics.json"), '{"val_loss":0.8}');
+	await train("third", '{"val_loss":0.7}');
+	expect(runs.find("third")?.status).toBe("succeeded");
+});
+
+test("the computer stays awake for a run, unless the user turned that off", async () => {
+	using host = setup();
+	let held = 0;
+	const keepAwake = new KeepAwake(() => {
+		held++;
+		return () => {
+			held--;
+		};
+	});
+	const runs = host.open(undefined, { keepAwake });
+	runs.enqueue("project", spec("one"), "one");
+	expect(held).toBe(1);
+	await runs.stop();
+	expect(held).toBe(0);
+
+	const again = host.open(undefined, { keepAwake });
+	again.setLimits({ keepAwake: false });
+	again.enqueue("project", spec("two"), "two");
+	expect(held).toBe(0);
+	again.setLimits({ keepAwake: true });
+	expect(held).toBe(1);
+	again.setLimits({ keepAwake: false });
+	expect(held).toBe(0);
+	await again.stop();
+});
+
 test("the list marks the runs whose saved code can be compared", async () => {
 	const repo = mkdtempSync(join(tmpdir(), "anvil-repo-"));
 	try {
@@ -448,6 +507,84 @@ test("the list marks the runs whose saved code can be compared", async () => {
 		const diff = await runs.codeDiff(second.id, first.id);
 		expect(diff.patch).toContain("-old\n+new");
 		expect(diff.baseline?.snapshot).toBe(first.provenance?.snapshot);
+		await runs.stop();
+	} finally {
+		rmSync(repo, { recursive: true, force: true });
+	}
+});
+
+test("the branch of a run says what the run showed, and is made once", async () => {
+	const repo = mkdtempSync(join(tmpdir(), "anvil-repo-"));
+	try {
+		using host = setup(repo);
+		await Bun.$`git init -q && echo code > train.py`.cwd(repo).quiet();
+		const runs = host.open();
+		const run = await runs.launch("project", undefined, spec("Winner"));
+		if (!run) throw new Error("Could not launch the run");
+		mkdirSync(join(host.root, run.id), { recursive: true });
+		writeFileSync(join(host.root, run.id, "metrics.json"), '{"accuracy":0.9}');
+		const { branch } = await runs.createBranch(run.id);
+		const log = await Bun.$`git log -1 --format=%B ${branch}`.cwd(repo).text();
+		expect(log).toStartWith("Winner\n\nResults:\n- accuracy: 0.9\n");
+		await expect(runs.createBranch(run.id)).rejects.toThrow(
+			"already has a branch",
+		);
+		runs.enqueue("project", spec("no code"), "bare");
+		await expect(runs.createBranch("bare")).rejects.toThrow("no saved code");
+		await runs.stop();
+	} finally {
+		rmSync(repo, { recursive: true, force: true });
+	}
+});
+
+test("an exported result holds the code and the scores, and no data", async () => {
+	const repo = mkdtempSync(join(tmpdir(), "anvil-repo-"));
+	try {
+		using host = setup(repo);
+		await Bun.$`git init -q && echo code > train.py && echo row > rows.csv`
+			.cwd(repo)
+			.quiet();
+		const runs = host.open();
+		const ids: string[] = [];
+		for (const seed of [1, 2]) {
+			const run = await runs.launch("project", undefined, {
+				...spec("Winner"),
+				args: ["train.py", `--data=${repo}/rows.csv`],
+				seed,
+			});
+			if (!run) throw new Error("Could not launch the run");
+			ids.push(run.id);
+			await expect(runs.exportResult(run.id, { write: false })).rejects.toThrow(
+				"Wait for the run to end",
+			);
+			mkdirSync(join(host.root, run.id), { recursive: true });
+			writeFileSync(
+				join(host.root, run.id, "metrics.json"),
+				JSON.stringify({ accuracy: seed / 10 }),
+			);
+			await until(() => host.children.length === seed);
+			host.children.at(-1)?.emit("close", 0);
+			await until(() => runs.find(run.id)?.status === "succeeded");
+		}
+		const id = ids[1] ?? "";
+		const plan = await runs.exportResult(id, { write: false });
+		expect(existsSync(plan.path)).toBe(false);
+		expect(plan.leftOut).toEqual([{ path: "rows.csv", reason: "not-code" }]);
+
+		const { path, files } = await runs.exportResult(id, { write: true });
+		expect(files).toEqual(plan.files);
+		expect(readFileSync(join(path, "code/train.py"), "utf8")).toBe("code\n");
+		const card = readFileSync(join(path, "README.md"), "utf8");
+		expect(card).toContain("| Winner (this run) | 2 | 0.2 |");
+		expect(card).toContain("| Winner | 1 | 0.1 |");
+		expect(card).toContain("train.py --data=rows.csv");
+		expect(card).toContain(
+			"not in this folder. Ask for them, or use your own: `rows.csv`.",
+		);
+		expect(card).not.toContain("If another seed");
+		expect(
+			card + readFileSync(join(path, "result.json"), "utf8"),
+		).not.toContain(repo);
 		await runs.stop();
 	} finally {
 		rmSync(repo, { recursive: true, force: true });
@@ -494,6 +631,7 @@ test("an exact rerun uses the saved code, and a normal rerun reports the change"
 		const first = await runs.launch("project", undefined, shell);
 		if (!first) throw new Error("Could not launch the run");
 		await until(() => runs.find(first.id)?.provenance?.data !== undefined);
+		expect(runs.find(first.id)?.provenance?.machine?.cores).toBeGreaterThan(0);
 		host.children[0]?.emit("close", 0);
 		writeFileSync(join(repo, "train.py"), "new\n");
 		writeFileSync(join(repo, "data.txt"), "new\n");

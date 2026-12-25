@@ -242,7 +242,7 @@ export async function provisionClaudeProfile(
 		await provisionManagedClaudePluginAt(target, {
 			disabledSkills: resolveDisabledSkillIds(),
 		});
-		surfaces["skills/paradev"] = "synced";
+		surfaces["skills/anvil"] = "synced"; // ANVIL
 	}
 
 	const report = { configDir: target, surfaces };

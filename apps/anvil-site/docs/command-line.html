@@ -75,7 +75,9 @@ to be running.</p>
 <tr><td><code>anvil run fine-tune <span class="flag">--model</span> &lt;id&gt; <span class="flag">--dataset</span> &lt;file or id&gt;</code></td><td>Fine-tune a model with the LoRA recipe</td></tr>
 <tr><td><code>anvil run launch spec.json <span class="flag">--project</span> &lt;name&gt;</code></td><td>Start a run from a spec. Use <code>-</code> to read it from stdin</td></tr>
 <tr><td><code>anvil run propose spec.json</code></td><td>Ask for approval first</td></tr>
-<tr><td><code>anvil run list</code>, <code>get &lt;id&gt;</code>, <code>logs &lt;id&gt;</code>, <code>cancel &lt;id&gt;</code></td><td>Read and stop runs</td></tr>
+<tr><td><code>anvil run list</code>, <code>get &lt;id&gt;</code>, <code>logs &lt;id&gt;</code>, <code>cancel &lt;id&gt;</code></td><td>Read and stop runs. <code><span class="flag">--full</span></code> gives everything</td></tr>
+<tr><td><code>anvil run wait &lt;id&gt;</code></td><td>Wait until a run ends</td></tr>
+<tr><td><code>anvil run evaluate</code>, <code>anvil run ask &lt;prompt&gt;</code></td><td>Score or try a model or a checkpoint</td></tr>
 <tr><td><code>anvil run again &lt;id&gt;</code>, <code>resume &lt;id&gt;</code>, <code>compare &lt;id&gt; &lt;id&gt;</code></td><td>Repeat, continue and compare runs</td></tr>
 <tr><td><code>anvil run limits</code></td><td>Show or change the limits</td></tr>
 </tbody>

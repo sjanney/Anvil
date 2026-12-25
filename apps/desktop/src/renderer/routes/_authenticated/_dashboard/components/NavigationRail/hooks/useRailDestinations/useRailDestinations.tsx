@@ -13,6 +13,7 @@ import { PiChatsCircle, PiClockClockwise } from "react-icons/pi";
 import { TbGitPullRequest, TbNote, TbStack2 } from "react-icons/tb";
 import { VscExtensions } from "react-icons/vsc";
 import { env } from "renderer/env.renderer";
+import { isHostedOnlyDestination } from "renderer/lib/anvil-hosted-only";
 import { useUnreadChatCount } from "renderer/routes/_authenticated/_dashboard/chats/hooks/useUnreadChatCount";
 import type { useDashboardNavigation } from "renderer/routes/_authenticated/_dashboard/hooks/useDashboardNavigation";
 import { useFailedAutomations } from "renderer/routes/_authenticated/_dashboard/hooks/useFailedAutomations";
@@ -170,6 +171,7 @@ export function useRailDestinations(
 
 	return destinations
 		.filter(({ isAvailable = true }) => isAvailable)
+		.filter(({ id }) => !isHostedOnlyDestination(id)) // ANVIL
 		.sort((a, b) => railOrder.indexOf(a.id) - railOrder.indexOf(b.id))
 		.map(({ isAvailable: _isAvailable, ...destination }) => ({
 			...destination,
