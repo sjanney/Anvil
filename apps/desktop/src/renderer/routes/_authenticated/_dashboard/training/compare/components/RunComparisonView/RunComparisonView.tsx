@@ -307,7 +307,7 @@ export function RunComparisonView({
 															className={cn(
 																"px-3 py-2 align-top tabular-nums",
 																isBest &&
-																	"font-medium text-emerald-700 dark:text-emerald-400",
+																	"font-medium text-[var(--anvil-good)]",
 															)}
 														>
 															<span className="inline-flex items-center gap-1">

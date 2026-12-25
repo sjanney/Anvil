@@ -218,7 +218,7 @@ export function ComputeWorkbench({ view }: { view: string | undefined }) {
 		};
 	};
 	const noAnswer = (
-		<span className="text-amber-600 dark:text-amber-400">
+		<span className="text-warning">
 			<Trans>No answer</Trans>
 		</span>
 	);
