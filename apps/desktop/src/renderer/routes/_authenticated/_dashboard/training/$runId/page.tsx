@@ -24,6 +24,7 @@ import { EvalAnswers } from "./components/EvalAnswers";
 import { PaidRelaunchDialog } from "./components/PaidRelaunchDialog";
 import { RunCode } from "./components/RunCode";
 import { RunRecordView } from "./components/RunRecordView";
+import { useCreateBranch } from "./hooks/useCreateBranch";
 import { useKeepCheckpoint } from "./hooks/useKeepCheckpoint";
 import { usePaidRelaunch } from "./hooks/usePaidRelaunch";
 import { useRelaunchRun } from "./hooks/useRelaunchRun";
@@ -52,6 +53,7 @@ function RunPage() {
 	const waits = useRunWaits(run?.status === "queued");
 	const remove = useDeleteRun();
 	const keepCheckpoint = useKeepCheckpoint(runId);
+	const createBranch = useCreateBranch(runId);
 	const openFolder = electronTrpc.external.openFolderInFinder.useMutation({
 		onError: (error) => toast.error(errorMessage(error)),
 	});
@@ -143,6 +145,7 @@ function RunPage() {
 			waitAction={<DiskLimitButton />}
 			onDelete={confirmDelete}
 			onKeep={(name, keep) => keepCheckpoint.mutate({ name, keep })}
+			onCreateBranch={() => createBranch.mutate()}
 			onOpenFolder={(checkpoint) => {
 				const isFolder = run.progress?.checkpoints.some(
 					({ name, format }) =>

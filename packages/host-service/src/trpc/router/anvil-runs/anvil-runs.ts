@@ -420,6 +420,9 @@ export const anvilRunsRouter = router({
 	codeDiff: localRun
 		.input(runId.extend({ from: z.uuid() }))
 		.query(({ ctx, input }) => ctx.anvilRuns.codeDiff(input.id, input.from)),
+	createBranch: localRun
+		.input(runId)
+		.mutation(({ ctx, input }) => ctx.anvilRuns.createBranch(input.id)),
 	remove: localRun
 		.input(runId)
 		.mutation(({ ctx, input }) => ctx.anvilRuns.remove(input.id)),

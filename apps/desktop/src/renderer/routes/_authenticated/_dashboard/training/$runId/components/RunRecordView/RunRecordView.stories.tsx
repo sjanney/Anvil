@@ -69,6 +69,32 @@ export const Completed: Story = {
 	},
 };
 
+export const CreateBranch: Story = {
+	args: {
+		run: {
+			...COMPLETED_RECORD,
+			provenance: {
+				workspaceId: null,
+				commit: null,
+				dirty: null,
+				snapshot: "abc",
+			},
+		},
+		onCreateBranch: fn(),
+	},
+	play: async ({ canvas, args }) => {
+		await userEvent.click(
+			canvas.getByRole("button", { name: "More run actions" }),
+		);
+		await userEvent.click(
+			await within(document.body).findByRole("menuitem", {
+				name: "Create branch",
+			}),
+		);
+		await expect(args.onCreateBranch).toHaveBeenCalledOnce();
+	},
+};
+
 export const WaitingForDisk: Story = {
 	args: {
 		run: {

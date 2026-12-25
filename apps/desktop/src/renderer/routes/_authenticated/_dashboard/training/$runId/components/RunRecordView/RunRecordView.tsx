@@ -61,6 +61,8 @@ export interface RunRecordViewProps {
 	onSaveNote: (key: RunNoteKey, text: string) => Promise<unknown>;
 	/** Without a name, opens the folder of the run. */
 	onOpenFolder: (checkpoint?: string) => void;
+	/** Makes a branch with the code of the run. */
+	onCreateBranch?: () => void;
 	onDelete: (checkpoint?: string) => void;
 	onKeep?: (checkpoint: string, keep: boolean) => void;
 	/** What changed since an earlier run. Without it, there is no Code tab. */
@@ -92,6 +94,7 @@ export function RunRecordView({
 	onAskAgent,
 	onSaveNote,
 	onOpenFolder,
+	onCreateBranch,
 	onDelete,
 	onKeep,
 	code,
@@ -208,6 +211,9 @@ export function RunRecordView({
 						<RunMenu
 							canDelete={!isActive}
 							onOpenFolder={() => onOpenFolder()}
+							onCreateBranch={
+								run.provenance?.snapshot ? onCreateBranch : undefined
+							}
 							onDelete={() => onDelete()}
 						/>
 						{agentToggle}

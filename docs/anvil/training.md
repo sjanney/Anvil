@@ -119,7 +119,7 @@ only the host on the same machine.
 | Tools | Do |
 | --- | --- |
 | `run_launch`, `run_fine_tune`, `run_propose`, `run_again`, `run_resume`, `run_cancel` | Start, repeat and stop runs |
-| `run_list`, `run_get`, `run_logs`, `checkpoints_list`, `run_note` | Read runs and save notes |
+| `run_list`, `run_get`, `run_logs`, `checkpoints_list`, `run_note`, `run_branch` | Read runs, save notes, make a branch |
 | `run_evaluate`, `run_answers`, `model_ask`, `runs_compare`, `run_code_diff` | Judge models and runs |
 | `models_search`, `datasets_search`, `dataset_preview`, `projects_list`, `places_list`, `compute_status` | Find models, data and machines |
 | `experiment_*`, `team_*`, `task_*` | Experiments and agent teams |
@@ -251,6 +251,14 @@ shell script, these are the packages of `python3` on the PATH.
 another seed, and `--exact` uses the saved code. `anvil run resume <id>`
 continues from the newest checkpoint. The script receives `ANVIL_SEED`,
 `ANVIL_PROJECT_DIR`, and `ANVIL_RESUME_FROM`.
+
+**Create branch** in the menu of a run, or `anvil run branch <id>`, puts its saved
+code on a new branch, on top of the commit that the run started from. Your
+checkout stays as it is, and nothing is pushed. New files that are not code,
+such as data, stay out, and Anvil names them. The notes and the results of the
+run are in the commit message. If the run used committed code, the branch points
+at that commit and has no message of its own. Look at the branch before you push
+it: new code and settings files are in it, whatever they contain.
 
 Training stops when you quit Anvil. Anvil asks first if a run is active. The run
 then shows that it stopped because Anvil closed, and you can resume it if it

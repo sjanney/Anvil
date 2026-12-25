@@ -102,6 +102,7 @@ import {
 	readCode,
 	readEnvironment,
 } from "./reproducibility";
+import { createRunBranch } from "./run-branch";
 import type { RemoteRunProcess, RunProcess } from "./run-process";
 import { folderBytes } from "./storage";
 import { readTinyTextCheckpoint } from "./tiny-text-checkpoint";
@@ -777,6 +778,40 @@ export class AnvilRuns {
 			);
 		});
 		return { patch, baseline: baseline.provenance };
+	}
+
+	/** Makes a branch with the code of a run, and says in its commit what the run showed. */
+	async createBranch(id: string) {
+		const run = this.require(id);
+		const snapshot = run.provenance?.snapshot;
+		if (!snapshot)
+			throw new TrainingError(
+				"PRECONDITION_FAILED",
+				"Anvil has no saved code for this run.",
+			);
+		const { metrics } = await this.artifacts(id);
+		const results = Object.entries(metrics ?? {}).map(
+			([name, value]) => `- ${name}: ${value}`,
+		);
+		return createRunBranch(this.checkout(run).cwd, {
+			id,
+			name: run.spec.name,
+			args: run.spec.args,
+			snapshot,
+			notes: [
+				...(run.hypothesis ? [`Hypothesis: ${run.hypothesis}`] : []),
+				...(run.conclusion ? [`Conclusion: ${run.conclusion}`] : []),
+				...(results.length > 0 ? [`Results:\n${results.join("\n")}`] : []),
+			],
+		}).catch((error) => {
+			const reason = String(error);
+			throw new TrainingError(
+				"PRECONDITION_FAILED",
+				/reference already exists/.test(reason)
+					? "This run already has a branch."
+					: "Git could not make the branch. The saved code may not be in this repository.",
+			);
+		});
 	}
 
 	/** Repeats and resumed runs stay in the experiment while it is active. */

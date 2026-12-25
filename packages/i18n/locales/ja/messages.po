@@ -209,6 +209,10 @@ msgstr "{0, plural, other {# 個のラベル}}"
 msgid "{0, plural, one {# login} other {# logins}}"
 msgstr "{0, plural, one {#件のログイン情報} other {#件のログイン情報}}"
 
+#. placeholder {0}: leftOut.length
+msgid "{0, plural, one {# new file is not code, so it stayed out.} other {# new files are not code, so they stayed out.}}"
+msgstr "{0, plural, other {新しいファイル#件はコードではないため、含めませんでした。}}"
+
 #. placeholder {0}: summary.passed
 msgid "{0, plural, one {# passed} other {# passed}}"
 msgstr "{0, plural, one {#件成功} other {#件成功}}"
@@ -7607,6 +7611,9 @@ msgstr "{name} で API キーを作成"
 msgid "Create an automation from this prompt"
 msgstr "このプロンプトからオートメーションを作成"
 
+msgid "Create branch"
+msgstr "ブランチを作成"
+
 msgid "Create environment"
 msgstr "環境を作成"
 
@@ -7783,6 +7790,9 @@ msgstr "タスクを作成しました"
 
 msgid "Created team \"{trimmedName}\""
 msgstr "チーム「{trimmedName}」を作成しました"
+
+msgid "Created the branch {branch}"
+msgstr "ブランチ {branch} を作成しました"
 
 msgctxt "Paradev tool"
 msgid "Created workspace"

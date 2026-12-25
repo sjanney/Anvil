@@ -209,6 +209,10 @@ msgstr "{0, plural, one {# метка} few {# метки} many {# меток} ot
 msgid "{0, plural, one {# login} other {# logins}}"
 msgstr "{0, plural, one {# логин} few {# логина} many {# логинов} other {# логина}}"
 
+#. placeholder {0}: leftOut.length
+msgid "{0, plural, one {# new file is not code, so it stayed out.} other {# new files are not code, so they stayed out.}}"
+msgstr "{0, plural, one {# новый файл не является кодом и не включён.} few {# новых файла не являются кодом и не включены.} many {# новых файлов не являются кодом и не включены.} other {# нового файла не являются кодом и не включены.}}"
+
 #. placeholder {0}: summary.passed
 msgid "{0, plural, one {# passed} other {# passed}}"
 msgstr "{0, plural, one {# пройдено} few {# пройдено} many {# пройдено} other {# пройдено}}"
@@ -7607,6 +7611,9 @@ msgstr "Создать ключ API на {name}"
 msgid "Create an automation from this prompt"
 msgstr "Создать автоматизацию из этого промпта"
 
+msgid "Create branch"
+msgstr "Создать ветку"
+
 msgid "Create environment"
 msgstr "Создать окружение"
 
@@ -7783,6 +7790,9 @@ msgstr "Задача создана"
 
 msgid "Created team \"{trimmedName}\""
 msgstr "Команда «{trimmedName}» создана"
+
+msgid "Created the branch {branch}"
+msgstr "Создана ветка {branch}"
 
 msgctxt "Paradev tool"
 msgid "Created workspace"

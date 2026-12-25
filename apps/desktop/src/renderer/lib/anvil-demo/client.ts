@@ -328,6 +328,8 @@ function respond(path: string, input: Record<string, unknown>) {
 				baseline: before,
 			};
 		}
+		case "anvilRuns.createBranch":
+			return { branch: "anvil/demo", commit: "", leftOut: [] };
 		case "anvilRuns.remove":
 			update((state) => ({
 				...state,
