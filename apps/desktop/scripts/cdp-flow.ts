@@ -751,6 +751,52 @@ function mouse(
 	});
 }
 
+// ANVIL: runs in the renderer. Keeps what happened after the last click, for a step that fails next.
+function watchClick() {
+	const page = window as unknown as {
+		flowClick?: string[];
+		flowStop?: () => void;
+	};
+	page.flowStop?.();
+	const startedAt = performance.now();
+	const seen: string[] = [];
+	page.flowClick = seen;
+	const note = (what: string, target: EventTarget | Node | null) => {
+		if (seen.length >= 40) return;
+		const el = target instanceof Element ? target : null;
+		const name = (el?.getAttribute("aria-label") ?? el?.textContent ?? "")
+			.replace(/\s+/g, " ")
+			.trim()
+			.slice(0, 40);
+		const tag = el ? `${el.tagName.toLowerCase()} "${name}"` : "document";
+		seen.push(`${Math.round(performance.now() - startedAt)} ms ${what} ${tag}`);
+	};
+	const stop = new AbortController();
+	for (const type of ["pointerdown", "pointerup", "focusin", "focusout"])
+		document.addEventListener(type, (event) => note(type, event.target), {
+			capture: true,
+			signal: stop.signal,
+		});
+	const MENUS = "[role=menu],[role=dialog],[role=listbox]";
+	const observer = new MutationObserver((records) => {
+		for (const { addedNodes, removedNodes } of records)
+			for (const [what, nodes] of [
+				["added", addedNodes],
+				["removed", removedNodes],
+			] as const)
+				for (const node of nodes)
+					if (node instanceof Element) {
+						const menu = node.matches(MENUS) ? node : node.querySelector(MENUS);
+						if (menu) note(what, menu);
+					}
+	});
+	observer.observe(document.body, { childList: true, subtree: true });
+	page.flowStop = () => {
+		stop.abort();
+		observer.disconnect();
+	};
+}
+
 async function press(cdp: Cdp, chord: Chord) {
 	const base = {
 		key: chord.key,
@@ -797,6 +843,7 @@ async function runStep(
 			hit: true,
 			enabled: true,
 		});
+		await cdp.evaluate(`(${watchClick.toString()})()`); // ANVIL
 		await mouse(cdp, "mouseMoved", at, false);
 		await mouse(cdp, "mousePressed", at, true);
 		await mouse(cdp, "mouseReleased", at, false);
@@ -1002,6 +1049,15 @@ async function printDiagnostics(cdp: Cdp, outDir: string) {
 	await attempt("route", async () =>
 		console.log(`at ${await cdp.evaluate("location.hash")}`),
 	);
+	// ANVIL
+	await attempt("report of the last click", async () => {
+		const seen = await cdp.evaluate("window.flowClick ?? null");
+		console.log(
+			Array.isArray(seen)
+				? `after the last click:\n${seen.join("\n")}`
+				: "after the last click: the page loaded again",
+		);
+	});
 	await attempt("list of controls", async () => {
 		const seen = await cdp.find({ target: "", list: true });
 		console.log(`visible:\n${seen.ok ? seen.text : seen.why}`);
