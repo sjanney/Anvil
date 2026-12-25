@@ -4,17 +4,10 @@ import { Label } from "@superset/ui/label";
 import { Textarea } from "@superset/ui/textarea";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { type FormEvent, type KeyboardEvent, useEffect, useRef } from "react";
-import {
-	LuArrowRight,
-	LuMessageSquare,
-	LuRotateCcw,
-	LuSend,
-} from "react-icons/lu";
+import { LuArrowRight, LuRotateCcw, LuSend } from "react-icons/lu";
 import { useAnvilHost } from "renderer/lib/anvil-demo/useAnvilHost";
-import { AnvilSectionIntro } from "../../components/AnvilSectionIntro";
 import { ModelPicker } from "../components/ModelPicker";
-import { TestNavigation } from "../components/TestNavigation";
-import { TrainingWorkspace } from "../components/TrainingWorkspace";
+import { TestPane } from "../components/TestPane";
 import { useDraftState } from "../hooks/useDraftState";
 import { useModelLink } from "../hooks/useModelLink";
 import { type TestModel, useTestModels } from "../hooks/useTestModels";
@@ -25,6 +18,9 @@ import {
 } from "./components/PlaygroundOptions";
 import { PlaygroundResults } from "./components/PlaygroundResults";
 import { useConversation } from "./hooks/useConversation";
+
+/** Live text follows only when the reader is this close to the end. */
+const END_SLACK = 24;
 
 export const Route = createFileRoute(
 	"/_authenticated/_dashboard/training/playground/",
@@ -70,11 +66,17 @@ function TrainingPlaygroundPage() {
 				!!entry && all.findIndex((other) => other?.key === entry.key) === index,
 		),
 	);
-	const form = useRef<HTMLFormElement>(null);
-	// biome-ignore lint/correctness/useExhaustiveDependencies: each answer pushes the prompt down.
+	const answers = useRef<HTMLElement>(null);
+	const isAtEnd = useRef(true);
+	// biome-ignore lint/correctness/useExhaustiveDependencies: a new question always comes into view.
 	useEffect(() => {
-		if (turns.length > 1) form.current?.scrollIntoView({ block: "end" });
-	}, [turns, pending]);
+		isAtEnd.current = true;
+	}, [turns.length]);
+	// biome-ignore lint/correctness/useExhaustiveDependencies: new text moves the end.
+	useEffect(() => {
+		const view = answers.current;
+		if (view && isAtEnd.current) view.scrollTop = view.scrollHeight;
+	}, [turns, pending, live]);
 
 	async function submit(event: FormEvent<HTMLFormElement>) {
 		event.preventDefault();
@@ -109,32 +111,40 @@ function TrainingPlaygroundPage() {
 	}
 
 	return (
-		<TrainingWorkspace tabs={<TestNavigation />}>
-			<AnvilSectionIntro
-				title={<Trans>Playground</Trans>}
-				description={
-					<Trans>
-						Ask a model something, and compare your checkpoint with the model it
-						came from.
-					</Trans>
-				}
-				actions={
-					<Button asChild variant="outline" size="sm">
+		<TestPane
+			title={t`Playground`}
+			actions={
+				<>
+					{turns.length > 0 && (
+						<Button
+							variant="outline"
+							size="xs"
+							disabled={!!pending}
+							onClick={startOver}
+						>
+							<LuRotateCcw aria-hidden />
+							<Trans>Start over</Trans>
+						</Button>
+					)}
+					<Button asChild variant="ghost" size="xs">
 						<Link to="/training/models">
 							<Trans>Browse models</Trans>
 							<LuArrowRight aria-hidden />
 						</Link>
 					</Button>
-				}
-			/>
+				</>
+			}
+		>
 			<form
-				ref={form}
 				onSubmit={(event) => void submit(event)}
-				className="@container flex min-h-0 min-w-0 flex-1 flex-col overflow-hidden rounded-xl border border-border bg-card"
+				className="@container flex min-h-0 min-w-0 flex-1 flex-col"
 			>
-				<div className="grid min-w-0 gap-3 border-border border-b p-4 @min-[520px]:grid-cols-2">
-					<div className="min-w-0 space-y-2">
-						<Label htmlFor="playground-model">
+				<div className="grid shrink-0 gap-x-4 gap-y-2 border-border border-b px-4 py-2 @min-[620px]:grid-cols-2">
+					<div className="flex min-w-0 items-center gap-2">
+						<Label
+							htmlFor="playground-model"
+							className="shrink-0 font-normal text-muted-foreground text-xs"
+						>
 							<Trans>Model</Trans>
 						</Label>
 						<ModelPicker
@@ -144,8 +154,11 @@ function TrainingPlaygroundPage() {
 							onSelect={(next) => setSaved({ link, model: next.key })}
 						/>
 					</div>
-					<div className="min-w-0 space-y-2">
-						<Label htmlFor="playground-comparison">
+					<div className="flex min-w-0 items-center gap-2">
+						<Label
+							htmlFor="playground-comparison"
+							className="shrink-0 font-normal text-muted-foreground text-xs"
+						>
 							<Trans>Compare with</Trans>
 						</Label>
 						<ModelPicker
@@ -159,9 +172,16 @@ function TrainingPlaygroundPage() {
 						/>
 					</div>
 				</div>
-				<section className="flex min-h-56 min-w-0 flex-1 flex-col p-4 sm:p-5">
+				<section
+					ref={answers}
+					onScroll={({ currentTarget: at }) => {
+						isAtEnd.current =
+							at.scrollHeight - at.scrollTop - at.clientHeight < END_SLACK;
+					}}
+					className="flex min-h-0 min-w-0 flex-1 flex-col overflow-y-auto px-4 py-3"
+				>
 					{turns.length > 0 ? (
-						<div className="space-y-6">
+						<div className="space-y-5">
 							{turns.map((turn, index) => {
 								const isNewest = index === turns.length - 1;
 								return (
@@ -179,13 +199,7 @@ function TrainingPlaygroundPage() {
 							})}
 						</div>
 					) : (
-						<div className="m-auto flex max-w-sm flex-col items-center gap-3 py-5 text-center text-muted-foreground text-sm">
-							<span className="grid size-10 place-items-center rounded-xl border border-border bg-background">
-								<LuMessageSquare
-									aria-hidden
-									className="size-5 text-[var(--anvil-ink-blue)]"
-								/>
-							</span>
+						<p className="m-auto max-w-sm text-center text-[13px] text-muted-foreground">
 							{!isLoading && models.length === 0 ? (
 								<Trans>
 									Download a model or finish a training run, then try it here.
@@ -193,35 +207,19 @@ function TrainingPlaygroundPage() {
 							) : (
 								<Trans>Write a prompt to see how the models answer.</Trans>
 							)}
-						</div>
+						</p>
 					)}
 				</section>
-				<div className="border-border border-t p-4">
-					<div className="flex items-start gap-3">
-						<div className="min-w-0 flex-1">
-							<PlaygroundOptions value={options} onChange={setOptions} />
-						</div>
-						{turns.length > 0 && (
-							<Button
-								type="button"
-								variant="ghost"
-								size="xs"
-								disabled={!!pending}
-								onClick={startOver}
-							>
-								<LuRotateCcw aria-hidden />
-								<Trans>Start over</Trans>
-							</Button>
-						)}
-					</div>
-					<div className="flex items-end gap-3">
+				<div className="shrink-0 border-border border-t px-4 py-3">
+					<PlaygroundOptions value={options} onChange={setOptions} />
+					<div className="flex items-end gap-2">
 						<Textarea
 							id="playground-prompt"
 							name="prompt"
 							value={prompt}
 							onChange={(event) => setPrompt(event.target.value)}
 							aria-label={t`Prompt`}
-							className="min-h-[4.5rem] min-w-40 flex-1 resize-y rounded-lg bg-background"
+							className="max-h-60 min-h-14 min-w-40 flex-1 resize-y rounded-lg bg-background text-[13px] md:text-[13px]"
 							required
 							maxLength={4096}
 							rows={2}
@@ -232,13 +230,17 @@ function TrainingPlaygroundPage() {
 									: t`What should the models answer?`
 							}
 						/>
-						<Button type="submit" disabled={!client || !model || !!pending}>
+						<Button
+							type="submit"
+							size="sm"
+							disabled={!client || !model || !!pending}
+						>
 							<LuSend aria-hidden className="size-3.5" />
 							{pending ? <Trans>Running</Trans> : <Trans>Generate</Trans>}
 						</Button>
 					</div>
 				</div>
 			</form>
-		</TrainingWorkspace>
+		</TestPane>
 	);
 }

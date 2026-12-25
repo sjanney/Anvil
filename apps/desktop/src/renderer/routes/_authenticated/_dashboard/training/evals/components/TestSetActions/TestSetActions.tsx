@@ -53,7 +53,7 @@ export function TestSetActions({
 				<Button
 					type="button"
 					variant="ghost"
-					size="icon-sm"
+					size="icon-xs"
 					aria-label={t`Delete ${openName}`}
 					disabled={remove.isPending}
 					onClick={() => askToDelete(openName)}

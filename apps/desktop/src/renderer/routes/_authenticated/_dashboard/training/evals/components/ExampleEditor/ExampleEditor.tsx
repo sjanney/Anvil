@@ -70,9 +70,9 @@ export function ExampleEditor({
 	}
 
 	return (
-		<fieldset className="min-w-0 space-y-3">
+		<fieldset className="min-w-0 space-y-2">
 			<div className="flex flex-wrap items-center justify-between gap-2">
-				<legend className="font-medium text-sm">
+				<legend className="font-medium text-[13px]">
 					<Trans>Examples</Trans>
 				</legend>
 				<input
@@ -91,18 +91,18 @@ export function ExampleEditor({
 					<Button
 						type="button"
 						variant="outline"
-						size="sm"
+						size="xs"
 						disabled={isReading}
 						onClick={() => file.current?.click()}
 					>
-						<LuFileUp aria-hidden className="size-3.5" />
+						<LuFileUp aria-hidden />
 						<Trans>Open a file</Trans>
 					</Button>
 				</div>
 			</div>
 			{loaded ? (
 				<div className="overflow-hidden rounded-lg border border-border">
-					<div className="flex items-center justify-between gap-2 px-3 py-2 text-sm">
+					<div className="flex items-center justify-between gap-2 py-1.5 pr-1.5 pl-3 text-[13px]">
 						<span className="min-w-0 truncate">
 							<Plural
 								value={loaded.examples.length}
@@ -128,7 +128,7 @@ export function ExampleEditor({
 								<Button
 									type="button"
 									variant="ghost"
-									size="sm"
+									size="xs"
 									onClick={onEdit}
 								>
 									<Trans>Edit</Trans>
@@ -137,7 +137,7 @@ export function ExampleEditor({
 							<Button
 								type="button"
 								variant="ghost"
-								size="sm"
+								size="xs"
 								onClick={() => onLoad(null)}
 							>
 								<Trans>Remove</Trans>
@@ -168,14 +168,18 @@ export function ExampleEditor({
 					{rows.map((id) => (
 						<div
 							key={id}
-							className="grid items-end gap-3 rounded-lg bg-muted/30 p-3 @min-[530px]:grid-cols-[1fr_1fr_auto]"
+							className="grid items-end gap-2 border-border border-t pt-2 @min-[530px]:grid-cols-[1fr_1fr_auto]"
 						>
-							<div className="space-y-2">
-								<Label htmlFor={`eval-prompt-${id}`}>
+							<div className="space-y-1">
+								<Label
+									htmlFor={`eval-prompt-${id}`}
+									className="font-normal text-muted-foreground text-xs"
+								>
 									<Trans>Prompt</Trans>
 								</Label>
 								<Textarea
 									id={`eval-prompt-${id}`}
+									className="min-h-0 text-[13px] md:text-[13px]"
 									name={`prompt-${id}`}
 									defaultValue={values[`prompt-${id}`]}
 									rows={2}
@@ -184,12 +188,16 @@ export function ExampleEditor({
 									onPaste={pasteLines}
 								/>
 							</div>
-							<div className="space-y-2">
-								<Label htmlFor={`eval-expected-${id}`}>
+							<div className="space-y-1">
+								<Label
+									htmlFor={`eval-expected-${id}`}
+									className="font-normal text-muted-foreground text-xs"
+								>
 									<Trans>Expected answer</Trans>
 								</Label>
 								<Textarea
 									id={`eval-expected-${id}`}
+									className="min-h-0 text-[13px] md:text-[13px]"
 									name={`expected-${id}`}
 									defaultValue={values[`expected-${id}`]}
 									rows={2}
@@ -213,11 +221,11 @@ export function ExampleEditor({
 						<Button
 							type="button"
 							variant="outline"
-							size="sm"
+							size="xs"
 							disabled={rows.length >= MAX_ROWS}
 							onClick={() => onRowsChange([...rows, crypto.randomUUID()])}
 						>
-							<LuPlus aria-hidden className="size-3.5" />
+							<LuPlus aria-hidden />
 							<Trans>Add example</Trans>
 						</Button>
 						<p className="text-muted-foreground text-xs">

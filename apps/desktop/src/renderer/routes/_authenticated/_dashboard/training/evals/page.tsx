@@ -15,10 +15,8 @@ import { useMutation, useQueryClient } from "@tanstack/react-query";
 import { createFileRoute, useNavigate } from "@tanstack/react-router";
 import { type FormEvent, useRef } from "react";
 import { useAnvilHost } from "renderer/lib/anvil-demo/useAnvilHost";
-import { AnvilSectionIntro } from "../../components/AnvilSectionIntro";
 import { ModelPicker } from "../components/ModelPicker";
-import { TestNavigation } from "../components/TestNavigation";
-import { TrainingWorkspace } from "../components/TrainingWorkspace";
+import { TestPane } from "../components/TestPane";
 import { clearDrafts, useDraftState } from "../hooks/useDraftState";
 import { useModelLink } from "../hooks/useModelLink";
 import { type TestModel, useTestModels } from "../hooks/useTestModels";
@@ -28,6 +26,8 @@ import type { EvalExample } from "../utils/parseExamples";
 import { EvalHistory } from "./components/EvalHistory";
 import { ExampleEditor, type LoadedExamples } from "./components/ExampleEditor";
 import { TestSetActions } from "./components/TestSetActions";
+
+const FIELD_LABEL = "font-normal text-muted-foreground text-xs";
 
 export const Route = createFileRoute(
 	"/_authenticated/_dashboard/training/evals/",
@@ -227,194 +227,205 @@ function TrainingEvalsPage() {
 	}
 
 	return (
-		<TrainingWorkspace tabs={<TestNavigation />}>
-			<AnvilSectionIntro
-				title={<Trans>Evals</Trans>}
-				description={
-					<Trans>
-						Score a model on your own examples. Use examples that the model did
-						not see in training.
-					</Trans>
-				}
-			/>
-			<div className="grid items-start gap-4 @min-[830px]:grid-cols-[minmax(0,2fr)_minmax(14rem,1fr)]">
+		<TestPane title={t`Evals`}>
+			<main className="flex min-h-0 flex-1 flex-col overflow-y-auto @min-[830px]:flex-row @min-[830px]:overflow-hidden">
 				<form
 					onSubmit={submit}
 					onChange={(event) => {
 						const { name, value } = event.target as Element as HTMLInputElement;
 						if (name) setText((all) => ({ ...all, [name]: value }));
 					}}
-					className="@container space-y-5 rounded-xl border border-border bg-card p-4"
+					className="@container min-w-0 flex-1 text-[13px] @min-[830px]:overflow-y-auto"
 				>
-					<div className="grid gap-4 @min-[530px]:grid-cols-2">
-						<div className="min-w-0 space-y-2">
-							<Label htmlFor="eval-model">
-								<Trans>Model</Trans>
-							</Label>
-							<ModelPicker
-								id="eval-model"
-								models={models}
-								value={model}
-								onSelect={(next) => {
-									setChosen({ link, key: next.key });
-									setText(({ name: _, ...others }) => others);
-								}}
-							/>
-						</div>
-						<div className="space-y-2">
-							<Label htmlFor="eval-name">
-								<Trans>Name</Trans>
-							</Label>
-							<Input
-								id="eval-name"
-								name="name"
-								maxLength={100}
-								required
-								key={model?.key}
-								defaultValue={
-									text.name ??
-									(model
-										? t`Eval of ${model.name.split("/").at(-1)}`.slice(0, 100)
-										: "")
-								}
-							/>
-						</div>
-						<div className="space-y-2">
-							<Label htmlFor="eval-scoring">
-								<Trans>An answer is correct when it</Trans>
-							</Label>
-							<Select
-								name="scoring"
-								value={scoring}
-								onValueChange={(scoring) =>
-									setText((all) => ({ ...all, scoring }))
-								}
-							>
-								<SelectTrigger id="eval-scoring" className="w-full">
-									<SelectValue />
-								</SelectTrigger>
-								<SelectContent>
-									<SelectItem value="exact">
-										<Trans>Is exactly the expected answer</Trans>
-									</SelectItem>
-									<SelectItem value="contains">
-										<Trans>Contains the expected answer</Trans>
-									</SelectItem>
-									<SelectItem value="number">
-										<Trans>Ends with the expected number</Trans>
-									</SelectItem>
-									<SelectItem value="pattern">
-										<Trans>Matches a regular expression</Trans>
-									</SelectItem>
-								</SelectContent>
-							</Select>
-						</div>
-						<div className="space-y-2">
-							<Label htmlFor="eval-max-tokens">
-								<Trans>Longest answer, in tokens</Trans>
-							</Label>
-							<Input
-								id="eval-max-tokens"
-								name="maxTokens"
-								key={JSON.stringify(loaded?.testSet)}
-								type="number"
-								min={1}
-								max={2048}
-								defaultValue={text.maxTokens}
-								placeholder={
-									loaded?.testSet?.maxTokens
-										? String(loaded.testSet.maxTokens)
-										: scoring === "number" || scoring === "pattern"
-											? "512"
-											: t`From the expected answer`
-								}
-							/>
-						</div>
-						<div className="space-y-2">
-							<Label htmlFor="eval-project">
-								<Trans>Project</Trans>
-							</Label>
-							<Select
-								value={selectedProject ?? ""}
-								onValueChange={setProjectId}
-							>
-								<SelectTrigger id="eval-project" className="w-full">
-									<SelectValue placeholder={t`Select a project`} />
-								</SelectTrigger>
-								<SelectContent>
-									{projects.map(({ id, name }) => (
-										<SelectItem value={id} key={id}>
-											{name}
-										</SelectItem>
-									))}
-								</SelectContent>
-							</Select>
-						</div>
-					</div>
-					<ExampleEditor
-						rows={rows}
-						onRowsChange={setRows}
-						loaded={loaded}
-						onLoad={setLoaded}
-						values={text}
-						onEdit={editExamples}
-						actions={
-							<TestSetActions
-								openName={loaded?.testSet?.name}
-								lastName={setName}
-								examples={examples}
-								scoring={scoring}
-								maxTokens={maxTokens ?? loaded?.testSet?.maxTokens ?? undefined}
-								onOpen={openTestSet}
-								onSaved={({ name, version }) => {
-									setLoaded({
-										fileName: null,
-										examples,
-										testSet: {
-											name,
-											version,
-											maxTokens:
-												maxTokens ?? loaded?.testSet?.maxTokens ?? null,
-										},
-									});
-									setSetName(name);
-								}}
-								onDeleted={() =>
-									setLoaded((now) => now && { ...now, testSet: undefined })
-								}
-							/>
-						}
-					/>
-					{evaluate.error && (
-						<p role="alert" className="text-destructive text-sm">
-							{errorMessage(evaluate.error)}
+					<div className="max-w-4xl space-y-4 px-4 pt-3 pb-6">
+						<p className="text-muted-foreground">
+							<Trans>
+								Score a model on your own examples. Use examples that the model
+								did not see in training.
+							</Trans>
 						</p>
-					)}
-					<div className="flex flex-wrap items-center justify-between gap-3">
-						{base ? (
-							<Label className="flex items-center gap-2 font-normal text-sm">
-								<Checkbox
-									checked={withBase}
-									onCheckedChange={(checked) => setWithBase(checked === true)}
+						<div className="grid gap-x-4 gap-y-3 @min-[530px]:grid-cols-2">
+							<div className="flex min-w-0 flex-col gap-1">
+								<Label htmlFor="eval-model" className={FIELD_LABEL}>
+									<Trans>Model</Trans>
+								</Label>
+								<ModelPicker
+									id="eval-model"
+									models={models}
+									value={model}
+									onSelect={(next) => {
+										setChosen({ link, key: next.key });
+										setText(({ name: _, ...others }) => others);
+									}}
 								/>
-								<Trans>Also score {base.name}</Trans>
-							</Label>
-						) : (
-							<span />
-						)}
-						<Button
-							type="submit"
-							size="sm"
-							disabled={
-								!client || !model || !selectedProject || evaluate.isPending
+							</div>
+							<div className="space-y-1">
+								<Label htmlFor="eval-name" className={FIELD_LABEL}>
+									<Trans>Name</Trans>
+								</Label>
+								<Input
+									id="eval-name"
+									className="h-8 text-[13px] md:text-[13px]"
+									name="name"
+									maxLength={100}
+									required
+									key={model?.key}
+									defaultValue={
+										text.name ??
+										(model
+											? t`Eval of ${model.name.split("/").at(-1)}`.slice(0, 100)
+											: "")
+									}
+								/>
+							</div>
+							<div className="space-y-1">
+								<Label htmlFor="eval-scoring" className={FIELD_LABEL}>
+									<Trans>An answer is correct when it</Trans>
+								</Label>
+								<Select
+									name="scoring"
+									value={scoring}
+									onValueChange={(scoring) =>
+										setText((all) => ({ ...all, scoring }))
+									}
+								>
+									<SelectTrigger
+										id="eval-scoring"
+										size="sm"
+										className="w-full text-[13px]"
+									>
+										<SelectValue />
+									</SelectTrigger>
+									<SelectContent>
+										<SelectItem value="exact">
+											<Trans>Is exactly the expected answer</Trans>
+										</SelectItem>
+										<SelectItem value="contains">
+											<Trans>Contains the expected answer</Trans>
+										</SelectItem>
+										<SelectItem value="number">
+											<Trans>Ends with the expected number</Trans>
+										</SelectItem>
+										<SelectItem value="pattern">
+											<Trans>Matches a regular expression</Trans>
+										</SelectItem>
+									</SelectContent>
+								</Select>
+							</div>
+							<div className="space-y-1">
+								<Label htmlFor="eval-max-tokens" className={FIELD_LABEL}>
+									<Trans>Longest answer, in tokens</Trans>
+								</Label>
+								<Input
+									id="eval-max-tokens"
+									className="h-8 text-[13px] md:text-[13px]"
+									name="maxTokens"
+									key={JSON.stringify(loaded?.testSet)}
+									type="number"
+									min={1}
+									max={2048}
+									defaultValue={text.maxTokens}
+									placeholder={
+										loaded?.testSet?.maxTokens
+											? String(loaded.testSet.maxTokens)
+											: scoring === "number" || scoring === "pattern"
+												? "512"
+												: t`From the expected answer`
+									}
+								/>
+							</div>
+							<div className="space-y-1">
+								<Label htmlFor="eval-project" className={FIELD_LABEL}>
+									<Trans>Project</Trans>
+								</Label>
+								<Select
+									value={selectedProject ?? ""}
+									onValueChange={setProjectId}
+								>
+									<SelectTrigger
+										id="eval-project"
+										size="sm"
+										className="w-full text-[13px]"
+									>
+										<SelectValue placeholder={t`Select a project`} />
+									</SelectTrigger>
+									<SelectContent>
+										{projects.map(({ id, name }) => (
+											<SelectItem value={id} key={id}>
+												{name}
+											</SelectItem>
+										))}
+									</SelectContent>
+								</Select>
+							</div>
+						</div>
+						<ExampleEditor
+							rows={rows}
+							onRowsChange={setRows}
+							loaded={loaded}
+							onLoad={setLoaded}
+							values={text}
+							onEdit={editExamples}
+							actions={
+								<TestSetActions
+									openName={loaded?.testSet?.name}
+									lastName={setName}
+									examples={examples}
+									scoring={scoring}
+									maxTokens={
+										maxTokens ?? loaded?.testSet?.maxTokens ?? undefined
+									}
+									onOpen={openTestSet}
+									onSaved={({ name, version }) => {
+										setLoaded({
+											fileName: null,
+											examples,
+											testSet: {
+												name,
+												version,
+												maxTokens:
+													maxTokens ?? loaded?.testSet?.maxTokens ?? null,
+											},
+										});
+										setSetName(name);
+									}}
+									onDeleted={() =>
+										setLoaded((now) => now && { ...now, testSet: undefined })
+									}
+								/>
 							}
-						>
-							<Trans>Run eval</Trans>
-						</Button>
+						/>
+						{evaluate.error && (
+							<p role="alert" className="text-destructive">
+								{errorMessage(evaluate.error)}
+							</p>
+						)}
+						<div className="flex flex-wrap items-center justify-between gap-3">
+							{base ? (
+								<Label className="flex items-center gap-2 font-normal text-[13px]">
+									<Checkbox
+										checked={withBase}
+										onCheckedChange={(checked) => setWithBase(checked === true)}
+									/>
+									<Trans>Also score {base.name}</Trans>
+								</Label>
+							) : (
+								<span />
+							)}
+							<Button
+								type="submit"
+								size="sm"
+								disabled={
+									!client || !model || !selectedProject || evaluate.isPending
+								}
+							>
+								<Trans>Run eval</Trans>
+							</Button>
+						</div>
 					</div>
 				</form>
 				<EvalHistory runs={evals} />
-			</div>
-		</TrainingWorkspace>
+			</main>
+		</TestPane>
 	);
 }

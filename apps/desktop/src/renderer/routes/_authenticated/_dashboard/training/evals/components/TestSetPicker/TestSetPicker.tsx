@@ -39,7 +39,7 @@ export function TestSetPicker({
 	return (
 		<Popover open={open} onOpenChange={setOpen}>
 			<PopoverTrigger asChild>
-				<Button type="button" variant="outline" size="sm" disabled={disabled}>
+				<Button type="button" variant="outline" size="xs" disabled={disabled}>
 					<Trans>Saved test sets</Trans>
 					<LuChevronsUpDown aria-hidden className="size-3.5" />
 				</Button>
