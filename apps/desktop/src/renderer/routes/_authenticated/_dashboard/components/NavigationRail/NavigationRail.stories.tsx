@@ -1,7 +1,7 @@
 import type { Meta, StoryObj } from "@storybook/react-vite";
 import { StoryRouter } from "renderer/lib/storybook/StoryRouter";
 import { LocalHostServiceContext } from "renderer/routes/_authenticated/providers/LocalHostServiceProvider";
-import { expect, screen, userEvent, within } from "storybook/test";
+import { expect, screen, userEvent, waitFor, within } from "storybook/test";
 import { NavigationRail } from "./NavigationRail";
 
 const NO_HOST = {
@@ -38,7 +38,8 @@ export const MoreMenu: Story = {
 		await userEvent.click(
 			await within(canvasElement).findByRole("button", { name: "More" }),
 		);
-		await expect(await screen.findByText("Pull requests")).toBeVisible();
+		const shown = await screen.findByText("Pull requests");
+		await waitFor(() => expect(shown).toBeVisible());
 		await expect(screen.queryByText("Automations")).toBeNull();
 		await expect(screen.queryByText("Pages")).toBeNull();
 	},

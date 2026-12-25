@@ -9,6 +9,7 @@ import { useTestModels } from "../../../../hooks/useTestModels";
 import { useTrainingRuns } from "../../../../hooks/useTrainingRuns";
 import { NewRunDialog } from "../../../NewRunDialog";
 import { DataCheck } from "../../../NewRunDialog/components/DataCheck";
+import { FilesToSave } from "../../../NewRunDialog/components/FilesToSave";
 import {
 	FINE_TUNE_DEFAULTS,
 	type FineTuneDraft,
@@ -64,6 +65,7 @@ function OpenNewRun({
 			onOpenChange={onOpenChange}
 			projects={projects}
 			defaultProjectId={defaultProjectId}
+			filesToSave={(projectId) => <FilesToSave projectId={projectId} />}
 			draftKey={DRAFT}
 			downloadedModels={tested
 				.filter(({ kind }) => kind === "model")

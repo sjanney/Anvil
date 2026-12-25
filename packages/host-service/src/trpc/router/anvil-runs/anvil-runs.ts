@@ -360,13 +360,15 @@ export const anvilRunsRouter = router({
 				});
 			}
 			const linked = links(input, ctx.terminalAgentStore);
+			const source = await ctx.anvilRuns.modelSource(input);
 			const run = await ctx.anvilRuns.launch(
 				input.projectId,
 				undefined,
 				evaluationSpec(
 					input,
-					await ctx.anvilRuns.modelSource(input),
+					source,
 					ctx.anvilRuns.pythonPath() ?? undefined,
+					await ctx.anvilRuns.evaluationGpuCount(source),
 				),
 				{
 					...linked,
@@ -443,6 +445,19 @@ export const anvilRunsRouter = router({
 	answers: localRun
 		.input(runId)
 		.query(({ ctx, input }) => ctx.anvilRuns.answers(input.id)),
+	filesToSave: localRun
+		.input(
+			z.object({
+				projectId: z.string().min(1),
+				workspaceId: z.string().min(1).optional(),
+			}),
+		)
+		.query(({ ctx, input }) =>
+			ctx.anvilRuns.filesToSave(input.projectId, input.workspaceId),
+		),
+	savedFiles: localRun
+		.input(runId)
+		.query(({ ctx, input }) => ctx.anvilRuns.savedFiles(input.id)),
 	codeDiff: localRun
 		.input(runId.extend({ from: z.uuid() }))
 		.query(({ ctx, input }) => ctx.anvilRuns.codeDiff(input.id, input.from)),

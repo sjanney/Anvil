@@ -276,6 +276,26 @@ export function registerModelTools(
 		},
 	);
 	server.registerTool(
+		"run_uncommitted",
+		{
+			description:
+				"List the uncommitted files that a run saved with its code. Without id, list what a run would save now: use it before you start a run, to check that no private file or data is saved. `saved` is null if Anvil would save no code.",
+			inputSchema: {
+				id: z.uuid().optional().describe("Run ID"),
+				project: shared.project,
+			},
+			annotations: reads,
+		},
+		async ({ id, project }) =>
+			structured({
+				saved: id
+					? await host().anvilRuns.savedFiles.query({ id })
+					: await host().anvilRuns.filesToSave.query(
+							await resolveRunTarget(host(), project),
+						),
+			}),
+	);
+	server.registerTool(
 		"projects_list",
 		{
 			description: "List the projects in Anvil on this machine.",

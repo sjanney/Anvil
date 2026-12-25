@@ -1862,6 +1862,12 @@ msgstr "{toolName} interrumpido"
 msgid "{tools} aren't set up yet. You can set them up later in Settings."
 msgstr "{tools} aún no están configurados. Puedes configurarlos más tarde en Configuración."
 
+msgid "{total, plural, one {# uncommitted file saved with this run} other {# uncommitted files saved with this run}}"
+msgstr "{total, plural, one {# archivo sin confirmar guardado con esta ejecución} many {# archivos sin confirmar guardados con esta ejecución} other {# archivos sin confirmar guardados con esta ejecución}}"
+
+msgid "{total, plural, one {Anvil will save # uncommitted file with this run} other {Anvil will save # uncommitted files with this run}}"
+msgstr "{total, plural, one {Anvil guardará # archivo sin confirmar con esta ejecución} many {Anvil guardará # archivos sin confirmar con esta ejecución} other {Anvil guardará # archivos sin confirmar con esta ejecución}}"
+
 msgid "{total, plural, one {The check passed} other {All # checks passed}}"
 msgstr "{total, plural, one {La comprobación se superó} other {Las # comprobaciones se superaron}}"
 
@@ -3508,6 +3514,9 @@ msgstr "Anvil reserva algunas filas para medir la pérdida de validación."
 msgid "Anvil is not connected to your local account"
 msgstr "Anvil no está conectado a tu cuenta local"
 
+msgid "Anvil keeps a copy in the Git folder of this project. If a file should not be there, add it to .gitignore before the next run."
+msgstr "Anvil guarda una copia en la carpeta de Git de este proyecto. Si un archivo no debería estar ahí, añádelo a .gitignore antes de la próxima ejecución."
+
 msgid "Anvil keeps the key in the system keychain and does not show it again."
 msgstr "Anvil guarda la clave en el llavero del sistema y no la vuelve a mostrar."
 
@@ -5118,6 +5127,10 @@ msgstr "Cambiar tu configuración de privacidad"
 
 msgid "Change-failure rate at or below the human-era baseline for two consecutive quarters."
 msgstr "Tasa de fallos por cambio igual o inferior a la de referencia de la era humana durante dos trimestres seguidos."
+
+msgctxt "file saved with a run"
+msgid "Changed"
+msgstr "Modificado"
 
 msgctxt "Paradev tool"
 msgid "Changed environment config"
@@ -14715,6 +14728,10 @@ msgctxt "badge on a page published since the menu was last opened"
 msgid "New"
 msgstr "Nueva"
 
+msgctxt "file saved with a run"
+msgid "New"
+msgstr "Nuevo"
+
 msgid "New {providerLabel} agents will use {accountLabel}."
 msgstr "Los agentes nuevos de {providerLabel} usarán {accountLabel}."
 
@@ -16315,6 +16332,9 @@ msgstr "Solo el autor puede editar un comentario"
 
 msgid "Only the first {MAX_ATTACHMENTS} files were sent"
 msgstr "Solo se enviaron los primeros {MAX_ATTACHMENTS} archivos"
+
+msgid "Only the first {shown} files are shown."
+msgstr "Solo se muestran los primeros {shown} archivos."
 
 msgid "Only the host owner can let cloud workspaces reach it"
 msgstr "Solo el propietario del host puede permitir que los espacios de trabajo en la nube accedan a él"

@@ -4244,6 +4244,36 @@
 			],
 			"args": []
 		},
+		"run uncommitted": {
+			"runnable": true,
+			"sandbox": false,
+			"options": [
+				{
+					"name": "data-dir",
+					"aliases": [],
+					"type": "string",
+					"required": false
+				},
+				{
+					"name": "project",
+					"aliases": [],
+					"type": "string",
+					"required": false
+				},
+				{
+					"name": "ssh",
+					"aliases": [],
+					"type": "string",
+					"required": false
+				}
+			],
+			"args": [
+				{
+					"name": "id",
+					"required": false
+				}
+			]
+		},
 		"run wait": {
 			"runnable": true,
 			"sandbox": false,

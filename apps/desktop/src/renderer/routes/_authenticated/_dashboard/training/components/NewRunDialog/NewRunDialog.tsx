@@ -75,6 +75,8 @@ interface NewRunDialogProps {
 	onOpenChange: (open: boolean) => void;
 	projects: { id: string; name: string }[];
 	defaultProjectId?: string;
+	/** What Anvil copies from the project when the run starts. */
+	filesToSave?: (projectId: string) => ReactNode;
 	/** Fills the fine-tuning form, for example from the dataset list. */
 	initialFineTune?: Partial<FineTuneDraft>;
 	downloadedModels?: string[];
@@ -126,6 +128,7 @@ export function NewRunDialog({
 	onOpenChange,
 	projects,
 	defaultProjectId,
+	filesToSave,
 	initialFineTune,
 	downloadedModels = [],
 	isLaunching,
@@ -459,6 +462,7 @@ export function NewRunDialog({
 							issues={issues}
 						/>
 					)}
+					{projectId && filesToSave?.(projectId)}
 					{!reviewing && hasTimeLimit && (
 						<div className="grid gap-4 sm:grid-cols-2">
 							<TimeLimitSelect

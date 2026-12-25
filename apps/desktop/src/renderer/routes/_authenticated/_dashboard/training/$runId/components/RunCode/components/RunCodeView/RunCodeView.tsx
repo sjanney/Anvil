@@ -14,6 +14,10 @@ import { DiffStatText } from "renderer/routes/_authenticated/_dashboard/componen
 import { buildContentKey } from "renderer/routes/_authenticated/_dashboard/utils/buildContentKey";
 import { useDiffCardCodeViewTheme } from "renderer/routes/_authenticated/_dashboard/workspace/$workspaceId/hooks/usePaneRegistry/components/DiffPane/hooks/useDiffCodeViewTheme";
 import { DiffFileHeaderName } from "renderer/screens/main/components/DiffFileHeaderName";
+import {
+	SavedFiles,
+	type SavedFilesData,
+} from "../../../../../components/SavedFiles";
 import { useElementWidth } from "../../../../../hooks/useElementWidth";
 import type { RunRecord, TrainingRunRow } from "../../../../../types";
 import { type Setup, setupChanges } from "../../utils/setupChanges";
@@ -26,6 +30,7 @@ export function RunCodeView({
 	run,
 	options,
 	baseline,
+	savedFiles,
 	patch,
 	error,
 	onChooseBaseline,
@@ -33,6 +38,7 @@ export function RunCodeView({
 	run: RunRecord;
 	options: readonly TrainingRunRow[];
 	baseline: (TrainingRunRow & Setup) | undefined;
+	savedFiles?: SavedFilesData;
 	/** Undefined while it loads, null when it is too large to show. */
 	patch: string | null | undefined;
 	error: string | null;
@@ -64,7 +70,10 @@ export function RunCodeView({
 
 	if (!run.provenance?.snapshot || !baseline)
 		return (
-			<div ref={ref} className="px-4 pt-2 text-[13px] text-muted-foreground">
+			<div
+				ref={ref}
+				className="space-y-3 px-4 pt-2 text-[13px] text-muted-foreground"
+			>
 				{run.provenance?.snapshot ? (
 					<Trans>
 						This is the first run with saved code in this project. Later runs
@@ -76,6 +85,7 @@ export function RunCodeView({
 						in a Git project.
 					</Trans>
 				)}
+				{savedFiles && <SavedFiles {...savedFiles} />}
 			</div>
 		);
 
@@ -136,6 +146,7 @@ export function RunCodeView({
 				</div>
 				{error && <p className="text-[13px] text-muted-foreground">{error}</p>}
 				{changes.length > 0 && <SetupChanges changes={changes} />}
+				{savedFiles && <SavedFiles {...savedFiles} />}
 			</div>
 			{patch === undefined && !error && (
 				<div className="space-y-2 px-4">
