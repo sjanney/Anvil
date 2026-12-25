@@ -1,5 +1,12 @@
 import type { Meta, StoryObj } from "@storybook/react-vite";
-import { expect, spyOn, userEvent, waitFor, within } from "storybook/test";
+import {
+	expect,
+	fireEvent,
+	spyOn,
+	userEvent,
+	waitFor,
+	within,
+} from "storybook/test";
 import { RunProgressChart } from "./RunProgressChart";
 
 const baseline = {
@@ -113,6 +120,44 @@ export const SavesAPicture: Story = {
 		await expect(blob.type).toBe("image/png");
 		const { width, height } = await createImageBitmap(blob);
 		await expect(width).toBeGreaterThan(height);
+	},
+};
+
+export const ZoomsIntoADraggedRange: Story = {
+	args: SmoothOnALogScale.args,
+	play: async ({ canvas, canvasElement }) => {
+		const chart = await waitFor(() => {
+			const found = canvasElement.querySelector(".recharts-wrapper");
+			if (!found) throw new Error("No chart yet.");
+			return found;
+		});
+		const ticks = () =>
+			[
+				...canvasElement.querySelectorAll(
+					".recharts-xAxis .recharts-cartesian-axis-tick-value",
+				),
+			].map((tick) => Number(tick.textContent));
+		await waitFor(() => expect(ticks().at(-1)).toBe(200));
+		const { left, top, width, height } = chart.getBoundingClientRect();
+		const at = (share: number) => ({
+			clientX: left + width * share,
+			clientY: top + height / 2,
+		});
+		fireEvent.mouseDown(chart, at(0.4));
+		fireEvent.mouseMove(chart, at(0.6));
+		await waitFor(() =>
+			expect(
+				canvasElement.querySelector(".recharts-reference-area"),
+			).toBeInTheDocument(),
+		);
+		// The mouse is released outside the chart.
+		fireEvent.mouseUp(window);
+		const reset = await canvas.findByRole("button", { name: "Reset zoom" });
+		await expect(ticks()[0]).toBeGreaterThan(50);
+		await expect(ticks().at(-1)).toBeLessThan(150);
+		await userEvent.click(reset);
+		await expect(ticks().at(-1)).toBe(200);
+		await expect(reset).not.toBeInTheDocument();
 	},
 };
 

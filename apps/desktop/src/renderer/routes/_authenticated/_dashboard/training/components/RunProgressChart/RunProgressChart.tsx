@@ -1,6 +1,7 @@
 import type { RunMetricSample } from "@anvil/core";
 import { Trans } from "@lingui/react/macro";
 import { useFormat } from "@superset/i18n/use-format";
+import { Button } from "@superset/ui/button";
 import {
 	ChartContainer,
 	ChartTooltip,
@@ -22,6 +23,7 @@ import {
 	CartesianGrid,
 	Line,
 	LineChart,
+	ReferenceArea,
 	ReferenceDot,
 	XAxis,
 	YAxis,
@@ -35,6 +37,7 @@ import {
 } from "../../utils/runMetrics";
 import { CurveEndPoint } from "./components/CurveEndPoint";
 import { SavePictureButton } from "./components/SavePictureButton";
+import { useDragZoom } from "./hooks/useDragZoom";
 import { smooth } from "./utils/smooth";
 
 interface RunProgressChartProps {
@@ -59,6 +62,7 @@ export function RunProgressChart({
 	const chartRef = useRef<HTMLDivElement>(null);
 	const [wantsSmooth, setSmooth] = useState(false);
 	const [wantsLog, setLog] = useState(false);
+	const zoom = useDragZoom(!compact);
 	const [selectedMetric, setSelectedMetric] = useState<string | undefined>();
 	const metrics = Array.from(
 		new Set(
@@ -113,6 +117,13 @@ export function RunProgressChart({
 		(a, b) => (a.step ?? 0) - (b.step ?? 0),
 	);
 	if (!points.length) return null;
+	const { range } = zoom;
+	const inRange = range
+		? points.filter(({ step = 0 }) => step >= range.from && step <= range.to)
+		: points;
+	// Another metric can have no curve in the chosen steps.
+	const isZoomed = range !== null && inRange.length > 1;
+	const visible = isZoomed ? inRange : points;
 	const last =
 		shown.length === 1 && shown[0]?.index === 0 ? points.at(-1) : undefined;
 	const shortStep = (step: number) =>
@@ -143,6 +154,17 @@ export function RunProgressChart({
 				</div>
 				{!compact && (
 					<div className="ml-auto flex items-center gap-1">
+						{isZoomed && (
+							<Button
+								type="button"
+								size="sm"
+								variant="ghost"
+								className="text-xs"
+								onClick={zoom.reset}
+							>
+								<Trans>Reset zoom</Trans>
+							</Button>
+						)}
 						{canSmooth && (
 							<Toggle
 								size="sm"
@@ -201,11 +223,14 @@ export function RunProgressChart({
 				<ChartContainer
 					config={config}
 					className={
-						compact ? "aspect-auto h-16 w-full" : "aspect-auto h-64 w-full"
+						compact
+							? "aspect-auto h-16 w-full"
+							: "aspect-auto h-64 w-full cursor-crosshair select-none"
 					}
 				>
 					<LineChart
-						data={points}
+						data={visible}
+						{...zoom.handlers}
 						accessibilityLayer
 						margin={
 							compact
@@ -281,7 +306,15 @@ export function RunProgressChart({
 									connectNulls
 								/>
 							))}
-						{last && (
+						{zoom.selection && (
+							<ReferenceArea
+								x1={Math.max(zoom.selection.from, visible[0]?.step ?? 0)}
+								x2={Math.min(zoom.selection.to, visible.at(-1)?.step ?? 0)}
+								fill="var(--foreground)"
+								fillOpacity={0.1}
+							/>
+						)}
+						{last && visible.includes(last) && (
 							<ReferenceDot
 								x={last.step}
 								y={last.run0}

@@ -202,6 +202,10 @@ the logs of Hugging Face Trainer, lines such as `step 10 loss 0.5`, JSON lines
 such as `{"step": 10, "loss": 0.5}`, and the values beside a `tqdm` progress bar.
 It also finds checkpoints that Trainer saves in the project.
 
+Drag across a chart to zoom into those steps. **Reset zoom** shows the whole run
+again. If you drag past the right edge of a run that still trains, new steps are
+added as they arrive.
+
 ### Checkpoints
 
 Anvil copies the checkpoints of a script into the folder of its run, with their
