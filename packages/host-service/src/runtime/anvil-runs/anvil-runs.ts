@@ -1072,6 +1072,15 @@ export class AnvilRuns {
 	}
 
 	/** Turns a run and one of its checkpoints into something that a script can open. */
+	/** Without a request, the queue hides NVIDIA GPUs from the script. */
+	async evaluationGpuCount(source: ModelSource) {
+		if (source.tiny) return undefined;
+		const gpus = await (this.dependencies.discoverGpus ?? discoverGpus)().catch(
+			() => [],
+		);
+		return gpus.length > 0 ? 1 : undefined;
+	}
+
 	async modelSource({
 		model,
 		checkpointRunId,

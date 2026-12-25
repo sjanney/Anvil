@@ -252,6 +252,8 @@ start side by side when their GPUs are free, and wait in order when they are not
 Anvil refuses a run that asks for a GPU that the machine does not have. It
 reserves GPUs for all Anvil hosts of the same user on the machine, but it does
 not see programs that start outside Anvil. GPU runs need Linux and `nvidia-smi`.
+An eval asks for one GPU by itself when the machine has one. The starter model
+runs on the CPU.
 
 When you cancel a run, Anvil sends SIGTERM to its process group. The script has
 30 seconds to save a checkpoint before Anvil sends SIGKILL. A run that exits
