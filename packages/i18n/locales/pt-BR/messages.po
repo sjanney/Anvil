@@ -613,9 +613,11 @@ msgid "{0} more. Refine your search"
 msgstr "mais {0}. Refine sua busca"
 
 #. placeholder {0}: formatBytes(usedBytes)
+#. placeholder {0}: formatNumber(current + 1)
 #. placeholder {0}: formatNumber(group.runs.length)
 #. placeholder {1}: formatBytes(totalBytes)
 #. placeholder {1}: formatNumber(group.experiment.maxRuns)
+#. placeholder {1}: formatNumber(matchCount)
 msgid "{0} of {1}"
 msgstr "{0} de {1}"
 
@@ -20764,6 +20766,9 @@ msgstr "Buscar texto no visualizador de arquivos renderizado"
 msgid "Search the leaderboard for a fighter"
 msgstr "Buscar um adversário na classificação"
 
+msgid "Search the output"
+msgstr "Buscar na saída"
+
 msgid "Search the web"
 msgstr "Pesquise na web"
 
@@ -21616,6 +21621,9 @@ msgstr "Mostrar o painel de diff"
 
 msgid "Show emails"
 msgstr "Mostrar e-mails"
+
+msgid "Show error"
+msgstr "Mostrar erro"
 
 msgid "Show everyone who opened this page"
 msgstr "Mostrar todos que abriram esta página"

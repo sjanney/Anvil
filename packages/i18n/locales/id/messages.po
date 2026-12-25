@@ -613,9 +613,11 @@ msgid "{0} more. Refine your search"
 msgstr "{0} lagi. Persempit pencarian Anda"
 
 #. placeholder {0}: formatBytes(usedBytes)
+#. placeholder {0}: formatNumber(current + 1)
 #. placeholder {0}: formatNumber(group.runs.length)
 #. placeholder {1}: formatBytes(totalBytes)
 #. placeholder {1}: formatNumber(group.experiment.maxRuns)
+#. placeholder {1}: formatNumber(matchCount)
 msgid "{0} of {1}"
 msgstr "{0} dari {1}"
 
@@ -20764,6 +20766,9 @@ msgstr "Cari teks di penampil file"
 msgid "Search the leaderboard for a fighter"
 msgstr "Cari lawan di papan peringkat"
 
+msgid "Search the output"
+msgstr "Cari di keluaran"
+
 msgid "Search the web"
 msgstr "Cari di web"
 
@@ -21616,6 +21621,9 @@ msgstr "Tampilkan panel diff"
 
 msgid "Show emails"
 msgstr "Tampilkan email"
+
+msgid "Show error"
+msgstr "Tampilkan kesalahan"
 
 msgid "Show everyone who opened this page"
 msgstr "Tampilkan semua yang membuka halaman ini"

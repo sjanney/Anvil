@@ -18,6 +18,7 @@ import { PANE_TAB } from "../../../constants";
 import { useRunStatusLabel } from "../../../hooks/useRunStatusLabel";
 import type { RunRecord } from "../../../types";
 import { lossCurves } from "../../../utils/lossCurves";
+import { runFailure } from "../../../utils/runFailure";
 import { headlineMetric } from "../../../utils/runMetrics";
 import type { Relaunch } from "../../hooks/useRelaunchRun";
 import { LostContactNote } from "./components/LostContactNote";
@@ -351,6 +352,12 @@ export function RunRecordView({
 				>
 					<RunOutput
 						fill
+						fileName={`${run.spec.name}.log`}
+						errorLine={
+							run.status === "failed"
+								? runFailure(run.logTail, run.exitCode).line
+								: null
+						}
 						logTail={run.logTail}
 						logTruncated={run.logTruncated}
 					/>
