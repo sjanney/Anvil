@@ -23,6 +23,7 @@ import {
 } from "../local";
 import { resolveRunTarget } from "../target";
 import { registerModelTools } from "./model-tools";
+import { markOutsideText, OUTSIDE_TEXT_RULE } from "./outside-text";
 import { structured, withSuggestions } from "./structured";
 import { registerTeamTools } from "./team-tools";
 
@@ -84,8 +85,13 @@ const reads = {
 export function createTrainingServer(
 	host: () => ReturnType<typeof localRunClient>,
 ) {
-	const server = withSuggestions(
-		new McpServer({ name: "anvil-training", version: "1.0.0" }),
+	const server = markOutsideText(
+		withSuggestions(
+			new McpServer(
+				{ name: "anvil-training", version: "1.0.0" },
+				{ instructions: OUTSIDE_TEXT_RULE },
+			),
+		),
 	);
 
 	server.registerTool(

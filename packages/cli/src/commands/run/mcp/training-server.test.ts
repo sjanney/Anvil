@@ -50,6 +50,7 @@ test("an agent launches, reads and cancels a run", async () => {
 		run: { id, status: "running" },
 	});
 	expect(await call("run_logs", { id, lines: 2 })).toEqual({
+		notice: expect.any(String),
 		log: "two\nthree",
 		truncated: true,
 	});
