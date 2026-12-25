@@ -11,7 +11,8 @@ permissions:
 
 concurrency:
   # The name of the calling workflow, so a release never cancels the checks of main.
-  group: anvil-ci-${{ github.workflow }}-${{ github.event.pull_request.number || github.sha }}
+  # A push to main cancels the run of the push before it. A release keeps its own run.
+  group: anvil-ci-${{ github.workflow }}-${{ github.event.pull_request.number || (github.event_name == 'push' && github.ref) || github.sha }}
   cancel-in-progress: true
 
 jobs:
