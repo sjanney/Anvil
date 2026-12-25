@@ -3,6 +3,7 @@ import { Popover, PopoverContent, PopoverTrigger } from "@superset/ui/popover";
 import { cn } from "@superset/ui/utils";
 import type { ReactNode } from "react";
 import { LuCircleHelp } from "react-icons/lu";
+import { useTrainingExplanationsStore } from "renderer/stores/training-explanations";
 
 export type Term =
 	| "steps"
@@ -21,6 +22,8 @@ export function TermHint({
 	className?: string;
 }) {
 	const { t } = useLingui();
+	const shown = useTrainingExplanationsStore((state) => state.shown);
+	if (!shown) return null;
 	const terms: Record<Term, { name: string; text: ReactNode }> = {
 		steps: {
 			name: t`Training steps`,
