@@ -150,6 +150,32 @@ test("a run with 180 checkpoints shows its last and its best one", async () => {
 	await runs.stop();
 });
 
+test("keeps a model that a run uses, but not one with a longer name", async () => {
+	using host = setup();
+	const runs = host.open();
+	const removed: string[] = [];
+	runs.modelDownloads.remove = async (id) => {
+		removed.push(id);
+		return true;
+	};
+	await runs.launch(
+		"project",
+		undefined,
+		spec("Tune", { args: ["-c", "script", "--model=org/model-large"] }),
+	);
+	await expect(runs.removeModel("org/model-large")).rejects.toThrow(
+		'The run "Tune" uses this model.',
+	);
+	expect(await runs.removeModel("org/model")).toBe(true);
+
+	await until(() => host.children.length > 0);
+	host.children[0]?.emit("close", 0);
+	await until(() => runs.list()[0]?.status === "succeeded");
+	expect(await runs.removeModel("org/model-large")).toBe(true);
+	expect(removed).toEqual(["org/model", "org/model-large"]);
+	await runs.stop();
+});
+
 test("does not guess the owner of a checkpoint of two runs side by side", async () => {
 	using host = setup();
 	const runs = host.open();
@@ -294,31 +320,5 @@ test("keeps a run that a waiting evaluation needs, and names it", async () => {
 	runs.cancel("eval");
 	await runs.remove("trained");
 	expect(existsSync(folder)).toBe(false);
-	await runs.stop();
-});
-
-test("keeps a model that a run uses, but not one with a longer name", async () => {
-	using host = setup();
-	const runs = host.open();
-	const removed: string[] = [];
-	runs.modelDownloads.remove = async (id) => {
-		removed.push(id);
-		return true;
-	};
-	await runs.launch(
-		"project",
-		undefined,
-		spec("Tune", { args: ["-c", "script", "--model=org/model-large"] }),
-	);
-	await expect(runs.removeModel("org/model-large")).rejects.toThrow(
-		'The run "Tune" uses this model.',
-	);
-	expect(await runs.removeModel("org/model")).toBe(true);
-
-	await until(() => host.children.length > 0);
-	host.children[0]?.emit("close", 0);
-	await until(() => runs.list()[0]?.status === "succeeded");
-	expect(await runs.removeModel("org/model-large")).toBe(true);
-	expect(removed).toEqual(["org/model", "org/model-large"]);
 	await runs.stop();
 });
