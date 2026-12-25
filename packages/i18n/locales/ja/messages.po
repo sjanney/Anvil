@@ -1154,6 +1154,9 @@ msgstr "{count}/日"
 msgid "{credit} of credit goes toward your next invoices."
 msgstr "{credit} のクレジットは次回以降の請求に充当されます。"
 
+msgid "{current} of {count}"
+msgstr "{current} / {count}"
+
 msgid "{current} of {total}"
 msgstr "{total} 件中 {current} 件目"
 
@@ -3903,6 +3906,9 @@ msgstr "これらの行についてAIに質問…"
 msgid "Ask the AI…"
 msgstr "AIに質問…"
 
+msgid "Ask the same question to your model and to the model it started from. Evals ask many questions and count the right answers."
+msgstr "自分のモデルと元のモデルに同じ質問をします。評価では、多くの質問をして正解の数を数えます。"
+
 msgid "Ask to make changes"
 msgstr "変更を依頼"
 
@@ -5362,6 +5368,9 @@ msgstr "Paradevから通知するタイミングを選びます。"
 msgid "Choose where agents started from comments, design mode, and Pages open."
 msgstr "コメント、デザインモード、Pages から起動したエージェントを開く場所を選択します。"
 
+msgid "Choose where to train"
+msgstr "学習する場所を選ぶ"
+
 msgid "CI failed"
 msgstr "CIが失敗しました"
 
@@ -5660,6 +5669,9 @@ msgstr "現在のペインを閉じる"
 
 msgid "Close the current tab"
 msgstr "現在のタブを閉じる"
+
+msgid "Close tour"
+msgstr "ツアーを閉じる"
 
 msgid "Close Window"
 msgstr "ウィンドウを閉じる"
@@ -9519,6 +9531,9 @@ msgstr "<0>{repoSlug}</0>のすべてのスターを、公開時からプロッ�
 msgid "Every surface"
 msgstr "あらゆるサーフェス"
 
+msgid "Every training run is on this page. Start one from a template or from your own script, and watch the loss fall while it trains."
+msgstr "すべての学習の実行がこのページにあります。テンプレートか自分のスクリプトから始めて、学習中に損失が下がる様子を確認できます。"
+
 msgid "Every Wednesday at 9am, review this week's merged PRs and update any docs they made stale."
 msgstr "毎週水曜午前9時に、今週マージされたPRを確認し、古くなったドキュメントを更新する。"
 
@@ -10458,6 +10473,9 @@ msgstr "このチャット内を検索"
 
 msgid "Find is not available for this page"
 msgstr "このページでは検索を使用できません"
+
+msgid "Find models and data"
+msgstr "モデルとデータを探す"
 
 msgid "Find out why my last run failed"
 msgstr "前回の実行が失敗した原因を調べる"
@@ -12954,6 +12972,9 @@ msgstr "少ない"
 
 msgid "less than a minute ago"
 msgstr "1分未満前"
+
+msgid "Let agents work together"
+msgstr "エージェントを協力させる"
 
 msgid "Let an agent use your {browserName} logins?"
 msgstr "エージェントに {browserName} のログインを使わせますか？"
@@ -16668,6 +16689,9 @@ msgstr "このリンクを開きますか？"
 
 msgid "Open this run's workspace"
 msgstr "この実行のワークスペースを開く"
+
+msgid "Open tiny text model"
+msgstr "小規模テキストモデルを開く"
 
 msgid "Open workspace"
 msgstr "ワークスペースを開く"
@@ -20638,6 +20662,9 @@ msgstr "ファイルを検索…"
 msgid "Search fonts..."
 msgstr "フォントを検索..."
 
+msgid "Search for a better result"
+msgstr "より良い結果を探す"
+
 msgid "Search for a command to run..."
 msgstr "実行するコマンドを検索..."
 
@@ -20649,6 +20676,9 @@ msgstr "GitHub issueを検索…"
 
 msgid "Search history"
 msgstr "履歴を検索"
+
+msgid "Search Hugging Face for a model or a dataset. Anvil says which models fit on this computer."
+msgstr "Hugging Face でモデルやデータセットを検索します。このコンピューターに収まるモデルを Anvil が示します。"
 
 msgid "Search in {frameTitle}…"
 msgstr "{frameTitle}内を検索…"
@@ -21264,6 +21294,9 @@ msgstr "セッション"
 #. placeholder {0}: detail.sessions.length
 msgid "Sessions · top {0} by cost"
 msgstr "セッション · コスト上位{0}件"
+
+msgid "Set a goal and a budget. An agent tries ideas and repeats the good ones with other seeds, so a lucky result does not count as better."
+msgstr "目標と予算を設定します。エージェントがアイデアを試し、良いものは別のシードで繰り返すので、偶然の結果は改善とみなされません。"
 
 msgid "Set a goal such as a lower validation loss. An agent runs the trials and reports what worked."
 msgstr "検証損失を下げるなどの目標を設定します。エージェントが試行を行い、効果があったものを報告します。"
@@ -22252,6 +22285,9 @@ msgstr "今月の支出（全プロバイダー）"
 msgid "Split"
 msgstr "分割"
 
+msgid "Split a large job between agents. Each worker gets its own workspace, and you can follow all of them on one page."
+msgstr "大きな作業を複数のエージェントに分けます。それぞれに専用のワークスペースがあり、すべてを 1 つのページで確認できます。"
+
 msgid "Split Along Longer Side"
 msgstr "長い辺に沿って分割"
 
@@ -22530,6 +22566,9 @@ msgstr "タスクビューでLinearやGitHubのIssueから直接ワークスペ�
 
 msgid "Start your first cloud workspace."
 msgstr "最初のクラウドワークスペースを起動しましょう。"
+
+msgid "Start your first run"
+msgstr "最初の実行を始める"
 
 msgid "Start, up to {cost}"
 msgstr "開始（最大 {cost}）"
@@ -23312,6 +23351,9 @@ msgstr "技術面接"
 msgid "Tell any agent to use the <0>superset</0> CLI to spin up workspaces, run tasks, or manage automations."
 msgstr "任意のエージェントに<0>superset</0> CLIを使わせて、ワークスペースの作成、タスクの実行、オートメーションの管理ができます。"
 
+msgid "Tell Claude Code or Codex what you want to improve. It can start runs, read the results and suggest what to try next."
+msgstr "改善したいことを Claude Code や Codex に伝えます。実行を開始し、結果を読み、次に試すことを提案できます。"
+
 msgid "Tell us what is wrong with it. Reporting does not remove the page on its own."
 msgstr "どこに問題があるか教えてください。報告しただけでページが削除されることはありません。"
 
@@ -23396,6 +23438,9 @@ msgstr "利用規約"
 msgctxt "training section"
 msgid "Test"
 msgstr "テスト"
+
+msgid "Test a model"
+msgstr "モデルを試す"
 
 msgid "test the signup flow on my dev server"
 msgstr "開発サーバーで登録フローをテストして"
@@ -24053,6 +24098,9 @@ msgstr "チームの招待は期限切れか、存在しません。チームの
 
 msgid "The template for new workspaces could not be made; the current build was kept"
 msgstr "新しいワークスペース用のテンプレートを作成できませんでした。現在のビルドはそのまま保持されています"
+
+msgid "The tiny text model trains on this computer and needs no GPU. Open it, check the settings and start."
+msgstr "小規模テキストモデルはこのコンピューターで学習でき、GPU は不要です。開いて設定を確認し、開始してください。"
 
 msgid "The title shows everywhere this page is listed and in its link preview."
 msgstr "タイトルはこのページが一覧表示される場所すべてと、リンクのプレビューに表示されます。"
@@ -25026,6 +25074,9 @@ msgstr "支出合計"
 msgid "Total tokens published"
 msgstr "公開したトークンの合計"
 
+msgid "Tour of Anvil"
+msgstr "Anvil のツアー"
+
 msgid "Trace charges and subscriptions"
 msgstr "課金とサブスクリプションを追跡"
 
@@ -25050,6 +25101,9 @@ msgstr "計測期間"
 msgid "Train a character model on sample text using Python 3."
 msgstr "Python 3 を使ってサンプルテキストで文字単位のモデルを学習します。"
 
+msgid "Train a model"
+msgstr "モデルを学習させる"
+
 msgid "Train a tiny model from scratch"
 msgstr "ごく小さなモデルをゼロから学習"
 
@@ -25058,6 +25112,9 @@ msgstr "すべての重みを学習"
 
 msgid "Train from scratch on sample text for 60 steps. Saves validation loss and a checkpoint."
 msgstr "サンプルテキストを使い、60 ステップでゼロから学習します。検証損失とチェックポイントを保存します。"
+
+msgid "Train on this computer, on your own machines over SSH, or on a rented GPU with a spending limit. Nothing that costs money starts before you approve it."
+msgstr "このコンピューター、SSH で接続した自分のマシン、または支出上限付きのレンタル GPU で学習できます。費用がかかるものは、承認するまで始まりません。"
 
 msgid "Training"
 msgstr "学習中"

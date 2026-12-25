@@ -1154,6 +1154,9 @@ msgstr "{count}/Tag"
 msgid "{credit} of credit goes toward your next invoices."
 msgstr "{credit} Guthaben wird mit Ihren nächsten Rechnungen verrechnet."
 
+msgid "{current} of {count}"
+msgstr "{current} von {count}"
+
 msgid "{current} of {total}"
 msgstr "{current} von {total}"
 
@@ -3903,6 +3906,9 @@ msgstr "Frag die KI zu diesen Zeilen…"
 msgid "Ask the AI…"
 msgstr "Frag die KI…"
 
+msgid "Ask the same question to your model and to the model it started from. Evals ask many questions and count the right answers."
+msgstr "Stelle deinem Modell und dem Modell, aus dem es entstanden ist, dieselbe Frage. Evaluierungen stellen viele Fragen und zählen die richtigen Antworten."
+
 msgid "Ask to make changes"
 msgstr "Bitte um Änderungen"
 
@@ -5362,6 +5368,9 @@ msgstr "Wähle, wann Paradev dich anstupst."
 msgid "Choose where agents started from comments, design mode, and Pages open."
 msgstr "Wähle, wo aus Kommentaren, dem Designmodus und Pages gestartete Agenten geöffnet werden."
 
+msgid "Choose where to train"
+msgstr "Wähle, wo trainiert wird"
+
 msgid "CI failed"
 msgstr "CI fehlgeschlagen"
 
@@ -5660,6 +5669,9 @@ msgstr "Den aktuellen Bereich schließen"
 
 msgid "Close the current tab"
 msgstr "Den aktuellen Tab schließen"
+
+msgid "Close tour"
+msgstr "Tour schließen"
 
 msgid "Close Window"
 msgstr "Fenster schließen"
@@ -9519,6 +9531,9 @@ msgstr "Jeder Star auf <0>{repoSlug}</0>, aufgetragen seit dem Launch."
 msgid "Every surface"
 msgstr "Jede Oberfläche"
 
+msgid "Every training run is on this page. Start one from a template or from your own script, and watch the loss fall while it trains."
+msgstr "Auf dieser Seite stehen alle Trainingsläufe. Starte einen aus einer Vorlage oder mit deinem eigenen Skript und sieh zu, wie der Verlust beim Training sinkt."
+
 msgid "Every Wednesday at 9am, review this week's merged PRs and update any docs they made stale."
 msgstr "Jeden Mittwoch um 9 Uhr die diese Woche gemergten PRs durchsehen und die dadurch veraltete Doku aktualisieren."
 
@@ -10458,6 +10473,9 @@ msgstr "In diesem Chat suchen"
 
 msgid "Find is not available for this page"
 msgstr "Die Suche ist für diese Seite nicht verfügbar"
+
+msgid "Find models and data"
+msgstr "Finde Modelle und Daten"
 
 msgid "Find out why my last run failed"
 msgstr "Herausfinden, warum mein letzter Lauf fehlgeschlagen ist"
@@ -12954,6 +12972,9 @@ msgstr "Weniger"
 
 msgid "less than a minute ago"
 msgstr "vor weniger als einer Minute"
+
+msgid "Let agents work together"
+msgstr "Lass Agenten zusammenarbeiten"
 
 msgid "Let an agent use your {browserName} logins?"
 msgstr "Einen Agenten deine angemeldeten {browserName}-Sitzungen nutzen lassen?"
@@ -16668,6 +16689,9 @@ msgstr "Diesen Link öffnen?"
 
 msgid "Open this run's workspace"
 msgstr "Arbeitsbereich dieser Ausführung öffnen"
+
+msgid "Open tiny text model"
+msgstr "Kleines Textmodell öffnen"
 
 msgid "Open workspace"
 msgstr "Arbeitsbereich öffnen"
@@ -20638,6 +20662,9 @@ msgstr "Dateien suchen…"
 msgid "Search fonts..."
 msgstr "Schriften suchen..."
 
+msgid "Search for a better result"
+msgstr "Suche ein besseres Ergebnis"
+
 msgid "Search for a command to run..."
 msgstr "Nach einem auszuführenden Befehl suchen..."
 
@@ -20649,6 +20676,9 @@ msgstr "GitHub-Issues durchsuchen…"
 
 msgid "Search history"
 msgstr "Verlauf durchsuchen"
+
+msgid "Search Hugging Face for a model or a dataset. Anvil says which models fit on this computer."
+msgstr "Suche auf Hugging Face nach einem Modell oder Datensatz. Anvil sagt dir, welche Modelle auf diesen Computer passen."
 
 msgid "Search in {frameTitle}…"
 msgstr "In {frameTitle} suchen…"
@@ -21264,6 +21294,9 @@ msgstr "Sitzungen"
 #. placeholder {0}: detail.sessions.length
 msgid "Sessions · top {0} by cost"
 msgstr "Sitzungen · Top {0} nach Kosten"
+
+msgid "Set a goal and a budget. An agent tries ideas and repeats the good ones with other seeds, so a lucky result does not count as better."
+msgstr "Lege ein Ziel und ein Budget fest. Ein Agent probiert Ideen aus und wiederholt die guten mit anderen Seeds, damit ein Glückstreffer nicht als besser zählt."
 
 msgid "Set a goal such as a lower validation loss. An agent runs the trials and reports what worked."
 msgstr "Lege ein Ziel fest, etwa einen niedrigeren Validierungsverlust. Ein Agent führt die Versuche durch und berichtet, was funktioniert hat."
@@ -22252,6 +22285,9 @@ msgstr "Ausgaben in diesem Monat, alle Anbieter"
 msgid "Split"
 msgstr "Geteilt"
 
+msgid "Split a large job between agents. Each worker gets its own workspace, and you can follow all of them on one page."
+msgstr "Teile eine große Aufgabe auf Agenten auf. Jeder bekommt seinen eigenen Arbeitsbereich, und du kannst alle auf einer Seite verfolgen."
+
 msgid "Split Along Longer Side"
 msgstr "Entlang der längeren Seite teilen"
 
@@ -22530,6 +22566,9 @@ msgstr "Starte Arbeitsbereiche direkt aus Linear- oder GitHub-Issues in der Aufg
 
 msgid "Start your first cloud workspace."
 msgstr "Starte deinen ersten Cloud-Arbeitsbereich."
+
+msgid "Start your first run"
+msgstr "Starte deinen ersten Lauf"
 
 msgid "Start, up to {cost}"
 msgstr "Starten, bis zu {cost}"
@@ -23312,6 +23351,9 @@ msgstr "Technisches Interview"
 msgid "Tell any agent to use the <0>superset</0> CLI to spin up workspaces, run tasks, or manage automations."
 msgstr "Sag jedem Agenten, er soll die <0>superset</0>-CLI nutzen, um Arbeitsbereiche zu starten, Aufgaben auszuführen oder Automatisierungen zu verwalten."
 
+msgid "Tell Claude Code or Codex what you want to improve. It can start runs, read the results and suggest what to try next."
+msgstr "Sag Claude Code oder Codex, was du verbessern möchtest. Der Agent kann Läufe starten, die Ergebnisse lesen und den nächsten Versuch vorschlagen."
+
 msgid "Tell us what is wrong with it. Reporting does not remove the page on its own."
 msgstr "Sag uns, was daran nicht stimmt. Eine Meldung allein entfernt die Seite nicht."
 
@@ -23396,6 +23438,9 @@ msgstr "Nutzungsbedingungen"
 msgctxt "training section"
 msgid "Test"
 msgstr "Testen"
+
+msgid "Test a model"
+msgstr "Teste ein Modell"
 
 msgid "test the signup flow on my dev server"
 msgstr "teste den Registrierungsablauf auf meinem Dev-Server"
@@ -24053,6 +24098,9 @@ msgstr "Die Team-Einladung ist abgelaufen oder existiert nicht. Bitte den Team-E
 
 msgid "The template for new workspaces could not be made; the current build was kept"
 msgstr "Die Vorlage für neue Arbeitsbereiche konnte nicht erstellt werden; der aktuelle Build wurde beibehalten"
+
+msgid "The tiny text model trains on this computer and needs no GPU. Open it, check the settings and start."
+msgstr "Das kleine Textmodell trainiert auf diesem Computer und braucht keine GPU. Öffne es, prüfe die Einstellungen und starte."
 
 msgid "The title shows everywhere this page is listed and in its link preview."
 msgstr "Der Titel erscheint überall dort, wo diese Seite aufgeführt ist, und in ihrer Linkvorschau."
@@ -25026,6 +25074,9 @@ msgstr "Gesamtausgaben"
 msgid "Total tokens published"
 msgstr "Veröffentlichte Tokens insgesamt"
 
+msgid "Tour of Anvil"
+msgstr "Tour durch Anvil"
+
 msgid "Trace charges and subscriptions"
 msgstr "Zahlungen und Abos nachverfolgen"
 
@@ -25050,6 +25101,9 @@ msgstr "Erfassung"
 msgid "Train a character model on sample text using Python 3."
 msgstr "Trainiere mit Python 3 ein Zeichenmodell anhand von Beispieltext."
 
+msgid "Train a model"
+msgstr "Trainiere ein Modell"
+
 msgid "Train a tiny model from scratch"
 msgstr "Ein winziges Modell von Grund auf trainieren"
 
@@ -25058,6 +25112,9 @@ msgstr "Alle Gewichte trainieren"
 
 msgid "Train from scratch on sample text for 60 steps. Saves validation loss and a checkpoint."
 msgstr "Trainiert 60 Schritte von Grund auf mit Beispieltext. Speichert den Validierungsverlust und einen Checkpoint."
+
+msgid "Train on this computer, on your own machines over SSH, or on a rented GPU with a spending limit. Nothing that costs money starts before you approve it."
+msgstr "Trainiere auf diesem Computer, über SSH auf deinen eigenen Maschinen oder auf einer gemieteten GPU mit Ausgabenlimit. Nichts, was Geld kostet, startet ohne deine Zustimmung."
 
 msgid "Training"
 msgstr "Trainiert"

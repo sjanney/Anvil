@@ -1154,6 +1154,9 @@ msgstr "{count}/天"
 msgid "{credit} of credit goes toward your next invoices."
 msgstr "{credit} 的抵扣额将用于后续账单。"
 
+msgid "{current} of {count}"
+msgstr "第 {current} 步，共 {count} 步"
+
 msgid "{current} of {total}"
 msgstr "第 {current} 项，共 {total} 项"
 
@@ -3903,6 +3906,9 @@ msgstr "就这几行向AI提问…"
 msgid "Ask the AI…"
 msgstr "问问AI…"
 
+msgid "Ask the same question to your model and to the model it started from. Evals ask many questions and count the right answers."
+msgstr "向你的模型和它的原始模型提出同一个问题。评估会提出许多问题，并统计答对的数量。"
+
 msgid "Ask to make changes"
 msgstr "请求进行修改"
 
@@ -5362,6 +5368,9 @@ msgstr "选择Paradev在什么时候通知你。"
 msgid "Choose where agents started from comments, design mode, and Pages open."
 msgstr "选择从评论、设计模式和 Pages 启动的智能体的打开位置。"
 
+msgid "Choose where to train"
+msgstr "选择训练位置"
+
 msgid "CI failed"
 msgstr "CI失败"
 
@@ -5660,6 +5669,9 @@ msgstr "关闭当前窗格"
 
 msgid "Close the current tab"
 msgstr "关闭当前标签页"
+
+msgid "Close tour"
+msgstr "关闭导览"
 
 msgid "Close Window"
 msgstr "关闭窗口"
@@ -9519,6 +9531,9 @@ msgstr "<0>{repoSlug}</0>的每一个星标，自发布起绘制。"
 msgid "Every surface"
 msgstr "全平台覆盖"
 
+msgid "Every training run is on this page. Start one from a template or from your own script, and watch the loss fall while it trains."
+msgstr "所有训练运行都在此页面。从模板或你自己的脚本开始，并在训练时观察损失下降。"
+
 msgid "Every Wednesday at 9am, review this week's merged PRs and update any docs they made stale."
 msgstr "每周三上午9点，回顾本周合并的PR，更新被它们改过时的文档。"
 
@@ -10458,6 +10473,9 @@ msgstr "在此聊天中查找"
 
 msgid "Find is not available for this page"
 msgstr "此页面无法使用查找"
+
+msgid "Find models and data"
+msgstr "查找模型和数据"
 
 msgid "Find out why my last run failed"
 msgstr "找出上次运行失败的原因"
@@ -12954,6 +12972,9 @@ msgstr "少"
 
 msgid "less than a minute ago"
 msgstr "不到一分钟前"
+
+msgid "Let agents work together"
+msgstr "让智能体协同工作"
 
 msgid "Let an agent use your {browserName} logins?"
 msgstr "允许智能体使用你的 {browserName} 登录信息吗？"
@@ -16668,6 +16689,9 @@ msgstr "打开此链接？"
 
 msgid "Open this run's workspace"
 msgstr "打开此次运行的工作区"
+
+msgid "Open tiny text model"
+msgstr "打开微型文本模型"
 
 msgid "Open workspace"
 msgstr "打开工作区"
@@ -20638,6 +20662,9 @@ msgstr "搜索文件…"
 msgid "Search fonts..."
 msgstr "搜索字体..."
 
+msgid "Search for a better result"
+msgstr "寻找更好的结果"
+
 msgid "Search for a command to run..."
 msgstr "搜索要运行的命令..."
 
@@ -20649,6 +20676,9 @@ msgstr "搜索GitHub议题…"
 
 msgid "Search history"
 msgstr "搜索历史"
+
+msgid "Search Hugging Face for a model or a dataset. Anvil says which models fit on this computer."
+msgstr "在 Hugging Face 上搜索模型或数据集。Anvil 会告诉你哪些模型适合这台电脑。"
 
 msgid "Search in {frameTitle}…"
 msgstr "在{frameTitle}中搜索…"
@@ -21264,6 +21294,9 @@ msgstr "会话"
 #. placeholder {0}: detail.sessions.length
 msgid "Sessions · top {0} by cost"
 msgstr "会话 · 按费用排名前{0}"
+
+msgid "Set a goal and a budget. An agent tries ideas and repeats the good ones with other seeds, so a lucky result does not count as better."
+msgstr "设定目标和预算。智能体会尝试各种想法，并用其他种子重复好的想法，因此偶然的好结果不算更好。"
 
 msgid "Set a goal such as a lower validation loss. An agent runs the trials and reports what worked."
 msgstr "设定一个目标，例如更低的验证损失。智能体会进行试验，并报告哪些方法有效。"
@@ -22252,6 +22285,9 @@ msgstr "本月支出，所有提供商"
 msgid "Split"
 msgstr "分屏"
 
+msgid "Split a large job between agents. Each worker gets its own workspace, and you can follow all of them on one page."
+msgstr "将大型任务分给多个智能体。每个智能体都有自己的工作区，你可以在一个页面上跟踪它们。"
+
 msgid "Split Along Longer Side"
 msgstr "沿较长边拆分"
 
@@ -22530,6 +22566,9 @@ msgstr "在任务视图中直接从 Linear 或 GitHub 议题启动工作区，�
 
 msgid "Start your first cloud workspace."
 msgstr "启动你的第一个云工作区。"
+
+msgid "Start your first run"
+msgstr "开始你的第一次运行"
 
 msgid "Start, up to {cost}"
 msgstr "开始，最多 {cost}"
@@ -23312,6 +23351,9 @@ msgstr "技术面试"
 msgid "Tell any agent to use the <0>superset</0> CLI to spin up workspaces, run tasks, or manage automations."
 msgstr "让任意智能体用<0>superset</0> CLI来创建工作区、运行任务或管理自动化。"
 
+msgid "Tell Claude Code or Codex what you want to improve. It can start runs, read the results and suggest what to try next."
+msgstr "告诉 Claude Code 或 Codex 你想改进什么。它可以启动运行、读取结果，并建议下一步尝试什么。"
+
 msgid "Tell us what is wrong with it. Reporting does not remove the page on its own."
 msgstr "请告诉我们问题所在。举报本身不会移除该页面。"
 
@@ -23396,6 +23438,9 @@ msgstr "服务条款"
 msgctxt "training section"
 msgid "Test"
 msgstr "测试"
+
+msgid "Test a model"
+msgstr "测试模型"
 
 msgid "test the signup flow on my dev server"
 msgstr "在我的开发服务器上测试注册流程"
@@ -24053,6 +24098,9 @@ msgstr "该团队邀请已过期或不存在。请向团队所有者索取新链
 
 msgid "The template for new workspaces could not be made; the current build was kept"
 msgstr "无法创建用于新工作区的模板；已保留当前构建"
+
+msgid "The tiny text model trains on this computer and needs no GPU. Open it, check the settings and start."
+msgstr "微型文本模型在这台电脑上训练，不需要 GPU。打开它，检查设置，然后开始。"
 
 msgid "The title shows everywhere this page is listed and in its link preview."
 msgstr "标题会显示在此页面列出的所有位置以及链接预览中。"
@@ -25026,6 +25074,9 @@ msgstr "总花费"
 msgid "Total tokens published"
 msgstr "已公开的 Token 总数"
 
+msgid "Tour of Anvil"
+msgstr "Anvil 导览"
+
 msgid "Trace charges and subscriptions"
 msgstr "追踪扣款和订阅"
 
@@ -25050,6 +25101,9 @@ msgstr "已跟踪"
 msgid "Train a character model on sample text using Python 3."
 msgstr "使用 Python 3 在示例文本上训练字符级模型。"
 
+msgid "Train a model"
+msgstr "训练模型"
+
 msgid "Train a tiny model from scratch"
 msgstr "从零开始训练微型模型"
 
@@ -25058,6 +25112,9 @@ msgstr "训练全部权重"
 
 msgid "Train from scratch on sample text for 60 steps. Saves validation loss and a checkpoint."
 msgstr "使用示例文本从零开始训练 60 步。保存验证损失和一个检查点。"
+
+msgid "Train on this computer, on your own machines over SSH, or on a rented GPU with a spending limit. Nothing that costs money starts before you approve it."
+msgstr "在这台电脑上、通过 SSH 在你自己的机器上，或在有支出上限的租用 GPU 上训练。任何需要花钱的操作都要经你批准才会开始。"
 
 msgid "Training"
 msgstr "训练中"
