@@ -3420,6 +3420,9 @@ msgstr "Anthropic拒绝了此令牌。"
 msgid "Anvil also stops a run when its loss explodes or is not a number."
 msgstr "当损失激增或不是数字时，Anvil 也会停止运行。"
 
+msgid "Anvil can check the data when Python has the training packages."
+msgstr "Python 装有训练所需的软件包时，Anvil 才能检查数据。"
+
 msgid "Anvil can install them in its own Python, so yours does not change. They can take 6 GB of disk space."
 msgstr "Anvil 可以把它们安装到自己的 Python 中，你的 Python 不会改变。它们可能占用 6 GB 磁盘空间。"
 
@@ -3446,6 +3449,9 @@ msgstr "Anvil 没有找到 GPU，因此运行会逐个使用 CPU。"
 
 msgid "Anvil found no GPU. Runs there use the CPU."
 msgstr "Anvil 未发现 GPU。那里的运行使用 CPU。"
+
+msgid "Anvil found no problems."
+msgstr "Anvil 未发现问题。"
 
 msgid "Anvil has no saved code for this run. It saves the code of each run in a Git project."
 msgstr "Anvil 没有保存此运行的代码。在 Git 项目中，它会保存每次运行的代码。"
@@ -4934,6 +4940,9 @@ msgstr "截取您屏幕上的内容"
 msgid "Card"
 msgstr "卡片"
 
+msgid "Card numbers"
+msgstr "银行卡号"
+
 msgid "Careers"
 msgstr "招聘"
 
@@ -5238,6 +5247,9 @@ msgstr "正在检查拉取请求"
 
 msgid "Checking pull requests in {what}"
 msgstr "正在检查 {what} 的拉取请求"
+
+msgid "Checking the data…"
+msgstr "正在检查数据…"
 
 msgid "Checking the download…"
 msgstr "正在校验下载…"
@@ -6578,6 +6590,9 @@ msgstr "已复制到剪贴板。"
 
 msgid "Copied!"
 msgstr "已复制！"
+
+msgid "Copies of another row"
+msgstr "与其他行重复"
 
 msgid "Copy"
 msgstr "复制"
@@ -8021,6 +8036,9 @@ msgstr "数据"
 msgid "Data & APIs"
 msgstr "数据与 API"
 
+msgid "Data check"
+msgstr "数据检查"
+
 msgid "Data display"
 msgstr "数据展示"
 
@@ -9284,6 +9302,9 @@ msgstr "邮箱"
 msgid "Email address"
 msgstr "邮箱地址"
 
+msgid "Email addresses"
+msgstr "电子邮件地址"
+
 msgid "Email hidden"
 msgstr "邮箱已隐藏"
 
@@ -10538,6 +10559,10 @@ msgstr "第一页"
 
 msgid "First rows"
 msgstr "前几行"
+
+#. placeholder {0}: formatList(examples.map(String))
+msgid "First rows: {0}"
+msgstr "前几行：{0}"
 
 msgid "First time? Turn on device code sign-in in <0>ChatGPT settings</0>."
 msgstr "首次使用？请在 <0>ChatGPT 设置</0>中开启设备代码登录。"
@@ -13563,6 +13588,9 @@ msgstr "标志"
 msgid "Logs"
 msgstr "日志"
 
+msgid "Long rows, which can be cut off"
+msgstr "可能被截断的长行"
+
 msgid "Long-horizon reliability crosses a threshold. Work assigned at 6pm is mergeable at 9am often enough that not scheduling the overnight shift feels like leaving a factory idle."
 msgstr "长周期可靠性越过了一个门槛。傍晚6点派出去的活儿，早上9点常常已经可以合并，以至于不排夜班就像让工厂空转。"
 
@@ -14239,6 +14267,10 @@ msgstr "已连接多个Linear账号。请断开Linear连接，然后连接你想
 
 msgid "More ways to create"
 msgstr "更多创建方式"
+
+#. placeholder {0}: uneven.label
+msgid "Most answers are “{0}”"
+msgstr "大多数答案是“{0}”"
 
 msgid "most developers"
 msgstr "多数开发者"
@@ -20055,6 +20087,10 @@ msgstr "行有变更"
 msgid "Rows per page"
 msgstr "每页行数"
 
+#. placeholder {0}: formatList(examples.map(String))
+msgid "Rows: {0}"
+msgstr "行：{0}"
+
 msgid "Run"
 msgstr "运行"
 
@@ -25105,6 +25141,11 @@ msgstr "训练中"
 
 msgid "Training {activeName}"
 msgstr "正在训练 {activeName}"
+
+#. placeholder {0}: formatNumber(usable)
+#. placeholder {1}: formatNumber(rows)
+msgid "Training can use {0} of {1} rows."
+msgstr "{1} 行中有 {0} 行可用于训练。"
 
 msgid "Training could not be set up"
 msgstr "无法设置训练环境"

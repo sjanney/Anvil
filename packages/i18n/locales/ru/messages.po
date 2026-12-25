@@ -3420,6 +3420,9 @@ msgstr "Anthropic отклонил этот токен."
 msgid "Anvil also stops a run when its loss explodes or is not a number."
 msgstr "Anvil также останавливает запуск, если его функция потерь резко растёт или не является числом."
 
+msgid "Anvil can check the data when Python has the training packages."
+msgstr "Anvil может проверить данные, когда в Python есть пакеты для обучения."
+
 msgid "Anvil can install them in its own Python, so yours does not change. They can take 6 GB of disk space."
 msgstr "Anvil может установить их в собственный Python, поэтому ваш не изменится. Они могут занять 6 ГБ на диске."
 
@@ -3446,6 +3449,9 @@ msgstr "Anvil не нашёл GPU, поэтому запуски идут на C
 
 msgid "Anvil found no GPU. Runs there use the CPU."
 msgstr "Anvil не нашёл GPU. Запуски там используют CPU."
+
+msgid "Anvil found no problems."
+msgstr "Anvil не нашёл проблем."
 
 msgid "Anvil has no saved code for this run. It saves the code of each run in a Git project."
 msgstr "У Anvil нет сохранённого кода этого запуска. Код каждого запуска сохраняется в проекте Git."
@@ -4934,6 +4940,9 @@ msgstr "Записывать содержимое экрана"
 msgid "Card"
 msgstr "Карточка"
 
+msgid "Card numbers"
+msgstr "Номера карт"
+
 msgid "Careers"
 msgstr "Вакансии"
 
@@ -5238,6 +5247,9 @@ msgstr "Проверяю пул-реквесты"
 
 msgid "Checking pull requests in {what}"
 msgstr "Проверяю пул-реквесты в {what}"
+
+msgid "Checking the data…"
+msgstr "Проверка данных…"
 
 msgid "Checking the download…"
 msgstr "Проверка загрузки…"
@@ -6578,6 +6590,9 @@ msgstr "Скопировано в буфер обмена."
 
 msgid "Copied!"
 msgstr "Скопировано!"
+
+msgid "Copies of another row"
+msgstr "Копии другой строки"
 
 msgid "Copy"
 msgstr "Копировать"
@@ -8021,6 +8036,9 @@ msgstr "Данные"
 msgid "Data & APIs"
 msgstr "Данные и API"
 
+msgid "Data check"
+msgstr "Проверка данных"
+
 msgid "Data display"
 msgstr "Отображение данных"
 
@@ -9284,6 +9302,9 @@ msgstr "Email"
 msgid "Email address"
 msgstr "Адрес email"
 
+msgid "Email addresses"
+msgstr "Адреса эл. почты"
+
 msgid "Email hidden"
 msgstr "Email скрыт"
 
@@ -10538,6 +10559,10 @@ msgstr "Первая страница"
 
 msgid "First rows"
 msgstr "Первые строки"
+
+#. placeholder {0}: formatList(examples.map(String))
+msgid "First rows: {0}"
+msgstr "Первые строки: {0}"
 
 msgid "First time? Turn on device code sign-in in <0>ChatGPT settings</0>."
 msgstr "Впервые? Включите вход по коду устройства в <0>настройках ChatGPT</0>."
@@ -13563,6 +13588,9 @@ msgstr "Логотипы"
 msgid "Logs"
 msgstr "Логи"
 
+msgid "Long rows, which can be cut off"
+msgstr "Длинные строки, которые могут быть обрезаны"
+
 msgid "Long-horizon reliability crosses a threshold. Work assigned at 6pm is mergeable at 9am often enough that not scheduling the overnight shift feels like leaving a factory idle."
 msgstr "Надёжность на длинной дистанции переходит порог. Работа, выданная в 18:00, достаточно часто готова к объединению в 9:00, чтобы не поставить ночную смену казалось простоем фабрики."
 
@@ -14239,6 +14267,10 @@ msgstr "Подключено несколько аккаунтов Linear. От�
 
 msgid "More ways to create"
 msgstr "Другие способы создания"
+
+#. placeholder {0}: uneven.label
+msgid "Most answers are “{0}”"
+msgstr "Большинство ответов — «{0}»"
 
 msgid "most developers"
 msgstr "большинство разработчиков"
@@ -20055,6 +20087,10 @@ msgstr "Строки изменены"
 msgid "Rows per page"
 msgstr "Строк на странице"
 
+#. placeholder {0}: formatList(examples.map(String))
+msgid "Rows: {0}"
+msgstr "Строки: {0}"
+
 msgid "Run"
 msgstr "Запустить"
 
@@ -25105,6 +25141,11 @@ msgstr "Обучение"
 
 msgid "Training {activeName}"
 msgstr "Обучается {activeName}"
+
+#. placeholder {0}: formatNumber(usable)
+#. placeholder {1}: formatNumber(rows)
+msgid "Training can use {0} of {1} rows."
+msgstr "Для обучения подходит строк: {0} из {1}."
 
 msgid "Training could not be set up"
 msgstr "Не удалось настроить обучение"

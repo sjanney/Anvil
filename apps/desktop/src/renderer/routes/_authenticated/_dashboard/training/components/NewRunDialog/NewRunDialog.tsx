@@ -97,6 +97,8 @@ interface NewRunDialogProps {
 	onAddProject: () => void;
 	/** Offers the packages that a fine-tune on this machine needs. */
 	setup?: ReactNode;
+	/** Shows the problems of the dataset before the run starts. */
+	dataCheck?: (input: { projectId: string; dataset: string }) => ReactNode;
 	/** Set to keep what was typed after the dialog closes. */
 	draftKey?: string;
 }
@@ -135,6 +137,7 @@ export function NewRunDialog({
 	onAskAgent,
 	onAddProject,
 	setup,
+	dataCheck,
 	draftKey,
 }: NewRunDialogProps) {
 	const { t } = useLingui();
@@ -426,14 +429,18 @@ export function NewRunDialog({
 							)}
 						</div>
 					) : reviewing && draft ? (
-						<RunReview
-							draft={draft}
-							recipe={recipe}
-							compute={compute}
-							paid={isPaid ? selected : undefined}
-							placeName={placeName(place, places)}
-							maxMinutes={minutes}
-						/>
+						<>
+							<RunReview
+								draft={draft}
+								recipe={recipe}
+								compute={compute}
+								paid={isPaid ? selected : undefined}
+								placeName={placeName(place, places)}
+								maxMinutes={minutes}
+							/>
+							{draft.recipe === "lora" &&
+								dataCheck?.({ projectId, dataset: draft.dataset })}
+						</>
 					) : (
 						<GuidedRunFields
 							recipe={recipe}

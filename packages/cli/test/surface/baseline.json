@@ -3370,6 +3370,30 @@
 				}
 			]
 		},
+		"run check-data": {
+			"runnable": true,
+			"sandbox": false,
+			"options": [
+				{
+					"name": "data-dir",
+					"aliases": [],
+					"type": "string",
+					"required": false
+				},
+				{
+					"name": "project",
+					"aliases": [],
+					"type": "string",
+					"required": false
+				}
+			],
+			"args": [
+				{
+					"name": "dataset",
+					"required": true
+				}
+			]
+		},
 		"run compare": {
 			"runnable": true,
 			"sandbox": false,

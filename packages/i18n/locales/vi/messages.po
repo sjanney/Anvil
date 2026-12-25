@@ -3420,6 +3420,9 @@ msgstr "Anthropic đã từ chối token này."
 msgid "Anvil also stops a run when its loss explodes or is not a number."
 msgstr "Anvil cũng dừng lượt chạy khi giá trị mất mát tăng vọt hoặc không phải là số."
 
+msgid "Anvil can check the data when Python has the training packages."
+msgstr "Anvil có thể kiểm tra dữ liệu khi Python có các gói huấn luyện."
+
 msgid "Anvil can install them in its own Python, so yours does not change. They can take 6 GB of disk space."
 msgstr "Anvil có thể cài chúng vào Python riêng, nên Python của bạn không thay đổi. Chúng có thể chiếm 6 GB dung lượng đĩa."
 
@@ -3446,6 +3449,9 @@ msgstr "Anvil không tìm thấy GPU nên các lượt chạy dùng CPU, lần l
 
 msgid "Anvil found no GPU. Runs there use the CPU."
 msgstr "Anvil không tìm thấy GPU. Các lượt chạy ở đó dùng CPU."
+
+msgid "Anvil found no problems."
+msgstr "Anvil không tìm thấy vấn đề nào."
 
 msgid "Anvil has no saved code for this run. It saves the code of each run in a Git project."
 msgstr "Anvil không có mã đã lưu cho lượt chạy này. Anvil lưu mã của mỗi lượt chạy trong dự án Git."
@@ -4934,6 +4940,9 @@ msgstr "Chụp nội dung màn hình của bạn"
 msgid "Card"
 msgstr "Thẻ"
 
+msgid "Card numbers"
+msgstr "Số thẻ"
+
 msgid "Careers"
 msgstr "Tuyển dụng"
 
@@ -5238,6 +5247,9 @@ msgstr "Đang kiểm tra pull request"
 
 msgid "Checking pull requests in {what}"
 msgstr "Đang kiểm tra pull request trong {what}"
+
+msgid "Checking the data…"
+msgstr "Đang kiểm tra dữ liệu…"
 
 msgid "Checking the download…"
 msgstr "Đang kiểm tra tệp tải về…"
@@ -6578,6 +6590,9 @@ msgstr "Đã sao chép vào clipboard."
 
 msgid "Copied!"
 msgstr "Đã sao chép!"
+
+msgid "Copies of another row"
+msgstr "Bản sao của một hàng khác"
 
 msgid "Copy"
 msgstr "Sao chép"
@@ -8021,6 +8036,9 @@ msgstr "Dữ liệu"
 msgid "Data & APIs"
 msgstr "Dữ liệu & API"
 
+msgid "Data check"
+msgstr "Kiểm tra dữ liệu"
+
 msgid "Data display"
 msgstr "Hiển thị dữ liệu"
 
@@ -9284,6 +9302,9 @@ msgstr "Email"
 msgid "Email address"
 msgstr "Địa chỉ email"
 
+msgid "Email addresses"
+msgstr "Địa chỉ email"
+
 msgid "Email hidden"
 msgstr "Đã ẩn email"
 
@@ -10538,6 +10559,10 @@ msgstr "Trang đầu"
 
 msgid "First rows"
 msgstr "Các hàng đầu tiên"
+
+#. placeholder {0}: formatList(examples.map(String))
+msgid "First rows: {0}"
+msgstr "Các hàng đầu tiên: {0}"
 
 msgid "First time? Turn on device code sign-in in <0>ChatGPT settings</0>."
 msgstr "Lần đầu? Bật đăng nhập bằng mã thiết bị trong <0>cài đặt ChatGPT</0>."
@@ -13563,6 +13588,9 @@ msgstr "Logo"
 msgid "Logs"
 msgstr "Nhật ký"
 
+msgid "Long rows, which can be cut off"
+msgstr "Hàng dài, có thể bị cắt bớt"
+
 msgid "Long-horizon reliability crosses a threshold. Work assigned at 6pm is mergeable at 9am often enough that not scheduling the overnight shift feels like leaving a factory idle."
 msgstr "Độ tin cậy dài hạn vượt một ngưỡng. Việc giao lúc 6 giờ tối đủ thường xuyên là có thể merge lúc 9 giờ sáng, đến mức không xếp ca đêm giống như để nhà máy nằm không."
 
@@ -14239,6 +14267,10 @@ msgstr "Có nhiều hơn một tài khoản Linear được kết nối. Hãy ng
 
 msgid "More ways to create"
 msgstr "Cách tạo khác"
+
+#. placeholder {0}: uneven.label
+msgid "Most answers are “{0}”"
+msgstr "Hầu hết câu trả lời là “{0}”"
 
 msgid "most developers"
 msgstr "phần lớn lập trình viên"
@@ -20055,6 +20087,10 @@ msgstr "Hàng thay đổi"
 msgid "Rows per page"
 msgstr "Số hàng mỗi trang"
 
+#. placeholder {0}: formatList(examples.map(String))
+msgid "Rows: {0}"
+msgstr "Hàng: {0}"
+
 msgid "Run"
 msgstr "Chạy"
 
@@ -25105,6 +25141,11 @@ msgstr "Đang huấn luyện"
 
 msgid "Training {activeName}"
 msgstr "Đang huấn luyện {activeName}"
+
+#. placeholder {0}: formatNumber(usable)
+#. placeholder {1}: formatNumber(rows)
+msgid "Training can use {0} of {1} rows."
+msgstr "Có thể dùng {0} trong số {1} hàng để huấn luyện."
 
 msgid "Training could not be set up"
 msgstr "Không thể thiết lập huấn luyện"

@@ -3420,6 +3420,9 @@ msgstr "Anthropic menolak token ini."
 msgid "Anvil also stops a run when its loss explodes or is not a number."
 msgstr "Anvil juga menghentikan run saat loss melonjak tajam atau bukan angka."
 
+msgid "Anvil can check the data when Python has the training packages."
+msgstr "Anvil dapat memeriksa data jika Python memiliki paket pelatihan."
+
 msgid "Anvil can install them in its own Python, so yours does not change. They can take 6 GB of disk space."
 msgstr "Anvil dapat memasangnya di Python miliknya sendiri, jadi Python Anda tidak berubah. Paket ini dapat memakai 6 GB ruang disk."
 
@@ -3446,6 +3449,9 @@ msgstr "Anvil tidak menemukan GPU, jadi run memakai CPU, satu per satu."
 
 msgid "Anvil found no GPU. Runs there use the CPU."
 msgstr "Anvil tidak menemukan GPU. Proses di sana memakai CPU."
+
+msgid "Anvil found no problems."
+msgstr "Anvil tidak menemukan masalah."
 
 msgid "Anvil has no saved code for this run. It saves the code of each run in a Git project."
 msgstr "Anvil tidak memiliki kode tersimpan untuk proses ini. Anvil menyimpan kode setiap proses di proyek Git."
@@ -4934,6 +4940,9 @@ msgstr "Merekam konten layar Anda"
 msgid "Card"
 msgstr "Kartu"
 
+msgid "Card numbers"
+msgstr "Nomor kartu"
+
 msgid "Careers"
 msgstr "Karier"
 
@@ -5238,6 +5247,9 @@ msgstr "Memeriksa pull request"
 
 msgid "Checking pull requests in {what}"
 msgstr "Memeriksa pull request di {what}"
+
+msgid "Checking the data…"
+msgstr "Memeriksa data…"
 
 msgid "Checking the download…"
 msgstr "Memeriksa unduhan…"
@@ -6578,6 +6590,9 @@ msgstr "Disalin ke clipboard."
 
 msgid "Copied!"
 msgstr "Tersalin!"
+
+msgid "Copies of another row"
+msgstr "Salinan dari baris lain"
 
 msgid "Copy"
 msgstr "Salin"
@@ -8021,6 +8036,9 @@ msgstr "Data"
 msgid "Data & APIs"
 msgstr "Data & API"
 
+msgid "Data check"
+msgstr "Pemeriksaan data"
+
 msgid "Data display"
 msgstr "Tampilan data"
 
@@ -9284,6 +9302,9 @@ msgstr "Email"
 msgid "Email address"
 msgstr "Alamat email"
 
+msgid "Email addresses"
+msgstr "Alamat email"
+
 msgid "Email hidden"
 msgstr "Email disembunyikan"
 
@@ -10538,6 +10559,10 @@ msgstr "Halaman pertama"
 
 msgid "First rows"
 msgstr "Baris pertama"
+
+#. placeholder {0}: formatList(examples.map(String))
+msgid "First rows: {0}"
+msgstr "Baris pertama: {0}"
 
 msgid "First time? Turn on device code sign-in in <0>ChatGPT settings</0>."
 msgstr "Pertama kali? Aktifkan masuk dengan kode perangkat di <0>pengaturan ChatGPT</0>."
@@ -13563,6 +13588,9 @@ msgstr "Logo"
 msgid "Logs"
 msgstr "Log"
 
+msgid "Long rows, which can be cut off"
+msgstr "Baris panjang, yang dapat terpotong"
+
 msgid "Long-horizon reliability crosses a threshold. Work assigned at 6pm is mergeable at 9am often enough that not scheduling the overnight shift feels like leaving a factory idle."
 msgstr "Keandalan jangka panjang melewati ambang batas. Pekerjaan yang diberikan jam 6 sore cukup sering bisa di-merge jam 9 pagi sehingga tidak menjadwalkan shift malam terasa seperti membiarkan pabrik menganggur."
 
@@ -14239,6 +14267,10 @@ msgstr "Lebih dari satu akun Linear terhubung. Putuskan Linear, lalu hubungkan a
 
 msgid "More ways to create"
 msgstr "Cara lain untuk membuat"
+
+#. placeholder {0}: uneven.label
+msgid "Most answers are “{0}”"
+msgstr "Sebagian besar jawaban adalah “{0}”"
 
 msgid "most developers"
 msgstr "sebagian besar developer"
@@ -20055,6 +20087,10 @@ msgstr "Baris berubah"
 msgid "Rows per page"
 msgstr "Baris per halaman"
 
+#. placeholder {0}: formatList(examples.map(String))
+msgid "Rows: {0}"
+msgstr "Baris: {0}"
+
 msgid "Run"
 msgstr "Jalankan"
 
@@ -25105,6 +25141,11 @@ msgstr "Melatih"
 
 msgid "Training {activeName}"
 msgstr "Melatih {activeName}"
+
+#. placeholder {0}: formatNumber(usable)
+#. placeholder {1}: formatNumber(rows)
+msgid "Training can use {0} of {1} rows."
+msgstr "Pelatihan dapat memakai {0} dari {1} baris."
 
 msgid "Training could not be set up"
 msgstr "Pelatihan tidak dapat disiapkan"
