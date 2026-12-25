@@ -19,6 +19,8 @@ import { distinctNames } from "../../../utils/distinctNames";
 import { runArguments } from "../../../utils/runArguments";
 import { metricFormat, metricLabel } from "../../../utils/runMetrics";
 import { ComparisonSummary } from "./components/ComparisonSummary";
+import { CopyTableMenu } from "./components/CopyTableMenu";
+import { comparisonTable } from "./utils/comparisonTable";
 
 export interface RunComparisonViewProps {
 	placeNameOf?: (run: RunRecord) => string | null;
@@ -208,6 +210,7 @@ export function RunComparisonView({
 				}
 				actions={
 					<>
+						<CopyTableMenu rows={comparisonTable(runs, names)} />
 						<Button
 							size="xs"
 							variant="outline"
