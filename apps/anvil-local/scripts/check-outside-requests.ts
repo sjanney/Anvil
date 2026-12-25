@@ -25,12 +25,12 @@ globalThis.fetch = Object.assign(
 );
 for (const module of [http, https]) {
 	const realRequest = module.request;
-	module.request = ((...args: Parameters<typeof realRequest>) => {
-		const [to] = args as unknown[];
+	module.request = ((...args: [to: unknown, ...rest: unknown[]]) => {
+		const [to] = args;
 		const { hostname, host } =
 			typeof to === "string" ? new URL(to) : (to as http.RequestOptions);
 		const name = String(hostname ?? host ?? "localhost");
-		if (isLocal(name)) return realRequest(...args);
+		if (isLocal(name)) return Reflect.apply(realRequest, module, args);
 		asked.push(name);
 		throw new TypeError("Blocked by this check");
 	}) as typeof realRequest;
