@@ -75,6 +75,8 @@ interface NewRunDialogProps {
 	onOpenChange: (open: boolean) => void;
 	projects: { id: string; name: string }[];
 	defaultProjectId?: string;
+	/** What Anvil copies from the project when the run starts. */
+	filesToSave?: (projectId: string) => ReactNode;
 	/** Fills the fine-tuning form, for example from the dataset list. */
 	initialFineTune?: Partial<FineTuneDraft>;
 	downloadedModels?: string[];
@@ -95,8 +97,6 @@ interface NewRunDialogProps {
 	onLaunch: (input: LaunchInput) => void;
 	onAskAgent: () => void;
 	onAddProject: () => void;
-	/** What Anvil copies from the project when the run starts. */
-	filesToSave?: (projectId: string) => ReactNode;
 	/** Set to keep what was typed after the dialog closes. */
 	draftKey?: string;
 }
@@ -124,6 +124,7 @@ export function NewRunDialog({
 	onOpenChange,
 	projects,
 	defaultProjectId,
+	filesToSave,
 	initialFineTune,
 	downloadedModels = [],
 	isLaunching,
@@ -134,7 +135,6 @@ export function NewRunDialog({
 	onLaunch,
 	onAskAgent,
 	onAddProject,
-	filesToSave,
 	draftKey,
 }: NewRunDialogProps) {
 	const { t } = useLingui();
@@ -452,6 +452,7 @@ export function NewRunDialog({
 							issues={issues}
 						/>
 					)}
+					{projectId && filesToSave?.(projectId)}
 					{!reviewing && hasTimeLimit && (
 						<div className="grid gap-4 sm:grid-cols-2">
 							<TimeLimitSelect
@@ -480,7 +481,6 @@ export function NewRunDialog({
 							</Trans>
 						</p>
 					)}
-					{projectId && filesToSave?.(projectId)}
 					{launchError !== null && (
 						<FieldError className="text-xs">{launchError}</FieldError>
 					)}
