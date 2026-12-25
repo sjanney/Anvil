@@ -14,6 +14,7 @@ import { tmpdir } from "node:os";
 import { join, resolve } from "node:path";
 import { PassThrough } from "node:stream";
 import { runSpecSchema } from "@anvil/core";
+import { ProtectedStore, registerSet } from "@anvil/referee";
 import { runMigrations } from "@superset/shared/sqlite-migrations";
 import { eq } from "drizzle-orm";
 import { drizzle } from "drizzle-orm/bun-sqlite";
@@ -1102,4 +1103,47 @@ test("a workspace has an active experiment only when there is exactly one", () =
 	expect(experiments.activeIn("workspace")).toBe(id);
 	start();
 	expect(experiments.activeIn("workspace")).toBeUndefined();
+});
+
+test("a run whose data holds a protected test row is refused, and a near copy is noted", async () => {
+	const repo = mkdtempSync(join(tmpdir(), "anvil-repo-"));
+	try {
+		using host = setup(repo);
+		await Bun.$`git init -q`.cwd(repo).quiet();
+		const question =
+			"A train leaves at nine and travels sixty miles. When does it arrive?";
+		writeFileSync(join(repo, "test.txt"), `${question}\nAnother question.\n`);
+		registerSet(new ProtectedStore(join(repo, ".git")), {
+			root: repo,
+			name: "exam",
+			file: "test.txt",
+		});
+		const runs = host.open();
+		const withData = (name: string) =>
+			runSpecSchema.parse({
+				version: 1,
+				name,
+				command: "python3",
+				data: [name],
+			});
+
+		writeFileSync(join(repo, "copied.txt"), `Hello.\n${question}\n`);
+		const refused = runs.launch("project", undefined, withData("copied.txt"));
+		await expect(refused).rejects.toThrow(
+			"copied.txt: 1 row is in a protected test set (set exam, line 2).",
+		);
+		await expect(refused).rejects.not.toThrow("train leaves");
+		expect(host.starts).toHaveLength(0);
+
+		writeFileSync(
+			join(repo, "near.txt"),
+			`${question.replace("nine", "ten")}\n`,
+		);
+		const run = await runs.launch("project", undefined, withData("near.txt"));
+		expect(runs.find(run?.id ?? "")?.logTail).toBe(
+			"[anvil] near.txt: 1 row looks like rows of a protected test set (set exam, line 1).\n",
+		);
+	} finally {
+		rmSync(repo, { recursive: true, force: true });
+	}
 });
