@@ -44,6 +44,13 @@ export const Active: Story = {
 	},
 };
 
+export const ScoredWithATestSet: Story = {
+	args: { experiment: { ...EXPERIMENT, testSet: "math@2" } },
+	play: async ({ canvas }) => {
+		await expect(canvas.getByText(/The test set math@2 scores/)).toBeVisible();
+	},
+};
+
 export const NeedsMoreSeeds: Story = {
 	args: {
 		experiment: {

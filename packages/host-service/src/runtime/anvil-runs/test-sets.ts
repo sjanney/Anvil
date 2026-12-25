@@ -1,7 +1,7 @@
 import { isDeepStrictEqual } from "node:util";
 import { and, desc, eq, getTableColumns, sql } from "drizzle-orm";
 import { z } from "zod";
-import { anvilTestSets, type HostDb } from "../../db";
+import { anvilExperiments, anvilTestSets, type HostDb } from "../../db";
 import { evaluationInput } from "./local-model";
 import { TrainingError } from "./training-error";
 
@@ -76,6 +76,16 @@ export class AnvilTestSets {
 
 	/** Removes all versions. The runs that used them keep their own copy. */
 	remove(name: string) {
+		const judges = this.db
+			.select({ testSet: anvilExperiments.testSet })
+			.from(anvilExperiments)
+			.where(eq(anvilExperiments.status, "active"))
+			.all();
+		if (judges.some(({ testSet }) => testSet?.split("@")[0] === name))
+			throw new TrainingError(
+				"CONFLICT",
+				"An active experiment uses this test set.",
+			);
 		return (
 			this.db
 				.delete(anvilTestSets)

@@ -16,6 +16,7 @@ You need four things:
 - **Metric**: a number that each run reports, measured on validation data when there is any. The run can write it to `metrics.json`, or print it on its own line as `METRIC p95_ms=41.5` or `val_bpb: 0.9979`. `run_seconds` is the time of the run, which Anvil measures.
 - **Direction and target**: for example, `min` and `0.35`. Leave out the target if the user has none.
 - **Budget**: runs and total minutes. The defaults are 10 runs and 360 minutes.
+- **Test set**: for a language model, a saved test set can score the runs in place of a metric. Pass `testSet` to `experiment_start`, and leave out the metric and direction. After each run, call `run_evaluate` with the same `testSet` and the checkpoint. The score then belongs to that run, and uses no run of the budget. Many tries on one set fit it by luck, so score the winner once on a second set.
 - **Freedom**: what you may change. The validation data and the metric code are never included.
 
 A run does not have to train a model. For "make the parser faster", launch the benchmark as the run, have it print `METRIC p95_ms=<value>`, and use `p95_ms` with `min`. The rest of this skill is the same: a baseline with three seeds, one change at a time, and the verdict of Anvil.

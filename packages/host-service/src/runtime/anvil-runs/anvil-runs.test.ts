@@ -460,6 +460,89 @@ test("an experiment stops new runs when no run writes its metric", async () => {
 	expect(runs.find("third")?.status).toBe("succeeded");
 });
 
+test("a test set scores the runs of an experiment", async () => {
+	using host = setup();
+	const runs = host.open();
+	const { experiments, testSets } = runs;
+	const examples = [{ prompt: "2 + 2", expected: "4" }];
+	testSets.save({ name: "math", scoring: "number", examples });
+	const goal = { goal: "Better at sums", maxRuns: 2, maxMinutes: 60 };
+	expect(() =>
+		experiments.start("project", undefined, {
+			...goal,
+			testSet: "math",
+			direction: "min",
+		}),
+	).toThrow("number_match");
+	expect(() => experiments.start("project", undefined, goal)).toThrow(
+		"or a test set",
+	);
+	const experiment = experiments.start("project", undefined, {
+		...goal,
+		testSet: "math",
+		target: 0.7,
+	});
+	expect(experiment).toMatchObject({
+		metric: "number_match",
+		direction: "max",
+		testSet: "math@1",
+	});
+	expect(() => testSets.remove("math")).toThrow("active experiment");
+
+	const experimentId = experiment.id;
+	const finish = (
+		id: string,
+		metrics: object,
+		options: Parameters<AnvilRuns["enqueue"]>[3] = {},
+	) => {
+		runs.enqueue("project", spec(id), id, { experimentId, ...options });
+		writeFileSync(join(host.root, id, "metrics.json"), JSON.stringify(metrics));
+		host.children.at(-1)?.emit("close", 0);
+	};
+	const score = (id: string, value: number, testSet: string, run?: string) =>
+		finish(
+			id,
+			{ number_match: value },
+			{
+				configuration: { recipe: "evaluation", testSet, scoredRunId: run },
+			},
+		);
+	// A run cannot give itself a score.
+	finish("first", { number_match: 1 });
+	finish("second", {});
+	expect((await experiments.get(experimentId)).results.best).toBeNull();
+
+	// The runs are used up, and their scores still count.
+	expect(experiments.judgedBy("second", "math@1")).toBe(experimentId);
+	expect(experiments.judgedBy("second", "math@2")).toBeUndefined();
+	score("score-1", 0.5, "math@1", "first");
+	score("score-2", 0.6, "math@1", "second");
+	score("score-3", 0.8, "math@1", "second");
+	score("other", 1, "math@2", "first");
+	const { budget, results, runs: rows } = await experiments.get(experimentId);
+	expect(budget.runsLeft).toBe(0);
+	expect(results).toMatchObject({
+		best: { runIds: ["second"], mean: 0.8 },
+		targetMet: true,
+	});
+	expect(rows.map(({ id, value }) => [id, value])).toEqual([
+		["first", 0.5],
+		["second", 0.8],
+		["other", null],
+	]);
+	expect(() =>
+		runs.enqueue("project", spec("third"), "third", { experimentId }),
+	).toThrow("used all of its runs");
+	expect(await experiments.setBaseline(experimentId, "score-1")).toMatchObject({
+		baselineRunId: "first",
+	});
+	const { markdown } = await runs.experimentReport(experimentId, {
+		write: false,
+	});
+	expect(markdown).toContain("scored with the test set math@1");
+	expect(markdown).toContain("Runs: 2 of 2.");
+});
+
 test("an experiment reads printed numbers and the time of a run", async () => {
 	using host = setup();
 	const runs = host.open();

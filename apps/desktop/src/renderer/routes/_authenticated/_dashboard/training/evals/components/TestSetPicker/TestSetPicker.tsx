@@ -12,7 +12,7 @@ import {
 import { Popover, PopoverContent, PopoverTrigger } from "@superset/ui/popover";
 import { useState } from "react";
 import { LuChevronsUpDown } from "react-icons/lu";
-import type { TestSetSummary } from "../../hooks/useTestSets";
+import type { TestSetSummary } from "../../../hooks/useTestSets";
 
 /** Chooses a saved test set. Older versions show in a search. */
 export function TestSetPicker({

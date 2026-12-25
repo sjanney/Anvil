@@ -1,5 +1,5 @@
 import {
-	experimentInputSchema,
+	experimentStartSchema,
 	guidedRunSchema,
 	guidedRunSpec,
 	runPlaceSchema,
@@ -398,7 +398,16 @@ function respond(path: string, input: Record<string, unknown>) {
 		case "anvilRuns.experiments.get":
 			return demoExperiments(demo).find(({ id }) => id === input.id) ?? null;
 		case "anvilRuns.experiments.start": {
-			const goal = experimentInputSchema.parse(input);
+			const { testSet, ...given } = experimentStartSchema.parse(input);
+			const judge = demo.testSets.find(({ name }) => name === testSet);
+			const goal = {
+				...given,
+				metric: judge
+					? `${judge.scoring}_match`
+					: (given.metric ?? "validation_loss"),
+				direction: judge ? ("max" as const) : (given.direction ?? "min"),
+				testSet: judge ? `${judge.name}@${judge.version}` : null,
+			};
 			const now = Date.now();
 			const experiment: DemoExperiment = {
 				...makeDemoExperiment([], now),

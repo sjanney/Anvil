@@ -31,11 +31,13 @@ export const BASE_MODEL_PROMPT =
 export const runExperimentPrompt = ({
 	id,
 	goal,
+	testSet,
 }: {
 	id: string;
 	goal: string;
+	testSet?: string | null;
 }) =>
-	`Work on Anvil experiment ${id}. Goal: ${goal}\nUse the bundled Anvil experiment skill. Read the goal, metric and budget with \`anvil run experiment get ${id}\`. Start with a baseline, change one thing at a time, and repeat promising setups with 2 or more seeds. Launch each run with \`--experiment ${id}\` and write down what you expect. When the goal is met or the budget is used, finish the experiment with a conclusion and tell me what worked.`;
+	`Work on Anvil experiment ${id}. Goal: ${goal}\nUse the bundled Anvil experiment skill. Read the goal, metric and budget with \`anvil run experiment get ${id}\`. Start with a baseline, change one thing at a time, and repeat promising setups with 2 or more seeds. Launch each run with \`--experiment ${id}\` and write down what you expect.${testSet ? ` After each run, score its best checkpoint with \`anvil run evaluate --test-set '${testSet}' --checkpoint-run <run id> --checkpoint <name> --name <name>\`. The score then belongs to that run.` : ""} When the goal is met or the budget is used, finish the experiment with a conclusion and tell me what worked.`;
 
 /** A question typed next to a run, with what the agent needs to look it up. */
 export const aboutRunsPrompt = (

@@ -596,6 +596,8 @@ export const anvilExperiments = sqliteTable("anvil_experiments", {
 	maxMinutes: integer("max_minutes").notNull(),
 	status: text({ enum: experimentStatuses }).notNull(),
 	baselineRunId: text("baseline_run_id"),
+	/** The version of a test set that judges the runs: `math@2`. */
+	testSet: text("test_set"),
 	conclusion: text(),
 	createdAt: integer("created_at").notNull(),
 	finishedAt: integer("finished_at"),

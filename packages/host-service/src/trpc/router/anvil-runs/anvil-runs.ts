@@ -1,6 +1,6 @@
 import { isAbsolute } from "node:path";
 import {
-	experimentInputSchema,
+	experimentStartSchema,
 	guidedRunSchema,
 	guidedRunSpec,
 	isDatasetFile,
@@ -460,7 +460,21 @@ export const anvilRunsRouter = router({
 					code: "BAD_REQUEST",
 					message: "Give examples or a test set, not both.",
 				});
+			const scoring = input.scoring ?? saved?.scoring ?? "exact";
+			const maxTokens = input.maxTokens ?? saved?.maxTokens ?? undefined;
+			// Scores with other settings do not compare with those of the test set.
+			const testSet =
+				saved &&
+				saved.scoring === scoring &&
+				(saved.maxTokens ?? undefined) === maxTokens
+					? `${saved.name}@${saved.version}`
+					: undefined;
 			const linked = links(input, ctx.terminalAgentStore);
+			if (!input.experimentId && input.checkpointRunId && testSet)
+				linked.experimentId = ctx.anvilRuns.experiments.judgedBy(
+					input.checkpointRunId,
+					testSet,
+				);
 			const source = await ctx.anvilRuns.modelSource(input);
 			const run = await ctx.anvilRuns.launch(
 				input.projectId,
@@ -469,8 +483,8 @@ export const anvilRunsRouter = router({
 					{
 						...input,
 						examples,
-						scoring: input.scoring ?? saved?.scoring ?? "exact",
-						maxTokens: input.maxTokens ?? saved?.maxTokens ?? undefined,
+						scoring,
+						maxTokens,
 					},
 					source,
 					ctx.anvilRuns.pythonPath() ?? undefined,
@@ -485,7 +499,8 @@ export const anvilRunsRouter = router({
 						model: input.checkpoint
 							? `${ctx.anvilRuns.find(input.checkpointRunId ?? "")?.spec.name} / ${input.checkpoint}`
 							: input.model,
-						testSet: saved && `${saved.name}@${saved.version}`,
+						testSet,
+						scoredRunId: input.checkpointRunId,
 					},
 				},
 			);
@@ -714,7 +729,7 @@ export const anvilRunsRouter = router({
 	experiments: router({
 		start: localRun
 			.input(
-				experimentInputSchema.extend({
+				experimentStartSchema.extend({
 					projectId: z.string().min(1),
 					workspaceId: z.string().min(1).optional(),
 				}),

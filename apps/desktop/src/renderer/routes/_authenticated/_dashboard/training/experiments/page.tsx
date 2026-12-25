@@ -1,4 +1,4 @@
-import type { ExperimentInput } from "@anvil/core";
+import type { ExperimentStart } from "@anvil/core";
 import { Trans, useLingui } from "@lingui/react/macro";
 import { errorMessage } from "@superset/i18n/errors";
 import { Button } from "@superset/ui/button";
@@ -20,6 +20,7 @@ import { AnvilSectionIntro } from "../../components/AnvilSectionIntro";
 import { RetryNote } from "../components/RetryNote";
 import { TrainingWorkspace } from "../components/TrainingWorkspace";
 import { useExperiments } from "../hooks/useExperiments";
+import { useTestSets } from "../hooks/useTestSets";
 import { useTrainingRuns } from "../hooks/useTrainingRuns";
 import { runExperimentPrompt } from "../utils/runPrompts";
 import { ExperimentList } from "./components/ExperimentList";
@@ -47,6 +48,7 @@ function ExperimentsPage() {
 	const setIsOpen = (next: boolean) =>
 		void navigate({ search: next ? { new: true } : {}, replace: true });
 	const experiments = useExperiments();
+	const { sets } = useTestSets();
 	const { projects, runs } = useTrainingRuns();
 	const { createSession } = useCreateAgentSession();
 	const start = useMutation({
@@ -55,7 +57,7 @@ function ExperimentsPage() {
 			input,
 		}: {
 			projectId: string;
-			input: ExperimentInput;
+			input: ExperimentStart;
 		}) => {
 			if (!client) throw new Error(t`The host service is not running`);
 			return client.anvilRuns.experiments.start.mutate({ projectId, ...input });
@@ -129,6 +131,7 @@ function ExperimentsPage() {
 				onOpenChange={setIsOpen}
 				projects={projects}
 				defaultProjectId={runs[0]?.projectId}
+				testSets={sets.map(({ name }) => name)}
 				isStarting={start.isPending}
 				error={start.error ? errorMessage(start.error) : null}
 				onStart={(projectId, input) => start.mutate({ projectId, input })}

@@ -1,0 +1,1 @@
+ALTER TABLE `anvil_experiments` ADD `test_set` text;

@@ -3908,7 +3908,7 @@
 					"name": "direction",
 					"aliases": [],
 					"type": "string",
-					"required": true,
+					"required": false,
 					"enum": ["min", "max"]
 				},
 				{
@@ -3937,7 +3937,7 @@
 					"name": "metric",
 					"aliases": [],
 					"type": "string",
-					"required": true
+					"required": false
 				},
 				{
 					"name": "project",
@@ -3949,6 +3949,12 @@
 					"name": "target",
 					"aliases": [],
 					"type": "number",
+					"required": false
+				},
+				{
+					"name": "test-set",
+					"aliases": [],
+					"type": "string",
 					"required": false
 				}
 			],

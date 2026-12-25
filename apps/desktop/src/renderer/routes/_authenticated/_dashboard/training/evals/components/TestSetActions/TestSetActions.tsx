@@ -2,8 +2,8 @@ import { useLingui } from "@lingui/react/macro";
 import { alert } from "@superset/ui/atoms/Alert";
 import { Button } from "@superset/ui/button";
 import { LuTrash2 } from "react-icons/lu";
+import { type TestSet, useTestSets } from "../../../hooks/useTestSets";
 import type { EvalExample } from "../../../utils/parseExamples";
-import { type TestSet, useTestSets } from "../../hooks/useTestSets";
 import { SaveTestSet } from "../SaveTestSet";
 import { TestSetPicker } from "../TestSetPicker";
 

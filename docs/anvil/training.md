@@ -409,6 +409,28 @@ anvil run launch bench.json --experiment <id>   # bench.py prints METRIC p95_ms=
 
 To make the tests faster, use `--metric run_seconds` and a spec that runs the tests.
 
+#### Score the runs with a test set
+
+A run can report its own number, but a saved test set is harder to fool:
+
+```bash
+anvil run experiment start --goal "Better at sums" --test-set math --target 0.8
+anvil run launch train.json --experiment <id>
+anvil run evaluate --test-set math --checkpoint-run <run id> --checkpoint <name> --name "Score"
+```
+
+The experiment keeps the version that is the newest when it starts, such as
+`math@2`. An evaluation with that version joins the experiment by itself, and its
+score belongs to the run that saved the checkpoint. The last score of a run
+counts. A number with the same name that the run writes itself does not count,
+and neither does an evaluation with other settings. Evaluations use the time of
+the budget, but no runs. In the app, choose the set under **Score runs with**.
+
+Many tries on one test set fit it by luck. Keep a second set, and use it one time
+on the winner.
+
+#### Budget and results
+
 Start one with `anvil run experiment start`, and launch runs with
 `--experiment <id>`. A proposal can belong to an experiment too. Anvil refuses runs over the budget, groups runs that differ
 only by seed, and decides from the metrics if the target was met. When a run
