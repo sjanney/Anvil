@@ -460,6 +460,24 @@ test("an experiment stops new runs when no run writes its metric", async () => {
 	expect(runs.find("third")?.status).toBe("succeeded");
 });
 
+test("the curve of a run knows when each step was reached", async () => {
+	using host = setup();
+	const runs = host.open();
+	runs.enqueue("project", spec("timed"), "timed");
+	writeFileSync(
+		join(host.root, "timed", "metrics.jsonl"),
+		'{"step":1,"loss":2}\n{"step":9,"loss":1}\n',
+	);
+	host.children[0]?.emit("close", 0);
+	const file = join(host.root, "timed", "step-times.jsonl");
+	await until(() => existsSync(file) && readFileSync(file, "utf8") !== "");
+	const { samples } = await runs.progress("timed");
+	expect(samples.map(({ seconds }) => typeof seconds)).toEqual([
+		"number",
+		"number",
+	]);
+});
+
 test("a test set scores the runs of an experiment", async () => {
 	using host = setup();
 	const runs = host.open();

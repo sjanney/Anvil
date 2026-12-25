@@ -60,6 +60,7 @@ import {
 import {
 	readAnswers,
 	readRunArtifacts,
+	readRunCurve,
 	readRunMetrics,
 	readRunProgress,
 } from "./artifacts";
@@ -121,6 +122,7 @@ import { createRunBranch } from "./run-branch";
 import type { RemoteRunProcess, RunProcess } from "./run-process";
 import { listSavedFiles, previewSavedFiles } from "./saved-files";
 import { shareableText } from "./share-safe";
+import { StepTimes, stepTimesFile } from "./step-times";
 import { folderBytes } from "./storage";
 import { AnvilTestSets } from "./test-sets";
 import { readTinyTextCheckpoint } from "./tiny-text-checkpoint";
@@ -220,6 +222,7 @@ interface ActiveRun {
 	usesGpu: boolean;
 	lease?: GpuLease;
 	logMetrics: LogMetrics;
+	stepTimes: StepTimes;
 	/** Where to look for checkpoints that the script saved outside its run folder. */
 	cwd: string;
 	startedAt: number;
@@ -2340,6 +2343,11 @@ export class AnvilRuns {
 			usesGpu: wantsGpu(spec),
 			lease,
 			logMetrics: new LogMetrics(join(this.outputRoot, id)),
+			stepTimes: new StepTimes(
+				stepTimesFile(join(this.outputRoot, id)),
+				() => readRunCurve(join(this.outputRoot, id)),
+				run.activeMs,
+			),
 			cwd,
 			startedAt: Date.now(),
 		};
@@ -2445,6 +2453,7 @@ export class AnvilRuns {
 		active.hadOutput = false;
 		active.firstLoss ??= losses.find(Number.isFinite);
 		this.update(active.id, { activeMs: active.activeMs });
+		void active.stepTimes.note(active.activeMs);
 		const experimentId = this.find(active.id)?.experimentId;
 		const limits = this.limits();
 		const stop = findStopReason({
@@ -2487,6 +2496,7 @@ export class AnvilRuns {
 		clearTimeout(active.watchTimer);
 		this.countTime(active);
 		active.logMetrics.end();
+		void active.stepTimes.note(active.activeMs);
 		const runDir = join(this.outputRoot, active.id);
 		// A remote run brings back its own checkpoints.
 		const { found, notes } = active.remote

@@ -15,6 +15,7 @@ import {
 	readMetricCurve,
 	readNumbers,
 } from "./metric-history";
+import { parseStepTimes, stepTimesFile, withTimes } from "./step-times";
 
 const MAX_METRICS_BYTES = 64 * 1024;
 
@@ -85,15 +86,22 @@ async function readMetrics(file: string) {
 	}
 }
 
+/** The whole curve, as the chart shows it. */
+export const readRunCurve = (directory: string) =>
+	readSamples(directory, readMetricCurve);
+
 const HISTORY_BYTES = 256 * 1024;
 
 export async function readRunProgress(
 	directory: string,
 	marks?: CheckpointMarks,
 ) {
-	const recorded = readSamples(directory, readMetricCurve);
+	const recorded = readRunCurve(directory);
 	const [samples, metrics, checkpoints, dataReport] = await Promise.all([
-		recorded,
+		Promise.all([
+			recorded,
+			readFile(stepTimesFile(directory), "utf8").then(parseStepTimes, () => []),
+		]).then(([curve, times]) => withTimes(curve, times)),
 		readRunMetrics(directory, recorded),
 		readCheckpoints(directory, marks).then((all) =>
 			Promise.all(limitCheckpoints(all).map(describeCheckpoint)),
