@@ -201,7 +201,7 @@ test("an answer reaches the app while the model writes it", async () => {
 						req: new Request(url, init),
 						router: anvilRunsRouter,
 						createContext: () => context,
-					})) as unknown as typeof fetch,
+					})) as never,
 			}),
 		],
 	});
