@@ -53,6 +53,7 @@ with small, predictable merges.
 | Instructions and tools for coding agents | Written for Anvil. Paradev's skills and commands for its cloud, mobile app, billing and tickets are deleted, and so are the settings that connected agents to its services. On a merge, keep Anvil's version, and delete what comes back | `AGENTS.md`, `.agents/`, `.claude/settings.json`, `.codex/config.toml`, `.mastracode/mcp.json`, `opencode.json`, `.paradev/config.*` |
 | Pages | Need Paradev's cloud storage. Publishing says so, and agents are not sent there instead of an artifact | `page/page.ts`, `page/assets/assets.ts`, `artifact-guard.template.sh` |
 | Star button, changelog feed, first-open email event | The button stars this repo. The other two contacted paradev.com and Resend, and are off in Anvil | `github-star/index.ts`, `useReleaseNotesCard.tsx`, `activation-events.ts` |
+| Dark themes | Nine more are built in, from `packages/shared/src/themes/anvil-dark`. Their ids start with `anvil-`, so imported themes with the same names stay | `themes/built-in/index.ts`, `ThemeSection.tsx` |
 | Build and demo files committed by mistake | Deleted. If a merge brings them back, delete them again | `packages/cli/*.bun-build`, `packages/cli/demo` |
 
 Kept as "Paradev" on purpose: `LICENSE`, the translated READMEs in `readme/`, the terminal
