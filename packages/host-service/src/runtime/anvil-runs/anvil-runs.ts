@@ -77,6 +77,7 @@ import {
 	AnvilExperiments,
 	assertExperimentAccepts,
 	assertMetricIsWritten,
+	assertNoTwin,
 	experimentBudget,
 } from "./experiments";
 import {
@@ -510,6 +511,21 @@ export class AnvilRuns {
 		const provenance = await this.provenance(projectId, workspaceId, spec, id);
 		this.assertCopyable(options.place, provenance);
 		const paid = await this.price(spec, options);
+		const cwd = workspaceId
+			? this.workspacePath(projectId, workspaceId)
+			: this.projectPath(projectId);
+		const startsTrial = options.experimentId && options.notify && cwd;
+		const data = startsTrial
+			? await fingerprintData(spec.data ?? [], cwd)
+			: undefined;
+		// Nothing waits between this check and the new run.
+		if (startsTrial && options.experimentId)
+			assertNoTwin(this.db, options.experimentId, {
+				id,
+				spec: paid.spec,
+				provenance: provenance && { ...provenance, data },
+				place: remotePlace(options.place),
+			});
 		return this.enqueue(projectId, paid.spec, id, {
 			...options,
 			notice,
