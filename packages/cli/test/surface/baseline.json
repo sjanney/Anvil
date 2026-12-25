@@ -3733,7 +3733,7 @@
 					"name": "examples",
 					"aliases": [],
 					"type": "string",
-					"required": true
+					"required": false
 				},
 				{
 					"name": "experiment",
@@ -3778,6 +3778,12 @@
 					"type": "string",
 					"required": false,
 					"enum": ["exact", "contains", "number", "pattern"]
+				},
+				{
+					"name": "test-set",
+					"aliases": [],
+					"type": "string",
+					"required": false
 				}
 			],
 			"args": []
@@ -4542,6 +4548,80 @@
 				}
 			],
 			"args": []
+		},
+		"run test-set": {
+			"runnable": false,
+			"options": [],
+			"args": []
+		},
+		"run test-set list": {
+			"runnable": true,
+			"sandbox": false,
+			"options": [
+				{
+					"name": "data-dir",
+					"aliases": [],
+					"type": "string",
+					"required": false
+				}
+			],
+			"args": []
+		},
+		"run test-set remove": {
+			"runnable": true,
+			"sandbox": false,
+			"options": [
+				{
+					"name": "data-dir",
+					"aliases": [],
+					"type": "string",
+					"required": false
+				}
+			],
+			"args": [
+				{
+					"name": "name",
+					"required": true
+				}
+			]
+		},
+		"run test-set save": {
+			"runnable": true,
+			"sandbox": false,
+			"options": [
+				{
+					"name": "data-dir",
+					"aliases": [],
+					"type": "string",
+					"required": false
+				},
+				{
+					"name": "examples",
+					"aliases": [],
+					"type": "string",
+					"required": true
+				},
+				{
+					"name": "max-tokens",
+					"aliases": [],
+					"type": "number",
+					"required": false,
+					"int": true
+				},
+				{
+					"name": "scoring",
+					"aliases": [],
+					"type": "string",
+					"required": false,
+					"enum": ["exact", "contains", "number", "pattern"]
+				}
+			],
+			"args": [
+				{
+					"name": "name",
+					"required": true
+				}
+			]
 		},
 		"run uncommitted": {
 			"runnable": true,

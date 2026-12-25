@@ -129,6 +129,11 @@ export function RunComparisonView({
 			label: <Trans>Dataset</Trans>,
 			value: (run) => run.configuration?.dataset ?? none,
 		},
+		{
+			key: "testSet",
+			label: <Trans>Test set</Trans>,
+			value: (run) => run.configuration?.testSet ?? none,
+		},
 		...argumentKeys.map((name) => ({
 			key: `argument:${name}`,
 			label: name ?? <Trans>Arguments</Trans>,

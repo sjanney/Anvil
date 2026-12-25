@@ -26,12 +26,17 @@ import {
 } from "../../../runtime/anvil-runs/hugging-face";
 import {
 	evaluationInput,
+	evaluationScoring,
 	evaluationSpec,
 	type ModelSource,
 	playgroundInput,
 } from "../../../runtime/anvil-runs/local-model";
 import { assertLoraPackages } from "../../../runtime/anvil-runs/lora-packages";
 import { streamAnswer } from "../../../runtime/anvil-runs/stream-answer";
+import {
+	testSetInput,
+	testSetRef,
+} from "../../../runtime/anvil-runs/test-sets";
 import { TrainingError } from "../../../runtime/anvil-runs/training-error";
 import type { TerminalAgentStore } from "../../../terminal-agents/store";
 import { machineOnlyProcedure, router } from "../../index";
@@ -408,9 +413,32 @@ export const anvilRunsRouter = router({
 				}
 			});
 		}),
+	testSets: router({
+		list: localRun.query(({ ctx }) => ctx.anvilRuns.testSets.list()),
+		get: localRun
+			.input(z.object({ ref: testSetRef }))
+			.query(({ ctx, input }) => ctx.anvilRuns.testSets.get(input.ref)),
+		save: localRun
+			.input(testSetInput)
+			.mutation(({ ctx, input }) => ctx.anvilRuns.testSets.save(input)),
+		remove: localRun
+			.input(testSetInput.pick({ name: true }))
+			.mutation(({ ctx, input }) => {
+				if (!ctx.anvilRuns.testSets.remove(input.name))
+					throw new TRPCError({
+						code: "NOT_FOUND",
+						message: "There is no test set with this name.",
+					});
+				return { removed: true };
+			}),
+	}),
 	evaluate: localRun
 		.input(
 			evaluationInput.extend({
+				/** Without these, the test set gives them. */
+				examples: evaluationInput.shape.examples.optional(),
+				scoring: evaluationScoring.optional(),
+				testSet: testSetRef.optional(),
 				...runLinks.shape,
 				id: z.uuid(),
 				projectId: z.string().min(1),
@@ -423,13 +451,27 @@ export const anvilRunsRouter = router({
 					message: "The project is unavailable on this host.",
 				});
 			}
+			const saved = input.testSet
+				? ctx.anvilRuns.testSets.get(input.testSet)
+				: undefined;
+			const examples = input.examples ?? saved?.examples;
+			if (!examples || (input.examples && saved))
+				throw new TRPCError({
+					code: "BAD_REQUEST",
+					message: "Give examples or a test set, not both.",
+				});
 			const linked = links(input, ctx.terminalAgentStore);
 			const source = await ctx.anvilRuns.modelSource(input);
 			const run = await ctx.anvilRuns.launch(
 				input.projectId,
 				undefined,
 				evaluationSpec(
-					input,
+					{
+						...input,
+						examples,
+						scoring: input.scoring ?? saved?.scoring ?? "exact",
+						maxTokens: input.maxTokens ?? saved?.maxTokens ?? undefined,
+					},
 					source,
 					ctx.anvilRuns.pythonPath() ?? undefined,
 					await ctx.anvilRuns.evaluationGpuCount(source),
@@ -443,6 +485,7 @@ export const anvilRunsRouter = router({
 						model: input.checkpoint
 							? `${ctx.anvilRuns.find(input.checkpointRunId ?? "")?.spec.name} / ${input.checkpoint}`
 							: input.model,
+						testSet: saved && `${saved.name}@${saved.version}`,
 					},
 				},
 			);

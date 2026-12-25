@@ -1062,6 +1062,9 @@ msgstr "{count, plural, one {# bình luận, có trả lời mới} other {# bì
 msgid "{count, plural, one {# comment} other {# comments}}"
 msgstr "{count, plural, one {# bình luận} other {# bình luận}}"
 
+msgid "{count, plural, one {# example} other {# examples}}"
+msgstr "{count, plural, other {# ví dụ}}"
+
 msgid "{count, plural, one {# file} other {# files}}"
 msgstr "{count, plural, one {# tệp} other {# tệp}}"
 
@@ -2307,6 +2310,9 @@ msgstr "Một manifest và vài file skill. Paradev đặt nó ở nơi mỗi ag
 #. placeholder {0}: formatNumber(fits, { notation: "compact", maximumFractionDigits: 1, })
 msgid "A model of up to {0} parameters, with room to fine-tune it."
 msgstr "Mô hình có tối đa {0} tham số, còn chỗ để tinh chỉnh."
+
+msgid "A name cannot have an @."
+msgstr "Tên không được chứa @."
 
 msgid "A new version of Paradev is out. Reload to continue."
 msgstr "Đã có phiên bản Paradev mới. Hãy tải lại để tiếp tục."
@@ -5156,6 +5162,9 @@ msgstr "Changelog"
 
 msgid "Changes"
 msgstr "Thay đổi"
+
+msgid "Changes become a new version."
+msgstr "Các thay đổi sẽ thành một phiên bản mới."
 
 msgid "Changes load when the workspace wakes up"
 msgstr "Thay đổi sẽ tải khi workspace thức dậy"
@@ -8300,6 +8309,9 @@ msgstr "Xóa {id}"
 
 msgid "Delete {name}?"
 msgstr "Xóa {name}?"
+
+msgid "Delete {openName}"
+msgstr "Xóa {openName}"
 
 msgid "Delete {title}?"
 msgstr "Xóa {title}?"
@@ -14629,6 +14641,9 @@ msgstr "Không phân giải được tên"
 msgid "Name of its Dev (optional)"
 msgstr "Tên Dev của nhóm (không bắt buộc)"
 
+msgid "Name of the test set"
+msgstr "Tên bộ kiểm tra"
+
 msgid "Name updated!"
 msgstr "Đã cập nhật tên!"
 
@@ -20651,6 +20666,9 @@ msgstr "Lưu và tiếp tục"
 msgid "Save and send"
 msgstr "Lưu và gửi"
 
+msgid "Save as a test set"
+msgstr "Lưu thành bộ kiểm tra"
+
 msgid "Save as environment"
 msgstr "Lưu thành environment"
 
@@ -20725,6 +20743,9 @@ msgstr "Được lưu từ một workspace"
 msgctxt "Paradev tool"
 msgid "Saved page storage"
 msgstr "Đã lưu vào bộ nhớ trang"
+
+msgid "Saved test sets"
+msgstr "Bộ kiểm tra đã lưu"
 
 msgid "Saved to Downloads"
 msgstr "Đã lưu vào Downloads"
@@ -20870,6 +20891,9 @@ msgstr "Tìm trong nội dung tệp và trên mọi workspace cùng lúc."
 
 msgid "Search all chats…"
 msgstr "Tìm tất cả cuộc trò chuyện…"
+
+msgid "Search all versions"
+msgstr "Tìm trong mọi phiên bản"
 
 msgid "Search and open files in the current workspace"
 msgstr "Tìm và mở tệp trong workspace hiện tại"
@@ -23763,6 +23787,9 @@ msgstr "Kiểm thử"
 msgid "Test a model"
 msgstr "Thử một mô hình"
 
+msgid "Test set"
+msgstr "Bộ kiểm tra"
+
 msgid "test the signup flow on my dev server"
 msgstr "kiểm tra luồng đăng ký trên dev server của tôi"
 
@@ -24707,6 +24734,9 @@ msgstr "Cuộc trò chuyện này quá dài đối với mô hình"
 
 msgid "This data is not on Hugging Face, so Anvil cannot show its rows here. Open a run to see the project that has it."
 msgstr "Dữ liệu này không có trên Hugging Face, nên Anvil không thể hiển thị các hàng ở đây. Hãy mở một lần chạy để xem dự án chứa dữ liệu."
+
+msgid "This deletes all versions of the test set. Evals that used it keep their results. You cannot undo this."
+msgstr "Thao tác này xóa mọi phiên bản của bộ kiểm tra. Các lượt đánh giá đã dùng nó vẫn giữ kết quả. Bạn không thể hoàn tác."
 
 msgid "This deletes the Dev and your chat with it, and takes it out of every group. It cannot be undone."
 msgstr "Thao tác này xóa Dev và cuộc trò chuyện của bạn với nó, đồng thời gỡ nó khỏi mọi nhóm. Không thể hoàn tác."
@@ -26455,6 +26485,7 @@ msgid "Version"
 msgstr "Phiên bản"
 
 #. placeholder {0}: entry.version
+#. placeholder {0}: loaded.testSet.version
 msgid "Version {0}"
 msgstr "Phiên bản {0}"
 

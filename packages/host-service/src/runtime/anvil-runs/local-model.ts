@@ -39,6 +39,11 @@ export const evaluationScoring = z.enum([
 	"pattern",
 ]);
 
+export type EvaluationScoring = z.infer<typeof evaluationScoring>;
+export type EvaluationExample = z.infer<
+	typeof evaluationInput
+>["examples"][number];
+
 /** An answer that is scored by number or pattern often explains its steps first. */
 const STEPS_TOKENS = 512;
 

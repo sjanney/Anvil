@@ -1062,6 +1062,9 @@ msgstr "{count, plural, one {# komentar, balasan baru} other {# komentar, balasa
 msgid "{count, plural, one {# comment} other {# comments}}"
 msgstr "{count, plural, one {# komentar} other {# komentar}}"
 
+msgid "{count, plural, one {# example} other {# examples}}"
+msgstr "{count, plural, other {# contoh}}"
+
 msgid "{count, plural, one {# file} other {# files}}"
 msgstr "{count, plural, one {# file} other {# file}}"
 
@@ -2307,6 +2310,9 @@ msgstr "Sebuah manifest dan beberapa file skill. Paradev menaruhnya di tempat se
 #. placeholder {0}: formatNumber(fits, { notation: "compact", maximumFractionDigits: 1, })
 msgid "A model of up to {0} parameters, with room to fine-tune it."
 msgstr "Model hingga {0} parameter, dengan ruang untuk fine-tune."
+
+msgid "A name cannot have an @."
+msgstr "Nama tidak boleh berisi @."
 
 msgid "A new version of Paradev is out. Reload to continue."
 msgstr "Versi baru Paradev sudah tersedia. Muat ulang untuk melanjutkan."
@@ -5156,6 +5162,9 @@ msgstr "Changelog"
 
 msgid "Changes"
 msgstr "Perubahan"
+
+msgid "Changes become a new version."
+msgstr "Perubahan menjadi versi baru."
 
 msgid "Changes load when the workspace wakes up"
 msgstr "Perubahan dimuat saat workspace bangun"
@@ -8300,6 +8309,9 @@ msgstr "Hapus {id}"
 
 msgid "Delete {name}?"
 msgstr "Hapus {name}?"
+
+msgid "Delete {openName}"
+msgstr "Hapus {openName}"
 
 msgid "Delete {title}?"
 msgstr "Hapus {title}?"
@@ -14629,6 +14641,9 @@ msgstr "Nama Tidak Ditemukan"
 msgid "Name of its Dev (optional)"
 msgstr "Nama Dev-nya (opsional)"
 
+msgid "Name of the test set"
+msgstr "Nama set uji"
+
 msgid "Name updated!"
 msgstr "Nama diperbarui!"
 
@@ -20651,6 +20666,9 @@ msgstr "Simpan dan lanjutkan"
 msgid "Save and send"
 msgstr "Simpan dan kirim"
 
+msgid "Save as a test set"
+msgstr "Simpan sebagai set uji"
+
 msgid "Save as environment"
 msgstr "Simpan sebagai environment"
 
@@ -20725,6 +20743,9 @@ msgstr "Disimpan dari workspace"
 msgctxt "Paradev tool"
 msgid "Saved page storage"
 msgstr "Disimpan ke penyimpanan halaman"
+
+msgid "Saved test sets"
+msgstr "Set uji tersimpan"
 
 msgid "Saved to Downloads"
 msgstr "Disimpan ke Downloads"
@@ -20870,6 +20891,9 @@ msgstr "Cari isi file dan seluruh workspace Anda sekaligus."
 
 msgid "Search all chats…"
 msgstr "Cari semua obrolan…"
+
+msgid "Search all versions"
+msgstr "Cari semua versi"
 
 msgid "Search and open files in the current workspace"
 msgstr "Cari dan buka file di workspace saat ini"
@@ -23763,6 +23787,9 @@ msgstr "Uji"
 msgid "Test a model"
 msgstr "Uji model"
 
+msgid "Test set"
+msgstr "Set uji"
+
 msgid "test the signup flow on my dev server"
 msgstr "uji alur pendaftaran di server pengembangan saya"
 
@@ -24707,6 +24734,9 @@ msgstr "Percakapan ini terlalu panjang untuk model"
 
 msgid "This data is not on Hugging Face, so Anvil cannot show its rows here. Open a run to see the project that has it."
 msgstr "Data ini tidak ada di Hugging Face, jadi Anvil tidak dapat menampilkan barisnya di sini. Buka run untuk melihat proyek yang memilikinya."
+
+msgid "This deletes all versions of the test set. Evals that used it keep their results. You cannot undo this."
+msgstr "Ini menghapus semua versi set uji. Evaluasi yang memakainya tetap menyimpan hasilnya. Tindakan ini tidak dapat dibatalkan."
 
 msgid "This deletes the Dev and your chat with it, and takes it out of every group. It cannot be undone."
 msgstr "Tindakan ini menghapus Dev dan chat Anda dengannya, serta mengeluarkannya dari semua grup. Tindakan ini tidak dapat dibatalkan."
@@ -26455,6 +26485,7 @@ msgid "Version"
 msgstr "Versi"
 
 #. placeholder {0}: entry.version
+#. placeholder {0}: loaded.testSet.version
 msgid "Version {0}"
 msgstr "Versi {0}"
 

@@ -1062,6 +1062,9 @@ msgstr "{count, plural, one {# comentário, novas respostas} other {# comentári
 msgid "{count, plural, one {# comment} other {# comments}}"
 msgstr "{count, plural, one {# comentário} other {# comentários}}"
 
+msgid "{count, plural, one {# example} other {# examples}}"
+msgstr "{count, plural, one {# exemplo} other {# exemplos}}"
+
 msgid "{count, plural, one {# file} other {# files}}"
 msgstr "{count, plural, one {# arquivo} other {# arquivos}}"
 
@@ -2307,6 +2310,9 @@ msgstr "Um manifesto e alguns arquivos de skills. O Paradev o coloca onde cada a
 #. placeholder {0}: formatNumber(fits, { notation: "compact", maximumFractionDigits: 1, })
 msgid "A model of up to {0} parameters, with room to fine-tune it."
 msgstr "Um modelo de até {0} de parâmetros, com espaço para o ajuste fino."
+
+msgid "A name cannot have an @."
+msgstr "Um nome não pode ter @."
 
 msgid "A new version of Paradev is out. Reload to continue."
 msgstr "Há uma nova versão do Paradev. Recarregue para continuar."
@@ -5156,6 +5162,9 @@ msgstr "Changelog"
 
 msgid "Changes"
 msgstr "Alterações"
+
+msgid "Changes become a new version."
+msgstr "As alterações viram uma nova versão."
 
 msgid "Changes load when the workspace wakes up"
 msgstr "As alterações carregam quando a área de trabalho for ativada"
@@ -8300,6 +8309,9 @@ msgstr "Excluir {id}"
 
 msgid "Delete {name}?"
 msgstr "Excluir {name}?"
+
+msgid "Delete {openName}"
+msgstr "Excluir {openName}"
 
 msgid "Delete {title}?"
 msgstr "Excluir {title}?"
@@ -14629,6 +14641,9 @@ msgstr "Nome não resolvido"
 msgid "Name of its Dev (optional)"
 msgstr "Nome do Dev do grupo (opcional)"
 
+msgid "Name of the test set"
+msgstr "Nome do conjunto de teste"
+
 msgid "Name updated!"
 msgstr "Nome atualizado!"
 
@@ -20651,6 +20666,9 @@ msgstr "Salvar e continuar"
 msgid "Save and send"
 msgstr "Salvar e enviar"
 
+msgid "Save as a test set"
+msgstr "Salvar como conjunto de teste"
+
 msgid "Save as environment"
 msgstr "Salvar como ambiente"
 
@@ -20725,6 +20743,9 @@ msgstr "Salvo a partir de uma área de trabalho"
 msgctxt "Paradev tool"
 msgid "Saved page storage"
 msgstr "Armazenamento da página salvo"
+
+msgid "Saved test sets"
+msgstr "Conjuntos de teste salvos"
 
 msgid "Saved to Downloads"
 msgstr "Salvo em Downloads"
@@ -20870,6 +20891,9 @@ msgstr "Busque no conteúdo dos arquivos e em todas as suas áreas de trabalho d
 
 msgid "Search all chats…"
 msgstr "Buscar em todos os chats…"
+
+msgid "Search all versions"
+msgstr "Buscar em todas as versões"
 
 msgid "Search and open files in the current workspace"
 msgstr "Buscar e abrir arquivos na área de trabalho atual"
@@ -23763,6 +23787,9 @@ msgstr "Testar"
 msgid "Test a model"
 msgstr "Teste um modelo"
 
+msgid "Test set"
+msgstr "Conjunto de teste"
+
 msgid "test the signup flow on my dev server"
 msgstr "teste o fluxo de cadastro no meu servidor de desenvolvimento"
 
@@ -24707,6 +24734,9 @@ msgstr "Esta conversa é longa demais para o modelo"
 
 msgid "This data is not on Hugging Face, so Anvil cannot show its rows here. Open a run to see the project that has it."
 msgstr "Estes dados não estão no Hugging Face, então o Anvil não pode mostrar as linhas aqui. Abra uma execução para ver o projeto que os contém."
+
+msgid "This deletes all versions of the test set. Evals that used it keep their results. You cannot undo this."
+msgstr "Isso exclui todas as versões do conjunto de teste. As avaliações que o usaram mantêm seus resultados. Não é possível desfazer."
 
 msgid "This deletes the Dev and your chat with it, and takes it out of every group. It cannot be undone."
 msgstr "Isso exclui o Dev e seu chat com ele, e o remove de todos os grupos. Não é possível desfazer."
@@ -26455,6 +26485,7 @@ msgid "Version"
 msgstr "Versão"
 
 #. placeholder {0}: entry.version
+#. placeholder {0}: loaded.testSet.version
 msgid "Version {0}"
 msgstr "Versão {0}"
 

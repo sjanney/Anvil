@@ -148,3 +148,52 @@ test("the scoring that you choose goes to the eval", async () => {
 	await act(settle);
 	expect(sent).toEqual(["number"]);
 });
+
+test("saved examples stay a test set, also after an edit", async () => {
+	const saved: { name: string; examples: object[] }[] = [];
+	const sent: { testSet?: string; examples?: object[]; scoring: string }[] = [];
+	host = startTestHost({
+		...checkpoints,
+		"anvilRuns.testSets.list": () =>
+			saved.map(({ name, examples }, index) => ({
+				id: index,
+				name,
+				version: index + 1,
+				count: examples.length,
+				createdAt: 1,
+			})),
+		"anvilRuns.testSets.save": (input: (typeof saved)[number]) => {
+			saved.push(input);
+			return { name: input.name, version: saved.length, isNew: true };
+		},
+		"anvilRuns.evaluate": (input: (typeof sent)[number]) => {
+			sent.push(input);
+			return { id: "eval" };
+		},
+	});
+	await open(linkToA);
+	const type = (field: HTMLElement | null, value: string) =>
+		fireEvent.change(field as HTMLElement, { target: { value } });
+	const click = async (name: string) => {
+		fireEvent.click(screen.getByRole("button", { name }));
+		await act(settle);
+	};
+	type(document.querySelector('[name^="prompt-"]'), "2 + 2");
+	type(document.querySelector('[name^="expected-"]'), "4");
+	await click("Save as a test set");
+	type(screen.getByLabelText("Name of the test set"), "math");
+	await click("Save");
+
+	await click("Edit");
+	type(document.querySelector('[name^="expected-"]'), "four");
+	await click("Save as a test set");
+	await click("Save");
+	expect(saved).toMatchObject([
+		{ name: "math", examples: [{ prompt: "2 + 2", expected: "4" }] },
+		{ name: "math", examples: [{ prompt: "2 + 2", expected: "four" }] },
+	]);
+
+	await click("Run eval");
+	expect(sent).toMatchObject([{ testSet: "math@2", scoring: "exact" }]);
+	expect(sent[0]).not.toHaveProperty("examples");
+});

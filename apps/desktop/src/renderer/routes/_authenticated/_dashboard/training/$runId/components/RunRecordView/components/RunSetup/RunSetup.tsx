@@ -48,6 +48,11 @@ export function RunSetup({
 			value: configuration?.dataset,
 		},
 		{
+			key: "testSet",
+			label: <Trans>Test set</Trans>,
+			value: configuration?.testSet,
+		},
+		{
 			key: "command",
 			label: <Trans>Command</Trans>,
 			value: <RunCommand command={spec.command} args={spec.args} />,

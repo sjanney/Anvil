@@ -1062,6 +1062,9 @@ msgstr "{count, plural, one {# komentář, nové odpovědi} few {# komentáře, 
 msgid "{count, plural, one {# comment} other {# comments}}"
 msgstr "{count, plural, one {# komentář} few {# komentáře} many {# komentáře} other {# komentářů}}"
 
+msgid "{count, plural, one {# example} other {# examples}}"
+msgstr "{count, plural, one {# příklad} few {# příklady} many {# příkladu} other {# příkladů}}"
+
 msgid "{count, plural, one {# file} other {# files}}"
 msgstr "{count, plural, one {# soubor} few {# soubory} many {# souboru} other {# souborů}}"
 
@@ -2307,6 +2310,9 @@ msgstr "Manifest a pár souborů se skills. Paradev ho umístí tam, kde ho kaž
 #. placeholder {0}: formatNumber(fits, { notation: "compact", maximumFractionDigits: 1, })
 msgid "A model of up to {0} parameters, with room to fine-tune it."
 msgstr "Model s až {0} parametry, s místem na doladění."
+
+msgid "A name cannot have an @."
+msgstr "Název nesmí obsahovat @."
 
 msgid "A new version of Paradev is out. Reload to continue."
 msgstr "Je k dispozici nová verze Paradevu. Pokračujte po opětovném načtení."
@@ -5156,6 +5162,9 @@ msgstr "Changelog"
 
 msgid "Changes"
 msgstr "Změny"
+
+msgid "Changes become a new version."
+msgstr "Změny se uloží jako nová verze."
 
 msgid "Changes load when the workspace wakes up"
 msgstr "Změny se načtou, až se pracovní prostor probudí"
@@ -8300,6 +8309,9 @@ msgstr "Smazat {id}"
 
 msgid "Delete {name}?"
 msgstr "Smazat {name}?"
+
+msgid "Delete {openName}"
+msgstr "Smazat {openName}"
 
 msgid "Delete {title}?"
 msgstr "Smazat {title}?"
@@ -14629,6 +14641,9 @@ msgstr "Název se nepodařilo přeložit"
 msgid "Name of its Dev (optional)"
 msgstr "Jméno jejího Dev (volitelné)"
 
+msgid "Name of the test set"
+msgstr "Název testovací sady"
+
 msgid "Name updated!"
 msgstr "Jméno aktualizováno!"
 
@@ -20651,6 +20666,9 @@ msgstr "Uložit a pokračovat"
 msgid "Save and send"
 msgstr "Uložit a odeslat"
 
+msgid "Save as a test set"
+msgstr "Uložit jako testovací sadu"
+
 msgid "Save as environment"
 msgstr "Uložit jako prostředí"
 
@@ -20725,6 +20743,9 @@ msgstr "Uloženo z pracovního prostoru"
 msgctxt "Paradev tool"
 msgid "Saved page storage"
 msgstr "Úložiště stránky uloženo"
+
+msgid "Saved test sets"
+msgstr "Uložené testovací sady"
 
 msgid "Saved to Downloads"
 msgstr "Uloženo do Stažených souborů"
@@ -20870,6 +20891,9 @@ msgstr "Hledejte v obsahu souborů a napříč všemi pracovními prostory nará
 
 msgid "Search all chats…"
 msgstr "Hledat ve všech chatech…"
+
+msgid "Search all versions"
+msgstr "Hledat ve všech verzích"
 
 msgid "Search and open files in the current workspace"
 msgstr "Hledat a otevírat soubory v aktuálním pracovním prostoru"
@@ -23763,6 +23787,9 @@ msgstr "Testování"
 msgid "Test a model"
 msgstr "Vyzkoušejte model"
 
+msgid "Test set"
+msgstr "Testovací sada"
+
 msgid "test the signup flow on my dev server"
 msgstr "otestuj registraci na mém vývojovém serveru"
 
@@ -24707,6 +24734,9 @@ msgstr "Tato konverzace je pro model příliš dlouhá"
 
 msgid "This data is not on Hugging Face, so Anvil cannot show its rows here. Open a run to see the project that has it."
 msgstr "Tato data nejsou na Hugging Face, takže zde Anvil nemůže zobrazit jejich řádky. Otevřete běh a uvidíte projekt, ve kterém jsou."
+
+msgid "This deletes all versions of the test set. Evals that used it keep their results. You cannot undo this."
+msgstr "Tím se smažou všechny verze testovací sady. Vyhodnocení, která ji použila, si ponechají výsledky. Tuto akci nelze vrátit."
 
 msgid "This deletes the Dev and your chat with it, and takes it out of every group. It cannot be undone."
 msgstr "Tím smažete Dev i váš chat s ním a odeberete ho ze všech skupin. Tuto akci nelze vrátit zpět."
@@ -26455,6 +26485,7 @@ msgid "Version"
 msgstr "Verze"
 
 #. placeholder {0}: entry.version
+#. placeholder {0}: loaded.testSet.version
 msgid "Version {0}"
 msgstr "Verze {0}"
 

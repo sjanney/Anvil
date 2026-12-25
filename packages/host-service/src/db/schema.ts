@@ -30,6 +30,10 @@ import {
 	text,
 	uniqueIndex,
 } from "drizzle-orm/sqlite-core";
+import type {
+	EvaluationExample,
+	EvaluationScoring,
+} from "../runtime/anvil-runs/local-model";
 import type { Delivery } from "../runtime/anvil-runs/notify-agent";
 import type { TerminalAgentBinding } from "../terminal-agents/types";
 import type { ArchiveReason } from "../workspaces/archive-state";
@@ -596,6 +600,23 @@ export const anvilExperiments = sqliteTable("anvil_experiments", {
 	createdAt: integer("created_at").notNull(),
 	finishedAt: integer("finished_at"),
 });
+
+// ANVIL: examples to score models on. A version never changes, so its scores compare.
+export const anvilTestSets = sqliteTable(
+	"anvil_test_sets",
+	{
+		id: integer().primaryKey({ autoIncrement: true }),
+		name: text().notNull(),
+		version: integer().notNull(),
+		scoring: text().$type<EvaluationScoring>().notNull(),
+		maxTokens: integer("max_tokens"),
+		examples: text({ mode: "json" }).$type<EvaluationExample[]>().notNull(),
+		createdAt: integer("created_at").notNull(),
+	},
+	(table) => [
+		uniqueIndex("anvil_test_sets_version_idx").on(table.name, table.version),
+	],
+);
 
 // ANVIL: a lead agent's plan. Its tasks run in worker agents.
 export const anvilTeams = sqliteTable("anvil_teams", {

@@ -121,6 +121,8 @@ export interface RunConfiguration {
 	recipe: "linear-regression" | "project-script" | "evaluation" | "lora";
 	model?: string;
 	dataset?: string;
+	/** The saved test set of an evaluation, with its version: `math@2`. */
+	testSet?: string;
 }
 
 export interface RunProvenance {

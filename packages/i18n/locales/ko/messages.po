@@ -1062,6 +1062,9 @@ msgstr "{count, plural, one {댓글 #개, 새 답글 있음} other {댓글 #개,
 msgid "{count, plural, one {# comment} other {# comments}}"
 msgstr "{count, plural, one {댓글 #개} other {댓글 #개}}"
 
+msgid "{count, plural, one {# example} other {# examples}}"
+msgstr "{count, plural, other {예시 #개}}"
+
 msgid "{count, plural, one {# file} other {# files}}"
 msgstr "{count, plural, one {파일 #개} other {파일 #개}}"
 
@@ -2307,6 +2310,9 @@ msgstr "매니페스트와 스킬 파일 몇 개면 됩니다. Paradev가 각 �
 #. placeholder {0}: formatNumber(fits, { notation: "compact", maximumFractionDigits: 1, })
 msgid "A model of up to {0} parameters, with room to fine-tune it."
 msgstr "파인튜닝할 여유를 두고 최대 {0} 파라미터의 모델이 들어갑니다."
+
+msgid "A name cannot have an @."
+msgstr "이름에는 @를 쓸 수 없습니다."
 
 msgid "A new version of Paradev is out. Reload to continue."
 msgstr "Paradev 새 버전이 나왔습니다. 계속하려면 새로고침하세요."
@@ -5156,6 +5162,9 @@ msgstr "변경 로그"
 
 msgid "Changes"
 msgstr "변경"
+
+msgid "Changes become a new version."
+msgstr "변경 사항은 새 버전이 됩니다."
 
 msgid "Changes load when the workspace wakes up"
 msgstr "워크스페이스가 깨어나면 변경 사항을 불러옵니다"
@@ -8300,6 +8309,9 @@ msgstr "{id} 삭제"
 
 msgid "Delete {name}?"
 msgstr "{name}을(를) 삭제할까요?"
+
+msgid "Delete {openName}"
+msgstr "{openName} 삭제"
 
 msgid "Delete {title}?"
 msgstr "{title}을(를) 삭제할까요?"
@@ -14629,6 +14641,9 @@ msgstr "이름을 확인할 수 없음"
 msgid "Name of its Dev (optional)"
 msgstr "Dev 이름(선택 사항)"
 
+msgid "Name of the test set"
+msgstr "테스트 세트 이름"
+
 msgid "Name updated!"
 msgstr "이름이 업데이트되었습니다!"
 
@@ -20651,6 +20666,9 @@ msgstr "저장하고 계속"
 msgid "Save and send"
 msgstr "저장 후 보내기"
 
+msgid "Save as a test set"
+msgstr "테스트 세트로 저장"
+
 msgid "Save as environment"
 msgstr "환경으로 저장"
 
@@ -20725,6 +20743,9 @@ msgstr "워크스페이스에서 저장됨"
 msgctxt "Paradev tool"
 msgid "Saved page storage"
 msgstr "페이지 저장소 저장 완료"
+
+msgid "Saved test sets"
+msgstr "저장된 테스트 세트"
 
 msgid "Saved to Downloads"
 msgstr "다운로드 폴더에 저장했습니다"
@@ -20870,6 +20891,9 @@ msgstr "파일 내용과 모든 워크스페이스를 한 번에 검색하세요
 
 msgid "Search all chats…"
 msgstr "모든 채팅 검색…"
+
+msgid "Search all versions"
+msgstr "모든 버전 검색"
 
 msgid "Search and open files in the current workspace"
 msgstr "현재 워크스페이스에서 파일을 검색해 엽니다"
@@ -23763,6 +23787,9 @@ msgstr "테스트"
 msgid "Test a model"
 msgstr "모델 테스트하기"
 
+msgid "Test set"
+msgstr "테스트 세트"
+
 msgid "test the signup flow on my dev server"
 msgstr "내 개발 서버에서 가입 흐름을 테스트해 줘"
 
@@ -24707,6 +24734,9 @@ msgstr "이 대화는 모델이 처리하기에 너무 깁니다"
 
 msgid "This data is not on Hugging Face, so Anvil cannot show its rows here. Open a run to see the project that has it."
 msgstr "이 데이터는 Hugging Face에 없어서 Anvil이 여기에 행을 표시할 수 없습니다. 실행을 열면 데이터가 있는 프로젝트를 볼 수 있습니다."
+
+msgid "This deletes all versions of the test set. Evals that used it keep their results. You cannot undo this."
+msgstr "테스트 세트의 모든 버전이 삭제됩니다. 이 세트를 사용한 평가의 결과는 유지됩니다. 실행 취소할 수 없습니다."
 
 msgid "This deletes the Dev and your chat with it, and takes it out of every group. It cannot be undone."
 msgstr "Dev와 해당 채팅이 삭제되고 모든 그룹에서 제거됩니다. 이 작업은 되돌릴 수 없습니다."
@@ -26455,6 +26485,7 @@ msgid "Version"
 msgstr "버전"
 
 #. placeholder {0}: entry.version
+#. placeholder {0}: loaded.testSet.version
 msgid "Version {0}"
 msgstr "버전 {0}"
 

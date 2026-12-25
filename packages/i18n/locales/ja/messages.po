@@ -1062,6 +1062,9 @@ msgstr "{count, plural, one {#件のコメント、新しい返信あり} other 
 msgid "{count, plural, one {# comment} other {# comments}}"
 msgstr "{count, plural, one {#件のコメント} other {#件のコメント}}"
 
+msgid "{count, plural, one {# example} other {# examples}}"
+msgstr "{count, plural, other {# 件の例}}"
+
 msgid "{count, plural, one {# file} other {# files}}"
 msgstr "{count, plural, one {#件のファイル} other {#件のファイル}}"
 
@@ -2307,6 +2310,9 @@ msgstr "マニフェストと数個のスキルファイルだけ。Paradevが�
 #. placeholder {0}: formatNumber(fits, { notation: "compact", maximumFractionDigits: 1, })
 msgid "A model of up to {0} parameters, with room to fine-tune it."
 msgstr "ファインチューニングの余裕を残して、最大 {0} パラメータのモデルが入ります。"
+
+msgid "A name cannot have an @."
+msgstr "名前に @ は使えません。"
 
 msgid "A new version of Paradev is out. Reload to continue."
 msgstr "Paradev の新しいバージョンがあります。続けるには再読み込みしてください。"
@@ -5156,6 +5162,9 @@ msgstr "Changelog"
 
 msgid "Changes"
 msgstr "変更"
+
+msgid "Changes become a new version."
+msgstr "変更は新しいバージョンになります。"
 
 msgid "Changes load when the workspace wakes up"
 msgstr "ワークスペースが起動すると変更が読み込まれます"
@@ -8300,6 +8309,9 @@ msgstr "{id} を削除"
 
 msgid "Delete {name}?"
 msgstr "{name}を削除しますか?"
+
+msgid "Delete {openName}"
+msgstr "{openName} を削除"
 
 msgid "Delete {title}?"
 msgstr "{title} を削除しますか？"
@@ -14629,6 +14641,9 @@ msgstr "名前を解決できません"
 msgid "Name of its Dev (optional)"
 msgstr "Dev の名前（任意）"
 
+msgid "Name of the test set"
+msgstr "テストセットの名前"
+
 msgid "Name updated!"
 msgstr "名前を更新しました!"
 
@@ -20651,6 +20666,9 @@ msgstr "保存して続行"
 msgid "Save and send"
 msgstr "保存して送信"
 
+msgid "Save as a test set"
+msgstr "テストセットとして保存"
+
 msgid "Save as environment"
 msgstr "環境として保存"
 
@@ -20725,6 +20743,9 @@ msgstr "ワークスペースから保存"
 msgctxt "Paradev tool"
 msgid "Saved page storage"
 msgstr "ページのストレージを保存しました"
+
+msgid "Saved test sets"
+msgstr "保存済みのテストセット"
 
 msgid "Saved to Downloads"
 msgstr "ダウンロードフォルダに保存しました"
@@ -20870,6 +20891,9 @@ msgstr "ファイルの中身も、すべてのワークスペースも、まと
 
 msgid "Search all chats…"
 msgstr "すべてのチャットを検索…"
+
+msgid "Search all versions"
+msgstr "すべてのバージョンを検索"
 
 msgid "Search and open files in the current workspace"
 msgstr "現在のワークスペース内のファイルを検索して開く"
@@ -23763,6 +23787,9 @@ msgstr "テスト"
 msgid "Test a model"
 msgstr "モデルを試す"
 
+msgid "Test set"
+msgstr "テストセット"
+
 msgid "test the signup flow on my dev server"
 msgstr "開発サーバーで登録フローをテストして"
 
@@ -24707,6 +24734,9 @@ msgstr "この会話はモデルには長すぎます"
 
 msgid "This data is not on Hugging Face, so Anvil cannot show its rows here. Open a run to see the project that has it."
 msgstr "このデータは Hugging Face にないため、Anvil はここに行を表示できません。実行を開くと、データのあるプロジェクトを確認できます。"
+
+msgid "This deletes all versions of the test set. Evals that used it keep their results. You cannot undo this."
+msgstr "テストセットのすべてのバージョンが削除されます。使用した評価の結果は残ります。この操作は取り消せません。"
 
 msgid "This deletes the Dev and your chat with it, and takes it out of every group. It cannot be undone."
 msgstr "Dev とそのチャットが削除され、すべてのグループから外されます。この操作は元に戻せません。"
@@ -26455,6 +26485,7 @@ msgid "Version"
 msgstr "バージョン"
 
 #. placeholder {0}: entry.version
+#. placeholder {0}: loaded.testSet.version
 msgid "Version {0}"
 msgstr "バージョン{0}"
 

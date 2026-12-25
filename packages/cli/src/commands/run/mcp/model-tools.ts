@@ -66,7 +66,13 @@ export function registerModelTools(
 					.min(1)
 					.max(1000)
 					.optional()
-					.describe("The examples. Give these or examplesFile."),
+					.describe("The examples. Give these, examplesFile or testSet."),
+				testSet: z
+					.string()
+					.optional()
+					.describe(
+						"A saved test set from test_sets_list, such as math, or math@2 for an older version. Its scoring and maxTokens count unless you give others.",
+					),
 				examplesFile: z
 					.string()
 					.optional()
@@ -77,7 +83,7 @@ export function registerModelTools(
 					.enum(["exact", "contains", "number", "pattern"])
 					.optional()
 					.describe(
-						"number compares the last number in the answer with the expected number, for a model that shows its steps. pattern takes expected as a Python regular expression. The default is exact.",
+						"number compares the last number in the answer with the expected number, for a model that shows its steps. pattern takes expected as a Python regular expression. The default is exact, or what the test set says.",
 					),
 				maxTokens: z
 					.number()
@@ -98,6 +104,7 @@ export function registerModelTools(
 			name,
 			examples,
 			examplesFile,
+			testSet,
 			scoring,
 			maxTokens,
 			project,
@@ -105,8 +112,8 @@ export function registerModelTools(
 			requestId,
 			...choice
 		}) => {
-			if (Boolean(examples) === Boolean(examplesFile))
-				throw new CLIError("Give examples or examplesFile, not both");
+			if ([examples, examplesFile, testSet].filter(Boolean).length !== 1)
+				throw new CLIError("Give one of examples, examplesFile and testSet");
 			const client = host();
 			const { projectId } = await resolveRunTarget(client, project);
 			const run = await client.anvilRuns.evaluate.mutate({
@@ -116,12 +123,51 @@ export function registerModelTools(
 				name,
 				scoring,
 				maxTokens,
-				examples:
-					examples ?? parseExamples(await readFile(examplesFile ?? "", "utf8")),
+				testSet,
+				examples: examplesFile
+					? parseExamples(await readFile(examplesFile, "utf8"))
+					: examples,
 				...runLinks({ experiment }),
 			});
 			return structured({ run: run && summarize(run) });
 		},
+	);
+	server.registerTool(
+		"test_sets_list",
+		{
+			description:
+				"List the saved test sets on this machine: the name, the version, how many examples, and how answers are scored. Each version is a row, and never changes. Give the name to run_evaluate.",
+			annotations: reads,
+		},
+		async () =>
+			structured({ testSets: await host().anvilRuns.testSets.list.query() }),
+	);
+	server.registerTool(
+		"test_set_save",
+		{
+			description:
+				"Save examples with known answers under a name, so that people and agents can score every model on the same ones. The same name again makes a new version, and the old versions stay. Do not save examples that a model trains on.",
+			inputSchema: {
+				name: z.string().trim().min(1).max(100),
+				examplesFile: z
+					.string()
+					.describe(
+						"JSONL file with prompt and expected (or completion) on each line. A relative path starts at your current folder.",
+					),
+				scoring: z.enum(["exact", "contains", "number", "pattern"]).optional(),
+				maxTokens: z.number().int().min(1).max(2048).optional(),
+			},
+			annotations: { ...reads, readOnlyHint: false },
+		},
+		async ({ name, examplesFile, scoring, maxTokens }) =>
+			structured(
+				await host().anvilRuns.testSets.save.mutate({
+					name,
+					scoring,
+					maxTokens,
+					examples: parseExamples(await readFile(examplesFile, "utf8")),
+				}),
+			),
 	);
 	server.registerTool(
 		"run_answers",

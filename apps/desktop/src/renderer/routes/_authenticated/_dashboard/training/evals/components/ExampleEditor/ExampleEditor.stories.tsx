@@ -14,6 +14,7 @@ const meta = {
 		rows: ["first"],
 		onRowsChange: fn(),
 		onLoad: fn(),
+		onEdit: fn(),
 		loaded: { fileName: "trivia.jsonl", examples },
 	},
 	decorators: [
@@ -52,6 +53,16 @@ export const SomeRowsNotUsed: Story = {
 	play: async ({ canvas }) => {
 		await expect(canvas.getAllByText(/Not used/)).toHaveLength(3);
 		await expect(canvas.getByText(/takes 1,000 examples: 1,500/)).toBeVisible();
+	},
+};
+
+export const FromATestSet: Story = {
+	args: {
+		loaded: {
+			fileName: null,
+			examples,
+			testSet: { name: "trivia", version: 2, maxTokens: null },
+		},
 	},
 };
 
