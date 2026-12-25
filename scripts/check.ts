@@ -138,6 +138,12 @@ const GROUPS: Record<string, Check[][]> = {
 				...["--log-order=grouped", ...affected, ...NOT_TESTED],
 			),
 		],
+		[
+			command(
+				"no outside requests",
+				...["bun", "run", "--cwd", "apps/anvil-local", "check:requests"],
+			),
+		],
 	],
 	stories: [[command("stories", "bun", "run", "test:stories")]],
 };

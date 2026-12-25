@@ -235,6 +235,7 @@ export function useDestroyDialogState({
 		setDeleteBranch,
 		hasChanges: preview?.hasChanges ?? false,
 		hasUnpushedCommits: preview?.hasUnpushedCommits ?? false,
+		activeRuns: (preview?.canDelete && preview.activeRuns) || [],
 		sharesProjectCheckout:
 			preview?.canDelete === true && preview.sharesProjectCheckout === true,
 		canConfirm: preview ? preview.canDelete : !isHostOffline,

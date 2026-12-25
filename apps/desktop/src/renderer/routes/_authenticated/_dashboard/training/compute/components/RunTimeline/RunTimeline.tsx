@@ -86,7 +86,7 @@ export function RunTimeline({
 												isBusy(run) && "bg-[var(--anvil-ink-blue)]/45",
 												run.status === "failed" && "bg-destructive/45",
 												isContactLost(run) &&
-													"border-amber-500 border-dashed bg-transparent",
+													"border-warning border-dashed bg-transparent",
 											)}
 										>
 											{width >= MIN_LABEL_SHARE && (
@@ -99,7 +99,7 @@ export function RunTimeline({
 							<span
 								className={cn(
 									"text-right text-muted-foreground tabular-nums",
-									isLost && "text-amber-600 dark:text-amber-400",
+									isLost && "text-warning",
 								)}
 							>
 								{isLost ? t`No answer` : t`${share} busy`}

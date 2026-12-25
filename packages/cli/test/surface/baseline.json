@@ -3483,6 +3483,63 @@
 				}
 			]
 		},
+		"run alert": {
+			"runnable": true,
+			"sandbox": false,
+			"options": [
+				{
+					"name": "above",
+					"aliases": [],
+					"type": "number",
+					"required": false
+				},
+				{
+					"name": "below",
+					"aliases": [],
+					"type": "number",
+					"required": false
+				},
+				{
+					"name": "data-dir",
+					"aliases": [],
+					"type": "string",
+					"required": false
+				},
+				{
+					"name": "metric",
+					"aliases": [],
+					"type": "string",
+					"required": false
+				},
+				{
+					"name": "quiet-minutes",
+					"aliases": [],
+					"type": "number",
+					"required": false,
+					"int": true
+				},
+				{
+					"name": "step",
+					"aliases": [],
+					"type": "number",
+					"required": false,
+					"int": true
+				},
+				{
+					"name": "time-percent",
+					"aliases": [],
+					"type": "number",
+					"required": false,
+					"int": true
+				}
+			],
+			"args": [
+				{
+					"name": "id",
+					"required": true
+				}
+			]
+		},
 		"run ask": {
 			"runnable": true,
 			"sandbox": false,
@@ -3526,6 +3583,30 @@
 				}
 			]
 		},
+		"run branch": {
+			"runnable": true,
+			"sandbox": false,
+			"options": [
+				{
+					"name": "data-dir",
+					"aliases": [],
+					"type": "string",
+					"required": false
+				},
+				{
+					"name": "ssh",
+					"aliases": [],
+					"type": "string",
+					"required": false
+				}
+			],
+			"args": [
+				{
+					"name": "id",
+					"required": true
+				}
+			]
+		},
 		"run cancel": {
 			"runnable": true,
 			"sandbox": false,
@@ -3546,6 +3627,30 @@
 			"args": [
 				{
 					"name": "id",
+					"required": true
+				}
+			]
+		},
+		"run check-data": {
+			"runnable": true,
+			"sandbox": false,
+			"options": [
+				{
+					"name": "data-dir",
+					"aliases": [],
+					"type": "string",
+					"required": false
+				},
+				{
+					"name": "project",
+					"aliases": [],
+					"type": "string",
+					"required": false
+				}
+			],
+			"args": [
+				{
+					"name": "dataset",
 					"required": true
 				}
 			]
@@ -3793,6 +3898,36 @@
 			"options": [
 				{
 					"name": "data-dir",
+					"aliases": [],
+					"type": "string",
+					"required": false
+				}
+			],
+			"args": [
+				{
+					"name": "id",
+					"required": true
+				}
+			]
+		},
+		"run export": {
+			"runnable": true,
+			"sandbox": false,
+			"options": [
+				{
+					"name": "data-dir",
+					"aliases": [],
+					"type": "string",
+					"required": false
+				},
+				{
+					"name": "list",
+					"aliases": [],
+					"type": "boolean",
+					"required": false
+				},
+				{
+					"name": "ssh",
 					"aliases": [],
 					"type": "string",
 					"required": false
@@ -4296,6 +4431,31 @@
 				}
 			]
 		},
+		"run setup": {
+			"runnable": true,
+			"sandbox": false,
+			"options": [
+				{
+					"name": "cancel",
+					"aliases": [],
+					"type": "boolean",
+					"required": false
+				},
+				{
+					"name": "data-dir",
+					"aliases": [],
+					"type": "string",
+					"required": false
+				},
+				{
+					"name": "ssh",
+					"aliases": [],
+					"type": "string",
+					"required": false
+				}
+			],
+			"args": []
+		},
 		"run starter": {
 			"runnable": true,
 			"sandbox": false,
@@ -4326,6 +4486,36 @@
 				}
 			],
 			"args": []
+		},
+		"run uncommitted": {
+			"runnable": true,
+			"sandbox": false,
+			"options": [
+				{
+					"name": "data-dir",
+					"aliases": [],
+					"type": "string",
+					"required": false
+				},
+				{
+					"name": "project",
+					"aliases": [],
+					"type": "string",
+					"required": false
+				},
+				{
+					"name": "ssh",
+					"aliases": [],
+					"type": "string",
+					"required": false
+				}
+			],
+			"args": [
+				{
+					"name": "id",
+					"required": false
+				}
+			]
 		},
 		"run wait": {
 			"runnable": true,

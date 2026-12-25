@@ -138,7 +138,17 @@ export interface RunProvenance {
 	/** The run used a copy of a saved snapshot, not the live checkout. */
 	exact?: boolean;
 	environment?: RunEnvironment | null;
+	/** This computer. Missing for older runs, and for runs on another machine. */
+	machine?: RunMachine;
 	data?: DataFingerprint[];
+}
+
+export interface RunMachine {
+	system: string;
+	processor: string | null;
+	cores: number;
+	memoryGiB: number;
+	gpuDriver: string | null;
 }
 
 export interface RunEnvironment {

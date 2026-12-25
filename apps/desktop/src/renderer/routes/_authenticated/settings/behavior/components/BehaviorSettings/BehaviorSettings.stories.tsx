@@ -5,7 +5,8 @@ import {
 } from "renderer/lib/storybook/layoutChecks";
 import { StoryElectronTrpcProvider } from "renderer/lib/storybook/StoryElectronTrpcProvider";
 import { useSettingsStore } from "renderer/stores/settings-state";
-import { expect, waitFor, within } from "storybook/test";
+import { useTrainingExplanationsStore } from "renderer/stores/training-explanations";
+import { expect, userEvent, waitFor, within } from "storybook/test";
 import { SETTING_ITEM_ID } from "../../../utils/settings-search";
 import { BehaviorSettings } from "./BehaviorSettings";
 
@@ -47,6 +48,20 @@ export const Default: Story = {
 		await expect(
 			canvas.getByRole("switch", { name: "Resource monitor" }),
 		).not.toBeChecked();
+	},
+};
+
+export const HidesTheExplanations: Story = {
+	beforeEach: () => () =>
+		useTrainingExplanationsStore.setState({ shown: true }),
+	play: async ({ canvas }) => {
+		const explain = canvas.getByRole("switch", {
+			name: "Explain training words",
+		});
+		await expect(explain).toBeChecked();
+		await userEvent.click(explain);
+		await expect(explain).not.toBeChecked();
+		await expect(useTrainingExplanationsStore.getState().shown).toBe(false);
 	},
 };
 

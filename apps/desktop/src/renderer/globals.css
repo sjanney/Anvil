@@ -11,6 +11,8 @@
 	--anvil-air: color-mix(in oklab, #28b5f6 5%, var(--background));
 	--anvil-selected: color-mix(in oklab, #28b5f6 15%, var(--shell-frame));
 	--anvil-ink-blue: color-mix(in oklab, #28b5f6 50%, var(--foreground));
+	/* Success as text. Alone, it is too pale in light themes. */
+	--anvil-good: color-mix(in oklab, var(--success) 50%, var(--foreground));
 }
 
 @utility anvil-page {

@@ -63,7 +63,7 @@ loss = sum((weight * x + bias - (2 * x + 1)) ** 2 for x in validation)
 (output / "metrics.json").write_text(json.dumps({"validation_loss": loss / len(validation)}))
 `.trim();
 
-const LORA_DISK_GIB = 2;
+export const LORA_DISK_GIB = 2;
 
 /** A path in the project. Anything else names a dataset on Hugging Face. */
 export function isDatasetFile(dataset: string) {

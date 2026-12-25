@@ -1,5 +1,6 @@
 import { getInvitableRoles } from "@superset/shared/auth";
 import { GATED_FEATURES, usePaywall } from "renderer/components/Paywall";
+import { ORGANIZATIONS_AVAILABLE } from "renderer/lib/anvil-hosted-only";
 import { useInviteMemberDialogStore } from "renderer/stores/invite-member-dialog";
 import { useOrganizationRole } from "../useOrganizationRole";
 
@@ -8,6 +9,7 @@ export function useInviteMember(): (() => void) | undefined {
 	const role = useOrganizationRole();
 	const setDialogOpen = useInviteMemberDialogStore((state) => state.setOpen);
 
+	if (!ORGANIZATIONS_AVAILABLE) return undefined; // ANVIL
 	if (role === null || getInvitableRoles(role).length === 0) {
 		return undefined;
 	}

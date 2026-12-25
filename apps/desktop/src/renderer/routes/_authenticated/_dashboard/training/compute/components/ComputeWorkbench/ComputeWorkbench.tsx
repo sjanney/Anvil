@@ -37,6 +37,7 @@ import {
 	type CatalogEntry,
 	CatalogList,
 } from "../../../components/CatalogList";
+import { TrainingSetup } from "../../../components/TrainingSetup";
 import { useElementWidth } from "../../../hooks/useElementWidth";
 import { useTrainingRuns } from "../../../hooks/useTrainingRuns";
 import {
@@ -224,7 +225,7 @@ export function ComputeWorkbench({ view }: { view: string | undefined }) {
 		};
 	};
 	const noAnswer = (
-		<span className="text-amber-600 dark:text-amber-400">
+		<span className="text-warning">
 			<Trans>No answer</Trans>
 		</span>
 	);
@@ -427,6 +428,7 @@ export function ComputeWorkbench({ view }: { view: string | undefined }) {
 						) : openId === "limits" ? (
 							<LimitsPane
 								back={back}
+								setup={<TrainingSetup showsReady />}
 								value={{
 									interpreter: data.interpreter,
 									maxRunMinutes: data.limits.maxRunMinutes,

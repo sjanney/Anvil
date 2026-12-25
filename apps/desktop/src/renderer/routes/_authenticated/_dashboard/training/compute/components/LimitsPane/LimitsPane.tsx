@@ -53,6 +53,7 @@ export function LimitsPane({
 	error,
 	onSave,
 	back,
+	setup,
 }: {
 	value: LimitsValue;
 	/** Set when this host can rent GPUs. */
@@ -62,6 +63,8 @@ export function LimitsPane({
 	/** The spending limits come only when they changed. */
 	onSave: (value: LimitsValue, spending?: SpendingLimits) => void;
 	back?: ReactNode;
+	/** If the Python has the training packages. */
+	setup?: ReactNode;
 }) {
 	const id = useId();
 	const [isChanged, setChanged] = useState(false);
@@ -229,6 +232,7 @@ export function LimitsPane({
 							one in your virtual environment.
 						</Trans>
 					</p>
+					{setup}
 				</div>
 				{fields.map(({ name, label, hint, min, max, defaultValue }) => (
 					<div key={name} className="contents">
