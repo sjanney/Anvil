@@ -38,6 +38,7 @@ import {
 import { CurveEndPoint } from "./components/CurveEndPoint";
 import { SavePictureButton } from "./components/SavePictureButton";
 import { useDragZoom } from "./hooks/useDragZoom";
+import { chartTimeUnit } from "./utils/chartTimeUnit";
 import { smooth } from "./utils/smooth";
 
 interface RunProgressChartProps {
@@ -62,6 +63,7 @@ export function RunProgressChart({
 	const chartRef = useRef<HTMLDivElement>(null);
 	const [wantsSmooth, setSmooth] = useState(false);
 	const [wantsLog, setLog] = useState(false);
+	const [wantsTime, setTime] = useState(false);
 	const zoom = useDragZoom(!compact);
 	const [selectedMetric, setSelectedMetric] = useState<string | undefined>();
 	const metrics = Array.from(
@@ -77,7 +79,7 @@ export function RunProgressChart({
 			: defaultMetric(metrics);
 	if (!metric) return null;
 
-	const steps = new Map<number, Record<string, number>>();
+	const places = new Map<number, Record<string, number>>();
 	const config = Object.fromEntries(
 		series.map(({ name }, index) => [
 			`run${index}`,
@@ -89,13 +91,28 @@ export function RunProgressChart({
 		.filter(({ samples }) =>
 			samples.some(({ values }) => typeof values[metric] === "number"),
 		);
-	const curves = shown.map(({ index, samples }) => ({
+	const byStep = shown.map(({ index, samples }) => ({
 		index,
-		points: samples.flatMap(({ step, values }) => {
+		points: samples.flatMap(({ step, seconds, values }) => {
 			const value = values[metric];
-			return typeof value === "number" ? [{ step, value }] : [];
+			return typeof value === "number"
+				? [{ step, seconds, value, x: step }]
+				: [];
 		}),
 	}));
+	// The newest steps of a live run have no time until the next check.
+	const byTime = byStep.map(({ index, points }) => ({
+		index,
+		points: points.flatMap((point) =>
+			point.seconds === undefined ? [] : [{ ...point, x: point.seconds }],
+		),
+	}));
+	const canTime =
+		!compact &&
+		byTime.length > 0 &&
+		byTime.every(({ points }) => points.length > 1);
+	const isTime = canTime && wantsTime;
+	const curves = isTime ? byTime : byStep;
 	const canSmooth =
 		!compact && curves.some(({ points }) => points.length >= MIN_SMOOTH_POINTS);
 	const isSmooth = canSmooth && wantsSmooth;
@@ -105,21 +122,21 @@ export function RunProgressChart({
 	const isLog = !compact && canLog && wantsLog;
 	for (const { index, points } of curves) {
 		const calm = isSmooth ? smooth(points.map(({ value }) => value)) : null;
-		points.forEach(({ step, value }, position) => {
-			const at = steps.get(step) ?? { step };
+		points.forEach(({ step, x, value }, position) => {
+			const at = places.get(x) ?? { x, step };
 			at[`run${index}`] = value;
 			const average = calm?.[position];
 			if (average !== undefined) at[`smooth${index}`] = average;
-			steps.set(step, at);
+			places.set(x, at);
 		});
 	}
-	const points = Array.from(steps.values()).sort(
-		(a, b) => (a.step ?? 0) - (b.step ?? 0),
+	const points = Array.from(places.values()).sort(
+		(a, b) => (a.x ?? 0) - (b.x ?? 0),
 	);
 	if (!points.length) return null;
 	const { range } = zoom;
 	const inRange = range
-		? points.filter(({ step = 0 }) => step >= range.from && step <= range.to)
+		? points.filter(({ x = 0 }) => x >= range.from && x <= range.to)
 		: points;
 	// Another metric can have no curve in the chosen steps.
 	const isZoomed = range !== null && inRange.length > 1;
@@ -128,6 +145,13 @@ export function RunProgressChart({
 		shown.length === 1 && shown[0]?.index === 0 ? points.at(-1) : undefined;
 	const shortStep = (step: number) =>
 		formatNumber(step, { maximumSignificantDigits: 4 });
+	const timeUnit = chartTimeUnit(points.at(-1)?.x ?? 0);
+	const shortTime = (seconds: number) =>
+		formatNumber(seconds / timeUnit.seconds, {
+			style: "unit",
+			unit: timeUnit.unit,
+			maximumFractionDigits: 1,
+		});
 	const shortValue = (value: number) =>
 		formatNumber(value, metricFormat(metric, value));
 
@@ -164,6 +188,20 @@ export function RunProgressChart({
 							>
 								<Trans>Reset zoom</Trans>
 							</Button>
+						)}
+						{canTime && (
+							<Toggle
+								size="sm"
+								className="text-xs"
+								pressed={isTime}
+								onPressedChange={(pressed) => {
+									// The chosen range has the other unit.
+									zoom.reset();
+									setTime(pressed);
+								}}
+							>
+								<Trans>By time</Trans>
+							</Toggle>
 						)}
 						{canSmooth && (
 							<Toggle
@@ -240,12 +278,12 @@ export function RunProgressChart({
 					>
 						{!compact && <CartesianGrid vertical={false} />}
 						<XAxis
-							dataKey="step"
+							dataKey="x"
 							type="number"
-							allowDecimals={false}
+							allowDecimals={isTime}
 							domain={["dataMin", "dataMax"]}
 							hide={compact}
-							tickFormatter={shortStep}
+							tickFormatter={isTime ? shortTime : shortStep}
 							tickLine={false}
 							axisLine={false}
 							tickMargin={8}
@@ -263,11 +301,18 @@ export function RunProgressChart({
 						<ChartTooltip
 							content={
 								<ChartTooltipContent
-									labelFormatter={(_, payload) => (
-										<Trans>
-											Step {formatNumber(Number(payload[0]?.payload.step))}
-										</Trans>
-									)}
+									labelFormatter={(_, payload) => {
+										const { x, step } = payload[0]?.payload ?? {};
+										// Two runs are at different steps at the same time.
+										if (isTime && payload.length > 1)
+											return shortTime(Number(x));
+										return (
+											<>
+												<Trans>Step {formatNumber(Number(step))}</Trans>
+												{isTime && ` · ${shortTime(Number(x))}`}
+											</>
+										);
+									}}
 								/>
 							}
 						/>
@@ -308,15 +353,15 @@ export function RunProgressChart({
 							))}
 						{zoom.selection && (
 							<ReferenceArea
-								x1={Math.max(zoom.selection.from, visible[0]?.step ?? 0)}
-								x2={Math.min(zoom.selection.to, visible.at(-1)?.step ?? 0)}
+								x1={Math.max(zoom.selection.from, visible[0]?.x ?? 0)}
+								x2={Math.min(zoom.selection.to, visible.at(-1)?.x ?? 0)}
 								fill="var(--foreground)"
 								fillOpacity={0.1}
 							/>
 						)}
 						{last && visible.includes(last) && (
 							<ReferenceDot
-								x={last.step}
+								x={last.x}
 								y={last.run0}
 								shape={({ cx, cy }: { cx: number; cy: number }) => (
 									<g>

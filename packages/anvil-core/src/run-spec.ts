@@ -96,6 +96,8 @@ export const runMetricsSchema = z.record(z.string().max(100), z.number());
 export interface RunMetricSample {
 	step: number;
 	values: Record<string, number>;
+	/** Active time of the run at this step. Absent when Anvil did not see it. */
+	seconds?: number;
 }
 
 export interface RunCheckpoint {

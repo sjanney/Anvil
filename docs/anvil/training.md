@@ -250,6 +250,11 @@ the logs of Hugging Face Trainer, lines such as `step 10 loss 0.5`, JSON lines
 such as `{"step": 10, "loss": 0.5}`, and the values beside a `tqdm` progress bar.
 It also finds checkpoints that Trainer saves in the project.
 
+**By time** draws a chart over the time that the run was active, so you can see
+which of two runs learns faster. Anvil notes the step of a run every 15 seconds
+and shares out the time between, so no script has to write it. Older runs have no
+times.
+
 Drag across a chart to zoom into those steps. **Reset zoom** shows the whole run
 again. If you drag past the right edge of a run that still trains, new steps are
 added as they arrive.

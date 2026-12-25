@@ -79,6 +79,30 @@ export const SmoothOnALogScale: Story = {
 	},
 };
 
+const timed = (name: string, secondsPerStep: number) => ({
+	name,
+	samples: Array.from({ length: 40 }, (_, at) => ({
+		step: at * 10,
+		seconds: 60 + at * 10 * secondsPerStep,
+		values: { loss: 3 * Math.exp(-at / 12) },
+	})),
+});
+
+export const ByTime: Story = {
+	args: { series: [timed("Fast", 2), timed("Slow", 5)] },
+	play: async ({ canvas, canvasElement }) => {
+		const lastTick = () =>
+			[
+				...canvasElement.querySelectorAll(
+					".recharts-xAxis .recharts-cartesian-axis-tick-value",
+				),
+			].at(-1)?.textContent;
+		await waitFor(() => expect(lastTick()).toBe("390"));
+		await userEvent.click(canvas.getByRole("button", { name: "By time" }));
+		await waitFor(() => expect(lastTick()).toMatch(/min$/));
+	},
+};
+
 export const NoLogScaleForZero: Story = {
 	args: {
 		series: [
