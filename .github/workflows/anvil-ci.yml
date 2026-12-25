@@ -80,6 +80,9 @@ jobs:
         with:
           bun-version-file: .bun-version
       - run: bun install --frozen
+      # The install skips these two in CI, because no other job opens the app.
+      - run: bun run --filter=@superset/desktop install:electron
+      - run: bun run --filter=@superset/desktop install:deps
       - name: Open the app
         run: bun run verify:anvil start
       - name: Use it
