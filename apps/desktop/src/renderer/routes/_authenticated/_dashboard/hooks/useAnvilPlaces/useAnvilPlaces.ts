@@ -1,6 +1,8 @@
 import type { ProviderGpu, ProviderId } from "@anvil/core";
 import { useQueries, useQuery } from "@tanstack/react-query";
 import { useAnvilHost } from "renderer/lib/anvil-demo/useAnvilHost";
+import { livePoll } from "../../utils/livePoll";
+import { useLoadState } from "../useLoadState";
 import { placesSupport } from "./utils/placesSupport";
 
 const POLL_MS = 10_000;
@@ -14,10 +16,9 @@ export function useAnvilPlaces({
 	enabled?: boolean;
 	live?: boolean;
 } = {}) {
-	const { activeHostUrl, client } = useAnvilHost();
+	const { activeHostUrl, client, isOffline } = useAnvilHost();
 	const key = ["anvil-training", activeHostUrl, "places"];
-	const poll = (query: { state: { status: string } }) =>
-		live && query.state.status !== "error" ? POLL_MS : false;
+	const poll = live && livePoll(POLL_MS);
 	const machines = useQuery({
 		queryKey: [...key, "machines"],
 		queryFn: () => client?.anvilPlaces.machines.query() ?? Promise.resolve([]),
@@ -25,7 +26,12 @@ export function useAnvilPlaces({
 		refetchInterval: poll,
 		retry: false,
 	});
-	const support = placesSupport(machines);
+	const { loadError } = useLoadState(machines, activeHostUrl ?? "", isOffline);
+	// A failed refresh keeps the machines on screen.
+	const support = placesSupport({
+		isSuccess: machines.data !== undefined,
+		error: loadError,
+	});
 	const isReady = support === "ready";
 	const providers = useQuery({
 		queryKey: [...key, "providers"],
@@ -67,7 +73,7 @@ export function useAnvilPlaces({
 		costs: costs.data ?? undefined,
 		gpus,
 		gpuErrors,
-		error: machines.error ?? providers.error ?? costs.error,
+		error: loadError ?? machines.error ?? providers.error ?? costs.error,
 		refetch: () => {
 			void machines.refetch();
 			if (!isReady) return;

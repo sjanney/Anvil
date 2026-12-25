@@ -42,6 +42,7 @@ export function useModelDownloads({ enabled = true } = {}) {
 						: bytes > free
 							? t`${id} does not fit. Only ${formatBytes(free)} is free on this disk.`
 							: t`${id} is a large model. ${formatBytes(free)} is free on this disk.`,
+				onDismiss: () => resolve(false),
 				actions: [
 					{
 						label: t`Cancel`,

@@ -96,6 +96,8 @@ import { ensureProjectIconsDir, getProjectIconPath } from "./lib/project-icons";
 import { runQuitCleanup } from "./lib/quit-sequence";
 import { startResourceJournal } from "./lib/resource-metrics/resource-journal";
 import { initSentry } from "./lib/sentry";
+import { startSmokeReport } from "./lib/smoke-report"; // ANVIL
+import { reportStartupFailure } from "./lib/startup-failure"; // ANVIL
 import { stopPtyDaemons } from "./lib/stop-pty-daemons";
 import { stopMigratedV1SessionsOnBoot } from "./lib/terminal";
 import { readMigratedV1WorkspaceIds } from "./lib/terminal/stop-v1-sessions/migrated-v1-workspaces";
@@ -322,10 +324,13 @@ app.on("window-all-closed", () => {
 });
 
 /** ANVIL: training runs are children of the host service, so they stop with the app. */
-async function confirmStopTraining(): Promise<boolean> {
+export async function confirmStopTraining(): Promise<boolean> {
 	const count = await countActiveRuns(
 		getHostServiceCoordinator().getConnections(),
-	);
+	).catch((error) => {
+		console.error("[main] Training check before quit failed:", error);
+		return 0;
+	});
 	if (count === 0) return true;
 	const { response } = await dialog.showMessageBox({
 		type: "warning",
@@ -362,14 +367,11 @@ app.on("before-quit", async (event) => {
 
 	const canStayOpen =
 		process.platform === "darwin" || BrowserWindow.getAllWindows().length > 0;
-	if (!trainingChecked && canStayOpen) {
+	if (!trainingChecked && canStayOpen && !isInstallingUpdate()) {
 		event.preventDefault();
 		if (quitConfirmationOpen) return;
 		quitConfirmationOpen = true;
-		const canQuit = await confirmStopTraining().catch((error) => {
-			console.error("[main] Training check before quit failed:", error);
-			return true;
-		});
+		const canQuit = await confirmStopTraining();
 		quitConfirmationOpen = false;
 		if (!canQuit) {
 			forceFullCleanup = false;
@@ -699,7 +701,7 @@ if (!gotTheLock) {
 			}
 		}
 
-		if (app.isPackaged && !(await openLocalBackend())) {
+		if (app.isPackaged && !(await openLocalBackend(quitApp))) {
 			app.exit(1);
 			return;
 		}
@@ -785,6 +787,7 @@ if (!gotTheLock) {
 			() => createPlatformWindow({ orgId: null }),
 			restoreWindows,
 		);
+		startSmokeReport(process.env.ANVIL_SMOKE_REPORT, quitApp); // ANVIL
 		void clearMovedPaneSitesOnce({
 			from: appSession.cookies,
 			markerPath: paneCookiesMarkerPath,
@@ -812,5 +815,5 @@ if (!gotTheLock) {
 		}
 
 		appReady = true;
-	})();
+	})().catch((error) => reportStartupFailure(error)); // ANVIL
 }

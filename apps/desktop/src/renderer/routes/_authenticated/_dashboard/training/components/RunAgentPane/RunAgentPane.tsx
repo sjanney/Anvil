@@ -18,6 +18,8 @@ interface RunAgentPaneProps {
 	/** The workspace whose chat works on this page's run. Null when no agent has worked on it. */
 	workspaceId: string | null;
 	isStarting: boolean;
+	/** The chat of another page is starting, so this one cannot start yet. */
+	isBusy: boolean;
 	suggestions: AgentSuggestion[];
 	pendingPrompts: UserContent[][];
 	onPendingPromptsSent: () => void;
@@ -29,6 +31,7 @@ interface RunAgentPaneProps {
 export function RunAgentPane({
 	workspaceId,
 	isStarting,
+	isBusy,
 	suggestions,
 	pendingPrompts,
 	onPendingPromptsSent,
@@ -102,7 +105,7 @@ export function RunAgentPane({
 						<Trans>Starting the agent</Trans>
 					</div>
 				) : (
-					<AgentStart suggestions={suggestions} onAsk={onAsk} />
+					<AgentStart suggestions={suggestions} isBusy={isBusy} onAsk={onAsk} />
 				)}
 			</div>
 		</aside>

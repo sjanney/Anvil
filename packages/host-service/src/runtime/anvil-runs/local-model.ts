@@ -109,6 +109,36 @@ def complete(prompt, max_tokens):
     return "".join(result)
 `.trim();
 
+/** Finds the expected answer in a longer one, but not a part of a word or a number. */
+export const containsAnswer = `
+import re
+import unicodedata
+
+# These scripts put no space between words, or join endings to them.
+UNSPACED = re.compile("[\\u0e00-\\u0eff\\u1000-\\u109f\\u1100-\\u11ff\\u1780-\\u17ff\\u3040-\\u30ff\\u3400-\\u9fff\\uac00-\\ud7af\\uf900-\\ufaff\\U00020000-\\U0003ffff]")
+
+def kind(character):
+    if not character or UNSPACED.match(character):
+        return None
+    return {"N": "number", "L": "word", "M": "word"}.get(unicodedata.category(character)[0])
+
+def is_joined(left, right):
+    if kind(left[-1:]) and kind(left[-1:]) == kind(right[:1]):
+        return True
+    # A decimal such as 4.5, or a number such as 4,000.
+    return bool(re.search(r"\\d[.,]?$", left) and re.match(r"[.,]?\\d", right))
+
+def contains_answer(answer, expected):
+    answer, expected = (unicodedata.normalize("NFC", text.lower()) for text in (answer, expected))
+    start = answer.find(expected)
+    while start >= 0:
+        end = start + len(expected)
+        if not is_joined(answer[:start], expected) and not is_joined(expected, answer[end:]):
+            return True
+        start = answer.find(expected, start + 1)
+    return False
+`.trim();
+
 const RESULT_MARK = "anvil-result:";
 
 function playgroundScript(source: ModelSource) {
@@ -131,6 +161,7 @@ import zlib
 request = json.loads(zlib.decompress(base64.b64decode("".join(sys.argv[1:]))))
 source = request["source"]
 ${source.tiny ? loadTinyTextModel : loadModel}
+${containsAnswer}
 import os
 from pathlib import Path
 
@@ -142,7 +173,7 @@ with (directory / "metrics.jsonl").open("w") as history, (directory / "answers.j
         expected = example["expected"].strip()
         length = min(64, len(expected)) if "tiny" in source else max(64, 2 * len(expected))
         answer = complete(example["prompt"], length).strip()
-        correct = answer == expected if request["scoring"] == "exact" else expected.lower() in answer.lower()
+        correct = answer == expected if request["scoring"] == "exact" else contains_answer(answer, expected)
         matched += int(correct)
         answers.write(json.dumps({**example, "answer": answer, "correct": correct}) + "\\n")
         answers.flush()

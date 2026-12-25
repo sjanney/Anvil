@@ -83,7 +83,12 @@ import {
 	findCheckpoints,
 	keepCheckpoints,
 } from "./found-checkpoints";
-import { discoverGpus, type GpuLease, reserveGpus } from "./gpu";
+import {
+	discoverGpus,
+	type GpuDevice,
+	type GpuLease,
+	reserveGpus,
+} from "./gpu";
 import { GpuMonitor } from "./gpu-monitor";
 import { HubDownloads } from "./hugging-face";
 import {
@@ -104,6 +109,7 @@ import {
 	pinnedRevisions,
 	readCode,
 	readEnvironment,
+	shareSnapshot,
 } from "./reproducibility";
 import {
 	collectResult,
@@ -134,8 +140,14 @@ const SAVE_RETRY_MS = 5000;
 const END_SLACK_MS = 2000;
 const SUPERVISOR_POLL_MS = 100;
 const WATCHDOG_MS = 15_000;
-const DISK_RETRY_MS = 60_000;
+const DISK_RETRY_MS = 5000;
 const GPU_RETRY_MS = 2000;
+/** How long `nvidia-smi` can fail before the waiting runs fail too. */
+const GPU_READ_LIMIT_MS = 2 * 60_000;
+/** How long later runs can take free GPUs before the oldest waiting run. */
+const GPU_OVERTAKE_MS = 10 * 60_000;
+/** The run ended, but Anvil still has to copy its checkpoints. */
+const SEARCH_PENDING = 0;
 const QUEUE_WAIT_MS = 1000;
 const MINUTE_MS = 60_000;
 const GIB = 1024 ** 3;
@@ -179,6 +191,9 @@ export interface AnvilRunsDependencies {
 	watchdogMs?: number;
 	discoverGpus?: typeof discoverGpus;
 	reserveGpus?: typeof reserveGpus;
+	gpuRetryMs?: number;
+	gpuReadLimitMs?: number;
+	gpuOvertakeMs?: number;
 	notifyAgent?: (agent: TerminalAgentBinding, notice: AgentNotice) => void;
 	places?: PlacesDependencies;
 }
@@ -204,7 +219,8 @@ interface ActiveRun {
 	/** Where to look for checkpoints that the script saved outside its run folder. */
 	cwd: string;
 	startedAt: number;
-	keeping?: boolean;
+	/** Set when the script has ended and Anvil saves its checkpoints. */
+	ended?: { exitCode: number | null; finishedAt: number };
 	/** Set for a run on another machine. */
 	remote?: RemoteRunProcess;
 	place: RemotePlace | null;
@@ -221,11 +237,14 @@ export class AnvilRuns {
 	private diskRetry: NodeJS.Timeout | undefined;
 	private gpuRetry: NodeJS.Timeout | undefined;
 	private reservingGpus = false;
+	private gpusUnreadSince: number | undefined;
+	private gpuWait: { id: string; since: number } | undefined;
 	private readonly active = new Map<string, ActiveRun>();
 	private readonly finishedMetrics = new Map<string, Record<string, number>>();
 	private ready = false;
 	private readonly abandoned: string[];
 	private searching: Promise<void> | undefined;
+	private readonly recovery = Promise.withResolvers<void>();
 	private stopped = false;
 	private computeProbe:
 		| { expiresAt: number; result: ReturnType<typeof readTrainingCompute> }
@@ -279,9 +298,16 @@ export class AnvilRuns {
 
 	private open() {
 		this.ready = true;
+		this.recovery.resolve();
 		this.reattach();
 		this.places.start();
 		this.advance();
+	}
+
+	/** After a restart, a run can have newer checkpoints than the ones saved with it. */
+	private async recovered(id: string) {
+		if (this.unsearched().some((run) => run.id === id))
+			await this.recovery.promise;
 	}
 
 	list(limit = 100) {
@@ -585,21 +611,38 @@ export class AnvilRuns {
 				"Anvil has no code snapshot for this run. Run it again with the current code.",
 			);
 		this.assertCopyable(options.place, recorded);
-		await extractSnapshot(cwd, recorded.snapshot, join(this.outputRoot, newId));
-		const paid = await this.price(spec, options);
-		const run = this.enqueue(original.projectId, paid.spec, newId, {
-			...options,
-			usdPerHour: paid.usdPerHour,
-			provenance: {
-				workspaceId: workspaceId ?? null,
-				commit: recorded.commit,
-				dirty: recorded.dirty,
-				tree: recorded.tree,
-				code: recorded.code,
-				snapshot: recorded.snapshot,
-				exact: true,
-			},
-		});
+		let run: Run | undefined;
+		try {
+			await extractSnapshot(
+				cwd,
+				recorded.snapshot,
+				join(this.outputRoot, newId),
+			);
+			await shareSnapshot(cwd, recorded.snapshot, newId);
+			const paid = await this.price(spec, options);
+			run = this.enqueue(original.projectId, paid.spec, newId, {
+				...options,
+				usdPerHour: paid.usdPerHour,
+				provenance: {
+					workspaceId: workspaceId ?? null,
+					commit: recorded.commit,
+					dirty: recorded.dirty,
+					tree: recorded.tree,
+					code: recorded.code,
+					snapshot: recorded.snapshot,
+					exact: true,
+				},
+			});
+		} catch (error) {
+			if (!this.find(newId)) {
+				await rm(join(this.outputRoot, newId), {
+					recursive: true,
+					force: true,
+				});
+				await deleteSnapshot(cwd, newId);
+			}
+			throw error;
+		}
 		// ANVIL: an exact run on this machine reads the data of the saved code.
 		const data =
 			recorded.data && !remotePlace(options.place)
@@ -636,6 +679,7 @@ export class AnvilRuns {
 		} = {},
 	) {
 		const original = this.require(id);
+		await this.recovered(id);
 		const saved = (await this.checkpoints(id)).filter(
 			({ name }) => !isPartial(name),
 		);
@@ -1126,6 +1170,7 @@ export class AnvilRuns {
 				"PRECONDITION_FAILED",
 				"This run is part of an active experiment. End the experiment first.",
 			);
+		await this.recovered(id);
 		await this.searching;
 		this.assertNotNeeded(id);
 		await rm(join(this.outputRoot, id), { recursive: true, force: true });
@@ -1145,6 +1190,7 @@ export class AnvilRuns {
 				"PRECONDITION_FAILED",
 				"Wait for the run to end before you delete its checkpoints.",
 			);
+		await this.recovered(id);
 		await this.assertSaved(id, name);
 		this.assertNotNeeded(id, name);
 		await rm(join(this.outputRoot, id, "checkpoints", name), {
@@ -1318,7 +1364,9 @@ export class AnvilRuns {
 			hypothesis,
 			place,
 			usdPerHour,
-		}: Omit<RunLinks, "parentRunId"> & { usdPerHour?: number } = {},
+			configuration,
+		}: Omit<RunLinks, "parentRunId"> &
+			Pick<RunOptions, "configuration" | "usdPerHour"> = {},
 	) {
 		if (experimentId) assertExperimentAccepts(this.db, experimentId, projectId);
 		return this.db
@@ -1333,6 +1381,7 @@ export class AnvilRuns {
 				hypothesis,
 				place: remotePlace(place),
 				usdPerHour,
+				configuration,
 				status: "pending",
 				createdAt: Date.now(),
 			})
@@ -1370,7 +1419,11 @@ export class AnvilRuns {
 		const place = proposal.place ?? undefined;
 		const paid = isPaidPlace(place);
 		// The person who approves is the one who spends.
-		await this.assertPlaceCanRun(spec, { place, startedBy: "user" });
+		await this.assertPlaceCanRun(spec, {
+			place,
+			startedBy: "user",
+			configuration: proposal.configuration ?? undefined,
+		});
 		const now = paid
 			? await this.price(proposal.spec, { place })
 			: { spec, usdPerHour: undefined };
@@ -1425,6 +1478,7 @@ export class AnvilRuns {
 						hypothesis: updated.hypothesis,
 						place: updated.place,
 						usdPerHour: priced.usdPerHour,
+						configuration: updated.configuration,
 						startedBy: "agent",
 						status: "queued",
 						createdAt: Date.now(),
@@ -1472,6 +1526,8 @@ export class AnvilRuns {
 			this.notify(id, "canceled", canceledBy);
 		}
 		const active = this.active.get(id);
+		// The script ended by itself, so its own result counts.
+		if (active?.ended) return this.find(id);
 		if (active && !active.cancelStatus) {
 			active.cancelStatus = "canceled";
 			active.canceledBy = canceledBy;
@@ -1522,6 +1578,7 @@ export class AnvilRuns {
 	// The supervisor outlives the host, so shutdown does not wait for the trainer.
 	async stop() {
 		this.stopped = true;
+		this.recovery.resolve();
 		this.modelDownloads.stop();
 		this.trainingSetup.cancel();
 		this.gpus.stop();
@@ -1529,6 +1586,11 @@ export class AnvilRuns {
 		clearTimeout(this.diskRetry);
 		clearTimeout(this.gpuRetry);
 		for (const active of [...this.active.values()]) {
+			if (active.ended) {
+				const { exitCode, finishedAt } = active.ended;
+				this.finish(active, exitCode, finishedAt, SEARCH_PENDING);
+				continue;
+			}
 			if (active.remote) {
 				this.letGo(active, active.remote);
 				continue;
@@ -1568,8 +1630,7 @@ export class AnvilRuns {
 			.all();
 		for (const run of unfinished) {
 			try {
-				// Only a run that has not started yet needs the checkout.
-				const cwd = this.projectPath(run.projectId) ? this.runFolder(run) : "";
+				const cwd = this.checkoutIfAny(run);
 				this.watch(run, this.remoteProcess(run, cwd), cwd, undefined);
 			} catch (error) {
 				this.fail(run.id, error);
@@ -1580,6 +1641,15 @@ export class AnvilRuns {
 				active.cancelStatus = run.stopReason ? "failed" : "canceled";
 				active.child.stdin.end();
 			}
+		}
+	}
+
+	/** Only a remote run that has not started yet needs the checkout. */
+	private checkoutIfAny(run: StoredRun) {
+		try {
+			return this.runFolder(run);
+		} catch {
+			return "";
 		}
 	}
 
@@ -1614,10 +1684,15 @@ export class AnvilRuns {
 				and(
 					isNull(anvilTrainingRuns.place),
 					isNotNull(anvilTrainingRuns.startedAt),
-					isNull(anvilTrainingRuns.checkpointsSearchedAt),
 					or(
-						eq(anvilTrainingRuns.status, "interrupted"),
-						inArray(anvilTrainingRuns.id, this.abandoned),
+						eq(anvilTrainingRuns.checkpointsSearchedAt, SEARCH_PENDING),
+						and(
+							isNull(anvilTrainingRuns.checkpointsSearchedAt),
+							or(
+								eq(anvilTrainingRuns.status, "interrupted"),
+								inArray(anvilTrainingRuns.id, this.abandoned),
+							),
+						),
 					),
 				),
 			)
@@ -1687,7 +1762,7 @@ export class AnvilRuns {
 		const runDir = join(this.outputRoot, run.id);
 		const isKept = (path: string) =>
 			["checkpoints", "source"].some((name) =>
-				path.startsWith(join(runDir, name)),
+				(path + sep).startsWith(join(runDir, name) + sep),
 			);
 		const others = this.db
 			.select()
@@ -1864,9 +1939,10 @@ export class AnvilRuns {
 		}
 	}
 
-	private nextQueued(gpu: boolean) {
+	private nextQueued(gpu: boolean, passed?: Set<string>) {
 		return this.startable().find(
-			({ spec, place }) => !place && wantsGpu(spec) === gpu,
+			({ id, spec, place }) =>
+				!place && wantsGpu(spec) === gpu && !passed?.has(id),
 		);
 	}
 
@@ -1893,19 +1969,39 @@ export class AnvilRuns {
 		if (this.reservingGpus) return;
 		this.reservingGpus = true;
 		clearTimeout(this.gpuRetry);
+		const retry = () => {
+			this.gpuRetry = setTimeout(
+				() => this.advance(),
+				this.dependencies.gpuRetryMs ?? GPU_RETRY_MS,
+			);
+			this.gpuRetry.unref();
+		};
+		const passed = new Set<string>();
 		try {
 			for (
-				let next = this.nextQueued(true);
+				let next = this.nextQueued(true, passed);
 				next;
-				next = this.nextQueued(true)
+				next = this.nextQueued(true, passed)
 			) {
+				let gpus: GpuDevice[];
+				try {
+					gpus = await (this.dependencies.discoverGpus ?? discoverGpus)();
+					this.gpusUnreadSince = undefined;
+				} catch (error) {
+					if (this.stopped) return;
+					// One slow `nvidia-smi` must not end a night of queued runs.
+					this.gpusUnreadSince ??= Date.now();
+					const limit = this.dependencies.gpuReadLimitMs ?? GPU_READ_LIMIT_MS;
+					if (Date.now() - this.gpusUnreadSince < limit) return retry();
+					if (this.find(next.id)?.status === "queued")
+						this.fail(next.id, error);
+					continue;
+				}
 				let lease: GpuLease | null;
 				try {
-					const { discoverGpus: discover, reserveGpus: reserve } =
-						this.dependencies;
-					lease = await (reserve ?? reserveGpus)(
+					lease = await (this.dependencies.reserveGpus ?? reserveGpus)(
 						next.spec,
-						await (discover ?? discoverGpus)(),
+						gpus,
 					);
 				} catch (error) {
 					if (this.stopped) return;
@@ -1918,18 +2014,29 @@ export class AnvilRuns {
 					continue;
 				}
 				if (!lease) {
-					this.gpuRetry = setTimeout(() => this.advance(), GPU_RETRY_MS);
-					this.gpuRetry.unref();
-					return;
+					const isOldest = passed.size === 0;
+					passed.add(next.id);
+					if (isOldest && !this.letsOthersPass(next.id)) break;
+					continue;
 				}
+				if (this.gpuWait?.id === next.id) this.gpuWait = undefined;
 				if (!this.start(next, lease)) await lease.release();
 			}
+			this.gpusUnreadSince = undefined;
+			if (passed.size > 0) retry();
 		} catch (error) {
 			if (!this.stopped)
 				console.error("[anvil-runs] could not schedule GPU runs:", error);
 		} finally {
 			this.reservingGpus = false;
 		}
+	}
+
+	/** Small runs that keep taking the free GPUs must not hold back a large one for good. */
+	private letsOthersPass(id: string) {
+		if (this.gpuWait?.id !== id) this.gpuWait = { id, since: Date.now() };
+		const limit = this.dependencies.gpuOvertakeMs ?? GPU_OVERTAKE_MS;
+		return Date.now() - this.gpuWait.since < limit;
 	}
 
 	private fail(id: string, error: unknown) {
@@ -2072,7 +2179,7 @@ export class AnvilRuns {
 				},
 				onTimeLimit: () => {
 					const active = this.active.get(id);
-					if (!active || active.cancelStatus) return;
+					if (!active || active.cancelStatus || active.ended) return;
 					active.cancelStatus = "failed";
 					active.logTail += "[anvil] The run reached its time limit.\n";
 					this.update(id, { stopReason: "time_limit" });
@@ -2185,7 +2292,8 @@ export class AnvilRuns {
 		lease?.compromised.addEventListener(
 			"abort",
 			() => {
-				if (this.active.get(id) !== active || active.cancelStatus) return;
+				if (this.active.get(id) !== active) return;
+				if (active.cancelStatus || active.ended) return;
 				append("[anvil] Stopping the run: its GPU reservation was lost.\n");
 				active.cancelStatus = "failed";
 				this.update(id, { status: "canceling" });
@@ -2215,7 +2323,8 @@ export class AnvilRuns {
 					console.error("[anvil-runs] could not check the run:", error),
 				)
 				.finally(() => {
-					if (this.active.get(active.id) === active && !active.cancelStatus)
+					if (this.active.get(active.id) !== active) return;
+					if (!active.cancelStatus && !active.ended)
 						this.scheduleWatchdog(active, spec);
 				});
 		}, this.watchdogMs).unref();
@@ -2242,7 +2351,8 @@ export class AnvilRuns {
 				? []
 				: readTrainingLosses(directory),
 		]);
-		if (this.active.get(active.id) !== active || active.cancelStatus) return;
+		if (this.active.get(active.id) !== active) return;
+		if (active.cancelStatus || active.ended) return;
 		const elapsed = this.countTime(active);
 		const progressed = active.hadOutput || activity !== active.activity;
 		active.idleMs = progressed ? 0 : active.idleMs + elapsed;
@@ -2266,7 +2376,8 @@ export class AnvilRuns {
 			idleMs: active.idleMs,
 			stallMs: (spec.limits?.stallMinutes ?? limits.stallMinutes) * MINUTE_MS,
 			divergence: findDivergence(losses, active.firstLoss),
-			freeDiskBytes: this.freeDiskBytes(),
+			// A remote run writes there, and its results wait for room here.
+			freeDiskBytes: active.remote ? null : this.freeDiskBytes(),
 			minFreeDiskBytes: minFreeDiskGiB(spec, limits) * GIB,
 		});
 		if (stop) this.stopActive(active, stop.reason, stop.message);
@@ -2285,8 +2396,11 @@ export class AnvilRuns {
 
 	/** Keeps the checkpoints of the script before the next run can write over them. */
 	private end(active: ActiveRun, exitCode: number | null) {
-		if (this.active.get(active.id) !== active || active.keeping) return;
-		active.keeping = true;
+		if (this.active.get(active.id) !== active || active.ended) return;
+		const finishedAt = Date.now();
+		active.ended = { exitCode, finishedAt };
+		clearTimeout(active.watchTimer);
+		this.countTime(active);
 		active.logMetrics.end();
 		const runDir = join(this.outputRoot, active.id);
 		// A remote run brings back its own checkpoints.
@@ -2294,7 +2408,6 @@ export class AnvilRuns {
 			? { found: [], notes: [] }
 			: this.search(active, active.cwd, active.startedAt);
 		active.logTail += notes.join("");
-		const finishedAt = Date.now();
 		const { keepLastCheckpoints } = this.limits();
 		if (found.length === 0 && keepLastCheckpoints === 0) {
 			this.finish(active, exitCode, finishedAt);
@@ -2349,11 +2462,12 @@ export class AnvilRuns {
 		active: ActiveRun,
 		exitCode: number | null,
 		finishedAt = Date.now(),
+		searchedAt = finishedAt,
 	) {
 		if (this.active.get(active.id) !== active) return;
 		clearTimeout(active.logTimer);
 		clearTimeout(active.watchTimer);
-		this.countTime(active);
+		if (!active.ended) this.countTime(active);
 		const status =
 			active.cancelStatus ?? (exitCode === 0 ? "succeeded" : "failed");
 		try {
@@ -2367,7 +2481,7 @@ export class AnvilRuns {
 				contactLostAt: null,
 				// An interrupted script can still be writing. The next start looks.
 				...(status !== "interrupted" && {
-					checkpointsSearchedAt: finishedAt,
+					checkpointsSearchedAt: searchedAt,
 				}),
 			});
 		} catch (error) {

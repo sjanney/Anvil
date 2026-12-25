@@ -127,6 +127,74 @@ recipe["write_report"](recipe["prepare"](Templated(), rows)[2])
 	expect(run.stderr).toContain("too_long");
 });
 
+test.skipIf(!python)("keeps only the rows that it encodes in memory", () => {
+	const run = recipe(`
+live = most = 0
+
+class Row(dict):
+    def __init__(self, at):
+        global live, most
+        super().__init__(text="row %d" % at)
+        live += 1
+        most = max(most, live)
+    def __del__(self):
+        global live
+        live -= 1
+
+class Rows:
+    def __iter__(self):
+        return (Row(at) for at in range(500))
+    def __getitem__(self, at):
+        return Row(at)
+
+recipe["args"].examples = 10
+train, held, report = recipe["prepare"](Tokenizer(), Rows())
+same = recipe["prepare"](Tokenizer(), [{"text": "row %d" % at} for at in range(500)])[:2] == (train, held)
+print(json.dumps([most, report["used"], report["held_out"], same]))
+`);
+	const [most, used, heldOut, same] = run.result();
+	expect(most).toBeLessThan(5);
+	expect([used, heldOut, same]).toEqual([10, 50, true]);
+});
+
+/** Trains on a backend that does nothing, and asks to stop at the chosen moment. */
+const stopAt = (when: string) =>
+	recipe(`
+calls = []
+class Backend:
+    def step(self, ids, learned):
+        calls.append("step")
+        return 1.0, 1.0
+    def evaluate(self, ids, learned):
+        calls.append("evaluate")
+        return 1.0, 1
+    def save(self, folder):
+        calls.append("save")
+    def usage(self):
+        return {}
+
+class Stopping(Backend):
+    def ${when}(self, *batch):
+        result = getattr(super(), "${when}")(*batch)
+        if calls.count("step") == 4:
+            recipe["request_stop"]()
+        return result
+
+recipe["args"].steps, recipe["eval_every"] = 16, 4
+(recipe["checkpoints"].parent / "metrics.jsonl").write_text("")
+row = ([1, 2, 3], {1, 2})
+recipe["fit"](Stopping(), [row] * 8, [row] * 40)
+saved = {folder.name: json.loads((folder / "anvil_checkpoint.json").read_text()) for folder in recipe["checkpoints"].iterdir()}
+print(json.dumps([calls[calls.index("step"):], saved]))
+`).result();
+
+test.skipIf(!python)("a stop during validation saves at once", () => {
+	const steps = ["step", "step", "step", "step"];
+	const saved = { "step-4": { step: 4, validation_loss: null } };
+	expect(stopAt("evaluate")).toEqual([[...steps, "evaluate", "save"], saved]);
+	expect(stopAt("step")).toEqual([[...steps, "save"], saved]);
+});
+
 const canTrain =
 	python !== null &&
 	process.platform === "darwin" &&

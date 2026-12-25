@@ -1,6 +1,7 @@
 import { readFileSync } from "node:fs";
 import { JSONFilePreset } from "lowdb/node";
 import { APP_STATE_PATH } from "../app-environment";
+import { moveDamagedStateAside } from "./move-damaged-state-aside"; // ANVIL
 import { pruneTabsState } from "./prune-tabs-state";
 import { pruneV1AgentSessions } from "./prune-v1-agent-sessions";
 import type { AppState } from "./schemas";
@@ -97,6 +98,7 @@ export async function initAppState(
 ): Promise<void> {
 	if (_appState) return;
 
+	await moveDamagedStateAside(APP_STATE_PATH); // ANVIL
 	_appState = await JSONFilePreset<AppState>(APP_STATE_PATH, defaultAppState);
 
 	let liveWorkspaceIds: ReadonlySet<string> | null = null;

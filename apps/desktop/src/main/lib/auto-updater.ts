@@ -13,7 +13,7 @@ import {
 import log from "electron-log/main";
 import { autoUpdater, type UpdateCheckResult } from "electron-updater";
 import { env } from "main/env.main";
-import { setSkipQuitConfirmation } from "main/index";
+import { confirmStopTraining, setSkipQuitConfirmation } from "main/index";
 import { appState } from "main/lib/app-state";
 import { findNewerRelease, releasePageUrl } from "main/lib/latest-release";
 import { supersedeStagedUpdate } from "main/lib/supersede-staged-update";
@@ -267,10 +267,11 @@ async function checkForNewerReleaseInteractive(): Promise<void> {
 	}
 }
 
-export function installUpdate(): void {
+/** False when the app keeps running, for example to finish a training run. */
+export async function installUpdate(): Promise<boolean> {
 	if (currentStatus === AUTO_UPDATE_STATUS.AVAILABLE && currentVersion) {
 		openReleasePage(currentVersion);
-		return;
+		return false;
 	}
 	if (env.NODE_ENV === "development") {
 		// Simulate the real lifecycle so the renderer can be previewed with the
@@ -282,7 +283,7 @@ export function installUpdate(): void {
 			emitStatus(AUTO_UPDATE_STATUS.UPDATED, installedVersion);
 			setTimeout(() => emitStatus(AUTO_UPDATE_STATUS.IDLE), 6000);
 		}, 3500);
-		return;
+		return true;
 	}
 	// MacUpdater.quitAndInstall() registers a fresh native-updater
 	// `update-downloaded` listener each time it runs before Squirrel.Mac has
@@ -293,32 +294,38 @@ export function installUpdate(): void {
 		log.info(
 			"[auto-updater] Install already in progress, ignoring duplicate request",
 		);
-		return;
+		return true;
 	}
 	if (currentStatus !== AUTO_UPDATE_STATUS.READY) {
 		log.warn(
 			`[auto-updater] Install ignored: update not ready (status=${currentStatus})`,
 		);
-		return;
+		return false;
 	}
 	isInstalling = true;
-	void installUnlessSuperseded();
+	// ANVIL: quitAndInstall closes every window before before-quit can ask.
+	if (!(await confirmStopTraining())) {
+		isInstalling = false;
+		return false;
+	}
+	return installUnlessSuperseded();
 }
 
-async function installUnlessSuperseded(): Promise<void> {
+async function installUnlessSuperseded(): Promise<boolean> {
 	const isDownloadingNewer = await downloadNewerThanStaged({
 		timeoutMs: INSTALL_TIME_CHECK_TIMEOUT_MS,
 	});
 	if (isDownloadingNewer) {
 		isInstalling = false;
-		return;
+		return false;
 	}
 	setSkipQuitConfirmation();
 	if (isSquirrelStaging) {
 		isInstallPendingOnSquirrel = true;
-		return;
+		return true;
 	}
 	autoUpdater.quitAndInstall(false, true);
+	return true;
 }
 
 export function dismissUpdate(): void {

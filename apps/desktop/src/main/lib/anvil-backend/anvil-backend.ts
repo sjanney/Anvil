@@ -11,6 +11,8 @@ import { z } from "zod";
 const MAX_RESTARTS = 5;
 const RESTART_DELAY_MS = 1000;
 const STABLE_AFTER_MS = 60_000;
+// Longer than the backend gives itself to close.
+const KILL_AFTER_MS = 8000;
 
 const reportSchema = z.discriminatedUnion("type", [
 	z.object({ type: z.literal("ready"), session: anvilLocalSessionSchema }),
@@ -35,6 +37,8 @@ export interface AnvilBackendOptions {
 	port: number;
 	logFile: string;
 	restartDelayMs?: number;
+	/** Called when it stops too often. Resolve true to start it again. */
+	onGaveUp?: (reason: AnvilBackendFailure) => Promise<boolean>;
 }
 
 /**
@@ -43,52 +47,82 @@ export interface AnvilBackendOptions {
  */
 export async function startAnvilBackend(
 	options: AnvilBackendOptions,
-): Promise<{ session: AnvilLocalSession; stop: () => void }> {
+): Promise<{ session: AnvilLocalSession; stop: () => Promise<void> }> {
 	let stopped = false;
 	let restarts = 0;
-	let current: ChildProcess;
+	let current: ChildProcess | undefined;
+	const start = () =>
+		launch(options, (child) => {
+			current = child;
+		});
 
 	const keepRunning = (child: ChildProcess) => {
-		current = child;
 		const startedAt = Date.now();
-		child.once("exit", (code, signal) => {
+		const onExit = () => {
 			if (stopped) return;
+			const { exitCode: code, signalCode: signal } = child;
 			console.error("[anvil-backend] Stopped:", { code, signal });
 			if (Date.now() - startedAt > STABLE_AFTER_MS) restarts = 0;
-			restart();
-		});
+			restart("error");
+		};
+		// It can end between its report and this call.
+		if (hasEnded(child)) onExit();
+		else child.once("exit", onExit);
 	};
-	const restart = () => {
+	const restart = (reason: AnvilBackendFailure) => {
 		if (restarts >= MAX_RESTARTS) {
 			console.error("[anvil-backend] Stopped too often; not restarting");
+			void options.onGaveUp?.(reason).then((isWanted) => {
+				if (!isWanted || stopped) return;
+				restarts = 0;
+				restart(reason);
+			});
 			return;
 		}
 		restarts += 1;
 		setTimeout(() => {
 			if (stopped) return;
-			launch(options).then(
+			start().then(
 				({ child }) => (stopped ? child.kill() : keepRunning(child)),
 				(error) => {
 					console.error("[anvil-backend] Restart failed:", error);
-					if (!stopped) restart();
+					if (stopped) return;
+					restart(error instanceof AnvilBackendError ? error.reason : "error");
 				},
 			);
 		}, options.restartDelayMs ?? RESTART_DELAY_MS);
 	};
 
-	const { child, session } = await launch(options);
+	const { child, session } = await start();
 	keepRunning(child);
 	return {
 		session,
-		stop: () => {
+		stop: async () => {
 			stopped = true;
-			current.kill();
+			if (current) await stopChild(current);
 		},
 	};
 }
 
+const hasEnded = (child: ChildProcess) =>
+	child.exitCode !== null || child.signalCode !== null;
+
+/** Resolves when the process is gone, so that its data folder and port are free. */
+function stopChild(child: ChildProcess): Promise<void> {
+	return new Promise((resolve) => {
+		if (hasEnded(child)) return resolve();
+		const kill = setTimeout(() => child.kill("SIGKILL"), KILL_AFTER_MS);
+		child.once("exit", () => {
+			clearTimeout(kill);
+			resolve();
+		});
+		child.kill();
+	});
+}
+
 function launch(
 	options: AnvilBackendOptions,
+	onSpawn: (child: ChildProcess) => void,
 ): Promise<{ child: ChildProcess; session: AnvilLocalSession }> {
 	return new Promise((resolve, reject) => {
 		const log = openSync(options.logFile, "a", 0o600);
@@ -104,25 +138,26 @@ function launch(
 			stdio: ["pipe", log, log, "pipe"],
 		});
 		closeSync(log);
+		onSpawn(child);
 		child.stdin?.on("error", () => {});
 		const fail = (reason: AnvilBackendFailure) => {
 			child.kill();
 			reject(new AnvilBackendError(reason));
 		};
 		child.once("error", () => fail("error"));
-		// "close" waits for the report pipe, so a report is never lost to "exit".
-		child.once("close", () => fail("error"));
-		createInterface({ input: child.stdio[3] as Readable }).once(
-			"line",
-			(line) => {
-				try {
-					const report = reportSchema.parse(JSON.parse(line));
-					if (report.type === "failed") fail(report.reason);
-					else resolve({ child, session: report.session });
-				} catch {
-					fail("error");
-				}
-			},
-		);
+		const lines = createInterface({ input: child.stdio[3] as Readable });
+		// The pipe closes after its last line, so a report is never lost to an exit.
+		const onClose = () => fail("error");
+		lines.once("close", onClose);
+		lines.once("line", (line) => {
+			lines.off("close", onClose);
+			try {
+				const report = reportSchema.parse(JSON.parse(line));
+				if (report.type === "failed") fail(report.reason);
+				else resolve({ child, session: report.session });
+			} catch {
+				fail("error");
+			}
+		});
 	});
 }

@@ -596,6 +596,15 @@ test("an exact rerun uses the saved code, and a normal rerun reports the change"
 			runs.find(first.id)?.provenance?.data,
 		);
 		expect(exact.differences.data).toEqual([]);
+		host.children[2]?.emit("close", 0);
+
+		// The repeat still has its code after the first run is deleted.
+		await runs.remove(first.id);
+		await Bun.$`git reflog expire --expire=now --all && git gc -q --prune=now`
+			.cwd(repo)
+			.quiet();
+		const again = await runs.rerun(exactId, { exact: true });
+		expect(again.run?.status).toBe("running");
 		await runs.stop();
 	} finally {
 		rmSync(repo, { recursive: true, force: true });
@@ -639,6 +648,87 @@ test("GPU runs share the machine, even between two hosts, and wait for a free GP
 	await Promise.all([a.stop(), b.stop()]);
 	expect(a.find("cpu")?.status).toBe("interrupted");
 	expect(a.find("gpu")?.status).toBe("interrupted");
+});
+
+test("a refused exact rerun leaves no files behind", async () => {
+	const repo = mkdtempSync(join(tmpdir(), "anvil-repo-"));
+	try {
+		using host = setup(repo);
+		await Bun.$`git init -q && echo old > train.py`.cwd(repo).quiet();
+		const runs = host.open();
+		const first = await runs.launch("project", undefined, spec("run"));
+		if (!first) throw new Error("Could not launch the run");
+		host.children[0]?.emit("close", 0);
+		using _price = spyOn(runs, "price").mockRejectedValue(new Error("offline"));
+		await expect(
+			runs.rerun(first.id, { exact: true, newId: "refused" }),
+		).rejects.toThrow("offline");
+		expect(existsSync(join(host.root, "refused"))).toBe(false);
+		await runs.stop();
+	} finally {
+		rmSync(repo, { recursive: true, force: true });
+	}
+});
+
+test("a failed GPU check is tried again, and fails the run only when it goes on", async () => {
+	using host = setup();
+	let answers = false;
+	const discover = mock(async () => {
+		if (!answers) throw new Error("nvidia-smi timed out");
+		return twoGpus();
+	});
+	const runs = host.open(undefined, {
+		discoverGpus: discover,
+		reserveGpus: (spec, inventory) =>
+			reserveGpus(spec, inventory, join(host.root, "leases")),
+		gpuRetryMs: 1,
+	});
+	runs.enqueue("project", { ...spec("run"), gpuCount: 1 }, "run");
+	await until(() => discover.mock.calls.length > 2);
+	expect(runs.find("run")?.status).toBe("queued");
+	answers = true;
+	await until(() => runs.find("run")?.status === "running");
+	await runs.stop();
+
+	using broken = setup();
+	const others = broken.open(undefined, {
+		discoverGpus: async () => {
+			throw new Error("nvidia-smi timed out");
+		},
+		gpuReadLimitMs: 0,
+	});
+	others.enqueue("project", { ...spec("run"), gpuCount: 1 }, "run");
+	await until(() => others.find("run")?.status === "failed");
+	expect(others.find("run")?.logTail).toContain("nvidia-smi timed out");
+	await others.stop();
+});
+
+test("later runs use a free GPU, but not for as long as they like", async () => {
+	for (const gpuOvertakeMs of [60_000, 0]) {
+		using host = setup();
+		const reserve = mock<typeof reserveGpus>((spec, inventory) =>
+			reserveGpus(spec, inventory, join(host.root, "leases")),
+		);
+		const runs = host.open(undefined, {
+			discoverGpus: twoGpus,
+			reserveGpus: reserve,
+			gpuOvertakeMs,
+		});
+		const small = { ...spec("small"), gpuCount: 1 };
+		runs.enqueue("project", small, "busy");
+		await until(() => runs.find("busy")?.status === "running");
+		runs.enqueue("project", { ...spec("large"), gpuCount: 2 }, "large");
+		runs.enqueue("project", small, "small");
+		if (gpuOvertakeMs > 0) {
+			await until(() => runs.find("small")?.status === "running");
+		} else {
+			await until(() => reserve.mock.calls.length > 1);
+			await Bun.sleep(20);
+			expect(runs.find("small")?.status).toBe("queued");
+		}
+		expect(runs.find("large")?.status).toBe("queued");
+		await runs.stop();
+	}
 });
 
 test("a GPU run fails with a clear message when the machine has no such GPU", async () => {

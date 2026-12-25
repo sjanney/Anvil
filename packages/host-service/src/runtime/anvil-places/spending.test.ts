@@ -183,3 +183,30 @@ test("the API refuses a paid start that comes from an agent's terminal", async (
 	const run = await api.anvilRuns.launch(request);
 	expect(run).toMatchObject({ startedBy: "user", usdPerHour: 2 });
 });
+
+test("an approved fine-tune keeps its recipe, so its machine gets the packages", async () => {
+	const { runs, place, spending } = await setup();
+	spending.setLimits({ maxUsdPerRun: 10, maxUsdPerMonth: 10 });
+	const api = appRouter.createCaller({
+		isAuthenticated: true,
+		isLocalCaller: true,
+		runtime: { anvilRuns: runs },
+		terminalAgentStore: { getChatOrTerminalAgent: () => undefined },
+	} as unknown as HostServiceContext);
+	const { id } = await api.anvilRuns.proposeGuided({
+		projectId: "project",
+		place,
+		maxMinutes: 40,
+		run: {
+			recipe: "lora",
+			name: "Fine-tune",
+			model: "org/model",
+			dataset: "org/data",
+		},
+	});
+	await runs.approve(id);
+	expect(runs.find(id)?.configuration).toMatchObject({
+		recipe: "lora",
+		model: "org/model",
+	});
+});

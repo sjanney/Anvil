@@ -14,6 +14,8 @@ import { fakeMachine, gitProject, waitFor } from "./fake-ssh.test-helper";
 import { systemSecrets } from "./secrets";
 
 const KEY = "rpa_TESTKEY123";
+const ROTATED_KEY = "rpa_ROTATED123";
+const OTHER_ACCOUNT_KEY = "rpa_OTHER123";
 const cleanups: (() => unknown)[] = [];
 afterEach(async () => {
 	for (const cleanup of cleanups.splice(0).reverse()) await cleanup();
@@ -43,7 +45,12 @@ function fakeRunpod() {
 		port: 0,
 		async fetch(request) {
 			const { pathname } = new URL(request.url);
-			if (request.headers.get("authorization") !== `Bearer ${KEY}`)
+			const key = request.headers.get("authorization")?.slice("Bearer ".length);
+			if (key === OTHER_ACCOUNT_KEY && pathname.startsWith("/v2/pods"))
+				return pathname === "/v2/pods"
+					? Response.json({ pods: [] })
+					: new Response("", { status: 404 });
+			if (![KEY, ROTATED_KEY, OTHER_ACCOUNT_KEY].includes(key ?? ""))
 				return new Response("no", { status: 401 });
 			if (pathname === "/v2/catalog/gpus")
 				return Response.json({
@@ -143,7 +150,7 @@ async function setup(script: string) {
 	});
 	await runs.places.clouds.runpod.connect(KEY);
 	runs.places.spending.setLimits({ maxUsdPerRun: 10, maxUsdPerMonth: 100 });
-	const launch = async () => {
+	const launch = async (data?: string[]) => {
 		const run = await runs.launch(
 			"project",
 			undefined,
@@ -152,6 +159,7 @@ async function setup(script: string) {
 				name: "Paid",
 				command: "python3",
 				args: ["train.py"],
+				data,
 				limits: { maxMinutes: 30 },
 			}),
 			{
@@ -163,7 +171,7 @@ async function setup(script: string) {
 	};
 	const ended = (id: string) =>
 		waitFor(() => runs.find(id)?.finishedAt !== null);
-	return { ...cloud, runs, open, launch, ended, db, root, machine };
+	return { ...cloud, runs, open, launch, ended, db, root, machine, project };
 }
 
 test("rents a pod that stops by itself, trains on it and terminates it", async () => {
@@ -212,6 +220,73 @@ test("a host restart goes on with the same pod", async () => {
 	await waitFor(() => next.find(id)?.status === "succeeded");
 	expect(state.creates).toHaveLength(1);
 	expect(state.terminated).toEqual(["pod1"]);
+});
+
+/** Anvil was closed after it rented the pod, and comes back this much later. */
+async function reopenLater(minutes: number) {
+	const cloud = await setup(
+		"import time\nprint('up', flush=True)\ntime.sleep(30)",
+	);
+	const { runs, open, launch, root, machine } = cloud;
+	machine.disconnect();
+	const id = await launch();
+	await waitFor(() => runs.find(id)?.remoteId);
+	await runs.stop();
+	writeFileSync(
+		join(root, id, "remote/rental.json"),
+		JSON.stringify({ requestedAt: Date.now() - minutes * 60_000 }),
+	);
+	await machine.reconnect();
+	const next = open();
+	return { state: cloud.state, run: () => next.find(id) };
+}
+
+// The pod lives for 50 minutes, and the run may take 30.
+test("training gets only the time that its pod has left", async () => {
+	const { run } = await reopenLater(25);
+	await waitFor(() => run()?.logTail.includes("up"));
+	// 5 minutes are for the results.
+	expect(run()?.logTail).toContain("this run has 19 minutes");
+});
+
+test("a pod that is almost over is terminated, and does not train", async () => {
+	const { state, run } = await reopenLater(42);
+	await waitFor(() => run()?.finishedAt);
+	expect(run()?.status).toBe("failed");
+	expect(run()?.logTail).toContain("turns itself off too soon");
+	expect(state.terminated).toEqual(["pod1"]);
+});
+
+test("a run whose data is gone fails before it rents a pod", async () => {
+	const { runs, state, launch, ended, project } = await setup("print('ok')");
+	writeFileSync(join(project, "data.csv"), "1");
+	const id = await launch(["data.csv"]);
+	await ended(id);
+	expect(runs.find(id)?.status).toBe("succeeded");
+
+	const missing = await launch(["other.csv"]);
+	await ended(missing);
+	expect(runs.find(missing)?.logTail).toContain("does not exist: other.csv");
+	expect(state.creates).toHaveLength(1);
+	expect(runs.places.spending.openCharges()).toEqual([]);
+	expect(runs.places.spending.find(missing)).toBeUndefined();
+});
+
+test("a key of another account is refused while a pod is on", async () => {
+	const { runs, state, launch, ended } = await setup(
+		"import time\nprint('up', flush=True)\ntime.sleep(30)",
+	);
+	const { runpod } = runs.places.clouds;
+	const id = await launch();
+	await waitFor(() => runs.find(id)?.logTail.includes("up"));
+	await expect(runpod.connect(OTHER_ACCOUNT_KEY)).rejects.toThrow(
+		"cannot see the machine",
+	);
+	await runpod.connect(ROTATED_KEY);
+	runs.cancel(id);
+	await ended(id);
+	expect(state.terminated).toEqual(["pod1"]);
+	expect((await runpod.connect(OTHER_ACCOUNT_KEY)).connected).toBe(true);
 });
 
 test("terminates the pod of a failed run and of a canceled run", async () => {

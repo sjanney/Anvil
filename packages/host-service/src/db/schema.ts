@@ -537,6 +537,7 @@ export const anvilRunProposals = sqliteTable("anvil_run_proposals", {
 	place: text({ mode: "json" }).$type<RunPlace>(),
 	/** The price that the person approves. */
 	usdPerHour: real("usd_per_hour"),
+	configuration: text({ mode: "json" }).$type<RunConfiguration>(),
 });
 
 // ANVIL: what rented machines cost. A row stays when its run is deleted.

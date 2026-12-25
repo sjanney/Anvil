@@ -5,6 +5,7 @@ import {
 	readdirSync,
 	readFileSync,
 	unlinkSync,
+	utimesSync,
 	writeFileSync,
 } from "node:fs";
 import { rm } from "node:fs/promises";
@@ -160,36 +161,44 @@ async function setup(script = "print('ok')") {
 	runMigrations(db, resolve(import.meta.dir, "../../../drizzle"));
 	db.insert(schema.projects).values({ id: "project", repoPath: project }).run();
 	const keys = new Map<string, string>();
-	const runs = new AnvilRuns(
-		db as unknown as HostDb,
-		root,
-		undefined,
-		undefined,
-		{
-			freeDiskBytes: () => null,
-			places: {
-				ssh: { command: machine.command },
-				timing: { pollMs: 20, maxBackoffMs: 50, graceSeconds: 1 },
-				secrets: {
-					get: async (name) => keys.get(name) ?? null,
-					set: async (name, value) => void keys.set(name, value),
-					delete: async (name) => void keys.delete(name),
-				},
-				baseten: {
-					baseUrl: cloud.url,
-					pollMs: 10,
-					bootTimeoutMs: 300,
-					envFile,
+	const hosts: AnvilRuns[] = [];
+	const open = () => {
+		const host = new AnvilRuns(
+			db as unknown as HostDb,
+			root,
+			undefined,
+			undefined,
+			{
+				freeDiskBytes: () => null,
+				places: {
+					ssh: { command: machine.command },
+					timing: { pollMs: 20, maxBackoffMs: 50, graceSeconds: 1 },
+					secrets: {
+						get: async (name) => keys.get(name) ?? null,
+						set: async (name, value) => void keys.set(name, value),
+						delete: async (name) => void keys.delete(name),
+					},
+					baseten: {
+						baseUrl: cloud.url,
+						pollMs: 10,
+						bootTimeoutMs: 300,
+						envFile,
+					},
 				},
 			},
-		},
-	);
+		);
+		hosts.push(host);
+		return host;
+	};
+	const runs = open();
 	cleanups.push(async () => {
-		for (const run of runs.list()) runs.cancel(run.id);
-		await waitFor(() =>
-			runs.list().every(({ status }) => status !== "canceling"),
-		).catch(() => {});
-		await runs.stop();
+		for (const host of hosts) {
+			for (const run of host.list()) host.cancel(run.id);
+			await waitFor(() =>
+				host.list().every(({ status }) => status !== "canceling"),
+			).catch(() => {});
+			await host.stop();
+		}
 		sqlite.close();
 		await machine.remove();
 		for (const path of [root, project])
@@ -223,6 +232,7 @@ async function setup(script = "print('ok')") {
 	return {
 		...cloud,
 		runs,
+		open,
 		baseten,
 		connect,
 		launch,
@@ -334,6 +344,59 @@ test("waits in the queue past the boot time, and pays from the start", async () 
 	expect(runs.places.spending.find(id)?.startedAt).toBeGreaterThan(
 		queued + 300,
 	);
+});
+
+test("a job that waits in the queue costs nothing", async () => {
+	const { runs, state, connect, launch, ended, db } = await setup();
+	const { spending } = runs.places;
+	state.first = "TRAINING_JOB_PENDING";
+	await connect();
+	const id = await launch();
+	await waitFor(() => runs.find(id)?.remoteId);
+	db.update(schema.anvilCharges)
+		.set({ startedAt: Date.now() - 45 * 60_000 })
+		.run();
+	const usd = () => spending.costs().charges.map((charge) => charge.usd);
+	expect(usd()).toEqual([0]);
+	// The money stays reserved, because the job can start at any time.
+	expect(spending.costs().reservedUsd).toBeCloseTo(3);
+	runs.cancel(id);
+	await ended(id);
+	expect(state.stopped).toEqual(["job1"]);
+	expect(usd()).toEqual([0]);
+	expect(spending.openCharges()).toEqual([]);
+});
+
+test("a job that left the queue while Anvil was closed costs money since then", async () => {
+	const { runs, open, state, connect, launch, envFile } = await setup(
+		"import time\nprint('up', flush=True)\ntime.sleep(30)",
+	);
+	state.first = "TRAINING_JOB_PENDING";
+	await connect();
+	const id = await launch();
+	await waitFor(() => runs.find(id)?.remoteId);
+	await runs.stop();
+	for (const job of state.jobs) job.current_status = "TRAINING_JOB_RUNNING";
+	const startedAt = Date.now() - 10 * 60_000;
+	utimesSync(envFile, startedAt / 1000, startedAt / 1000);
+
+	const next = open();
+	await waitFor(() => next.find(id)?.logTail.includes("up"));
+	const charged = next.places.spending.find(id)?.startedAt ?? 0;
+	expect(Math.abs(charged - startedAt)).toBeLessThan(2000);
+});
+
+test("reads from the job how long it is on, and not from the request", async () => {
+	const { runs, state, connect, launch, ended, envFile } = await setup(
+		"import time\nprint('up', flush=True)\ntime.sleep(30)",
+	);
+	const start = Date.now() / 1000 - 42 * 60;
+	utimesSync(envFile, start, start);
+	await connect();
+	const id = await launch();
+	await ended(id);
+	expect(runs.find(id)?.logTail).toContain("turns itself off too soon");
+	expect(state.stopped).toEqual(["job1"]);
 });
 
 test("refuses a job that costs more than the accepted price", async () => {

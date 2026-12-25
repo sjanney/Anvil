@@ -457,6 +457,28 @@ describe("initLocalRepoInPlace", () => {
 	});
 });
 
+// ANVIL: the starter model creates a project before the user has set up Git.
+test("initEmptyRepo works on a computer where Git has no user name", async () => {
+	const saved = process.env.GIT_CONFIG_GLOBAL;
+	const config = join(workRoot, "gitconfig-no-user");
+	// Without this, macOS makes up a name and hides the problem.
+	writeFileSync(config, "[user]\n\tuseConfigOnly = true\n");
+	process.env.GIT_CONFIG_GLOBAL = config;
+	try {
+		const { repoPath } = await initEmptyRepo(workRoot, "first-project");
+		const git = createUserSimpleGit(repoPath);
+		expect(await git.raw(["log", "--format=%an <%ae>"])).toBe(
+			"Anvil <anvil@localhost>\n",
+		);
+		expect(await git.raw(["config", "--local", "--list"])).not.toContain(
+			"user.",
+		);
+	} finally {
+		if (saved === undefined) delete process.env.GIT_CONFIG_GLOBAL;
+		else process.env.GIT_CONFIG_GLOBAL = saved;
+	}
+});
+
 // ── scaffolding commits vs user git hooks ─────────────────────────
 
 describe("scaffolding commits bypass user git hooks", () => {

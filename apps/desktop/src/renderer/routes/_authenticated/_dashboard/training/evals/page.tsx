@@ -13,13 +13,14 @@ import {
 } from "@superset/ui/select";
 import { useMutation, useQueryClient } from "@tanstack/react-query";
 import { createFileRoute, useNavigate } from "@tanstack/react-router";
-import type { FormEvent } from "react";
+import { type FormEvent, useRef } from "react";
 import { useAnvilHost } from "renderer/lib/anvil-demo/useAnvilHost";
 import { AnvilSectionIntro } from "../../components/AnvilSectionIntro";
 import { ModelPicker } from "../components/ModelPicker";
 import { TestNavigation } from "../components/TestNavigation";
 import { TrainingWorkspace } from "../components/TrainingWorkspace";
 import { clearDrafts, useDraftState } from "../hooks/useDraftState";
+import { useModelLink } from "../hooks/useModelLink";
 import { type TestModel, useTestModels } from "../hooks/useTestModels";
 import { useTrainingRuns } from "../hooks/useTrainingRuns";
 import type { EvalExample } from "../utils/parseExamples";
@@ -56,7 +57,7 @@ function TrainingEvalsPage() {
 	const { projects, runs } = useTrainingRuns();
 	const { models, initial, baseOf } = useTestModels(search);
 	const [chosen, setChosen] = useDraftState<{
-		asked: string;
+		link: string | null;
 		key: string;
 	} | null>("evals.model", null);
 	const [rows, setRows] = useDraftState("evals.rows", ["first"]);
@@ -72,9 +73,9 @@ function TrainingEvalsPage() {
 		{},
 	);
 	// A link to a model wins over the model chosen before it.
-	const asked = [search.model, search.run, search.checkpoint].join("/");
+	const link = useModelLink(search);
 	const model =
-		(chosen && (asked === "//" || chosen.asked === asked)
+		(chosen && (link === null || chosen.link === link)
 			? models.find(({ key }) => key === chosen.key)
 			: undefined) ?? initial;
 	const base = baseOf(model);
@@ -82,6 +83,11 @@ function TrainingEvalsPage() {
 		[projectId, search.projectId, runs[0]?.projectId].find((id) =>
 			projects.some((project) => project.id === id),
 		) ?? projects[0]?.id;
+	/** What a failed attempt did start, so that a retry does not start it again. */
+	const partial = useRef<{
+		sent: string;
+		runs: Map<string, { id: string } | undefined>;
+	} | null>(null);
 	const evaluate = useMutation({
 		mutationFn: async ({
 			projectId,
@@ -95,18 +101,28 @@ function TrainingEvalsPage() {
 			targets: { model: TestModel; name: string }[];
 		}) => {
 			if (!client) throw new Error(t`The host service is not running`);
+			const sent = JSON.stringify([projectId, scoring, examples]);
+			if (partial.current?.sent !== sent)
+				partial.current = { sent, runs: new Map() };
+			const { runs } = partial.current;
 			const started = [];
-			for (const target of targets)
-				started.push(
-					await client.anvilRuns.evaluate.mutate({
-						id: crypto.randomUUID(),
-						projectId,
-						name: target.name,
-						scoring,
-						examples,
-						...target.model.input,
-					}),
-				);
+			for (const target of targets) {
+				const key = JSON.stringify([target.model.key, target.name]);
+				if (!runs.has(key))
+					runs.set(
+						key,
+						await client.anvilRuns.evaluate.mutate({
+							id: crypto.randomUUID(),
+							projectId,
+							name: target.name,
+							scoring,
+							examples,
+							...target.model.input,
+						}),
+					);
+				started.push(runs.get(key));
+			}
+			partial.current = null;
 			return started;
 		},
 		onSuccess: (started) => {
@@ -185,7 +201,7 @@ function TrainingEvalsPage() {
 								models={models}
 								value={model}
 								onSelect={(next) => {
-									setChosen({ asked, key: next.key });
+									setChosen({ link, key: next.key });
 									setText(({ name: _, ...others }) => others);
 								}}
 							/>

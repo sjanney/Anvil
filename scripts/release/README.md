@@ -9,6 +9,19 @@ step). One entry point: **`bun run release`**.
    version, for example `2.0.22`. Leave it empty for a test build with no release.
 2. When the run is green, open **Releases**, try the draft, and choose **Publish**.
 
+A draft appears only if all of these pass:
+
+- **The checks of a pull request**, on the commit that is released.
+- **Open the app**, on a Mac with each processor and on Linux. `scripts/smoke-app.ts` opens
+  the packaged app, trains a small model, quits, and looks for processes that stayed. Then it
+  makes data with the latest release and opens it with the new one. The screenshots and logs
+  are in the `smoke-*` artifacts.
+- **The files of the release.** `check-assets.ts` compares the update manifests with the
+  files, because an installed app trusts only the manifests.
+
+To check a packaged app on your machine, quit your own Anvil and run
+`bun scripts/smoke-app.ts <path to the executable>`.
+
 The version is set in the build only, so `main` needs no version PR. Publishing makes
 the `desktop-v<version>` tag, and installed apps then download the new version.
 

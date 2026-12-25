@@ -28,6 +28,7 @@ import { ResizablePanel } from "renderer/screens/main/components/ResizablePanel"
 import { ProviderLogo } from "../../../../components/ProviderLogo";
 import { useAnvilPlaces } from "../../../../hooks/useAnvilPlaces";
 import { useFormatBytes } from "../../../../hooks/useFormatBytes";
+import { useLoadState } from "../../../../hooks/useLoadState";
 import { useRunWaits } from "../../../../hooks/useRunWaits";
 import { useTrainingCompute } from "../../../../hooks/useTrainingCompute";
 import { PROVIDER_NAMES } from "../../../../utils/providerNames";
@@ -85,7 +86,7 @@ export function ComputeWorkbench({ view }: { view: string | undefined }) {
 	const formatBytes = useFormatBytes();
 	const { formatNumber, formatCurrency } = useFormat();
 	const nameOf = useProcessorName();
-	const { activeHostUrl, client } = useAnvilHost();
+	const { activeHostUrl, client, isOffline } = useAnvilHost();
 	const { ref, width } = useElementWidth<HTMLDivElement>();
 	const store = useWorkbenchStore();
 	const now = useNow(CLOCK_MS).getTime();
@@ -115,7 +116,12 @@ export function ComputeWorkbench({ view }: { view: string | undefined }) {
 	const places = useAnvilPlaces({ live: true });
 	const machineActions = useMachineActions();
 	const [isAdding, setAdding] = useState(false);
-	const { data, error } = compute;
+	const { data } = compute;
+	const { loadError: error } = useLoadState(
+		compute,
+		activeHostUrl ?? "",
+		isOffline,
+	);
 	const processors = data
 		? [
 				...listProcessors(data),

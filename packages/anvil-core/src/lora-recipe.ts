@@ -85,7 +85,8 @@ def read_rows(revision):
         if not path.exists():
             sys.exit(f"The dataset file does not exist: {path}")
         kind = "json" if path.suffix in {".jsonl", ".json"} else path.suffix[1:]
-        return list(load_dataset(kind, data_files=str(path), split="train"))
+        # The rows stay on the disk. A list would hold the whole file in memory.
+        return load_dataset(kind, data_files=str(path), split="train")
     name, _, config = args.dataset.partition(":")
     config = config or get_dataset_config_names(name, revision=revision)[0]
     rows = load_dataset(name, config, split="train", streaming=True, revision=revision)
@@ -135,7 +136,7 @@ def convert(row):
 def content_hash(example):
     words = lambda text: " ".join(text.split())
     normal = words(example) if isinstance(example, str) else [[turn["role"], words(turn["content"])] for turn in example]
-    return hashlib.sha256(json.dumps(normal).encode()).hexdigest()
+    return hashlib.sha256(json.dumps(normal).encode()).digest()
 
 def shared_start(first, second):
     return next((at for at, (a, b) in enumerate(zip(first, second)) if a != b), min(len(first), len(second)))
@@ -178,27 +179,28 @@ def encode(tokenizer, example):
 
 def prepare(tokenizer, rows):
     skipped = Counter()
-    examples = []
-    for at, row in enumerate(rows):
+    keys = []
+    for row in rows:
         example, reason = convert(row)
         if reason:
             skipped[reason] += 1
-        else:
-            examples.append((at, content_hash(example), example))
+        keys.append(None if reason else content_hash(example))
     # The held-out rows are the ones with the lowest hashes, so the seed and the
     # number of examples cannot move a row from one side to the other.
-    pool = sorted({key for at, key, _ in examples if is_file or at < STREAM_ROWS})
+    shared = keys if is_file else keys[:STREAM_ROWS]
+    pool = sorted({key for key in shared if key})
     size = min(100, max(2, len(pool) // 10))
-    limit = pool[:size][-1] if pool else ""
-    held = [(key, example) for at, key, example in examples if key <= limit and (is_file or at < STREAM_ROWS)]
-    others = [(key, example) for _, key, example in examples if key > limit]
+    limit = pool[:size][-1] if pool else b""
+    held = [at for at, key in enumerate(shared) if key and key <= limit]
+    others = [at for at, key in enumerate(keys) if key and key > limit]
     random.Random(seed).shuffle(others)
 
     def take(candidates, most):
-        keys, sequences = [], []
-        for key, example in candidates:
-            if len(keys) == most:
+        taken, sequences = [], []
+        for at in candidates:
+            if len(taken) == most:
                 break
+            example, _ = convert(rows[at])
             try:
                 encoded = encode(tokenizer, example)
             except Exception as error:
@@ -207,11 +209,11 @@ def prepare(tokenizer, rows):
                 skipped["template_error"] += 1
                 continue
             if encoded:
-                keys.append(key)
+                taken.append(keys[at].hex())
                 sequences.extend(encoded)
             else:
                 skipped["too_long"] += 1
-        return keys, sequences
+        return taken, sequences
 
     held_keys, validation = take(held, len(held))
     train_keys, train = take(others, args.examples)
@@ -287,6 +289,8 @@ def fit(backend, train, validation):
     def validate(step):
         total, count = 0.0, 0
         for at in range(0, len(validation), args.batch_size):
+            if stopping:
+                return None
             loss, learned = backend.evaluate(*collate(validation[at:at + args.batch_size]))
             total += loss * learned
             count += learned
@@ -317,13 +321,12 @@ def fit(backend, train, validation):
         if step % report_every == 0 or step == args.steps:
             log(step, loss=sum(recent) / len(recent), gradient_norm=norm)
             recent = []
-        if stopping:
-            # No validation here: Anvil waits only a short time for a stopped run.
-            save(step, None)
-            print("Stopping: saved the adapter first.")
-            break
-        if step % eval_every == 0 or step == args.steps:
+        if stopping or step % eval_every == 0 or step == args.steps:
+            # validate gives up when Anvil asks to stop, because it waits only a short time.
             save(step, validate(step))
+            if stopping:
+                print("Stopping: saved the adapter first.")
+                break
     seconds = time.monotonic() - started
     usage = {"steps_per_minute": 60 * (step - start) / seconds} if step > start and seconds else {}
     return {**usage, **backend.usage()}

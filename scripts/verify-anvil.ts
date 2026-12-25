@@ -18,6 +18,7 @@ import {
 import { createServer } from "node:net";
 import { tmpdir } from "node:os";
 import { join, resolve } from "node:path";
+import { hostIsRunning, killProcessesWithData } from "./anvil-app/processes.ts";
 
 const ROOT = resolve(import.meta.dir, "..");
 const EVIDENCE = join(ROOT, "plans/local/verify-anvil");
@@ -32,7 +33,6 @@ const DATA_DIR = join(COPY, "data");
 const HOME = join(COPY, "home");
 const START_TIMEOUT_MS = 120_000;
 const SEED_RUNS = ["Seed run A", "Seed run B"];
-const STOP_TIMEOUT_MS = 10_000;
 const TOOL_TIMEOUT_MS = 30_000;
 
 const PASSED_ENV = [
@@ -103,35 +103,6 @@ function isOurs({ pid }: Copy) {
 	return stdout.includes("dev:anvil");
 }
 
-/** Every process that belongs to the copy, also one that left its process group. */
-function processesOfCopy(): number[] {
-	const args = process.platform === "darwin" ? ["-axEww"] : ["axeww"];
-	const { stdout } = spawnSync("ps", [...args, "-o", "pid=,command="], {
-		encoding: "utf8",
-		maxBuffer: 64 * 1024 * 1024,
-	});
-	return stdout
-		.split("\n")
-		.filter((line) => line.includes(`ANVIL_LOCAL_DATA_DIR=${DATA_DIR}`))
-		.map((line) => Number.parseInt(line, 10))
-		.filter((pid) => pid !== process.pid);
-}
-
-function hostIsRunning() {
-	const root = join(DATA_DIR, "desktop", "host");
-	if (!existsSync(root)) return false;
-	return readdirSync(root).some((id) => {
-		const file = join(root, id, "manifest.json");
-		if (!existsSync(file)) return false;
-		try {
-			process.kill(JSON.parse(readFileSync(file, "utf8")).pid, 0);
-			return true;
-		} catch {
-			return false;
-		}
-	});
-}
-
 async function check(copy: Copy) {
 	const answers = async (url: string) =>
 		fetch(url, { signal: AbortSignal.timeout(2000) }).catch(() => null);
@@ -147,7 +118,7 @@ async function check(copy: Copy) {
 				({ type, url }) =>
 					type === "page" && url.includes(`localhost:${copy.vitePort}/`),
 			),
-		"host service": hostIsRunning(),
+		"host service": hostIsRunning(DATA_DIR),
 	};
 }
 
@@ -347,22 +318,12 @@ async function tool(name: string | undefined, input = "{}") {
 
 async function stop() {
 	const copy = readCopy();
-	const deadline = Date.now() + STOP_TIMEOUT_MS;
-	// The data goes too, so nothing needs a clean exit. A supervisor can start a
-	// process again while the others end, so this repeats until none is left.
-	for (;;) {
+	// The data goes too, so nothing needs a clean exit.
+	const left = await killProcessesWithData(DATA_DIR, () => {
 		if (copy && isOurs(copy)) process.kill(-copy.pid, "SIGKILL");
-		const left = processesOfCopy();
-		if (left.length === 0) break;
-		if (Date.now() > deadline)
-			throw new Failure(`These processes did not stop: ${left.join(", ")}`);
-		for (const pid of left) {
-			try {
-				process.kill(pid, "SIGKILL");
-			} catch {}
-		}
-		await Bun.sleep(200);
-	}
+	});
+	if (left.length)
+		throw new Failure(`These processes did not stop: ${left.join(", ")}`);
 	rmSync(COPY, { recursive: true, force: true, maxRetries: 5 });
 	if (copy) console.log(`Stopped. Evidence stays in ${EVIDENCE}`);
 }
@@ -376,10 +337,11 @@ try {
 		const session = await cliSession(requireCopy());
 		process.exitCode = anvil(args, "inherit", session).status ?? 1;
 	} else if (command === "tool") await tool(args[0], args[1]);
+	else if (command === "log") console.log(LOG_FILE);
 	else if (command === "stop") await stop();
 	else
 		throw new Failure(
-			"Use: start [--empty] | doctor | flow <name|file|all> | cli <args> | tool [name] [json] | stop",
+			"Use: start [--empty] | doctor | flow <name|file|all> | cli <args> | tool [name] [json] | log | stop",
 		);
 } catch (error) {
 	if (!(error instanceof Failure)) throw error;

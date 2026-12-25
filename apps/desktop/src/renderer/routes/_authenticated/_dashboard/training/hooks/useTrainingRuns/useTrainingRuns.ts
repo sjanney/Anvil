@@ -66,7 +66,8 @@ export function useTrainingRuns(
 		onSuccess: () => {
 			// The run started, so what was typed for it is done with.
 			clearDrafts("newRun.");
-			return cache.invalidateQueries({ queryKey: runsKey });
+			// Not awaited: the prices of a provider come from the network.
+			void cache.invalidateQueries({ queryKey: runsKey });
 		},
 	});
 	return {

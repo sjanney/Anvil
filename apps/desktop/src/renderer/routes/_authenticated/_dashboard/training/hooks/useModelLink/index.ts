@@ -1,0 +1,1 @@
+export { useModelLink } from "./useModelLink";

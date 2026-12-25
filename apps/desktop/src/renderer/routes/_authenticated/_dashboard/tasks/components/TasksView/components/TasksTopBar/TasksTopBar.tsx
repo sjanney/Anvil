@@ -263,7 +263,8 @@ export function TasksTopBar({
 									}
 								>
 									<HiOutlinePencilSquare className="size-4" />
-									<span className="hidden @4xl:inline">
+									{/* ANVIL: a narrow window shows the icon alone, and it still needs a name. */}
+									<span className="sr-only @4xl:not-sr-only">
 										{showLinear ? (
 											<Trans>New issue</Trans>
 										) : (

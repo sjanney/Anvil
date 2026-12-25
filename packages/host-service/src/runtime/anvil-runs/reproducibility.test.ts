@@ -7,7 +7,7 @@ import {
 	writeFileSync,
 } from "node:fs";
 import { tmpdir } from "node:os";
-import { join } from "node:path";
+import { delimiter, join } from "node:path";
 import {
 	diffSnapshots,
 	fingerprintData,
@@ -100,6 +100,7 @@ test("a snapshot diff shows uncommitted changes, whatever the Git settings", asy
 
 test("a launcher records the packages of the Python that it uses", async () => {
 	const root = mkdtempSync(join(tmpdir(), "anvil-env-"));
+	const path = process.env.PATH;
 	try {
 		const script = (name: string, body: string) => {
 			writeFileSync(join(root, name), `#!/bin/sh\n${body}\n`);
@@ -114,9 +115,11 @@ test("a launcher records the packages of the Python that it uses", async () => {
 			expect(await readEnvironment(`./${launcher}`, root)).toMatchObject({
 				python: "3.1.0",
 			});
-		expect((await readEnvironment("bash", root))?.python).toStartWith("3.");
+		process.env.PATH = `${root}${delimiter}${path}`;
+		expect((await readEnvironment("bash", root))?.python).toBe("3.1.0");
 		expect(await readEnvironment("./train.sh", root)).toBeNull();
 	} finally {
+		process.env.PATH = path;
 		rmSync(root, { recursive: true, force: true });
 	}
 });

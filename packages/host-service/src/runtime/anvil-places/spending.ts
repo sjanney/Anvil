@@ -26,21 +26,25 @@ function monthStart(now: number) {
 	return new Date(date.getFullYear(), date.getMonth(), 1).getTime();
 }
 
-function chargeUsd(charge: StoredCharge, now: number) {
-	if (charge.billedUsd !== null) return charge.billedUsd;
-	// A machine that is still marked as on stops itself after its longest time.
-	const ms =
-		charge.finishedAt === null
-			? Math.min(now - charge.startedAt, charge.maxMinutes * 60_000)
-			: charge.finishedAt - charge.startedAt;
-	return (charge.usdPerHour * Math.max(0, ms)) / HOUR_MS;
-}
-
 const dollars = (usd: number) => `$${usd.toFixed(2)}`;
 
 /** What rented machines cost, and the limits that a person set on it. */
 export class AnvilSpending {
+	/** Runs whose machine waits in the queue of a provider, which costs nothing. */
+	private readonly waiting = new Set<string>();
+
 	constructor(private readonly db: HostDb) {}
+
+	private chargeUsd(charge: StoredCharge, now: number) {
+		if (charge.billedUsd !== null) return charge.billedUsd;
+		if (charge.finishedAt === null && this.waiting.has(charge.runId)) return 0;
+		// A machine that is still marked as on stops itself after its longest time.
+		const ms =
+			charge.finishedAt === null
+				? Math.min(now - charge.startedAt, charge.maxMinutes * 60_000)
+				: charge.finishedAt - charge.startedAt;
+		return (charge.usdPerHour * Math.max(0, ms)) / HOUR_MS;
+	}
 
 	limits(): SpendingLimits {
 		return (
@@ -96,7 +100,7 @@ export class AnvilSpending {
 				Math.max(
 					0,
 					maxRunUsd(charge.usdPerHour, charge.maxMinutes) -
-						chargeUsd(charge, now),
+						this.chargeUsd(charge, now),
 				),
 			queued,
 		);
@@ -121,7 +125,7 @@ export class AnvilSpending {
 			const { maxMinutes, billedUsd, remoteId, ...charge } = stored;
 			return {
 				...charge,
-				usd: chargeUsd(stored, now),
+				usd: this.chargeUsd(stored, now),
 				confirmed: billedUsd !== null,
 			};
 		});
@@ -142,7 +146,7 @@ export class AnvilSpending {
 		const now = Date.now();
 		const limits = this.limits();
 		const spentUsd = this.monthCharges(now).reduce(
-			(sum, charge) => sum + chargeUsd(charge, now),
+			(sum, charge) => sum + this.chargeUsd(charge, now),
 			0,
 		);
 		const reservedUsd = this.reserved(now, exceptRunId);
@@ -224,8 +228,14 @@ export class AnvilSpending {
 			.run();
 	}
 
-	/** The provider starts to charge now, and not when the run started. */
-	restart(runId: string, startedAt = Date.now()) {
+	/** The machine waits in a queue. Its charge starts later. */
+	wait(runId: string) {
+		this.waiting.add(runId);
+	}
+
+	/** The provider charges since this time, and not since the run started. */
+	restart(runId: string, startedAt: number) {
+		this.waiting.delete(runId);
 		this.db
 			.update(anvilCharges)
 			.set({ startedAt })
@@ -237,6 +247,7 @@ export class AnvilSpending {
 
 	/** The machine is off. A run that never got one costs nothing. */
 	close(runId: string, finishedAt = Date.now()) {
+		this.waiting.delete(runId);
 		const charge = this.find(runId);
 		if (!charge || charge.finishedAt !== null) return;
 		if (charge.remoteId === null)
@@ -252,6 +263,12 @@ export class AnvilSpending {
 				})
 				.where(eq(anvilCharges.runId, runId))
 				.run();
+	}
+
+	/** The machine never left the queue. A later bill still corrects the amount. */
+	closeUnused(runId: string) {
+		const charge = this.find(runId);
+		if (charge) this.close(runId, charge.startedAt);
 	}
 
 	bill(runId: string, billedUsd: number) {

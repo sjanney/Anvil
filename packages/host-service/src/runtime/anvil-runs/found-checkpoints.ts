@@ -11,7 +11,8 @@ import { dirname, join, relative } from "node:path";
 import { newestFirst, stepFromName } from "@anvil/core";
 import { saveTrainerHistory } from "./log-metrics";
 
-const MAX_DEPTH = 3;
+// Such as `outputs/2026-01-31/12-00-00/lightning_logs/version_0/checkpoints/last`.
+const MAX_DEPTH = 7;
 const MAX_FOLDERS = 2000;
 // A `tmp-checkpoint-` folder is one that Trainer is still writing.
 const SKIPPED =

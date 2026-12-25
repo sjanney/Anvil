@@ -1,6 +1,7 @@
 import { z } from "zod";
 import { loraRecipe } from "./lora-recipe";
-import { runSpecSchema, SMALL_RUN_DISK_GIB } from "./run-spec";
+import { type RunSpec, runSpecSchema, SMALL_RUN_DISK_GIB } from "./run-spec";
+import { isTinyTextModelSpec } from "./tiny-text-model";
 
 export const loraRunSchema = z.object({
 	recipe: z.literal("lora"),
@@ -80,7 +81,10 @@ export function suggestRunName(model: string, dataset: string) {
 	return [shortName(model), shortName(dataset)].filter(Boolean).join(" · ");
 }
 
-export function guidedRunSpec(input: GuidedRun, interpreter = "python3") {
+export function guidedRunSpec(
+	input: GuidedRun,
+	interpreter = "python3",
+): RunSpec {
 	if (input.recipe === "linear-regression") {
 		return runSpecSchema.parse({
 			version: 1,
@@ -113,11 +117,15 @@ export function guidedRunSpec(input: GuidedRun, interpreter = "python3") {
 		});
 	}
 
-	return runSpecSchema.parse({
+	const spec = runSpecSchema.parse({
 		version: 1,
 		name: input.name,
 		command: input.command,
 		args: input.args,
 		gpuIds: input.gpuIds,
 	});
+	// The New run dialog sends the starter model as a script.
+	return isTinyTextModelSpec(spec)
+		? { ...spec, limits: { minFreeDiskGiB: SMALL_RUN_DISK_GIB } }
+		: spec;
 }

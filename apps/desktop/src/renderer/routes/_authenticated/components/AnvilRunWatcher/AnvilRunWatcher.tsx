@@ -6,6 +6,7 @@ import { toast } from "@superset/ui/sonner";
 import { useQuery } from "@tanstack/react-query";
 import { useNavigate, useRouterState } from "@tanstack/react-router";
 import { useEffect, useRef } from "react";
+import { useDocumentVisible } from "renderer/hooks/useDocumentVisible";
 import { useAnvilHost } from "renderer/lib/anvil-demo/useAnvilHost";
 import { electronTrpc } from "renderer/lib/electron-trpc";
 import { electronTrpcClient } from "renderer/lib/trpc-client";
@@ -15,6 +16,7 @@ import {
 	metricLabel,
 } from "renderer/routes/_authenticated/_dashboard/training/utils/runMetrics";
 import { NOTIFICATION_EVENTS } from "shared/constants";
+import { recentRuns } from "./utils/recentRuns";
 import { runEvents, type WatchedRun } from "./utils/runEvents";
 
 const POLL_MS = 5000;
@@ -30,21 +32,43 @@ export function AnvilRunWatcher() {
 		select: (state) => state.location.pathname,
 	});
 	const { activeHostUrl, client } = useAnvilHost();
-	const { data: runs } = useQuery({
-		queryKey: ["anvil-training", activeHostUrl, "list"],
-		queryFn: () =>
-			client?.anvilRuns.list.query({ limit: RUNS_PAGE }) ?? Promise.resolve([]),
-		enabled: !!client,
+	const isVisible = useDocumentVisible();
+	const polling = {
 		retry: false,
-		refetchInterval: (query) =>
+		refetchInterval: (query: { state: { status: string } }) =>
 			query.state.status === "error" ? RETRY_MS : POLL_MS,
 		refetchIntervalInBackground: true,
-	});
+	};
 	const seen = useRef<{
 		host: string | null;
 		since: number;
 		statuses: ReadonlyMap<string, RunStatus>;
 	} | null>(null);
+	const all = useQuery({
+		...polling,
+		queryKey: ["anvil-training", activeHostUrl, "list"],
+		queryFn: () =>
+			client?.anvilRuns.list.query({ limit: RUNS_PAGE }) ?? Promise.resolve([]),
+		enabled: !!client && isVisible,
+	});
+	// Nobody sees the list of a hidden window, so it needs only the runs that can end.
+	const recent = useQuery({
+		...polling,
+		queryKey: ["anvil-training", activeHostUrl, "watch"],
+		queryFn: () =>
+			client
+				? recentRuns(
+						(limit) => client.anvilRuns.list.query({ limit }),
+						seen.current?.host === activeHostUrl
+							? seen.current.statuses
+							: new Map(),
+						RUNS_PAGE,
+					)
+				: Promise.resolve([]),
+		enabled: !!client && !isVisible,
+	});
+	const isAll = all.dataUpdatedAt >= recent.dataUpdatedAt;
+	const runs = isAll ? all.data : recent.data;
 
 	electronTrpc.notifications.subscribe.useSubscription(undefined, {
 		onData: (event) => {
@@ -140,12 +164,16 @@ export function AnvilRunWatcher() {
 		const last = seen.current;
 		if (last?.host === activeHostUrl)
 			announceRef.current(runEvents(last.statuses, runs, last.since));
+		const statuses = new Map(runs.map(({ id, status }) => [id, status]));
+		if (!isAll && last?.host === activeHostUrl)
+			for (const [id, status] of last.statuses)
+				if (!statuses.has(id)) statuses.set(id, status);
 		seen.current = {
 			host: activeHostUrl,
 			since: last?.host === activeHostUrl ? last.since : Date.now(),
-			statuses: new Map(runs.map(({ id, status }) => [id, status])),
+			statuses,
 		};
-	}, [runs, activeHostUrl]);
+	}, [runs, isAll, activeHostUrl]);
 
 	return null;
 }

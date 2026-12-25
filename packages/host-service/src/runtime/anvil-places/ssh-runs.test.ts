@@ -116,13 +116,24 @@ async function setup() {
 		args: ["-u", "train.py"],
 		data: ["data.csv"],
 	});
-	const launch = (on = runs) =>
-		on.launch("project", undefined, spec, {
+	const launch = (on = runs, workspaceId?: string) =>
+		on.launch("project", workspaceId, spec, {
 			place: { kind: "ssh", machineId },
 		});
 	const go = () => writeFileSync(join(machine.home, "go"), "");
 	const output = (id: string, name: string) => join(root, id, name);
-	return { machine, open, runs, launch, go, output, machineId, disk };
+	return {
+		machine,
+		open,
+		runs,
+		launch,
+		go,
+		output,
+		machineId,
+		disk,
+		db,
+		project,
+	};
 }
 
 test("a run survives a host restart and brings its results back", async () => {
@@ -168,7 +179,6 @@ test("a run survives a host restart and brings its results back", async () => {
 
 test("results wait on the machine until this computer has room", async () => {
 	const { runs, launch, go, output, disk } = await setup();
-	runs.setLimits({ minFreeDiskGiB: 0 });
 	const id = (await launch())?.id ?? "";
 	await waitFor(() => runs.find(id)?.logTail.includes("started"));
 	disk.free = 1024;
@@ -180,6 +190,27 @@ test("results wait on the machine until this computer has room", async () => {
 	expect(readFileSync(output(id, "checkpoints/last.txt"), "utf8")).toBe(
 		"saved",
 	);
+});
+
+test("a run goes on when its workspace is deleted and the host restarts", async () => {
+	const { runs, open, launch, go, db, project } = await setup();
+	db.insert(schema.workspaces)
+		.values({
+			id: "workspace",
+			projectId: "project",
+			worktreePath: project,
+			branch: "main",
+		})
+		.run();
+	const id = (await launch(runs, "workspace"))?.id ?? "";
+	await waitFor(() => runs.find(id)?.logTail.includes("started"));
+	await runs.stop();
+	db.delete(schema.workspaces).run();
+
+	const next = open();
+	expect(next.find(id)?.status).toBe("running");
+	go();
+	await waitFor(() => next.find(id)?.status === "succeeded");
 });
 
 test("lost contact is not a failure, and a cancel still saves", async () => {

@@ -1,6 +1,10 @@
-import { afterEach, expect, jest, test } from "bun:test";
+import { afterEach, expect, jest, mock, test } from "bun:test";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import type { ReactNode } from "react";
+import {
+	settle,
+	startTestHost,
+} from "renderer/lib/anvil-demo/fixtures/testHost";
 import { useAnvilDemoStore } from "renderer/lib/anvil-demo/store";
 
 (
@@ -71,19 +75,42 @@ test("a failed refresh keeps the runs and says that it is trying again", async (
 test("the list asks again by itself after a failed refresh", async () => {
 	jest.useFakeTimers();
 	const { result } = renderRuns();
-	const settle = () =>
+	const pass = () =>
 		act(async () => {
 			jest.advanceTimersByTime(3000);
 			for (let turn = 0; turn < 20; turn++) await Promise.resolve();
 		});
-	await settle();
+	await pass();
 	isHostDown = true;
-	await settle();
-	await settle();
+	await pass();
+	await pass();
 	expect(result.current.isRetrying).toBe(true);
 
 	isHostDown = false;
-	await settle();
-	await settle();
+	await pass();
+	await pass();
 	expect(result.current.isRetrying).toBe(false);
+});
+
+test("a started run does not wait for the other pages to load again", async () => {
+	let isStarted = false;
+	const host = startTestHost({
+		"anvilRuns.launch": () => {
+			isStarted = true;
+			return { id: "new" };
+		},
+		"anvilRuns.compute": () => (isStarted ? new Promise(() => {}) : null),
+	});
+	const { result } = renderHook(() => useTrainingRuns(true), host);
+	await act(settle);
+	const onSuccess = mock();
+	act(() =>
+		result.current.launch.mutate(
+			{ projectId: "p", spec: {} as never },
+			{ onSuccess },
+		),
+	);
+	await act(settle);
+	host.restore();
+	expect(onSuccess).toHaveBeenCalledTimes(1);
 });
