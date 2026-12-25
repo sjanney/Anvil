@@ -1013,6 +1013,37 @@ export class AnvilRuns {
 		);
 	}
 
+	/** Removes a downloaded model. False while it downloads. */
+	async removeModel(model: string) {
+		const name = model.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+		// `org/model` must not match `org/model-large`.
+		const mention = new RegExp(`(?<![\\w./-])${name}(?![\\w./-])`);
+		const user = this.db
+			.select({
+				spec: anvilTrainingRuns.spec,
+				configuration: anvilTrainingRuns.configuration,
+				place: anvilTrainingRuns.place,
+			})
+			.from(anvilTrainingRuns)
+			.where(
+				inArray(anvilTrainingRuns.status, ["queued", "running", "canceling"]),
+			)
+			.all()
+			.find(
+				({ spec, configuration, place }) =>
+					// Another machine has its own copy.
+					!place &&
+					(configuration?.model === model ||
+						mention.test([...spec.args, evaluationPayload(spec)].join("\n"))),
+			);
+		if (user)
+			throw new TrainingError(
+				"PRECONDITION_FAILED",
+				`The run "${user.spec.name}" uses this model. Wait for it to end, or cancel it.`,
+			);
+		return this.modelDownloads.remove(model);
+	}
+
 	/** The disk space of each run, largest first. */
 	async storage() {
 		const runs = this.db

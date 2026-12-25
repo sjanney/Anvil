@@ -235,7 +235,7 @@ export const anvilRunsRouter = router({
 	removeModel: localRun
 		.input(z.object({ id: hubRepoId }))
 		.mutation(async ({ ctx, input }) => {
-			if (!(await ctx.anvilRuns.modelDownloads.remove(input.id)))
+			if (!(await ctx.anvilRuns.removeModel(input.id)))
 				throw new TRPCError({
 					code: "CONFLICT",
 					message: "This model is downloading. Cancel the download first.",
