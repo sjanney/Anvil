@@ -116,6 +116,31 @@ export const OpensWhatNeedsYou: Story = {
 	},
 };
 
+export const SortedByAResult: Story = {
+	args: { path: `/training/${demoRunId("rank-16")}` },
+	play: async ({ canvas, canvasElement }) => {
+		await userEvent.click(
+			await canvas.findByRole("button", { name: "Sort runs" }),
+		);
+		await userEvent.click(
+			await within(document.body).findByRole("menuitemradio", {
+				name: "Validation loss",
+			}),
+		);
+		const list = await canvas.findByRole("region", { name: "Validation loss" });
+		await expect(
+			canvas.queryByRole("region", { name: "Needs you" }),
+		).not.toBeInTheDocument();
+		const values = within(list)
+			.getAllByRole("listitem")
+			.map((row) => Number(row.children[2]?.textContent))
+			.filter(Number.isFinite);
+		await expect(values.length).toBeGreaterThan(2);
+		await expect(values).toEqual(values.toSorted((a, b) => a - b));
+		await expect(canvasElement.querySelector("[data-run-id]")).toBeVisible();
+	},
+};
+
 export const RunAgainOnARentedGpuAsks: Story = {
 	args: { path: "/training/00000000-0000-4000-8000-000000000903" },
 	play: async ({ canvas }) => {
