@@ -27,6 +27,7 @@ import {
 	createChatV3Mount,
 	registerChatV3Routes,
 } from "./chat-v3";
+import { createChatReopener } from "./chat-v3/anvilReopenChat";
 import { createDb, type HostDb } from "./db";
 import { EventBus, GitWatcher, registerEventBusRoute } from "./events";
 import { agentIsBusy, PageWatchManager } from "./page-watch/index.ts";
@@ -94,6 +95,7 @@ import {
 	disposeLocalMobileDevices,
 	startLocalMobileDeviceCleanup,
 } from "./trpc/router/mobile";
+import { restartStoppedChat } from "./trpc/router/sessions/session-service";
 import {
 	resumeCrashedAgentSessions,
 	resumeSessionDepsFor,
@@ -356,12 +358,24 @@ export function createApp(options: CreateAppOptions): CreateAppResult {
 		runtime: () => chatV3.existingRuntime(),
 		api,
 	});
+	const reopenChat = createChatReopener({
+		chat: () => chatV3.existingRuntime(),
+		isOffered: (sessionId) =>
+			chatV3.closedMidTurn().some((chat) => chat.sessionId === sessionId),
+		restart: (chat, terminalId) =>
+			restartStoppedChat(chatAgentContext, chat, terminalId),
+	});
 	const agentOutbox =
 		process.env.SUPERSET_HOST_RUN_MODE === "sandbox" ||
 		process.platform === "win32"
 			? undefined
 			: new AgentOutbox(db, {
-					getAgent: (recipient) => findRecipient(terminalAgentStore, recipient),
+					getAgent: (recipient) => {
+						const agent = findRecipient(terminalAgentStore, recipient);
+						// The next check finds the agent that this starts.
+						if (!agent) reopenChat(recipient);
+						return agent;
+					},
 					send: async (agent, text) => {
 						const result = await sendToAgent({
 							terminalId: agent.terminalId,
