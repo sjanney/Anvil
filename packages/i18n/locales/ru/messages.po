@@ -1197,6 +1197,9 @@ msgstr "{count}/день"
 msgid "{credit} of credit goes toward your next invoices."
 msgstr "{credit} кредита пойдёт в счёт следующих счетов."
 
+msgid "{current} of {count}"
+msgstr "{current} из {count}"
+
 msgid "{current} of {total}"
 msgstr "{current} из {total}"
 
@@ -3949,6 +3952,9 @@ msgstr "Спросите AI об этих строках…"
 msgid "Ask the AI…"
 msgstr "Спросите AI…"
 
+msgid "Ask the same question to your model and to the model it started from. Evals ask many questions and count the right answers."
+msgstr "Задайте один и тот же вопрос своей модели и модели, из которой она получена. Оценка задаёт много вопросов и считает правильные ответы."
+
 msgid "Ask to make changes"
 msgstr "Попросите внести изменения"
 
@@ -5414,6 +5420,9 @@ msgstr "Выберите, когда Paradev вас уведомляет."
 msgid "Choose where agents started from comments, design mode, and Pages open."
 msgstr "Выберите, где открывать агентов, запущенных из комментариев, режима дизайна и Pages."
 
+msgid "Choose where to train"
+msgstr "Выберите, где обучать"
+
 msgid "CI failed"
 msgstr "CI упал"
 
@@ -5712,6 +5721,9 @@ msgstr "Закрыть текущую панель"
 
 msgid "Close the current tab"
 msgstr "Закрыть текущую вкладку"
+
+msgid "Close tour"
+msgstr "Закрыть обзор"
 
 msgid "Close Window"
 msgstr "Закрыть окно"
@@ -9592,6 +9604,9 @@ msgstr "Каждая звезда на <0>{repoSlug}</0> с момента за�
 msgid "Every surface"
 msgstr "Все платформы"
 
+msgid "Every training run is on this page. Start one from a template or from your own script, and watch the loss fall while it trains."
+msgstr "Все запуски обучения находятся на этой странице. Начните с шаблона или своего скрипта и смотрите, как потери снижаются во время обучения."
+
 msgid "Every Wednesday at 9am, review this week's merged PRs and update any docs they made stale."
 msgstr "Каждую среду в 9:00 просматривай объединённые за неделю PR и обновляй документацию, которая из-за них устарела."
 
@@ -10540,6 +10555,9 @@ msgstr "Найти в этом чате"
 
 msgid "Find is not available for this page"
 msgstr "Поиск недоступен для этой страницы"
+
+msgid "Find models and data"
+msgstr "Найдите модели и данные"
 
 msgid "Find out why my last run failed"
 msgstr "Выяснить, почему завершился ошибкой мой последний запуск"
@@ -13054,6 +13072,9 @@ msgstr "Меньше"
 
 msgid "less than a minute ago"
 msgstr "меньше минуты назад"
+
+msgid "Let agents work together"
+msgstr "Дайте агентам работать вместе"
 
 msgid "Let an agent use your {browserName} logins?"
 msgstr "Разрешить агенту использовать ваши входы из {browserName}?"
@@ -16794,6 +16815,9 @@ msgstr "Открыть эту ссылку?"
 
 msgid "Open this run's workspace"
 msgstr "Открыть рабочую область этого запуска"
+
+msgid "Open tiny text model"
+msgstr "Открыть малую текстовую модель"
 
 msgid "Open workspace"
 msgstr "Открыть рабочую область"
@@ -20776,6 +20800,9 @@ msgstr "Поиск файлов…"
 msgid "Search fonts..."
 msgstr "Поиск шрифтов..."
 
+msgid "Search for a better result"
+msgstr "Найдите результат лучше"
+
 msgid "Search for a command to run..."
 msgstr "Найдите команду для запуска..."
 
@@ -20787,6 +20814,9 @@ msgstr "Поиск задач GitHub…"
 
 msgid "Search history"
 msgstr "Поиск по истории"
+
+msgid "Search Hugging Face for a model or a dataset. Anvil says which models fit on this computer."
+msgstr "Ищите модель или набор данных на Hugging Face. Anvil подскажет, какие модели поместятся на этом компьютере."
 
 msgid "Search in {frameTitle}…"
 msgstr "Поиск в {frameTitle}…"
@@ -21406,6 +21436,9 @@ msgstr "Сессии"
 #. placeholder {0}: detail.sessions.length
 msgid "Sessions · top {0} by cost"
 msgstr "Сессии · топ {0} по стоимости"
+
+msgid "Set a goal and a budget. An agent tries ideas and repeats the good ones with other seeds, so a lucky result does not count as better."
+msgstr "Задайте цель и бюджет. Агент пробует идеи и повторяет удачные с другими сидами, поэтому случайная удача не считается улучшением."
 
 msgid "Set a goal such as a lower validation loss. An agent runs the trials and reports what worked."
 msgstr "Задайте цель, например снизить потери на валидации. Агент проводит испытания и сообщает, что сработало."
@@ -22409,6 +22442,9 @@ msgstr "Расходы за месяц, все провайдеры"
 msgid "Split"
 msgstr "Разделить"
 
+msgid "Split a large job between agents. Each worker gets its own workspace, and you can follow all of them on one page."
+msgstr "Разделите большую задачу между агентами. Каждый получает свою рабочую область, а следить за всеми можно на одной странице."
+
 msgid "Split Along Longer Side"
 msgstr "Разделить вдоль длинной стороны"
 
@@ -22691,6 +22727,9 @@ msgstr "Запускайте рабочие области прямо из за�
 
 msgid "Start your first cloud workspace."
 msgstr "Запустите свою первую облачную рабочую область."
+
+msgid "Start your first run"
+msgstr "Начните первый запуск"
 
 msgid "Start, up to {cost}"
 msgstr "Запустить, до {cost}"
@@ -23479,6 +23518,9 @@ msgstr "Техническое интервью"
 msgid "Tell any agent to use the <0>superset</0> CLI to spin up workspaces, run tasks, or manage automations."
 msgstr "Попросите любого агента использовать CLI <0>superset</0>, чтобы поднимать рабочие области, запускать задачи или управлять автоматизациями."
 
+msgid "Tell Claude Code or Codex what you want to improve. It can start runs, read the results and suggest what to try next."
+msgstr "Скажите Claude Code или Codex, что вы хотите улучшить. Агент может начинать запуски, читать результаты и предлагать, что попробовать дальше."
+
 msgid "Tell us what is wrong with it. Reporting does not remove the page on its own."
 msgstr "Расскажите, что с ней не так. Сама по себе жалоба страницу не удаляет."
 
@@ -23563,6 +23605,9 @@ msgstr "Условия использования"
 msgctxt "training section"
 msgid "Test"
 msgstr "Проверка"
+
+msgid "Test a model"
+msgstr "Проверьте модель"
 
 msgid "test the signup flow on my dev server"
 msgstr "протестируй регистрацию на моём dev-сервере"
@@ -24236,6 +24281,9 @@ msgstr "Приглашение в команду истекло или не су
 
 msgid "The template for new workspaces could not be made; the current build was kept"
 msgstr "Не удалось создать шаблон для новых рабочих пространств; текущая сборка сохранена"
+
+msgid "The tiny text model trains on this computer and needs no GPU. Open it, check the settings and start."
+msgstr "Малая текстовая модель обучается на этом компьютере, и ей не нужен GPU. Откройте её, проверьте настройки и запустите."
 
 msgid "The title shows everywhere this page is listed and in its link preview."
 msgstr "Заголовок отображается везде, где указана эта страница, и в превью ссылки."
@@ -25228,6 +25276,9 @@ msgstr "Общие расходы"
 msgid "Total tokens published"
 msgstr "Всего опубликованных токенов"
 
+msgid "Tour of Anvil"
+msgstr "Обзор Anvil"
+
 msgid "Trace charges and subscriptions"
 msgstr "Отслеживайте платежи и подписки"
 
@@ -25252,6 +25303,9 @@ msgstr "Отслеживание"
 msgid "Train a character model on sample text using Python 3."
 msgstr "Обучите символьную модель на примере текста с помощью Python 3."
 
+msgid "Train a model"
+msgstr "Обучите модель"
+
 msgid "Train a tiny model from scratch"
 msgstr "Обучить крошечную модель с нуля"
 
@@ -25260,6 +25314,9 @@ msgstr "Обучить все веса"
 
 msgid "Train from scratch on sample text for 60 steps. Saves validation loss and a checkpoint."
 msgstr "Обучение с нуля на примере текста за 60 шагов. Сохраняет ошибку на проверочной выборке и контрольную точку."
+
+msgid "Train on this computer, on your own machines over SSH, or on a rented GPU with a spending limit. Nothing that costs money starts before you approve it."
+msgstr "Обучайте на этом компьютере, на своих машинах по SSH или на арендованном GPU с лимитом расходов. Ничего платного не начнётся без вашего одобрения."
 
 msgid "Training"
 msgstr "Обучение"

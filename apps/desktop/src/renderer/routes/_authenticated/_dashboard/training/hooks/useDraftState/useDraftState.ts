@@ -38,6 +38,11 @@ export function patchDraft<T extends object>(
 	}));
 }
 
+/** Fills one field, as a link to a form does. */
+export function setDraft(key: string, value: unknown) {
+	useDrafts.setState({ [key]: value });
+}
+
 export function clearDrafts(prefix: string) {
 	useDrafts.setState(
 		(drafts) =>

@@ -5,6 +5,9 @@ Python 3.
 
 ## Train a first model
 
+The first launch of a new install opens a short tour of the main pages. To see it
+again, open the account menu and choose **Help → Tour of Anvil**.
+
 Open **New chat**. If the selected agent is not signed in, a strip above the
 composer says so: sign in to Claude Code or Codex through its own flow, or select
 **I use an API key**. **Compute** shows which Python and GPU Anvil found.

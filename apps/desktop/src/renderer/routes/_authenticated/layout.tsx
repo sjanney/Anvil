@@ -50,6 +50,7 @@ import { MOCK_ORG_ID, NOTIFICATION_EVENTS } from "shared/constants";
 import { ChatsStoreBridge } from "./_dashboard/chats/components/ChatsStoreBridge";
 import { AgentHooks } from "./components/AgentHooks";
 import { AnvilRunWatcher } from "./components/AnvilRunWatcher";
+import { AnvilTour } from "./components/AnvilTour";
 import { DockBadgeController } from "./components/DockBadgeController";
 import { FileAutoSave } from "./components/FileAutoSave";
 import { FileMenuListener } from "./components/FileMenuListener";
@@ -283,6 +284,7 @@ function AuthenticatedLayout() {
 									<RealtimeNudges />
 									{/* ANVIL */}
 									<AnvilRunWatcher />
+									<AnvilTour onboardedAt={session?.user?.onboardedAt} />
 									<DaemonAutoUpdateFailureDialog />
 									<InterruptedChatsDialog />
 									<Outlet />
