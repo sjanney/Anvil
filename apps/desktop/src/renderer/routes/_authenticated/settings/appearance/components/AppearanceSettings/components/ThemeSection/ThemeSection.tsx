@@ -1,7 +1,6 @@
 import { plural } from "@lingui/core/macro";
 import { Trans, useLingui } from "@lingui/react/macro";
 import { errorMessage } from "@superset/i18n/errors";
-import { COMPANY } from "@superset/shared/constants";
 import { Button } from "@superset/ui/button";
 import {
 	Select,
@@ -43,6 +42,8 @@ import {
 
 import { ImportThemeWarningDialog } from "./components/ImportThemeWarningDialog";
 
+const THEME_GUIDE_URL =
+	"https://github.com/sjanney/Anvil/blob/main/docs/anvil/themes.md";
 const MAX_THEME_FILE_SIZE = 256 * 1024; // 256 KB
 
 function ThemeOptionRow({ theme }: { theme: Theme }) {
@@ -350,7 +351,7 @@ export function ThemeSection() {
 		const url = URL.createObjectURL(blob);
 		const link = document.createElement("a");
 		link.href = url;
-		link.download = "superset-theme-base.json";
+		link.download = "anvil-theme.json";
 		link.click();
 		URL.revokeObjectURL(url);
 	};
@@ -368,25 +369,16 @@ export function ThemeSection() {
 					message: "Theme",
 				})}
 				hint={
+					// ANVIL: Paradev's marketplace and docs are not for Anvil.
 					<Trans>
-						Pick a theme or follow your system appearance. Browse the{" "}
+						Pick a theme or follow your system appearance. See{" "}
 						<a
-							href={`${COMPANY.MARKETING_URL}/marketplace/themes`}
+							href={THEME_GUIDE_URL}
 							target="_blank"
 							rel="noopener noreferrer"
 							className="inline-flex items-center gap-0.5 text-primary hover:underline"
 						>
-							marketplace
-							<HiOutlineArrowTopRightOnSquare className="h-3 w-3" />
-						</a>{" "}
-						or{" "}
-						<a
-							href={`${COMPANY.DOCS_URL}/custom-themes`}
-							target="_blank"
-							rel="noopener noreferrer"
-							className="inline-flex items-center gap-0.5 text-primary hover:underline"
-						>
-							docs
+							more themes and how to make one
 							<HiOutlineArrowTopRightOnSquare className="h-3 w-3" />
 						</a>
 						.
