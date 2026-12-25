@@ -83,6 +83,10 @@ adapters, downloaded Safetensors text models, and the starter model. They load
 adapters from the MLX recipe with `mlx-lm`, and other models with `torch` and
 `transformers`.
 
+To keep a test set out of training data, protect it with `anvil protect add`.
+Runs whose `data` holds its rows are refused. Read
+[Protected test sets](protected-sets.md).
+
 ## Models and datasets
 
 **Models** searches Hugging Face. It shows models that fit your machine first.

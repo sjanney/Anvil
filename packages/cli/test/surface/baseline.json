@@ -3352,6 +3352,77 @@
 				}
 			]
 		},
+		"protect": {
+			"runnable": false,
+			"options": [],
+			"args": []
+		},
+		"protect add": {
+			"runnable": true,
+			"sandbox": false,
+			"options": [
+				{
+					"name": "metric",
+					"aliases": [],
+					"type": "string",
+					"required": false
+				},
+				{
+					"name": "scorer",
+					"aliases": [],
+					"type": "string",
+					"required": false
+				}
+			],
+			"args": [
+				{
+					"name": "name",
+					"required": true
+				},
+				{
+					"name": "file",
+					"required": true
+				}
+			]
+		},
+		"protect check": {
+			"runnable": true,
+			"sandbox": false,
+			"options": [],
+			"args": [
+				{
+					"name": "paths",
+					"required": true,
+					"variadic": true
+				}
+			]
+		},
+		"protect list": {
+			"runnable": true,
+			"sandbox": false,
+			"options": [],
+			"args": []
+		},
+		"protect score": {
+			"runnable": true,
+			"sandbox": false,
+			"options": [
+				{
+					"name": "timeout",
+					"aliases": [],
+					"type": "number",
+					"required": false,
+					"default": 30,
+					"int": true
+				}
+			],
+			"args": [
+				{
+					"name": "name",
+					"required": true
+				}
+			]
+		},
 		"run": {
 			"runnable": false,
 			"options": [],

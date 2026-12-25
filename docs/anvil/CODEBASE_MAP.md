@@ -8,6 +8,7 @@ Where Anvil's own code lives, and what it inherits from Paradev.
 |---|---|
 | Run specs, recipes, limits, experiment and team rules | `packages/anvil-core` |
 | `anvil audit`: rerun the kept results of an agent loop | `packages/anvil-referee` |
+| `anvil protect`: protected test sets | `packages/anvil-referee/src/protected`, `anvil-runs/protected-data.ts` |
 | Queue, processes, metrics, checkpoints, evals, Hugging Face | `packages/host-service/src/runtime/anvil-runs` |
 | SSH machines, rented GPUs and costs | `packages/host-service/src/runtime/anvil-places` |
 | Agent teams | `packages/host-service/src/runtime/anvil-teams` |
