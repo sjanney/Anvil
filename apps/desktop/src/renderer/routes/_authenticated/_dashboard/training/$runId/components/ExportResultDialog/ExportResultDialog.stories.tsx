@@ -1,5 +1,5 @@
 import type { Meta, StoryObj } from "@storybook/react-vite";
-import { expect, fn, userEvent, within } from "storybook/test";
+import { expect, fn, userEvent, waitFor, within } from "storybook/test";
 import { ExportResultDialog } from "./ExportResultDialog";
 
 const meta = {
@@ -32,9 +32,9 @@ type Story = StoryObj<typeof meta>;
 export const ShowsEveryFile: Story = {
 	play: async ({ args }) => {
 		const dialog = within(document.body);
-		await expect(
-			await dialog.findByText("4 files in the folder"),
-		).toBeVisible();
+		await waitFor(() =>
+			expect(dialog.getByText("4 files in the folder")).toBeVisible(),
+		);
 		await expect(
 			dialog.getByText("configs/secrets.yaml").closest("li"),
 		).toHaveTextContent("Can hold a key");
