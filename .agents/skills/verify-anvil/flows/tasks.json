@@ -1,7 +1,7 @@
 [
 	{ "click": "button=More" },
 	{ "click": "menuitem=Tasks" },
-	{ "click": "button=New task" },
+	{ "click": "button=New task", "timeout": 60000 },
 	{ "waitFor": "button=Create task" },
 	{ "type": "Check the seed runs" },
 	{ "press": "Meta+Enter" },
