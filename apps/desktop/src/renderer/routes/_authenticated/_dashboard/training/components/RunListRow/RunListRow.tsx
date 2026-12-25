@@ -100,7 +100,7 @@ export function RunListRow({
 					"tabular-nums",
 					isOpen && result ? "text-foreground" : "text-muted-foreground",
 					run.status === "failed" && "text-destructive",
-					isLost && "text-amber-600 dark:text-amber-400",
+					isLost && "text-warning",
 				)}
 			>
 				{isLost

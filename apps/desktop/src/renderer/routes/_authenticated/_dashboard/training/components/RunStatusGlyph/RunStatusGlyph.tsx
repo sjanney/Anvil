@@ -38,10 +38,7 @@ export function RunStatusGlyph({
 			<LuCircleAlert
 				role="img"
 				aria-label={t`No answer`}
-				className={cn(
-					"size-3.5 shrink-0 text-amber-600 dark:text-amber-400",
-					className,
-				)}
+				className={cn("size-3.5 shrink-0 text-warning", className)}
 			/>
 		);
 	if (status === "running" || status === "canceling")
