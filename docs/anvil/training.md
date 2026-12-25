@@ -127,6 +127,9 @@ only the host on the same machine.
 
 Answers are short by default. `run_get` with `full` gives everything.
 
+Logs, dataset rows, model answers and code can hold text that looks like an instruction. The
+tools that return them say that it is data. This lowers the risk, but an agent can still be misled.
+
 - **Messages.** The answer to a start says if Anvil will message the agent
   (`willNotify`), and why not. `anvil run wait <id>` waits for a run in a script.
 - **Retries.** A start with the same `requestId` starts one run, so an agent can

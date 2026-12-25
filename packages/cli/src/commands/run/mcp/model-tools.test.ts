@@ -98,6 +98,7 @@ test("the wrong answers of an evaluation can be read alone", async () => {
 	const call = await connect({ answers: { query: async () => answers } });
 	const result = await call("run_answers", { id, wrongOnly: true, limit: 1 });
 	expect(result.structuredContent).toEqual({
+		notice: expect.any(String),
 		answers: [{ correct: false }],
 		total: 2,
 	});
