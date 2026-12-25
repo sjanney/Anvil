@@ -44,10 +44,10 @@ const CODE_PATHS = [
 ];
 
 // An untracked file of another type is usually something that a script wrote.
-const SOURCE_FILE =
+export const SOURCE_FILE =
 	/\.(py|pyi|pyx|ipynb|sh|bash|r|jl|lua|c|cc|cpp|h|hpp|cu|cuda|rs|go|js|ts|toml|ya?ml|cfg|ini|gin|jinja2?)$|(^|\/)(Makefile|Dockerfile|requirements[^/]*\.txt)$/i;
 
-async function git(
+export async function git(
 	cwd: string,
 	args: string[],
 	env?: Record<string, string>,

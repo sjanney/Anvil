@@ -1,5 +1,12 @@
 import type { Meta, StoryObj } from "@storybook/react-vite";
-import { expect, within } from "storybook/test";
+import {
+	expect,
+	fireEvent,
+	spyOn,
+	userEvent,
+	waitFor,
+	within,
+} from "storybook/test";
 import { RunProgressChart } from "./RunProgressChart";
 
 const baseline = {
@@ -41,6 +48,118 @@ export const Compare: Story = {
 				],
 			},
 		],
+	},
+};
+
+export const SmoothOnALogScale: Story = {
+	args: {
+		series: [
+			{
+				name: "Noisy",
+				samples: Array.from({ length: 200 }, (_, at) => ({
+					step: at + 1,
+					values: {
+						loss: 4 * Math.exp(-at / 40) + 0.05 + 0.04 * Math.sin(at * 2.4),
+					},
+				})),
+			},
+		],
+	},
+	play: async ({ canvas, canvasElement }) => {
+		const curves = () =>
+			canvasElement.querySelectorAll(".recharts-line-curve").length;
+		await canvas.findByRole("button", { name: "Smooth" });
+		await expect(curves()).toBe(1);
+		await userEvent.click(canvas.getByRole("button", { name: "Smooth" }));
+		await expect(curves()).toBe(2);
+		await userEvent.click(canvas.getByRole("button", { name: "Log scale" }));
+		await expect(
+			canvas.getByRole("button", { name: "Log scale" }),
+		).toHaveAttribute("aria-pressed", "true");
+	},
+};
+
+export const NoLogScaleForZero: Story = {
+	args: {
+		series: [
+			{
+				name: "Accuracy",
+				samples: [0, 0.4, 0.7].map((accuracy, step) => ({
+					step,
+					values: { accuracy },
+				})),
+			},
+		],
+	},
+	play: async ({ canvas }) => {
+		await canvas.findByRole("heading", { name: "Progress" });
+		await expect(
+			canvas.queryByRole("button", { name: "Log scale" }),
+		).not.toBeInTheDocument();
+	},
+};
+
+export const SavesAPicture: Story = {
+	args: { series: [{ ...baseline, name: "Baseline <1>" }] },
+	play: async ({ canvas, canvasElement }) => {
+		await waitFor(() =>
+			expect(
+				canvasElement.querySelector("path.recharts-line-curve"),
+			).toBeInTheDocument(),
+		);
+		const createUrl = spyOn(URL, "createObjectURL");
+		const click = spyOn(HTMLAnchorElement.prototype, "click");
+		click.mockImplementation(() => {});
+		await userEvent.click(
+			canvas.getByRole("button", { name: "Save chart as picture" }),
+		);
+		await waitFor(() => expect(click).toHaveBeenCalledOnce(), {
+			timeout: 4000,
+		});
+		const blob = createUrl.mock.calls[0]?.[0] as Blob;
+		click.mockRestore();
+		createUrl.mockRestore();
+		await expect(blob.type).toBe("image/png");
+		const { width, height } = await createImageBitmap(blob);
+		await expect(width).toBeGreaterThan(height);
+	},
+};
+
+export const ZoomsIntoADraggedRange: Story = {
+	args: SmoothOnALogScale.args,
+	play: async ({ canvas, canvasElement }) => {
+		const chart = await waitFor(() => {
+			const found = canvasElement.querySelector(".recharts-wrapper");
+			if (!found) throw new Error("No chart yet.");
+			return found;
+		});
+		const ticks = () =>
+			[
+				...canvasElement.querySelectorAll(
+					".recharts-xAxis .recharts-cartesian-axis-tick-value",
+				),
+			].map((tick) => Number(tick.textContent));
+		await waitFor(() => expect(ticks().at(-1)).toBe(200));
+		const { left, top, width, height } = chart.getBoundingClientRect();
+		const at = (share: number) => ({
+			clientX: left + width * share,
+			clientY: top + height / 2,
+		});
+		fireEvent.mouseDown(chart, at(0.4));
+		fireEvent.mouseMove(chart, at(0.6));
+		await waitFor(() =>
+			expect(
+				canvasElement.querySelector(".recharts-reference-area"),
+			).toBeInTheDocument(),
+		);
+		// The mouse is released outside the chart.
+		fireEvent.mouseUp(window);
+		const reset = await canvas.findByRole("button", { name: "Reset zoom" });
+		await expect(ticks()[0]).toBeGreaterThan(50);
+		await expect(ticks().at(-1)).toBeLessThan(150);
+		await userEvent.click(reset);
+		await expect(ticks().at(-1)).toBe(200);
+		await expect(reset).not.toBeInTheDocument();
 	},
 };
 

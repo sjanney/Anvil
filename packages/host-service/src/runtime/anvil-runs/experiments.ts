@@ -61,6 +61,47 @@ export function assertExperimentAccepts(
 		);
 }
 
+/** One run can have a bug in its script. After two, the name is wrong. */
+const RUNS_WITHOUT_METRIC = 2;
+
+/** Stops an experiment from using its whole budget on a metric that no run writes. */
+export async function assertMetricIsWritten(
+	db: HostDb,
+	outputRoot: string,
+	id: string,
+) {
+	const { metric } = find(db, id);
+	const finished = db
+		.select({
+			id: anvilTrainingRuns.id,
+			configuration: anvilTrainingRuns.configuration,
+		})
+		.from(anvilTrainingRuns)
+		.where(
+			and(
+				eq(anvilTrainingRuns.experimentId, id),
+				eq(anvilTrainingRuns.status, "succeeded"),
+			),
+		)
+		.all()
+		.filter(({ configuration }) => configuration?.recipe !== "evaluation");
+	if (finished.length < RUNS_WITHOUT_METRIC) return;
+	const names = new Set<string>();
+	for (const run of finished) {
+		const metrics = await readRunMetrics(join(outputRoot, run.id));
+		if (metrics && metric in metrics) return;
+		for (const name of Object.keys(metrics ?? {})) names.add(name);
+	}
+	throw new TrainingError(
+		"PRECONDITION_FAILED",
+		`${finished.length} runs of this experiment finished, and none wrote the metric ${JSON.stringify(metric)}. ${
+			names.size > 0
+				? `They wrote: ${[...names].sort().slice(0, 20).join(", ")}.`
+				: "They wrote no metrics."
+		} Finish this experiment, and start one with a metric that the runs write.`,
+	);
+}
+
 export class AnvilExperiments {
 	constructor(
 		private readonly db: HostDb,

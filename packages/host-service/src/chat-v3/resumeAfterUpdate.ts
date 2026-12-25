@@ -130,6 +130,8 @@ const closedChatSchema = sessionSchema
 		sessionId: z.string().min(1),
 		interrupted: z.boolean().default(true),
 		prompts: z.array(z.array(userContentSchema).min(1)).default([]),
+		/** ANVIL: when the chat was last known to be live. */
+		cutAt: z.number().optional(),
 	})
 	.transform(withoutWaitingContinues);
 

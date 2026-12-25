@@ -8,10 +8,13 @@ import { clearDrafts, patchDraft } from "../../../../hooks/useDraftState";
 import { useTestModels } from "../../../../hooks/useTestModels";
 import { useTrainingRuns } from "../../../../hooks/useTrainingRuns";
 import { NewRunDialog } from "../../../NewRunDialog";
+import { DataCheck } from "../../../NewRunDialog/components/DataCheck";
+import { FilesToSave } from "../../../NewRunDialog/components/FilesToSave";
 import {
 	FINE_TUNE_DEFAULTS,
 	type FineTuneDraft,
 } from "../../../NewRunDialog/components/FineTuneFields";
+import { TrainingSetup } from "../../../TrainingSetup";
 
 const DRAFT = "newRun";
 
@@ -63,12 +66,15 @@ function OpenNewRun({
 			onOpenChange={onOpenChange}
 			projects={projects}
 			defaultProjectId={defaultProjectId}
+			filesToSave={(projectId) => <FilesToSave projectId={projectId} />}
 			draftKey={DRAFT}
 			downloadedModels={tested
 				.filter(({ kind }) => kind === "model")
 				.map(({ name }) => name)}
 			compute={compute}
 			places={places}
+			setup={<TrainingSetup />}
+			dataCheck={(input) => <DataCheck {...input} />}
 			guidedAvailable={!computeUnavailable}
 			isLaunching={launch.isPending}
 			launchError={launch.error ? errorMessage(launch.error) : null}

@@ -3,6 +3,7 @@ import path from "node:path";
 import { developmentDesktop, launchDesktop } from "./desktop";
 import { withLocalBackend } from "./local-backend";
 import { scanRoutes } from "./route-table";
+import { startupProblem } from "./startup-problem";
 
 const port = Number(process.env.ANVIL_LOCAL_PORT ?? 4791);
 if (!Number.isInteger(port) || port < 1 || port > 65535) {
@@ -14,7 +15,7 @@ const dataDir = path.resolve(
 		path.join(homedir(), ".anvil", "local"),
 );
 const desktop = process.argv.includes("--desktop")
-	? developmentDesktop(dataDir)
+	? await developmentDesktop(dataDir)
 	: null;
 const allowedOrigins = (process.env.ANVIL_LOCAL_ALLOWED_ORIGINS ?? "")
 	.split(",")
@@ -47,4 +48,9 @@ await withLocalBackend(
 			process.once("SIGTERM", () => resolve());
 		});
 	},
-);
+).catch((error: unknown) => {
+	const problem = startupProblem(error, { port, dataDir });
+	if (!problem) throw error;
+	console.error(`[anvil-local] ${problem}`);
+	process.exit(1);
+});

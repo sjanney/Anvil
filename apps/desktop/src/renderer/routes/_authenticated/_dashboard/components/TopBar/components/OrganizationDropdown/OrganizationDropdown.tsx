@@ -24,6 +24,7 @@ import {
 } from "react-icons/hi2";
 import { useCurrentPlan } from "renderer/hooks/useCurrentPlan";
 import { useHotkeyDisplay } from "renderer/hotkeys";
+import { ORGANIZATIONS_AVAILABLE } from "renderer/lib/anvil-hosted-only";
 import { authClient } from "renderer/lib/auth-client";
 import { cloudTrpc } from "renderer/lib/cloud-trpc";
 import { electronTrpc } from "renderer/lib/electron-trpc";
@@ -65,6 +66,9 @@ export function OrganizationDropdown({
 	const activeOrganization = organizations?.find(
 		(o) => o.id === activeOrganizationId,
 	);
+
+	// ANVIL: a list with one organization in it has nothing to switch to.
+	const canSwitch = ORGANIZATIONS_AVAILABLE || (organizations?.length ?? 0) > 1;
 
 	const userEmail = session?.user?.email;
 
@@ -126,15 +130,17 @@ export function OrganizationDropdown({
 				)}
 
 				{/* Organization */}
-				<DropdownMenuItem
-					onSelect={() => navigate({ to: "/settings/organization" })}
-				>
-					<FiUsers className="h-4 w-4" />
-					<span>
-						<Trans>Manage members</Trans>
-					</span>
-				</DropdownMenuItem>
-				{organizations && organizations.length > 0 && (
+				{ORGANIZATIONS_AVAILABLE && (
+					<DropdownMenuItem
+						onSelect={() => navigate({ to: "/settings/organization" })}
+					>
+						<FiUsers className="h-4 w-4" />
+						<span>
+							<Trans>Manage members</Trans>
+						</span>
+					</DropdownMenuItem>
+				)}
+				{canSwitch && organizations && organizations.length > 0 && (
 					<DropdownMenuSub>
 						<DropdownMenuSubTrigger className="gap-2">
 							<HiOutlineArrowsRightLeft className="h-4 w-4" />
@@ -168,15 +174,17 @@ export function OrganizationDropdown({
 									)}
 								</DropdownMenuItem>
 							))}
-							<DropdownMenuSeparator />
-							<DropdownMenuItem
-								onSelect={() => navigate({ to: "/create-organization" })}
-							>
-								<HiOutlinePlus className="h-4 w-4" />
-								<span>
-									<Trans>Create organization</Trans>
-								</span>
-							</DropdownMenuItem>
+							{ORGANIZATIONS_AVAILABLE && <DropdownMenuSeparator />}
+							{ORGANIZATIONS_AVAILABLE && (
+								<DropdownMenuItem
+									onSelect={() => navigate({ to: "/create-organization" })}
+								>
+									<HiOutlinePlus className="h-4 w-4" />
+									<span>
+										<Trans>Create organization</Trans>
+									</span>
+								</DropdownMenuItem>
+							)}
 						</DropdownMenuSubContent>
 					</DropdownMenuSub>
 				)}

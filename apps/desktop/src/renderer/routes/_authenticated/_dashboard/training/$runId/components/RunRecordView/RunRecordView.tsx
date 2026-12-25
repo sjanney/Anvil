@@ -18,6 +18,7 @@ import { PANE_TAB } from "../../../constants";
 import { useRunStatusLabel } from "../../../hooks/useRunStatusLabel";
 import type { RunRecord } from "../../../types";
 import { lossCurves } from "../../../utils/lossCurves";
+import { runFailure } from "../../../utils/runFailure";
 import { headlineMetric } from "../../../utils/runMetrics";
 import type { Relaunch } from "../../hooks/useRelaunchRun";
 import { LostContactNote } from "./components/LostContactNote";
@@ -25,6 +26,7 @@ import { MissingMetrics } from "./components/MissingMetrics";
 import { RunCheckpoints } from "./components/RunCheckpoints";
 import { RunDataRows } from "./components/RunDataRows";
 import { RunFitNote } from "./components/RunFitNote";
+import { RunHints } from "./components/RunHints";
 import { RunMenu } from "./components/RunMenu";
 import { type RunNoteKey, RunNotes } from "./components/RunNotes";
 import { RunOutput } from "./components/RunOutput";
@@ -61,6 +63,10 @@ export interface RunRecordViewProps {
 	onSaveNote: (key: RunNoteKey, text: string) => Promise<unknown>;
 	/** Without a name, opens the folder of the run. */
 	onOpenFolder: (checkpoint?: string) => void;
+	/** Makes a branch with the code of the run. */
+	onCreateBranch?: () => void;
+	/** Makes a folder that shows how the run was made. */
+	onExport?: () => void;
 	onDelete: (checkpoint?: string) => void;
 	onKeep?: (checkpoint: string, keep: boolean) => void;
 	/** What changed since an earlier run. Without it, there is no Code tab. */
@@ -92,6 +98,8 @@ export function RunRecordView({
 	onAskAgent,
 	onSaveNote,
 	onOpenFolder,
+	onCreateBranch,
+	onExport,
 	onDelete,
 	onKeep,
 	code,
@@ -208,6 +216,14 @@ export function RunRecordView({
 						<RunMenu
 							canDelete={!isActive}
 							onOpenFolder={() => onOpenFolder()}
+							onCreateBranch={
+								run.provenance?.snapshot ? onCreateBranch : undefined
+							}
+							onExport={
+								isActive || run.configuration?.recipe === "evaluation"
+									? undefined
+									: onExport
+							}
 							onDelete={() => onDelete()}
 						/>
 						{agentToggle}
@@ -295,6 +311,7 @@ export function RunRecordView({
 							</div>
 						)}
 						{showsOutputFirst && output}
+						<RunHints run={run} />
 						{metrics && Object.keys(metrics).length > 0 && (
 							<RunResults metrics={metrics} previousBests={previousBests} />
 						)}
@@ -352,6 +369,12 @@ export function RunRecordView({
 				>
 					<RunOutput
 						fill
+						fileName={`${run.spec.name}.log`}
+						errorLine={
+							run.status === "failed"
+								? runFailure(run.logTail, run.exitCode).line
+								: null
+						}
 						logTail={run.logTail}
 						logTruncated={run.logTruncated}
 					/>

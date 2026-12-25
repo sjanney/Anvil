@@ -1,4 +1,4 @@
-import { number } from "@superset/cli-framework";
+import { boolean, number } from "@superset/cli-framework";
 import { command } from "../../../lib/command";
 import { localRunClient, runOptions, runOverSsh, toFlags } from "../local";
 
@@ -13,12 +13,20 @@ export default command({
 			.int()
 			.min(1)
 			.desc("Stop a run after this time without progress"),
+		keepAwake: boolean().desc(
+			"Keep a Mac awake during runs. Turn it off with --no-keep-awake",
+		),
 	},
 	skipMiddleware: true,
 	sandbox: false,
 	run: async ({ options }) => {
-		const { maxRunMinutes, maxQueuedRuns, minFreeDiskGib, stallMinutes } =
-			options;
+		const {
+			maxRunMinutes,
+			maxQueuedRuns,
+			minFreeDiskGib,
+			stallMinutes,
+			keepAwake,
+		} = options;
 		if (options.ssh)
 			return runOverSsh(
 				options.ssh,
@@ -30,6 +38,9 @@ export default command({
 						"min-free-disk-gib": minFreeDiskGib,
 						"stall-minutes": stallMinutes,
 					}),
+					...(keepAwake === undefined
+						? []
+						: [keepAwake ? "--keep-awake" : "--no-keep-awake"]),
 				],
 				options.dataDir,
 			);
@@ -38,6 +49,7 @@ export default command({
 			maxQueuedRuns,
 			minFreeDiskGiB: minFreeDiskGib,
 			stallMinutes,
+			keepAwake,
 		};
 		const { anvilRuns } = localRunClient(options.dataDir);
 		const changed = Object.values(changes).some((value) => value !== undefined);

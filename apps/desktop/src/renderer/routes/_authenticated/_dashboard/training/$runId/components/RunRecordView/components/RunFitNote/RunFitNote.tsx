@@ -1,6 +1,7 @@
 import type { RunMetricSample } from "@anvil/core";
 import { Trans } from "@lingui/react/macro";
 import { useFormat } from "@superset/i18n/use-format";
+import { TermHint } from "../../../../../components/TermHint";
 import { fitSignal } from "../../../../../utils/lossCurves";
 import { metricFormat } from "../../../../../utils/runMetrics";
 
@@ -25,7 +26,10 @@ export function RunFitNote({ samples }: { samples: RunMetricSample[] }) {
 					)}
 					), while training loss kept falling. That is a sign of overfitting.
 				</Trans>
-			)}
+			)}{" "}
+			<TermHint
+				term={signal.kind === "healthy" ? "validationLoss" : "overfitting"}
+			/>
 		</p>
 	);
 }

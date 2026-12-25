@@ -6,6 +6,7 @@ import { Label } from "@superset/ui/label";
 import { useState } from "react";
 import { AnvilDisclosure } from "../../../../../components/AnvilDisclosure";
 import { FieldIssue, type Issue } from "../../../FieldIssue";
+import { type Term, TermHint } from "../../../TermHint";
 import { HubDialog } from "../HubDialog";
 
 export type FineTuneDraft = Pick<
@@ -35,30 +36,40 @@ export function FineTuneFields({
 }) {
 	const { t } = useLingui();
 	const [catalog, setCatalog] = useState<"models" | "datasets" | null>(null);
-	const numbers = [
+	const numbers: {
+		key: "steps" | "examples" | "rank" | "learningRate";
+		label: string;
+		term?: Term;
+		min: number;
+		max: number;
+		step: number | "any";
+	}[] = [
 		{
-			key: "steps" as const,
+			key: "steps",
+			term: "steps",
 			label: t`Training steps`,
 			min: 1,
 			max: 100_000,
 			step: 1,
 		},
 		{
-			key: "examples" as const,
+			key: "examples",
 			label: t`Most examples to use`,
 			min: 4,
 			max: 1_000_000,
 			step: 1,
 		},
 		{
-			key: "rank" as const,
+			key: "rank",
+			term: "rank",
 			label: t`Adapter size (rank)`,
 			min: 1,
 			max: 256,
 			step: 1,
 		},
 		{
-			key: "learningRate" as const,
+			key: "learningRate",
+			term: "learningRate",
 			label: t`Learning rate`,
 			min: 0,
 			max: 1,
@@ -150,9 +161,12 @@ export function FineTuneFields({
 				className="text-sm sm:col-span-2"
 			>
 				<div className="grid gap-4 pt-3 sm:grid-cols-2">
-					{numbers.map(({ key, label, min, max, step }) => (
+					{numbers.map(({ key, label, term, min, max, step }) => (
 						<div key={key} className="space-y-2">
-							<Label htmlFor={`fine-tune-${key}`}>{label}</Label>
+							<div className="flex items-center gap-1.5">
+								<Label htmlFor={`fine-tune-${key}`}>{label}</Label>
+								{term && <TermHint term={term} />}
+							</div>
 							<Input
 								id={`fine-tune-${key}`}
 								type="number"

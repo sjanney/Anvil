@@ -1,1 +1,1 @@
-export { ModelVerdict } from "./ModelVerdict";
+export { type DownloadProgress, ModelVerdict } from "./ModelVerdict";

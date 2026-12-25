@@ -1,14 +1,16 @@
-import { Trans, useLingui } from "@lingui/react/macro";
+import { Plural, Trans, useLingui } from "@lingui/react/macro";
 import { useFormat } from "@superset/i18n/use-format";
 import { Button } from "@superset/ui/button";
+import { Checkbox } from "@superset/ui/checkbox";
 import { cn } from "@superset/ui/utils";
 import { Link } from "@tanstack/react-router";
-import type { ReactNode } from "react";
+import { type ReactNode, useState } from "react";
 import { LuTrash2 } from "react-icons/lu";
 import { useFormatBytes } from "../../../../../../hooks/useFormatBytes";
 import { RUN_COLORS, TABLE_CELL, TABLE_HEAD } from "../../../../../constants";
 import { ComputePane } from "../../../ComputePane";
 import { ComputeVerdict } from "../../../ComputeVerdict";
+import type { StoredItem } from "../../utils/deleteItems";
 
 export interface StorageViewProps {
 	storage: {
@@ -25,6 +27,10 @@ export interface StorageViewProps {
 	back?: ReactNode;
 	onDeleteRun: (id: string, name: string) => void;
 	onDeleteModel: (id: string) => void;
+	onDeleteItems: (items: StoredItem[], bytes: number) => void;
+	/** The space of the checkpoints that are neither the best nor the last of a run. */
+	oldCheckpointBytes: number;
+	onRemoveOldCheckpoints: () => void;
 }
 
 /** What uses the disk, the largest first, each with a way to delete it. */
@@ -37,6 +43,9 @@ export function StorageView({
 	back,
 	onDeleteRun,
 	onDeleteModel,
+	onDeleteItems,
+	oldCheckpointBytes,
+	onRemoveOldCheckpoints,
 }: StorageViewProps) {
 	const { t } = useLingui();
 	const { formatNumber } = useFormat();
@@ -69,6 +78,19 @@ export function StorageView({
 			].sort((a, b) => b.bytes - a.bytes)
 		: [];
 	const used = formatBytes(usedBytes);
+	const [picked, setPicked] = useState<ReadonlySet<string>>(new Set());
+	const keyOf = ({ kind, id }: StoredItem) => `${kind}-${id}`;
+	// Items can disappear or start to train while they are picked.
+	const selected = rows.filter(
+		(row) => picked.has(keyOf(row)) && !activeRunIds.has(row.id),
+	);
+	const selectedBytes = selected.reduce((sum, { bytes }) => sum + bytes, 0);
+	const pick = (key: string, isPicked: boolean) => {
+		const next = new Set(picked);
+		if (isPicked) next.add(key);
+		else next.delete(key);
+		setPicked(next);
+	};
 
 	return (
 		<ComputePane back={back} title={<Trans>Storage</Trans>}>
@@ -131,10 +153,66 @@ export function StorageView({
 				</>
 			)}
 			{status}
+			{oldCheckpointBytes > 0 && (
+				<div className="flex items-center gap-2 text-[13px]">
+					<p className="min-w-0 flex-1 text-muted-foreground">
+						<Trans>
+							Old checkpoints use {formatBytes(oldCheckpointBytes)}. You can
+							keep only the best and the last one of each run.
+						</Trans>
+					</p>
+					<Button
+						size="xs"
+						variant="outline"
+						disabled={isDeleting}
+						onClick={onRemoveOldCheckpoints}
+					>
+						<Trans>Remove old checkpoints</Trans>
+					</Button>
+				</div>
+			)}
+			{selected.length > 0 && (
+				<div className="flex items-center gap-2 text-[13px]">
+					<output className="min-w-0 flex-1 tabular-nums">
+						<Plural
+							value={selected.length}
+							one="# selected"
+							other="# selected"
+						/>
+						{" · "}
+						{formatBytes(selectedBytes)}
+					</output>
+					<Button
+						size="xs"
+						variant="ghost"
+						onClick={() => setPicked(new Set())}
+					>
+						<Trans>Clear</Trans>
+					</Button>
+					<Button
+						size="xs"
+						variant="destructive"
+						disabled={isDeleting}
+						onClick={() =>
+							onDeleteItems(
+								selected.map(({ kind, id }) => ({ kind, id })),
+								selectedBytes,
+							)
+						}
+					>
+						<Trans>Delete</Trans>
+					</Button>
+				</div>
+			)}
 			{rows.length > 0 && (
 				<table className="w-full table-fixed text-[13px]">
 					<thead>
 						<tr>
+							<th scope="col" className={cn(TABLE_HEAD, "w-7")}>
+								<span className="sr-only">
+									<Trans>Select</Trans>
+								</span>
+							</th>
 							<th scope="col" className={cn(TABLE_HEAD, "text-left")}>
 								<Trans>Name</Trans>
 							</th>
@@ -156,7 +234,18 @@ export function StorageView({
 					</thead>
 					<tbody>
 						{rows.map((row) => (
-							<tr key={`${row.kind}-${row.id}`}>
+							<tr key={keyOf(row)}>
+								<td className={cn(TABLE_CELL, "text-left")}>
+									<Checkbox
+										aria-label={t`Select ${row.name}`}
+										className="block"
+										checked={picked.has(keyOf(row))}
+										disabled={isDeleting || activeRunIds.has(row.id)}
+										onCheckedChange={(checked) =>
+											pick(keyOf(row), checked === true)
+										}
+									/>
+								</td>
 								<th
 									scope="row"
 									className={cn(TABLE_CELL, "truncate text-left font-normal")}

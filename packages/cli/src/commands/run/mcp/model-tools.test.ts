@@ -70,6 +70,36 @@ test("an error tells the agent what to do next", async () => {
 	expect(JSON.stringify(result.content)).toContain("One (One)");
 });
 
+test("two evaluations can be compared example by example", async () => {
+	const other = "00000000-0000-4000-8000-000000000002";
+	const row = { prompt: "2 + 2", expected: "4" };
+	const call = await connect({
+		answers: {
+			query: async (input: { id: string }) =>
+				input.id === id
+					? [{ ...row, answer: "5", correct: false }]
+					: input.id === other
+						? [{ ...row, answer: "4", correct: true }]
+						: [],
+		},
+	});
+	const result = await call("answers_compare", { first: id, second: other });
+	expect(result.structuredContent).toEqual({
+		bothRight: 0,
+		bothWrong: 0,
+		unmatched: 0,
+		onlyFirstRight: 0,
+		onlySecondRight: 1,
+		onlyFirst: [],
+		onlySecond: [{ ...row, first: "5", second: "4" }],
+	});
+	const none = await call("answers_compare", {
+		first: id,
+		second: "00000000-0000-4000-8000-000000000003",
+	});
+	expect(none.isError).toBe(true);
+});
+
 test("a paid fine-tune is only possible as a proposal", async () => {
 	const launched: unknown[] = [];
 	const proposed: unknown[] = [];
@@ -98,7 +128,35 @@ test("the wrong answers of an evaluation can be read alone", async () => {
 	const call = await connect({ answers: { query: async () => answers } });
 	const result = await call("run_answers", { id, wrongOnly: true, limit: 1 });
 	expect(result.structuredContent).toEqual({
+		notice: expect.any(String),
 		answers: [{ correct: false }],
 		total: 2,
 	});
+});
+
+test("the setup starts only when the agent asks for it", async () => {
+	let starts = 0;
+	const call = await connect({
+		startTrainingSetup: { mutate: async () => starts++ },
+		trainingSetup: { query: async () => ({ state: "running" }) },
+	});
+	await call("training_setup", {});
+	expect(starts).toBe(0);
+	const result = await call("training_setup", { action: "start" });
+	expect(starts).toBe(1);
+	expect(result.structuredContent).toEqual({ setup: { state: "running" } });
+});
+
+test("a dataset check reads the file of the named project", async () => {
+	const calls: unknown[] = [];
+	const call = await connect({
+		datasetCheck: {
+			query: async (input: unknown) => {
+				calls.push(input);
+				return { state: "no-packages" };
+			},
+		},
+	});
+	await call("dataset_check", { dataset: "rows.jsonl", project: "Demo" });
+	expect(calls).toMatchObject([{ projectId: "Demo", dataset: "rows.jsonl" }]);
 });

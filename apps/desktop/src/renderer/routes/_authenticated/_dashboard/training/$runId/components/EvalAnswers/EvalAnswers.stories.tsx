@@ -62,3 +62,17 @@ export const OnlyWrong: Story = {
 		await expect(canvas.queryByText("team: login")).not.toBeInTheDocument();
 	},
 };
+
+/** The mark for a correct answer takes the success color of the theme. */
+export const FollowsTheTheme: Story = {
+	play: async ({ canvas }) => {
+		const mark = canvas.getByRole("img", { name: "✓" });
+		const before = getComputedStyle(mark).color;
+		document.documentElement.style.setProperty("--success", "#58a6ff");
+		try {
+			await expect(getComputedStyle(mark).color).not.toBe(before);
+		} finally {
+			document.documentElement.style.removeProperty("--success");
+		}
+	},
+};
