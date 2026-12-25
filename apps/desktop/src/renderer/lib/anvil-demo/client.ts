@@ -354,6 +354,9 @@ function respond(path: string, input: Record<string, unknown>) {
 				leftOut: [],
 				hasCode: false,
 			};
+		case "anvilRuns.experiments.report":
+		case "anvilRuns.experiments.saveReport":
+			return { markdown: "", path: null };
 		case "anvilRuns.createBranch":
 			return { branch: "anvil/demo", commit: "", leftOut: [] };
 		case "anvilRuns.remove":

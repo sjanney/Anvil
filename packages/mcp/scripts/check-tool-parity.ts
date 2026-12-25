@@ -108,6 +108,7 @@ const CLI_ONLY = new Set([
 	"run experiment finish",
 	"run experiment get",
 	"run experiment list",
+	"run experiment report",
 	"run experiment start",
 	"run experiment stop",
 	"run fine-tune",

@@ -22,6 +22,7 @@ const meta = {
 		onBack: fn(),
 		onStop: fn(),
 		onAskAgent: fn(),
+		onSaveReport: fn(),
 		onRepeatSeeds: fn(),
 		onOpenRun: fn(),
 		onCompare: fn(),

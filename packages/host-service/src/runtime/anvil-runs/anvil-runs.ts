@@ -7,7 +7,7 @@ import {
 	statSync,
 	writeFileSync,
 } from "node:fs";
-import { rm } from "node:fs/promises";
+import { mkdir, rm, writeFile } from "node:fs/promises";
 import { dirname, join, resolve, sep } from "node:path";
 import {
 	DEFAULT_TRAINING_LIMITS,
@@ -120,6 +120,7 @@ import {
 import { createRunBranch } from "./run-branch";
 import type { RemoteRunProcess, RunProcess } from "./run-process";
 import { listSavedFiles, previewSavedFiles } from "./saved-files";
+import { shareableText } from "./share-safe";
 import { folderBytes } from "./storage";
 import { readTinyTextCheckpoint } from "./tiny-text-checkpoint";
 import { TrainingError } from "./training-error";
@@ -950,6 +951,31 @@ export class AnvilRuns {
 					: "Git could not make the branch. The saved code may not be in this repository.",
 			);
 		});
+	}
+
+	/**
+	 * The report of an experiment, without paths of this machine. With `write`,
+	 * also saved as report.md in Anvil's folder for the experiment.
+	 */
+	async experimentReport(
+		id: string,
+		{ stalledAt = null, write }: { stalledAt?: number | null; write: boolean },
+	) {
+		const { projectId, workspaceId } = await this.experiments.get(id);
+		const paths = [
+			workspaceId && this.workspacePath(projectId, workspaceId),
+			this.projectPath(projectId),
+		].filter((path): path is string => !!path);
+		const markdown = shareableText(
+			await this.experiments.report(id, { stalledAt }),
+			paths,
+		);
+		const path = join(this.outputRoot, "experiments", id, "report.md");
+		if (write) {
+			await mkdir(dirname(path), { recursive: true });
+			await writeFile(path, markdown);
+		}
+		return { markdown, path: write ? path : null };
 	}
 
 	/** The files of a folder that shows how a run was made. Without `write`, only their names. */

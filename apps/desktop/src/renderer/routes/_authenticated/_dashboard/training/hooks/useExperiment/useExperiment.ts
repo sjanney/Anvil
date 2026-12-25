@@ -30,9 +30,15 @@ export function useExperiment(id: string) {
 			cache.invalidateQueries({ queryKey: ["anvil-training", activeHostUrl] }),
 		onError: (error) => toast.error(errorMessage(error)),
 	});
+	const saveReport = useMutation({
+		mutationFn: async () =>
+			client?.anvilRuns.experiments.saveReport.mutate({ id }),
+		onError: (error) => toast.error(errorMessage(error)),
+	});
 	return {
 		experiment,
 		stop,
+		saveReport,
 		isMissing:
 			experiment.data === null ||
 			isNotFound(experiment.error ?? load.loadError),

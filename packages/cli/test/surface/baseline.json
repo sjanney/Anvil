@@ -3864,6 +3864,30 @@
 			],
 			"args": []
 		},
+		"run experiment report": {
+			"runnable": true,
+			"sandbox": false,
+			"options": [
+				{
+					"name": "data-dir",
+					"aliases": [],
+					"type": "string",
+					"required": false
+				},
+				{
+					"name": "out",
+					"aliases": [],
+					"type": "string",
+					"required": false
+				}
+			],
+			"args": [
+				{
+					"name": "id",
+					"required": true
+				}
+			]
+		},
 		"run experiment start": {
 			"runnable": true,
 			"sandbox": false,

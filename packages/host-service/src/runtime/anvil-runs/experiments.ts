@@ -8,6 +8,7 @@ import {
 import { and, asc, desc, eq, inArray } from "drizzle-orm";
 import { anvilExperiments, anvilTrainingRuns, type HostDb } from "../../db";
 import { readRunMetrics } from "./artifacts";
+import { experimentReport } from "./experiment-report";
 import { TrainingError } from "./training-error";
 
 export type Experiment = typeof anvilExperiments.$inferSelect;
@@ -211,6 +212,32 @@ export class AnvilExperiments {
 				parentRunId: row.parentRunId,
 			})),
 		};
+	}
+
+	/** One page about the experiment, in Markdown. Each number links to its run. */
+	async report(id: string, { stalledAt }: { stalledAt: number | null }) {
+		const experiment = await this.get(id);
+		const rows = new Map(
+			this.db
+				.select({
+					id: anvilTrainingRuns.id,
+					activeMs: anvilTrainingRuns.activeMs,
+					usdPerHour: anvilTrainingRuns.usdPerHour,
+				})
+				.from(anvilTrainingRuns)
+				.where(eq(anvilTrainingRuns.experimentId, id))
+				.all()
+				.map((row) => [row.id, row]),
+		);
+		return experimentReport({
+			...experiment,
+			stalledAt,
+			runs: experiment.runs.map((run) => ({
+				...run,
+				activeMs: rows.get(run.id)?.activeMs ?? 0,
+				usdPerHour: rows.get(run.id)?.usdPerHour ?? null,
+			})),
+		});
 	}
 
 	/** Sets the setup that others must beat. Any of its runs identifies it. */

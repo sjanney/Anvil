@@ -422,6 +422,18 @@ many is partly luck. So setups that are really the same get a wrong "better" in
 at most 5% of experiments. Use three seeds for each setup: two can prove only a
 very large gain. An unproven result says why, and about how many seeds it needs.
 
+### The report
+
+The report of an experiment is one page to read in the morning: the result and
+its range, how sure Anvil is, every run with the reason it was tried, failed runs,
+the time and money used, and what to try next. "Nothing beat the start" is a
+result too. Each number links to its run, with an `anvil://` link that opens it in
+the app. Paths of this computer and known keys are left out, so you can share it.
+
+**Save report** on the page of an experiment writes `report.md` and shows it in
+the folder. `anvil run experiment report <id>` prints it, or writes it with
+`--out report.md`. An agent gets it with the `experiment_report` tool.
+
 If two runs finish without the metric of the experiment, Anvil refuses more runs
 and lists the names that the runs did write.
 

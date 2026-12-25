@@ -13,7 +13,7 @@ import {
 import { tmpdir } from "node:os";
 import { join, resolve } from "node:path";
 import { PassThrough } from "node:stream";
-import { runSpecSchema } from "@anvil/core";
+import { experimentResults, runSpecSchema } from "@anvil/core";
 import { ProtectedStore, registerSet } from "@anvil/referee";
 import { runMigrations } from "@superset/shared/sqlite-migrations";
 import { eq } from "drizzle-orm";
@@ -21,6 +21,7 @@ import { drizzle } from "drizzle-orm/bun-sqlite";
 import type { HostDb } from "../../db";
 import * as schema from "../../db/schema";
 import { AnvilRuns, type AnvilRunsDependencies } from "./anvil-runs";
+import { experimentReport } from "./experiment-report";
 import { reserveGpus } from "./gpu";
 import { KeepAwake } from "./keep-awake";
 import type { AgentNotice } from "./notify-agent";
@@ -1148,6 +1149,137 @@ test("a workspace has an active experiment only when there is exactly one", () =
 	expect(experiments.activeIn("workspace")).toBe(id);
 	start();
 	expect(experiments.activeIn("workspace")).toBeUndefined();
+});
+
+test("the report of an experiment links each number to its run, and has no paths of this machine", async () => {
+	using host = setup();
+	const runs = host.open();
+	const id = runs.experiments.start("project", undefined, {
+		goal: "Higher accuracy",
+		metric: "accuracy",
+		direction: "max",
+		maxRuns: 10,
+		maxMinutes: 60,
+	}).id;
+	const add = (
+		run: string,
+		code: string,
+		seed: number,
+		status: "succeeded" | "failed",
+		accuracy?: number,
+	) => {
+		host.db
+			.insert(schema.anvilTrainingRuns)
+			.values({
+				id: run,
+				projectId: "project",
+				spec: {
+					...spec(code === "a" ? "start" : code === "b" ? "wider" : "broken"),
+					seed,
+				},
+				status,
+				createdAt: seed,
+				startedAt: seed,
+				activeMs: 60_000,
+				usdPerHour: code === "b" ? 1.2 : null,
+				experimentId: id,
+				provenance: { code } as never,
+			})
+			.run();
+		mkdirSync(join(host.root, run), { recursive: true });
+		if (accuracy !== undefined)
+			writeFileSync(
+				join(host.root, run, "metrics.json"),
+				JSON.stringify({ accuracy }),
+			);
+	};
+	for (const [seed, value] of [
+		[1, 0.5],
+		[2, 0.51],
+		[3, 0.49],
+	] as const)
+		add(`a${seed}`, "a", seed, "succeeded", value);
+	for (const [seed, value] of [
+		[1, 0.6],
+		[2, 0.61],
+		[3, 0.59],
+	] as const)
+		add(`b${seed}`, "b", seed, "succeeded", value);
+	add("broken", "c", 4, "failed");
+	await runs.experiments.finish(
+		id,
+		`Wider is better. Logs in ${host.root}/logs.`,
+	);
+
+	const { markdown, path } = await runs.experimentReport(id, { write: true });
+	expect(markdown).toContain(
+		"**wider beat the start, and the gain holds up.**",
+	);
+	expect(markdown).toContain(
+		"- Best: [wider](anvil://training/b1), mean 0.6, from 0.59 to 0.61 over 3 runs: [0.6](anvil://training/b1), [0.61](anvil://training/b2), [0.59](anvil://training/b3).",
+	);
+	expect(markdown).toContain(
+		"1 run did not finish: [broken](anvil://training/broken)",
+	);
+	expect(markdown).toContain("Rented GPUs: about $0.06.");
+	expect(markdown).toContain("> Wider is better. Logs in logs.");
+	expect(markdown).not.toContain(host.root);
+	expect(readFileSync(path ?? "", "utf8")).toBe(markdown);
+});
+
+test("a report says when nothing beat the start", () => {
+	const runs = [
+		{ id: "a1", seed: 1, value: 0.5, code: "a" },
+		{ id: "a2", seed: 2, value: 0.52, code: "a" },
+		{ id: "b1", seed: 1, value: 0.49, code: "b" },
+		{ id: "b2", seed: 2, value: 0.5, code: "b" },
+	];
+	const results = experimentResults(
+		runs.map(({ id, seed, value, code }) => ({
+			id,
+			spec: { ...spec(code), seed },
+			code,
+			data: null,
+			status: "succeeded",
+			metrics: { accuracy: value },
+		})),
+		{ metric: "accuracy", direction: "max", target: null },
+	);
+	const markdown = experimentReport({
+		id: "e",
+		goal: "Higher accuracy",
+		metric: "accuracy",
+		direction: "max",
+		target: null,
+		maxRuns: 4,
+		maxMinutes: 60,
+		status: "finished",
+		conclusion: null,
+		createdAt: 0,
+		finishedAt: 60_000,
+		stalledAt: null,
+		results,
+		runs: runs.map(({ id, seed, value, code }) => ({
+			id,
+			name: code === "a" ? "start" : "smaller batch",
+			seed,
+			status: "succeeded",
+			stopReason: null,
+			value,
+			hypothesis: code === "b" ? "A smaller batch generalizes better" : null,
+			conclusion: null,
+			activeMs: 30_000,
+			usdPerHour: null,
+		})),
+	});
+	expect(markdown).toContain("**Nothing beat the start.**");
+	expect(markdown).toContain("1 other setup did not beat it on average.");
+	expect(markdown).toContain(
+		"- Keep the start. Try a different kind of change: the ones tried here did not beat it.",
+	);
+	expect(markdown).toContain(
+		"| [smaller batch](anvil://training/b1) | 1 | [0.49](anvil://training/b1) | A smaller batch generalizes better |  |",
+	);
 });
 
 test("a run whose data holds a protected test row is refused, and a near copy is noted", async () => {

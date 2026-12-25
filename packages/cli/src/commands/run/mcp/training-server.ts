@@ -342,6 +342,17 @@ export function createTrainingServer(
 			}),
 	);
 	server.registerTool(
+		"experiment_report",
+		{
+			description:
+				"Get one page about an experiment, in Markdown: the result and its range, how sure Anvil is, every run that was tried with its reason, the time and money used, and what to try next. Each number links to its run. Show it to the user as it is, also when nothing beat the start.",
+			inputSchema: { id: z.uuid().describe("Experiment ID") },
+			annotations: reads,
+		},
+		async ({ id }) =>
+			structured(await host().anvilRuns.experiments.report.query({ id })),
+	);
+	server.registerTool(
 		"experiment_baseline",
 		{
 			description:

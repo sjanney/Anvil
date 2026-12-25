@@ -10,7 +10,7 @@ import { Button } from "@superset/ui/button";
 import { Progress } from "@superset/ui/progress";
 import { cn } from "@superset/ui/utils";
 import type { ReactNode } from "react";
-import { LuBot, LuPlay } from "react-icons/lu";
+import { LuBot, LuFileText, LuPlay } from "react-icons/lu";
 import { ExperimentStatusBadge } from "../../../../components/ExperimentStatusBadge";
 import { RunProgressChart } from "../../../../components/RunProgressChart";
 import { RunStatusGlyph } from "../../../../components/RunStatusGlyph";
@@ -51,8 +51,10 @@ export function ExperimentRecordView({
 	curves,
 	isStopping,
 	isAskingAgent,
+	isSavingReport = false,
 	onBack,
 	onStop,
+	onSaveReport,
 	onAskAgent,
 	onRepeatSeeds,
 	onOpenRun,
@@ -64,8 +66,11 @@ export function ExperimentRecordView({
 	curves?: ReadonlyMap<string, RunMetricSample[]>;
 	isStopping: boolean;
 	isAskingAgent: boolean;
+	isSavingReport?: boolean;
 	onBack: () => void;
 	onStop: () => void;
+	/** Writes the report of the experiment, and shows where. */
+	onSaveReport?: () => void;
 	onAskAgent: () => void;
 	onRepeatSeeds: () => void;
 	onOpenRun: (runId: string) => void;
@@ -137,6 +142,17 @@ export function ExperimentRecordView({
 				title={experiment.goal}
 				actions={
 					<>
+						{onSaveReport && (
+							<Button
+								size="xs"
+								variant="outline"
+								onClick={onSaveReport}
+								disabled={isSavingReport}
+							>
+								<LuFileText aria-hidden />
+								<Trans>Save report</Trans>
+							</Button>
+						)}
 						{isActive && (
 							<Button
 								size="xs"

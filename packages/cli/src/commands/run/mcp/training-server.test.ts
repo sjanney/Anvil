@@ -270,3 +270,31 @@ test("no agent tool can start a paid run or approve one", async () => {
 	);
 	await client.close();
 });
+
+test("experiment_report returns the page that the host writes", async () => {
+	const host = {
+		anvilRuns: {
+			experiments: {
+				report: {
+					query: async (input: { id: string }) => ({
+						markdown: `# Report of ${input.id}`,
+						path: null,
+					}),
+				},
+			},
+		},
+	} as unknown as ReturnType<typeof localRunClient>;
+	const [serverTransport, clientTransport] =
+		InMemoryTransport.createLinkedPair();
+	const client = new Client({ name: "test", version: "0" });
+	await createTrainingServer(() => host).connect(serverTransport);
+	await client.connect(clientTransport);
+	const result = await client.callTool({
+		name: "experiment_report",
+		arguments: { id },
+	});
+	expect(result.structuredContent).toEqual({
+		markdown: `# Report of ${id}`,
+		path: null,
+	});
+});
