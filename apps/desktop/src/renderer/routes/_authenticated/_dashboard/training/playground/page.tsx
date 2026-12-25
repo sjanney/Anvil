@@ -73,12 +73,12 @@ function TrainingPlaygroundPage() {
 		for (const entry of queue) {
 			setSession({ prompt: asking, results: [...results], pending: entry });
 			try {
-				const { text } = await client.anvilRuns.playground.mutate({
+				const { text, cut } = await client.anvilRuns.playground.mutate({
 					...entry.input,
 					prompt: asking,
 					maxTokens: MAX_TOKENS,
 				});
-				results.push({ model: entry, text });
+				results.push({ model: entry, text, cut });
 			} catch (failure) {
 				results.push({ model: entry, error: errorMessage(failure) });
 			}

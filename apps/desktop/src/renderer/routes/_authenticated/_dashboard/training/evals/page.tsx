@@ -92,16 +92,18 @@ function TrainingEvalsPage() {
 		mutationFn: async ({
 			projectId,
 			scoring,
+			maxTokens,
 			examples,
 			targets,
 		}: {
 			projectId: string;
 			scoring: "exact" | "contains";
+			maxTokens?: number;
 			examples: EvalExample[];
 			targets: { model: TestModel; name: string }[];
 		}) => {
 			if (!client) throw new Error(t`The host service is not running`);
-			const sent = JSON.stringify([projectId, scoring, examples]);
+			const sent = JSON.stringify([projectId, scoring, maxTokens, examples]);
 			if (partial.current?.sent !== sent)
 				partial.current = { sent, runs: new Map() };
 			const { runs } = partial.current;
@@ -116,6 +118,7 @@ function TrainingEvalsPage() {
 							projectId,
 							name: target.name,
 							scoring,
+							maxTokens,
 							examples,
 							...target.model.input,
 						}),
@@ -161,6 +164,7 @@ function TrainingEvalsPage() {
 		evaluate.mutate({
 			projectId: selectedProject,
 			scoring: form.get("scoring") === "contains" ? "contains" : "exact",
+			maxTokens: Number(form.get("maxTokens")) || undefined,
 			examples,
 			targets: [
 				{ model, name },
@@ -247,6 +251,20 @@ function TrainingEvalsPage() {
 									</SelectItem>
 								</SelectContent>
 							</Select>
+						</div>
+						<div className="space-y-2">
+							<Label htmlFor="eval-max-tokens">
+								<Trans>Longest answer, in tokens</Trans>
+							</Label>
+							<Input
+								id="eval-max-tokens"
+								name="maxTokens"
+								type="number"
+								min={1}
+								max={2048}
+								defaultValue={text.maxTokens}
+								placeholder={t`From the expected answer`}
+							/>
 						</div>
 						<div className="space-y-2">
 							<Label htmlFor="eval-project">

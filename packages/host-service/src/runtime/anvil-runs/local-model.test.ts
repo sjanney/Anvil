@@ -1,7 +1,8 @@
 import { expect, test } from "bun:test";
-import { mkdtempSync, readFileSync, rmSync } from "node:fs";
+import { mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
+import { readAnswers } from "./artifacts";
 import { containsAnswer, evaluationSpec } from "./local-model";
 
 const python = Bun.which("python3");
@@ -69,6 +70,52 @@ test.skipIf(!python)("an evaluation scores with contains", () => {
 		expect(
 			JSON.parse(readFileSync(join(folder, "metrics.json"), "utf8")),
 		).toEqual({ contains_match: 0.5, examples: 2 });
+	} finally {
+		rmSync(folder, { recursive: true, force: true });
+	}
+});
+
+/** Writes ten words, then stops by itself. */
+const WORDY_MODEL = `
+from collections import namedtuple
+Part = namedtuple("Part", "text finish_reason")
+
+def load(path, adapter_path=None):
+    return None, None
+
+def stream_generate(model, tokenizer, prompt, max_tokens):
+    count = min(10, max_tokens)
+    for index in range(count):
+        yield Part("word ", None)
+    yield Part("", "stop" if max_tokens > 10 else "length")
+`;
+
+test.skipIf(!python)("an answer that reached the limit is marked", async () => {
+	const folder = mkdtempSync(join(tmpdir(), "anvil-eval-"));
+	try {
+		writeFileSync(join(folder, "mlx_lm.py"), WORDY_MODEL);
+		writeFileSync(join(folder, "config.json"), '{"quantization": {}}');
+		const evaluate = async (maxTokens?: number) => {
+			const { command, args } = evaluationSpec(
+				{
+					name: "Check",
+					scoring: "exact",
+					maxTokens,
+					examples: [{ prompt: "a", expected: "b" }],
+				},
+				{ model: folder },
+				python ?? undefined,
+			);
+			const { stderr } = Bun.spawnSync([command, ...args], {
+				env: { ...process.env, ANVIL_RUN_DIR: folder, PYTHONPATH: folder },
+			});
+			expect(stderr.toString()).toBe("");
+			return await readAnswers(folder);
+		};
+		expect(await evaluate(3)).toEqual([
+			expect.objectContaining({ answer: "word word word", cut: true }),
+		]);
+		expect(await evaluate()).toEqual([expect.objectContaining({ cut: false })]);
 	} finally {
 		rmSync(folder, { recursive: true, force: true });
 	}

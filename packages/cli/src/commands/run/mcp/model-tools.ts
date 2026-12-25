@@ -74,6 +74,15 @@ export function registerModelTools(
 						"JSONL file with prompt and expected (or completion) on each line. A relative path starts at your current folder.",
 					),
 				scoring: z.enum(["exact", "contains"]).optional(),
+				maxTokens: z
+					.number()
+					.int()
+					.min(1)
+					.max(2048)
+					.optional()
+					.describe(
+						"Most tokens in one answer. The default fits only short answers, so raise it for a model that explains its steps.",
+					),
 				project: shared.project,
 				experiment: shared.experiment,
 				requestId: shared.requestId,
@@ -85,6 +94,7 @@ export function registerModelTools(
 			examples,
 			examplesFile,
 			scoring,
+			maxTokens,
 			project,
 			experiment,
 			requestId,
@@ -100,6 +110,7 @@ export function registerModelTools(
 				projectId,
 				name,
 				scoring,
+				maxTokens,
 				examples:
 					examples ?? parseExamples(await readFile(examplesFile ?? "", "utf8")),
 				...runLinks({ experiment }),
@@ -111,7 +122,7 @@ export function registerModelTools(
 		"run_answers",
 		{
 			description:
-				"Read the answers of an evaluation run: each prompt, the expected answer, what the model said, and if it is correct.",
+				"Read the answers of an evaluation run: each prompt, the expected answer, what the model said, and if it is correct. An answer with cut reached the length limit, and can be wrong only for that reason. Then evaluate again with a higher maxTokens.",
 			inputSchema: {
 				id: z.uuid().describe("Run ID"),
 				wrongOnly: z.boolean().default(false),

@@ -1,6 +1,6 @@
 import { randomUUID } from "node:crypto";
 import { readFile } from "node:fs/promises";
-import { boolean, string } from "@superset/cli-framework";
+import { boolean, number, string } from "@superset/cli-framework";
 import { command } from "../../../lib/command";
 import { parseExamples } from "../brief";
 import {
@@ -27,6 +27,11 @@ export default command({
 		contains: boolean().desc(
 			"Count an answer that contains the expected answer",
 		),
+		maxTokens: number()
+			.int()
+			.min(1)
+			.max(2048)
+			.desc("Most tokens in one answer (default from the expected answer)"),
 		project: string().desc("Project name, path, or ID on this host"),
 	},
 	skipMiddleware: true,
@@ -41,6 +46,7 @@ export default command({
 			model: options.model,
 			checkpointRunId: options.checkpointRun,
 			checkpoint: options.checkpoint,
+			maxTokens: options.maxTokens,
 			scoring: options.contains ? "contains" : "exact",
 			examples: parseExamples(await readFile(options.examples, "utf8")),
 			...runLinks(options),
