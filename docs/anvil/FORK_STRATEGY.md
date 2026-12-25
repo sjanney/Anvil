@@ -42,6 +42,7 @@ with small, predictable merges.
 | Deep links | Schemes `anvil` and `anvil-dev` | `packages/shared/src/constants.ts` |
 | App home | `~/.anvil` | `packages/agent-setup/src/paths.ts` |
 | No sharing with an installed Paradev | Legacy profile pin and `~/.superset` move turned off | `apps/desktop/src/main/index.ts`, `legacy-home-move.ts` |
+| Cursor and Gemini hooks | The shared settings run the script of the copy that owns the terminal, so two copies of Anvil do not break each other | `packages/agent-setup/src/anvil-hook-command.ts`, `agent-wrappers-cursor.ts`, `agent-wrappers-gemini.ts` |
 | CLI | Shown name `anvil`; `paradev` and `superset` stay as aliases | `cli.config.ts`, `bin-aliases.ts`, `bundled-cli.ts` |
 | Icons and mark | Replaced files; SVG sources in `docs/anvil/assets`. The mark is `renderer/components/AnvilMark` | icon files, `SupersetLogo.tsx` |
 | Hardcoded names outside the catalogs | "Paradev" changed to "Anvil" in string literals: CLI output, host service errors, agent wrappers, prompts, checkpoint commit author. One-word swaps, not marked line by line | `packages/cli`, `packages/host-service`, `packages/agent-setup`, `packages/shared`, `apps/desktop` |
