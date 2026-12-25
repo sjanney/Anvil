@@ -321,6 +321,10 @@ msgstr "{0, plural, one {# pracovní prostor} few {# pracovní prostory} many {#
 msgid "{0, plural, one {Anvil lost contact with # run. It may still be training.} other {Anvil lost contact with # runs. They may still be training.}}"
 msgstr "{0, plural, one {Anvil ztratil spojení s # během. Možná stále trénuje.} few {Anvil ztratil spojení s # běhy. Možná stále trénují.} many {Anvil ztratil spojení s # běhu. Možná stále trénují.} other {Anvil ztratil spojení s # běhy. Možná stále trénují.}}"
 
+#. placeholder {0}: shown.length
+msgid "{0, plural, one {Archive with # unfinished training run?} other {Archive with # unfinished training runs?}}"
+msgstr "{0, plural, one {Archivovat s # nedokončeným během trénování?} few {Archivovat se # nedokončenými běhy trénování?} many {Archivovat s # nedokončeného běhu trénování?} other {Archivovat s # nedokončenými běhy trénování?}}"
+
 #. placeholder {0}: targets.length
 msgid "{0, plural, one {Archived # automation} other {Archived # automations}}"
 msgstr "{0, plural, one {# automatizace archivována} few {# automatizace archivovány} many {# automatizace archivováno} other {# automatizací archivováno}}"
@@ -432,6 +436,10 @@ msgstr "{0, plural, one {GPU může přijmout běh} few {Všechny # GPU mohou p�
 #. placeholder {0}: gpus.length
 msgid "{0, plural, one {The GPU is training} other {All # GPUs are training}}"
 msgstr "{0, plural, one {GPU trénuje} few {Všechny # GPU trénují} many {Všech # GPU trénuje} other {Všech # GPU trénuje}}"
+
+#. placeholder {0}: names.length
+msgid "{0, plural, one {This cancels the training run \"{name}\". Its saved checkpoints stay. To let it finish, delete later.} other {This cancels # training runs. Their saved checkpoints stay. To let them finish, delete later.}}"
+msgstr "{0, plural, one {Tím se zruší běh trénování \"{name}\". Uložené kontrolní body zůstanou. Pokud ho chcete nechat doběhnout, smažte prostor později.} few {Tím se zruší # běhy trénování. Uložené kontrolní body zůstanou. Pokud je chcete nechat doběhnout, smažte prostor později.} many {Tím se zruší # běhu trénování. Uložené kontrolní body zůstanou. Pokud je chcete nechat doběhnout, smažte prostor později.} other {Tím se zruší # běhů trénování. Uložené kontrolní body zůstanou. Pokud je chcete nechat doběhnout, smažte prostor později.}}"
 
 #. placeholder {0}: move.chats.total - move.chats.ready
 msgid "{0, plural, one {This workspace moved. Its # chat stayed here.} other {This workspace moved. Its # chats stayed here.}}"
@@ -3732,6 +3740,9 @@ msgstr "Archivovat"
 
 msgid "Archive {environmentName}?"
 msgstr "Archivovat {environmentName}?"
+
+msgid "Archive and keep training"
+msgstr "Archivovat a trénovat dál"
 
 msgid "Archive automation"
 msgstr "Archivovat automatizaci"
@@ -7093,6 +7104,9 @@ msgstr "Nepodařilo se ho zastavit"
 
 msgid "Could not stop the agent"
 msgstr "Agenta se nepodařilo zastavit"
+
+msgid "Could not stop the training runs"
+msgstr "Běhy trénování se nepodařilo zastavit"
 
 msgid "Could not stop watching"
 msgstr "Nepodařilo se přestat sledovat"
@@ -11779,6 +11793,9 @@ msgstr "Pokud každý čekající nebo trénující placený běh využije celý
 
 msgid "If this computer never connected to it, first run <0>ssh {shownTarget}</0> once in a terminal and accept its host key."
 msgstr "Pokud se k němu tento počítač nikdy nepřipojil, spusťte nejprve jednou v terminálu <0>ssh {shownTarget}</0> a přijměte klíč hostitele."
+
+msgid "If training goes on, the files stay until it ends. If you stop it, the saved checkpoints stay."
+msgstr "Pokud trénování poběží dál, soubory zůstanou do jeho konce. Pokud ho zastavíte, uložené kontrolní body zůstanou."
 
 msgid "If you choose to move, save your branches and export the data you want to keep. Exports do not import Conductor chats into {companyName}."
 msgstr "Pokud se rozhodnete přejít, uložte větve a exportujte data, která chcete zachovat. Exporty neimportují chaty Conductor do {companyName}."
@@ -22733,6 +22750,12 @@ msgstr "Před úpravou zprávy zastavte agenta"
 
 msgid "Stop this team?"
 msgstr "Zastavit tento tým?"
+
+msgid "Stop training and archive"
+msgstr "Zastavit trénování a archivovat"
+
+msgid "Stop training and delete"
+msgstr "Zastavit trénování a smazat"
 
 msgid "Stop waiting"
 msgstr "Přestat čekat"

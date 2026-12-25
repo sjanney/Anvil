@@ -45,6 +45,8 @@ export type DestroyWorkspacePreview =
 			/** Local workspace: only the record goes; files and branches stay.
 			 * Absent from hosts that predate local workspaces. */
 			sharesProjectCheckout?: boolean;
+			/** ANVIL: names of the training runs that a delete cancels. */
+			activeRuns?: string[];
 	  }
 	| {
 			canDelete: false;

@@ -321,6 +321,10 @@ msgstr "{0, plural, one {#件のワークスペース} other {#件のワーク�
 msgid "{0, plural, one {Anvil lost contact with # run. It may still be training.} other {Anvil lost contact with # runs. They may still be training.}}"
 msgstr "{0, plural, other {Anvil は # 件の実行と連絡が取れなくなりました。まだトレーニング中の可能性があります。}}"
 
+#. placeholder {0}: shown.length
+msgid "{0, plural, one {Archive with # unfinished training run?} other {Archive with # unfinished training runs?}}"
+msgstr "{0, plural, other {終了していないトレーニング実行が # 件ありますが、アーカイブしますか？}}"
+
 #. placeholder {0}: targets.length
 msgid "{0, plural, one {Archived # automation} other {Archived # automations}}"
 msgstr "{0, plural, one {#件のオートメーションをアーカイブしました} other {#件のオートメーションをアーカイブしました}}"
@@ -432,6 +436,10 @@ msgstr "{0, plural, other {# 台の GPU がすべて実行を受け付けられ�
 #. placeholder {0}: gpus.length
 msgid "{0, plural, one {The GPU is training} other {All # GPUs are training}}"
 msgstr "{0, plural, other {# 台の GPU がすべて学習中です}}"
+
+#. placeholder {0}: names.length
+msgid "{0, plural, one {This cancels the training run \"{name}\". Its saved checkpoints stay. To let it finish, delete later.} other {This cancels # training runs. Their saved checkpoints stay. To let them finish, delete later.}}"
+msgstr "{0, plural, =1 {トレーニング実行「{name}」がキャンセルされます。保存済みのチェックポイントは残ります。最後まで実行するには、後で削除してください。} other {# 件のトレーニング実行がキャンセルされます。保存済みのチェックポイントは残ります。最後まで実行するには、後で削除してください。}}"
 
 #. placeholder {0}: move.chats.total - move.chats.ready
 msgid "{0, plural, one {This workspace moved. Its # chat stayed here.} other {This workspace moved. Its # chats stayed here.}}"
@@ -3732,6 +3740,9 @@ msgstr "アーカイブ"
 
 msgid "Archive {environmentName}?"
 msgstr "{environmentName} をアーカイブしますか？"
+
+msgid "Archive and keep training"
+msgstr "アーカイブしてトレーニングを続ける"
 
 msgid "Archive automation"
 msgstr "オートメーションをアーカイブ"
@@ -7093,6 +7104,9 @@ msgstr "停止できませんでした"
 
 msgid "Could not stop the agent"
 msgstr "エージェントを停止できませんでした"
+
+msgid "Could not stop the training runs"
+msgstr "トレーニング実行を停止できませんでした"
 
 msgid "Could not stop watching"
 msgstr "監視を停止できませんでした"
@@ -11779,6 +11793,9 @@ msgstr "待機中やトレーニング中の有料実行がすべて時間制限
 
 msgid "If this computer never connected to it, first run <0>ssh {shownTarget}</0> once in a terminal and accept its host key."
 msgstr "このコンピューターから一度も接続していない場合は、先にターミナルで <0>ssh {shownTarget}</0> を一度実行し、ホスト鍵を承認してください。"
+
+msgid "If training goes on, the files stay until it ends. If you stop it, the saved checkpoints stay."
+msgstr "トレーニングを続ける場合、ファイルは終了するまで残ります。停止する場合も、保存済みのチェックポイントは残ります。"
 
 msgid "If you choose to move, save your branches and export the data you want to keep. Exports do not import Conductor chats into {companyName}."
 msgstr "移行する場合は、ブランチを保存し、残したいデータをエクスポートしてください。エクスポートではConductorのチャットを{companyName}にインポートできません。"
@@ -22733,6 +22750,12 @@ msgstr "メッセージを編集する前にエージェントを停止してく
 
 msgid "Stop this team?"
 msgstr "このチームを停止しますか？"
+
+msgid "Stop training and archive"
+msgstr "トレーニングを停止してアーカイブ"
+
+msgid "Stop training and delete"
+msgstr "トレーニングを停止して削除"
 
 msgid "Stop waiting"
 msgstr "待つのをやめる"

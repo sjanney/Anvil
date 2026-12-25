@@ -321,6 +321,10 @@ msgstr "{0, plural, one {#個工作區} other {#個工作區}}"
 msgid "{0, plural, one {Anvil lost contact with # run. It may still be training.} other {Anvil lost contact with # runs. They may still be training.}}"
 msgstr "{0, plural, other {Anvil 與 # 個執行失去聯繫。它們可能仍在訓練。}}"
 
+#. placeholder {0}: shown.length
+msgid "{0, plural, one {Archive with # unfinished training run?} other {Archive with # unfinished training runs?}}"
+msgstr "{0, plural, other {還有 # 個訓練執行未完成，要封存嗎？}}"
+
 #. placeholder {0}: targets.length
 msgid "{0, plural, one {Archived # automation} other {Archived # automations}}"
 msgstr "{0, plural, one {已歸檔 # 個自動化} other {已歸檔 # 個自動化}}"
@@ -432,6 +436,10 @@ msgstr "{0, plural, other {全部 # 張 GPU 都可以接受執行}}"
 #. placeholder {0}: gpus.length
 msgid "{0, plural, one {The GPU is training} other {All # GPUs are training}}"
 msgstr "{0, plural, other {全部 # 張 GPU 都在訓練}}"
+
+#. placeholder {0}: names.length
+msgid "{0, plural, one {This cancels the training run \"{name}\". Its saved checkpoints stay. To let it finish, delete later.} other {This cancels # training runs. Their saved checkpoints stay. To let them finish, delete later.}}"
+msgstr "{0, plural, =1 {這會取消訓練執行「{name}」。已儲存的檢查點會保留。若要讓它完成，請稍後再刪除。} other {這會取消 # 個訓練執行。已儲存的檢查點會保留。若要讓它們完成，請稍後再刪除。}}"
 
 #. placeholder {0}: move.chats.total - move.chats.ready
 msgid "{0, plural, one {This workspace moved. Its # chat stayed here.} other {This workspace moved. Its # chats stayed here.}}"
@@ -3732,6 +3740,9 @@ msgstr "歸檔"
 
 msgid "Archive {environmentName}?"
 msgstr "要封存 {environmentName} 嗎？"
+
+msgid "Archive and keep training"
+msgstr "封存並繼續訓練"
 
 msgid "Archive automation"
 msgstr "歸檔自動化"
@@ -7093,6 +7104,9 @@ msgstr "無法停止"
 
 msgid "Could not stop the agent"
 msgstr "無法停止代理程式"
+
+msgid "Could not stop the training runs"
+msgstr "無法停止訓練執行"
 
 msgid "Could not stop watching"
 msgstr "無法停止關注"
@@ -11779,6 +11793,9 @@ msgstr "如果所有等待中或訓練中的付費執行都用滿時間限制，
 
 msgid "If this computer never connected to it, first run <0>ssh {shownTarget}</0> once in a terminal and accept its host key."
 msgstr "如果本機從未連線過它，請先在終端機中執行一次 <0>ssh {shownTarget}</0> 並接受其主機金鑰。"
+
+msgid "If training goes on, the files stay until it ends. If you stop it, the saved checkpoints stay."
+msgstr "如果繼續訓練，檔案會保留到訓練結束。如果停止訓練，已儲存的檢查點會保留。"
 
 msgid "If you choose to move, save your branches and export the data you want to keep. Exports do not import Conductor chats into {companyName}."
 msgstr "如果決定遷移，請儲存分支並匯出要保留的資料。匯出檔無法將 Conductor 聊天匯入 {companyName}。"
@@ -22733,6 +22750,12 @@ msgstr "編輯訊息前請先停止代理程式"
 
 msgid "Stop this team?"
 msgstr "停止此團隊？"
+
+msgid "Stop training and archive"
+msgstr "停止訓練並封存"
+
+msgid "Stop training and delete"
+msgstr "停止訓練並刪除"
 
 msgid "Stop waiting"
 msgstr "停止等待"

@@ -321,6 +321,10 @@ msgstr "{0, plural, one {# obszar roboczy} few {# obszary robocze} many {# obsza
 msgid "{0, plural, one {Anvil lost contact with # run. It may still be training.} other {Anvil lost contact with # runs. They may still be training.}}"
 msgstr "{0, plural, one {Anvil stracił kontakt z # przebiegiem. Być może nadal trenuje.} few {Anvil stracił kontakt z # przebiegami. Być może nadal trenują.} many {Anvil stracił kontakt z # przebiegami. Być może nadal trenują.} other {Anvil stracił kontakt z # przebiegu. Być może nadal trenują.}}"
 
+#. placeholder {0}: shown.length
+msgid "{0, plural, one {Archive with # unfinished training run?} other {Archive with # unfinished training runs?}}"
+msgstr "{0, plural, one {Zarchiwizować z # niezakończonym przebiegiem trenowania?} few {Zarchiwizować z # niezakończonymi przebiegami trenowania?} many {Zarchiwizować z # niezakończonymi przebiegami trenowania?} other {Zarchiwizować z # niezakończonego przebiegu trenowania?}}"
+
 #. placeholder {0}: targets.length
 msgid "{0, plural, one {Archived # automation} other {Archived # automations}}"
 msgstr "{0, plural, one {Zarchiwizowano # automatyzację} few {Zarchiwizowano # automatyzacje} many {Zarchiwizowano # automatyzacji} other {Zarchiwizowano # automatyzacji}}"
@@ -432,6 +436,10 @@ msgstr "{0, plural, one {GPU jest wolne} few {Wszystkie # GPU są wolne} many {W
 #. placeholder {0}: gpus.length
 msgid "{0, plural, one {The GPU is training} other {All # GPUs are training}}"
 msgstr "{0, plural, one {GPU trenuje} few {Wszystkie # GPU trenują} many {Wszystkie # GPU trenują} other {Wszystkie # GPU trenują}}"
+
+#. placeholder {0}: names.length
+msgid "{0, plural, one {This cancels the training run \"{name}\". Its saved checkpoints stay. To let it finish, delete later.} other {This cancels # training runs. Their saved checkpoints stay. To let them finish, delete later.}}"
+msgstr "{0, plural, one {To anuluje przebieg trenowania \"{name}\". Zapisane punkty kontrolne zostaną. Aby mógł się zakończyć, usuń później.} few {To anuluje # przebiegi trenowania. Zapisane punkty kontrolne zostaną. Aby mogły się zakończyć, usuń później.} many {To anuluje # przebiegów trenowania. Zapisane punkty kontrolne zostaną. Aby mogły się zakończyć, usuń później.} other {To anuluje # przebiegu trenowania. Zapisane punkty kontrolne zostaną. Aby mogły się zakończyć, usuń później.}}"
 
 #. placeholder {0}: move.chats.total - move.chats.ready
 msgid "{0, plural, one {This workspace moved. Its # chat stayed here.} other {This workspace moved. Its # chats stayed here.}}"
@@ -3732,6 +3740,9 @@ msgstr "Archiwizuj"
 
 msgid "Archive {environmentName}?"
 msgstr "Zarchiwizować {environmentName}?"
+
+msgid "Archive and keep training"
+msgstr "Zarchiwizuj i trenuj dalej"
 
 msgid "Archive automation"
 msgstr "Archiwizuj automatyzację"
@@ -7093,6 +7104,9 @@ msgstr "Nie udało się zatrzymać"
 
 msgid "Could not stop the agent"
 msgstr "Nie udało się zatrzymać agenta"
+
+msgid "Could not stop the training runs"
+msgstr "Nie udało się zatrzymać przebiegów trenowania"
 
 msgid "Could not stop watching"
 msgstr "Nie udało się przestać obserwować"
@@ -11779,6 +11793,9 @@ msgstr "Jeśli każde płatne uruchomienie, które czeka lub trenuje, wykorzysta
 
 msgid "If this computer never connected to it, first run <0>ssh {shownTarget}</0> once in a terminal and accept its host key."
 msgstr "Jeśli ten komputer nigdy się z nim nie łączył, uruchom najpierw raz w terminalu <0>ssh {shownTarget}</0> i zaakceptuj klucz hosta."
+
+msgid "If training goes on, the files stay until it ends. If you stop it, the saved checkpoints stay."
+msgstr "Jeśli trenowanie będzie trwać, pliki zostaną do jego końca. Jeśli je zatrzymasz, zapisane punkty kontrolne zostaną."
 
 msgid "If you choose to move, save your branches and export the data you want to keep. Exports do not import Conductor chats into {companyName}."
 msgstr "Jeśli zdecydujesz się przenieść, zapisz gałęzie i wyeksportuj dane, które chcesz zachować. Eksport nie importuje rozmów Conductor do {companyName}."
@@ -22733,6 +22750,12 @@ msgstr "Zatrzymaj agenta przed edycją wiadomości"
 
 msgid "Stop this team?"
 msgstr "Zatrzymać ten zespół?"
+
+msgid "Stop training and archive"
+msgstr "Zatrzymaj trenowanie i zarchiwizuj"
+
+msgid "Stop training and delete"
+msgstr "Zatrzymaj trenowanie i usuń"
 
 msgid "Stop waiting"
 msgstr "Przestań czekać"

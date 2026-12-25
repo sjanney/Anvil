@@ -321,6 +321,10 @@ msgstr "{0, plural, one {# çalışma alanı} other {# çalışma alanı}}"
 msgid "{0, plural, one {Anvil lost contact with # run. It may still be training.} other {Anvil lost contact with # runs. They may still be training.}}"
 msgstr "{0, plural, one {Anvil # çalıştırmayla bağlantıyı kaybetti. Hâlâ eğitiyor olabilir.} other {Anvil # çalıştırmayla bağlantıyı kaybetti. Hâlâ eğitiyor olabilirler.}}"
 
+#. placeholder {0}: shown.length
+msgid "{0, plural, one {Archive with # unfinished training run?} other {Archive with # unfinished training runs?}}"
+msgstr "{0, plural, one {Bitmemiş # eğitim çalıştırmasıyla arşivlensin mi?} other {Bitmemiş # eğitim çalıştırmasıyla arşivlensin mi?}}"
+
 #. placeholder {0}: targets.length
 msgid "{0, plural, one {Archived # automation} other {Archived # automations}}"
 msgstr "{0, plural, one {# otomasyon arşivlendi} other {# otomasyon arşivlendi}}"
@@ -432,6 +436,10 @@ msgstr "{0, plural, one {GPU çalıştırma için boş} other {# GPU’nun tüm�
 #. placeholder {0}: gpus.length
 msgid "{0, plural, one {The GPU is training} other {All # GPUs are training}}"
 msgstr "{0, plural, one {GPU eğitim yapıyor} other {# GPU’nun tümü eğitim yapıyor}}"
+
+#. placeholder {0}: names.length
+msgid "{0, plural, one {This cancels the training run \"{name}\". Its saved checkpoints stay. To let it finish, delete later.} other {This cancels # training runs. Their saved checkpoints stay. To let them finish, delete later.}}"
+msgstr "{0, plural, one {Bu, \"{name}\" eğitim çalıştırmasını iptal eder. Kaydedilmiş kontrol noktaları kalır. Bitmesini istiyorsanız daha sonra silin.} other {Bu, # eğitim çalıştırmasını iptal eder. Kaydedilmiş kontrol noktaları kalır. Bitmelerini istiyorsanız daha sonra silin.}}"
 
 #. placeholder {0}: move.chats.total - move.chats.ready
 msgid "{0, plural, one {This workspace moved. Its # chat stayed here.} other {This workspace moved. Its # chats stayed here.}}"
@@ -3732,6 +3740,9 @@ msgstr "Arşivle"
 
 msgid "Archive {environmentName}?"
 msgstr "{environmentName} arşivlensin mi?"
+
+msgid "Archive and keep training"
+msgstr "Arşivle ve eğitime devam et"
 
 msgid "Archive automation"
 msgstr "Otomasyonu arşivle"
@@ -7093,6 +7104,9 @@ msgstr "Durdurulamadı"
 
 msgid "Could not stop the agent"
 msgstr "Ajan durdurulamadı"
+
+msgid "Could not stop the training runs"
+msgstr "Eğitim çalıştırmaları durdurulamadı"
 
 msgid "Could not stop watching"
 msgstr "İzleme durdurulamadı"
@@ -11779,6 +11793,9 @@ msgstr "Bekleyen veya eğitilen her ücretli çalıştırma süre sınırının 
 
 msgid "If this computer never connected to it, first run <0>ssh {shownTarget}</0> once in a terminal and accept its host key."
 msgstr "Bu bilgisayar ona hiç bağlanmadıysa önce bir terminalde bir kez <0>ssh {shownTarget}</0> çalıştırın ve ana makine anahtarını kabul edin."
+
+msgid "If training goes on, the files stay until it ends. If you stop it, the saved checkpoints stay."
+msgstr "Eğitim sürerse dosyalar bitene kadar kalır. Durdurursanız kaydedilmiş kontrol noktaları kalır."
 
 msgid "If you choose to move, save your branches and export the data you want to keep. Exports do not import Conductor chats into {companyName}."
 msgstr "Taşınmayı seçerseniz dallarınızı kaydedin ve saklamak istediğiniz verileri dışa aktarın. Dışa aktarımlar Conductor sohbetlerini {companyName}'e içe aktarmaz."
@@ -22733,6 +22750,12 @@ msgstr "Bir mesajı düzenlemeden önce ajanı durdurun"
 
 msgid "Stop this team?"
 msgstr "Bu ekip durdurulsun mu?"
+
+msgid "Stop training and archive"
+msgstr "Eğitimi durdur ve arşivle"
+
+msgid "Stop training and delete"
+msgstr "Eğitimi durdur ve sil"
 
 msgid "Stop waiting"
 msgstr "Beklemeyi bırak"

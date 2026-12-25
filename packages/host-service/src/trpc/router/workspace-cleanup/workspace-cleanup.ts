@@ -5,6 +5,8 @@ import { eq, ne } from "drizzle-orm";
 import { z } from "zod";
 import { pullRequests, workspaces } from "../../../db/schema";
 import { invalidateLabelCache } from "../../../ports/static-ports";
+import { cancelWorkspaceRuns } from "../../../runtime/anvil-runs/cancel-workspace-runs";
+import { findWorkspaceRuns } from "../../../runtime/anvil-runs/workspace-runs";
 import { waitForArchiveTeardown } from "../../../runtime/archived-workspace-stop/archived-workspace-stop";
 import {
 	archivedChangesMessage,
@@ -153,6 +155,8 @@ type InspectResult =
 			/** The files are the project's checkout: deleting drops only the
 			 * workspace record and its sessions. */
 			sharesProjectCheckout: boolean;
+			/** ANVIL: names of the training runs that a delete cancels. */
+			activeRuns?: string[];
 	  }
 	| {
 			canDelete: false;
@@ -163,6 +167,11 @@ type InspectResult =
 	  };
 
 export const workspaceCleanupRouter = router({
+	/** ANVIL: the unfinished runs that need the files of these workspaces. */
+	activeRuns: protectedProcedure
+		.input(z.object({ workspaceIds: z.array(z.string()).max(500) }))
+		.query(({ ctx, input }) => findWorkspaceRuns(ctx.db, input.workspaceIds)),
+
 	/**
 	 * Status preview for the v2 delete dialog. Co-located with `destroy` so
 	 * the two can never disagree about what's blocked vs warned.
@@ -195,6 +204,10 @@ export const workspaceCleanupRouter = router({
 				};
 			}
 
+			const activeRuns = findWorkspaceRuns(ctx.db, [input.workspaceId]).map(
+				({ name }) => name,
+			);
+			const training = activeRuns.length > 0 ? { activeRuns } : {};
 			try {
 				const gitEnv = await cleanupGitOps.resolveGitEnv(
 					ctx,
@@ -214,6 +227,7 @@ export const workspaceCleanupRouter = router({
 					hasChanges: state.hasChanges,
 					hasUnpushedCommits: state.hasUnpushedCommits,
 					sharesProjectCheckout: false,
+					...training,
 				};
 			} catch {
 				return {
@@ -222,6 +236,7 @@ export const workspaceCleanupRouter = router({
 					hasChanges: false,
 					hasUnpushedCommits: false,
 					sharesProjectCheckout: false,
+					...training,
 				};
 			}
 		}),
@@ -596,6 +611,21 @@ async function runDestroyPhases(
 	> & { warnings: string[]; signal: AbortSignal },
 ) {
 	// ─── Step 3: Local cleanup ─────────────────────────────────────
+	// ANVIL: runs would fail later, without their files. End them cleanly first.
+	const { anvilRuns } = ctx.runtime;
+	if (anvilRuns && !sharesProjectCheckout) {
+		const canceled = await untilCancelled(
+			signal,
+			cancelWorkspaceRuns(ctx.db, anvilRuns, input.workspaceId),
+		);
+		if (canceled > 0)
+			warnings.push(
+				canceled === 1
+					? "Canceled 1 training run"
+					: `Canceled ${canceled} training runs`,
+			);
+	}
+
 	// 3a. PTYs
 	try {
 		const killed = await untilCancelled(

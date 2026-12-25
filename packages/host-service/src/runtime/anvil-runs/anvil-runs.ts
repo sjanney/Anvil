@@ -112,6 +112,7 @@ import {
 	readRunActivity,
 	readTrainingLosses,
 } from "./watchdog";
+import { findRunWorkspacePath } from "./workspace-runs";
 
 const LOG_TAIL_CHARS = 64 * 1024;
 const LOG_FLUSH_MS = 1000;
@@ -1769,7 +1770,7 @@ export class AnvilRuns {
 	private runFolder({ projectId, provenance }: StoredRun) {
 		const workspaceId = provenance?.workspaceId ?? null;
 		const cwd = workspaceId
-			? this.workspacePath(projectId, workspaceId)
+			? findRunWorkspacePath(this.db, projectId, workspaceId)
 			: this.projectPath(projectId);
 		if (!cwd)
 			throw new Error(

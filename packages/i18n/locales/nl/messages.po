@@ -321,6 +321,10 @@ msgstr "{0, plural, one {# werkruimte} other {# werkruimtes}}"
 msgid "{0, plural, one {Anvil lost contact with # run. It may still be training.} other {Anvil lost contact with # runs. They may still be training.}}"
 msgstr "{0, plural, one {Anvil heeft het contact met # run verloren. Die traint misschien nog.} other {Anvil heeft het contact met # runs verloren. Die trainen misschien nog.}}"
 
+#. placeholder {0}: shown.length
+msgid "{0, plural, one {Archive with # unfinished training run?} other {Archive with # unfinished training runs?}}"
+msgstr "{0, plural, one {Archiveren met # onvoltooide trainingsrun?} other {Archiveren met # onvoltooide trainingsruns?}}"
+
 #. placeholder {0}: targets.length
 msgid "{0, plural, one {Archived # automation} other {Archived # automations}}"
 msgstr "{0, plural, one {# automatisering gearchiveerd} other {# automatiseringen gearchiveerd}}"
@@ -432,6 +436,10 @@ msgstr "{0, plural, one {De GPU is vrij voor een run} other {Alle # GPU’s zijn
 #. placeholder {0}: gpus.length
 msgid "{0, plural, one {The GPU is training} other {All # GPUs are training}}"
 msgstr "{0, plural, one {De GPU traint} other {Alle # GPU’s trainen}}"
+
+#. placeholder {0}: names.length
+msgid "{0, plural, one {This cancels the training run \"{name}\". Its saved checkpoints stay. To let it finish, delete later.} other {This cancels # training runs. Their saved checkpoints stay. To let them finish, delete later.}}"
+msgstr "{0, plural, one {Dit annuleert de trainingsrun \"{name}\". De opgeslagen checkpoints blijven. Verwijder later om de run te laten afronden.} other {Dit annuleert # trainingsruns. De opgeslagen checkpoints blijven. Verwijder later om ze te laten afronden.}}"
 
 #. placeholder {0}: move.chats.total - move.chats.ready
 msgid "{0, plural, one {This workspace moved. Its # chat stayed here.} other {This workspace moved. Its # chats stayed here.}}"
@@ -3732,6 +3740,9 @@ msgstr "Archiveren"
 
 msgid "Archive {environmentName}?"
 msgstr "{environmentName} archiveren?"
+
+msgid "Archive and keep training"
+msgstr "Archiveren en doorgaan met trainen"
 
 msgid "Archive automation"
 msgstr "Automatisering archiveren"
@@ -7093,6 +7104,9 @@ msgstr "Kon niet worden gestopt"
 
 msgid "Could not stop the agent"
 msgstr "Kan de agent niet stoppen"
+
+msgid "Could not stop the training runs"
+msgstr "Kan de trainingsruns niet stoppen"
 
 msgid "Could not stop watching"
 msgstr "Kon niet stoppen met volgen"
@@ -11779,6 +11793,9 @@ msgstr "Als elke betaalde run die wacht of traint zijn volledige tijdslimiet geb
 
 msgid "If this computer never connected to it, first run <0>ssh {shownTarget}</0> once in a terminal and accept its host key."
 msgstr "Als deze computer er nog nooit mee verbonden was, voer dan eerst één keer <0>ssh {shownTarget}</0> uit in een terminal en accepteer de hostsleutel."
+
+msgid "If training goes on, the files stay until it ends. If you stop it, the saved checkpoints stay."
+msgstr "Als de training doorgaat, blijven de bestanden tot het einde. Als je de training stopt, blijven de opgeslagen checkpoints."
 
 msgid "If you choose to move, save your branches and export the data you want to keep. Exports do not import Conductor chats into {companyName}."
 msgstr "Als je overstapt, sla je branches op en exporteer de gegevens die je wilt bewaren. Exports importeren geen Conductor-chats in {companyName}."
@@ -22733,6 +22750,12 @@ msgstr "Stop de agent voordat je een bericht bewerkt"
 
 msgid "Stop this team?"
 msgstr "Dit team stoppen?"
+
+msgid "Stop training and archive"
+msgstr "Training stoppen en archiveren"
+
+msgid "Stop training and delete"
+msgstr "Training stoppen en verwijderen"
 
 msgid "Stop waiting"
 msgstr "Niet meer wachten"
