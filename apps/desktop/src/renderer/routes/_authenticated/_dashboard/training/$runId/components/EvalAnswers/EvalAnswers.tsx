@@ -13,14 +13,17 @@ export interface EvalAnswer {
 	expected: string;
 	answer: string;
 	correct: boolean;
+	/** The answer reached the length limit. */
+	cut?: boolean;
 }
 
 export function EvalAnswers({ answers }: { answers: EvalAnswer[] }) {
 	const { formatNumber } = useFormat();
-	const [filter, setFilter] = useState<"all" | "wrong">("all");
+	const [filter, setFilter] = useState<"all" | "wrong" | "cut">("all");
 	const [limit, setLimit] = useState(PAGE);
 	const wrong = answers.filter(({ correct }) => !correct);
-	const shown = filter === "wrong" ? wrong : answers;
+	const cut = answers.filter((entry) => entry.cut);
+	const shown = { all: answers, wrong, cut }[filter];
 	return (
 		<RecordSection
 			title={<Trans>Answers</Trans>}
@@ -32,7 +35,8 @@ export function EvalAnswers({ answers }: { answers: EvalAnswer[] }) {
 				variant="outline"
 				value={filter}
 				onValueChange={(value) => {
-					if (value === "all" || value === "wrong") setFilter(value);
+					if (value === "all" || value === "wrong" || value === "cut")
+						setFilter(value);
 				}}
 			>
 				<ToggleGroupItem value="all" className="px-3">
@@ -41,6 +45,11 @@ export function EvalAnswers({ answers }: { answers: EvalAnswer[] }) {
 				<ToggleGroupItem value="wrong" className="px-3">
 					<Trans>Wrong ({formatNumber(wrong.length)})</Trans>
 				</ToggleGroupItem>
+				{cut.length > 0 && (
+					<ToggleGroupItem value="cut" className="px-3">
+						<Trans>Cut off ({formatNumber(cut.length)})</Trans>
+					</ToggleGroupItem>
+				)}
 			</ToggleGroup>
 			<ul className="divide-y divide-border rounded-lg border border-border bg-card">
 				{shown.slice(0, limit).map((entry, index) => (
@@ -67,6 +76,11 @@ export function EvalAnswers({ answers }: { answers: EvalAnswer[] }) {
 								{entry.prompt}
 							</p>
 							<p>{entry.answer || "—"}</p>
+							{entry.cut && (
+								<p className="text-muted-foreground">
+									<Trans>The answer stopped at the length limit.</Trans>
+								</p>
+							)}
 							{!entry.correct && (
 								<p className="text-muted-foreground">
 									<Trans>Expected: {entry.expected}</Trans>

@@ -1394,6 +1394,9 @@ msgstr "{label} used"
 msgid "{left} is left for new runs."
 msgstr "{left} is left for new runs."
 
+msgid "{leftOut, plural, one {The model did not see the oldest question. The conversation is too long for it.} other {The model did not see the # oldest questions. The conversation is too long for it.}}"
+msgstr "{leftOut, plural, one {The model did not see the oldest question. The conversation is too long for it.} other {The model did not see the # oldest questions. The conversation is too long for it.}}"
+
 msgid "{level} · {gate} · {statusLabel}"
 msgstr "{level} · {gate} · {statusLabel}"
 
@@ -2115,6 +2118,9 @@ msgstr "$11.5M seed led by Union Square Ventures"
 
 msgid "0 keeps all. Otherwise, when a run ends, Anvil deletes older checkpoints. It keeps the best one, those you keep and those another run needs."
 msgstr "0 keeps all. Otherwise, when a run ends, Anvil deletes older checkpoints. It keeps the best one, those you keep and those another run needs."
+
+msgid "0: the same answer each time"
+msgstr "0: the same answer each time"
 
 msgid "1 checkpoint saved"
 msgstr "1 checkpoint saved"
@@ -3933,6 +3939,9 @@ msgstr "ascending"
 #. placeholder {0}: dev.name
 msgid "Ask {0} to restart"
 msgstr "Ask {0} to restart"
+
+msgid "Ask a follow-up question"
+msgstr "Ask a follow-up question"
 
 msgid "Ask a member to add you to this channel"
 msgstr "Ask a member to add you to this channel"
@@ -8100,6 +8109,10 @@ msgstr "Customize how Paradev looks on your device"
 msgid "Customize keyboard shortcuts for your workflow. Press <0>{0}</0> to open this page anytime."
 msgstr "Customize keyboard shortcuts for your workflow. Press <0>{0}</0> to open this page anytime."
 
+#. placeholder {0}: formatNumber(cut.length)
+msgid "Cut off ({0})"
+msgstr "Cut off ({0})"
+
 msgid "Cyan"
 msgstr "Cyan"
 
@@ -9473,6 +9486,9 @@ msgstr "Ended"
 
 msgid "Ending the call"
 msgstr "Ending the call"
+
+msgid "Ends with the expected number"
+msgstr "Ends with the expected number"
 
 msgid "Ensure no regression"
 msgstr "Ensure no regression"
@@ -11078,6 +11094,9 @@ msgstr "From snapshots of the worktree before and after this turn. Another chat 
 msgid "From snapshots of the worktree before and after this turn. Another chat worked here at the same time, so this list has only the files this chat edited with its file tools. Other changes are listed apart."
 msgstr "From snapshots of the worktree before and after this turn. Another chat worked here at the same time, so this list has only the files this chat edited with its file tools. Other changes are listed apart."
 
+msgid "From the expected answer"
+msgstr "From the expected answer"
+
 msgid "From your runs"
 msgstr "From your runs"
 
@@ -12430,6 +12449,9 @@ msgstr "Installs Paradev on a machine you can reach with ssh, signs Paradev in t
 msgid "Instructions"
 msgstr "Instructions"
 
+msgid "Instructions that the models get before each prompt"
+msgstr "Instructions that the models get before each prompt"
+
 msgid "Integrations"
 msgstr "Integrations"
 
@@ -13769,6 +13791,9 @@ msgstr "Longest allowed"
 msgid "Longest allowed ({longest})"
 msgstr "Longest allowed ({longest})"
 
+msgid "Longest answer, in tokens"
+msgstr "Longest answer, in tokens"
+
 msgid "Longest run (hours)"
 msgstr "Longest run (hours)"
 
@@ -13994,6 +14019,9 @@ msgstr "Match existing patterns"
 
 msgid "Match shortcuts to the labels on your keyboard (e.g. ⌘Z always fires on the key labeled \"Z\" — physical KeyY on QWERTZ). When off, shortcuts are anchored to physical key positions and ignore the current input source."
 msgstr "Match shortcuts to the labels on your keyboard (e.g. ⌘Z always fires on the key labeled \"Z\" — physical KeyY on QWERTZ). When off, shortcuts are anchored to physical key positions and ignore the current input source."
+
+msgid "Matches a regular expression"
+msgstr "Matches a regular expression"
 
 msgid "Max"
 msgstr "Max"
@@ -22814,6 +22842,9 @@ msgstr "Start new session"
 msgid "Start or stop the workspace run command"
 msgstr "Start or stop the workspace run command"
 
+msgid "Start over"
+msgstr "Start over"
+
 msgid "Start run"
 msgstr "Start run"
 
@@ -23424,6 +23455,9 @@ msgstr "System design"
 msgid "System memory"
 msgstr "System memory"
 
+msgid "System prompt"
+msgstr "System prompt"
+
 msgid "System RAM share"
 msgstr "System RAM share"
 
@@ -23637,6 +23671,10 @@ msgstr "Tell Claude Code or Codex what you want to improve. It can start runs, r
 msgid "Tell us what is wrong with it. Reporting does not remove the page on its own."
 msgstr "Tell us what is wrong with it. Reporting does not remove the page on its own."
 
+msgid "Temperature"
+msgstr "Temperature"
+
+msgctxt "how random the answers of a model are"
 msgid "Temperature"
 msgstr "Temperature"
 
@@ -23875,6 +23913,9 @@ msgstr "The agent uses its skills and tools. The issue lands in Linear."
 
 msgid "The agent watching the page reads each comment. It updates the page and replies in the thread."
 msgstr "The agent watching the page reads each comment. It updates the page and replies in the thread."
+
+msgid "The answer stopped at the length limit."
+msgstr "The answer stopped at the length limit."
 
 msgid "The API key is in the system keychain."
 msgstr "The API key is in the system keychain."

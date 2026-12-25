@@ -17,3 +17,10 @@ console.log(markdownReport(result));
 ```
 
 To read another log format, add a `LogFormat` to `src/formats/index.ts`.
+
+`src/protected` keeps fingerprints of protected test sets, finds their rows in
+data, and scores a model on them without showing the rows. `anvil protect` is the
+command: [docs/anvil/protected-sets.md](../../docs/anvil/protected-sets.md).
+
+`plugin/` is a plugin for Claude Code and Codex, with a skill and the MCP server
+of `src/mcp`: [docs/anvil/referee-plugin.md](../../docs/anvil/referee-plugin.md).

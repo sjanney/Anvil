@@ -22,7 +22,9 @@
 			// Vendored Vale style packages (synced by `vale sync`); don't reformat.
 			"!apps/marketing/vale-styles",
 			// Written by the CLA bot on every signature; reformatting it would fight the bot.
-			"!signatures"
+			"!signatures",
+			// ANVIL: the plugin's server, built by `bun run build:plugin`.
+			"!packages/anvil-referee/plugin/server"
 		]
 	},
 	"formatter": {

@@ -19,7 +19,7 @@ export interface ComparableRun {
 
 const HEADLINE_ORDER = [
 	/^(eval|val|valid|validation|test|held_?out).*loss$/i,
-	/(exact|contains)_match|accuracy|(^|_)acc$|(^|_)f1$/i,
+	/(exact|contains|number|pattern)_match|accuracy|(^|_)acc$|(^|_)f1$/i,
 	/loss$/i,
 ];
 
@@ -62,7 +62,7 @@ export function metricLabel(key: string): string {
 const COMPACT_FROM = 1_000_000;
 
 /** Anvil's own evals write these as a share of the examples. */
-const SHARE = /(exact|contains)_match$/i;
+const SHARE = /(exact|contains|number|pattern)_match$/i;
 
 export function isShare(key: string) {
 	return SHARE.test(key);

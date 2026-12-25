@@ -1394,6 +1394,9 @@ msgstr "Využito {label}"
 msgid "{left} is left for new runs."
 msgstr "Na nové běhy zbývá {left}."
 
+msgid "{leftOut, plural, one {The model did not see the oldest question. The conversation is too long for it.} other {The model did not see the # oldest questions. The conversation is too long for it.}}"
+msgstr "{leftOut, plural, one {Model neviděl nejstarší otázku. Konverzace je pro něj příliš dlouhá.} few {Model neviděl # nejstarší otázky. Konverzace je pro něj příliš dlouhá.} many {Model neviděl # nejstarší otázky. Konverzace je pro něj příliš dlouhá.} other {Model neviděl # nejstarších otázek. Konverzace je pro něj příliš dlouhá.}}"
+
 msgid "{level} · {gate} · {statusLabel}"
 msgstr "{level} · {gate} · {statusLabel}"
 
@@ -2115,6 +2118,9 @@ msgstr "Seed kolo 11,5 mil. USD pod vedením Union Square Ventures"
 
 msgid "0 keeps all. Otherwise, when a run ends, Anvil deletes older checkpoints. It keeps the best one, those you keep and those another run needs."
 msgstr "0 ponechá všechny. Jinak Anvil po skončení běhu smaže starší kontrolní body. Ponechá nejlepší, ty, které si ponecháte, a ty, které potřebuje jiný běh."
+
+msgid "0: the same answer each time"
+msgstr "0: pokaždé stejná odpověď"
 
 msgid "1 checkpoint saved"
 msgstr "Uložen 1 kontrolní bod"
@@ -3933,6 +3939,9 @@ msgstr "vzestupně"
 #. placeholder {0}: dev.name
 msgid "Ask {0} to restart"
 msgstr "Požádat {0} o restart"
+
+msgid "Ask a follow-up question"
+msgstr "Položte doplňující otázku"
 
 msgid "Ask a member to add you to this channel"
 msgstr "Požádejte člena, aby vás do kanálu přidal"
@@ -8100,6 +8109,10 @@ msgstr "Přizpůsobte si, jak Paradev na vašem zařízení vypadá"
 msgid "Customize keyboard shortcuts for your workflow. Press <0>{0}</0> to open this page anytime."
 msgstr "Přizpůsobte si klávesové zkratky svému workflow. Tuto stránku kdykoli otevřete stiskem <0>{0}</0>."
 
+#. placeholder {0}: formatNumber(cut.length)
+msgid "Cut off ({0})"
+msgstr "Useknuté ({0})"
+
 msgid "Cyan"
 msgstr "Azurová"
 
@@ -9473,6 +9486,9 @@ msgstr "Ukončeno"
 
 msgid "Ending the call"
 msgstr "Ukončuje se hovor"
+
+msgid "Ends with the expected number"
+msgstr "Končí očekávaným číslem"
 
 msgid "Ensure no regression"
 msgstr "Zajisti žádnou regresi"
@@ -11078,6 +11094,9 @@ msgstr "Podle snímků worktree před tímto tahem a po něm. Současně tu prac
 msgid "From snapshots of the worktree before and after this turn. Another chat worked here at the same time, so this list has only the files this chat edited with its file tools. Other changes are listed apart."
 msgstr "Podle snímků worktree před tímto tahem a po něm. Současně tu pracoval jiný chat, takže tento seznam obsahuje jen soubory, které tento chat upravil svými nástroji pro soubory. Ostatní změny jsou uvedeny zvlášť."
 
+msgid "From the expected answer"
+msgstr "Podle očekávané odpovědi"
+
 msgid "From your runs"
 msgstr "Z vašich běhů"
 
@@ -12430,6 +12449,9 @@ msgstr "Nainstaluje Paradev na počítač dostupný přes ssh, přihlásí Parad
 msgid "Instructions"
 msgstr "Instrukce"
 
+msgid "Instructions that the models get before each prompt"
+msgstr "Pokyny, které modely dostanou před každým promptem"
+
 msgid "Integrations"
 msgstr "Integrace"
 
@@ -13769,6 +13791,9 @@ msgstr "Nejdéle povolená"
 msgid "Longest allowed ({longest})"
 msgstr "Nejdéle povolená ({longest})"
 
+msgid "Longest answer, in tokens"
+msgstr "Nejdelší odpověď v tokenech"
+
 msgid "Longest run (hours)"
 msgstr "Nejdelší běh (hodiny)"
 
@@ -13994,6 +14019,9 @@ msgstr "Dodrž stávající vzory"
 
 msgid "Match shortcuts to the labels on your keyboard (e.g. ⌘Z always fires on the key labeled \"Z\" — physical KeyY on QWERTZ). When off, shortcuts are anchored to physical key positions and ignore the current input source."
 msgstr "Přiřadit zkratky k popiskům na vaší klávesnici (např. ⌘Z se vždy spustí na klávese označené „Z“ — fyzicky KeyY na QWERTZ). Když je vypnuto, zkratky se vážou k fyzickým pozicím kláves a ignorují aktuální vstupní zdroj."
+
+msgid "Matches a regular expression"
+msgstr "Odpovídá regulárnímu výrazu"
 
 msgid "Max"
 msgstr "Max"
@@ -22814,6 +22842,9 @@ msgstr "Spustit novou relaci"
 msgid "Start or stop the workspace run command"
 msgstr "Spustit nebo zastavit spouštěcí příkaz pracovního prostoru"
 
+msgid "Start over"
+msgstr "Začít znovu"
+
 msgid "Start run"
 msgstr "Spustit běh"
 
@@ -23424,6 +23455,9 @@ msgstr "Návrh systému"
 msgid "System memory"
 msgstr "Systémová paměť"
 
+msgid "System prompt"
+msgstr "Systémový prompt"
+
 msgid "System RAM share"
 msgstr "Podíl systémové RAM"
 
@@ -23637,6 +23671,10 @@ msgstr "Řekněte Claude Code nebo Codexu, co chcete zlepšit. Umí spouštět b
 msgid "Tell us what is wrong with it. Reporting does not remove the page on its own."
 msgstr "Napište nám, co je špatně. Samotné nahlášení stránku neodstraní."
 
+msgid "Temperature"
+msgstr "Teplota"
+
+msgctxt "how random the answers of a model are"
 msgid "Temperature"
 msgstr "Teplota"
 
@@ -23875,6 +23913,9 @@ msgstr "Agent použije své skills a nástroje. Issue skončí v Linearu."
 
 msgid "The agent watching the page reads each comment. It updates the page and replies in the thread."
 msgstr "Agent, který stránku sleduje, čte každý komentář. Aktualizuje stránku a odpoví ve vlákně."
+
+msgid "The answer stopped at the length limit."
+msgstr "Odpověď skončila na limitu délky."
 
 msgid "The API key is in the system keychain."
 msgstr "Klíč API je v systémové klíčence."

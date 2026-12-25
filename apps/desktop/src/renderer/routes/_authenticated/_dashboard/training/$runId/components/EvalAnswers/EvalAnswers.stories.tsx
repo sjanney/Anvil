@@ -27,6 +27,34 @@ type Story = StoryObj<typeof meta>;
 
 export const All: Story = {};
 
+export const CutOff: Story = {
+	args: {
+		answers: [
+			{
+				prompt: "What is 12 × 12?",
+				expected: "144",
+				answer: "First, 12 × 10 is 120. Then 12 × 2 is",
+				correct: false,
+				cut: true,
+			},
+			{
+				prompt: "What is 2 + 2?",
+				expected: "4",
+				answer: "4",
+				correct: true,
+				cut: false,
+			},
+		],
+	},
+	play: async ({ canvas }) => {
+		await userEvent.click(canvas.getByRole("radio", { name: "Cut off (1)" }));
+		await expect(
+			canvas.getByText("The answer stopped at the length limit."),
+		).toBeVisible();
+		await expect(canvas.queryByText("What is 2 + 2?")).not.toBeInTheDocument();
+	},
+};
+
 export const OnlyWrong: Story = {
 	play: async ({ canvas }) => {
 		await userEvent.click(canvas.getByRole("radio", { name: "Wrong (1)" }));

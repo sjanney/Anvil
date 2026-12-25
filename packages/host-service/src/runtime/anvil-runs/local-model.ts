@@ -1,13 +1,9 @@
-import { execFile } from "node:child_process";
-import { promisify } from "node:util";
 import { deflateSync, inflateSync } from "node:zlib";
 import { runSpecSchema, SMALL_RUN_DISK_GIB } from "@anvil/core";
 import { z } from "zod";
 import { hubRepoId } from "./hugging-face";
 import type { TinyTextCheckpoint } from "./tiny-text-checkpoint";
 import { TrainingError } from "./training-error";
-
-const execute = promisify(execFile);
 
 const checkpointChoice = {
 	model: hubRepoId.optional(),
@@ -20,14 +16,40 @@ export const playgroundInput = z.object({
 	...checkpointChoice,
 	prompt: z.string().trim().min(1).max(4096),
 	maxTokens: z.number().int().min(1).max(1024).default(96),
+	/** Instructions that come before the prompt. */
+	system: z.string().trim().max(4096).optional(),
+	/** At 0, a model gives the same answer each time. */
+	temperature: z.number().min(0).max(2).default(0),
+	/** Earlier questions to this model with its answers, oldest first. */
+	history: z
+		.array(
+			z.object({
+				prompt: z.string().trim().min(1).max(4096),
+				answer: z.string().max(100_000),
+			}),
+		)
+		.max(50)
+		.optional(),
 });
 
-export const evaluationScoring = z.enum(["exact", "contains"]);
+export const evaluationScoring = z.enum([
+	"exact",
+	"contains",
+	"number",
+	"pattern",
+]);
+
+/** An answer that is scored by number or pattern often explains its steps first. */
+const STEPS_TOKENS = 512;
+
+const MAX_EVAL_TOKENS = 2048;
 
 export const evaluationInput = z.object({
 	...checkpointChoice,
 	name: runSpecSchema.shape.name,
 	scoring: evaluationScoring.default("exact"),
+	/** The most tokens in one answer. Without it, the expected answer sets it. */
+	maxTokens: z.number().int().min(1).max(MAX_EVAL_TOKENS).optional(),
 	examples: z
 		.array(
 			z.object({
@@ -61,19 +83,51 @@ def read_config(source):
         path = hf_hub_download(source, "config.json", local_files_only=True)
     return json.loads(Path(path).read_text())
 
-def with_template(tokenizer, prompt):
+def with_template(tokenizer, prompt, system, history=()):
+    turns = [(turn["prompt"], turn["answer"]) for turn in history]
     if not getattr(tokenizer, "chat_template", None):
-        return None
-    messages = [{"role": "user", "content": prompt}]
-    return tokenizer.apply_chat_template(messages, add_generation_prompt=True, enable_thinking=False, return_dict=False)
+        return "\\n\\n".join([system] * bool(system) + [text for turn in turns for text in turn] + [prompt])
+    messages = [
+        {"role": role, "content": text}
+        for turn in turns
+        for role, text in zip(("user", "assistant"), turn)
+    ] + [{"role": "user", "content": prompt}]
+    def apply(messages):
+        return tokenizer.apply_chat_template(messages, add_generation_prompt=True, enable_thinking=False, return_dict=False)
+    if system:
+        from jinja2 import TemplateError
+        try:
+            return apply([{"role": "system", "content": system}, *messages])
+        except TemplateError:
+            # Some templates, such as Gemma's, refuse a system prompt.
+            messages[0]["content"] = system + "\\n\\n" + messages[0]["content"]
+    return apply(messages)
+
+def fit_history(history, prompt, max_tokens, system):
+    """Leaves out the oldest questions that do not fit in the context of the model."""
+    config = read_config(source["model"])
+    context = config.get("max_position_embeddings") or (config.get("text_config") or {}).get("max_position_embeddings") or 4096
+    if not getattr(tokenizer, "chat_template", None):
+        context = min(context, 4096)
+    while history:
+        tokens = with_template(tokenizer, prompt, system, history)
+        length = len(tokenizer.encode(tokens) if isinstance(tokens, str) else tokens)
+        if length + max_tokens <= context:
+            break
+        history = history[1:]
+    return history
 
 adapter = source.get("adapter")
 if (adapter and (Path(adapter) / "adapters.safetensors").exists()) or "quantization" in read_config(source["model"]):
-    from mlx_lm import generate, load
+    from mlx_lm import load, stream_generate
+    from mlx_lm.sample_utils import make_sampler
     model, tokenizer = load(source["model"], adapter_path=adapter)
 
-    def complete(prompt, max_tokens):
-        return generate(model, tokenizer, with_template(tokenizer, prompt) or prompt, max_tokens=max_tokens)
+    def complete(prompt, max_tokens, system=None, temperature=0, history=()):
+        text = ""
+        for part in stream_generate(model, tokenizer, with_template(tokenizer, prompt, system, history), max_tokens=max_tokens, sampler=make_sampler(temperature)):
+            text += part.text
+        return text, part.finish_reason == "length"
 else:
     import torch
     from transformers import AutoModelForCausalLM, AutoTokenizer
@@ -85,13 +139,19 @@ else:
         from peft import PeftModel
         model = PeftModel.from_pretrained(model, adapter)
     model.to(device).eval()
+    stops = model.generation_config.eos_token_id
+    stops = stops if isinstance(stops, list) else [stops]
 
-    def complete(prompt, max_tokens):
-        tokens = with_template(tokenizer, prompt) or tokenizer(prompt, truncation=True, max_length=4096).input_ids
+    def complete(prompt, max_tokens, system=None, temperature=0, history=()):
+        tokens = with_template(tokenizer, prompt, system, history)
+        if isinstance(tokens, str):
+            tokens = tokenizer(tokens, truncation=True, max_length=4096).input_ids
+        sampling = {"do_sample": True, "temperature": float(temperature)} if temperature else {"do_sample": False}
         inputs = torch.tensor([tokens], device=device)
         with torch.inference_mode():
-            output = model.generate(inputs, attention_mask=torch.ones_like(inputs), max_new_tokens=max_tokens, do_sample=False, pad_token_id=tokenizer.eos_token_id)
-        return tokenizer.decode(output[0][len(tokens):], skip_special_tokens=True)
+            output = model.generate(inputs, attention_mask=torch.ones_like(inputs), max_new_tokens=max_tokens, **sampling, pad_token_id=tokenizer.eos_token_id)
+        written = output[0][len(tokens):].tolist()
+        return tokenizer.decode(written, skip_special_tokens=True), len(written) >= max_tokens and written[-1] not in stops
 `.trim();
 
 const loadTinyTextModel = `
@@ -100,13 +160,17 @@ weights = source["tiny"]["weights"]
 tokens = {character: index for index, character in enumerate(alphabet)}
 next_tokens = [max(range(len(row)), key=row.__getitem__) for row in weights]
 
-def complete(prompt, max_tokens):
+def fit_history(history, prompt, max_tokens, system):
+    return history
+
+def complete(prompt, max_tokens, system=None, temperature=0, history=()):
     last = tokens.get(prompt[-1], tokens.get(" ", 0)) if prompt else tokens.get(" ", 0)
     result = []
     for _ in range(max_tokens):
         last = next_tokens[last]
         result.append(alphabet[last])
-    return "".join(result)
+    # It never stops by itself, so the limit is not a cut.
+    return "".join(result), False
 `.trim();
 
 /** Finds the expected answer in a longer one, but not a part of a word or a number. */
@@ -139,16 +203,47 @@ def contains_answer(answer, expected):
     return False
 `.trim();
 
-const RESULT_MARK = "anvil-result:";
+/** The last number in a text, because a model that shows its steps ends with the answer. */
+export const lastNumber = `
+from decimal import Decimal
 
-function playgroundScript(source: ModelSource) {
+NUMBER = re.compile(r"(?:(?<![\\w.)])[-+])?(?:(?:\\d{1,3}(?:,\\d{3})+(?!\\d)|\\d+)(?:\\.\\d+)?|(?<!\\d)\\.\\d+)(?:[eE][-+]?\\d{1,3}(?!\\d))?")
+
+def last_number(text):
+    text = unicodedata.normalize("NFKC", text).replace("\\u2212", "-")
+    found = NUMBER.findall(text)
+    return Decimal(found[-1].replace(",", "")) if found else None
+`.trim();
+
+export const RESULT_MARK = "anvil-result:";
+
+// Two models can stay loaded, so each may take a quarter of the memory.
+const checkSize = `
+if "device" in globals():
+    size = sum(weight.numel() * weight.element_size() for weight in model.parameters())
+else:
+    from mlx.utils import tree_flatten
+    size = sum(weight.nbytes for _, weight in tree_flatten(model.parameters()))
+if globals().get("device") == "cuda":
+    memory = torch.cuda.get_device_properties(0).total_memory
+else:
+    memory = os.sysconf("SC_PHYS_PAGES") * os.sysconf("SC_PAGE_SIZE")
+can_stay = size * 4 <= memory
+`.trim();
+
+/** Loads the model once, then answers each line of its input until that closes. */
+export function playgroundScript(source: ModelSource) {
 	return `
 import json
 import sys
-request = json.loads(sys.argv[1])
-source = request["source"]
-${source.tiny ? loadTinyTextModel : loadModel}
-print("${RESULT_MARK}" + json.dumps({"text": complete(request["prompt"], request["maxTokens"])}))
+source = json.loads(sys.argv[1])
+${source.tiny ? `${loadTinyTextModel}\ncan_stay = True` : `${loadModel}\n${checkSize}`}
+for line in sys.stdin:
+    request = json.loads(line)
+    asked = request.get("history") or []
+    history = fit_history(asked, request["prompt"], request["maxTokens"], request.get("system"))
+    text, cut = complete(request["prompt"], request["maxTokens"], request.get("system"), request["temperature"], history)
+    print("${RESULT_MARK}" + json.dumps({"text": text, "cut": cut, "leftOut": len(asked) - len(history), "canStay": can_stay}), flush=True)
 `.trim();
 }
 
@@ -160,22 +255,44 @@ import sys
 import zlib
 request = json.loads(zlib.decompress(base64.b64decode("".join(sys.argv[1:]))))
 source = request["source"]
-${source.tiny ? loadTinyTextModel : loadModel}
+scoring = request["scoring"]
 ${containsAnswer}
+${lastNumber}
+# Before the model loads, so a mistake shows at once.
+if scoring == "pattern":
+    patterns = []
+    for number, example in enumerate(request["examples"], start=1):
+        try:
+            patterns.append(re.compile(example["expected"].strip()))
+        except re.error as error:
+            sys.exit(f"The pattern of example {number} is not valid: {error}")
+
+def is_correct(index, answer, expected):
+    if scoring == "contains":
+        return contains_answer(answer, expected)
+    if scoring == "number":
+        number = last_number(answer)
+        return number is not None and number == last_number(expected)
+    if scoring == "pattern":
+        return bool(patterns[index].search(answer))
+    return answer == expected
+
+${source.tiny ? loadTinyTextModel : loadModel}
 import os
 from pathlib import Path
 
 directory = Path(os.environ["ANVIL_RUN_DIR"])
-metric = {"exact": "exact_match", "contains": "contains_match"}[request["scoring"]]
+metric = scoring + "_match"
 matched = 0
 with (directory / "metrics.jsonl").open("w") as history, (directory / "answers.jsonl").open("w") as answers:
     for step, example in enumerate(request["examples"], start=1):
         expected = example["expected"].strip()
-        length = min(64, len(expected)) if "tiny" in source else max(64, 2 * len(expected))
-        answer = complete(example["prompt"], length).strip()
-        correct = answer == expected if request["scoring"] == "exact" else contains_answer(answer, expected)
+        length = min(64, len(expected)) if "tiny" in source else request.get("maxTokens") or (${STEPS_TOKENS} if scoring in ("number", "pattern") else max(64, 2 * len(expected)))
+        answer, cut = complete(example["prompt"], length)
+        answer = answer.strip()
+        correct = is_correct(step - 1, answer, expected)
         matched += int(correct)
-        answers.write(json.dumps({**example, "answer": answer, "correct": correct}) + "\\n")
+        answers.write(json.dumps({**example, "answer": answer, "correct": correct, "cut": cut}) + "\\n")
         answers.flush()
         history.write(json.dumps({"step": step, metric: matched / step}) + "\\n")
         history.flush()
@@ -193,11 +310,21 @@ export function evaluationSpec(
 	interpreter = "python3",
 	gpuCount?: number,
 ) {
+	const withoutNumber =
+		input.scoring === "number"
+			? input.examples.findIndex(({ expected }) => !/\p{Nd}/u.test(expected))
+			: -1;
+	if (withoutNumber >= 0)
+		throw new TrainingError(
+			"PRECONDITION_FAILED",
+			`The expected answer of example ${withoutNumber + 1} has no number.`,
+		);
 	const payload = deflateSync(
 		JSON.stringify({
 			source,
 			examples: input.examples,
 			scoring: input.scoring,
+			maxTokens: input.maxTokens,
 		}),
 	).toString("base64");
 	if (payload.length > MAX_PAYLOAD)
@@ -228,59 +355,5 @@ export function evaluationPayload({ args }: { args: string[] }) {
 		).toString();
 	} catch {
 		return "";
-	}
-}
-
-/** The last line of a traceback says what went wrong. */
-function pythonProblem(error: unknown) {
-	const failure = error as Error & {
-		stderr?: string;
-		code?: string | number;
-		killed?: boolean;
-	};
-	if (failure.code === "ENOENT") return "Python was not found.";
-	if (failure.killed) return "The model took too long to answer.";
-	const lines = (failure.stderr ?? "").trim().split("\n").filter(Boolean);
-	return (lines.at(-1) ?? failure.message).slice(0, 600);
-}
-
-export class LocalPlayground {
-	private active = false;
-
-	async generate(
-		input: Pick<z.output<typeof playgroundInput>, "prompt" | "maxTokens">,
-		source: ModelSource,
-		signal?: AbortSignal,
-		interpreter = "python3",
-	) {
-		if (this.active) return null;
-		this.active = true;
-		try {
-			const { stdout } = await execute(
-				interpreter,
-				[
-					"-c",
-					playgroundScript(source),
-					JSON.stringify({
-						prompt: input.prompt,
-						maxTokens: input.maxTokens,
-						source,
-					}),
-				],
-				{ signal, timeout: 180_000, maxBuffer: 1024 * 1024 },
-			);
-			const result = stdout.slice(
-				stdout.lastIndexOf(RESULT_MARK) + RESULT_MARK.length,
-			);
-			return z.object({ text: z.string() }).parse(JSON.parse(result.trim()));
-		} catch (error) {
-			if (signal?.aborted) throw error;
-			throw new TrainingError(
-				"PRECONDITION_FAILED",
-				`${interpreter} could not run this model. ${pythonProblem(error)}`,
-			);
-		} finally {
-			this.active = false;
-		}
 	}
 }

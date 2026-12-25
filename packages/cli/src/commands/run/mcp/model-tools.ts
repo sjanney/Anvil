@@ -57,7 +57,7 @@ export function registerModelTools(
 		"run_evaluate",
 		{
 			description:
-				"Score a model or a checkpoint on up to 1,000 examples with known answers, as a run on this machine. An answer counts if it is exactly the expected answer, or contains it. Score the base model and the trained checkpoint on the same examples, then use runs_compare and run_answers. The model must already be on this machine.",
+				"Score a model or a checkpoint on up to 1,000 examples with known answers, as a run on this machine. An answer counts if it is exactly the expected answer, contains it, ends with the same number, or matches a pattern. Score the base model and the trained checkpoint on the same examples, then use runs_compare and run_answers. The model must already be on this machine.",
 			inputSchema: {
 				...modelChoice,
 				name: z.string().trim().min(1).max(120).describe("Name of the run"),
@@ -73,7 +73,21 @@ export function registerModelTools(
 					.describe(
 						"JSONL file with prompt and expected (or completion) on each line. A relative path starts at your current folder.",
 					),
-				scoring: z.enum(["exact", "contains"]).optional(),
+				scoring: z
+					.enum(["exact", "contains", "number", "pattern"])
+					.optional()
+					.describe(
+						"number compares the last number in the answer with the expected number, for a model that shows its steps. pattern takes expected as a Python regular expression. The default is exact.",
+					),
+				maxTokens: z
+					.number()
+					.int()
+					.min(1)
+					.max(2048)
+					.optional()
+					.describe(
+						"Most tokens in one answer. The default fits only short answers, so raise it for a model that explains its steps.",
+					),
 				project: shared.project,
 				experiment: shared.experiment,
 				requestId: shared.requestId,
@@ -85,6 +99,7 @@ export function registerModelTools(
 			examples,
 			examplesFile,
 			scoring,
+			maxTokens,
 			project,
 			experiment,
 			requestId,
@@ -100,6 +115,7 @@ export function registerModelTools(
 				projectId,
 				name,
 				scoring,
+				maxTokens,
 				examples:
 					examples ?? parseExamples(await readFile(examplesFile ?? "", "utf8")),
 				...runLinks({ experiment }),
@@ -111,7 +127,7 @@ export function registerModelTools(
 		"run_answers",
 		{
 			description:
-				"Read the answers of an evaluation run: each prompt, the expected answer, what the model said, and if it is correct.",
+				"Read the answers of an evaluation run: each prompt, the expected answer, what the model said, and if it is correct. An answer with cut reached the length limit, and can be wrong only for that reason. Then evaluate again with a higher maxTokens.",
 			inputSchema: {
 				id: z.uuid().describe("Run ID"),
 				wrongOnly: z.boolean().default(false),
@@ -176,15 +192,36 @@ export function registerModelTools(
 				...modelChoice,
 				prompt: z.string().trim().min(1).max(4096),
 				maxTokens: z.number().int().min(1).max(1024).optional(),
+				system: z
+					.string()
+					.max(4096)
+					.optional()
+					.describe("Instructions that come before the prompt"),
+				temperature: z
+					.number()
+					.min(0)
+					.max(2)
+					.optional()
+					.describe("0, the default, gives the same answer each time"),
+				history: z
+					.array(z.object({ prompt: z.string(), answer: z.string() }))
+					.max(50)
+					.optional()
+					.describe(
+						"For a follow-up: earlier prompts with the answers of this model, oldest first. leftOut in the result counts those that did not fit",
+					),
 			},
 			annotations: reads,
 		},
-		async ({ prompt, maxTokens, ...choice }) =>
+		async ({ prompt, maxTokens, system, temperature, history, ...choice }) =>
 			structured({
 				answer: await host().anvilRuns.playground.mutate({
 					...chosenModel(choice),
 					prompt,
 					maxTokens,
+					system,
+					temperature,
+					history,
 				}),
 			}),
 	);

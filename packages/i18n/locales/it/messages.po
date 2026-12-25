@@ -1394,6 +1394,9 @@ msgstr "{label} utilizzato"
 msgid "{left} is left for new runs."
 msgstr "Restano {left} per nuove esecuzioni."
 
+msgid "{leftOut, plural, one {The model did not see the oldest question. The conversation is too long for it.} other {The model did not see the # oldest questions. The conversation is too long for it.}}"
+msgstr "{leftOut, plural, one {Il modello non ha visto la domanda meno recente. La conversazione è troppo lunga per il modello.} many {Il modello non ha visto le # domande meno recenti. La conversazione è troppo lunga per il modello.} other {Il modello non ha visto le # domande meno recenti. La conversazione è troppo lunga per il modello.}}"
+
 msgid "{level} · {gate} · {statusLabel}"
 msgstr "{level} · {gate} · {statusLabel}"
 
@@ -2115,6 +2118,9 @@ msgstr "Round seed da 11,5 M$ guidato da Union Square Ventures"
 
 msgid "0 keeps all. Otherwise, when a run ends, Anvil deletes older checkpoints. It keeps the best one, those you keep and those another run needs."
 msgstr "0 li conserva tutti. Altrimenti, al termine di un’esecuzione, Anvil elimina i checkpoint più vecchi. Conserva il migliore, quelli che conservi e quelli che servono a un’altra esecuzione."
+
+msgid "0: the same answer each time"
+msgstr "0: ogni volta la stessa risposta"
 
 msgid "1 checkpoint saved"
 msgstr "1 checkpoint salvato"
@@ -3933,6 +3939,9 @@ msgstr "crescente"
 #. placeholder {0}: dev.name
 msgid "Ask {0} to restart"
 msgstr "Chiedi a {0} di ricominciare"
+
+msgid "Ask a follow-up question"
+msgstr "Fai una domanda di approfondimento"
 
 msgid "Ask a member to add you to this channel"
 msgstr "Chiedi a un membro di aggiungerti a questo canale"
@@ -8100,6 +8109,10 @@ msgstr "Personalizza l'aspetto di Paradev sul tuo dispositivo"
 msgid "Customize keyboard shortcuts for your workflow. Press <0>{0}</0> to open this page anytime."
 msgstr "Personalizza le scorciatoie da tastiera per il tuo flusso di lavoro. Premi <0>{0}</0> per aprire questa pagina in qualsiasi momento."
 
+#. placeholder {0}: formatNumber(cut.length)
+msgid "Cut off ({0})"
+msgstr "Troncate ({0})"
+
 msgid "Cyan"
 msgstr "Ciano"
 
@@ -9473,6 +9486,9 @@ msgstr "Terminata"
 
 msgid "Ending the call"
 msgstr "Chiusura della chiamata"
+
+msgid "Ends with the expected number"
+msgstr "Termina con il numero atteso"
 
 msgid "Ensure no regression"
 msgstr "Assicurati che non ci siano regressioni"
@@ -11078,6 +11094,9 @@ msgstr "Da snapshot del worktree prima e dopo questo turno. Un'altra chat ha lav
 msgid "From snapshots of the worktree before and after this turn. Another chat worked here at the same time, so this list has only the files this chat edited with its file tools. Other changes are listed apart."
 msgstr "Da snapshot del worktree prima e dopo questo turno. Un'altra chat ha lavorato qui nello stesso momento, quindi questo elenco contiene solo i file che questa chat ha modificato con i suoi strumenti per i file. Le altre modifiche sono elencate a parte."
 
+msgid "From the expected answer"
+msgstr "In base alla risposta attesa"
+
 msgid "From your runs"
 msgstr "Dalle tue esecuzioni"
 
@@ -12430,6 +12449,9 @@ msgstr "Installa Paradev su una macchina raggiungibile via ssh, collega Paradev 
 msgid "Instructions"
 msgstr "Istruzioni"
 
+msgid "Instructions that the models get before each prompt"
+msgstr "Istruzioni che i modelli ricevono prima di ogni prompt"
+
 msgid "Integrations"
 msgstr "Integrazioni"
 
@@ -13769,6 +13791,9 @@ msgstr "Il massimo consentito"
 msgid "Longest allowed ({longest})"
 msgstr "Il massimo consentito ({longest})"
 
+msgid "Longest answer, in tokens"
+msgstr "Risposta più lunga, in token"
+
 msgid "Longest run (hours)"
 msgstr "Esecuzione più lunga (ore)"
 
@@ -13994,6 +14019,9 @@ msgstr "Segui i pattern esistenti"
 
 msgid "Match shortcuts to the labels on your keyboard (e.g. ⌘Z always fires on the key labeled \"Z\" — physical KeyY on QWERTZ). When off, shortcuts are anchored to physical key positions and ignore the current input source."
 msgstr "Adatta le scorciatoie alle etichette della tua tastiera (es. ⌘Z si attiva sempre sul tasto etichettato \"Z\" — fisicamente KeyY su QWERTZ). Quando è disattivata, le scorciatoie sono ancorate alle posizioni fisiche dei tasti e ignorano la sorgente di input attuale."
+
+msgid "Matches a regular expression"
+msgstr "Corrisponde a un’espressione regolare"
 
 msgid "Max"
 msgstr "Max"
@@ -22814,6 +22842,9 @@ msgstr "Avvia una nuova sessione"
 msgid "Start or stop the workspace run command"
 msgstr "Avvia o arresta il comando di esecuzione del workspace"
 
+msgid "Start over"
+msgstr "Ricomincia"
+
 msgid "Start run"
 msgstr "Avvia esecuzione"
 
@@ -23424,6 +23455,9 @@ msgstr "Progettazione di sistemi"
 msgid "System memory"
 msgstr "Memoria di sistema"
 
+msgid "System prompt"
+msgstr "Prompt di sistema"
+
 msgid "System RAM share"
 msgstr "Quota di RAM di sistema"
 
@@ -23637,6 +23671,10 @@ msgstr "Di’ a Claude Code o a Codex che cosa vuoi migliorare. Può avviare ese
 msgid "Tell us what is wrong with it. Reporting does not remove the page on its own."
 msgstr "Dicci cosa non va. La segnalazione da sola non rimuove la pagina."
 
+msgid "Temperature"
+msgstr "Temperatura"
+
+msgctxt "how random the answers of a model are"
 msgid "Temperature"
 msgstr "Temperatura"
 
@@ -23875,6 +23913,9 @@ msgstr "L'agente usa le sue skill e i suoi strumenti. L'issue arriva in Linear."
 
 msgid "The agent watching the page reads each comment. It updates the page and replies in the thread."
 msgstr "L'agente che segue la pagina legge ogni commento. Aggiorna la pagina e risponde nel thread."
+
+msgid "The answer stopped at the length limit."
+msgstr "La risposta si è fermata al limite di lunghezza."
 
 msgid "The API key is in the system keychain."
 msgstr "La chiave API è nel portachiavi di sistema."

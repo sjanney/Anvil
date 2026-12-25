@@ -28,6 +28,7 @@ function run(
 
 test("an eval score reads as a share, other metrics as plain numbers", () => {
 	expect(metricFormat("exact_match", 0.8).style).toBe("percent");
+	expect(metricFormat("number_match", 0.8).style).toBe("percent");
 	expect(metricFormat("eval_loss", 0.8).style).toBeUndefined();
 });
 

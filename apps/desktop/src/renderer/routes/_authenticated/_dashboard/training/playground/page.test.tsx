@@ -70,3 +70,76 @@ test("a new click on a link to a model wins over an older choice", async () => {
 	await open(linkToA);
 	expect(picker().textContent).toContain("Run a");
 });
+
+test("the options go to the model with the prompt", async () => {
+	const sent: object[] = [];
+	host = startTestHost({
+		...checkpoints,
+		"anvilRuns.playground": (input: object) => {
+			sent.push(input);
+			return { text: "Hi", cut: false, leftOut: 0 };
+		},
+	});
+	await open(linkToA);
+	const write = (label: string, value: string) =>
+		fireEvent.change(screen.getByLabelText(label), { target: { value } });
+	const ask = async () => {
+		// The test DOM takes 0.7 for a wrong step of 0.1, so a click does not submit.
+		fireEvent.submit(document.querySelector("form") as HTMLElement);
+		await act(settle);
+	};
+	write("Prompt", "Hello");
+	await ask();
+	fireEvent.click(screen.getByRole("button", { name: "Options" }));
+	write("Prompt", "Hello");
+	write("System prompt", "Be brief.");
+	write("Temperature", "0.7");
+	write("Longest answer, in tokens", "20");
+	await ask();
+	expect(sent).toEqual([
+		expect.objectContaining({ prompt: "Hello", maxTokens: 256 }),
+		expect.objectContaining({
+			prompt: "Hello",
+			system: "Be brief.",
+			temperature: 0.7,
+			maxTokens: 20,
+		}),
+	]);
+});
+
+test("a follow-up brings the earlier answers of the same model", async () => {
+	const sent: { prompt: string; history: object[] }[] = [];
+	host = startTestHost({
+		...checkpoints,
+		"anvilRuns.playground": (input: (typeof sent)[number]) => {
+			sent.push(input);
+			if (input.prompt === "Fail") throw new Error("No memory left");
+			return { text: `Answer ${sent.length}`, cut: false, leftOut: 0 };
+		},
+	});
+	await open(linkToA);
+	const prompt = screen.getByLabelText("Prompt") as HTMLTextAreaElement;
+	const ask = async (value: string) => {
+		fireEvent.change(prompt, { target: { value } });
+		fireEvent.submit(document.querySelector("form") as HTMLElement);
+		await act(settle);
+	};
+	await ask("One");
+	expect(prompt.value).toBe("");
+	await ask("Fail");
+	expect(prompt.value).toBe("Fail");
+	await ask("Two");
+	// The question that failed is not a part of the conversation of the model.
+	expect(sent.at(-1)?.history).toEqual([{ prompt: "One", answer: "Answer 1" }]);
+	expect(screen.getByText("Answer 1")).toBeTruthy();
+
+	fireEvent.click(picker());
+	fireEvent.click(screen.getByRole("option", { name: /Run b/ }));
+	await ask("Three");
+	expect(sent.at(-1)?.history).toEqual([]);
+	expect(screen.queryByText("Answer 1")).toBeNull();
+
+	fireEvent.click(screen.getByRole("button", { name: "Start over" }));
+	await ask("Four");
+	expect(sent.at(-1)?.history).toEqual([]);
+});
