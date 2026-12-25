@@ -3420,11 +3420,17 @@ msgstr "Anthropicがこのトークンを拒否しました。"
 msgid "Anvil also stops a run when its loss explodes or is not a number."
 msgstr "損失が発散した場合や数値でない場合も、Anvil は実行を停止します。"
 
+msgid "Anvil can install them in its own Python, so yours does not change. They can take 6 GB of disk space."
+msgstr "Anvil 専用の Python にインストールできるので、お使いの Python は変わりません。最大 6 GB のディスク容量を使うことがあります。"
+
 msgid "Anvil connects with SSH, using your own keys and SSH settings."
 msgstr "Anvil はご自身の鍵と SSH 設定を使って SSH で接続します。"
 
 msgid "Anvil could not load other machines, so this run trains on this machine."
 msgstr "Anvil は他のマシンを読み込めなかったため、この実行はこのマシンでトレーニングします。"
+
+msgid "Anvil could not reach the Python package server. Check your connection."
+msgstr "Python パッケージのサーバーに接続できませんでした。接続を確認してください。"
 
 msgid "Anvil could not reach this machine"
 msgstr "Anvil はこのマシンに接続できませんでした"
@@ -3455,6 +3461,9 @@ msgstr "Anvil は鍵をシステムのキーチェーンに保存し、再表示
 
 msgid "Anvil marks the run canceled. The training can still run on that machine."
 msgstr "Anvil はこの実行をキャンセル済みにします。そのマシンではトレーニングが続く可能性があります。"
+
+msgid "Anvil needs Python 3.10 or newer. Install it from python.org."
+msgstr "Anvil には Python 3.10 以降が必要です。python.org からインストールしてください。"
 
 msgid "Anvil reads Hugging Face Trainer logs, and lines such as \"step 10 loss 0.5\". For any other script, write one line for each step:"
 msgstr "Anvil は Hugging Face Trainer のログと \"step 10 loss 0.5\" のような行を読み取ります。その他のスクリプトでは、ステップごとに 1 行を書き出してください:"
@@ -10494,6 +10503,9 @@ msgstr "お手持ちのデータでオープンモデルをファインチュー
 
 msgid "Fine-tune with LoRA"
 msgstr "LoRA でファインチューニング"
+
+msgid "Fine-tuning needs more Python packages"
+msgstr "ファインチューニングには追加の Python パッケージが必要です"
 
 msgid "Finish review"
 msgstr "レビューを完了"
@@ -21336,6 +21348,9 @@ msgstr "プロジェクトをセットアップ…"
 msgid "Set up this project for Paradev"
 msgstr "このプロジェクトをParadev向けにセットアップ"
 
+msgid "Set up training"
+msgstr "トレーニングを準備"
+
 msgid "Set up with agent"
 msgstr "エージェントでセットアップ"
 
@@ -21368,6 +21383,9 @@ msgstr "新しいワークスペースを準備しています…"
 
 msgid "Setting up this environment in the background"
 msgstr "この環境をバックグラウンドでセットアップしています"
+
+msgid "Setting up training"
+msgstr "トレーニングを準備しています"
 
 msgctxt "Paradev tool"
 msgid "Setting workspace description"
@@ -23677,6 +23695,9 @@ msgstr "差分は最新です。コメントの読み込みだけが失敗しま
 msgid "The disk is full. Free some space, then download it again."
 msgstr "ディスクがいっぱいです。空き容量を増やしてから、もう一度ダウンロードしてください。"
 
+msgid "The disk is full. Free some space, then try again."
+msgstr "ディスクがいっぱいです。空き容量を増やしてから、もう一度お試しください。"
+
 msgid "The dispatcher appears"
 msgstr "ディスパッチャーの登場"
 
@@ -24253,6 +24274,9 @@ msgstr "このビルドには復元できるスナップショットがありま
 msgid "This can take 30 minutes or more. You don't need to stay here: Paradev notifies you if the agent has a question and when it finishes."
 msgstr "30 分以上かかることがあります。ここで待つ必要はありません。エージェントから質問があるときと、エージェントの作業が終わったときに Paradev が通知します。"
 
+msgid "This can take several minutes. You can leave this page."
+msgstr "数分かかることがあります。このページを離れてもかまいません。"
+
 msgid "This cannot be undone."
 msgstr "この操作は元に戻せません。"
 
@@ -24548,6 +24572,9 @@ msgstr "このプルリクエストは利用できなくなりました。"
 
 msgid "This pull request link is invalid."
 msgstr "このプルリクエストのリンクは無効です。"
+
+msgid "This Python has the packages for fine-tuning."
+msgstr "この Python にはファインチューニング用のパッケージが入っています。"
 
 msgid "This recording is too long to transcribe"
 msgstr "この録音は長すぎて文字起こしできません"
@@ -25078,6 +25105,9 @@ msgstr "学習中"
 
 msgid "Training {activeName}"
 msgstr "{activeName} を学習中"
+
+msgid "Training could not be set up"
+msgstr "トレーニングを準備できませんでした"
 
 msgid "Training has cost {spent} of your {limit} limit for {month}"
 msgstr "{month}のトレーニング費用は上限 {limit} のうち {spent} です"

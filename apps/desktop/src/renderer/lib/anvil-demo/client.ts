@@ -158,6 +158,8 @@ function respond(path: string, input: Record<string, unknown>) {
 			}));
 			return resolved;
 		}
+		case "anvilRuns.trainingSetup":
+			return { state: "idle", problem: null, detail: null, isReady: true };
 		case "anvilRuns.compute":
 			return {
 				python: "Python 3.12.8",

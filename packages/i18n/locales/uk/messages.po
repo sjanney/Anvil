@@ -3414,11 +3414,17 @@ msgstr "Anthropic відхилив цей токен."
 msgid "Anvil also stops a run when its loss explodes or is not a number."
 msgstr "Anvil також зупиняє запуск, якщо його функція втрат різко зростає або не є числом."
 
+msgid "Anvil can install them in its own Python, so yours does not change. They can take 6 GB of disk space."
+msgstr "Anvil може встановити їх у власний Python, тож ваш не зміниться. Вони можуть зайняти 6 ГБ на диску."
+
 msgid "Anvil connects with SSH, using your own keys and SSH settings."
 msgstr "Anvil підключається через SSH з вашими ключами та налаштуваннями SSH."
 
 msgid "Anvil could not load other machines, so this run trains on this machine."
 msgstr "Anvil не зміг завантажити інші комп'ютери, тому цей запуск навчається на цьому комп'ютері."
+
+msgid "Anvil could not reach the Python package server. Check your connection."
+msgstr "Anvil не вдалося зв'язатися із сервером пакетів Python. Перевірте з'єднання."
 
 msgid "Anvil could not reach this machine"
 msgstr "Anvil не зміг зв'язатися з цим комп'ютером"
@@ -3449,6 +3455,9 @@ msgstr "Anvil зберігає ключ у системній в'язці клю
 
 msgid "Anvil marks the run canceled. The training can still run on that machine."
 msgstr "Anvil позначить запуск як скасований. Навчання на тому комп'ютері може тривати."
+
+msgid "Anvil needs Python 3.10 or newer. Install it from python.org."
+msgstr "Anvil потрібен Python 3.10 або новіший. Установіть його з python.org."
 
 msgid "Anvil reads Hugging Face Trainer logs, and lines such as \"step 10 loss 0.5\". For any other script, write one line for each step:"
 msgstr "Anvil читає логи Hugging Face Trainer і рядки на зразок \"step 10 loss 0.5\". Для будь-якого іншого скрипту пишіть один рядок на кожен крок:"
@@ -10488,6 +10497,9 @@ msgstr "Донавчіть відкриту модель на своїх дан�
 
 msgid "Fine-tune with LoRA"
 msgstr "Донавчити за допомогою LoRA"
+
+msgid "Fine-tuning needs more Python packages"
+msgstr "Для донавчання потрібно більше пакетів Python"
 
 msgid "Finish review"
 msgstr "Завершити рев'ю"
@@ -21330,6 +21342,9 @@ msgstr "Налаштувати проєкт…"
 msgid "Set up this project for Paradev"
 msgstr "Налаштуй цей проєкт для Paradev"
 
+msgid "Set up training"
+msgstr "Налаштувати навчання"
+
 msgid "Set up with agent"
 msgstr "Налаштувати з агентом"
 
@@ -21362,6 +21377,9 @@ msgstr "Налаштування нового робочого простору�
 
 msgid "Setting up this environment in the background"
 msgstr "Це середовище налаштовується у фоновому режимі"
+
+msgid "Setting up training"
+msgstr "Налаштування навчання"
 
 msgctxt "Paradev tool"
 msgid "Setting workspace description"
@@ -23671,6 +23689,9 @@ msgstr "Diff досі актуальний. Не вдалося завантаж
 msgid "The disk is full. Free some space, then download it again."
 msgstr "Диск заповнений. Звільніть місце та завантажте модель знову."
 
+msgid "The disk is full. Free some space, then try again."
+msgstr "Диск заповнений. Звільніть місце та спробуйте ще раз."
+
 msgid "The dispatcher appears"
 msgstr "З'являється диспетчер"
 
@@ -24247,6 +24268,9 @@ msgstr "Ця збірка не має знімка для відновлення
 msgid "This can take 30 minutes or more. You don't need to stay here: Paradev notifies you if the agent has a question and when it finishes."
 msgstr "Це може тривати 30 хвилин або довше. Вам не потрібно залишатися тут: Paradev повідомить вас, якщо агент матиме запитання і коли він завершить роботу."
 
+msgid "This can take several minutes. You can leave this page."
+msgstr "Це може тривати кілька хвилин. Ви можете залишити цю сторінку."
+
 msgid "This cannot be undone."
 msgstr "Цю дію неможливо скасувати."
 
@@ -24542,6 +24566,9 @@ msgstr "Цей пул-реквест більше недоступний."
 
 msgid "This pull request link is invalid."
 msgstr "Це посилання на пул-реквест недійсне."
+
+msgid "This Python has the packages for fine-tuning."
+msgstr "Цей Python має пакети для донавчання."
 
 msgid "This recording is too long to transcribe"
 msgstr "Цей запис задовгий для розшифрування"
@@ -25072,6 +25099,9 @@ msgstr "Навчання"
 
 msgid "Training {activeName}"
 msgstr "Навчається {activeName}"
+
+msgid "Training could not be set up"
+msgstr "Не вдалося налаштувати навчання"
 
 msgid "Training has cost {spent} of your {limit} limit for {month}"
 msgstr "Навчання коштувало {spent} з вашого ліміту {limit} за {month}"

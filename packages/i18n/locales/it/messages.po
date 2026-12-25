@@ -3420,11 +3420,17 @@ msgstr "Anthropic ha rifiutato questo token."
 msgid "Anvil also stops a run when its loss explodes or is not a number."
 msgstr "Anvil interrompe un’esecuzione anche quando la sua loss esplode o non è un numero."
 
+msgid "Anvil can install them in its own Python, so yours does not change. They can take 6 GB of disk space."
+msgstr "Anvil può installarli in un proprio Python, quindi il tuo non cambia. Possono occupare 6 GB di spazio su disco."
+
 msgid "Anvil connects with SSH, using your own keys and SSH settings."
 msgstr "Anvil si collega con SSH, usando le tue chiavi e impostazioni SSH."
 
 msgid "Anvil could not load other machines, so this run trains on this machine."
 msgstr "Anvil non ha potuto caricare gli altri computer, quindi questa esecuzione si addestra su questo computer."
+
+msgid "Anvil could not reach the Python package server. Check your connection."
+msgstr "Anvil non è riuscito a raggiungere il server dei pacchetti Python. Controlla la connessione."
 
 msgid "Anvil could not reach this machine"
 msgstr "Anvil non ha raggiunto questo computer"
@@ -3455,6 +3461,9 @@ msgstr "Anvil conserva la chiave nel portachiavi di sistema e non la mostra più
 
 msgid "Anvil marks the run canceled. The training can still run on that machine."
 msgstr "Anvil segna l'esecuzione come annullata. L'addestramento può continuare su quel computer."
+
+msgid "Anvil needs Python 3.10 or newer. Install it from python.org."
+msgstr "Anvil richiede Python 3.10 o successivo. Installalo da python.org."
 
 msgid "Anvil reads Hugging Face Trainer logs, and lines such as \"step 10 loss 0.5\". For any other script, write one line for each step:"
 msgstr "Anvil legge i log di Hugging Face Trainer e righe come \"step 10 loss 0.5\". Per qualsiasi altro script, scrivi una riga per ogni passo:"
@@ -10494,6 +10503,9 @@ msgstr "Perfeziona un modello aperto sui tuoi dati o esegui il tuo script di add
 
 msgid "Fine-tune with LoRA"
 msgstr "Esegui il fine-tuning con LoRA"
+
+msgid "Fine-tuning needs more Python packages"
+msgstr "Il fine-tuning richiede altri pacchetti Python"
 
 msgid "Finish review"
 msgstr "Concludi la revisione"
@@ -21336,6 +21348,9 @@ msgstr "Configura il progetto…"
 msgid "Set up this project for Paradev"
 msgstr "Configura questo progetto per Paradev"
 
+msgid "Set up training"
+msgstr "Configura l'addestramento"
+
 msgid "Set up with agent"
 msgstr "Prepara con un agente"
 
@@ -21368,6 +21383,9 @@ msgstr "Configurazione del nuovo workspace…"
 
 msgid "Setting up this environment in the background"
 msgstr "Configurazione di questo ambiente in background"
+
+msgid "Setting up training"
+msgstr "Configurazione dell'addestramento"
 
 msgctxt "Paradev tool"
 msgid "Setting workspace description"
@@ -23677,6 +23695,9 @@ msgstr "Il diff è comunque aggiornato. Solo i commenti non sono stati caricati.
 msgid "The disk is full. Free some space, then download it again."
 msgstr "Il disco è pieno. Libera spazio, poi scaricalo di nuovo."
 
+msgid "The disk is full. Free some space, then try again."
+msgstr "Il disco è pieno. Libera spazio, poi riprova."
+
 msgid "The dispatcher appears"
 msgstr "Compare il dispatcher"
 
@@ -24253,6 +24274,9 @@ msgstr "Questa build non ha uno snapshot da ripristinare"
 msgid "This can take 30 minutes or more. You don't need to stay here: Paradev notifies you if the agent has a question and when it finishes."
 msgstr "Può richiedere 30 minuti o più. Non devi restare qui: Paradev ti avvisa se l'agente ha una domanda e quando ha finito."
 
+msgid "This can take several minutes. You can leave this page."
+msgstr "Può richiedere alcuni minuti. Puoi lasciare questa pagina."
+
 msgid "This cannot be undone."
 msgstr "L'operazione non può essere annullata."
 
@@ -24548,6 +24572,9 @@ msgstr "Questa pull request non è più disponibile."
 
 msgid "This pull request link is invalid."
 msgstr "Questo link alla pull request non è valido."
+
+msgid "This Python has the packages for fine-tuning."
+msgstr "Questo Python contiene i pacchetti per il fine-tuning."
 
 msgid "This recording is too long to transcribe"
 msgstr "Questa registrazione è troppo lunga da trascrivere"
@@ -25078,6 +25105,9 @@ msgstr "In addestramento"
 
 msgid "Training {activeName}"
 msgstr "Addestramento di {activeName}"
+
+msgid "Training could not be set up"
+msgstr "Impossibile configurare l'addestramento"
 
 msgid "Training has cost {spent} of your {limit} limit for {month}"
 msgstr "L'addestramento è costato {spent} del limite di {limit} per {month}"
