@@ -3,7 +3,7 @@ import { existsSync, readdirSync, readFileSync, statSync } from "node:fs";
 import path from "node:path";
 import { RENAMED_PLUGIN_ENTRIES } from "@superset/shared/slash-commands";
 import { getBundledPluginDir } from "./config";
-import { CLAUDE_PLUGIN_NAME } from "./managed-skills";
+import { BUNDLED_SOURCE_NAME } from "./managed-skills";
 
 /**
  * Keeps every bundled plugin skill within the Agent Skills spec
@@ -130,10 +130,10 @@ describe("bundled plugin manifest", () => {
 	it.each([
 		"plugin.json",
 		path.join(".claude-plugin", "plugin.json"),
-	])("%s is named as the plugin is provisioned", (manifest) => {
+	])("%s keeps the name that provisioning replaces", (manifest) => {
 		expect(
 			JSON.parse(readFileSync(path.join(root, manifest), "utf-8")).name,
-		).toBe(CLAUDE_PLUGIN_NAME);
+		).toBe(BUNDLED_SOURCE_NAME);
 	});
 
 	it("ships no command under its old name", () => {

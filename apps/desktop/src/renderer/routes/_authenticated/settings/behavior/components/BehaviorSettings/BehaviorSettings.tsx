@@ -24,6 +24,7 @@ import { ChatSendModeSetting } from "./components/ChatSendModeSetting";
 import { DemoModeSetting } from "./components/DemoModeSetting";
 import { GithubStarRow } from "./components/GithubStarRow";
 import { TelemetrySetting } from "./components/TelemetrySetting";
+import { TrainingExplanationsSetting } from "./components/TrainingExplanationsSetting";
 
 interface BehaviorSettingsProps {
 	visibleItems?: SettingItemId[] | null;
@@ -34,6 +35,11 @@ export function BehaviorSettings({ visibleItems }: BehaviorSettingsProps) {
 	const searchQuery = useSettingsSearchQuery();
 	const showDemo = isItemVisible(
 		SETTING_ITEM_ID.BEHAVIOR_DEMO_MODE,
+		visibleItems,
+	);
+	// ANVIL: the training pages
+	const showTrainingExplanations = isItemVisible(
+		SETTING_ITEM_ID.BEHAVIOR_TRAINING_EXPLANATIONS,
 		visibleItems,
 	);
 	const showConfirmQuit = isItemVisible(
@@ -73,7 +79,11 @@ export function BehaviorSettings({ visibleItems }: BehaviorSettingsProps) {
 		visibleItems,
 	);
 	const showAppSection =
-		showDemo || showConfirmQuit || showResourceMonitor || showParadevAnywhere;
+		showDemo ||
+		showTrainingExplanations ||
+		showConfirmQuit ||
+		showResourceMonitor ||
+		showParadevAnywhere;
 	const showAgentsSection =
 		showAgentSessionPlacement ||
 		showAcpChat ||
@@ -153,6 +163,9 @@ export function BehaviorSettings({ visibleItems }: BehaviorSettingsProps) {
 					<SettingsSection title={t({ message: "App" })}>
 						<div className="rounded-lg border border-border overflow-hidden divide-y divide-border">
 							{showDemo && <DemoModeSetting searchQuery={searchQuery} />}
+							{showTrainingExplanations && (
+								<TrainingExplanationsSetting searchQuery={searchQuery} />
+							)}
 							{showConfirmQuit && (
 								<div className="flex items-center justify-between gap-6 p-4">
 									<div className="space-y-0.5">

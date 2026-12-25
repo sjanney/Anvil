@@ -1,5 +1,6 @@
 import type { Meta, StoryObj } from "@storybook/react-vite";
 import { StoryRouter } from "renderer/lib/storybook/StoryRouter";
+import { useTrainingExplanationsStore } from "renderer/stores/training-explanations";
 import { expect, fn, userEvent, waitFor, within } from "storybook/test";
 import {
 	COMPLETED_RECORD,
@@ -66,6 +67,32 @@ export const Completed: Story = {
 		await expect(canvas.getAllByRole("link", { name: "Try it" })).toHaveLength(
 			3,
 		);
+	},
+};
+
+export const CreateBranch: Story = {
+	args: {
+		run: {
+			...COMPLETED_RECORD,
+			provenance: {
+				workspaceId: null,
+				commit: null,
+				dirty: null,
+				snapshot: "abc",
+			},
+		},
+		onCreateBranch: fn(),
+	},
+	play: async ({ canvas, args }) => {
+		await userEvent.click(
+			canvas.getByRole("button", { name: "More run actions" }),
+		);
+		await userEvent.click(
+			await within(document.body).findByRole("menuitem", {
+				name: "Create branch",
+			}),
+		);
+		await expect(args.onCreateBranch).toHaveBeenCalledOnce();
 	},
 };
 
@@ -158,10 +185,43 @@ export const Overfitting: Story = {
 	play: async ({ canvas }) => {
 		await expect(canvas.getByText(/best at step 300/)).toBeVisible();
 		await expect(canvas.getByText(/not proven yet/)).toBeVisible();
+		await expect(canvas.getByText(/Try to stop near it/)).toBeVisible();
 		await userEvent.click(canvas.getByRole("tab", { name: "Checkpoints" }));
 		await expect(canvas.getByText("step-300").closest("li")).toHaveTextContent(
 			"Best",
 		);
+	},
+};
+
+export const ExplainsAWord: Story = {
+	args: { ...Overfitting.args },
+	play: async ({ canvas }) => {
+		await userEvent.click(
+			await canvas.findByRole("button", {
+				name: "What does “Overfitting” mean?",
+			}),
+		);
+		await waitFor(() =>
+			expect(
+				within(document.body).getByText(/memorizes its training rows/),
+			).toBeVisible(),
+		);
+	},
+};
+
+export const WithoutExplanations: Story = {
+	args: { ...Overfitting.args },
+	beforeEach: () => {
+		useTrainingExplanationsStore.setState({ shown: false });
+		return () => useTrainingExplanationsStore.setState({ shown: true });
+	},
+	play: async ({ canvas }) => {
+		await expect(
+			await canvas.findByText(/That is a sign of overfitting/),
+		).toBeVisible();
+		await expect(
+			canvas.queryByRole("button", { name: /^What does/ }),
+		).not.toBeInTheDocument();
 	},
 };
 
@@ -205,6 +265,30 @@ export const CloseToTheBest: Story = {
 		await expect(
 			canvas.getByText("About the same as the best earlier run"),
 		).toBeVisible();
+	},
+};
+
+export const HintsForTheNextRun: Story = {
+	args: {
+		run: {
+			...LORA_RANK_16_RECORD,
+			progress: {
+				samples: [
+					check(100, 1.4, 1.62),
+					check(200, 1.1, 1.4),
+					check(300, 0.9, 1.25),
+					check(400, 0.7, 1.12),
+				],
+				checkpoints: [],
+				dataReport: { used: 180, held_out: 20, skipped: { too_long: 60 } },
+			},
+		},
+	},
+	play: async ({ canvas }) => {
+		await expect(canvas.getByText("Before the next run")).toBeVisible();
+		await expect(canvas.getByText(/Only 20 rows/)).toBeVisible();
+		await expect(canvas.getByText(/23% of the rows/)).toBeVisible();
+		await expect(canvas.getByText(/still falling at the end/)).toBeVisible();
 	},
 };
 

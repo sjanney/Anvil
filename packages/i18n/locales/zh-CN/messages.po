@@ -181,6 +181,14 @@ msgstr "{0, plural, one {#项失败} other {#项失败}}"
 msgid "{0, plural, one {# file changed} other {# files changed}}"
 msgstr "{0, plural, one {#个文件已更改} other {#个文件已更改}}"
 
+#. placeholder {0}: result.files.length
+msgid "{0, plural, one {# file in the folder} other {# files in the folder}}"
+msgstr "{0, plural, other {文件夹中有 # 个文件}}"
+
+#. placeholder {0}: result.leftOut.length
+msgid "{0, plural, one {# file stays out} other {# files stay out}}"
+msgstr "{0, plural, other {# 个文件未包含}}"
+
 #. placeholder {0}: 4
 msgid "{0, plural, one {# file} other {# files}}"
 msgstr "{0, plural, one {#个文件} other {#个文件}}"
@@ -208,6 +216,10 @@ msgstr "{0, plural, other {# 个标签}}"
 #. placeholder {0}: result.imported
 msgid "{0, plural, one {# login} other {# logins}}"
 msgstr "{0, plural, one {#项登录信息} other {#项登录信息}}"
+
+#. placeholder {0}: leftOut.length
+msgid "{0, plural, one {# new file is not code, so it stayed out.} other {# new files are not code, so they stayed out.}}"
+msgstr "{0, plural, other {# 个新文件不是代码，因此未包含。}}"
 
 #. placeholder {0}: summary.passed
 msgid "{0, plural, one {# passed} other {# passed}}"
@@ -276,6 +288,10 @@ msgstr "{0, plural, one {#个运行中的智能体，隐藏详情} other {#个�
 msgid "{0, plural, one {# running agent: show details} other {# running agents: show details}}"
 msgstr "{0, plural, one {#个运行中的智能体，显示详情} other {#个运行中的智能体，显示详情}}"
 
+#. placeholder {0}: selected.length
+msgid "{0, plural, one {# selected} other {# selected}}"
+msgstr "{0, plural, other {已选择 # 项}}"
+
 #. placeholder {0}: aliveCount ?? 0
 msgid "{0, plural, one {# session running} other {# sessions running}}"
 msgstr "{0, plural, one {#个会话运行中} other {#个会话运行中}}"
@@ -321,6 +337,10 @@ msgstr "{0, plural, one {#个工作区} other {#个工作区}}"
 msgid "{0, plural, one {Anvil lost contact with # run. It may still be training.} other {Anvil lost contact with # runs. They may still be training.}}"
 msgstr "{0, plural, other {Anvil 与 # 个运行失去联系。它们可能仍在训练。}}"
 
+#. placeholder {0}: shown.length
+msgid "{0, plural, one {Archive with # unfinished training run?} other {Archive with # unfinished training runs?}}"
+msgstr "{0, plural, other {还有 # 个训练运行未完成，要归档吗？}}"
+
 #. placeholder {0}: targets.length
 msgid "{0, plural, one {Archived # automation} other {Archived # automations}}"
 msgstr "{0, plural, one {已归档 # 个自动化} other {已归档 # 个自动化}}"
@@ -350,6 +370,10 @@ msgstr "{0, plural, one {正在创建#个工作区...} other {正在创建#个�
 #. placeholder {0}: targets.length
 msgid "{0, plural, one {Delete # automation permanently?} other {Delete # automations permanently?}}"
 msgstr "{0, plural, one {永久删除 # 个自动化？} other {永久删除 # 个自动化？}}"
+
+#. placeholder {0}: items.length
+msgid "{0, plural, one {Delete # item?} other {Delete # items?}}"
+msgstr "{0, plural, other {删除 # 项？}}"
 
 #. placeholder {0}: workspaces.length
 msgid "{0, plural, one {Delete # workspace?} other {Delete # workspaces?}}"
@@ -432,6 +456,10 @@ msgstr "{0, plural, other {全部 # 块 GPU 都可以接受运行}}"
 #. placeholder {0}: gpus.length
 msgid "{0, plural, one {The GPU is training} other {All # GPUs are training}}"
 msgstr "{0, plural, other {全部 # 块 GPU 都在训练}}"
+
+#. placeholder {0}: names.length
+msgid "{0, plural, one {This cancels the training run \"{name}\". Its saved checkpoints stay. To let it finish, delete later.} other {This cancels # training runs. Their saved checkpoints stay. To let them finish, delete later.}}"
+msgstr "{0, plural, =1 {这会取消训练运行“{name}”。已保存的检查点会保留。若要让它完成，请稍后再删除。} other {这会取消 # 个训练运行。已保存的检查点会保留。若要让它们完成，请稍后再删除。}}"
 
 #. placeholder {0}: move.chats.total - move.chats.ready
 msgid "{0, plural, one {This workspace moved. Its # chat stayed here.} other {This workspace moved. Its # chats stayed here.}}"
@@ -567,6 +595,12 @@ msgstr "{0} 已在此组织的任务中使用。"
 msgid "{0} is building self-improving software. It starts with giving engineers the best tools that adapt to their needs over time. We're 3 ex-YC CTOs building a tool that we love."
 msgstr "{0}正在构建能自我改进的软件。第一步，是给工程师最好的工具，并让它随需求一起演进。我们是3位YC出身的前CTO，在做一个自己喜欢的工具。"
 
+#. placeholder {0}: formatBytes(freeDiskBytes)
+#. placeholder {1}: formatBytes(FINE_TUNE_DISK_BYTES)
+#. placeholder {2}: formatBytes(minFreeDiskBytes)
+msgid "{0} is free now. A fine-tune starts with {1}, and a run of your own script with {2}."
+msgstr "当前可用空间为 {0}。微调需要 {1}，运行你自己的脚本需要 {2}。"
+
 #. placeholder {0}: params?.repoFullName
 msgid "{0} is not a repository the GitHub App is installed on"
 msgstr "{0} 不是已安装 GitHub App 的仓库"
@@ -607,9 +641,11 @@ msgid "{0} more. Refine your search"
 msgstr "还有{0}个。请细化搜索"
 
 #. placeholder {0}: formatBytes(usedBytes)
+#. placeholder {0}: formatNumber(current + 1)
 #. placeholder {0}: formatNumber(group.runs.length)
 #. placeholder {1}: formatBytes(totalBytes)
 #. placeholder {1}: formatNumber(group.experiment.maxRuns)
+#. placeholder {1}: formatNumber(matchCount)
 msgid "{0} of {1}"
 msgstr "{0} / {1}"
 
@@ -649,6 +685,10 @@ msgstr "{0}/{totalCount}"
 #. placeholder {0}: formatBytes(freeBytes)
 msgid "{0} of memory is free."
 msgstr "可用显存为 {0}。"
+
+#. placeholder {0}: formatNumber(hint.share, { style: "percent", maximumFractionDigits: 0, })
+msgid "{0} of the rows were left out. Check the reasons before you trust the result."
+msgstr "有 {0} 的行被排除。请先查看原因，再相信结果。"
 
 #. placeholder {0}: formatCompactNumber(payers.own)
 #. placeholder {1}: formatCompactNumber(payers.company)
@@ -1025,6 +1065,9 @@ msgstr "{count, plural, one {#条评论} other {#条评论}}"
 msgid "{count, plural, one {# file} other {# files}}"
 msgstr "{count, plural, one {#个文件} other {#个文件}}"
 
+msgid "{count, plural, one {# item was not deleted.} other {# items were not deleted.}}"
+msgstr "{count, plural, other {# 项未删除。}}"
+
 msgid "{count, plural, one {# more item} other {# more items}}"
 msgstr "{count, plural, other {另外 # 项}}"
 
@@ -1153,6 +1196,9 @@ msgstr "{count}/天"
 
 msgid "{credit} of credit goes toward your next invoices."
 msgstr "{credit} 的抵扣额将用于后续账单。"
+
+msgid "{current} of {count}"
+msgstr "第 {current} 步，共 {count} 步"
 
 msgid "{current} of {total}"
 msgstr "第 {current} 项，共 {total} 项"
@@ -3035,9 +3081,6 @@ msgstr "别名："
 msgid "aliases: {0}"
 msgstr "别名：{0}"
 
-msgid "Align with preference data"
-msgstr "使用偏好数据对齐模型"
-
 msgid "Alive"
 msgstr "运行中"
 
@@ -3426,11 +3469,20 @@ msgstr "Anthropic拒绝了此令牌。"
 msgid "Anvil also stops a run when its loss explodes or is not a number."
 msgstr "当损失激增或不是数字时，Anvil 也会停止运行。"
 
+msgid "Anvil can check the data when Python has the training packages."
+msgstr "Python 装有训练所需的软件包时，Anvil 才能检查数据。"
+
+msgid "Anvil can install them in its own Python, so yours does not change. They can take 6 GB of disk space."
+msgstr "Anvil 可以把它们安装到自己的 Python 中，你的 Python 不会改变。它们可能占用 6 GB 磁盘空间。"
+
 msgid "Anvil connects with SSH, using your own keys and SSH settings."
 msgstr "Anvil 使用您自己的密钥和 SSH 设置通过 SSH 连接。"
 
 msgid "Anvil could not load other machines, so this run trains on this machine."
 msgstr "Anvil 无法加载其他机器，因此本次运行在本机训练。"
+
+msgid "Anvil could not reach the Python package server. Check your connection."
+msgstr "Anvil 无法连接 Python 软件包服务器。请检查网络连接。"
 
 msgid "Anvil could not reach this machine"
 msgstr "Anvil 无法连接到这台机器"
@@ -3447,6 +3499,9 @@ msgstr "Anvil 没有找到 GPU，因此运行会逐个使用 CPU。"
 msgid "Anvil found no GPU. Runs there use the CPU."
 msgstr "Anvil 未发现 GPU。那里的运行使用 CPU。"
 
+msgid "Anvil found no problems."
+msgstr "Anvil 未发现问题。"
+
 msgid "Anvil has no saved code for this run. It saves the code of each run in a Git project."
 msgstr "Anvil 没有保存此运行的代码。在 Git 项目中，它会保存每次运行的代码。"
 
@@ -3462,8 +3517,14 @@ msgstr "Anvil 会在此项目的 Git 文件夹中保留一份副本。如果某�
 msgid "Anvil keeps the key in the system keychain and does not show it again."
 msgstr "Anvil 将密钥保存在系统钥匙串中，且不再显示。"
 
+msgid "Anvil makes a folder that shows how this run was made. Read it before you share it, because the search for keys can miss one. Nothing is uploaded."
+msgstr "Anvil 会创建一个文件夹，展示此运行是如何完成的。分享前请先阅读，因为密钥搜索可能会有遗漏。不会上传任何内容。"
+
 msgid "Anvil marks the run canceled. The training can still run on that machine."
 msgstr "Anvil 会将该运行标记为已取消。那台机器上的训练可能仍在继续。"
+
+msgid "Anvil needs Python 3.10 or newer. Install it from python.org."
+msgstr "Anvil 需要 Python 3.10 或更高版本。请从 python.org 安装。"
 
 msgid "Anvil reads Hugging Face Trainer logs, and lines such as \"step 10 loss 0.5\". For any other script, write one line for each step:"
 msgstr "Anvil 会读取 Hugging Face Trainer 日志以及类似 \"step 10 loss 0.5\" 的行。对于其他脚本，请每一步写入一行："
@@ -3742,6 +3803,9 @@ msgstr "归档"
 msgid "Archive {environmentName}?"
 msgstr "归档 {environmentName}？"
 
+msgid "Archive and keep training"
+msgstr "归档并继续训练"
+
 msgid "Archive automation"
 msgstr "归档自动化"
 
@@ -3911,6 +3975,9 @@ msgstr "就这几行向AI提问…"
 
 msgid "Ask the AI…"
 msgstr "问问AI…"
+
+msgid "Ask the same question to your model and to the model it started from. Evals ask many questions and count the right answers."
+msgstr "向你的模型和它的原始模型提出同一个问题。评估会提出许多问题，并统计答对的数量。"
 
 msgid "Ask to make changes"
 msgstr "请求进行修改"
@@ -4332,6 +4399,9 @@ msgstr "首次在云端运行前，请安装 Paradev GitHub App 并添加 {agent
 
 msgid "Before the first cloud run, install the Paradev GitHub App."
 msgstr "首次在云端运行前，请安装 Paradev GitHub App。"
+
+msgid "Before the next run"
+msgstr "下次运行之前"
 
 msgid "Behind base"
 msgstr "落后于基础分支"
@@ -4781,6 +4851,9 @@ msgstr "可评论"
 msgid "Can edit"
 msgstr "可编辑"
 
+msgid "Can hold a key"
+msgstr "可能包含密钥"
+
 msgid "Can I buy more cloud GB-hours?"
 msgstr "可以购买更多云端 GB 小时吗？"
 
@@ -4933,6 +5006,9 @@ msgstr "截取您屏幕上的内容"
 
 msgid "Card"
 msgstr "卡片"
+
+msgid "Card numbers"
+msgstr "银行卡号"
 
 msgid "Careers"
 msgstr "招聘"
@@ -5243,6 +5319,9 @@ msgstr "正在检查拉取请求"
 msgid "Checking pull requests in {what}"
 msgstr "正在检查 {what} 的拉取请求"
 
+msgid "Checking the data…"
+msgstr "正在检查数据…"
+
 msgid "Checking the download…"
 msgstr "正在校验下载…"
 
@@ -5374,6 +5453,9 @@ msgstr "选择Paradev在什么时候通知你。"
 
 msgid "Choose where agents started from comments, design mode, and Pages open."
 msgstr "选择从评论、设计模式和 Pages 启动的智能体的打开位置。"
+
+msgid "Choose where to train"
+msgstr "选择训练位置"
 
 msgid "CI failed"
 msgstr "CI失败"
@@ -5673,6 +5755,9 @@ msgstr "关闭当前窗格"
 
 msgid "Close the current tab"
 msgstr "关闭当前标签页"
+
+msgid "Close tour"
+msgstr "关闭导览"
 
 msgid "Close Window"
 msgstr "关闭窗口"
@@ -6124,6 +6209,9 @@ msgstr "可组合的表单布局——搭配@superset/ui/form用于react-hook-fo
 
 msgid "Compute"
 msgstr "计算资源"
+
+msgid "Computer"
+msgstr "计算机"
 
 msgid "Conductor chat history. Export it in Conductor under Settings → Account"
 msgstr "Conductor 聊天记录。请在 Conductor 的 Settings → Account 中导出"
@@ -6583,6 +6671,9 @@ msgstr "已复制到剪贴板。"
 msgid "Copied!"
 msgstr "已复制！"
 
+msgid "Copies of another row"
+msgstr "与其他行重复"
+
 msgid "Copy"
 msgstr "复制"
 
@@ -6594,6 +6685,9 @@ msgstr "全部复制"
 
 msgid "Copy as CSV"
 msgstr "复制为 CSV"
+
+msgid "Copy as LaTeX"
+msgstr "复制为 LaTeX"
 
 msgid "Copy as Markdown"
 msgstr "复制为 Markdown"
@@ -6715,6 +6809,9 @@ msgstr "复制所选内容"
 
 msgid "Copy session ID"
 msgstr "复制会话 ID"
+
+msgid "Copy table"
+msgstr "复制表格"
 
 msgid "Copy task ID"
 msgstr "复制任务 ID"
@@ -6978,6 +7075,9 @@ msgstr "无法连接 {deviceName}。"
 msgid "Could not reach a mobile simulator."
 msgstr "无法连接到移动模拟器。"
 
+msgid "Could not reach Hugging Face. Check your connection, then download it again."
+msgstr "无法连接到 Hugging Face。请检查网络连接，然后重新下载。"
+
 msgid "Could not reach the desktop."
 msgstr "无法连接到桌面。"
 
@@ -7106,6 +7206,9 @@ msgstr "无法停止"
 
 msgid "Could not stop the agent"
 msgstr "无法停止智能体"
+
+msgid "Could not stop the training runs"
+msgstr "无法停止训练运行"
 
 msgid "Could not stop watching"
 msgstr "无法停止关注"
@@ -7620,6 +7723,9 @@ msgstr "在 {name} 上创建 API 密钥"
 msgid "Create an automation from this prompt"
 msgstr "根据此提示词创建自动化"
 
+msgid "Create branch"
+msgstr "创建分支"
+
 msgid "Create environment"
 msgstr "创建环境"
 
@@ -7796,6 +7902,9 @@ msgstr "已创建任务"
 
 msgid "Created team \"{trimmedName}\""
 msgstr "已创建团队“{trimmedName}”"
+
+msgid "Created the branch {branch}"
+msgstr "已创建分支 {branch}"
 
 msgctxt "Paradev tool"
 msgid "Created workspace"
@@ -8021,6 +8130,9 @@ msgstr "数据"
 
 msgid "Data & APIs"
 msgstr "数据与 API"
+
+msgid "Data check"
+msgstr "数据检查"
 
 msgid "Data display"
 msgstr "数据展示"
@@ -9285,6 +9397,9 @@ msgstr "邮箱"
 msgid "Email address"
 msgstr "邮箱地址"
 
+msgid "Email addresses"
+msgstr "电子邮件地址"
+
 msgid "Email hidden"
 msgstr "邮箱已隐藏"
 
@@ -9532,6 +9647,9 @@ msgstr "<0>{repoSlug}</0>的每一个星标，自发布起绘制。"
 msgid "Every surface"
 msgstr "全平台覆盖"
 
+msgid "Every training run is on this page. Start one from a template or from your own script, and watch the loss fall while it trains."
+msgstr "所有训练运行都在此页面。从模板或你自己的脚本开始，并在训练时观察损失下降。"
+
 msgid "Every Wednesday at 9am, review this week's merged PRs and update any docs they made stale."
 msgstr "每周三上午9点，回顾本周合并的PR，更新被它们改过时的文档。"
 
@@ -9706,6 +9824,9 @@ msgstr "解释此仓库中的训练流程"
 msgid "Explain to me how this repository works"
 msgstr "讲讲这个仓库是怎么运作的"
 
+msgid "Explain training words"
+msgstr "解释训练术语"
+
 msgctxt "Paradev tool"
 msgid "Explained agent state"
 msgstr "已解释智能体状态"
@@ -9729,6 +9850,12 @@ msgstr "正在探索"
 msgctxt "roadmap"
 msgid "Exploring"
 msgstr "探索中"
+
+msgid "Export and open folder"
+msgstr "导出并打开文件夹"
+
+msgid "Export result"
+msgstr "导出结果"
 
 msgid "Extended thinking: {activeLabel}"
 msgstr "扩展思考：{activeLabel}"
@@ -10472,6 +10599,9 @@ msgstr "在此聊天中查找"
 msgid "Find is not available for this page"
 msgstr "此页面无法使用查找"
 
+msgid "Find models and data"
+msgstr "查找模型和数据"
+
 msgid "Find out why my last run failed"
 msgstr "找出上次运行失败的原因"
 
@@ -10505,6 +10635,9 @@ msgstr "用您的数据微调开放模型，或运行您自己的训练脚本。
 msgid "Fine-tune with LoRA"
 msgstr "使用 LoRA 微调"
 
+msgid "Fine-tuning needs more Python packages"
+msgstr "微调需要更多 Python 软件包"
+
 msgid "Finish review"
 msgstr "完成审查"
 
@@ -10536,6 +10669,10 @@ msgstr "第一页"
 
 msgid "First rows"
 msgstr "前几行"
+
+#. placeholder {0}: formatList(examples.map(String))
+msgid "First rows: {0}"
+msgstr "前几行：{0}"
 
 msgid "First time? Turn on device code sign-in in <0>ChatGPT settings</0>."
 msgstr "首次使用？请在 <0>ChatGPT 设置</0>中开启设备代码登录。"
@@ -11650,6 +11787,9 @@ msgstr "工作方式"
 msgid "How many hidden terminals stay fully loaded ({MIN_TERMINAL_PARKED_RUNTIME_CAP}–{MAX_TERMINAL_PARKED_RUNTIME_CAP}); older ones keep running but reload their last 1,000 lines when reopened"
 msgstr "有多少个隐藏终端保持完整加载（{MIN_TERMINAL_PARKED_RUNTIME_CAP}–{MAX_TERMINAL_PARKED_RUNTIME_CAP}）；更早的终端继续运行，但重新打开时只加载最后1,000行"
 
+msgid "How many times the model is adjusted. Each step uses a few rows. More steps take longer, and with too many the model can start to memorize the rows."
+msgstr "模型被调整的次数。每一步使用几行数据。步数越多耗时越长，步数过多时模型可能开始死记这些行。"
+
 msgid "How many triggers can one automation have?"
 msgstr "一个自动化可以有多少个触发器？"
 
@@ -11658,6 +11798,12 @@ msgstr "Paradev 排行榜上工程师运行了多少智能体工作量：token�
 
 msgid "How much does it cost?"
 msgstr "价格是多少？"
+
+msgid "How much the adapter can learn. A larger one can learn more, but it uses more memory and memorizes a small dataset more easily."
+msgstr "适配器能学到多少。较大的适配器能学得更多，但占用更多内存，也更容易死记小数据集。"
+
+msgid "How much the model changes at each step. If it is too high, the loss jumps or grows. If it is too low, the model learns very slowly."
+msgstr "模型在每一步变化的幅度。过高时，损失会跳动或上升。过低时，模型学得非常慢。"
 
 msgid "How should the agent's actions be approved?"
 msgstr "智能体的操作应如何批准？"
@@ -11691,6 +11837,9 @@ msgstr "我们如何保护代码"
 
 msgid "How we work"
 msgstr "我们的工作方式"
+
+msgid "How wrong the model is on rows that it did not train on. Lower is better. It tells you more about new data than the training loss does."
+msgstr "模型在未参与训练的行上错得有多严重。越低越好。对于新数据，它比训练损失更能说明问题。"
 
 msgid "How you run agents"
 msgstr "运行智能体的方式"
@@ -11792,6 +11941,9 @@ msgstr "如果所有等待中或训练中的付费运行都用满时间限制，
 
 msgid "If this computer never connected to it, first run <0>ssh {shownTarget}</0> once in a terminal and accept its host key."
 msgstr "如果本机从未连接过它，请先在终端中运行一次 <0>ssh {shownTarget}</0> 并接受其主机密钥。"
+
+msgid "If training goes on, the files stay until it ends. If you stop it, the saved checkpoints stay."
+msgstr "如果继续训练，文件会保留到训练结束。如果停止训练，已保存的检查点会保留。"
 
 msgid "If you choose to move, save your branches and export the data you want to keep. Exports do not import Conductor chats into {companyName}."
 msgstr "如果你决定迁移，请保存分支并导出要保留的数据。导出文件不能将 Conductor 聊天导入 {companyName}。"
@@ -12496,6 +12648,9 @@ msgstr "只需几分钟，试用期间可以保留已安装的 T3 Code。"
 msgid "It takes a few minutes. On Conductor Cloud? Start with the <0>cloud guide</0>."
 msgstr "只需几分钟。在用 Conductor Cloud？请先看<0>云端指南</0>。"
 
+msgid "It waits for another download."
+msgstr "正在等待另一个下载完成。"
+
 #. placeholder {0}: formatNumber(first.step)
 msgid "It was {from} at step {0}."
 msgstr "第 {0} 步时为 {from}。"
@@ -12967,6 +13122,9 @@ msgstr "少"
 
 msgid "less than a minute ago"
 msgstr "不到一分钟前"
+
+msgid "Let agents work together"
+msgstr "让智能体协同工作"
 
 msgid "Let an agent use your {browserName} logins?"
 msgstr "允许智能体使用你的 {browserName} 登录信息吗？"
@@ -13534,6 +13692,9 @@ msgstr "退出登录"
 msgid "Log out?"
 msgstr "退出登录？"
 
+msgid "Log scale"
+msgstr "对数刻度"
+
 msgid "Login unverified"
 msgstr "登录未验证"
 
@@ -13557,6 +13718,9 @@ msgstr "标志"
 
 msgid "Logs"
 msgstr "日志"
+
+msgid "Long rows, which can be cut off"
+msgstr "可能被截断的长行"
 
 msgid "Long-horizon reliability crosses a threshold. Work assigned at 6pm is mergeable at 9am often enough that not scheduling the overnight shift feels like leaving a factory idle."
 msgstr "长周期可靠性越过了一个门槛。傍晚6点派出去的活儿，早上9点常常已经可以合并，以至于不排夜班就像让工厂空转。"
@@ -14234,6 +14398,10 @@ msgstr "已连接多个Linear账号。请断开Linear连接，然后连接你想
 
 msgid "More ways to create"
 msgstr "更多创建方式"
+
+#. placeholder {0}: uneven.label
+msgid "Most answers are “{0}”"
+msgstr "大多数答案是“{0}”"
 
 msgid "most developers"
 msgstr "多数开发者"
@@ -15625,6 +15793,9 @@ msgstr "未绑定 · 在设置→链接中配置"
 msgid "Not checked yet"
 msgstr "尚未检查"
 
+msgid "Not code"
+msgstr "不是代码"
+
 msgid "Not configured"
 msgstr "未配置"
 
@@ -15742,6 +15913,15 @@ msgctxt "agent status"
 msgid "Not updating"
 msgstr "未更新"
 
+msgid "Not used, because an eval takes {limit} examples: {over}"
+msgstr "未使用（一次评估最多使用 {limit} 个示例）：{over}"
+
+msgid "Not used, because the prompt or the answer is missing: {missing}"
+msgstr "未使用（缺少提示词或回答）：{missing}"
+
+msgid "Not used, because the text is too long: {long}"
+msgstr "未使用（文本过长）：{long}"
+
 msgid "Not yet. It runs on macOS and Linux. Windows users can join the waitlist from the download button."
 msgstr "暂不支持。目前支持 macOS 和 Linux。Windows 用户可以通过下载按钮加入候补名单。"
 
@@ -15765,6 +15945,9 @@ msgstr "这里没有内容。"
 
 msgid "Nothing installed yet. Start the agent later or write the install script."
 msgstr "尚未安装任何内容。稍后启动智能体，或编写安装脚本。"
+
+msgid "Nothing is running, and its agent has stopped. Open it to continue."
+msgstr "没有任何运行，其智能体也已停止。打开即可继续。"
 
 msgid "Nothing is running. Archive it and create a new one."
 msgstr "没有任何东西在运行。归档它，再建一个。"
@@ -15904,6 +16087,10 @@ msgstr "离线，上次在线 {0}"
 msgid "OK"
 msgstr "确定"
 
+#. placeholder {0}: formatBytes(oldCheckpointBytes)
+msgid "Old checkpoints use {0}. You can keep only the best and the last one of each run."
+msgstr "旧检查点占用 {0}。你可以只保留每次运行的最佳和最后一个。"
+
 msgid "On"
 msgstr "开启"
 
@@ -16025,6 +16212,10 @@ msgstr "在线"
 
 msgid "Online Now"
 msgstr "当前在线"
+
+#. placeholder {0}: formatNumber(hint.rows)
+msgid "Only {0} rows were held back, so the validation loss can change a lot by chance. More rows give a safer answer."
+msgstr "只留出了 {0} 行，因此验证损失可能因偶然因素变化很大。行数越多，结论越可靠。"
 
 msgid "Only {organizationName} admins can invite new people"
 msgstr "只有 {organizationName} 的管理员可以邀请新成员"
@@ -16689,6 +16880,9 @@ msgstr "打开此链接？"
 msgid "Open this run's workspace"
 msgstr "打开此次运行的工作区"
 
+msgid "Open tiny text model"
+msgstr "打开微型文本模型"
+
 msgid "Open workspace"
 msgstr "打开工作区"
 
@@ -16950,6 +17144,9 @@ msgstr "输出已截断"
 
 msgid "Overage"
 msgstr "超额"
+
+msgid "Overfitting"
+msgstr "过拟合"
 
 msgid "Overflow Fade"
 msgstr "溢出渐隐"
@@ -17583,8 +17780,8 @@ msgstr "选择一个包含插件市场文件的仓库。Paradev 会立即同步�
 msgid "Pick a sound or add your own. Custom audio supports .mp3, .wav, and .ogg."
 msgstr "选择一个声音或添加自己的。自定义音频支持.mp3、.wav和.ogg。"
 
-msgid "Pick a theme or follow your system appearance. Browse the <0>marketplace<1/></0> or <2>docs<3/></2>."
-msgstr "选择一个主题，或跟随系统外观。浏览<0>市场<1/></0>或<2>文档<3/></2>。"
+msgid "Pick a theme or follow your system appearance. See <0>more themes and how to make one<1/></0>."
+msgstr "选择一个主题，或跟随系统外观。查看<0>更多主题和制作方法<1/></0>。"
 
 msgid "Pick an environment"
 msgstr "选择环境"
@@ -19162,6 +19359,12 @@ msgstr "移除提及"
 msgid "Remove mention {path}"
 msgstr "移除提及{path}"
 
+msgid "Remove old checkpoints"
+msgstr "移除旧检查点"
+
+msgid "Remove old checkpoints?"
+msgstr "移除旧检查点？"
+
 msgid "Remove pasted text"
 msgstr "移除粘贴的文本"
 
@@ -20057,6 +20260,10 @@ msgstr "行有变更"
 msgid "Rows per page"
 msgstr "每页行数"
 
+#. placeholder {0}: formatList(examples.map(String))
+msgid "Rows: {0}"
+msgstr "行：{0}"
+
 msgid "Run"
 msgstr "运行"
 
@@ -20387,6 +20594,9 @@ msgstr "保存为环境"
 msgid "Save as view"
 msgstr "另存为视图"
 
+msgid "Save chart as picture"
+msgstr "将图表保存为图片"
+
 msgid "Save checkpoint"
 msgstr "保存检查点"
 
@@ -20658,6 +20868,9 @@ msgstr "搜索文件…"
 msgid "Search fonts..."
 msgstr "搜索字体..."
 
+msgid "Search for a better result"
+msgstr "寻找更好的结果"
+
 msgid "Search for a command to run..."
 msgstr "搜索要运行的命令..."
 
@@ -20669,6 +20882,9 @@ msgstr "搜索GitHub议题…"
 
 msgid "Search history"
 msgstr "搜索历史"
+
+msgid "Search Hugging Face for a model or a dataset. Anvil says which models fit on this computer."
+msgstr "在 Hugging Face 上搜索模型或数据集。Anvil 会告诉你哪些模型适合这台电脑。"
 
 msgid "Search in {frameTitle}…"
 msgstr "在{frameTitle}中搜索…"
@@ -20759,6 +20975,9 @@ msgstr "在渲染的文件查看器中搜索文本"
 
 msgid "Search the leaderboard for a fighter"
 msgstr "在排行榜中搜索对手"
+
+msgid "Search the output"
+msgstr "搜索输出"
 
 msgid "Search the web"
 msgstr "搜索网页"
@@ -20929,6 +21148,7 @@ msgid "Select"
 msgstr "选择框"
 
 #. placeholder {0}: automation.name
+#. placeholder {0}: row.name
 msgid "Select {0}"
 msgstr "选择 {0}"
 
@@ -21285,6 +21505,9 @@ msgstr "会话"
 msgid "Sessions · top {0} by cost"
 msgstr "会话 · 按费用排名前{0}"
 
+msgid "Set a goal and a budget. An agent tries ideas and repeats the good ones with other seeds, so a lucky result does not count as better."
+msgstr "设定目标和预算。智能体会尝试各种想法，并用其他种子重复好的想法，因此偶然的好结果不算更好。"
+
 msgid "Set a goal such as a lower validation loss. An agent runs the trials and reports what worked."
 msgstr "设定一个目标，例如更低的验证损失。智能体会进行试验，并报告哪些方法有效。"
 
@@ -21350,6 +21573,9 @@ msgstr "配置项目…"
 msgid "Set up this project for Paradev"
 msgstr "为Paradev配置这个项目"
 
+msgid "Set up training"
+msgstr "设置训练环境"
+
 msgid "Set up with agent"
 msgstr "使用智能体设置"
 
@@ -21382,6 +21608,9 @@ msgstr "正在设置新工作区…"
 
 msgid "Setting up this environment in the background"
 msgstr "正在后台设置此环境"
+
+msgid "Setting up training"
+msgstr "正在设置训练环境"
 
 msgctxt "Paradev tool"
 msgid "Setting workspace description"
@@ -21559,6 +21788,9 @@ msgstr "退出应用时显示确认对话框"
 msgid "Show a microphone in the chat composer. Speech is transcribed by ChatGPT when Codex is signed in to it, otherwise on your Mac when possible, and otherwise by Paradev's servers."
 msgstr "在聊天输入框中显示麦克风。如果 Codex 已登录 ChatGPT，语音由 ChatGPT 转写；否则在可行时于你的 Mac 上转写，再不行则由 Paradev 的服务器转写。"
 
+msgid "Show a question mark beside words such as learning rate and overfitting."
+msgstr "在学习率、过拟合等术语旁显示问号。"
+
 msgid "Show all"
 msgstr "显示全部"
 
@@ -21612,6 +21844,9 @@ msgstr "显示差异面板"
 
 msgid "Show emails"
 msgstr "显示邮箱"
+
+msgid "Show error"
+msgstr "显示错误"
 
 msgid "Show everyone who opened this page"
 msgstr "显示打开过此页面的所有人"
@@ -22104,6 +22339,9 @@ msgstr "小型、中型或大型，最高 8 vCPU 和 16 GB。用量随内存增�
 msgid "Smash your backlog."
 msgstr "清空你的待办清单。"
 
+msgid "Smooth"
+msgstr "平滑"
+
 msgid "Smoother onboarding"
 msgstr "更顺畅的上手流程"
 
@@ -22149,6 +22387,9 @@ msgstr "部分模型按兜底费率计价"
 #. placeholder {0}: error.message
 msgid "Some repositories could not be loaded: {0}"
 msgstr "部分仓库无法加载：{0}"
+
+msgid "Some runs wait for disk space"
+msgstr "部分运行正在等待磁盘空间"
 
 msgid "Some themes were skipped"
 msgstr "部分主题已被跳过"
@@ -22224,6 +22465,9 @@ msgstr "排序方式"
 msgid "Sort by {label}, currently {sortLabel}"
 msgstr "按{label}排序，当前为{sortLabel}"
 
+msgid "Sort runs"
+msgstr "对运行排序"
+
 msgid "Sort workspaces"
 msgstr "排序工作区"
 
@@ -22271,6 +22515,9 @@ msgstr "本月支出，所有提供商"
 
 msgid "Split"
 msgstr "分屏"
+
+msgid "Split a large job between agents. Each worker gets its own workspace, and you can follow all of them on one page."
+msgstr "将大型任务分给多个智能体。每个智能体都有自己的工作区，你可以在一个页面上跟踪它们。"
 
 msgid "Split Along Longer Side"
 msgstr "沿较长边拆分"
@@ -22398,6 +22645,10 @@ msgstr "暂存文件"
 
 msgid "Staged"
 msgstr "已暂存"
+
+msgctxt "experiment status"
+msgid "Stalled"
+msgstr "停滞"
 
 msgid "Standard action strip for pane headers"
 msgstr "面板标题栏的标准操作条"
@@ -22550,6 +22801,9 @@ msgstr "在任务视图中直接从 Linear 或 GitHub 议题启动工作区，�
 
 msgid "Start your first cloud workspace."
 msgstr "启动你的第一个云工作区。"
+
+msgid "Start your first run"
+msgstr "开始你的第一次运行"
 
 msgid "Start, up to {cost}"
 msgstr "开始，最多 {cost}"
@@ -22753,6 +23007,12 @@ msgstr "编辑消息前请先停止智能体"
 
 msgid "Stop this team?"
 msgstr "停止此团队？"
+
+msgid "Stop training and archive"
+msgstr "停止训练并归档"
+
+msgid "Stop training and delete"
+msgstr "停止训练并删除"
 
 msgid "Stop waiting"
 msgstr "停止等待"
@@ -23332,6 +23592,9 @@ msgstr "技术面试"
 msgid "Tell any agent to use the <0>superset</0> CLI to spin up workspaces, run tasks, or manage automations."
 msgstr "让任意智能体用<0>superset</0> CLI来创建工作区、运行任务或管理自动化。"
 
+msgid "Tell Claude Code or Codex what you want to improve. It can start runs, read the results and suggest what to try next."
+msgstr "告诉 Claude Code 或 Codex 你想改进什么。它可以启动运行、读取结果，并建议下一步尝试什么。"
+
 msgid "Tell us what is wrong with it. Reporting does not remove the page on its own."
 msgstr "请告诉我们问题所在。举报本身不会移除该页面。"
 
@@ -23416,6 +23679,9 @@ msgstr "服务条款"
 msgctxt "training section"
 msgid "Test"
 msgstr "测试"
+
+msgid "Test a model"
+msgstr "测试模型"
 
 msgid "test the signup flow on my dev server"
 msgstr "在我的开发服务器上测试注册流程"
@@ -23586,6 +23852,10 @@ msgstr "该自动化的所有者已无法在此组织中使用云端工作区。
 msgid "The best agent will change.<0/>Your workflow shouldn't."
 msgstr "最好的智能体会变。<0/>你的工作流不该变。"
 
+#. placeholder {0}: formatNumber(hint.bestStep)
+msgid "The best point was step {0}. Try to stop near it, or train on more varied data."
+msgstr "最佳点是第 {0} 步。可以尝试在其附近停止，或使用更多样的数据训练。"
+
 msgid "The box came back at {actual} vCPU instead of {wanted}. Restart it to try again."
 msgstr "机器以 {actual} vCPU 启动，而不是 {wanted} vCPU。请重启后重试。"
 
@@ -23688,6 +23958,12 @@ msgstr "此次运行开始时设备处于离线状态。设备可能处于睡眠
 msgid "The diff is still up to date. Only comments failed to load."
 msgstr "差异仍是最新的，只是评论没能加载。"
 
+msgid "The disk is full. Free some space, then download it again."
+msgstr "磁盘已满。请释放一些空间，然后重新下载。"
+
+msgid "The disk is full. Free some space, then try again."
+msgstr "磁盘已满。请释放一些空间，然后重试。"
+
 msgid "The dispatcher appears"
 msgstr "调度员出现"
 
@@ -23744,6 +24020,9 @@ msgstr "首次运行时创建，之后的运行复用它"
 
 msgid "The first teams, small ones, ship majority-agent code without reading every line, and their defect rates hold. Nothing mystical behind it: review layers, canaries, fast rollback, and a habit of writing specifications instead of code."
 msgstr "第一批团队，规模都不大，在不逐行阅读的情况下交付了以智能体为主的代码，缺陷率并没有恶化。背后没什么玄学：分层审查、灰度发布、快速回滚，以及写规格而不是写代码的习惯。"
+
+msgid "The folder has no code, because Anvil saved none for this run."
+msgstr "Anvil 没有此运行的已保存代码，因此文件夹中也没有代码。"
 
 msgid "The folder that holds the marketplace file, if it is not at the root."
 msgstr "如果市场文件不在根目录，填写包含它的文件夹。"
@@ -23857,6 +24136,9 @@ msgstr "模型拒绝继续"
 msgid "The model gave an empty answer."
 msgstr "模型给出了空回答。"
 
+msgid "The model memorizes its training rows and gets worse on new ones. You can try an earlier checkpoint, fewer steps, or more varied data."
+msgstr "模型死记训练用的行，在新行上表现变差。可以尝试更早的检查点、更少的步数或更多样的数据。"
+
 msgid "The most it can cost includes {setup} minutes of setup, to start the machine and to copy the results back."
 msgstr "最高费用包含 {setup} 分钟的准备时间，用于启动机器和将结果复制回来。"
 
@@ -23886,6 +24168,9 @@ msgstr "网络连接已变更"
 
 msgid "The new account becomes the default. Your previous sign-in stays available."
 msgstr "新账户将成为默认账户。之前的登录仍可使用。"
+
+msgid "The number that decides what is random in a run, such as the order of the rows. If other seeds give a similar result, it is less likely to be luck."
+msgstr "决定一次运行中哪些内容是随机的数字，例如行的顺序。如果其他种子得到相近的结果，就不太可能是运气。"
 
 msgid "The open-source workspace for Claude Code, Codex, and any agent. Locally or in the cloud."
 msgstr "开源工作区，容纳Claude Code、Codex和任何智能体。本地或云端皆可运行。"
@@ -24074,6 +24359,9 @@ msgstr "该团队邀请已过期或不存在。请向团队所有者索取新链
 msgid "The template for new workspaces could not be made; the current build was kept"
 msgstr "无法创建用于新工作区的模板；已保留当前构建"
 
+msgid "The tiny text model trains on this computer and needs no GPU. Open it, check the settings and start."
+msgstr "微型文本模型在这台电脑上训练，不需要 GPU。打开它，检查设置，然后开始。"
+
 msgid "The title shows everywhere this page is listed and in its link preview."
 msgstr "标题会显示在此页面列出的所有位置以及链接预览中。"
 
@@ -24093,6 +24381,11 @@ msgstr "用户希望提示框只显示快捷键。\n"
 "1. 找到提示框的调用位置。\n"
 "2. 去掉标签，保留 `HotkeyLabel` 键帽。\n"
 "3. 确认 Kbd 样式在标签背景上仍然可见。"
+
+#. placeholder {0}: formatBytes(progress.savedBytes)
+#. placeholder {1}: formatBytes(progress.totalBytes)
+msgid "The weights are downloading to this machine: {0} of {1}."
+msgstr "正在将权重下载到这台机器：{0} / {1}。"
 
 msgid "The weights are downloading to this machine."
 msgstr "权重正在下载到这台机器。"
@@ -24259,6 +24552,9 @@ msgstr "此构建没有可恢复的快照"
 msgid "This can take 30 minutes or more. You don't need to stay here: Paradev notifies you if the agent has a question and when it finishes."
 msgstr "这可能需要 30 分钟或更长时间。你不必留在这里：智能体有问题时以及完成时，Paradev 会通知你。"
 
+msgid "This can take several minutes. You can leave this page."
+msgstr "这可能需要几分钟。你可以离开此页面。"
+
 msgid "This cannot be undone."
 msgstr "此操作无法撤销。"
 
@@ -24371,6 +24667,14 @@ msgstr "该文件"
 
 msgid "This file is empty or was deleted."
 msgstr "这个文件为空或已被删除。"
+
+#. placeholder {0}: formatBytes(data?.bytes ?? 0)
+msgid "This frees about {0}. Each run keeps its best and its last checkpoint, the ones that you chose to keep, and all that have no score. You cannot undo this."
+msgstr "这将释放约 {0}。每次运行会保留最佳和最后一个检查点、你选择保留的检查点，以及所有没有分数的检查点。此操作无法撤销。"
+
+#. placeholder {0}: formatBytes(bytes)
+msgid "This frees about {0}. Runs lose their metrics, logs and checkpoints. Other tools that use a deleted model must download it again. You cannot undo this."
+msgstr "这将释放约 {0}。运行会失去其指标、日志和检查点。使用已删除模型的其他工具需要重新下载。此操作无法撤销。"
 
 msgid "This GitHub installation is already connected to another Paradev organization. Disconnect it there, or uninstall the Paradev GitHub App, then try again."
 msgstr "这个GitHub安装已连接到另一个Paradev组织。请先在那里断开连接，或卸载Paradev GitHub App，然后重试。"
@@ -24555,6 +24859,9 @@ msgstr "此拉取请求已不可用。"
 msgid "This pull request link is invalid."
 msgstr "这个拉取请求链接无效。"
 
+msgid "This Python has the packages for fine-tuning."
+msgstr "此 Python 已有微调所需的软件包。"
+
 msgid "This recording is too long to transcribe"
 msgstr "这段录音太长，无法转写"
 
@@ -24578,6 +24885,9 @@ msgstr "此仓库不允许从这里合并。"
 
 msgid "This run"
 msgstr "此运行"
+
+msgid "This run measured only the training loss. That does not show how the model does on new data. Hold some rows back and measure them too."
+msgstr "此运行只测量了训练损失，无法说明模型在新数据上的表现。请留出一些行并一并测量。"
 
 msgid "This schedule has no runs left."
 msgstr "此计划已没有剩余的运行。"
@@ -24940,6 +25250,9 @@ msgstr "差距太小，无法判定：{name} 与基线的结果在不同种子�
 msgid "Too close to call. <0>{0}</0> is slightly ahead ({metric} {1}), but the difference can come from the seed."
 msgstr "差距太小，无法判定。<0>{0}</0> 略微领先（{metric} {1}），但差异可能来自种子。"
 
+msgid "Too large"
+msgstr "太大"
+
 msgctxt "the model does not fit in memory"
 msgid "Too large"
 msgstr "太大"
@@ -25046,6 +25359,9 @@ msgstr "总花费"
 msgid "Total tokens published"
 msgstr "已公开的 Token 总数"
 
+msgid "Tour of Anvil"
+msgstr "Anvil 导览"
+
 msgid "Trace charges and subscriptions"
 msgstr "追踪扣款和订阅"
 
@@ -25070,6 +25386,9 @@ msgstr "已跟踪"
 msgid "Train a character model on sample text using Python 3."
 msgstr "使用 Python 3 在示例文本上训练字符级模型。"
 
+msgid "Train a model"
+msgstr "训练模型"
+
 msgid "Train a tiny model from scratch"
 msgstr "从零开始训练微型模型"
 
@@ -25079,11 +25398,22 @@ msgstr "训练全部权重"
 msgid "Train from scratch on sample text for 60 steps. Saves validation loss and a checkpoint."
 msgstr "使用示例文本从零开始训练 60 步。保存验证损失和一个检查点。"
 
+msgid "Train on this computer, on your own machines over SSH, or on a rented GPU with a spending limit. Nothing that costs money starts before you approve it."
+msgstr "在这台电脑上、通过 SSH 在你自己的机器上，或在有支出上限的租用 GPU 上训练。任何需要花钱的操作都要经你批准才会开始。"
+
 msgid "Training"
 msgstr "训练中"
 
 msgid "Training {activeName}"
 msgstr "正在训练 {activeName}"
+
+#. placeholder {0}: formatNumber(usable)
+#. placeholder {1}: formatNumber(rows)
+msgid "Training can use {0} of {1} rows."
+msgstr "{1} 行中有 {0} 行可用于训练。"
+
+msgid "Training could not be set up"
+msgstr "无法设置训练环境"
 
 msgid "Training has cost {spent} of your {limit} limit for {month}"
 msgstr "{month}的训练费用为 {spent}，上限 {limit}"
@@ -25871,9 +26201,6 @@ msgstr "请使用小写字母、数字、连字符和下划线"
 msgid "Use more browser features: {features}"
 msgstr "使用更多浏览器功能：{features}"
 
-msgid "Use pairs of better and worse answers."
-msgstr "使用由较好和较差回答组成的配对。"
-
 msgid "Use Paradev anywhere"
 msgstr "随处使用 Paradev"
 
@@ -25991,6 +26318,9 @@ msgstr "验证损失"
 msgid "Validation loss {0}"
 msgstr "验证损失 {0}"
 
+msgid "Validation loss did not get better than at the start. Check that the data is what you expect, then try another learning rate."
+msgstr "验证损失没有比开始时更好。请先确认数据符合预期，再尝试其他学习率。"
+
 msgid "Validation loss is at or near its best, so there is no sign of overfitting."
 msgstr "验证损失处于或接近最佳值，因此没有过拟合的迹象。"
 
@@ -25998,6 +26328,9 @@ msgstr "验证损失处于或接近最佳值，因此没有过拟合的迹象。
 #. placeholder {1}: formatNumber( signal.bestValue, metricFormat("loss", signal.bestValue), )
 msgid "Validation loss was best at step {0} ({1}), while training loss kept falling. That is a sign of overfitting."
 msgstr "验证损失在第 {0} 步最佳（{1}），而训练损失仍在持续下降。这是过拟合的迹象。"
+
+msgid "Validation loss was still falling at the end. More steps may lower it further."
+msgstr "验证损失在结束时仍在下降。增加步数可能使其进一步降低。"
 
 msgid "Value"
 msgstr "值"
@@ -26198,6 +26531,10 @@ msgctxt "Paradev tool"
 msgid "Waited for terminal output"
 msgstr "已等待终端输出"
 
+msgid "Waiting"
+msgstr "等待中"
+
+msgctxt "model download"
 msgid "Waiting"
 msgstr "等待中"
 
@@ -26476,6 +26813,9 @@ msgstr "你想做什么？"
 
 msgid "What do you want to train?"
 msgstr "你想训练什么？"
+
+msgid "What does “{name}” mean?"
+msgstr "“{name}”是什么意思？"
 
 msgid "What early users say"
 msgstr "早期用户怎么说"

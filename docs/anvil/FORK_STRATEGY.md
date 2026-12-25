@@ -42,23 +42,28 @@ with small, predictable merges.
 | Deep links | Schemes `anvil` and `anvil-dev` | `packages/shared/src/constants.ts` |
 | App home | `~/.anvil` | `packages/agent-setup/src/paths.ts` |
 | No sharing with an installed Paradev | Legacy profile pin and `~/.superset` move turned off | `apps/desktop/src/main/index.ts`, `legacy-home-move.ts` |
+| Cursor and Gemini hooks | The shared settings run the script of the copy that owns the terminal, so two copies of Anvil do not break each other | `packages/agent-setup/src/anvil-hook-command.ts`, `agent-wrappers-cursor.ts`, `agent-wrappers-gemini.ts` |
 | CLI | Shown name `anvil`; `paradev` and `superset` stay as aliases | `cli.config.ts`, `bin-aliases.ts`, `bundled-cli.ts` |
 | Icons and mark | Replaced files; SVG sources in `docs/anvil/assets`. The mark is `renderer/components/AnvilMark` | icon files, `SupersetLogo.tsx` |
 | Hardcoded names outside the catalogs | "Paradev" changed to "Anvil" in string literals: CLI output, host service errors, agent wrappers, prompts, checkpoint commit author. One-word swaps, not marked line by line | `packages/cli`, `packages/host-service`, `packages/agent-setup`, `packages/shared`, `apps/desktop` |
 | Updates | Signed releases download new versions from Anvil's GitHub releases. The feed address is set at build time, never to upstream's, which would replace Anvil with Paradev. Test builds only say that a newer release exists | `auto-updater.ts`, `latest-release.ts`, `scripts/sign-mac-app.ts`, `electron-builder.ts`, `build-desktop.yml` |
 | Help links, release notes card, "Submit a prompt" | Removed: they led to Paradev's team | `menu.ts`, `HelpSubMenu.tsx`, `SettingsSidebar.tsx`, `OnboardingHelpLinks.tsx`, `DashboardSidebar.tsx` |
+| Automations, Pages, members, invites, new organizations | Not offered: they need Paradev's hosted service. One list holds them, with the hidden settings sections | `renderer/lib/anvil-hosted-only`, `useRailDestinations.tsx`, `OrganizationDropdown.tsx`, `useInviteMember.ts` |
 | Repository files | README, contributing, security, issue and PR templates written for Anvil. On a merge, keep Anvil's version | `README.md`, `CONTRIBUTING.md`, `SECURITY.md`, `DEVELOPMENT.md`, `CODE_OF_CONDUCT.md`, `.github/` |
 | Paradev's workflows | Deleted, with the files that only they used. Anvil keeps `anvil-ci.yml`, `build-desktop.yml` and `release-desktop.yml`. If a merge brings others back, delete them again | `.github/workflows`, `.github/actions`, `.github/templates`, `scripts/deploy-paradev-staging` |
 | Tools of the agents that Anvil starts | Claude and Codex get `anvil run mcp`, in chats and terminals. Paradev's cloud tools are hidden | `packages/agent-setup/src/anvil-tools.ts`, `managed-skills.ts`, the Claude and Codex wrappers, `acpAdapter.ts`, `acpLaunch.ts` |
+| Skills in the user's home folder | Anvil writes to `~/.claude/skills/anvil`, `~/.agents/skills/anvil-*` and `~/.agents/commands/anvil`, with its own marks. Paradev deletes any folder with its marks that it did not write, so never use them. The bundle keeps Paradev's names, and they change when it is copied | `packages/agent-setup/src/anvil-skill-names.ts`, `managed-skills.ts` |
+| Skills that need Paradev's cloud | Seven bundled skills are given to no agent and not listed. The other copies start with a note that says which steps to skip | `packages/shared/src/plugins/anvil-skills.ts`, `anvil-skill-names.ts`, `managed-skills.ts`, `SkillsList.tsx` |
 | Instructions and tools for coding agents | Written for Anvil. Paradev's skills and commands for its cloud, mobile app, billing and tickets are deleted, and so are the settings that connected agents to its services. On a merge, keep Anvil's version, and delete what comes back | `AGENTS.md`, `.agents/`, `.claude/settings.json`, `.codex/config.toml`, `.mastracode/mcp.json`, `opencode.json`, `.paradev/config.*` |
 | Pages | Need Paradev's cloud storage. Publishing says so, and agents are not sent there instead of an artifact | `page/page.ts`, `page/assets/assets.ts`, `artifact-guard.template.sh` |
+| `anvil update`, `anvil hosts add`, `anvil feedback` | The first two would install Paradev's builds, so they stop and say what to do instead. Feedback from a local Anvil points to this repo's issues | `packages/cli/src/lib/anvil-unavailable.ts`, `support/anvil-feedback.ts` |
 | Star button, changelog feed, first-open email event | The button stars this repo. The other two contacted paradev.com and Resend, and are off in Anvil | `github-star/index.ts`, `useReleaseNotesCard.tsx`, `activation-events.ts` |
+| Dark themes | Nine more are built in, from `packages/shared/src/themes/anvil-dark`. Their ids start with `anvil-`, so imported themes with the same names stay | `themes/built-in/index.ts`, `ThemeSection.tsx` |
 | Build and demo files committed by mistake | Deleted. If a merge brings them back, delete them again | `packages/cli/*.bun-build`, `packages/cli/demo` |
 
 Kept as "Paradev" on purpose: `LICENSE`, the translated READMEs in `readme/`, the terminal
-version reply `Paradev (xterm.js)` (agents detect it), `anvil feedback` (it sends
-to the Paradev team), hosted service URLs, and old app names used to find
-existing data.
+version reply `Paradev (xterm.js)` (agents detect it), hosted service URLs, and
+old app names used to find existing data.
 
 Not rebranded yet (follow-up, low risk): marketing site, docs site, mobile app,
 email templates, the `COMPANY` URLs (they still point at paradev.com /

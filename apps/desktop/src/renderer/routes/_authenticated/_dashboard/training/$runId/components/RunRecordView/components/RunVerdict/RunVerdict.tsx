@@ -1,6 +1,7 @@
 import { Trans } from "@lingui/react/macro";
 import { useFormat } from "@superset/i18n/use-format";
 import type { ReactNode } from "react";
+import { TermHint } from "../../../../../components/TermHint";
 import type { RunRecord } from "../../../../../types";
 import { metricDirection } from "../../../../../utils/bestRunByMetric";
 import { isCloseResult } from "../../../../../utils/isCloseResult";
@@ -113,7 +114,12 @@ export function RunVerdict({
 			>
 				{comparison}{" "}
 				{!isRepeated && (
-					<Trans>With one seed, this gap can be luck. Run another seed.</Trans>
+					<>
+						<Trans>
+							With one seed, this gap can be luck. Run another seed.
+						</Trans>{" "}
+						<TermHint term="seed" />
+					</>
 				)}
 			</Verdict>
 		);

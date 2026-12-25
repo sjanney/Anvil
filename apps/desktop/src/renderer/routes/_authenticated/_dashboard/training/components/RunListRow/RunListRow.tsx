@@ -11,6 +11,7 @@ import { RunStatusGlyph } from "../RunStatusGlyph";
 export function RunListRow({
 	run,
 	name,
+	value,
 	placeName,
 	now,
 	isOpen,
@@ -21,6 +22,8 @@ export function RunListRow({
 	run: TrainingRunRow;
 	/** The part of the name that tells this run from the others of its group. */
 	name: string;
+	/** Shown in place of the main result. */
+	value?: string;
 	/** Set for a run that trains somewhere else. */
 	placeName?: string | null;
 	now: number;
@@ -100,16 +103,21 @@ export function RunListRow({
 					"tabular-nums",
 					isOpen && result ? "text-foreground" : "text-muted-foreground",
 					run.status === "failed" && "text-destructive",
-					isLost && "text-amber-600 dark:text-amber-400",
+					isLost && "text-warning",
 				)}
 			>
 				{isLost
 					? t`No answer`
-					: result
-						? formatNumber(result.value, metricFormat(result.key, result.value))
-						: showsStatus && run.status !== "running"
-							? statusLabel(run.status)
-							: null}
+					: value !== undefined
+						? value
+						: result
+							? formatNumber(
+									result.value,
+									metricFormat(result.key, result.value),
+								)
+							: showsStatus && run.status !== "running"
+								? statusLabel(run.status)
+								: null}
 			</span>
 			<span className="hidden min-w-12 whitespace-nowrap text-right text-muted-foreground text-xs tabular-nums @min-[270px]:inline">
 				{formatCompactRelativeTime(

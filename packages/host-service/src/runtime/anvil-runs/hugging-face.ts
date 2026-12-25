@@ -307,12 +307,23 @@ export async function previewDataset(id: string) {
 }
 
 type DownloadState =
+	| "queued"
 	| "downloading"
 	| "downloaded"
 	| "failed"
+	| "offline"
+	| "disk-full"
 	| "unavailable"
 	| "access-required"
 	| "canceled";
+
+const EXIT_STATES: Record<number, DownloadState> = {
+	0: "downloaded",
+	10: "unavailable",
+	11: "access-required",
+	12: "offline",
+	13: "disk-full",
+};
 
 // Copies of the weights for other tools. PyTorch and MLX read the Safetensors files.
 const UNUSED_FILES = [
@@ -330,33 +341,80 @@ const UNUSED_FILES = [
 ];
 
 const downloadScript = `
-import sys
+import errno, sys
 
 try:
-    from huggingface_hub import snapshot_download
+    from huggingface_hub import HfApi, snapshot_download
     from huggingface_hub.errors import GatedRepoError, RepositoryNotFoundError
 except ImportError:
     sys.exit(10)
 
+OFFLINE = {"ConnectionError", "Timeout", "TransportError", "LocalEntryNotFoundError", "OfflineModeIsEnabled"}
+
+def exit_code(error):
+    seen = []
+    while error is not None and error not in seen:
+        seen.append(error)
+        if isinstance(error, OSError) and error.errno in (errno.ENOSPC, errno.EDQUOT):
+            return 13
+        # By name, because the network library differs between versions.
+        if any(kind.__name__ in OFFLINE for kind in type(error).__mro__):
+            return 12
+        error = error.__cause__ or error.__context__
+    return 1
+
+endpoint = "https://huggingface.co"
 try:
-    snapshot_download(repo_id=sys.argv[1], endpoint="https://huggingface.co", ignore_patterns=sys.argv[2:])
+    # Without a network, snapshot_download can return an unfinished copy as if it were complete.
+    HfApi(endpoint=endpoint).model_info(sys.argv[1], timeout=15)
+    snapshot_download(repo_id=sys.argv[1], endpoint=endpoint, ignore_patterns=sys.argv[2:])
 except (GatedRepoError, RepositoryNotFoundError):
     sys.exit(11)
-except Exception:
-    sys.exit(1)
+except Exception as error:
+    sys.exit(exit_code(error))
 `.trim();
 
+interface DownloadJob {
+	id: string;
+	interpreter: string;
+	child?: ChildProcess;
+	totalBytes: number | null;
+	canceled: boolean;
+}
+
+/** The bytes of a model that are on the disk, with the files that are not complete. */
+async function savedBytes(cache: string, id: string) {
+	const blobs = join(cache, cacheFolder(id), "blobs");
+	const names = await readdir(blobs).catch(() => []);
+	const sizes = await Promise.all(
+		names.map((name) =>
+			stat(join(blobs, name)).then(
+				({ size }) => size,
+				() => 0,
+			),
+		),
+	);
+	return sizes.reduce((sum, size) => sum + size, 0);
+}
+
+/** Downloads one model at a time, in the order of the requests. */
 export class HubDownloads {
 	private readonly states = new Map<string, DownloadState>();
-	private active:
-		| { id: string; child: ChildProcess; canceled: boolean }
-		| undefined;
+	private readonly waiting: DownloadJob[] = [];
+	private active: DownloadJob | undefined;
 
-	constructor(private readonly cache?: string) {}
+	constructor(
+		private readonly cache = hubCache(),
+		private readonly readSize = readDownloadSize,
+	) {}
 
 	/** This session's downloads, then every other model that the machine already has. */
 	async list() {
-		const cached = await listCachedModels(this.cache);
+		const { active } = this;
+		const [cached, saved] = await Promise.all([
+			listCachedModels(this.cache),
+			active ? savedBytes(this.cache, active.id) : 0,
+		]);
 		const known = new Map(cached.map((model) => [model.id, model]));
 		return [
 			...Array.from(this.states, ([id, status]) => ({
@@ -364,16 +422,24 @@ export class HubDownloads {
 				textGeneration: false,
 				...known.get(id),
 				id,
-				status:
-					status !== "downloading" && known.has(id) ? "downloaded" : status,
+				status: !this.isPending(id) && known.has(id) ? "downloaded" : status,
+				progress:
+					active?.id === id && active.totalBytes
+						? {
+								savedBytes: Math.min(saved, active.totalBytes),
+								totalBytes: active.totalBytes,
+							}
+						: null,
 			})),
-			...cached.filter(({ id }) => !this.states.has(id)),
+			...cached
+				.filter(({ id }) => !this.states.has(id))
+				.map((model) => ({ ...model, progress: null })),
 		];
 	}
 
 	async remove(id: string) {
-		if (this.active?.id === id) return false;
-		await rm(join(this.cache ?? hubCache(), cacheFolder(id)), {
+		if (this.isPending(id)) return false;
+		await rm(join(this.cache, cacheFolder(id)), {
 			recursive: true,
 			force: true,
 		});
@@ -382,49 +448,78 @@ export class HubDownloads {
 	}
 
 	start(id: string, interpreter = "python3") {
-		if (this.active) return this.active.id === id;
+		if (this.isPending(id)) return;
 		if (this.states.size >= MAX_DOWNLOAD_HISTORY && !this.states.has(id)) {
-			const oldest = this.states.keys().next().value;
+			const oldest = [...this.states.keys()].find(
+				(known) => !this.isPending(known),
+			);
 			if (oldest) this.states.delete(oldest);
 		}
-		this.states.set(id, "downloading");
+		this.states.set(id, "queued");
+		this.waiting.push({ id, interpreter, totalBytes: null, canceled: false });
+		this.startNext();
+	}
+
+	cancel(id: string) {
+		const position = this.waiting.findIndex((job) => job.id === id);
+		if (position >= 0) {
+			this.waiting.splice(position, 1);
+			this.states.set(id, "canceled");
+		} else if (this.active?.id === id) {
+			this.active.canceled = true;
+			this.active.child?.kill();
+		}
+	}
+
+	stop() {
+		for (const { id } of [...this.waiting]) this.cancel(id);
+		if (this.active) this.cancel(this.active.id);
+	}
+
+	private isPending(id: string) {
+		return this.active?.id === id || this.waiting.some((job) => job.id === id);
+	}
+
+	private startNext() {
+		if (this.active) return;
+		const job = this.waiting.shift();
+		if (!job) return;
+		this.active = job;
+		this.states.set(job.id, "downloading");
+		this.readSize(job.id).then(
+			(bytes) => {
+				job.totalBytes = bytes;
+			},
+			() => {},
+		);
 		const child = spawn(
-			interpreter,
-			["-c", downloadScript, id, ...UNUSED_FILES],
+			job.interpreter,
+			["-c", downloadScript, job.id, ...UNUSED_FILES],
 			{
-				env: { ...process.env, HF_HUB_DISABLE_PROGRESS_BARS: "1" },
+				env: {
+					...process.env,
+					HF_HUB_CACHE: this.cache,
+					HF_HUB_DISABLE_PROGRESS_BARS: "1",
+				},
 				stdio: "ignore",
 			},
 		);
-		const job = { id, child, canceled: false };
-		this.active = job;
+		job.child = child;
 		let spawnFailed = false;
 		child.once("error", () => {
 			spawnFailed = true;
 		});
 		child.once("close", (code) => {
-			this.active = undefined;
-			const status = job.canceled
-				? "canceled"
-				: code === 0
-					? "downloaded"
-					: spawnFailed || code === 10
+			this.states.set(
+				job.id,
+				job.canceled
+					? "canceled"
+					: spawnFailed
 						? "unavailable"
-						: code === 11
-							? "access-required"
-							: "failed";
-			this.states.set(id, status);
+						: (EXIT_STATES[code ?? 1] ?? "failed"),
+			);
+			this.active = undefined;
+			this.startNext();
 		});
-		return true;
-	}
-
-	cancel(id: string) {
-		if (this.active?.id !== id) return;
-		this.active.canceled = true;
-		this.active.child.kill();
-	}
-
-	stop() {
-		if (this.active) this.cancel(this.active.id);
 	}
 }

@@ -10,7 +10,13 @@ const lines = (from: number, to: number) =>
 	).join("\n");
 
 /** A log that a button makes longer, as a poll of an active run does. */
-function GrowingLog({ rotates = false }: { rotates?: boolean }) {
+function GrowingLog({
+	rotates = false,
+	errorLine,
+}: {
+	rotates?: boolean;
+	errorLine?: string;
+}) {
 	const [end, setEnd] = useState(120);
 	return (
 		<div className="flex h-[420px] flex-col gap-2">
@@ -22,6 +28,7 @@ function GrowingLog({ rotates = false }: { rotates?: boolean }) {
 					fill
 					logTail={lines(rotates ? end - 120 : 0, end)}
 					logTruncated={rotates}
+					errorLine={errorLine}
 				/>
 			</div>
 		</div>
@@ -81,5 +88,27 @@ export const KeepsTheTextWhenOldLinesAreDropped: Story = {
 		);
 		await waitFor(() => expect(log).toHaveTextContent("step 139"));
 		await expect(log).not.toHaveTextContent("step 0 ");
+	},
+};
+
+export const FindsText: Story = {
+	args: { errorLine: "step 7  loss 0.412" },
+	play: async ({ canvas, canvasElement }) => {
+		const log = logOf(canvasElement);
+		const search = canvas.getByRole("searchbox");
+		await userEvent.type(search, "STEP 11");
+		await expect(canvas.getByRole("status")).toHaveTextContent("1 of 11");
+		const current = () => log.querySelector("mark[aria-current]");
+		await expect(current()?.nextSibling).toHaveTextContent("loss 0.412");
+		await userEvent.type(search, "{Shift>}{Enter}{/Shift}");
+		await expect(canvas.getByRole("status")).toHaveTextContent("11 of 11");
+
+		await userEvent.click(canvas.getByRole("button", { name: "Show error" }));
+		await expect(current()).toHaveTextContent("step 7 loss 0.412");
+		await waitFor(() => expect(log.scrollTop).toBeLessThan(200));
+
+		await userEvent.clear(search);
+		await userEvent.type(search, "nothing like this");
+		await expect(canvas.getByRole("status")).toHaveTextContent("No matches");
 	},
 };

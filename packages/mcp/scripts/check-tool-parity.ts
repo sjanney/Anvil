@@ -91,9 +91,12 @@ const CLI_ONLY = new Set([
 	// ANVIL: "run mcp" serves the training tools locally; the host refuses relayed calls.
 	"run again",
 	"run ask",
+	"run branch",
 	"run cancel",
+	"run check-data",
 	"run compare",
 	"run evaluate",
+	"run export",
 	"run experiment baseline",
 	"run experiment finish",
 	"run experiment get",
@@ -112,6 +115,7 @@ const CLI_ONLY = new Set([
 	"run places",
 	"run propose",
 	"run resume",
+	"run setup",
 	"run starter",
 	"run wait",
 	// ANVIL: teams run on this machine only; "run mcp" serves their tools.

@@ -1,3 +1,4 @@
+import { LORA_DISK_GIB } from "@anvil/core";
 import { Plural, Trans } from "@lingui/react/macro";
 import { useFormat } from "@superset/i18n/use-format";
 import { cn } from "@superset/ui/utils";
@@ -20,6 +21,8 @@ import { ProcessorHistory } from "../ProcessorHistory";
 import { type Range, RangeToggle } from "../RangeToggle";
 import { RunTimeline } from "../RunTimeline";
 import { WaitingRuns } from "../WaitingRuns";
+
+const FINE_TUNE_DISK_BYTES = LORA_DISK_GIB * 1024 ** 3;
 
 /** Can this machine take a run now, what happened on it, and what waits. */
 export function OverviewPane({
@@ -59,6 +62,8 @@ export function OverviewPane({
 	);
 	const free = main.filter(({ id }) => !used.has(id));
 	const isDiskLow = freeDiskBytes !== null && freeDiskBytes < minFreeDiskBytes;
+	const canFineTune =
+		freeDiskBytes !== null && freeDiskBytes >= FINE_TUNE_DISK_BYTES;
 	const activeName = active.at(0)?.spec.name;
 
 	const title =
@@ -100,12 +105,28 @@ export function OverviewPane({
 			}
 		>
 			{isDiskLow ? (
-				<ComputeVerdict title={<Trans>New runs wait for disk space</Trans>}>
+				<ComputeVerdict
+					title={
+						canFineTune ? (
+							<Trans>Some runs wait for disk space</Trans>
+						) : (
+							<Trans>New runs wait for disk space</Trans>
+						)
+					}
+				>
 					<div className="flex flex-wrap items-center gap-x-3 gap-y-1.5">
-						<Trans>
-							A run starts when {formatBytes(minFreeDiskBytes)} is free, and{" "}
-							{formatBytes(freeDiskBytes)} is free now.
-						</Trans>
+						{canFineTune ? (
+							<Trans>
+								{formatBytes(freeDiskBytes)} is free now. A fine-tune starts
+								with {formatBytes(FINE_TUNE_DISK_BYTES)}, and a run of your own
+								script with {formatBytes(minFreeDiskBytes)}.
+							</Trans>
+						) : (
+							<Trans>
+								A run starts when {formatBytes(minFreeDiskBytes)} is free, and{" "}
+								{formatBytes(freeDiskBytes)} is free now.
+							</Trans>
+						)}
 						<DiskLimitButton />
 					</div>
 				</ComputeVerdict>
