@@ -1,5 +1,6 @@
 import { randomUUID } from "node:crypto";
 import { readFile } from "node:fs/promises";
+import { compareAnswers } from "@anvil/core";
 import type { McpServer } from "@modelcontextprotocol/sdk/server/mcp.js";
 import { CLIError } from "@superset/cli-framework";
 import { z } from "zod";
@@ -124,6 +125,45 @@ export function registerModelTools(
 			return structured({
 				answers: answers.slice(0, limit),
 				total: answers.length,
+			});
+		},
+	);
+	server.registerTool(
+		"answers_compare",
+		{
+			description:
+				"Compare the answers of two evaluation runs on the same examples: which examples only the first or only the second model got right, and how many both got right or wrong. Use it to see what training fixed and what it broke.",
+			inputSchema: {
+				first: z.uuid().describe("Run ID, for example of the base model"),
+				second: z.uuid().describe("Run ID, for example of the checkpoint"),
+				limit: z
+					.number()
+					.int()
+					.min(1)
+					.max(200)
+					.default(20)
+					.describe("The most examples to list for each model"),
+			},
+			annotations: reads,
+		},
+		async ({ first, second, limit }) => {
+			const [before = [], after = []] = await Promise.all(
+				[first, second].map((id) => host().anvilRuns.answers.query({ id })),
+			);
+			if (before.length === 0 || after.length === 0)
+				throw new Error(
+					`${before.length === 0 ? first : second} has no answers. Both runs must be finished evaluations.`,
+				);
+			const { onlyFirst, onlySecond, ...counts } = compareAnswers(
+				before,
+				after,
+			);
+			return structured({
+				...counts,
+				onlyFirstRight: onlyFirst.length,
+				onlySecondRight: onlySecond.length,
+				onlyFirst: onlyFirst.slice(0, limit),
+				onlySecond: onlySecond.slice(0, limit),
 			});
 		},
 	);

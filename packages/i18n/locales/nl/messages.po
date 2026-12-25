@@ -1895,6 +1895,9 @@ msgstr "{training, plural, one {# aan het trainen} other {# aan het trainen}}"
 msgid "{uncommittedCount, plural, one {# file changed} other {# files changed}}"
 msgstr "{uncommittedCount, plural, one {# bestand gewijzigd} other {# bestanden gewijzigd}}"
 
+msgid "{unmatched, plural, one {# example is in only one evaluation} other {# examples are in only one evaluation}}"
+msgstr "{unmatched, plural, one {# voorbeeld zit in maar één evaluatie} other {# voorbeelden zitten in maar één evaluatie}}"
+
 msgid "{updatedLabel} restored to defaults"
 msgstr "{updatedLabel} teruggezet naar standaardwaarden"
 
@@ -4534,6 +4537,17 @@ msgstr "De omkaderde chip is de standaard (de preset-/HotkeyTooltip-stijl); de p
 
 msgid "Borrowed from how self-driving cars are graded, applied to how software gets built. The interesting jump is F3 to F4: from agents you delegate to, to a factory you direct."
 msgstr "Geleend van hoe zelfrijdende auto's worden beoordeeld, toegepast op hoe software wordt gebouwd. De interessante sprong is F3 naar F4: van agents waaraan je delegeert naar een fabriek die je aanstuurt."
+
+msgid "Both models got the same examples right."
+msgstr "Beide modellen hadden dezelfde voorbeelden goed."
+
+#. placeholder {0}: formatNumber(bothRight)
+msgid "Both right: {0}"
+msgstr "Beide goed: {0}"
+
+#. placeholder {0}: formatNumber(bothWrong)
+msgid "Both wrong: {0}"
+msgstr "Beide fout: {0}"
 
 msgid "Bottom drawer, swipe-friendly on touch devices."
 msgstr "Lade onderaan, swipevriendelijk op touchapparaten."
@@ -9716,6 +9730,9 @@ msgstr "Alles wat je hebt gepubliceerd wordt verwijderd, niet verborgen. Je kunt
 msgid "Examples"
 msgstr "Voorbeelden"
 
+msgid "Examples that only one model got right:"
+msgstr "Voorbeelden die maar één model goed had:"
+
 msgid "Executable"
 msgstr "Uitvoerbaar bestand"
 
@@ -9792,6 +9809,9 @@ msgstr "Spraak uitvouwen"
 
 msgid "Expand workspace"
 msgstr "Werkruimte uitklappen"
+
+msgid "Expected"
+msgstr "Verwacht"
 
 msgid "Expected answer"
 msgstr "Verwacht antwoord"
@@ -26966,6 +26986,9 @@ msgstr "Waar hij komt"
 
 msgid "Where serious teams are"
 msgstr "Waar serieuze teams staan"
+
+msgid "Where the answers differ"
+msgstr "Waar de antwoorden verschillen"
 
 msgid "Where the industry is, honestly"
 msgstr "Waar de sector staat, eerlijk gezegd"

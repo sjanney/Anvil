@@ -34,6 +34,8 @@ export interface RunComparisonViewProps {
 	onAskAgent: () => void;
 	/** Opens the agent pane. */
 	agentToggle?: ReactNode;
+	/** Follows the table. */
+	children?: ReactNode;
 }
 
 const LABEL_CELL =
@@ -92,6 +94,7 @@ export function RunComparisonView({
 	onAskAgent,
 	agentToggle,
 	placeNameOf,
+	children,
 }: RunComparisonViewProps) {
 	const { t } = useLingui();
 	const gpuLabel = useGpuLabel();
@@ -387,6 +390,7 @@ export function RunComparisonView({
 							</dl>
 						</AnvilDisclosure>
 					)}
+					{children}
 				</div>
 			</div>
 		</div>

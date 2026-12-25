@@ -8,6 +8,7 @@ import { useRunPlace } from "renderer/routes/_authenticated/_dashboard/hooks/use
 import { RunAgentToggle } from "../components/RunAgentToggle";
 import { useRunAgent } from "../providers/RunAgentProvider";
 import { compareRunsPrompt } from "../utils/runPrompts";
+import { AnswerDifferences } from "./components/AnswerDifferences";
 import { RunComparisonView } from "./components/RunComparisonView";
 
 const CLOCK_TICK_MS = 30_000;
@@ -85,6 +86,8 @@ function ComparePage() {
 				navigate({ to: "/training/$runId", params: { runId } })
 			}
 			onAskAgent={() => agent.ask(compareRunsPrompt(runs))}
-		/>
+		>
+			<AnswerDifferences key={runs.map(({ id }) => id).join()} runs={runs} />
+		</RunComparisonView>
 	);
 }

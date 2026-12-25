@@ -1,5 +1,11 @@
 export * from "./checkpoints";
 export {
+	type AnswerComparison,
+	type AnswerPair,
+	compareAnswers,
+	type ScoredAnswer,
+} from "./compare-answers";
+export {
 	type DatasetCheck,
 	datasetCheckSchema,
 	datasetCheckScript,

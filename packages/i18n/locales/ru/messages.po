@@ -1895,6 +1895,9 @@ msgstr "{training, plural, one {# обучается} few {# обучаются}
 msgid "{uncommittedCount, plural, one {# file changed} other {# files changed}}"
 msgstr "{uncommittedCount, plural, one {# файл изменён} few {# файла изменено} many {# файлов изменено} other {# файла изменено}}"
 
+msgid "{unmatched, plural, one {# example is in only one evaluation} other {# examples are in only one evaluation}}"
+msgstr "{unmatched, plural, one {# пример есть только в одной оценке} few {# примера есть только в одной оценке} many {# примеров есть только в одной оценке} other {# примера есть только в одной оценке}}"
+
 msgid "{updatedLabel} restored to defaults"
 msgstr "{updatedLabel} восстановлен к значениям по умолчанию"
 
@@ -4534,6 +4537,17 @@ msgstr "Чип с рамкой — по умолчанию (стиль прес�
 
 msgid "Borrowed from how self-driving cars are graded, applied to how software gets built. The interesting jump is F3 to F4: from agents you delegate to, to a factory you direct."
 msgstr "Заимствовано из того, как оценивают беспилотные автомобили, и применено к тому, как делают софт. Интересный скачок — с F3 на F4: от агентов, которым делегируешь, к фабрике, которой управляешь."
+
+msgid "Both models got the same examples right."
+msgstr "Обе модели верно ответили на одни и те же примеры."
+
+#. placeholder {0}: formatNumber(bothRight)
+msgid "Both right: {0}"
+msgstr "Обе верно: {0}"
+
+#. placeholder {0}: formatNumber(bothWrong)
+msgid "Both wrong: {0}"
+msgstr "Обе неверно: {0}"
 
 msgid "Bottom drawer, swipe-friendly on touch devices."
 msgstr "Нижняя шторка, удобная для свайпов на сенсорных устройствах."
@@ -9716,6 +9730,9 @@ msgstr "Всё опубликованное удаляется, а не скры
 msgid "Examples"
 msgstr "Примеры"
 
+msgid "Examples that only one model got right:"
+msgstr "Примеры, на которые верно ответила только одна модель:"
+
 msgid "Executable"
 msgstr "Исполняемый файл"
 
@@ -9792,6 +9809,9 @@ msgstr "Развернуть голос"
 
 msgid "Expand workspace"
 msgstr "Развернуть рабочую область"
+
+msgid "Expected"
+msgstr "Ожидалось"
 
 msgid "Expected answer"
 msgstr "Ожидаемый ответ"
@@ -26966,6 +26986,9 @@ msgstr "Куда добавить"
 
 msgid "Where serious teams are"
 msgstr "Где сейчас серьёзные команды"
+
+msgid "Where the answers differ"
+msgstr "Где ответы различаются"
 
 msgid "Where the industry is, honestly"
 msgstr "Где отрасль на самом деле"

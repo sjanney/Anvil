@@ -1895,6 +1895,9 @@ msgstr "{training, plural, other {# đang huấn luyện}}"
 msgid "{uncommittedCount, plural, one {# file changed} other {# files changed}}"
 msgstr "{uncommittedCount, plural, one {# tệp thay đổi} other {# tệp thay đổi}}"
 
+msgid "{unmatched, plural, one {# example is in only one evaluation} other {# examples are in only one evaluation}}"
+msgstr "{unmatched, plural, other {# ví dụ chỉ có trong một lần đánh giá}}"
+
 msgid "{updatedLabel} restored to defaults"
 msgstr "Đã khôi phục {updatedLabel} về mặc định"
 
@@ -4534,6 +4537,17 @@ msgstr "Chip có viền là mặc định (kiểu của preset/HotkeyTooltip); m
 
 msgid "Borrowed from how self-driving cars are graded, applied to how software gets built. The interesting jump is F3 to F4: from agents you delegate to, to a factory you direct."
 msgstr "Mượn từ cách chấm mức tự lái của ô tô, áp vào cách phần mềm được xây. Bước nhảy đáng chú ý là F3 sang F4: từ những agent bạn giao việc, sang một nhà máy bạn chỉ đạo."
+
+msgid "Both models got the same examples right."
+msgstr "Cả hai mô hình trả lời đúng cùng các ví dụ."
+
+#. placeholder {0}: formatNumber(bothRight)
+msgid "Both right: {0}"
+msgstr "Cả hai đúng: {0}"
+
+#. placeholder {0}: formatNumber(bothWrong)
+msgid "Both wrong: {0}"
+msgstr "Cả hai sai: {0}"
 
 msgid "Bottom drawer, swipe-friendly on touch devices."
 msgstr "Ngăn kéo dưới đáy, vuốt tiện trên thiết bị cảm ứng."
@@ -9716,6 +9730,9 @@ msgstr "Mọi thứ bạn đã đăng sẽ bị xóa, không phải ẩn đi. B�
 msgid "Examples"
 msgstr "Ví dụ"
 
+msgid "Examples that only one model got right:"
+msgstr "Ví dụ chỉ một mô hình trả lời đúng:"
+
 msgid "Executable"
 msgstr "Tệp thực thi"
 
@@ -9792,6 +9809,9 @@ msgstr "Mở rộng giọng nói"
 
 msgid "Expand workspace"
 msgstr "Mở rộng workspace"
+
+msgid "Expected"
+msgstr "Mong đợi"
 
 msgid "Expected answer"
 msgstr "Câu trả lời mong đợi"
@@ -26966,6 +26986,9 @@ msgstr "Nơi đặt nó"
 
 msgid "Where serious teams are"
 msgstr "Nơi các đội nghiêm túc đang đứng"
+
+msgid "Where the answers differ"
+msgstr "Những chỗ câu trả lời khác nhau"
 
 msgid "Where the industry is, honestly"
 msgstr "Ngành đang ở đâu, nói thật"

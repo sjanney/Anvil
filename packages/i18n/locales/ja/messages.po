@@ -1895,6 +1895,9 @@ msgstr "{training, plural, other {# 件トレーニング中}}"
 msgid "{uncommittedCount, plural, one {# file changed} other {# files changed}}"
 msgstr "{uncommittedCount, plural, one {#件のファイルが変更されました} other {#件のファイルが変更されました}}"
 
+msgid "{unmatched, plural, one {# example is in only one evaluation} other {# examples are in only one evaluation}}"
+msgstr "{unmatched, plural, other {# 件の例は片方の評価にのみ含まれます}}"
+
 msgid "{updatedLabel} restored to defaults"
 msgstr "{updatedLabel}をデフォルトに復元しました"
 
@@ -4534,6 +4537,17 @@ msgstr "枠線付きチップがデフォルト(プリセット/HotkeyTooltipの
 
 msgid "Borrowed from how self-driving cars are graded, applied to how software gets built. The interesting jump is F3 to F4: from agents you delegate to, to a factory you direct."
 msgstr "自動運転車の等級付けを借りて、ソフトウェアの作られ方に当てはめました。面白いのはF3からF4への飛躍です。仕事を任せるエージェントから、指揮する工場へ。"
+
+msgid "Both models got the same examples right."
+msgstr "両方のモデルが同じ例に正解しました。"
+
+#. placeholder {0}: formatNumber(bothRight)
+msgid "Both right: {0}"
+msgstr "両方正解: {0}"
+
+#. placeholder {0}: formatNumber(bothWrong)
+msgid "Both wrong: {0}"
+msgstr "両方不正解: {0}"
 
 msgid "Bottom drawer, swipe-friendly on touch devices."
 msgstr "下部ドロワー。タッチデバイスではスワイプで操作できます。"
@@ -9716,6 +9730,9 @@ msgstr "公開したものはすべて削除され、非表示になるわけで
 msgid "Examples"
 msgstr "例"
 
+msgid "Examples that only one model got right:"
+msgstr "片方のモデルだけが正解した例:"
+
 msgid "Executable"
 msgstr "実行ファイル"
 
@@ -9792,6 +9809,9 @@ msgstr "音声を展開"
 
 msgid "Expand workspace"
 msgstr "ワークスペースを展開"
+
+msgid "Expected"
+msgstr "期待"
 
 msgid "Expected answer"
 msgstr "期待する回答"
@@ -26966,6 +26986,9 @@ msgstr "追加先"
 
 msgid "Where serious teams are"
 msgstr "本気のチームの現在地"
+
+msgid "Where the answers differ"
+msgstr "回答が異なる例"
 
 msgid "Where the industry is, honestly"
 msgstr "業界の現在地、正直なところ"
