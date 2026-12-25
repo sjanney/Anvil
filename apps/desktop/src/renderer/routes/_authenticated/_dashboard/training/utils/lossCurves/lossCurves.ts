@@ -17,11 +17,11 @@ const keyOf = (samples: readonly RunMetricSample[], pattern: RegExp) =>
 const curve = (samples: readonly RunMetricSample[], key: string | undefined) =>
 	key === undefined
 		? []
-		: samples.flatMap(({ step, values }) => {
+		: samples.flatMap(({ step, seconds, values }) => {
 				const value = values[key];
 				return value === undefined || !Number.isFinite(value)
 					? []
-					: [{ step, value }];
+					: [{ step, value, ...(seconds !== undefined && { seconds }) }];
 			});
 
 /** The training and validation loss as two series that share one metric, so a chart can draw both. */
@@ -33,16 +33,16 @@ export function lossCurves(samples: readonly RunMetricSample[]): {
 	const validationKey = keyOf(samples, VALIDATION);
 	if (!trainingKey || !validationKey) return null;
 	return {
-		training: samples.map(({ step, values }) => {
+		training: samples.map(({ values, ...at }) => {
 			const {
 				[trainingKey]: loss,
 				[validationKey]: _validation,
 				...rest
 			} = values;
-			return { step, values: loss === undefined ? rest : { ...rest, loss } };
+			return { ...at, values: loss === undefined ? rest : { ...rest, loss } };
 		}),
-		validation: curve(samples, validationKey).map(({ step, value }) => ({
-			step,
+		validation: curve(samples, validationKey).map(({ value, ...at }) => ({
+			...at,
 			values: { loss: value },
 		})),
 	};
