@@ -1513,8 +1513,8 @@ msgstr "{name} je na pozici {position} z {total}."
 
 #. placeholder {0}: number(best.mean)
 #. placeholder {1}: number(baseline.mean)
-msgid "{name} is better than the baseline with every seed: {metric} {0} instead of {1}"
-msgstr "{name} je lepší než výchozí varianta s každým seedem: {metric} {0} místo {1}"
+msgid "{name} is better than the baseline: {metric} {0} instead of {1}"
+msgstr "{name} je lepší než výchozí varianta: {metric} {0} místo {1}"
 
 #. js-lingui-explicit-id
 msgid "serverError.plugins.marketplaceBuiltinRemove"
@@ -3324,6 +3324,9 @@ msgstr "Smazat i lokální větev"
 
 msgid "Also delete local branches"
 msgstr "Smazat i lokální větve"
+
+msgid "Also for 10 minutes after a run, so that an agent can start the next one. A Mac with a closed lid still sleeps."
+msgstr "Také 10 minut po běhu, aby agent mohl spustit další. Mac se zavřeným víkem se přesto uspí."
 
 #. placeholder {0}: base.name
 msgid "Also score {0}"
@@ -9658,6 +9661,9 @@ msgstr "Každý placený plán zahrnuje Paradev Mobile, automatizace a cloudové
 msgid "Every publish is a version"
 msgstr "Každé zveřejnění je verze"
 
+msgid "Every seed gave the same result. Check that the script uses ANVIL_SEED."
+msgstr "Každý seed dal stejný výsledek. Zkontrolujte, zda skript používá ANVIL_SEED."
+
 msgid "Every star on <0>{repoSlug}</0>, plotted since launch."
 msgstr "Každá hvězda na <0>{repoSlug}</0>, vynesená od spuštění."
 
@@ -12810,6 +12816,9 @@ msgstr "Ponechat {planLabel}"
 msgid "Keep {planName}"
 msgstr "Ponechat {planName}"
 
+msgid "Keep a Mac awake during runs"
+msgstr "Neuspávat Mac během běhů"
+
 msgid "Keep current version"
 msgstr "Ponechat aktuální verzi"
 
@@ -15246,6 +15255,9 @@ msgstr "Žádný soubor neodpovídá povoleným typům."
 
 msgid "No files match your search"
 msgstr "Žádné soubory neodpovídají hledání"
+
+msgid "No finished run has the metric {metricKey}."
+msgstr "Žádný dokončený běh nemá metriku {metricKey}."
 
 msgid "No fonts found."
 msgstr "Nenalezeny žádné fonty."
@@ -21167,6 +21179,10 @@ msgstr "seed {0}"
 msgid "Seeds"
 msgstr "Seedy"
 
+#. placeholder {0}: formatNumber(seedsNeeded)
+msgid "Seeds that each setup needs to settle this: about {0}"
+msgstr "Kolik seedů potřebuje každé nastavení k rozhodnutí: přibližně {0}"
+
 msgid "Select"
 msgstr "Výběr"
 
@@ -24065,6 +24081,9 @@ msgstr "Kompletní pracovní prostor. Spouštějte agenty paralelně, každého 
 msgid "The funds and angels who back our team."
 msgstr "Fondy a andělští investoři, kteří podporují náš tým."
 
+msgid "The gap is too small to prove with a few more seeds."
+msgstr "Rozdíl je příliš malý na to, aby ho prokázalo několik dalších seedů."
+
 msgid "The GPU ran out of memory."
 msgstr "GPU došla paměť."
 
@@ -24278,6 +24297,11 @@ msgstr "Poskytovatel odpověděl {0}."
 msgid "The Python that has your training packages there."
 msgstr "Python, který tam má vaše trénovací balíčky."
 
+#. placeholder {0}: range.low
+#. placeholder {1}: range.high
+msgid "The real gain is likely between {0} and {1}."
+msgstr "Skutečné zlepšení je pravděpodobně mezi {0} a {1}."
+
 msgid "The recorded settings are the same. The difference may be in the code."
 msgstr "Zaznamenaná nastavení jsou stejná. Rozdíl může být v kódu."
 
@@ -24317,6 +24341,10 @@ msgstr "Běh byl přeskočen, protože <0>{0}</0> není připojen k Paradev rela
 
 msgid "The run was skipped because this device isn't connected to the Paradev relay. Automations go through the relay even when they run on this device. Enable relay access, then run it again."
 msgstr "Běh byl přeskočen, protože toto zařízení není připojené k Paradev relay. Automatizace jdou přes relay, i když běží na tomto zařízení. Povolte přístup přes relay a spusťte ji znovu."
+
+#. placeholder {0}: formatList(otherMetrics)
+msgid "The runs have: {0}"
+msgstr "Běhy mají: {0}"
 
 msgid "The same app runs natively on iPad, in portrait and landscape."
 msgstr "Stejná aplikace běží na iPadu nativně, na výšku i na šířku."
@@ -25265,8 +25293,8 @@ msgstr "Tokeny/s"
 msgid "Tomorrow"
 msgstr "Zítra"
 
-msgid "Too close to call: the results of {name} and the baseline overlap between seeds."
-msgstr "Příliš těsné: výsledky {name} a výchozí varianty se mezi seedy překrývají."
+msgid "Too close to call: the gap between {name} and the baseline can come from the seed."
+msgstr "Nelze rozhodnout: rozdíl mezi {name} a výchozí variantou může způsobit seed."
 
 #. placeholder {0}: best.name
 #. placeholder {1}: number(best.mean)

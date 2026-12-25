@@ -215,6 +215,10 @@ Write results to the folder in `ANVIL_RUN_DIR`:
 | `metrics.jsonl` | One JSON object for each step, for example `{"step":20,"loss":0.42}`. Anvil draws the live chart from it |
 | `checkpoints/` | One file or folder for each checkpoint |
 
+Text in these files is ignored, and the numbers beside it count. The chart covers
+the whole run. For a long run it shows a few hundred points, and keeps the first,
+the last, and the highest and lowest of each part.
+
 If the script writes no metrics files, Anvil reads its output instead. It knows
 the logs of Hugging Face Trainer, lines such as `step 10 loss 0.5`, JSON lines
 such as `{"step": 10, "loss": 0.5}`, and the values beside a `tqdm` progress bar.
@@ -286,6 +290,12 @@ The first two can only lower the host limit. The built-in recipes ask for less
 disk space, so a small run does not wait for 10 GiB. You can also change the
 limits in **Compute**, or with **Change limit** on a run that waits for space.
 
+A Mac does not go to sleep by itself during a run, or for 10 minutes after it, so
+that an agent can start the next one. The screen can still turn off, and a Mac with
+a closed lid still sleeps. A run on your own SSH machine does not keep the Mac
+awake. Turn this off in **Compute → Limits**, or with
+`anvil run limits --no-keep-awake`. Linux is not covered.
+
 ## Repeat and resume
 
 At launch, Anvil saves the code of a Git project, with uncommitted and untracked
@@ -348,7 +358,8 @@ the same experiment.
 
 Select two or more runs in **Runs** and choose **Compare**. The page shows the
 curves together, the results, and only the settings that changed. It calls the
-result too close if the difference can come from the seed.
+result too close if the difference can come from the seed, with the same rule as
+an experiment.
 `anvil run compare <id> <id>` shows how the final metrics of two runs differ.
 
 ## Experiments
@@ -366,8 +377,15 @@ minutes Anvil asks the agent once to go on or to finish. If that does not help, 
 no agent is left, **Runs → Experiments** marks it as stalled.
 
 **Runs → Experiments** shows the same in the app: the goal, the budget that is
-left, each setup with its seeds, and the verdict. A setup is better only if it
-and the baseline have two or more seeds and their results do not overlap.
+left, each setup with its seeds, and the verdict. A setup is better only if the
+gap to the baseline is larger than the seeds can explain. Anvil uses Welch's
+t-test, and asks for a larger gap when you try more setups, because the best of
+many is partly luck. So setups that are really the same get a wrong "better" in
+at most 5% of experiments. Use three seeds for each setup: two can prove only a
+very large gain. An unproven result says why, and about how many seeds it needs.
+
+If two runs finish without the metric of the experiment, Anvil refuses more runs
+and lists the names that the runs did write.
 
 The baseline is the first setup that finished. To choose another one, use
 `anvil run experiment baseline <id> <run id>`. Runs are repeats only if the files

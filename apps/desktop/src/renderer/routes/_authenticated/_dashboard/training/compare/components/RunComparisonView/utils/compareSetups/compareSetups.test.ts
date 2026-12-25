@@ -19,15 +19,23 @@ test("runs that differ only in the seed count as one setup", () => {
 	expect(result?.setups[0]).toMatchObject({ runs: 2, mean: 0.5, best: 0.4 });
 });
 
-test("calls a winner only when the seeds do not overlap", () => {
+test("calls a winner only when the gap is larger than seeds can explain", () => {
 	expect(
 		verdict(
 			run("a", 0, 0.4),
 			run("a", 1, 0.41),
-			run("b", 0, 0.6),
-			run("b", 1, 0.7),
+			run("b", 0, 0.65),
+			run("b", 1, 0.67),
 		),
 	).toBe("better");
+	expect(
+		verdict(
+			run("a", 0, 0.4),
+			run("a", 1, 0.5),
+			run("b", 0, 0.51),
+			run("b", 1, 0.6),
+		),
+	).toBe("close");
 	expect(
 		verdict(
 			run("a", 0, 0.4),

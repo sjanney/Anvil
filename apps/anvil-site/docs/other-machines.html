@@ -79,15 +79,33 @@ the training packages. It does not need Anvil.</p>
 connection. Lost contact is not a failure, and quitting Anvil does not stop the run.
 Anvil brings the results back when the machine answers.</p>
 <h2 id="rented-gpus">Rented GPUs</h2>
-<p>Connect Runpod in <strong>Compute</strong> with an API key, which Anvil keeps in the system
-keychain. Each run gets its own pod. Anvil terminates it when the run ends, and the pod
-is set to delete itself after its time limit.</p>
+<p>Connect a provider in <strong>Compute</strong> with an API key, which Anvil keeps in the system
+keychain. Each run gets its own machine, and Anvil turns it off when the run ends. The
+machine also stops by itself after its time limit, when your computer is off.</p>
+<div class="table-scroll"><table>
+<thead>
+<tr><th>Provider</th><th>A run is</th><th>Before you start</th></tr>
+</thead>
+<tbody>
+<tr><td>Runpod</td><td>A pod</td><td>An API key</td></tr>
+<tr><td>Baseten</td><td>A training job in the project <strong>Anvil</strong></td><td>An API key. Baseten must also turn on Training Jobs and SSH access for your organization: ask support@baseten.co</td></tr>
+</tbody>
+</table></div>
 <p>Paid runs are off until you set two limits in <strong>Compute → Limits</strong>: the most for one run
 and the most for a month. A paid run from an agent or the command line is a proposal
-that you approve. <strong>Costs</strong> shows each charge. Costs are estimates until the bill of
-Runpod confirms them.</p>
-<aside class="note"><p>SSH machines and Runpod are new, and were tested with simulated machines only. Start
-with one small run, and check in Runpod that its pod is gone afterwards.</p>
+that you approve. <code>anvil run propose <span class="flag">--gpu</span> H100 <span class="flag">--provider</span> baseten</code> makes one. <strong>Costs</strong>
+shows each charge. Costs are estimates until the bill of the provider confirms them.</p>
+<p><strong>Baseten.</strong> A job can wait up to an hour for a free GPU. Waiting costs nothing. When a
+run succeeds, Anvil copies its newest checkpoint to Baseten's storage before it stops the
+job. This can take up to 3 minutes of paid time. <strong>Deploy on Baseten</strong> then opens the job
+in your browser, where you choose the GPU and start the deployment.</p>
+<aside class="note"><p>A deployment on Baseten costs money until you delete it there. The limits and the Costs
+page of Anvil do not include it.</p>
+</aside>
+<p>The names and logos of Runpod and Baseten belong to them. They show where a run trains, and do
+not mean a partnership or an endorsement.</p>
+<aside class="note"><p>SSH machines and providers are new, and were tested with simulated machines only. Start
+with one small run, and check at the provider that its machine is gone afterwards.</p>
 </aside>
 <h2 id="an-anvil-on-another-machine">An Anvil on another machine</h2>
 <p><code><span class="flag">--ssh</span> user@host</code> runs a command with the Anvil that is installed there. That machine

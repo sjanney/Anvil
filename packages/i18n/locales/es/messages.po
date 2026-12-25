@@ -1513,8 +1513,8 @@ msgstr "{name} está en la posición {position} de {total}."
 
 #. placeholder {0}: number(best.mean)
 #. placeholder {1}: number(baseline.mean)
-msgid "{name} is better than the baseline with every seed: {metric} {0} instead of {1}"
-msgstr "{name} supera a la referencia con todas las semillas: {metric} {0} en lugar de {1}"
+msgid "{name} is better than the baseline: {metric} {0} instead of {1}"
+msgstr "{name} es mejor que la referencia: {metric} {0} en lugar de {1}"
 
 #. js-lingui-explicit-id
 msgid "serverError.plugins.marketplaceBuiltinRemove"
@@ -3324,6 +3324,9 @@ msgstr "Eliminar también la rama local"
 
 msgid "Also delete local branches"
 msgstr "Eliminar también las ramas locales"
+
+msgid "Also for 10 minutes after a run, so that an agent can start the next one. A Mac with a closed lid still sleeps."
+msgstr "También durante 10 minutos después de una ejecución, para que un agente pueda iniciar la siguiente. Un Mac con la tapa cerrada se suspende igualmente."
 
 #. placeholder {0}: base.name
 msgid "Also score {0}"
@@ -9658,6 +9661,9 @@ msgstr "Todos los planes de pago incluyen Paradev Mobile, automatizaciones y esp
 msgid "Every publish is a version"
 msgstr "Cada publicación es una versión"
 
+msgid "Every seed gave the same result. Check that the script uses ANVIL_SEED."
+msgstr "Todas las semillas dieron el mismo resultado. Comprueba que el script usa ANVIL_SEED."
+
 msgid "Every star on <0>{repoSlug}</0>, plotted since launch."
 msgstr "Todas las estrellas de <0>{repoSlug}</0>, trazadas desde el lanzamiento."
 
@@ -12810,6 +12816,9 @@ msgstr "Mantener {planLabel}"
 msgid "Keep {planName}"
 msgstr "Mantener {planName}"
 
+msgid "Keep a Mac awake during runs"
+msgstr "Mantener el Mac activo durante las ejecuciones"
+
 msgid "Keep current version"
 msgstr "Mantener la versión actual"
 
@@ -15246,6 +15255,9 @@ msgstr "Ningún archivo coincide con los tipos admitidos."
 
 msgid "No files match your search"
 msgstr "Ningún archivo coincide con tu búsqueda"
+
+msgid "No finished run has the metric {metricKey}."
+msgstr "Ninguna ejecución terminada tiene la métrica {metricKey}."
 
 msgid "No fonts found."
 msgstr "No se encontraron fuentes."
@@ -21167,6 +21179,10 @@ msgstr "semilla {0}"
 msgid "Seeds"
 msgstr "Semillas"
 
+#. placeholder {0}: formatNumber(seedsNeeded)
+msgid "Seeds that each setup needs to settle this: about {0}"
+msgstr "Semillas que necesita cada configuración para decidirlo: unas {0}"
+
 msgid "Select"
 msgstr "Selector"
 
@@ -24065,6 +24081,9 @@ msgstr "El espacio de trabajo completo. Ejecuta agentes en paralelo, mantén cad
 msgid "The funds and angels who back our team."
 msgstr "Los fondos y business angels que respaldan a nuestro equipo."
 
+msgid "The gap is too small to prove with a few more seeds."
+msgstr "La diferencia es demasiado pequeña para demostrarla con unas pocas semillas más."
+
 msgid "The GPU ran out of memory."
 msgstr "La GPU se quedó sin memoria."
 
@@ -24278,6 +24297,11 @@ msgstr "El proveedor respondió {0}."
 msgid "The Python that has your training packages there."
 msgstr "El Python que tiene allí tus paquetes de entrenamiento."
 
+#. placeholder {0}: range.low
+#. placeholder {1}: range.high
+msgid "The real gain is likely between {0} and {1}."
+msgstr "La mejora real está probablemente entre {0} y {1}."
+
 msgid "The recorded settings are the same. The difference may be in the code."
 msgstr "Los ajustes registrados son iguales. La diferencia puede estar en el código."
 
@@ -24317,6 +24341,10 @@ msgstr "La ejecución se omitió porque <0>{0}</0> no está conectado al relay d
 
 msgid "The run was skipped because this device isn't connected to the Paradev relay. Automations go through the relay even when they run on this device. Enable relay access, then run it again."
 msgstr "La ejecución se omitió porque este dispositivo no está conectado al relay de Paradev. Las automatizaciones pasan por el relay incluso cuando se ejecutan en este dispositivo. Habilita el acceso por relay y vuelve a ejecutarla."
+
+#. placeholder {0}: formatList(otherMetrics)
+msgid "The runs have: {0}"
+msgstr "Las ejecuciones tienen: {0}"
 
 msgid "The same app runs natively on iPad, in portrait and landscape."
 msgstr "La misma app funciona de forma nativa en iPad, en vertical y en horizontal."
@@ -25265,8 +25293,8 @@ msgstr "Tokens/s"
 msgid "Tomorrow"
 msgstr "Mañana"
 
-msgid "Too close to call: the results of {name} and the baseline overlap between seeds."
-msgstr "Demasiado igualado: los resultados de {name} y de la referencia se solapan entre semillas."
+msgid "Too close to call: the gap between {name} and the baseline can come from the seed."
+msgstr "Demasiado igualado: la diferencia entre {name} y la referencia puede deberse a la semilla."
 
 #. placeholder {0}: best.name
 #. placeholder {1}: number(best.mean)

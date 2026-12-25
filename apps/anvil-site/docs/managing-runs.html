@@ -67,13 +67,18 @@
 <h2 id="the-queue">The queue</h2>
 <p>Anvil starts one CPU run at a time per local host service. For a CUDA script, set
 <code>&quot;gpuCount&quot;: 1</code> to use any free GPU, or <code>&quot;gpuIds&quot;: &#91;0]</code> to choose one. GPU runs
-start side by side when their GPUs are free, and wait in order when they are not.
+start side by side when their GPUs are free. When the oldest waiting run needs
+more GPUs than are free, later runs can use them for up to 10 minutes. Then they
+wait for the oldest one. If <code>nvidia-smi</code> does not answer, Anvil tries again for
+2 minutes before the waiting runs fail.
 Anvil refuses a run that asks for a GPU that the machine does not have. It
 reserves GPUs for all Anvil hosts of the same user on the machine, but it does
 not see programs that start outside Anvil. GPU runs need Linux and <code>nvidia-smi</code>.</p>
 <p>When you cancel a run, Anvil sends SIGTERM to its process group. The script has
 30 seconds to save a checkpoint before Anvil sends SIGKILL. A run that exits
-because of a signal has exit code 128 plus the signal number. The host keeps up
+because of a signal has exit code 128 plus the signal number. A script that has
+already ended keeps its own result, even if you cancel while Anvil copies its
+checkpoints. The host keeps up
 to 65,536 log characters. Removing a project cancels its runs.</p>
 <h2 id="limits">Limits</h2>
 <p>Anvil stops a run when it reaches the time limit, makes no progress, has a loss
@@ -88,14 +93,20 @@ without progress. Change one with, for example,
 The first two can only lower the host limit. The built-in recipes ask for less
 disk space, so a small run does not wait for 10 GiB. You can also change the
 limits in <strong>Compute</strong>, or with <strong>Change limit</strong> on a run that waits for space.</p>
+<p>A Mac does not go to sleep by itself during a run, or for 10 minutes after it, so
+that an agent can start the next one. The screen can still turn off, and a Mac with
+a closed lid still sleeps. A run on your own SSH machine does not keep the Mac
+awake. Turn this off in <strong>Compute → Limits</strong>, or with
+<code>anvil run limits <span class="flag">--no-keep-awake</span></code>. Linux is not covered.</p>
 <h2 id="repeat-and-resume">Repeat and resume</h2>
 <p>At launch, Anvil saves the code of a Git project, with uncommitted and untracked
 files, as a commit under <code>refs/anvil/runs/&lt;run id&gt;</code> in the local repository. It
 does not change your branch, index, or files. A normal <code>git push</code> does not send
 these refs. Ignored files and <code>.env</code> files that Git does not track stay out.
 Anvil saves no snapshot if the changed files are more than 100 MB. When the run
-starts, Anvil also records the Python packages and a fingerprint of each path in
-<code>data</code>.</p>
+starts, Anvil also records a fingerprint of each path in <code>data</code>, and the Python
+packages for <code>python</code>, <code>torchrun</code>, <code>accelerate</code>, <code>uv</code> and shell scripts. For a
+shell script, these are the packages of <code>python3</code> on the PATH.</p>
 <p><code>anvil run again &lt;id&gt;</code> repeats a run and reports what changed. <code><span class="flag">--seed</span> 2</code> uses
 another seed, and <code><span class="flag">--exact</span></code> uses the saved code. <code>anvil run resume &lt;id&gt;</code>
 continues from the newest checkpoint. The script receives <code>ANVIL_SEED</code>,

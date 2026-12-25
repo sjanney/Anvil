@@ -1513,8 +1513,8 @@ msgstr "{name} 位於第 {position} 位，共 {total} 位。"
 
 #. placeholder {0}: number(best.mean)
 #. placeholder {1}: number(baseline.mean)
-msgid "{name} is better than the baseline with every seed: {metric} {0} instead of {1}"
-msgstr "{name} 在每個種子上都優於基準：{metric} 為 {0}，基準為 {1}"
+msgid "{name} is better than the baseline: {metric} {0} instead of {1}"
+msgstr "{name} 優於基準：{metric} 為 {0}，基準為 {1}"
 
 #. js-lingui-explicit-id
 msgid "serverError.plugins.marketplaceBuiltinRemove"
@@ -3324,6 +3324,9 @@ msgstr "同時刪除本地分支"
 
 msgid "Also delete local branches"
 msgstr "同時刪除本地分支"
+
+msgid "Also for 10 minutes after a run, so that an agent can start the next one. A Mac with a closed lid still sleeps."
+msgstr "執行結束後的 10 分鐘內也會保持喚醒，讓代理程式可以開始下一次執行。闔上上蓋的 Mac 仍會睡眠。"
 
 #. placeholder {0}: base.name
 msgid "Also score {0}"
@@ -9658,6 +9661,9 @@ msgstr "每個付費方案都包含 Paradev Mobile、自動化和雲端工作區
 msgid "Every publish is a version"
 msgstr "每次發佈都是一個版本"
 
+msgid "Every seed gave the same result. Check that the script uses ANVIL_SEED."
+msgstr "每個種子的結果都相同。請檢查指令碼是否使用了 ANVIL_SEED。"
+
 msgid "Every star on <0>{repoSlug}</0>, plotted since launch."
 msgstr "<0>{repoSlug}</0>的每一個星標，自發布起繪製。"
 
@@ -12810,6 +12816,9 @@ msgstr "保留 {planLabel}"
 msgid "Keep {planName}"
 msgstr "保留 {planName}"
 
+msgid "Keep a Mac awake during runs"
+msgstr "執行期間保持 Mac 喚醒"
+
 msgid "Keep current version"
 msgstr "保留目前版本"
 
@@ -15246,6 +15255,9 @@ msgstr "沒有檔案符合允許的型別。"
 
 msgid "No files match your search"
 msgstr "沒有符合搜尋的檔案"
+
+msgid "No finished run has the metric {metricKey}."
+msgstr "沒有已完成的執行包含指標 {metricKey}。"
 
 msgid "No fonts found."
 msgstr "未找到字型。"
@@ -21167,6 +21179,10 @@ msgstr "種子 {0}"
 msgid "Seeds"
 msgstr "種子"
 
+#. placeholder {0}: formatNumber(seedsNeeded)
+msgid "Seeds that each setup needs to settle this: about {0}"
+msgstr "得出結論時每個設定所需的種子數：約 {0}"
+
 msgid "Select"
 msgstr "選擇框"
 
@@ -24065,6 +24081,9 @@ msgstr "完整的工作區。平行執行多個 agent，讓每個 agent 各自�
 msgid "The funds and angels who back our team."
 msgstr "支持我們團隊的基金與天使投資人。"
 
+msgid "The gap is too small to prove with a few more seeds."
+msgstr "差距太小，再執行幾個種子也無法證實。"
+
 msgid "The GPU ran out of memory."
 msgstr "GPU 記憶體不足。"
 
@@ -24278,6 +24297,11 @@ msgstr "提供商回應了{0}。"
 msgid "The Python that has your training packages there."
 msgstr "該機器上裝有您訓練套件的 Python。"
 
+#. placeholder {0}: range.low
+#. placeholder {1}: range.high
+msgid "The real gain is likely between {0} and {1}."
+msgstr "實際提升可能介於 {0} 到 {1} 之間。"
+
 msgid "The recorded settings are the same. The difference may be in the code."
 msgstr "記錄的設定相同。差異可能在程式碼中。"
 
@@ -24317,6 +24341,10 @@ msgstr "這次執行被跳過了，因為<0>{0}</0>沒有連線到Paradev中繼�
 
 msgid "The run was skipped because this device isn't connected to the Paradev relay. Automations go through the relay even when they run on this device. Enable relay access, then run it again."
 msgstr "這次執行被跳過了，因為此裝置沒有連線到Paradev中繼。即使自動化在本裝置上執行，也要經過中繼。請啟用中繼存取，然後重新執行。"
+
+#. placeholder {0}: formatList(otherMetrics)
+msgid "The runs have: {0}"
+msgstr "執行中的指標：{0}"
 
 msgid "The same app runs natively on iPad, in portrait and landscape."
 msgstr "同一個應用程式在 iPad 上原生執行，支援直向和橫向。"
@@ -25265,8 +25293,8 @@ msgstr "詞元/秒"
 msgid "Tomorrow"
 msgstr "明天"
 
-msgid "Too close to call: the results of {name} and the baseline overlap between seeds."
-msgstr "差距太小，無法判定：{name} 與基準的結果在不同種子間有重疊。"
+msgid "Too close to call: the gap between {name} and the baseline can come from the seed."
+msgstr "差距太小，難以判斷：{name} 與基準之間的差距可能來自種子。"
 
 #. placeholder {0}: best.name
 #. placeholder {1}: number(best.mean)

@@ -67,7 +67,7 @@ Pick an open model and a dataset and hit start. You can watch the loss curve as 
 
 ### Know when a result is real
 
-Set a goal, a metric, and a budget of runs and minutes. Anvil groups runs that differ only by seed, and only calls a setup better if every seed agrees. If a win could be luck, it tells you. [Docs →](docs/anvil/training.md#experiments)
+Set a goal, a metric, and a budget of runs and minutes. Anvil groups runs that differ only by seed, and only calls a setup better if the gap is larger than the seeds can explain. If a win could be luck, it tells you, and says how many more seeds to run. [Docs →](docs/anvil/training.md#experiments)
 
 <a href="docs/anvil/training.md#experiments"><img src="docs/anvil/assets/readme/experiment.png" alt="An experiment with three adapter sizes and two seeds each. Anvil says that rank 16 is better than the baseline with every seed, and shows the curves, each seed and the budget that is left." width="100%" /></a>
 

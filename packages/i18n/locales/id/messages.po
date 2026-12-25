@@ -1513,8 +1513,8 @@ msgstr "{name} ada di posisi {position} dari {total}."
 
 #. placeholder {0}: number(best.mean)
 #. placeholder {1}: number(baseline.mean)
-msgid "{name} is better than the baseline with every seed: {metric} {0} instead of {1}"
-msgstr "{name} lebih baik daripada acuan pada setiap seed: {metric} {0}, bukan {1}"
+msgid "{name} is better than the baseline: {metric} {0} instead of {1}"
+msgstr "{name} lebih baik daripada acuan: {metric} {0}, bukan {1}"
 
 #. js-lingui-explicit-id
 msgid "serverError.plugins.marketplaceBuiltinRemove"
@@ -3324,6 +3324,9 @@ msgstr "Hapus juga branch lokal"
 
 msgid "Also delete local branches"
 msgstr "Hapus juga branch lokal"
+
+msgid "Also for 10 minutes after a run, so that an agent can start the next one. A Mac with a closed lid still sleeps."
+msgstr "Juga selama 10 menit setelah proses selesai, agar agen dapat memulai yang berikutnya. Mac yang ditutup tetap tidur."
 
 #. placeholder {0}: base.name
 msgid "Also score {0}"
@@ -9658,6 +9661,9 @@ msgstr "Setiap paket berbayar mencakup Paradev Mobile, otomatisasi, dan ruang ke
 msgid "Every publish is a version"
 msgstr "Setiap publikasi adalah satu versi"
 
+msgid "Every seed gave the same result. Check that the script uses ANVIL_SEED."
+msgstr "Setiap seed memberi hasil yang sama. Periksa apakah skrip menggunakan ANVIL_SEED."
+
 msgid "Every star on <0>{repoSlug}</0>, plotted since launch."
 msgstr "Tiap star di <0>{repoSlug}</0>, diplot sejak peluncuran."
 
@@ -12810,6 +12816,9 @@ msgstr "Pertahankan {planLabel}"
 msgid "Keep {planName}"
 msgstr "Pertahankan {planName}"
 
+msgid "Keep a Mac awake during runs"
+msgstr "Jaga Mac tetap aktif selama proses"
+
 msgid "Keep current version"
 msgstr "Pertahankan versi saat ini"
 
@@ -15246,6 +15255,9 @@ msgstr "Tidak ada file yang cocok dengan tipe yang diterima."
 
 msgid "No files match your search"
 msgstr "Tidak ada file yang cocok dengan pencarian Anda"
+
+msgid "No finished run has the metric {metricKey}."
+msgstr "Tidak ada proses selesai yang memiliki metrik {metricKey}."
 
 msgid "No fonts found."
 msgstr "Font tidak ditemukan."
@@ -21167,6 +21179,10 @@ msgstr "seed {0}"
 msgid "Seeds"
 msgstr "Seed"
 
+#. placeholder {0}: formatNumber(seedsNeeded)
+msgid "Seeds that each setup needs to settle this: about {0}"
+msgstr "Seed yang dibutuhkan setiap konfigurasi untuk memastikan ini: sekitar {0}"
+
 msgid "Select"
 msgstr "Select"
 
@@ -24065,6 +24081,9 @@ msgstr "Workspace lengkap. Jalankan agen secara paralel, simpan masing-masing di
 msgid "The funds and angels who back our team."
 msgstr "Dana ventura dan angel investor yang mendukung tim kami."
 
+msgid "The gap is too small to prove with a few more seeds."
+msgstr "Selisihnya terlalu kecil untuk dibuktikan dengan beberapa seed tambahan."
+
 msgid "The GPU ran out of memory."
 msgstr "GPU kehabisan memori."
 
@@ -24278,6 +24297,11 @@ msgstr "Penyedia menjawab {0}."
 msgid "The Python that has your training packages there."
 msgstr "Python yang berisi paket pelatihan Anda di sana."
 
+#. placeholder {0}: range.low
+#. placeholder {1}: range.high
+msgid "The real gain is likely between {0} and {1}."
+msgstr "Peningkatan sebenarnya kemungkinan antara {0} dan {1}."
+
 msgid "The recorded settings are the same. The difference may be in the code."
 msgstr "Pengaturan yang tercatat sama. Perbedaannya mungkin ada pada kode."
 
@@ -24317,6 +24341,10 @@ msgstr "Run dilewati karena <0>{0}</0> tidak terhubung ke relay Paradev. Pastika
 
 msgid "The run was skipped because this device isn't connected to the Paradev relay. Automations go through the relay even when they run on this device. Enable relay access, then run it again."
 msgstr "Run dilewati karena perangkat ini tidak terhubung ke relay Paradev. Otomatisasi melewati relay bahkan saat berjalan di perangkat ini. Aktifkan akses relay, lalu jalankan lagi."
+
+#. placeholder {0}: formatList(otherMetrics)
+msgid "The runs have: {0}"
+msgstr "Proses memiliki: {0}"
 
 msgid "The same app runs natively on iPad, in portrait and landscape."
 msgstr "Aplikasi yang sama berjalan native di iPad, dalam mode potret dan lanskap."
@@ -25265,8 +25293,8 @@ msgstr "Token/dtk"
 msgid "Tomorrow"
 msgstr "Besok"
 
-msgid "Too close to call: the results of {name} and the baseline overlap between seeds."
-msgstr "Terlalu tipis untuk diputuskan: hasil {name} dan acuan tumpang tindih antar-seed."
+msgid "Too close to call: the gap between {name} and the baseline can come from the seed."
+msgstr "Terlalu dekat untuk diputuskan: selisih antara {name} dan acuan bisa berasal dari seed."
 
 #. placeholder {0}: best.name
 #. placeholder {1}: number(best.mean)

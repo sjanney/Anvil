@@ -83,7 +83,7 @@ const PAGES: Page[] = [
 		picture: {
 			name: "experiment",
 			plate: "plan",
-			alt: "An experiment with three adapter sizes and two seeds each. Rank 16 is better than the baseline with every seed.",
+			alt: "An experiment with three adapter sizes and three seeds each. Rank 16 is better than the baseline, and every seed meets the target.",
 		},
 	},
 	{
@@ -228,7 +228,7 @@ function toHtml(markdown: string, page: Page): string {
 			(_, href) => `<a class="link" href="${resolveLink(href, page)}"`,
 		)
 		.replace(
-			/<blockquote>\s*<p>\[!NOTE\]\s*([\s\S]*?)<\/blockquote>/g,
+			/<blockquote>\s*<p>\[!(?:NOTE|WARNING)\]\s*([\s\S]*?)<\/blockquote>/g,
 			'<aside class="note"><p>$1</aside>',
 		)
 		.replace(/<code>[^<]*<\/code>/g, (code) =>

@@ -19,6 +19,7 @@ const meta = {
 			stallMinutes: 30,
 			minFreeDiskGiB: 10,
 			keepLastCheckpoints: 0,
+			keepAwake: true,
 		},
 		spending: { maxUsdPerMonth: 20, maxUsdPerRun: 5 },
 		isSaving: false,
@@ -40,6 +41,23 @@ export const SavesASpendingLimit: Story = {
 			maxUsdPerMonth: 20,
 			maxUsdPerRun: 2,
 		});
+	},
+};
+
+export const LetsTheMacSleep: Story = {
+	play: async ({ args, canvas }) => {
+		const save = canvas.getByRole("button", { name: "Save" });
+		await expect(save).toBeDisabled();
+		await userEvent.click(
+			await canvas.findByRole("switch", {
+				name: "Keep a Mac awake during runs",
+			}),
+		);
+		await userEvent.click(save);
+		await expect(args.onSave).toHaveBeenCalledWith(
+			{ ...args.value, keepAwake: false },
+			undefined,
+		);
 	},
 };
 

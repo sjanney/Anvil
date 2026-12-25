@@ -1513,8 +1513,8 @@ msgstr "{name}: позиция {position} из {total}."
 
 #. placeholder {0}: number(best.mean)
 #. placeholder {1}: number(baseline.mean)
-msgid "{name} is better than the baseline with every seed: {metric} {0} instead of {1}"
-msgstr "{name} лучше исходного варианта с каждым сидом: {metric} {0} вместо {1}"
+msgid "{name} is better than the baseline: {metric} {0} instead of {1}"
+msgstr "{name} лучше исходного варианта: {metric} {0} вместо {1}"
 
 #. js-lingui-explicit-id
 msgid "serverError.plugins.marketplaceBuiltinRemove"
@@ -3324,6 +3324,9 @@ msgstr "Также удалить локальную ветку"
 
 msgid "Also delete local branches"
 msgstr "Также удалить локальные ветки"
+
+msgid "Also for 10 minutes after a run, so that an agent can start the next one. A Mac with a closed lid still sleeps."
+msgstr "А также 10 минут после запуска, чтобы агент мог начать следующий. Mac с закрытой крышкой всё равно засыпает."
 
 #. placeholder {0}: base.name
 msgid "Also score {0}"
@@ -9658,6 +9661,9 @@ msgstr "Каждый платный тариф включает Paradev Mobile, 
 msgid "Every publish is a version"
 msgstr "Каждая публикация становится версией"
 
+msgid "Every seed gave the same result. Check that the script uses ANVIL_SEED."
+msgstr "Все сиды дали одинаковый результат. Проверьте, использует ли скрипт ANVIL_SEED."
+
 msgid "Every star on <0>{repoSlug}</0>, plotted since launch."
 msgstr "Каждая звезда на <0>{repoSlug}</0> с момента запуска."
 
@@ -12810,6 +12816,9 @@ msgstr "Оставить {planLabel}"
 msgid "Keep {planName}"
 msgstr "Оставить {planName}"
 
+msgid "Keep a Mac awake during runs"
+msgstr "Не давать Mac засыпать во время запусков"
+
 msgid "Keep current version"
 msgstr "Оставить текущую версию"
 
@@ -15246,6 +15255,9 @@ msgstr "Ни один файл не подходит по типу."
 
 msgid "No files match your search"
 msgstr "Нет файлов, соответствующих поиску"
+
+msgid "No finished run has the metric {metricKey}."
+msgstr "Ни в одном завершённом запуске нет метрики {metricKey}."
 
 msgid "No fonts found."
 msgstr "Шрифты не найдены."
@@ -21167,6 +21179,10 @@ msgstr "сид {0}"
 msgid "Seeds"
 msgstr "Сиды"
 
+#. placeholder {0}: formatNumber(seedsNeeded)
+msgid "Seeds that each setup needs to settle this: about {0}"
+msgstr "Сколько сидов нужно каждой конфигурации для вывода: примерно {0}"
+
 msgid "Select"
 msgstr "Селект"
 
@@ -24065,6 +24081,9 @@ msgstr "Полноценная рабочая область. Запускайт
 msgid "The funds and angels who back our team."
 msgstr "Фонды и бизнес-ангелы, которые поддерживают нашу команду."
 
+msgid "The gap is too small to prove with a few more seeds."
+msgstr "Разница слишком мала, чтобы доказать её несколькими дополнительными сидами."
+
 msgid "The GPU ran out of memory."
 msgstr "На GPU закончилась память."
 
@@ -24278,6 +24297,11 @@ msgstr "Провайдер ответил {0}."
 msgid "The Python that has your training packages there."
 msgstr "Python, в котором там установлены ваши пакеты обучения."
 
+#. placeholder {0}: range.low
+#. placeholder {1}: range.high
+msgid "The real gain is likely between {0} and {1}."
+msgstr "Реальное улучшение, вероятно, от {0} до {1}."
+
 msgid "The recorded settings are the same. The difference may be in the code."
 msgstr "Записанные настройки совпадают. Возможно, разница в коде."
 
@@ -24317,6 +24341,10 @@ msgstr "Запуск пропущен: <0>{0}</0> не подключён к р�
 
 msgid "The run was skipped because this device isn't connected to the Paradev relay. Automations go through the relay even when they run on this device. Enable relay access, then run it again."
 msgstr "Запуск пропущен: это устройство не подключено к реле Paradev. Автоматизации идут через реле, даже когда выполняются на этом устройстве. Включите доступ через реле и запустите снова."
+
+#. placeholder {0}: formatList(otherMetrics)
+msgid "The runs have: {0}"
+msgstr "В запусках есть: {0}"
 
 msgid "The same app runs natively on iPad, in portrait and landscape."
 msgstr "То же приложение работает на iPad нативно, в портретной и альбомной ориентации."
@@ -25265,8 +25293,8 @@ msgstr "Токенов/с"
 msgid "Tomorrow"
 msgstr "Завтра"
 
-msgid "Too close to call: the results of {name} and the baseline overlap between seeds."
-msgstr "Разница слишком мала: результаты {name} и исходного варианта пересекаются между сидами."
+msgid "Too close to call: the gap between {name} and the baseline can come from the seed."
+msgstr "Слишком близко: разница между {name} и исходным вариантом может быть вызвана сидом."
 
 #. placeholder {0}: best.name
 #. placeholder {1}: number(best.mean)

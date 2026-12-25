@@ -199,6 +199,7 @@ export const EXPERIMENT: ExperimentRecord = {
 		best: RANK_16,
 		baseline: RANK_8,
 		verdict: "better",
+		difference: { value: -0.079, low: -0.099, high: -0.059 },
 		targetMet: true,
 		candidates: [RANK_16, RANK_8],
 	},

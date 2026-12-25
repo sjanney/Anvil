@@ -322,12 +322,14 @@ export const anvilRunsRouter = router({
 			assertData(ctx.anvilRuns, input, spec);
 			// The host looks up the price that the person will see.
 			const priced = await ctx.anvilRuns.price(spec, { place });
+			const linked = newLinks(ctx.anvilRuns, input, ctx.terminalAgentStore);
+			await ctx.anvilRuns.assertMetricIsWritten(linked.experimentId);
 			const proposal = ctx.anvilRuns.propose(
 				projectId,
 				workspaceId,
 				priced.spec,
 				{
-					...newLinks(ctx.anvilRuns, input, ctx.terminalAgentStore),
+					...linked,
 					place,
 					usdPerHour: priced.usdPerHour,
 				},
@@ -692,12 +694,14 @@ export const anvilRunsRouter = router({
 			const { projectId, workspaceId, place } = input;
 			const spec = await guidedSpec(ctx.anvilRuns, input);
 			const priced = await ctx.anvilRuns.price(spec, { place });
+			const linked = newLinks(ctx.anvilRuns, input, ctx.terminalAgentStore);
+			await ctx.anvilRuns.assertMetricIsWritten(linked.experimentId);
 			const proposal = ctx.anvilRuns.propose(
 				projectId,
 				workspaceId,
 				priced.spec,
 				{
-					...newLinks(ctx.anvilRuns, input, ctx.terminalAgentStore),
+					...linked,
 					place,
 					configuration: guidedConfiguration(input),
 					usdPerHour: priced.usdPerHour,

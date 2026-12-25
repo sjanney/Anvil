@@ -21,14 +21,14 @@ Do this before you compare numbers. `runs_compare` gives `sameCode` and `sameDat
 
 ## Decide if the difference is real
 
-One run for each setup proves nothing, because the seed alone changes the result. Use `run_again` with a new seed until each side has at least two runs, or three for a small difference. Report the mean and the range.
+One run for each setup proves nothing, because the seed alone changes the result. Use `run_again` with a new seed until each side has three runs. Two can prove only a very large difference. Report the mean and the range.
 
 - If the ranges overlap, say that the difference is unproven.
 - For accuracy on `n` examples, the 95% margin is about `1 / sqrt(n)`. With 100 examples that is 10 points, so a 3-point gain means nothing.
 - If you tried many setups, the best one is partly luck. Confirm it with a new seed.
 - Choose settings with the validation set. Use a separate test set one time, at the end.
 
-If the runs belong to an experiment, `experiment_get` groups the seeds and gives a verdict.
+If the runs belong to an experiment, `experiment_get` groups the seeds and gives a verdict, the likely range of the difference, and the seeds that are still needed.
 
 ## Look at the outputs
 

@@ -1513,8 +1513,8 @@ msgstr "{name} đang ở vị trí {position} trên {total}."
 
 #. placeholder {0}: number(best.mean)
 #. placeholder {1}: number(baseline.mean)
-msgid "{name} is better than the baseline with every seed: {metric} {0} instead of {1}"
-msgstr "{name} tốt hơn mốc so sánh với mọi seed: {metric} {0} thay vì {1}"
+msgid "{name} is better than the baseline: {metric} {0} instead of {1}"
+msgstr "{name} tốt hơn mốc so sánh: {metric} {0} thay vì {1}"
 
 #. js-lingui-explicit-id
 msgid "serverError.plugins.marketplaceBuiltinRemove"
@@ -3324,6 +3324,9 @@ msgstr "Xóa luôn nhánh cục bộ"
 
 msgid "Also delete local branches"
 msgstr "Xóa luôn nhánh cục bộ"
+
+msgid "Also for 10 minutes after a run, so that an agent can start the next one. A Mac with a closed lid still sleeps."
+msgstr "Cả trong 10 phút sau một lượt chạy, để tác nhân có thể bắt đầu lượt tiếp theo. Máy Mac gập màn hình vẫn sẽ ngủ."
 
 #. placeholder {0}: base.name
 msgid "Also score {0}"
@@ -9658,6 +9661,9 @@ msgstr "Mọi gói trả phí đều có Paradev Mobile, tự động hóa và k
 msgid "Every publish is a version"
 msgstr "Mỗi lần xuất bản là một phiên bản"
 
+msgid "Every seed gave the same result. Check that the script uses ANVIL_SEED."
+msgstr "Mọi seed đều cho cùng một kết quả. Hãy kiểm tra xem tập lệnh có dùng ANVIL_SEED không."
+
 msgid "Every star on <0>{repoSlug}</0>, plotted since launch."
 msgstr "Mọi star trên <0>{repoSlug}</0>, vẽ từ ngày ra mắt."
 
@@ -12810,6 +12816,9 @@ msgstr "Giữ {planLabel}"
 msgid "Keep {planName}"
 msgstr "Giữ {planName}"
 
+msgid "Keep a Mac awake during runs"
+msgstr "Giữ máy Mac thức trong khi chạy"
+
 msgid "Keep current version"
 msgstr "Giữ phiên bản hiện tại"
 
@@ -15246,6 +15255,9 @@ msgstr "Không có tệp nào thuộc loại được chấp nhận."
 
 msgid "No files match your search"
 msgstr "Không có tệp nào khớp với tìm kiếm của bạn"
+
+msgid "No finished run has the metric {metricKey}."
+msgstr "Không có lượt chạy hoàn tất nào có chỉ số {metricKey}."
 
 msgid "No fonts found."
 msgstr "Không tìm thấy font nào."
@@ -21167,6 +21179,10 @@ msgstr "seed {0}"
 msgid "Seeds"
 msgstr "Seed"
 
+#. placeholder {0}: formatNumber(seedsNeeded)
+msgid "Seeds that each setup needs to settle this: about {0}"
+msgstr "Số seed mỗi cấu hình cần để kết luận: khoảng {0}"
+
 msgid "Select"
 msgstr "Select"
 
@@ -24065,6 +24081,9 @@ msgstr "Toàn bộ workspace. Chạy nhiều agent song song, giữ mỗi agent 
 msgid "The funds and angels who back our team."
 msgstr "Các quỹ và nhà đầu tư thiên thần đồng hành cùng đội ngũ chúng tôi."
 
+msgid "The gap is too small to prove with a few more seeds."
+msgstr "Chênh lệch quá nhỏ để chứng minh bằng vài seed nữa."
+
 msgid "The GPU ran out of memory."
 msgstr "GPU đã hết bộ nhớ."
 
@@ -24278,6 +24297,11 @@ msgstr "Nhà cung cấp trả về {0}."
 msgid "The Python that has your training packages there."
 msgstr "Python có các gói huấn luyện của bạn trên máy đó."
 
+#. placeholder {0}: range.low
+#. placeholder {1}: range.high
+msgid "The real gain is likely between {0} and {1}."
+msgstr "Mức cải thiện thực có thể nằm trong khoảng từ {0} đến {1}."
+
 msgid "The recorded settings are the same. The difference may be in the code."
 msgstr "Các cài đặt đã ghi giống nhau. Khác biệt có thể nằm ở mã nguồn."
 
@@ -24317,6 +24341,10 @@ msgstr "Lần chạy bị bỏ qua vì <0>{0}</0> chưa kết nối tới relay 
 
 msgid "The run was skipped because this device isn't connected to the Paradev relay. Automations go through the relay even when they run on this device. Enable relay access, then run it again."
 msgstr "Lần chạy bị bỏ qua vì thiết bị này chưa kết nối tới relay của Paradev. Tự động hóa luôn đi qua relay kể cả khi chạy trên chính thiết bị này. Hãy bật truy cập relay rồi chạy lại."
+
+#. placeholder {0}: formatList(otherMetrics)
+msgid "The runs have: {0}"
+msgstr "Các lượt chạy có: {0}"
 
 msgid "The same app runs natively on iPad, in portrait and landscape."
 msgstr "Cùng một ứng dụng chạy native trên iPad, ở cả chế độ dọc và ngang."
@@ -25265,8 +25293,8 @@ msgstr "Token/giây"
 msgid "Tomorrow"
 msgstr "Ngày mai"
 
-msgid "Too close to call: the results of {name} and the baseline overlap between seeds."
-msgstr "Quá sát để kết luận: kết quả của {name} và mốc so sánh chồng lấn giữa các seed."
+msgid "Too close to call: the gap between {name} and the baseline can come from the seed."
+msgstr "Quá sát để kết luận: chênh lệch giữa {name} và mốc so sánh có thể do seed."
 
 #. placeholder {0}: best.name
 #. placeholder {1}: number(best.mean)

@@ -1,7 +1,7 @@
 import { constants } from "node:fs";
 import { lstat, open, readFile } from "node:fs/promises";
 import { join } from "node:path";
-import { type RunMetricSample, runMetricsSchema } from "@anvil/core";
+import type { RunMetricSample } from "@anvil/core";
 import { z } from "zod";
 import {
 	type CheckpointMarks,
@@ -10,6 +10,11 @@ import {
 	readCheckpoints,
 } from "./checkpoints";
 import { LOG_METRICS_FILE } from "./log-metrics";
+import {
+	parseMetricSample,
+	readMetricCurve,
+	readNumbers,
+} from "./metric-history";
 
 const MAX_METRICS_BYTES = 64 * 1024;
 
@@ -29,7 +34,7 @@ export async function readRunArtifacts(
 
 export async function readRunMetrics(
 	directory: string,
-	samples = readSamples(directory),
+	samples = readSamples(directory, readLastSamples),
 ) {
 	return (
 		(await readMetrics(join(directory, "metrics.json"))) ??
@@ -38,11 +43,14 @@ export async function readRunMetrics(
 }
 
 /** What the script recorded, or else what Anvil read from its output. */
-async function readSamples(directory: string) {
-	const recorded = await readMetricHistory(join(directory, "metrics.jsonl"));
+async function readSamples(
+	directory: string,
+	read: (file: string) => Promise<RunMetricSample[]>,
+) {
+	const recorded = await read(join(directory, "metrics.jsonl"));
 	return recorded.length > 0
 		? recorded
-		: readMetricHistory(join(directory, LOG_METRICS_FILE));
+		: read(join(directory, LOG_METRICS_FILE));
 }
 
 function lastValues(samples: RunMetricSample[]) {
@@ -65,10 +73,7 @@ async function readMetrics(file: string) {
 			const buffer = Buffer.alloc(MAX_METRICS_BYTES + 1);
 			const { bytesRead } = await handle.read(buffer);
 			if (bytesRead > MAX_METRICS_BYTES) return null;
-			const parsed = runMetricsSchema.safeParse(
-				JSON.parse(buffer.toString("utf8", 0, bytesRead)),
-			);
-			return parsed.success ? parsed.data : null;
+			return readNumbers(JSON.parse(buffer.toString("utf8", 0, bytesRead)));
 		} finally {
 			await handle.close();
 		}
@@ -78,13 +83,12 @@ async function readMetrics(file: string) {
 }
 
 const HISTORY_BYTES = 256 * 1024;
-const MAX_SAMPLES = 600;
 
 export async function readRunProgress(
 	directory: string,
 	marks?: CheckpointMarks,
 ) {
-	const recorded = readSamples(directory);
+	const recorded = readSamples(directory, readMetricCurve);
 	const [samples, metrics, checkpoints, dataReport] = await Promise.all([
 		recorded,
 		readRunMetrics(directory, recorded),
@@ -119,7 +123,8 @@ async function readDataReport(file: string) {
 	}
 }
 
-async function readMetricHistory(file: string): Promise<RunMetricSample[]> {
+/** The end of a file, for the final numbers. A list reads this for every run. */
+async function readLastSamples(file: string): Promise<RunMetricSample[]> {
 	try {
 		const handle = await open(
 			file,
@@ -145,27 +150,12 @@ async function readMetricHistory(file: string): Promise<RunMetricSample[]> {
 					values: { ...byStep.get(sample.step)?.values, ...sample.values },
 				});
 			}
-			return [...byStep.values()]
-				.sort((a, b) => a.step - b.step)
-				.slice(-MAX_SAMPLES);
+			return [...byStep.values()].sort((a, b) => a.step - b.step);
 		} finally {
 			await handle.close();
 		}
 	} catch {
 		return [];
-	}
-}
-
-function parseMetricSample(line: string): RunMetricSample | null {
-	try {
-		const parsed = runMetricsSchema.safeParse(JSON.parse(line));
-		if (!parsed.success) return null;
-		const { step, ...values } = parsed.data;
-		if (step === undefined || !Number.isSafeInteger(step) || step < 0)
-			return null;
-		return { step, values };
-	} catch {
-		return null;
 	}
 }
 

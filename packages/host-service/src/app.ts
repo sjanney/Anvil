@@ -41,6 +41,7 @@ import type { ApiAuthProvider } from "./providers/auth";
 import type { HostAuthProvider } from "./providers/host-auth";
 import { AgentJobRunner } from "./runtime/agent-jobs";
 import { AnvilRuns } from "./runtime/anvil-runs";
+import { KeepAwake } from "./runtime/anvil-runs/keep-awake"; // ANVIL
 import {
 	AgentOutbox,
 	findRecipient,
@@ -404,6 +405,7 @@ export function createApp(options: CreateAppOptions): CreateAppResult {
 			{
 				notifyAgent: (agent, notice) =>
 					agentOutbox.add(agent, noticeText(notice)),
+				keepAwake: new KeepAwake(),
 			},
 		);
 	const experimentWatch =
