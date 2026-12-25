@@ -47,9 +47,8 @@ export const FilesThatWillBeSaved: Story = {
 		await userEvent.click(
 			await dialog.findByRole("button", { name: /will save 1 uncommitted/ }),
 		);
-		await expect(
-			await dialog.findByText("data/customer-notes.jsonl"),
-		).toBeVisible();
+		const shown = await dialog.findByText("data/customer-notes.jsonl");
+		await waitFor(() => expect(shown).toBeVisible());
 		await expect(args.onLaunch).not.toHaveBeenCalled();
 	},
 };
@@ -164,8 +163,11 @@ export const FineTune: Story = {
 			"data/tickets.jsonl",
 		);
 		await userEvent.click(dialog.getByRole("button", { name: "Review" }));
-		await expect(await dialog.findByText("Apple M4 Pro")).toBeVisible();
-		await expect(dialog.getByText("Checked data/tickets.jsonl")).toBeVisible();
+		const shown = await dialog.findByText("Apple M4 Pro");
+		await waitFor(() => expect(shown).toBeVisible());
+		await waitFor(() =>
+			expect(dialog.getByText("Checked data/tickets.jsonl")).toBeVisible(),
+		);
 		await userEvent.click(dialog.getByRole("button", { name: "Start run" }));
 		await expect(args.onLaunch).toHaveBeenCalledWith({
 			projectId: "proj-support",
@@ -207,7 +209,9 @@ export const TinyTextModel: Story = {
 		await userEvent.clear(name);
 		await userEvent.type(name, "Character model");
 		await userEvent.click(dialog.getByRole("button", { name: "Review" }));
-		await expect(dialog.getByText("Tiny text model")).toBeVisible();
+		await waitFor(() =>
+			expect(dialog.getByText("Tiny text model")).toBeVisible(),
+		);
 		await expect(args.onLaunch).not.toHaveBeenCalled();
 		await userEvent.click(dialog.getByRole("button", { name: "Start run" }));
 		await expect(args.onLaunch).toHaveBeenCalledWith({
@@ -419,9 +423,11 @@ export const ExplainsASetting: Story = {
 			).toBeVisible(),
 		);
 		await userEvent.keyboard("{Escape}");
-		await expect(
-			dialog.getByRole("spinbutton", { name: "Learning rate" }),
-		).toBeVisible();
+		await waitFor(() =>
+			expect(
+				dialog.getByRole("spinbutton", { name: "Learning rate" }),
+			).toBeVisible(),
+		);
 	},
 };
 
