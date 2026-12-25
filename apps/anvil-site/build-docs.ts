@@ -83,7 +83,7 @@ const PAGES: Page[] = [
 		picture: {
 			name: "experiment",
 			plate: "plan",
-			alt: "An experiment with three adapter sizes and two seeds each. Rank 16 is better than the baseline with every seed.",
+			alt: "An experiment with three adapter sizes and three seeds each. Rank 16 is better than the baseline, and every seed meets the target.",
 		},
 	},
 	{
