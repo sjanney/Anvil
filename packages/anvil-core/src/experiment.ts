@@ -26,6 +26,29 @@ export const experimentInputSchema = z.object({
 
 export type ExperimentInput = z.output<typeof experimentInputSchema>;
 
+/** A test set decides the metric and the direction, so they can stay out. */
+export const experimentStartSchema = experimentInputSchema.extend({
+	metric: experimentInputSchema.shape.metric
+		.optional()
+		.describe(
+			`${experimentInputSchema.shape.metric.description}. Not needed with testSet`,
+		),
+	direction: experimentInputSchema.shape.direction
+		.optional()
+		.describe("min when lower is better. Not needed with testSet"),
+	testSet: z
+		.string()
+		.trim()
+		.min(1)
+		.max(120)
+		.optional()
+		.describe(
+			"Saved test set that judges each run, such as math. After a run saves a checkpoint, evaluate it with this test set. The score then belongs to the run",
+		),
+});
+
+export type ExperimentStart = z.output<typeof experimentStartSchema>;
+
 export const experimentStatuses = [
 	"active",
 	"achieved",

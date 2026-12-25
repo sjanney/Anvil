@@ -123,6 +123,8 @@ export interface RunConfiguration {
 	dataset?: string;
 	/** The saved test set of an evaluation, with its version: `math@2`. */
 	testSet?: string;
+	/** The run whose checkpoint an evaluation scores. */
+	scoredRunId?: string;
 }
 
 export interface RunProvenance {

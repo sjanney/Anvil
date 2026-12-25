@@ -22,12 +22,12 @@ import { TrainingWorkspace } from "../components/TrainingWorkspace";
 import { clearDrafts, useDraftState } from "../hooks/useDraftState";
 import { useModelLink } from "../hooks/useModelLink";
 import { type TestModel, useTestModels } from "../hooks/useTestModels";
+import type { TestSet } from "../hooks/useTestSets";
 import { useTrainingRuns } from "../hooks/useTrainingRuns";
 import type { EvalExample } from "../utils/parseExamples";
 import { EvalHistory } from "./components/EvalHistory";
 import { ExampleEditor, type LoadedExamples } from "./components/ExampleEditor";
 import { TestSetActions } from "./components/TestSetActions";
-import type { TestSet } from "./hooks/useTestSets";
 
 export const Route = createFileRoute(
 	"/_authenticated/_dashboard/training/evals/",

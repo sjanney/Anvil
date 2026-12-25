@@ -1,4 +1,4 @@
-import { type ExperimentInput, experimentInputSchema } from "@anvil/core";
+import { type ExperimentStart, experimentStartSchema } from "@anvil/core";
 import { Trans, useLingui } from "@lingui/react/macro";
 import { Button } from "@superset/ui/button";
 import {
@@ -28,22 +28,30 @@ interface NewExperimentDialogProps {
 	onOpenChange: (open: boolean) => void;
 	projects: { id: string; name: string }[];
 	defaultProjectId?: string;
+	/** Names of the saved test sets, which can score the runs. */
+	testSets?: readonly string[];
 	isStarting: boolean;
 	error: string | null;
-	onStart: (projectId: string, input: ExperimentInput) => void;
+	onStart: (projectId: string, input: ExperimentStart) => void;
 }
+
+/** No name of a test set has an @. */
+const REPORTED = "@";
 
 export function NewExperimentDialog({
 	open,
 	onOpenChange,
 	projects,
 	defaultProjectId,
+	testSets = [],
 	isStarting,
 	error,
 	onStart,
 }: NewExperimentDialogProps) {
 	const { t } = useLingui();
 	const [chosen, setChosen] = useState<string>();
+	const [judge, setJudge] = useState(REPORTED);
+	const testSet = testSets.includes(judge) ? judge : undefined;
 	const [issues, setIssues] = useState<Record<string, Issue>>({});
 	const projectId = chosen ?? defaultProjectId ?? projects[0]?.id ?? "";
 
@@ -52,10 +60,11 @@ export function NewExperimentDialog({
 		if (!projectId || isStarting) return;
 		const form = new FormData(event.currentTarget);
 		const target = String(form.get("target") ?? "").trim();
-		const input = experimentInputSchema.safeParse({
+		const input = experimentStartSchema.safeParse({
 			goal: form.get("goal"),
-			metric: form.get("metric"),
-			direction: form.get("direction"),
+			...(testSet
+				? { testSet }
+				: { metric: form.get("metric"), direction: form.get("direction") }),
 			target: target === "" ? undefined : Number(target),
 			maxRuns: Number(form.get("maxRuns")),
 			maxMinutes: Number(form.get("maxHours")) * 60,
@@ -129,38 +138,64 @@ export function NewExperimentDialog({
 								</SelectContent>
 							</Select>
 						</div>
-						<div className="space-y-2">
-							<Label htmlFor="experiment-metric">
-								<Trans>Metric</Trans>
-							</Label>
-							<Input
-								id="experiment-metric"
-								aria-invalid={!!issues.metric}
-								name="metric"
-								required
-								maxLength={100}
-								defaultValue="validation_loss"
-							/>
-							<FieldIssue issue={issues.metric} />
-						</div>
-						<div className="space-y-2">
-							<Label htmlFor="experiment-direction">
-								<Trans>Better is</Trans>
-							</Label>
-							<Select name="direction" defaultValue="min">
-								<SelectTrigger id="experiment-direction" className="w-full">
-									<SelectValue />
-								</SelectTrigger>
-								<SelectContent>
-									<SelectItem value="min">
-										<Trans>Lower</Trans>
-									</SelectItem>
-									<SelectItem value="max">
-										<Trans>Higher</Trans>
-									</SelectItem>
-								</SelectContent>
-							</Select>
-						</div>
+						{testSets.length > 0 && (
+							<div className="space-y-2">
+								<Label htmlFor="experiment-judge">
+									<Trans>Score runs with</Trans>
+								</Label>
+								<Select value={testSet ?? REPORTED} onValueChange={setJudge}>
+									<SelectTrigger id="experiment-judge" className="w-full">
+										<SelectValue />
+									</SelectTrigger>
+									<SelectContent>
+										<SelectItem value={REPORTED}>
+											<Trans>A number that they report</Trans>
+										</SelectItem>
+										{testSets.map((name) => (
+											<SelectItem key={name} value={name}>
+												{t`Test set: ${name}`}
+											</SelectItem>
+										))}
+									</SelectContent>
+								</Select>
+							</div>
+						)}
+						{!testSet && (
+							<>
+								<div className="space-y-2">
+									<Label htmlFor="experiment-metric">
+										<Trans>Metric</Trans>
+									</Label>
+									<Input
+										id="experiment-metric"
+										aria-invalid={!!issues.metric}
+										name="metric"
+										required
+										maxLength={100}
+										defaultValue="validation_loss"
+									/>
+									<FieldIssue issue={issues.metric} />
+								</div>
+								<div className="space-y-2">
+									<Label htmlFor="experiment-direction">
+										<Trans>Better is</Trans>
+									</Label>
+									<Select name="direction" defaultValue="min">
+										<SelectTrigger id="experiment-direction" className="w-full">
+											<SelectValue />
+										</SelectTrigger>
+										<SelectContent>
+											<SelectItem value="min">
+												<Trans>Lower</Trans>
+											</SelectItem>
+											<SelectItem value="max">
+												<Trans>Higher</Trans>
+											</SelectItem>
+										</SelectContent>
+									</Select>
+								</div>
+							</>
+						)}
 						<div className="space-y-2">
 							<Label htmlFor="experiment-target">
 								<Trans>Target (optional)</Trans>

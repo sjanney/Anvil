@@ -9,15 +9,15 @@ export default command({
 		dataDir: runOptions.dataDir,
 		project: string().desc("Project name, path, or ID on this host"),
 		goal: string().required().desc("What you want to achieve"),
-		metric: string()
-			.required()
-			.desc(
-				"Name of a number that each run reports: in metrics.json, a printed METRIC name=value or name: value line, or run_seconds",
-			),
+		metric: string().desc(
+			"Name of a number that each run reports: in metrics.json, a printed METRIC name=value or name: value line, or run_seconds. Not needed with --test-set",
+		),
 		direction: string()
 			.enum("min", "max")
-			.required()
-			.desc("min when a lower metric is better"),
+			.desc("min when a lower metric is better. Not needed with --test-set"),
+		testSet: string().desc(
+			"Saved test set that scores each run, such as 'math'. Use it in place of --metric",
+		),
 		target: number().desc("Metric value that meets the goal"),
 		maxRuns: number().int().min(1).default(10).desc("Run budget"),
 		maxMinutes: number()

@@ -32,6 +32,11 @@ export interface ReportInput {
 	finishedAt: number | null;
 	results: ExperimentResults;
 	runs: ReportRun[];
+	/** The saved test set that scores each run. */
+	testSet?: string | null;
+	/** Evaluations that only gave a run its score. Their time and money count. */
+	evaluations?: Pick<ReportRun, "activeMs" | "usdPerHour">[];
+	budget?: { runsLeft: number };
 	/** Since when nothing runs and its agent is idle. */
 	stalledAt: number | null;
 }
@@ -93,9 +98,12 @@ export function experimentReport(input: ReportInput, now = Date.now()) {
 			: `Not proven: the difference is too small to show with 10 seeds.${difference}${fair}`;
 	})();
 
-	const usedMs = runs.reduce((sum, run) => sum + run.activeMs, 0);
-	const usedRuns = runs.filter((run) => run.status !== "queued").length;
-	const usd = runs.reduce(
+	const spent = [...runs, ...(input.evaluations ?? [])];
+	const usedMs = spent.reduce((sum, run) => sum + run.activeMs, 0);
+	const usedRuns = input.budget
+		? input.maxRuns - input.budget.runsLeft
+		: runs.filter((run) => run.status !== "queued").length;
+	const usd = spent.reduce(
 		(sum, run) => sum + ((run.usdPerHour ?? 0) * run.activeMs) / 3_600_000,
 		0,
 	);
@@ -104,7 +112,7 @@ export function experimentReport(input: ReportInput, now = Date.now()) {
 	const lines = [
 		`# ${plain(input.goal)}`,
 		"",
-		`[Experiment](${link(`experiments/${input.id}`)}) · ${statusText(input.status)} · ${metric}, ${better} is better${input.target === null ? "" : ` · target ${format(input.target)}`}`,
+		`[Experiment](${link(`experiments/${input.id}`)}) · ${statusText(input.status)} · ${metric}, ${better} is better${input.target === null ? "" : ` · target ${format(input.target)}`}${input.testSet ? ` · scored with the test set ${input.testSet}` : ""}`,
 		"",
 		`**${headline}**`,
 		"",
@@ -194,7 +202,9 @@ function nextSteps(
 		);
 	if (!best)
 		steps.push(
-			`Check that the runs print ${input.metric}. Anvil reads it from metrics.json, a line such as \`${input.metric}: 0.5\`, or the chart.`,
+			input.testSet
+				? `Score a checkpoint of each run with the test set ${input.testSet}.`
+				: `Check that the runs print ${input.metric}. Anvil reads it from metrics.json, a line such as \`${input.metric}: 0.5\`, or the chart.`,
 		);
 	else if (isStart || !results.baseline)
 		steps.push(

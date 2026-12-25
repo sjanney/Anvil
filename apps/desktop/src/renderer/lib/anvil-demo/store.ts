@@ -6,7 +6,7 @@ import {
 	type TrainingLimits,
 } from "@anvil/core";
 import type { SessionClient } from "@superset/chat/client";
-import type { TestSet } from "renderer/routes/_authenticated/_dashboard/training/evals/hooks/useTestSets";
+import type { TestSet } from "renderer/routes/_authenticated/_dashboard/training/hooks/useTestSets";
 import type { TeamDetails } from "renderer/routes/_authenticated/_dashboard/training/teams/types";
 import type { RunRecord } from "renderer/routes/_authenticated/_dashboard/training/types";
 import { create } from "zustand";

@@ -1,14 +1,16 @@
 import { randomUUID } from "node:crypto";
 import { join } from "node:path";
 import {
-	type ExperimentInput,
+	type ExperimentStart,
 	experimentResults,
 	RUN_SECONDS,
+	type RunConfiguration,
 } from "@anvil/core";
 import { and, asc, desc, eq, inArray } from "drizzle-orm";
 import { anvilExperiments, anvilTrainingRuns, type HostDb } from "../../db";
 import { readRunMetrics } from "./artifacts";
 import { experimentReport } from "./experiment-report";
+import type { AnvilTestSets } from "./test-sets";
 import { TrainingError } from "./training-error";
 
 export type Experiment = typeof anvilExperiments.$inferSelect;
@@ -23,6 +25,55 @@ export async function experimentMetrics(
 	return { [RUN_SECONDS]: run.activeMs / 1000, ...metrics };
 }
 
+const isEvaluation = ({
+	configuration,
+}: {
+	configuration?: RunConfiguration | null;
+}) => configuration?.recipe === "evaluation";
+
+type MeasuredRun = {
+	row: typeof anvilTrainingRuns.$inferSelect;
+	metrics: Record<string, number> | null;
+	/** The evaluation that gave the score. */
+	evaluationId: string | null;
+};
+
+/**
+ * Gives each run the score that its last evaluation with the test set of the
+ * experiment had. A number of the same name from anywhere else does not count.
+ */
+function creditScores(
+	runs: MeasuredRun[],
+	{ testSet, metric }: Pick<Experiment, "testSet" | "metric">,
+): MeasuredRun[] {
+	if (!testSet) return runs;
+	const isScore = ({ row }: MeasuredRun) =>
+		isEvaluation(row) && row.configuration?.testSet === testSet;
+	const ids = new Set(runs.map(({ row }) => row.id));
+	const scores = new Map<string, { id: string; value: number }>();
+	const credited = new Set<string>();
+	for (const run of runs) {
+		const scored = run.row.configuration?.scoredRunId;
+		const value = run.metrics?.[metric];
+		if (!isScore(run) || !scored || !ids.has(scored)) continue;
+		if (run.row.status !== "succeeded" || value === undefined) continue;
+		scores.set(scored, { id: run.row.id, value });
+		credited.add(run.row.id);
+	}
+	return runs
+		.filter(({ row }) => !credited.has(row.id))
+		.map((run) => {
+			if (isScore(run)) return run;
+			const { [metric]: _, ...others } = run.metrics ?? {};
+			const score = scores.get(run.row.id);
+			return {
+				...run,
+				metrics: score ? { ...others, [metric]: score.value } : others,
+				evaluationId: score?.id ?? null,
+			};
+		});
+}
+
 function find(db: HostDb, id: string): Experiment {
 	const experiment = db
 		.select()
@@ -35,18 +86,22 @@ function find(db: HostDb, id: string): Experiment {
 }
 
 export function experimentBudget(db: HostDb, id: string) {
-	const { status, maxRuns, maxMinutes } = find(db, id);
+	const { status, maxRuns, maxMinutes, testSet } = find(db, id);
 	const runs = db
 		.select({
 			status: anvilTrainingRuns.status,
 			startedAt: anvilTrainingRuns.startedAt,
 			activeMs: anvilTrainingRuns.activeMs,
+			configuration: anvilTrainingRuns.configuration,
 		})
 		.from(anvilTrainingRuns)
 		.where(eq(anvilTrainingRuns.experimentId, id))
 		.all();
 	const usedRuns = runs.filter(
-		(run) => run.startedAt !== null || run.status === "queued",
+		(run) =>
+			(run.startedAt !== null || run.status === "queued") &&
+			// It judges a run, so it is not one more try. Its time does count.
+			!(testSet && isEvaluation(run)),
 	).length;
 	const usedMs = runs.reduce((sum, run) => sum + run.activeMs, 0);
 	return {
@@ -60,8 +115,10 @@ export function assertExperimentAccepts(
 	db: HostDb,
 	id: string,
 	projectId: string,
+	run: { configuration?: RunConfiguration | null } = {},
 ) {
-	if (find(db, id).projectId !== projectId)
+	const experiment = find(db, id);
+	if (experiment.projectId !== projectId)
 		throw new TrainingError(
 			"PRECONDITION_FAILED",
 			"The experiment belongs to another project.",
@@ -69,10 +126,11 @@ export function assertExperimentAccepts(
 	const { active, runsLeft, msLeft } = experimentBudget(db, id);
 	if (!active)
 		throw new TrainingError("PRECONDITION_FAILED", "The experiment has ended.");
-	if (runsLeft === 0 || msLeft === 0)
+	const needsRun = !(experiment.testSet && isEvaluation(run));
+	if ((needsRun && runsLeft === 0) || msLeft === 0)
 		throw new TrainingError(
 			"TOO_MANY_REQUESTS",
-			`The experiment has used all of its ${runsLeft === 0 ? "runs" : "time"}. Finish it with a conclusion.`,
+			`The experiment has used all of its ${msLeft > 0 ? "runs" : "time"}. Finish it with a conclusion.`,
 		);
 }
 
@@ -85,7 +143,9 @@ export async function assertMetricIsWritten(
 	outputRoot: string,
 	id: string,
 ) {
-	const { metric } = find(db, id);
+	const { metric, testSet } = find(db, id);
+	// The evaluations write it, not the runs.
+	if (testSet) return;
 	const finished = db
 		.select({
 			id: anvilTrainingRuns.id,
@@ -101,7 +161,7 @@ export async function assertMetricIsWritten(
 			),
 		)
 		.all()
-		.filter(({ configuration }) => configuration?.recipe !== "evaluation");
+		.filter((run) => !isEvaluation(run));
 	if (finished.length < RUNS_WITHOUT_METRIC) return;
 	const names = new Set<string>();
 	for (const run of finished) {
@@ -125,17 +185,29 @@ export class AnvilExperiments {
 		private readonly db: HostDb,
 		private readonly outputRoot: string,
 		private readonly cancelRun: (id: string, by?: string) => unknown,
+		private readonly testSets: AnvilTestSets,
 	) {}
 
 	start(
 		projectId: string,
 		workspaceId: string | undefined,
-		input: ExperimentInput,
+		{ testSet, metric, direction, ...input }: ExperimentStart,
 	) {
+		const goal = testSet
+			? this.scoreOf(testSet, { metric, direction })
+			: { metric, direction };
+		if (!goal.metric || !goal.direction)
+			throw new TrainingError(
+				"PRECONDITION_FAILED",
+				"Give a metric and a direction, or a test set.",
+			);
 		return this.db
 			.insert(anvilExperiments)
 			.values({
 				...input,
+				...goal,
+				metric: goal.metric,
+				direction: goal.direction,
 				id: randomUUID(),
 				projectId,
 				workspaceId,
@@ -144,6 +216,37 @@ export class AnvilExperiments {
 			})
 			.returning()
 			.get();
+	}
+
+	/** The version that is the newest now judges all runs of the experiment. */
+	private scoreOf(
+		ref: string,
+		given: Pick<ExperimentStart, "metric" | "direction">,
+	) {
+		const { name, version, scoring } = this.testSets.get(ref);
+		const metric = `${scoring}_match`;
+		if ((given.metric && given.metric !== metric) || given.direction === "min")
+			throw new TrainingError(
+				"PRECONDITION_FAILED",
+				`The test set ${name} gives the metric ${metric}, and higher is better. Leave the metric and the direction out.`,
+			);
+		return {
+			metric,
+			direction: "max" as const,
+			testSet: `${name}@${version}`,
+		};
+	}
+
+	/** The active experiment that waits for this score of a run. */
+	judgedBy(runId: string, testSet: string) {
+		const id = this.db
+			.select({ experimentId: anvilTrainingRuns.experimentId })
+			.from(anvilTrainingRuns)
+			.where(eq(anvilTrainingRuns.id, runId))
+			.get()?.experimentId;
+		if (!id || find(this.db, id).testSet !== testSet) return undefined;
+		const { active, msLeft } = experimentBudget(this.db, id);
+		return active && msLeft > 0 ? id : undefined;
 	}
 
 	list(projectId?: string) {
@@ -180,11 +283,15 @@ export class AnvilExperiments {
 			.where(eq(anvilTrainingRuns.experimentId, id))
 			.orderBy(asc(anvilTrainingRuns.createdAt))
 			.all();
-		const runs = await Promise.all(
-			rows.map(async (row) => ({
-				row,
-				metrics: await experimentMetrics(this.outputRoot, row),
-			})),
+		const runs = creditScores(
+			await Promise.all(
+				rows.map(async (row) => ({
+					row,
+					metrics: await experimentMetrics(this.outputRoot, row),
+					evaluationId: null,
+				})),
+			),
+			experiment,
 		);
 		return {
 			...experiment,
@@ -200,13 +307,14 @@ export class AnvilExperiments {
 				})),
 				experiment,
 			),
-			runs: runs.map(({ row, metrics }) => ({
+			runs: runs.map(({ row, metrics, evaluationId }) => ({
 				id: row.id,
 				name: row.spec.name,
 				seed: row.spec.seed ?? null,
 				status: row.status,
 				stopReason: row.stopReason,
 				value: metrics?.[experiment.metric] ?? null,
+				evaluationId,
 				hypothesis: row.hypothesis,
 				conclusion: row.conclusion,
 				parentRunId: row.parentRunId,
@@ -217,6 +325,7 @@ export class AnvilExperiments {
 	/** One page about the experiment, in Markdown. Each number links to its run. */
 	async report(id: string, { stalledAt }: { stalledAt: number | null }) {
 		const experiment = await this.get(id);
+		const shown = new Set(experiment.runs.map((run) => run.id));
 		const rows = new Map(
 			this.db
 				.select({
@@ -232,6 +341,7 @@ export class AnvilExperiments {
 		return experimentReport({
 			...experiment,
 			stalledAt,
+			evaluations: [...rows.values()].filter((row) => !shown.has(row.id)),
 			runs: experiment.runs.map((run) => ({
 				...run,
 				activeMs: rows.get(run.id)?.activeMs ?? 0,
@@ -248,7 +358,10 @@ export class AnvilExperiments {
 				"The experiment has ended.",
 			);
 		const run = this.db
-			.select({ id: anvilTrainingRuns.id })
+			.select({
+				id: anvilTrainingRuns.id,
+				configuration: anvilTrainingRuns.configuration,
+			})
 			.from(anvilTrainingRuns)
 			.where(
 				and(
@@ -264,7 +377,8 @@ export class AnvilExperiments {
 			);
 		this.db
 			.update(anvilExperiments)
-			.set({ baselineRunId: runId })
+			// The score of an evaluation belongs to the run that it scored.
+			.set({ baselineRunId: run.configuration?.scoredRunId ?? runId })
 			.where(eq(anvilExperiments.id, id))
 			.run();
 		return this.get(id);

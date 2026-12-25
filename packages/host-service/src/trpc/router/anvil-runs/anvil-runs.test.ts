@@ -266,3 +266,29 @@ test("an eval uses the test set that it names", async () => {
 		caller.evaluate({ ...evaluation, testSet: "math@2" }),
 	).rejects.toThrow("no test set");
 });
+
+test("an eval of a run joins the experiment that its test set scores", async () => {
+	spyOn(runs, "modelSource").mockResolvedValue({ model: "a" });
+	const examples = [{ prompt: "2 + 2", expected: "4" }];
+	await caller.testSets.save({ name: "sums", scoring: "number", examples });
+	const launch = spyOn(runs, "launch").mockResolvedValue(undefined);
+	const judgedBy = spyOn(runs.experiments, "judgedBy").mockReturnValue("e");
+	const evaluation = {
+		id: crypto.randomUUID(),
+		projectId: "project",
+		name: "Eval",
+		checkpointRunId: crypto.randomUUID(),
+		testSet: "sums",
+	};
+	await caller.evaluate(evaluation);
+	expect(judgedBy).toHaveBeenCalledWith(evaluation.checkpointRunId, "sums@1");
+	expect(launch.mock.calls[0]?.[3]).toMatchObject({
+		experimentId: "e",
+		configuration: { scoredRunId: evaluation.checkpointRunId },
+	});
+
+	// Another way to score gives a number that does not compare.
+	await caller.evaluate({ ...evaluation, scoring: "contains" });
+	expect(launch.mock.calls[1]?.[3]?.experimentId).toBeUndefined();
+	expect(launch.mock.calls[1]?.[3]?.configuration?.testSet).toBeUndefined();
+});

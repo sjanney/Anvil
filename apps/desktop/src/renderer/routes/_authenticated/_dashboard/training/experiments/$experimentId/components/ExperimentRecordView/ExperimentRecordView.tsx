@@ -29,6 +29,8 @@ export interface ExperimentRecord {
 	metric: string;
 	direction: "min" | "max";
 	target: number | null;
+	/** The saved test set that scores the runs. Absent from an older host. */
+	testSet?: string | null;
 	maxRuns: number;
 	maxMinutes: number;
 	status: ExperimentStatus;
@@ -80,7 +82,7 @@ export function ExperimentRecordView({
 }) {
 	const { t } = useLingui();
 	const { formatNumber } = useFormat();
-	const { budget, results, runs } = experiment;
+	const { budget, results, runs, testSet } = experiment;
 	const isActive = experiment.status === "active";
 	const number = (value: number) =>
 		formatNumber(value, metricFormat(experiment.metric, value));
@@ -202,6 +204,13 @@ export function ExperimentRecordView({
 							!isActive && <ExperimentStatusBadge status={experiment.status} />
 						)}
 					</div>
+					{testSet && (
+						<p className="text-muted-foreground">
+							<Trans>
+								The test set {testSet} scores a checkpoint of each run.
+							</Trans>
+						</p>
+					)}
 					{experiment.conclusion && (
 						<p className="max-w-prose select-text whitespace-pre-wrap rounded-lg bg-fill-hover px-3.5 py-2.5">
 							{experiment.conclusion}

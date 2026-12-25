@@ -264,10 +264,13 @@ export class AnvilRuns {
 		environmentReady?: Promise<unknown>,
 		private readonly dependencies: AnvilRunsDependencies = {},
 	) {
-		this.experiments = new AnvilExperiments(db, outputRoot, (id, by) =>
-			this.cancel(id, by),
-		);
 		this.testSets = new AnvilTestSets(db);
+		this.experiments = new AnvilExperiments(
+			db,
+			outputRoot,
+			(id, by) => this.cancel(id, by),
+			this.testSets,
+		);
 		this.places = new AnvilPlaces(db, dependencies.places);
 		this.trainingSetup = new TrainingSetup(
 			join(dirname(outputRoot), "training-python"),
@@ -471,7 +474,7 @@ export class AnvilRuns {
 		{ notice, ...options }: RunOptions & { notice?: string | null } = {},
 	) {
 		if (this.find(id)) return this.find(id);
-		this.assertAccepts(projectId, options.experimentId);
+		this.assertAccepts(projectId, options.experimentId, options);
 		if (isPaidPlace(options.place))
 			this.assertAffordable(spec, options.usdPerHour);
 		this.db
@@ -498,7 +501,7 @@ export class AnvilRuns {
 		{ id = randomUUID(), ...options }: RunOptions & { id?: string } = {},
 	) {
 		if (this.find(id)) return this.find(id);
-		this.assertAccepts(projectId, options.experimentId);
+		this.assertAccepts(projectId, options.experimentId, options);
 		if (options.configuration?.recipe !== "evaluation")
 			await this.assertMetricIsWritten(options.experimentId);
 		if (spec.resume) await this.assertResumable(spec.resume);
@@ -607,7 +610,7 @@ export class AnvilRuns {
 		const differences = await findDifferences(spec, recorded ?? {}, cwd);
 		const started = this.find(newId);
 		if (started) return { run: started, differences };
-		this.assertAccepts(original.projectId, options.experimentId);
+		this.assertAccepts(original.projectId, options.experimentId, options);
 		await this.assertMetricIsWritten(options.experimentId);
 		if (spec.resume) await this.assertResumable(spec.resume);
 		await this.assertPlaceCanRun(spec, options);
@@ -804,14 +807,19 @@ export class AnvilRuns {
 		return run;
 	}
 
-	private assertAccepts(projectId: string, experimentId: string | undefined) {
+	private assertAccepts(
+		projectId: string,
+		experimentId: string | undefined,
+		run: Pick<RunOptions, "configuration"> = {},
+	) {
 		const { maxQueuedRuns } = this.limits();
 		if (this.queue().queued >= maxQueuedRuns)
 			throw new TrainingError(
 				"TOO_MANY_REQUESTS",
 				`The queue already holds ${maxQueuedRuns} runs, the limit on this host. Wait for a run to finish.`,
 			);
-		if (experimentId) assertExperimentAccepts(this.db, experimentId, projectId);
+		if (experimentId)
+			assertExperimentAccepts(this.db, experimentId, projectId, run);
 	}
 
 	/** A proposal must pass this too, before a person sees it. */

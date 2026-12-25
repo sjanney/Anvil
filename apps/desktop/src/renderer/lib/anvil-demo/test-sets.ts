@@ -1,4 +1,4 @@
-import type { TestSet } from "renderer/routes/_authenticated/_dashboard/training/evals/hooks/useTestSets";
+import type { TestSet } from "renderer/routes/_authenticated/_dashboard/training/hooks/useTestSets";
 import type { DemoData } from "./store";
 
 const SUPPORT = [
