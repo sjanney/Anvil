@@ -40,12 +40,12 @@ import type { ApiAuthProvider } from "./providers/auth";
 import type { HostAuthProvider } from "./providers/host-auth";
 import { AgentJobRunner } from "./runtime/agent-jobs";
 import { AnvilRuns } from "./runtime/anvil-runs";
-import { createExperimentContinuer } from "./runtime/anvil-runs/continue-experiment";
 import {
 	AgentOutbox,
 	findRecipient,
 	noticeText,
 } from "./runtime/anvil-runs/notify-agent";
+import { createExperimentContinuer } from "./runtime/anvil-runs/restarted-experiment";
 import { AnvilTeams } from "./runtime/anvil-teams";
 import {
 	ARCHIVED_WORKSPACE_CLEANUP_TICK_MS,

@@ -7,7 +7,7 @@ import { runMigrations } from "@superset/shared/sqlite-migrations";
 import { drizzle } from "drizzle-orm/bun-sqlite";
 import type { HostDb } from "../../db";
 import * as schema from "../../db/schema";
-import { createExperimentContinuer } from "./continue-experiment";
+import { createExperimentContinuer } from "./restarted-experiment";
 
 const MINUTE = 60_000;
 const NOW = 1_000 * MINUTE;
