@@ -1862,6 +1862,12 @@ msgstr "{toolName} kesildi"
 msgid "{tools} aren't set up yet. You can set them up later in Settings."
 msgstr "{tools} henüz ayarlanmadı. Bunları daha sonra Ayarlar'dan ayarlayabilirsiniz."
 
+msgid "{total, plural, one {# uncommitted file saved with this run} other {# uncommitted files saved with this run}}"
+msgstr "{total, plural, one {Bu çalıştırmayla commit edilmemiş # dosya kaydedildi} other {Bu çalıştırmayla commit edilmemiş # dosya kaydedildi}}"
+
+msgid "{total, plural, one {Anvil will save # uncommitted file with this run} other {Anvil will save # uncommitted files with this run}}"
+msgstr "{total, plural, one {Anvil bu çalıştırmayla commit edilmemiş # dosya kaydedecek} other {Anvil bu çalıştırmayla commit edilmemiş # dosya kaydedecek}}"
+
 msgid "{total, plural, one {The check passed} other {All # checks passed}}"
 msgstr "{total, plural, one {# kontrolün tümü geçti} other {# kontrolün tümü geçti}}"
 
@@ -3505,6 +3511,9 @@ msgstr "Anvil, doğrulama kaybını ölçmek için bazı satırları ayırır."
 msgid "Anvil is not connected to your local account"
 msgstr "Anvil yerel hesabınıza bağlı değil"
 
+msgid "Anvil keeps a copy in the Git folder of this project. If a file should not be there, add it to .gitignore before the next run."
+msgstr "Anvil, bu projenin Git klasöründe bir kopya tutar. Orada olmaması gereken bir dosya varsa sonraki çalıştırmadan önce .gitignore dosyasına ekleyin."
+
 msgid "Anvil keeps the key in the system keychain and does not show it again."
 msgstr "Anvil anahtarı sistem anahtar zincirinde saklar ve bir daha göstermez."
 
@@ -5104,6 +5113,10 @@ msgstr "Gizlilikle ilgili ayarlarınızı değiştirme"
 
 msgid "Change-failure rate at or below the human-era baseline for two consecutive quarters."
 msgstr "Değişiklik hata oranı, iki ardışık çeyrek boyunca insan dönemi taban çizgisinde veya altında kalır."
+
+msgctxt "file saved with a run"
+msgid "Changed"
+msgstr "Değişti"
 
 msgctxt "Paradev tool"
 msgid "Changed environment config"
@@ -14695,6 +14708,10 @@ msgctxt "badge on a page published since the menu was last opened"
 msgid "New"
 msgstr "Yeni"
 
+msgctxt "file saved with a run"
+msgid "New"
+msgstr "Yeni"
+
 msgid "New {providerLabel} agents will use {accountLabel}."
 msgstr "Yeni {providerLabel} ajanları {accountLabel} hesabını kullanacak."
 
@@ -16295,6 +16312,9 @@ msgstr "Bir yorumu yalnızca yazarı düzenleyebilir"
 
 msgid "Only the first {MAX_ATTACHMENTS} files were sent"
 msgstr "Yalnızca ilk {MAX_ATTACHMENTS} dosya gönderildi"
+
+msgid "Only the first {shown} files are shown."
+msgstr "Yalnızca ilk {shown} dosya gösteriliyor."
 
 msgid "Only the host owner can let cloud workspaces reach it"
 msgstr "Bulut çalışma alanlarının erişimine yalnızca host'un sahibi izin verebilir"

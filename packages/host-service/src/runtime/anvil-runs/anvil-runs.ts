@@ -113,6 +113,7 @@ import {
 } from "./result-export";
 import { createRunBranch } from "./run-branch";
 import type { RemoteRunProcess, RunProcess } from "./run-process";
+import { listSavedFiles, previewSavedFiles } from "./saved-files";
 import { folderBytes } from "./storage";
 import { readTinyTextCheckpoint } from "./tiny-text-checkpoint";
 import { TrainingError } from "./training-error";
@@ -792,6 +793,31 @@ export class AnvilRuns {
 				"The project of this run is unavailable on this host.",
 			);
 		return { cwd, workspaceId: undefined };
+	}
+
+	/** The files that a run would save now. Null if Anvil would save no code. */
+	filesToSave(projectId: string, workspaceId?: string) {
+		const cwd = workspaceId
+			? this.workspacePath(projectId, workspaceId)
+			: this.projectPath(projectId);
+		return cwd ? previewSavedFiles(cwd) : null;
+	}
+
+	/** The files that a run saved although they are not in its commit. */
+	savedFiles(id: string) {
+		const run = this.require(id);
+		const snapshot = run.provenance?.snapshot;
+		if (!snapshot)
+			throw new TrainingError(
+				"PRECONDITION_FAILED",
+				"Anvil has no saved code for this run.",
+			);
+		return listSavedFiles(this.checkout(run).cwd, snapshot).catch(() => {
+			throw new TrainingError(
+				"PRECONDITION_FAILED",
+				"The saved code of this run is not in this repository.",
+			);
+		});
 	}
 
 	/** What changed in the code from the run `from` to the run `id`, and what `from` ran with. */

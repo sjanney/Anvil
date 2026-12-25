@@ -1862,6 +1862,12 @@ msgstr "{toolName} interrupted"
 msgid "{tools} aren't set up yet. You can set them up later in Settings."
 msgstr "{tools} aren't set up yet. You can set them up later in Settings."
 
+msgid "{total, plural, one {# uncommitted file saved with this run} other {# uncommitted files saved with this run}}"
+msgstr "{total, plural, one {# uncommitted file saved with this run} other {# uncommitted files saved with this run}}"
+
+msgid "{total, plural, one {Anvil will save # uncommitted file with this run} other {Anvil will save # uncommitted files with this run}}"
+msgstr "{total, plural, one {Anvil will save # uncommitted file with this run} other {Anvil will save # uncommitted files with this run}}"
+
 msgid "{total, plural, one {The check passed} other {All # checks passed}}"
 msgstr "{total, plural, one {The check passed} other {All # checks passed}}"
 
@@ -3505,6 +3511,9 @@ msgstr "Anvil holds some rows back to measure the validation loss."
 msgid "Anvil is not connected to your local account"
 msgstr "Anvil is not connected to your local account"
 
+msgid "Anvil keeps a copy in the Git folder of this project. If a file should not be there, add it to .gitignore before the next run."
+msgstr "Anvil keeps a copy in the Git folder of this project. If a file should not be there, add it to .gitignore before the next run."
+
 msgid "Anvil keeps the key in the system keychain and does not show it again."
 msgstr "Anvil keeps the key in the system keychain and does not show it again."
 
@@ -5104,6 +5113,10 @@ msgstr "Change your privacy-related settings"
 
 msgid "Change-failure rate at or below the human-era baseline for two consecutive quarters."
 msgstr "Change-failure rate at or below the human-era baseline for two consecutive quarters."
+
+msgctxt "file saved with a run"
+msgid "Changed"
+msgstr "Changed"
 
 msgctxt "Paradev tool"
 msgid "Changed environment config"
@@ -14695,6 +14708,10 @@ msgctxt "badge on a page published since the menu was last opened"
 msgid "New"
 msgstr "New"
 
+msgctxt "file saved with a run"
+msgid "New"
+msgstr "New"
+
 msgid "New {providerLabel} agents will use {accountLabel}."
 msgstr "New {providerLabel} agents will use {accountLabel}."
 
@@ -16295,6 +16312,9 @@ msgstr "Only the author can edit a comment"
 
 msgid "Only the first {MAX_ATTACHMENTS} files were sent"
 msgstr "Only the first {MAX_ATTACHMENTS} files were sent"
+
+msgid "Only the first {shown} files are shown."
+msgstr "Only the first {shown} files are shown."
 
 msgid "Only the host owner can let cloud workspaces reach it"
 msgstr "Only the host owner can let cloud workspaces reach it"

@@ -1,7 +1,7 @@
 import type { Meta, StoryObj } from "@storybook/react-vite";
 import { DEMO_CODE_PATCH } from "renderer/lib/anvil-demo/fixtures";
 import { withPierreWorkerPool } from "renderer/lib/storybook/withPierreWorkerPool";
-import { expect, fn, within } from "storybook/test";
+import { expect, fn, userEvent, within } from "storybook/test";
 import {
 	LORA_RANK_16_RECORD,
 	LORA_RANK_32_RECORD,
@@ -80,6 +80,34 @@ export const SetupChanged: Story = {
 		const canvas = within(canvasElement);
 		await expect(canvas.getByText("Same code, different setup")).toBeVisible();
 		await expect(canvas.getByText("2.9.0")).toBeVisible();
+	},
+};
+
+export const UncommittedFiles: Story = {
+	args: {
+		patch: "",
+		savedFiles: {
+			files: [
+				{
+					path: "data/customer-notes.jsonl",
+					change: "new",
+					sizeBytes: 482_113,
+				},
+				{ path: "scripts/clean_rows.py", change: "new", sizeBytes: 1930 },
+				{ path: "train.py", change: "changed", sizeBytes: 6204 },
+			],
+			total: 3,
+			totalBytes: 490_247,
+		},
+	},
+	play: async ({ canvasElement }) => {
+		const canvas = within(canvasElement);
+		await userEvent.click(
+			canvas.getByRole("button", { name: /3 uncommitted files saved/ }),
+		);
+		await expect(
+			await canvas.findByText("data/customer-notes.jsonl"),
+		).toBeVisible();
 	},
 };
 

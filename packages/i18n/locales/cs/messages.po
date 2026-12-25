@@ -1862,6 +1862,12 @@ msgstr "{toolName} přerušeno"
 msgid "{tools} aren't set up yet. You can set them up later in Settings."
 msgstr "{tools} zatím nejsou nastavené. Můžete je nastavit později v Nastavení."
 
+msgid "{total, plural, one {# uncommitted file saved with this run} other {# uncommitted files saved with this run}}"
+msgstr "{total, plural, one {# nezapsaný soubor uložen s tímto během} few {# nezapsané soubory uloženy s tímto během} many {# nezapsaného souboru uloženo s tímto během} other {# nezapsaných souborů uloženo s tímto během}}"
+
+msgid "{total, plural, one {Anvil will save # uncommitted file with this run} other {Anvil will save # uncommitted files with this run}}"
+msgstr "{total, plural, one {Anvil s tímto během uloží # nezapsaný soubor} few {Anvil s tímto během uloží # nezapsané soubory} many {Anvil s tímto během uloží # nezapsaného souboru} other {Anvil s tímto během uloží # nezapsaných souborů}}"
+
 msgid "{total, plural, one {The check passed} other {All # checks passed}}"
 msgstr "{total, plural, one {Kontrola prošla} few {Všechny # kontroly prošly} many {Všech # kontroly prošlo} other {Všech # kontrol prošlo}}"
 
@@ -3505,6 +3511,9 @@ msgstr "Anvil si část řádků ponechá stranou, aby změřil validační ztr�
 msgid "Anvil is not connected to your local account"
 msgstr "Anvil není připojený k vašemu místnímu účtu"
 
+msgid "Anvil keeps a copy in the Git folder of this project. If a file should not be there, add it to .gitignore before the next run."
+msgstr "Anvil uchovává kopii ve složce Git tohoto projektu. Pokud tam některý soubor nemá být, přidejte ho před dalším během do .gitignore."
+
 msgid "Anvil keeps the key in the system keychain and does not show it again."
 msgstr "Anvil uchovává klíč v systémové klíčence a znovu ho nezobrazí."
 
@@ -5104,6 +5113,10 @@ msgstr "Měnit nastavení ochrany soukromí"
 
 msgid "Change-failure rate at or below the human-era baseline for two consecutive quarters."
 msgstr "Míra selhání změn na úrovni lidské éry nebo pod ní po dvě čtvrtletí po sobě."
+
+msgctxt "file saved with a run"
+msgid "Changed"
+msgstr "Změněný"
 
 msgctxt "Paradev tool"
 msgid "Changed environment config"
@@ -14695,6 +14708,10 @@ msgctxt "badge on a page published since the menu was last opened"
 msgid "New"
 msgstr "Nové"
 
+msgctxt "file saved with a run"
+msgid "New"
+msgstr "Nový"
+
 msgid "New {providerLabel} agents will use {accountLabel}."
 msgstr "Noví agenti {providerLabel} použijí {accountLabel}."
 
@@ -16295,6 +16312,9 @@ msgstr "Komentář může upravit jen jeho autor"
 
 msgid "Only the first {MAX_ATTACHMENTS} files were sent"
 msgstr "Odesláno bylo jen prvních {MAX_ATTACHMENTS} souborů"
+
+msgid "Only the first {shown} files are shown."
+msgstr "Zobrazuje se jen prvních {shown} souborů."
 
 msgid "Only the host owner can let cloud workspaces reach it"
 msgstr "Cloudovým pracovním prostorům může přístup povolit jen vlastník hosta"

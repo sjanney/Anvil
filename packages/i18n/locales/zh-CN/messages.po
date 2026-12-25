@@ -1862,6 +1862,12 @@ msgstr "{toolName}已中断"
 msgid "{tools} aren't set up yet. You can set them up later in Settings."
 msgstr "{tools} 尚未设置。你可以稍后在设置中设置。"
 
+msgid "{total, plural, one {# uncommitted file saved with this run} other {# uncommitted files saved with this run}}"
+msgstr "{total, plural, other {此运行保存了 # 个未提交的文件}}"
+
+msgid "{total, plural, one {Anvil will save # uncommitted file with this run} other {Anvil will save # uncommitted files with this run}}"
+msgstr "{total, plural, other {Anvil 将随此运行保存 # 个未提交的文件}}"
+
 msgid "{total, plural, one {The check passed} other {All # checks passed}}"
 msgstr "{total, plural, one {#项检查全部通过} other {#项检查全部通过}}"
 
@@ -3505,6 +3511,9 @@ msgstr "Anvil 会留出一部分行来测量验证损失。"
 msgid "Anvil is not connected to your local account"
 msgstr "Anvil 未连接到你的本地账户"
 
+msgid "Anvil keeps a copy in the Git folder of this project. If a file should not be there, add it to .gitignore before the next run."
+msgstr "Anvil 会在此项目的 Git 文件夹中保留一份副本。如果某个文件不应保存在那里，请在下次运行前将它添加到 .gitignore。"
+
 msgid "Anvil keeps the key in the system keychain and does not show it again."
 msgstr "Anvil 将密钥保存在系统钥匙串中，且不再显示。"
 
@@ -5104,6 +5113,10 @@ msgstr "更改您的隐私相关设置"
 
 msgid "Change-failure rate at or below the human-era baseline for two consecutive quarters."
 msgstr "变更失败率连续两个季度不高于人类时代的基线。"
+
+msgctxt "file saved with a run"
+msgid "Changed"
+msgstr "已更改"
 
 msgctxt "Paradev tool"
 msgid "Changed environment config"
@@ -14695,6 +14708,10 @@ msgctxt "badge on a page published since the menu was last opened"
 msgid "New"
 msgstr "新"
 
+msgctxt "file saved with a run"
+msgid "New"
+msgstr "新增"
+
 msgid "New {providerLabel} agents will use {accountLabel}."
 msgstr "新的{providerLabel}智能体将使用{accountLabel}。"
 
@@ -16295,6 +16312,9 @@ msgstr "只有作者才能编辑评论"
 
 msgid "Only the first {MAX_ATTACHMENTS} files were sent"
 msgstr "仅发送了前 {MAX_ATTACHMENTS} 个文件"
+
+msgid "Only the first {shown} files are shown."
+msgstr "仅显示前 {shown} 个文件。"
 
 msgid "Only the host owner can let cloud workspaces reach it"
 msgstr "只有主机所有者可以允许云端工作区访问它"
