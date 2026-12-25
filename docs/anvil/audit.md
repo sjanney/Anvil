@@ -21,7 +21,8 @@ anvil audit .auto/log.jsonl --steps --repeats 5 --report audit.md
 | `.auto/log.jsonl` | pi-autoresearch: config lines and one line for each run | `bash .auto/measure.sh` |
 
 Pass `--command` for any other command. The command must print the metric on
-its own line, as `val_bpb: 0.9979` or `METRIC val_bpb=0.9979`.
+its own line, as `val_bpb: 0.9979` or `METRIC val_bpb=0.9979`. With
+`--metric run_seconds`, the time of each run is the metric.
 
 A crash is never a result, also when the log writes it as `0.000000`. Only the
 last segment of a pi-autoresearch log counts, without runs that it ignores.
@@ -61,7 +62,7 @@ to time one run, then asks again with the estimate.
 | `--max-runs`, `--max-minutes` | Stop early. Run the same command again to continue |
 | `--timeout` | Most minutes for one run (30) |
 | `--link data` | Link a path that git ignores, such as data, into each copy |
-| `--metric` | The name that the command prints, if not the log's |
+| `--metric` | The name that the command prints, if not the log's. `run_seconds` is the time of each run |
 | `--higher-is-better` | When the log does not say. Lower is better by default |
 | `--fresh` | Forget the runs of an earlier audit of the same log |
 
