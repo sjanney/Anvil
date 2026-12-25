@@ -1,0 +1,14 @@
+{
+	"name": "anvil-referee",
+	"version": "0.1.0",
+	"description": "Check whether an agent's experiment results are real: rerun the kept results of a loop, compare repeated results, and keep test sets out of training data.",
+	"keywords": ["experiments", "evaluation", "autoresearch", "test sets"],
+	"skills": "./skills",
+	"mcpServers": "./codex-mcp.json",
+	"interface": {
+		"displayName": "Anvil referee",
+		"shortDescription": "Check whether experiment results are real",
+		"developerName": "Anvil contributors",
+		"category": "Coding"
+	}
+}

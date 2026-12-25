@@ -66,3 +66,33 @@ export function verdictText(judged: JudgedComparison) {
 		? "not proven: the difference is too small to show with 10 runs"
 		: `not proven, needs ${judged.moreRuns} more ${judged.moreRuns === 1 ? "run" : "runs"} of each`;
 }
+
+export interface ValueComparison {
+	verdict: AuditVerdict;
+	text: string;
+	/** Improvement of the candidate, with its likely range. Positive is better. */
+	gain: { value: number; low: number; high: number } | null;
+	moreRuns: number | null;
+}
+
+/** Compares two lists of results, such as the scores of several seeds of two setups. */
+export function compareValues(
+	candidate: readonly number[],
+	reference: readonly number[],
+	{ direction, tries }: { direction: Direction; tries: number },
+): ValueComparison {
+	const judged = judge(
+		{
+			candidate: { sha: "candidate", logged: 0 },
+			reference: { sha: "reference", logged: 0 },
+		} as Comparison,
+		(name) => [...(name === "candidate" ? candidate : reference)],
+		{ direction, tries },
+	);
+	return {
+		verdict: judged.verdict,
+		text: verdictText(judged).replace(" of each", " of each side"),
+		gain: judged.freshGain,
+		moreRuns: judged.moreRuns,
+	};
+}

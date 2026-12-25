@@ -36,7 +36,7 @@ export default command({
 			});
 			return {
 				data,
-				message: `Protected ${data.rows} rows of ${data.file} as ${data.name}. Runs whose data holds them are refused.`,
+				message: `Protected ${data.rows} ${data.rows === 1 ? "row" : "rows"} of ${data.file} as ${data.name}. Runs whose data holds them are refused.`,
 			};
 		} catch (error) {
 			asCLIError(error);
