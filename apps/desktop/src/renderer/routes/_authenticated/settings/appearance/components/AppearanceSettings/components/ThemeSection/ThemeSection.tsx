@@ -50,6 +50,12 @@ function ThemeOptionRow({ theme }: { theme: Theme }) {
 		<div className="flex items-center gap-2 min-w-0">
 			<ThemeSwatch theme={theme} />
 			<span className="truncate">{theme.name}</span>
+			{/* ANVIL: credit the author. */}
+			{theme.author && (
+				<span className="truncate text-muted-foreground text-xs">
+					{theme.author}
+				</span>
+			)}
 		</div>
 	);
 }
