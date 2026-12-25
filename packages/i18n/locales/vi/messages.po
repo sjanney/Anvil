@@ -650,6 +650,10 @@ msgstr "{0} trong {totalCount}"
 msgid "{0} of memory is free."
 msgstr "Bộ nhớ còn trống: {0}."
 
+#. placeholder {0}: formatNumber(hint.share, { style: "percent", maximumFractionDigits: 0, })
+msgid "{0} of the rows were left out. Check the reasons before you trust the result."
+msgstr "{0} số hàng đã bị bỏ qua. Hãy xem lý do trước khi tin vào kết quả."
+
 #. placeholder {0}: formatCompactNumber(payers.own)
 #. placeholder {1}: formatCompactNumber(payers.company)
 #. placeholder {2}: formatCompactNumber(payers.paradev)
@@ -4323,6 +4327,9 @@ msgstr "Trước lần chạy cloud đầu tiên, hãy cài Paradev GitHub App v
 
 msgid "Before the first cloud run, install the Paradev GitHub App."
 msgstr "Trước lần chạy cloud đầu tiên, hãy cài Paradev GitHub App."
+
+msgid "Before the next run"
+msgstr "Trước lượt chạy tiếp theo"
 
 msgid "Behind base"
 msgstr "Đi sau base"
@@ -16009,6 +16016,10 @@ msgstr "Trực tuyến"
 msgid "Online Now"
 msgstr "Đang trực tuyến"
 
+#. placeholder {0}: formatNumber(hint.rows)
+msgid "Only {0} rows were held back, so the validation loss can change a lot by chance. More rows give a safer answer."
+msgstr "Chỉ có {0} hàng được giữ lại, nên loss kiểm định có thể thay đổi nhiều do ngẫu nhiên. Nhiều hàng hơn cho câu trả lời chắc chắn hơn."
+
 msgid "Only {organizationName} admins can invite new people"
 msgstr "Chỉ quản trị viên của {organizationName} mới có thể mời người mới"
 
@@ -23566,6 +23577,10 @@ msgstr "Chủ sở hữu của tự động hóa không còn dùng được work
 msgid "The best agent will change.<0/>Your workflow shouldn't."
 msgstr "Agent tốt nhất sẽ thay đổi.<0/>Quy trình của bạn thì không."
 
+#. placeholder {0}: formatNumber(hint.bestStep)
+msgid "The best point was step {0}. Try to stop near it, or train on more varied data."
+msgstr "Điểm tốt nhất là bước {0}. Hãy thử dừng gần đó, hoặc huấn luyện trên dữ liệu đa dạng hơn."
+
 msgid "The box came back at {actual} vCPU instead of {wanted}. Restart it to try again."
 msgstr "Máy khởi động lại với {actual} vCPU thay vì {wanted}. Hãy khởi động lại để thử lần nữa."
 
@@ -24558,6 +24573,9 @@ msgstr "Repository này không cho phép merge từ đây."
 
 msgid "This run"
 msgstr "Lượt chạy này"
+
+msgid "This run measured only the training loss. That does not show how the model does on new data. Hold some rows back and measure them too."
+msgstr "Lượt chạy này chỉ đo loss huấn luyện. Điều đó không cho thấy mô hình hoạt động ra sao trên dữ liệu mới. Hãy giữ lại một số hàng và đo cả chúng."
 
 msgid "This schedule has no runs left."
 msgstr "Lịch này không còn lần chạy nào."
@@ -25971,6 +25989,9 @@ msgstr "Loss kiểm định"
 msgid "Validation loss {0}"
 msgstr "Loss kiểm định {0}"
 
+msgid "Validation loss did not get better than at the start. Check that the data is what you expect, then try another learning rate."
+msgstr "Loss kiểm định không tốt hơn so với lúc đầu. Hãy kiểm tra dữ liệu có đúng như bạn mong đợi, rồi thử tốc độ học khác."
+
 msgid "Validation loss is at or near its best, so there is no sign of overfitting."
 msgstr "Loss kiểm định đang ở mức tốt nhất hoặc gần đó, nên không có dấu hiệu quá khớp."
 
@@ -25978,6 +25999,9 @@ msgstr "Loss kiểm định đang ở mức tốt nhất hoặc gần đó, nên
 #. placeholder {1}: formatNumber( signal.bestValue, metricFormat("loss", signal.bestValue), )
 msgid "Validation loss was best at step {0} ({1}), while training loss kept falling. That is a sign of overfitting."
 msgstr "Loss kiểm định tốt nhất ở bước {0} ({1}), trong khi loss huấn luyện vẫn tiếp tục giảm. Đó là dấu hiệu quá khớp."
+
+msgid "Validation loss was still falling at the end. More steps may lower it further."
+msgstr "Loss kiểm định vẫn đang giảm ở cuối. Thêm bước có thể giảm thêm."
 
 msgid "Value"
 msgstr "Giá trị"

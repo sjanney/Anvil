@@ -650,6 +650,10 @@ msgstr "{0}/{totalCount}"
 msgid "{0} of memory is free."
 msgstr "可用显存为 {0}。"
 
+#. placeholder {0}: formatNumber(hint.share, { style: "percent", maximumFractionDigits: 0, })
+msgid "{0} of the rows were left out. Check the reasons before you trust the result."
+msgstr "有 {0} 的行被排除。请先查看原因，再相信结果。"
+
 #. placeholder {0}: formatCompactNumber(payers.own)
 #. placeholder {1}: formatCompactNumber(payers.company)
 #. placeholder {2}: formatCompactNumber(payers.paradev)
@@ -4323,6 +4327,9 @@ msgstr "首次在云端运行前，请安装 Paradev GitHub App 并添加 {agent
 
 msgid "Before the first cloud run, install the Paradev GitHub App."
 msgstr "首次在云端运行前，请安装 Paradev GitHub App。"
+
+msgid "Before the next run"
+msgstr "下次运行之前"
 
 msgid "Behind base"
 msgstr "落后于基础分支"
@@ -16009,6 +16016,10 @@ msgstr "在线"
 msgid "Online Now"
 msgstr "当前在线"
 
+#. placeholder {0}: formatNumber(hint.rows)
+msgid "Only {0} rows were held back, so the validation loss can change a lot by chance. More rows give a safer answer."
+msgstr "只留出了 {0} 行，因此验证损失可能因偶然因素变化很大。行数越多，结论越可靠。"
+
 msgid "Only {organizationName} admins can invite new people"
 msgstr "只有 {organizationName} 的管理员可以邀请新成员"
 
@@ -23566,6 +23577,10 @@ msgstr "该自动化的所有者已无法在此组织中使用云端工作区。
 msgid "The best agent will change.<0/>Your workflow shouldn't."
 msgstr "最好的智能体会变。<0/>你的工作流不该变。"
 
+#. placeholder {0}: formatNumber(hint.bestStep)
+msgid "The best point was step {0}. Try to stop near it, or train on more varied data."
+msgstr "最佳点是第 {0} 步。可以尝试在其附近停止，或使用更多样的数据训练。"
+
 msgid "The box came back at {actual} vCPU instead of {wanted}. Restart it to try again."
 msgstr "机器以 {actual} vCPU 启动，而不是 {wanted} vCPU。请重启后重试。"
 
@@ -24558,6 +24573,9 @@ msgstr "此仓库不允许从这里合并。"
 
 msgid "This run"
 msgstr "此运行"
+
+msgid "This run measured only the training loss. That does not show how the model does on new data. Hold some rows back and measure them too."
+msgstr "此运行只测量了训练损失，无法说明模型在新数据上的表现。请留出一些行并一并测量。"
 
 msgid "This schedule has no runs left."
 msgstr "此计划已没有剩余的运行。"
@@ -25971,6 +25989,9 @@ msgstr "验证损失"
 msgid "Validation loss {0}"
 msgstr "验证损失 {0}"
 
+msgid "Validation loss did not get better than at the start. Check that the data is what you expect, then try another learning rate."
+msgstr "验证损失没有比开始时更好。请先确认数据符合预期，再尝试其他学习率。"
+
 msgid "Validation loss is at or near its best, so there is no sign of overfitting."
 msgstr "验证损失处于或接近最佳值，因此没有过拟合的迹象。"
 
@@ -25978,6 +25999,9 @@ msgstr "验证损失处于或接近最佳值，因此没有过拟合的迹象。
 #. placeholder {1}: formatNumber( signal.bestValue, metricFormat("loss", signal.bestValue), )
 msgid "Validation loss was best at step {0} ({1}), while training loss kept falling. That is a sign of overfitting."
 msgstr "验证损失在第 {0} 步最佳（{1}），而训练损失仍在持续下降。这是过拟合的迹象。"
+
+msgid "Validation loss was still falling at the end. More steps may lower it further."
+msgstr "验证损失在结束时仍在下降。增加步数可能使其进一步降低。"
 
 msgid "Value"
 msgstr "值"

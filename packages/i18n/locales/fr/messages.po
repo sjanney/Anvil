@@ -650,6 +650,10 @@ msgstr "{0} sur {totalCount}"
 msgid "{0} of memory is free."
 msgstr "Mémoire libre : {0}."
 
+#. placeholder {0}: formatNumber(hint.share, { style: "percent", maximumFractionDigits: 0, })
+msgid "{0} of the rows were left out. Check the reasons before you trust the result."
+msgstr "{0} des lignes ont été écartées. Vérifiez les raisons avant de vous fier au résultat."
+
 #. placeholder {0}: formatCompactNumber(payers.own)
 #. placeholder {1}: formatCompactNumber(payers.company)
 #. placeholder {2}: formatCompactNumber(payers.paradev)
@@ -4323,6 +4327,9 @@ msgstr "Avant la première exécution dans le cloud, installez la GitHub App Par
 
 msgid "Before the first cloud run, install the Paradev GitHub App."
 msgstr "Avant la première exécution dans le cloud, installez la GitHub App Paradev."
+
+msgid "Before the next run"
+msgstr "Avant la prochaine exécution"
 
 msgid "Behind base"
 msgstr "En retard sur la base"
@@ -16009,6 +16016,10 @@ msgstr "En ligne"
 msgid "Online Now"
 msgstr "En ligne maintenant"
 
+#. placeholder {0}: formatNumber(hint.rows)
+msgid "Only {0} rows were held back, so the validation loss can change a lot by chance. More rows give a safer answer."
+msgstr "Seules {0} lignes ont été mises de côté : la perte de validation peut donc beaucoup varier par hasard. Plus de lignes donnent une réponse plus sûre."
+
 msgid "Only {organizationName} admins can invite new people"
 msgstr "Seuls les administrateurs de {organizationName} peuvent inviter de nouvelles personnes"
 
@@ -23566,6 +23577,10 @@ msgstr "Le propriétaire de l'automatisation ne peut plus utiliser d'espaces de 
 msgid "The best agent will change.<0/>Your workflow shouldn't."
 msgstr "Le meilleur agent changera.<0/>Pas votre façon de travailler."
 
+#. placeholder {0}: formatNumber(hint.bestStep)
+msgid "The best point was step {0}. Try to stop near it, or train on more varied data."
+msgstr "Le meilleur point était l’étape {0}. Essayez de vous arrêter près de celle-ci ou entraînez sur des données plus variées."
+
 msgid "The box came back at {actual} vCPU instead of {wanted}. Restart it to try again."
 msgstr "La machine a redémarré avec {actual} vCPU au lieu de {wanted}. Redémarrez-la pour réessayer."
 
@@ -24558,6 +24573,9 @@ msgstr "Ce dépôt n'autorise pas la fusion depuis ici."
 
 msgid "This run"
 msgstr "Cette exécution"
+
+msgid "This run measured only the training loss. That does not show how the model does on new data. Hold some rows back and measure them too."
+msgstr "Cette exécution n’a mesuré que la perte d’entraînement. Cela ne montre pas ce que fait le modèle sur de nouvelles données. Mettez des lignes de côté et mesurez-les aussi."
 
 msgid "This schedule has no runs left."
 msgstr "Cette planification n'a plus d'exécutions à venir."
@@ -25971,6 +25989,9 @@ msgstr "Perte de validation"
 msgid "Validation loss {0}"
 msgstr "Perte de validation {0}"
 
+msgid "Validation loss did not get better than at the start. Check that the data is what you expect, then try another learning rate."
+msgstr "La perte de validation ne s’est pas améliorée par rapport au début. Vérifiez que les données sont celles attendues, puis essayez un autre taux d’apprentissage."
+
 msgid "Validation loss is at or near its best, so there is no sign of overfitting."
 msgstr "La perte de validation est à son meilleur niveau ou presque : aucun signe de surapprentissage."
 
@@ -25978,6 +25999,9 @@ msgstr "La perte de validation est à son meilleur niveau ou presque : aucun sig
 #. placeholder {1}: formatNumber( signal.bestValue, metricFormat("loss", signal.bestValue), )
 msgid "Validation loss was best at step {0} ({1}), while training loss kept falling. That is a sign of overfitting."
 msgstr "La perte de validation était la meilleure à l’étape {0} ({1}), alors que la perte d’entraînement continuait de baisser. C’est un signe de surapprentissage."
+
+msgid "Validation loss was still falling at the end. More steps may lower it further."
+msgstr "La perte de validation baissait encore à la fin. Plus d’étapes peuvent la réduire davantage."
 
 msgid "Value"
 msgstr "Valeur"

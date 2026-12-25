@@ -650,6 +650,10 @@ msgstr "{0} z {totalCount}"
 msgid "{0} of memory is free."
 msgstr "Wolna pamięć: {0}."
 
+#. placeholder {0}: formatNumber(hint.share, { style: "percent", maximumFractionDigits: 0, })
+msgid "{0} of the rows were left out. Check the reasons before you trust the result."
+msgstr "Pominięto {0} wierszy. Sprawdź powody, zanim zaufasz wynikowi."
+
 #. placeholder {0}: formatCompactNumber(payers.own)
 #. placeholder {1}: formatCompactNumber(payers.company)
 #. placeholder {2}: formatCompactNumber(payers.paradev)
@@ -4323,6 +4327,9 @@ msgstr "Przed pierwszym uruchomieniem w chmurze zainstaluj aplikację GitHub Par
 
 msgid "Before the first cloud run, install the Paradev GitHub App."
 msgstr "Przed pierwszym uruchomieniem w chmurze zainstaluj aplikację GitHub Paradev."
+
+msgid "Before the next run"
+msgstr "Przed następnym przebiegiem"
 
 msgid "Behind base"
 msgstr "W tyle za bazą"
@@ -16009,6 +16016,10 @@ msgstr "Online"
 msgid "Online Now"
 msgstr "Teraz online"
 
+#. placeholder {0}: formatNumber(hint.rows)
+msgid "Only {0} rows were held back, so the validation loss can change a lot by chance. More rows give a safer answer."
+msgstr "Odłożono tylko niewiele wierszy ({0}), więc strata walidacyjna może się przypadkowo mocno zmieniać. Więcej wierszy da pewniejszą odpowiedź."
+
 msgid "Only {organizationName} admins can invite new people"
 msgstr "Tylko administratorzy {organizationName} mogą zapraszać nowe osoby"
 
@@ -23566,6 +23577,10 @@ msgstr "Właściciel automatyzacji nie może już używać obszarów roboczych w
 msgid "The best agent will change.<0/>Your workflow shouldn't."
 msgstr "Najlepszy agent się zmieni.<0/>Twój workflow nie musi."
 
+#. placeholder {0}: formatNumber(hint.bestStep)
+msgid "The best point was step {0}. Try to stop near it, or train on more varied data."
+msgstr "Najlepszy był krok {0}. Spróbuj zakończyć w jego pobliżu albo trenuj na bardziej zróżnicowanych danych."
+
 msgid "The box came back at {actual} vCPU instead of {wanted}. Restart it to try again."
 msgstr "Maszyna uruchomiła się z {actual} vCPU zamiast {wanted}. Uruchom ją ponownie, aby spróbować jeszcze raz."
 
@@ -24558,6 +24573,9 @@ msgstr "To repozytorium nie pozwala na scalanie z tego miejsca."
 
 msgid "This run"
 msgstr "Ten przebieg"
+
+msgid "This run measured only the training loss. That does not show how the model does on new data. Hold some rows back and measure them too."
+msgstr "Ten przebieg mierzył tylko stratę treningową. Nie pokazuje ona, jak model radzi sobie z nowymi danymi. Odłóż część wierszy i mierz także na nich."
 
 msgid "This schedule has no runs left."
 msgstr "Ten harmonogram nie ma już kolejnych uruchomień."
@@ -25971,6 +25989,9 @@ msgstr "Strata walidacyjna"
 msgid "Validation loss {0}"
 msgstr "Strata walidacyjna {0}"
 
+msgid "Validation loss did not get better than at the start. Check that the data is what you expect, then try another learning rate."
+msgstr "Strata walidacyjna nie poprawiła się względem początku. Sprawdź, czy dane są zgodne z oczekiwaniami, a potem spróbuj innego współczynnika uczenia."
+
 msgid "Validation loss is at or near its best, so there is no sign of overfitting."
 msgstr "Strata walidacyjna jest najlepsza lub bliska najlepszej, więc nie ma oznak przeuczenia."
 
@@ -25978,6 +25999,9 @@ msgstr "Strata walidacyjna jest najlepsza lub bliska najlepszej, więc nie ma oz
 #. placeholder {1}: formatNumber( signal.bestValue, metricFormat("loss", signal.bestValue), )
 msgid "Validation loss was best at step {0} ({1}), while training loss kept falling. That is a sign of overfitting."
 msgstr "Strata walidacyjna była najlepsza w kroku {0} ({1}), a strata treningowa nadal spadała. To oznaka przeuczenia."
+
+msgid "Validation loss was still falling at the end. More steps may lower it further."
+msgstr "Strata walidacyjna na końcu nadal spadała. Więcej kroków może ją jeszcze obniżyć."
 
 msgid "Value"
 msgstr "Wartość"

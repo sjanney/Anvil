@@ -650,6 +650,10 @@ msgstr "{totalCount}件中{0}件目"
 msgid "{0} of memory is free."
 msgstr "空きメモリは {0} です。"
 
+#. placeholder {0}: formatNumber(hint.share, { style: "percent", maximumFractionDigits: 0, })
+msgid "{0} of the rows were left out. Check the reasons before you trust the result."
+msgstr "行の {0} が除外されました。結果を信頼する前に理由を確認してください。"
+
 #. placeholder {0}: formatCompactNumber(payers.own)
 #. placeholder {1}: formatCompactNumber(payers.company)
 #. placeholder {2}: formatCompactNumber(payers.paradev)
@@ -4323,6 +4327,9 @@ msgstr "初回のクラウド実行の前に、Paradev GitHub App をインス�
 
 msgid "Before the first cloud run, install the Paradev GitHub App."
 msgstr "初回のクラウド実行の前に、Paradev GitHub App をインストールしてください。"
+
+msgid "Before the next run"
+msgstr "次の実行の前に"
 
 msgid "Behind base"
 msgstr "ベースより遅れています"
@@ -16009,6 +16016,10 @@ msgstr "オンライン"
 msgid "Online Now"
 msgstr "現在オンライン"
 
+#. placeholder {0}: formatNumber(hint.rows)
+msgid "Only {0} rows were held back, so the validation loss can change a lot by chance. More rows give a safer answer."
+msgstr "検証用に取り分けた行が {0} 行だけなので、検証損失は偶然で大きく変わることがあります。行を増やすと、より確かな答えになります。"
+
 msgid "Only {organizationName} admins can invite new people"
 msgstr "新しいユーザーを招待できるのは{organizationName}の管理者のみです"
 
@@ -23566,6 +23577,10 @@ msgstr "このオートメーションの所有者は、この組織でクラウ
 msgid "The best agent will change.<0/>Your workflow shouldn't."
 msgstr "最良のエージェントは変わります。<0/>ワークフローは変わるべきではありません。"
 
+#. placeholder {0}: formatNumber(hint.bestStep)
+msgid "The best point was step {0}. Try to stop near it, or train on more varied data."
+msgstr "最も良かったのはステップ {0} です。その付近で止めるか、より多様なデータで学習してみてください。"
+
 msgid "The box came back at {actual} vCPU instead of {wanted}. Restart it to try again."
 msgstr "マシンは {wanted} vCPU ではなく {actual} vCPU で起動しました。もう一度再起動してください。"
 
@@ -24558,6 +24573,9 @@ msgstr "このリポジトリはここからのマージを許可していませ
 
 msgid "This run"
 msgstr "この実行"
+
+msgid "This run measured only the training loss. That does not show how the model does on new data. Hold some rows back and measure them too."
+msgstr "この実行はトレーニング損失だけを測定しました。これでは新しいデータでの性能は分かりません。一部の行を取り分けて、それも測定してください。"
 
 msgid "This schedule has no runs left."
 msgstr "このスケジュールには残りの実行がありません。"
@@ -25971,6 +25989,9 @@ msgstr "検証損失"
 msgid "Validation loss {0}"
 msgstr "検証損失 {0}"
 
+msgid "Validation loss did not get better than at the start. Check that the data is what you expect, then try another learning rate."
+msgstr "検証損失は開始時より良くなりませんでした。データが想定どおりか確認してから、別の学習率を試してください。"
+
 msgid "Validation loss is at or near its best, so there is no sign of overfitting."
 msgstr "検証損失は最良値かその付近にあるため、過学習の兆候はありません。"
 
@@ -25978,6 +25999,9 @@ msgstr "検証損失は最良値かその付近にあるため、過学習の兆
 #. placeholder {1}: formatNumber( signal.bestValue, metricFormat("loss", signal.bestValue), )
 msgid "Validation loss was best at step {0} ({1}), while training loss kept falling. That is a sign of overfitting."
 msgstr "検証損失はステップ {0} ({1}) で最良でしたが、トレーニング損失はその後も下がり続けました。これは過学習の兆候です。"
+
+msgid "Validation loss was still falling at the end. More steps may lower it further."
+msgstr "検証損失は終了時もまだ下がっていました。ステップを増やすとさらに下がる可能性があります。"
 
 msgid "Value"
 msgstr "値"

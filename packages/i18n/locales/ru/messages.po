@@ -650,6 +650,10 @@ msgstr "{0} из {totalCount}"
 msgid "{0} of memory is free."
 msgstr "Свободно памяти: {0}."
 
+#. placeholder {0}: formatNumber(hint.share, { style: "percent", maximumFractionDigits: 0, })
+msgid "{0} of the rows were left out. Check the reasons before you trust the result."
+msgstr "Пропущено {0} строк. Проверьте причины, прежде чем доверять результату."
+
 #. placeholder {0}: formatCompactNumber(payers.own)
 #. placeholder {1}: formatCompactNumber(payers.company)
 #. placeholder {2}: formatCompactNumber(payers.paradev)
@@ -3445,7 +3449,7 @@ msgid "Anvil has no saved code for this run. It saves the code of each run in a 
 msgstr "У Anvil нет сохранённого кода этого запуска. Код каждого запуска сохраняется в проекте Git."
 
 msgid "Anvil holds some rows back to measure the validation loss."
-msgstr "Anvil откладывает часть строк, чтобы измерить потери на валидации."
+msgstr "Anvil откладывает часть строк, чтобы измерить потери при валидации."
 
 msgid "Anvil is not connected to your local account"
 msgstr "Anvil не подключён к вашей локальной учётной записи"
@@ -4323,6 +4327,9 @@ msgstr "Перед первым запуском в облаке установ�
 
 msgid "Before the first cloud run, install the Paradev GitHub App."
 msgstr "Перед первым запуском в облаке установите GitHub App Paradev."
+
+msgid "Before the next run"
+msgstr "Перед следующим запуском"
 
 msgid "Behind base"
 msgstr "Отстаёт от базы"
@@ -10693,7 +10700,7 @@ msgid "For example Qwen/Qwen3-0.6B"
 msgstr "Например, Qwen/Qwen3-0.6B"
 
 msgid "For example: lower the validation loss without a larger model"
-msgstr "Например: снизить потери на валидации без увеличения модели"
+msgstr "Например: снизить потери при валидации без увеличения модели"
 
 msgid "For groups"
 msgstr "Для групп"
@@ -16009,6 +16016,10 @@ msgstr "В сети"
 msgid "Online Now"
 msgstr "Сейчас в сети"
 
+#. placeholder {0}: formatNumber(hint.rows)
+msgid "Only {0} rows were held back, so the validation loss can change a lot by chance. More rows give a safer answer."
+msgstr "Отложено мало строк ({0}), поэтому потери при валидации могут сильно меняться случайно. Чем больше строк, тем надёжнее ответ."
+
 msgid "Only {organizationName} admins can invite new people"
 msgstr "Приглашать новых людей могут только администраторы {organizationName}"
 
@@ -21266,7 +21277,7 @@ msgid "Sessions · top {0} by cost"
 msgstr "Сессии · топ {0} по стоимости"
 
 msgid "Set a goal such as a lower validation loss. An agent runs the trials and reports what worked."
-msgstr "Задайте цель, например снизить потери на валидации. Агент проводит испытания и сообщает, что сработало."
+msgstr "Задайте цель, например снизить потери при валидации. Агент проводит испытания и сообщает, что сработало."
 
 msgctxt "Paradev tool"
 msgid "Set automation prompt"
@@ -23566,6 +23577,10 @@ msgstr "Владелец автоматизации больше не может
 msgid "The best agent will change.<0/>Your workflow shouldn't."
 msgstr "Лучший агент будет меняться.<0/>Ваш процесс — нет."
 
+#. placeholder {0}: formatNumber(hint.bestStep)
+msgid "The best point was step {0}. Try to stop near it, or train on more varied data."
+msgstr "Лучшим был шаг {0}. Попробуйте остановиться рядом с ним или обучайте на более разнообразных данных."
+
 msgid "The box came back at {actual} vCPU instead of {wanted}. Restart it to try again."
 msgstr "Машина запустилась с {actual} vCPU вместо {wanted}. Перезапустите её, чтобы попробовать снова."
 
@@ -24558,6 +24573,9 @@ msgstr "Этот репозиторий не разрешает слияние �
 
 msgid "This run"
 msgstr "Этот запуск"
+
+msgid "This run measured only the training loss. That does not show how the model does on new data. Hold some rows back and measure them too."
+msgstr "Этот запуск измерил только потери при обучении. Они не показывают, как модель работает с новыми данными. Отложите часть строк и измеряйте и на них."
 
 msgid "This schedule has no runs left."
 msgstr "В этом расписании больше нет запусков."
@@ -25801,7 +25819,7 @@ msgid "Use “{0}”"
 msgstr "Использовать «{0}»"
 
 msgid "Use a JSONL, CSV or Parquet file in the project, or a dataset on Hugging Face. Each row needs a prompt and an answer, a list of messages, or text. Anvil keeps a part of the rows to measure the validation loss."
-msgstr "Используйте файл JSONL, CSV или Parquet из проекта либо набор данных на Hugging Face. В каждой строке нужны промпт и ответ, список сообщений или текст. Anvil откладывает часть строк, чтобы измерить потери на валидации."
+msgstr "Используйте файл JSONL, CSV или Parquet из проекта либо набор данных на Hugging Face. В каждой строке нужны промпт и ответ, список сообщений или текст. Anvil откладывает часть строк, чтобы измерить потери при валидации."
 
 msgid "Use a workspace-relative path or an absolute folder."
 msgstr "Укажите путь относительно рабочей области или абсолютную папку."
@@ -25971,6 +25989,9 @@ msgstr "Потери при валидации"
 msgid "Validation loss {0}"
 msgstr "Потери при валидации: {0}"
 
+msgid "Validation loss did not get better than at the start. Check that the data is what you expect, then try another learning rate."
+msgstr "Потери при валидации не стали лучше, чем в начале. Проверьте, что данные такие, как вы ожидаете, а затем попробуйте другую скорость обучения."
+
 msgid "Validation loss is at or near its best, so there is no sign of overfitting."
 msgstr "Потери при валидации на лучшем уровне или близко к нему, признаков переобучения нет."
 
@@ -25978,6 +25999,9 @@ msgstr "Потери при валидации на лучшем уровне и
 #. placeholder {1}: formatNumber( signal.bestValue, metricFormat("loss", signal.bestValue), )
 msgid "Validation loss was best at step {0} ({1}), while training loss kept falling. That is a sign of overfitting."
 msgstr "Потери при валидации были лучшими на шаге {0} ({1}), а потери при обучении продолжали снижаться. Это признак переобучения."
+
+msgid "Validation loss was still falling at the end. More steps may lower it further."
+msgstr "Потери при валидации в конце ещё снижались. С большим числом шагов они могут стать ещё ниже."
 
 msgid "Value"
 msgstr "Значение"
