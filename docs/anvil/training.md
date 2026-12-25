@@ -255,10 +255,11 @@ continues from the newest checkpoint. The script receives `ANVIL_SEED`,
 **Create branch** in the menu of a run, or `anvil run branch <id>`, puts its saved
 code on a new branch, on top of the commit that the run started from. Your
 checkout stays as it is, and nothing is pushed. New files that are not code,
-such as data, stay out, and Anvil names them. The notes and the results of the
-run are in the commit message. If the run used committed code, the branch points
-at that commit and has no message of its own. Look at the branch before you push
-it: new code and settings files are in it, whatever they contain.
+such as data, stay out unless the command of the run names them. Anvil lists what
+it left out. The notes and the results of the run are in the commit message. If
+the run used committed code, the branch points at that commit and has no message
+of its own. Look at the branch before you push it: new code and settings files
+are in it, whatever they contain.
 
 Training stops when you quit Anvil. Anvil asks first if a run is active. The run
 then shows that it stopped because Anvil closed, and you can resume it if it
