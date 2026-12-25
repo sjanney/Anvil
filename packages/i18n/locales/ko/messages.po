@@ -3463,11 +3463,17 @@ msgstr "Anthropic이 이 토큰을 거부했습니다."
 msgid "Anvil also stops a run when its loss explodes or is not a number."
 msgstr "손실이 급증하거나 숫자가 아닐 때도 Anvil이 실행을 중지합니다."
 
+msgid "Anvil can install them in its own Python, so yours does not change. They can take 6 GB of disk space."
+msgstr "Anvil 전용 Python에 설치할 수 있으므로 사용 중인 Python은 바뀌지 않습니다. 디스크 공간을 6 GB까지 차지할 수 있습니다."
+
 msgid "Anvil connects with SSH, using your own keys and SSH settings."
 msgstr "Anvil은 사용자의 키와 SSH 설정으로 SSH 연결합니다."
 
 msgid "Anvil could not load other machines, so this run trains on this machine."
 msgstr "Anvil이 다른 컴퓨터를 불러오지 못해 이 실행은 이 컴퓨터에서 학습합니다."
+
+msgid "Anvil could not reach the Python package server. Check your connection."
+msgstr "Python 패키지 서버에 연결할 수 없습니다. 연결 상태를 확인하세요."
 
 msgid "Anvil could not reach this machine"
 msgstr "Anvil이 이 컴퓨터에 연결하지 못했습니다"
@@ -3501,6 +3507,9 @@ msgstr "이 실행이 어떻게 만들어졌는지 보여 주는 폴더를 만�
 
 msgid "Anvil marks the run canceled. The training can still run on that machine."
 msgstr "Anvil이 실행을 취소됨으로 표시합니다. 그 컴퓨터에서는 학습이 계속될 수 있습니다."
+
+msgid "Anvil needs Python 3.10 or newer. Install it from python.org."
+msgstr "Anvil에는 Python 3.10 이상이 필요합니다. python.org에서 설치하세요."
 
 msgid "Anvil reads Hugging Face Trainer logs, and lines such as \"step 10 loss 0.5\". For any other script, write one line for each step:"
 msgstr "Anvil은 Hugging Face Trainer 로그와 \"step 10 loss 0.5\" 같은 줄을 읽습니다. 다른 스크립트에서는 단계마다 한 줄씩 기록하세요:"
@@ -10591,6 +10600,9 @@ msgstr "내 데이터로 공개 모델을 미세 조정하거나 직접 만든 �
 
 msgid "Fine-tune with LoRA"
 msgstr "LoRA로 미세 조정"
+
+msgid "Fine-tuning needs more Python packages"
+msgstr "파인튜닝에는 Python 패키지가 더 필요합니다"
 
 msgid "Finish review"
 msgstr "리뷰 마치기"
@@ -21505,6 +21517,9 @@ msgstr "프로젝트 설정…"
 msgid "Set up this project for Paradev"
 msgstr "이 프로젝트를 Paradev에 맞게 설정하기"
 
+msgid "Set up training"
+msgstr "학습 설정"
+
 msgid "Set up with agent"
 msgstr "에이전트로 셋업"
 
@@ -21537,6 +21552,9 @@ msgstr "새 워크스페이스를 설정하는 중…"
 
 msgid "Setting up this environment in the background"
 msgstr "이 환경을 백그라운드에서 설정하고 있습니다"
+
+msgid "Setting up training"
+msgstr "학습 설정 중"
 
 msgctxt "Paradev tool"
 msgid "Setting workspace description"
@@ -23887,6 +23905,9 @@ msgstr "차이는 최신 상태입니다. 코멘트만 불러오지 못했습니
 msgid "The disk is full. Free some space, then download it again."
 msgstr "디스크가 가득 찼습니다. 공간을 확보한 후 다시 다운로드하세요."
 
+msgid "The disk is full. Free some space, then try again."
+msgstr "디스크가 가득 찼습니다. 공간을 확보한 후 다시 시도하세요."
+
 msgid "The dispatcher appears"
 msgstr "배차원의 등장"
 
@@ -24475,6 +24496,9 @@ msgstr "이 빌드에는 복원할 스냅샷이 없습니다"
 msgid "This can take 30 minutes or more. You don't need to stay here: Paradev notifies you if the agent has a question and when it finishes."
 msgstr "30분 이상 걸릴 수 있습니다. 여기서 기다리지 않아도 됩니다. 에이전트에게 질문이 생기거나 에이전트가 작업을 마치면 Paradev가 알려 드립니다."
 
+msgid "This can take several minutes. You can leave this page."
+msgstr "몇 분 정도 걸릴 수 있습니다. 이 페이지를 떠나도 됩니다."
+
 msgid "This cannot be undone."
 msgstr "되돌릴 수 없습니다."
 
@@ -24778,6 +24802,9 @@ msgstr "이 풀 리퀘스트는 더 이상 사용할 수 없습니다."
 
 msgid "This pull request link is invalid."
 msgstr "이 풀 리퀘스트 링크가 올바르지 않습니다."
+
+msgid "This Python has the packages for fine-tuning."
+msgstr "이 Python에는 파인튜닝용 패키지가 있습니다."
 
 msgid "This recording is too long to transcribe"
 msgstr "이 녹음은 너무 길어서 받아쓸 수 없습니다"
@@ -25323,6 +25350,9 @@ msgstr "학습 중"
 
 msgid "Training {activeName}"
 msgstr "{activeName} 학습 중"
+
+msgid "Training could not be set up"
+msgstr "학습을 설정할 수 없습니다"
 
 msgid "Training has cost {spent} of your {limit} limit for {month}"
 msgstr "{month} 한도 {limit} 중 학습 비용으로 {spent}을(를) 썼습니다"

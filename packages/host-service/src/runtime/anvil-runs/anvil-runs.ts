@@ -114,6 +114,7 @@ import type { RemoteRunProcess, RunProcess } from "./run-process";
 import { folderBytes } from "./storage";
 import { readTinyTextCheckpoint } from "./tiny-text-checkpoint";
 import { TrainingError } from "./training-error";
+import { TrainingSetup } from "./training-setup";
 import {
 	findDivergence,
 	findStopReason,
@@ -209,6 +210,7 @@ interface ActiveRun {
 export class AnvilRuns {
 	readonly modelDownloads = new HubDownloads();
 	readonly playground = new LocalPlayground();
+	readonly trainingSetup: TrainingSetup;
 	readonly experiments: AnvilExperiments;
 	readonly places: AnvilPlaces;
 	private readonly gpus = new GpuMonitor(() => this.hasLocalActive());
@@ -239,6 +241,10 @@ export class AnvilRuns {
 			this.cancel(id, by),
 		);
 		this.places = new AnvilPlaces(db, dependencies.places);
+		this.trainingSetup = new TrainingSetup(
+			join(dirname(outputRoot), "training-python"),
+			(python) => this.setPythonPath(python),
+		);
 		this.closeAbandonedRuns("running", "interrupted");
 		this.abandoned = [
 			...this.closeAbandonedRuns("canceling", "failed", true),
@@ -1453,6 +1459,7 @@ export class AnvilRuns {
 	async stop() {
 		this.stopped = true;
 		this.modelDownloads.stop();
+		this.trainingSetup.cancel();
 		this.gpus.stop();
 		this.places.stop();
 		clearTimeout(this.diskRetry);

@@ -3463,11 +3463,17 @@ msgstr "Anthropic拒絕了此權杖。"
 msgid "Anvil also stops a run when its loss explodes or is not a number."
 msgstr "當損失暴增或不是數字時，Anvil 也會停止執行。"
 
+msgid "Anvil can install them in its own Python, so yours does not change. They can take 6 GB of disk space."
+msgstr "Anvil 可以將它們安裝到自己的 Python 中，你的 Python 不會改變。它們可能佔用 6 GB 磁碟空間。"
+
 msgid "Anvil connects with SSH, using your own keys and SSH settings."
 msgstr "Anvil 使用您自己的金鑰和 SSH 設定透過 SSH 連線。"
 
 msgid "Anvil could not load other machines, so this run trains on this machine."
 msgstr "Anvil 無法載入其他機器，因此這次執行在本機訓練。"
+
+msgid "Anvil could not reach the Python package server. Check your connection."
+msgstr "Anvil 無法連線到 Python 套件伺服器。請檢查網路連線。"
 
 msgid "Anvil could not reach this machine"
 msgstr "Anvil 無法連線到這台機器"
@@ -3501,6 +3507,9 @@ msgstr "Anvil 會建立一個資料夾，說明此執行是如何完成的。分
 
 msgid "Anvil marks the run canceled. The training can still run on that machine."
 msgstr "Anvil 會將該執行標記為已取消。那台機器上的訓練可能仍在繼續。"
+
+msgid "Anvil needs Python 3.10 or newer. Install it from python.org."
+msgstr "Anvil 需要 Python 3.10 或更新版本。請從 python.org 安裝。"
 
 msgid "Anvil reads Hugging Face Trainer logs, and lines such as \"step 10 loss 0.5\". For any other script, write one line for each step:"
 msgstr "Anvil 會讀取 Hugging Face Trainer 記錄以及類似 \"step 10 loss 0.5\" 的行。若是其他指令碼，請每一步寫入一行："
@@ -10591,6 +10600,9 @@ msgstr "用您的資料微調開放模型，或執行您自己的訓練指令碼
 
 msgid "Fine-tune with LoRA"
 msgstr "使用 LoRA 微調"
+
+msgid "Fine-tuning needs more Python packages"
+msgstr "微調需要更多 Python 套件"
 
 msgid "Finish review"
 msgstr "完成審查"
@@ -21505,6 +21517,9 @@ msgstr "配置專案…"
 msgid "Set up this project for Paradev"
 msgstr "為Paradev配置這個專案"
 
+msgid "Set up training"
+msgstr "設定訓練環境"
+
 msgid "Set up with agent"
 msgstr "使用代理程式設定"
 
@@ -21537,6 +21552,9 @@ msgstr "正在設定新工作區…"
 
 msgid "Setting up this environment in the background"
 msgstr "正在背景設定此環境"
+
+msgid "Setting up training"
+msgstr "正在設定訓練環境"
 
 msgctxt "Paradev tool"
 msgid "Setting workspace description"
@@ -23887,6 +23905,9 @@ msgstr "差異仍是最新的，只是評論沒能載入。"
 msgid "The disk is full. Free some space, then download it again."
 msgstr "磁碟已滿。請釋放一些空間，然後重新下載。"
 
+msgid "The disk is full. Free some space, then try again."
+msgstr "磁碟已滿。請釋放一些空間，然後重試。"
+
 msgid "The dispatcher appears"
 msgstr "排程員出現"
 
@@ -24475,6 +24496,9 @@ msgstr "此建置沒有可還原的快照"
 msgid "This can take 30 minutes or more. You don't need to stay here: Paradev notifies you if the agent has a question and when it finishes."
 msgstr "這可能需要 30 分鐘或更久。你不必留在這裡：代理程式有問題時以及完成時，Paradev 會通知你。"
 
+msgid "This can take several minutes. You can leave this page."
+msgstr "這可能需要幾分鐘。你可以離開此頁面。"
+
 msgid "This cannot be undone."
 msgstr "此操作無法復原。"
 
@@ -24778,6 +24802,9 @@ msgstr "此拉取請求已不可用。"
 
 msgid "This pull request link is invalid."
 msgstr "這個拉取請求連結無效。"
+
+msgid "This Python has the packages for fine-tuning."
+msgstr "此 Python 已有微調所需的套件。"
 
 msgid "This recording is too long to transcribe"
 msgstr "這段錄音太長，無法轉寫"
@@ -25323,6 +25350,9 @@ msgstr "訓練中"
 
 msgid "Training {activeName}"
 msgstr "正在訓練 {activeName}"
+
+msgid "Training could not be set up"
+msgstr "無法設定訓練環境"
 
 msgid "Training has cost {spent} of your {limit} limit for {month}"
 msgstr "{month}的訓練費用為 {spent}，上限 {limit}"

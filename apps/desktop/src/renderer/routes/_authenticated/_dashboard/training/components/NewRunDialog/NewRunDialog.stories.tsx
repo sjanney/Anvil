@@ -248,6 +248,24 @@ const PLACES: ComponentProps<typeof NewRunDialog>["places"] = {
 	},
 };
 
+export const NeedsPackages: Story = {
+	args: {
+		guidedAvailable: true,
+		compute: COMPUTE,
+		places: PLACES,
+		setup: <button type="button">Set up training</button>,
+	},
+	play: async () => {
+		const dialog = within(document.body);
+		const setup = () =>
+			dialog.queryByRole("button", { name: "Set up training" });
+		await dialog.findByRole("combobox", { name: "Recipe" });
+		await expect(setup()).toBeInTheDocument();
+		await userEvent.click(dialog.getByRole("radio", { name: /RTX 4090/ }));
+		await expect(setup()).not.toBeInTheDocument();
+	},
+};
+
 export const RentedGpu: Story = {
 	args: {
 		guidedAvailable: true,

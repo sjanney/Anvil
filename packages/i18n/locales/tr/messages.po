@@ -3463,11 +3463,17 @@ msgstr "Anthropic bu token'ı reddetti."
 msgid "Anvil also stops a run when its loss explodes or is not a number."
 msgstr "Anvil, kaybı aşırı büyüyen veya sayı olmayan bir çalıştırmayı da durdurur."
 
+msgid "Anvil can install them in its own Python, so yours does not change. They can take 6 GB of disk space."
+msgstr "Anvil bunları kendi Python'una kurabilir, böylece sizinki değişmez. 6 GB disk alanı kaplayabilirler."
+
 msgid "Anvil connects with SSH, using your own keys and SSH settings."
 msgstr "Anvil, kendi anahtarlarınız ve SSH ayarlarınızla SSH üzerinden bağlanır."
 
 msgid "Anvil could not load other machines, so this run trains on this machine."
 msgstr "Anvil diğer makineleri yükleyemedi, bu yüzden bu çalıştırma bu makinede eğitilir."
+
+msgid "Anvil could not reach the Python package server. Check your connection."
+msgstr "Anvil, Python paket sunucusuna ulaşamadı. Bağlantınızı kontrol edin."
 
 msgid "Anvil could not reach this machine"
 msgstr "Anvil bu makineye ulaşamadı"
@@ -3501,6 +3507,9 @@ msgstr "Anvil, bu çalıştırmanın nasıl yapıldığını gösteren bir klas�
 
 msgid "Anvil marks the run canceled. The training can still run on that machine."
 msgstr "Anvil çalıştırmayı iptal edildi olarak işaretler. Eğitim o makinede sürebilir."
+
+msgid "Anvil needs Python 3.10 or newer. Install it from python.org."
+msgstr "Anvil için Python 3.10 veya daha yenisi gerekir. python.org adresinden kurun."
 
 msgid "Anvil reads Hugging Face Trainer logs, and lines such as \"step 10 loss 0.5\". For any other script, write one line for each step:"
 msgstr "Anvil, Hugging Face Trainer günlüklerini ve \"step 10 loss 0.5\" gibi satırları okur. Başka bir betik için her adımda bir satır yaz:"
@@ -10591,6 +10600,9 @@ msgstr "Açık bir modele verilerinizle ince ayar yapın veya kendi eğitim beti
 
 msgid "Fine-tune with LoRA"
 msgstr "LoRA ile ince ayar yap"
+
+msgid "Fine-tuning needs more Python packages"
+msgstr "İnce ayar için daha fazla Python paketi gerekiyor"
 
 msgid "Finish review"
 msgstr "İncelemeyi bitir"
@@ -21505,6 +21517,9 @@ msgstr "Projeyi kur…"
 msgid "Set up this project for Paradev"
 msgstr "Bu projeyi Paradev için kur"
 
+msgid "Set up training"
+msgstr "Eğitimi kur"
+
 msgid "Set up with agent"
 msgstr "Ajanla kur"
 
@@ -21537,6 +21552,9 @@ msgstr "Yeni çalışma alanı hazırlanıyor…"
 
 msgid "Setting up this environment in the background"
 msgstr "Bu ortam arka planda kuruluyor"
+
+msgid "Setting up training"
+msgstr "Eğitim kuruluyor"
 
 msgctxt "Paradev tool"
 msgid "Setting workspace description"
@@ -23887,6 +23905,9 @@ msgstr "Fark hâlâ güncel. Yalnızca yorumlar yüklenemedi."
 msgid "The disk is full. Free some space, then download it again."
 msgstr "Disk dolu. Biraz yer açın, sonra yeniden indirin."
 
+msgid "The disk is full. Free some space, then try again."
+msgstr "Disk dolu. Biraz yer açın, sonra yeniden deneyin."
+
 msgid "The dispatcher appears"
 msgstr "Dağıtıcı ortaya çıkar"
 
@@ -24475,6 +24496,9 @@ msgstr "Bu derlemenin geri yüklenecek bir anlık görüntüsü yok"
 msgid "This can take 30 minutes or more. You don't need to stay here: Paradev notifies you if the agent has a question and when it finishes."
 msgstr "Bu işlem 30 dakika veya daha uzun sürebilir. Burada beklemeniz gerekmez: ajanın bir sorusu olduğunda ve ajan işini bitirdiğinde Paradev size haber verir."
 
+msgid "This can take several minutes. You can leave this page."
+msgstr "Bu birkaç dakika sürebilir. Bu sayfadan ayrılabilirsiniz."
+
 msgid "This cannot be undone."
 msgstr "Bu geri alınamaz."
 
@@ -24778,6 +24802,9 @@ msgstr "Bu pull request artık kullanılamıyor."
 
 msgid "This pull request link is invalid."
 msgstr "Bu pull request bağlantısı geçersiz."
+
+msgid "This Python has the packages for fine-tuning."
+msgstr "Bu Python'da ince ayar paketleri var."
 
 msgid "This recording is too long to transcribe"
 msgstr "Bu kayıt yazıya dökmek için çok uzun"
@@ -25323,6 +25350,9 @@ msgstr "Eğitiliyor"
 
 msgid "Training {activeName}"
 msgstr "{activeName} eğitiliyor"
+
+msgid "Training could not be set up"
+msgstr "Eğitim kurulamadı"
 
 msgid "Training has cost {spent} of your {limit} limit for {month}"
 msgstr "Eğitim, {month} için {limit} sınırınızın {spent} tutarını kullandı"

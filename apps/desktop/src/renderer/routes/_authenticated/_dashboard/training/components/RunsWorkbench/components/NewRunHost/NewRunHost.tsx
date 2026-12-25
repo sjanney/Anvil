@@ -12,6 +12,7 @@ import {
 	FINE_TUNE_DEFAULTS,
 	type FineTuneDraft,
 } from "../../../NewRunDialog/components/FineTuneFields";
+import { TrainingSetup } from "../../../TrainingSetup";
 
 const DRAFT = "newRun";
 
@@ -68,6 +69,7 @@ function OpenNewRun({
 				.map(({ name }) => name)}
 			compute={compute}
 			places={places}
+			setup={<TrainingSetup />}
 			guidedAvailable={!computeUnavailable}
 			isLaunching={launch.isPending}
 			launchError={launch.error ? errorMessage(launch.error) : null}

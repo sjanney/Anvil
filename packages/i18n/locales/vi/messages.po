@@ -3463,11 +3463,17 @@ msgstr "Anthropic đã từ chối token này."
 msgid "Anvil also stops a run when its loss explodes or is not a number."
 msgstr "Anvil cũng dừng lượt chạy khi giá trị mất mát tăng vọt hoặc không phải là số."
 
+msgid "Anvil can install them in its own Python, so yours does not change. They can take 6 GB of disk space."
+msgstr "Anvil có thể cài chúng vào Python riêng, nên Python của bạn không thay đổi. Chúng có thể chiếm 6 GB dung lượng đĩa."
+
 msgid "Anvil connects with SSH, using your own keys and SSH settings."
 msgstr "Anvil kết nối bằng SSH, dùng khóa và cài đặt SSH của bạn."
 
 msgid "Anvil could not load other machines, so this run trains on this machine."
 msgstr "Anvil không tải được các máy khác, nên lượt chạy này huấn luyện trên máy này."
+
+msgid "Anvil could not reach the Python package server. Check your connection."
+msgstr "Anvil không thể kết nối với máy chủ gói Python. Hãy kiểm tra kết nối."
 
 msgid "Anvil could not reach this machine"
 msgstr "Anvil không kết nối được tới máy này"
@@ -3501,6 +3507,9 @@ msgstr "Anvil tạo một thư mục cho thấy lượt chạy này được th�
 
 msgid "Anvil marks the run canceled. The training can still run on that machine."
 msgstr "Anvil đánh dấu lượt chạy là đã hủy. Việc huấn luyện vẫn có thể tiếp tục trên máy đó."
+
+msgid "Anvil needs Python 3.10 or newer. Install it from python.org."
+msgstr "Anvil cần Python 3.10 trở lên. Hãy cài đặt từ python.org."
 
 msgid "Anvil reads Hugging Face Trainer logs, and lines such as \"step 10 loss 0.5\". For any other script, write one line for each step:"
 msgstr "Anvil đọc nhật ký Hugging Face Trainer và các dòng như \"step 10 loss 0.5\". Với tập lệnh khác, hãy ghi một dòng cho mỗi bước:"
@@ -10591,6 +10600,9 @@ msgstr "Tinh chỉnh một mô hình mở trên dữ liệu của bạn, hoặc 
 
 msgid "Fine-tune with LoRA"
 msgstr "Tinh chỉnh bằng LoRA"
+
+msgid "Fine-tuning needs more Python packages"
+msgstr "Tinh chỉnh cần thêm gói Python"
 
 msgid "Finish review"
 msgstr "Hoàn tất review"
@@ -21505,6 +21517,9 @@ msgstr "Thiết lập dự án…"
 msgid "Set up this project for Paradev"
 msgstr "Thiết lập dự án này cho Paradev"
 
+msgid "Set up training"
+msgstr "Thiết lập huấn luyện"
+
 msgid "Set up with agent"
 msgstr "Thiết lập bằng agent"
 
@@ -21537,6 +21552,9 @@ msgstr "Đang thiết lập không gian làm việc mới…"
 
 msgid "Setting up this environment in the background"
 msgstr "Đang thiết lập môi trường này trong nền"
+
+msgid "Setting up training"
+msgstr "Đang thiết lập huấn luyện"
 
 msgctxt "Paradev tool"
 msgid "Setting workspace description"
@@ -23887,6 +23905,9 @@ msgstr "Diff vẫn là mới nhất. Chỉ có bình luận không tải đượ
 msgid "The disk is full. Free some space, then download it again."
 msgstr "Ổ đĩa đã đầy. Hãy giải phóng dung lượng rồi tải lại."
 
+msgid "The disk is full. Free some space, then try again."
+msgstr "Ổ đĩa đã đầy. Hãy giải phóng dung lượng rồi thử lại."
+
 msgid "The dispatcher appears"
 msgstr "Người điều phối xuất hiện"
 
@@ -24475,6 +24496,9 @@ msgstr "Bản build này không có snapshot để khôi phục"
 msgid "This can take 30 minutes or more. You don't need to stay here: Paradev notifies you if the agent has a question and when it finishes."
 msgstr "Việc này có thể mất 30 phút hoặc lâu hơn. Bạn không cần ở lại đây: Paradev sẽ báo cho bạn nếu agent có câu hỏi và khi agent hoàn tất."
 
+msgid "This can take several minutes. You can leave this page."
+msgstr "Việc này có thể mất vài phút. Bạn có thể rời trang này."
+
 msgid "This cannot be undone."
 msgstr "Không thể hoàn tác."
 
@@ -24778,6 +24802,9 @@ msgstr "Pull request này không còn khả dụng."
 
 msgid "This pull request link is invalid."
 msgstr "Liên kết pull request này không hợp lệ."
+
+msgid "This Python has the packages for fine-tuning."
+msgstr "Python này có các gói để tinh chỉnh."
 
 msgid "This recording is too long to transcribe"
 msgstr "Bản ghi âm này quá dài để chuyển thành văn bản"
@@ -25323,6 +25350,9 @@ msgstr "Đang huấn luyện"
 
 msgid "Training {activeName}"
 msgstr "Đang huấn luyện {activeName}"
+
+msgid "Training could not be set up"
+msgstr "Không thể thiết lập huấn luyện"
 
 msgid "Training has cost {spent} of your {limit} limit for {month}"
 msgstr "Huấn luyện đã tốn {spent} trong giới hạn {limit} của bạn cho {month}"

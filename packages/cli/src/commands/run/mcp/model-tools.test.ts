@@ -103,3 +103,16 @@ test("the wrong answers of an evaluation can be read alone", async () => {
 		total: 2,
 	});
 });
+
+test("the setup starts only when the agent asks for it", async () => {
+	let starts = 0;
+	const call = await connect({
+		startTrainingSetup: { mutate: async () => starts++ },
+		trainingSetup: { query: async () => ({ state: "running" }) },
+	});
+	await call("training_setup", {});
+	expect(starts).toBe(0);
+	const result = await call("training_setup", { action: "start" });
+	expect(starts).toBe(1);
+	expect(result.structuredContent).toEqual({ setup: { state: "running" } });
+});

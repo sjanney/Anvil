@@ -58,14 +58,19 @@ to the number of steps of the first run. A checkpoint from an older Anvil keeps
 only the weights, so its step count starts again.
 
 The recipe uses MLX on Apple chips, and PEFT on NVIDIA GPUs or the processor.
-Install the packages in the Python that Anvil uses:
+Both need Python packages. **Set up training** in **New run** or **Compute → Limits**
+installs them, and so does `anvil run setup`. Anvil puts them in its own Python, in the
+folder `training-python` beside its runs, and then uses that one. It needs Python 3.10 or
+newer on your computer, and up to 6 GB of disk space.
+
+To use your own Python instead, install the packages there:
 
 ```bash
 python3 -m pip install mlx-lm datasets torch transformers    # Apple chips
 python3 -m pip install torch transformers peft datasets      # NVIDIA GPU or processor
 ```
 
-If a package is missing, Anvil gives you the command before the run starts. To
+If a package is missing, Anvil tells you before the run starts. To
 use a virtual environment, enter the absolute path of its Python in **Compute**.
 Clear the field to return to `python3`.
 
@@ -131,6 +136,7 @@ only the host on the same machine.
 | `run_list`, `run_get`, `run_logs`, `checkpoints_list`, `run_note`, `run_branch` | Read runs, save notes, make a branch |
 | `run_evaluate`, `run_answers`, `model_ask`, `runs_compare`, `run_code_diff` | Judge models and runs |
 | `models_search`, `datasets_search`, `dataset_preview`, `projects_list`, `places_list`, `compute_status` | Find models, data and machines |
+| `training_setup` | Install the packages for fine-tuning |
 | `experiment_*`, `team_*`, `task_*` | Experiments and agent teams |
 
 Answers are short by default. `run_get` with `full` gives everything.
@@ -368,6 +374,7 @@ to be running.
 | `anvil run wait <id>` | Wait until a run ends |
 | `anvil run evaluate`, `anvil run ask <prompt>` | Score or try a model or a checkpoint |
 | `anvil run again <id>`, `resume <id>`, `compare <id> <id>` | Repeat, continue and compare runs |
+| `anvil run setup` | Install the packages for fine-tuning |
 | `anvil run limits` | Show or change the limits |
 
 A command in a terminal of the app always uses the Anvil that opened the terminal. In

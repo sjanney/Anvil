@@ -4164,6 +4164,31 @@
 				}
 			]
 		},
+		"run setup": {
+			"runnable": true,
+			"sandbox": false,
+			"options": [
+				{
+					"name": "cancel",
+					"aliases": [],
+					"type": "boolean",
+					"required": false
+				},
+				{
+					"name": "data-dir",
+					"aliases": [],
+					"type": "string",
+					"required": false
+				},
+				{
+					"name": "ssh",
+					"aliases": [],
+					"type": "string",
+					"required": false
+				}
+			],
+			"args": []
+		},
 		"run starter": {
 			"runnable": true,
 			"sandbox": false,
