@@ -1843,6 +1843,9 @@ msgstr "{training, plural, one {# en entraînement} other {# en entraînement}}"
 msgid "{uncommittedCount, plural, one {# file changed} other {# files changed}}"
 msgstr "{uncommittedCount, plural, one {# fichier modifié} other {# fichiers modifiés}}"
 
+msgid "{unmatched, plural, one {# example is in only one evaluation} other {# examples are in only one evaluation}}"
+msgstr "{unmatched, plural, one {# exemple n’est que dans une seule évaluation} other {# exemples ne sont que dans une seule évaluation}}"
+
 msgid "{updatedLabel} restored to defaults"
 msgstr "{updatedLabel} restauré aux valeurs par défaut"
 
@@ -4455,6 +4458,17 @@ msgstr "La puce bordée est la valeur par défaut (le style preset/HotkeyTooltip
 
 msgid "Borrowed from how self-driving cars are graded, applied to how software gets built. The interesting jump is F3 to F4: from agents you delegate to, to a factory you direct."
 msgstr "Empruntée à la façon dont on note les voitures autonomes, appliquée à la façon dont on fabrique du logiciel. Le saut intéressant est F3 vers F4 : des agents à qui l'on délègue à une usine que l'on dirige."
+
+msgid "Both models got the same examples right."
+msgstr "Les deux modèles ont réussi les mêmes exemples."
+
+#. placeholder {0}: formatNumber(bothRight)
+msgid "Both right: {0}"
+msgstr "Les deux justes : {0}"
+
+#. placeholder {0}: formatNumber(bothWrong)
+msgid "Both wrong: {0}"
+msgstr "Les deux faux : {0}"
 
 msgid "Bottom drawer, swipe-friendly on touch devices."
 msgstr "Tiroir inférieur, adapté au balayage sur les appareils tactiles."
@@ -9585,6 +9599,9 @@ msgstr "Tout ce que vous avez publié est supprimé, pas masqué. Vous pourrez r
 msgid "Examples"
 msgstr "Exemples"
 
+msgid "Examples that only one model got right:"
+msgstr "Exemples réussis par un seul modèle :"
+
 msgid "Executable"
 msgstr "Exécutable"
 
@@ -9661,6 +9678,9 @@ msgstr "Agrandir la voix"
 
 msgid "Expand workspace"
 msgstr "Développer l'espace de travail"
+
+msgid "Expected"
+msgstr "Attendu"
 
 msgid "Expected answer"
 msgstr "Réponse attendue"
@@ -26606,6 +26626,9 @@ msgstr "Où il ira"
 
 msgid "Where serious teams are"
 msgstr "Là où en sont les équipes sérieuses"
+
+msgid "Where the answers differ"
+msgstr "Où les réponses diffèrent"
 
 msgid "Where the industry is, honestly"
 msgstr "Où en est le secteur, honnêtement"

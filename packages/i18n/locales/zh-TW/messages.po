@@ -1843,6 +1843,9 @@ msgstr "{training, plural, other {# 個訓練中}}"
 msgid "{uncommittedCount, plural, one {# file changed} other {# files changed}}"
 msgstr "{uncommittedCount, plural, one {#個檔案已更改} other {#個檔案已更改}}"
 
+msgid "{unmatched, plural, one {# example is in only one evaluation} other {# examples are in only one evaluation}}"
+msgstr "{unmatched, plural, other {# 個範例只在其中一次評估中}}"
+
 msgid "{updatedLabel} restored to defaults"
 msgstr "{updatedLabel}已恢復為預設值"
 
@@ -4455,6 +4458,17 @@ msgstr "帶邊框的chip是預設樣式（預設欄/HotkeyTooltip的樣式）；
 
 msgid "Borrowed from how self-driving cars are graded, applied to how software gets built. The interesting jump is F3 to F4: from agents you delegate to, to a factory you direct."
 msgstr "借用自動駕駛汽車的分級方式，用來衡量軟體的構建方式。有意思的躍遷是F3到F4：從你委派的代理程式，變成你指揮的工廠。"
+
+msgid "Both models got the same examples right."
+msgstr "兩個模型答對的範例相同。"
+
+#. placeholder {0}: formatNumber(bothRight)
+msgid "Both right: {0}"
+msgstr "都答對：{0}"
+
+#. placeholder {0}: formatNumber(bothWrong)
+msgid "Both wrong: {0}"
+msgstr "都答錯：{0}"
 
 msgid "Bottom drawer, swipe-friendly on touch devices."
 msgstr "底部抽屜，在觸控螢幕裝置上便於滑動操作。"
@@ -9585,6 +9599,9 @@ msgstr "你釋出過的所有內容都會被刪除，而不是隱藏。你之後
 msgid "Examples"
 msgstr "範例"
 
+msgid "Examples that only one model got right:"
+msgstr "只有一個模型答對的範例："
+
 msgid "Executable"
 msgstr "執行檔"
 
@@ -9661,6 +9678,9 @@ msgstr "展開語音"
 
 msgid "Expand workspace"
 msgstr "展開工作區"
+
+msgid "Expected"
+msgstr "預期"
 
 msgid "Expected answer"
 msgstr "預期回答"
@@ -26606,6 +26626,9 @@ msgstr "放在哪裡"
 
 msgid "Where serious teams are"
 msgstr "認真的團隊都在這裡"
+
+msgid "Where the answers differ"
+msgstr "回答不同之處"
 
 msgid "Where the industry is, honestly"
 msgstr "行業實際走到了哪裡"

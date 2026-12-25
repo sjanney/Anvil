@@ -1843,6 +1843,9 @@ msgstr "{training, plural, one {# eğitiliyor} other {# eğitiliyor}}"
 msgid "{uncommittedCount, plural, one {# file changed} other {# files changed}}"
 msgstr "{uncommittedCount, plural, one {# dosya değişti} other {# dosya değişti}}"
 
+msgid "{unmatched, plural, one {# example is in only one evaluation} other {# examples are in only one evaluation}}"
+msgstr "{unmatched, plural, one {# örnek yalnızca bir değerlendirmede var} other {# örnek yalnızca bir değerlendirmede var}}"
+
 msgid "{updatedLabel} restored to defaults"
 msgstr "{updatedLabel} varsayılanlara geri yüklendi"
 
@@ -4455,6 +4458,17 @@ msgstr "Çerçeveli çip varsayılandır (preset/HotkeyTooltip stili); ok, showA
 
 msgid "Borrowed from how self-driving cars are graded, applied to how software gets built. The interesting jump is F3 to F4: from agents you delegate to, to a factory you direct."
 msgstr "Otonom araçların notlandırılma biçiminden ödünç alındı, yazılımın üretilme biçimine uygulandı. İlginç sıçrama F3'ten F4'e: iş devrettiğiniz ajanlardan yönettiğiniz bir fabrikaya."
+
+msgid "Both models got the same examples right."
+msgstr "İki model de aynı örnekleri doğru yanıtladı."
+
+#. placeholder {0}: formatNumber(bothRight)
+msgid "Both right: {0}"
+msgstr "İkisi de doğru: {0}"
+
+#. placeholder {0}: formatNumber(bothWrong)
+msgid "Both wrong: {0}"
+msgstr "İkisi de yanlış: {0}"
 
 msgid "Bottom drawer, swipe-friendly on touch devices."
 msgstr "Alt çekmece, dokunmatik cihazlarda kaydırmaya uygun."
@@ -9585,6 +9599,9 @@ msgstr "Yayımladığınız her şey gizlenmez, silinir. Daha sonra yeniden kat�
 msgid "Examples"
 msgstr "Örnekler"
 
+msgid "Examples that only one model got right:"
+msgstr "Yalnızca bir modelin doğru yanıtladığı örnekler:"
+
 msgid "Executable"
 msgstr "Çalıştırılabilir dosya"
 
@@ -9661,6 +9678,9 @@ msgstr "Sesi genişlet"
 
 msgid "Expand workspace"
 msgstr "Çalışma alanını genişlet"
+
+msgid "Expected"
+msgstr "Beklenen"
 
 msgid "Expected answer"
 msgstr "Beklenen yanıt"
@@ -26606,6 +26626,9 @@ msgstr "Nereye eklenecek"
 
 msgid "Where serious teams are"
 msgstr "Ciddi takımların bulunduğu yer"
+
+msgid "Where the answers differ"
+msgstr "Yanıtların farklı olduğu yerler"
 
 msgid "Where the industry is, honestly"
 msgstr "Sektör dürüstçe nerede"

@@ -1843,6 +1843,9 @@ msgstr "{training, plural, other {# berlatih}}"
 msgid "{uncommittedCount, plural, one {# file changed} other {# files changed}}"
 msgstr "{uncommittedCount, plural, one {# file berubah} other {# file berubah}}"
 
+msgid "{unmatched, plural, one {# example is in only one evaluation} other {# examples are in only one evaluation}}"
+msgstr "{unmatched, plural, other {# contoh hanya ada di satu evaluasi}}"
+
 msgid "{updatedLabel} restored to defaults"
 msgstr "{updatedLabel} dipulihkan ke setelan bawaan"
 
@@ -4455,6 +4458,17 @@ msgstr "Chip bergaris adalah bawaannya (gaya preset/HotkeyTooltip); panah bersif
 
 msgid "Borrowed from how self-driving cars are graded, applied to how software gets built. The interesting jump is F3 to F4: from agents you delegate to, to a factory you direct."
 msgstr "Dipinjam dari cara mobil swakemudi dinilai, diterapkan pada cara perangkat lunak dibangun. Lompatan yang menarik adalah F3 ke F4: dari agen yang Anda beri delegasi, menjadi pabrik yang Anda arahkan."
+
+msgid "Both models got the same examples right."
+msgstr "Kedua model benar pada contoh yang sama."
+
+#. placeholder {0}: formatNumber(bothRight)
+msgid "Both right: {0}"
+msgstr "Keduanya benar: {0}"
+
+#. placeholder {0}: formatNumber(bothWrong)
+msgid "Both wrong: {0}"
+msgstr "Keduanya salah: {0}"
 
 msgid "Bottom drawer, swipe-friendly on touch devices."
 msgstr "Laci bawah, ramah geser di perangkat sentuh."
@@ -9585,6 +9599,9 @@ msgstr "Semua yang Anda publikasikan dihapus, bukan disembunyikan. Anda bisa ber
 msgid "Examples"
 msgstr "Contoh"
 
+msgid "Examples that only one model got right:"
+msgstr "Contoh yang hanya dijawab benar oleh satu model:"
+
 msgid "Executable"
 msgstr "File eksekusi"
 
@@ -9661,6 +9678,9 @@ msgstr "Perluas suara"
 
 msgid "Expand workspace"
 msgstr "Bentangkan workspace"
+
+msgid "Expected"
+msgstr "Diharapkan"
 
 msgid "Expected answer"
 msgstr "Jawaban yang diharapkan"
@@ -26606,6 +26626,9 @@ msgstr "Ke mana ia ditempatkan"
 
 msgid "Where serious teams are"
 msgstr "Tempat tim serius berada"
+
+msgid "Where the answers differ"
+msgstr "Perbedaan jawaban"
 
 msgid "Where the industry is, honestly"
 msgstr "Posisi industri, sejujurnya"

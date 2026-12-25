@@ -75,7 +75,9 @@ A checkpoint has **Try it** and **Evaluate** on the page of its run.
 - **Evals** scores a model on up to 1,000 prompts with an expected answer. An
   answer is correct if it is exactly the expected answer, or if it contains it.
   Open a JSONL file, or paste JSON lines into a prompt. Anvil can score the base
-  model in the same step. The page of the eval shows each answer.
+  model in the same step. The page of the eval shows each answer. Compare two
+  evals to see which examples only one of the models got right. Agents do this
+  with `answers_compare`.
 
 Use examples that the model did not see in training. Both pages open LoRA
 adapters, downloaded Safetensors text models, and the starter model. They load

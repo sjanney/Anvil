@@ -1843,6 +1843,9 @@ msgstr "{training, plural, one {# entrenando} other {# entrenando}}"
 msgid "{uncommittedCount, plural, one {# file changed} other {# files changed}}"
 msgstr "{uncommittedCount, plural, one {# archivo modificado} other {# archivos modificados}}"
 
+msgid "{unmatched, plural, one {# example is in only one evaluation} other {# examples are in only one evaluation}}"
+msgstr "{unmatched, plural, one {# ejemplo está solo en una evaluación} other {# ejemplos están solo en una evaluación}}"
+
 msgid "{updatedLabel} restored to defaults"
 msgstr "{updatedLabel} restaurado a los valores predeterminados"
 
@@ -4455,6 +4458,17 @@ msgstr "El chip con borde es el predeterminado (el estilo de preset/HotkeyToolti
 
 msgid "Borrowed from how self-driving cars are graded, applied to how software gets built. The interesting jump is F3 to F4: from agents you delegate to, to a factory you direct."
 msgstr "Tomada de cómo se califican los coches autónomos y aplicada a cómo se construye el software. El salto interesante es de F3 a F4: de agentes en los que delegas a una fábrica que diriges."
+
+msgid "Both models got the same examples right."
+msgstr "Los dos modelos acertaron los mismos ejemplos."
+
+#. placeholder {0}: formatNumber(bothRight)
+msgid "Both right: {0}"
+msgstr "Ambos aciertan: {0}"
+
+#. placeholder {0}: formatNumber(bothWrong)
+msgid "Both wrong: {0}"
+msgstr "Ambos fallan: {0}"
 
 msgid "Bottom drawer, swipe-friendly on touch devices."
 msgstr "Panel inferior, cómodo de deslizar en dispositivos táctiles."
@@ -9585,6 +9599,9 @@ msgstr "Todo lo que has publicado se elimina, no se oculta. Puedes volver a unir
 msgid "Examples"
 msgstr "Ejemplos"
 
+msgid "Examples that only one model got right:"
+msgstr "Ejemplos que solo acertó un modelo:"
+
 msgid "Executable"
 msgstr "Ejecutable"
 
@@ -9661,6 +9678,9 @@ msgstr "Expandir voz"
 
 msgid "Expand workspace"
 msgstr "Expandir el espacio de trabajo"
+
+msgid "Expected"
+msgstr "Esperado"
 
 msgid "Expected answer"
 msgstr "Respuesta esperada"
@@ -26606,6 +26626,9 @@ msgstr "Dónde irá"
 
 msgid "Where serious teams are"
 msgstr "Donde están los equipos serios"
+
+msgid "Where the answers differ"
+msgstr "Dónde difieren las respuestas"
 
 msgid "Where the industry is, honestly"
 msgstr "Dónde está el sector, con honestidad"

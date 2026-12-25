@@ -1837,6 +1837,9 @@ msgstr "{training, plural, one {# навчається} few {# навчають�
 msgid "{uncommittedCount, plural, one {# file changed} other {# files changed}}"
 msgstr "{uncommittedCount, plural, one {Змінено # файл} few {Змінено # файли} many {Змінено # файлів} other {Змінено # файлу}}"
 
+msgid "{unmatched, plural, one {# example is in only one evaluation} other {# examples are in only one evaluation}}"
+msgstr "{unmatched, plural, one {# приклад є лише в одному оцінюванні} few {# приклади є лише в одному оцінюванні} many {# прикладів є лише в одному оцінюванні} other {# прикладу є лише в одному оцінюванні}}"
+
 msgid "{updatedLabel} restored to defaults"
 msgstr "{updatedLabel}: відновлено значення за замовчуванням"
 
@@ -4449,6 +4452,17 @@ msgstr "За замовчуванням використовується чип 
 
 msgid "Borrowed from how self-driving cars are graded, applied to how software gets built. The interesting jump is F3 to F4: from agents you delegate to, to a factory you direct."
 msgstr "Запозичено з того, як оцінюють безпілотні автомобілі, і застосовано до того, як створюють програмне забезпечення. Найцікавіший стрибок відбувається між F3 і F4: від агентів, яким ви доручаєте роботу, до фабрики, якою ви керуєте."
+
+msgid "Both models got the same examples right."
+msgstr "Обидві моделі правильно відповіли на ті самі приклади."
+
+#. placeholder {0}: formatNumber(bothRight)
+msgid "Both right: {0}"
+msgstr "Обидві правильно: {0}"
+
+#. placeholder {0}: formatNumber(bothWrong)
+msgid "Both wrong: {0}"
+msgstr "Обидві неправильно: {0}"
 
 msgid "Bottom drawer, swipe-friendly on touch devices."
 msgstr "Нижня висувна панель, зручна для свайпів на сенсорних пристроях."
@@ -9579,6 +9593,9 @@ msgstr "Усе опубліковане видаляється, а не прих
 msgid "Examples"
 msgstr "Приклади"
 
+msgid "Examples that only one model got right:"
+msgstr "Приклади, на які правильно відповіла лише одна модель:"
+
 msgid "Executable"
 msgstr "Виконуваний файл"
 
@@ -9655,6 +9672,9 @@ msgstr "Розгорнути голосову панель"
 
 msgid "Expand workspace"
 msgstr "Розгорнути робочий простір"
+
+msgid "Expected"
+msgstr "Очікувалося"
 
 msgid "Expected answer"
 msgstr "Очікувана відповідь"
@@ -26600,6 +26620,9 @@ msgstr "Куди додати"
 
 msgid "Where serious teams are"
 msgstr "Де зараз серйозні команди"
+
+msgid "Where the answers differ"
+msgstr "Де відповіді різняться"
 
 msgid "Where the industry is, honestly"
 msgstr "Де насправді перебуває галузь"

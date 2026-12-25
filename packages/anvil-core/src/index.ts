@@ -1,4 +1,10 @@
 export * from "./checkpoints";
+export {
+	type AnswerComparison,
+	type AnswerPair,
+	compareAnswers,
+	type ScoredAnswer,
+} from "./compare-answers";
 export { type DatasetFormat, datasetFormat } from "./dataset-format";
 export * from "./experiment";
 export * from "./place";

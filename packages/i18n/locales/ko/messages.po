@@ -1843,6 +1843,9 @@ msgstr "{training, plural, other {#개 학습 중}}"
 msgid "{uncommittedCount, plural, one {# file changed} other {# files changed}}"
 msgstr "{uncommittedCount, plural, one {파일 #개 변경} other {파일 #개 변경}}"
 
+msgid "{unmatched, plural, one {# example is in only one evaluation} other {# examples are in only one evaluation}}"
+msgstr "{unmatched, plural, other {예시 #개는 한쪽 평가에만 있음}}"
+
 msgid "{updatedLabel} restored to defaults"
 msgstr "{updatedLabel}이(가) 기본값으로 복원되었습니다"
 
@@ -4455,6 +4458,17 @@ msgstr "테두리 칩이 기본값이며(preset/HotkeyTooltip 스타일), 화살
 
 msgid "Borrowed from how self-driving cars are graded, applied to how software gets built. The interesting jump is F3 to F4: from agents you delegate to, to a factory you direct."
 msgstr "자율 주행차를 등급으로 나누는 방식을 빌려 소프트웨어를 만드는 방식에 적용했습니다. 흥미로운 도약은 F3에서 F4로, 즉 일을 맡기는 에이전트에서 방향을 지시하는 공장으로 넘어가는 지점입니다."
+
+msgid "Both models got the same examples right."
+msgstr "두 모델이 같은 예시를 맞혔습니다."
+
+#. placeholder {0}: formatNumber(bothRight)
+msgid "Both right: {0}"
+msgstr "둘 다 정답: {0}"
+
+#. placeholder {0}: formatNumber(bothWrong)
+msgid "Both wrong: {0}"
+msgstr "둘 다 오답: {0}"
 
 msgid "Bottom drawer, swipe-friendly on touch devices."
 msgstr "하단 드로어로, 터치 기기에서 스와이프하기 좋습니다."
@@ -9585,6 +9599,9 @@ msgstr "게시한 모든 내용이 숨겨지는 것이 아니라 삭제됩니다
 msgid "Examples"
 msgstr "예시"
 
+msgid "Examples that only one model got right:"
+msgstr "한 모델만 맞힌 예시:"
+
 msgid "Executable"
 msgstr "실행 파일"
 
@@ -9661,6 +9678,9 @@ msgstr "음성 펼치기"
 
 msgid "Expand workspace"
 msgstr "워크스페이스 펼치기"
+
+msgid "Expected"
+msgstr "예상"
 
 msgid "Expected answer"
 msgstr "기대 답변"
@@ -26606,6 +26626,9 @@ msgstr "추가할 위치"
 
 msgid "Where serious teams are"
 msgstr "진지한 팀들이 있는 곳"
+
+msgid "Where the answers differ"
+msgstr "답변이 다른 부분"
 
 msgid "Where the industry is, honestly"
 msgstr "업계의 현재 위치, 솔직하게"
