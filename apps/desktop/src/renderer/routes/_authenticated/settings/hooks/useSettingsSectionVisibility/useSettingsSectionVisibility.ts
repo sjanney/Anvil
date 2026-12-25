@@ -4,27 +4,15 @@ import { useMemo } from "react";
 import { env } from "renderer/env.renderer";
 import { useCloudUsageEnabled } from "renderer/hooks/useCloudUsageEnabled";
 import { useIsOrganizationAdmin } from "renderer/hooks/useIsOrganizationAdmin";
+import { isHostedOnlySettingsSection } from "renderer/lib/anvil-hosted-only";
 import { electronTrpc } from "renderer/lib/electron-trpc";
 import { getOfferedSections } from "../../utils/settings-search";
 import type { SettingsSectionVisibility } from "../../utils/settingsSections";
 
-// ANVIL: these sections need Paradev's hosted service
-const HOSTED_ONLY_SECTIONS = new Set([
-	"mobile",
-	"billing",
-	"cloudUsage",
-	"agentUsage",
-	"environments",
-	"organization",
-	"teams",
-	"hosts",
-	"integrations",
-	"apikeys",
-	"security",
-]);
+// ANVIL: some sections need Paradev's hosted service
 const allowedSections = new Set(
 	[...getOfferedSections()].filter(
-		(section) => !HOSTED_ONLY_SECTIONS.has(section),
+		(section) => !isHostedOnlySettingsSection(section),
 	),
 );
 
