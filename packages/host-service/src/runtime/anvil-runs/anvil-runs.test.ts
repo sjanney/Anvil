@@ -453,6 +453,30 @@ test("the list marks the runs whose saved code can be compared", async () => {
 	}
 });
 
+test("the branch of a run says what the run showed, and is made once", async () => {
+	const repo = mkdtempSync(join(tmpdir(), "anvil-repo-"));
+	try {
+		using host = setup(repo);
+		await Bun.$`git init -q && echo code > train.py`.cwd(repo).quiet();
+		const runs = host.open();
+		const run = await runs.launch("project", undefined, spec("Winner"));
+		if (!run) throw new Error("Could not launch the run");
+		mkdirSync(join(host.root, run.id), { recursive: true });
+		writeFileSync(join(host.root, run.id, "metrics.json"), '{"accuracy":0.9}');
+		const { branch } = await runs.createBranch(run.id);
+		const log = await Bun.$`git log -1 --format=%B ${branch}`.cwd(repo).text();
+		expect(log).toStartWith("Winner\n\nResults:\n- accuracy: 0.9\n");
+		await expect(runs.createBranch(run.id)).rejects.toThrow(
+			"already has a branch",
+		);
+		runs.enqueue("project", spec("no code"), "bare");
+		await expect(runs.createBranch("bare")).rejects.toThrow("no saved code");
+		await runs.stop();
+	} finally {
+		rmSync(repo, { recursive: true, force: true });
+	}
+});
+
 test("a resumed run keeps the model and data versions", async () => {
 	using host = setup();
 	const runs = host.open();

@@ -6,15 +6,23 @@ import {
 	DropdownMenuItem,
 	DropdownMenuTrigger,
 } from "@superset/ui/dropdown-menu";
-import { LuEllipsis, LuFolderOpen, LuTrash2 } from "react-icons/lu";
+import {
+	LuEllipsis,
+	LuFolderOpen,
+	LuGitBranch,
+	LuTrash2,
+} from "react-icons/lu";
 
 export function RunMenu({
 	canDelete,
 	onOpenFolder,
+	onCreateBranch,
 	onDelete,
 }: {
 	canDelete: boolean;
 	onOpenFolder: () => void;
+	/** Without it, Anvil has no saved code for the run. */
+	onCreateBranch?: () => void;
 	onDelete: () => void;
 }) {
 	const { t } = useLingui();
@@ -35,6 +43,12 @@ export function RunMenu({
 					<LuFolderOpen aria-hidden />
 					<Trans>Open folder</Trans>
 				</DropdownMenuItem>
+				{onCreateBranch && (
+					<DropdownMenuItem onSelect={onCreateBranch}>
+						<LuGitBranch aria-hidden />
+						<Trans>Create branch</Trans>
+					</DropdownMenuItem>
+				)}
 				{canDelete && (
 					<DropdownMenuItem variant="destructive" onSelect={onDelete}>
 						<LuTrash2 aria-hidden />

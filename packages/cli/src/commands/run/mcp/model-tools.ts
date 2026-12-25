@@ -181,6 +181,17 @@ export function registerModelTools(
 		},
 	);
 	server.registerTool(
+		"run_branch",
+		{
+			description:
+				"Make a local Git branch with the code of a run, such as the winner of an experiment. It does not change the checkout and pushes nothing. `leftOut` lists new files that are not code.",
+			inputSchema: { id: z.uuid().describe("Run ID") },
+			annotations: { ...reads, readOnlyHint: false },
+		},
+		async ({ id }) =>
+			structured({ ...(await host().anvilRuns.createBranch.mutate({ id })) }),
+	);
+	server.registerTool(
 		"run_code_diff",
 		{
 			description: "Show how the code changed from one run to another.",
