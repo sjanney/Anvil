@@ -271,6 +271,10 @@ minutes. Start one with `anvil run experiment start`, and launch runs with
 only by seed, and decides from the metrics if the target was met. When a run
 ends, Anvil wakes the agent that launched it, between its turns.
 
+An experiment can stall: nothing runs, and its agent does nothing. After 30
+minutes Anvil asks the agent once to go on or to finish. If that does not help, or
+no agent is left, **Runs → Experiments** marks it as stalled.
+
 **Runs → Experiments** shows the same in the app: the goal, the budget that is
 left, each setup with its seeds, and the verdict. A setup is better only if it
 and the baseline have two or more seeds and their results do not overlap.
