@@ -16,6 +16,8 @@ const OPERATIONS_DIR = join(ROOT, "packages/tools/src/operations");
  * belongs in `@superset/tools` instead of here.
  */
 const CLI_ONLY = new Set([
+	// ANVIL: an audit runs code on this machine, and asks before it does.
+	"audit",
 	"auth login",
 	"auth logout",
 	"auth mcp-headers",
