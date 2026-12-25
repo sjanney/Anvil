@@ -14,7 +14,7 @@ import {
 	SelectValue,
 } from "@superset/ui/select";
 import { toast } from "@superset/ui/sonner";
-import { type ChangeEvent, useRef, useState } from "react";
+import { type ChangeEvent, useEffect, useRef, useState } from "react";
 import {
 	HiOutlineArrowDownTray,
 	HiOutlineArrowTopRightOnSquare,
@@ -76,6 +76,10 @@ function ThemeRow({
 	options,
 	includeSystem,
 }: ThemeRowProps) {
+	// ANVIL: the app shows the highlighted theme until the list closes.
+	const previewTheme = useThemeStore((state) => state.previewTheme);
+	const endThemePreview = useThemeStore((state) => state.endThemePreview);
+	useEffect(() => endThemePreview, [endThemePreview]);
 	const isSystem = includeSystem !== undefined && value === SYSTEM_THEME_ID;
 	const searchQuery = useSettingsSearchQuery();
 	return (
@@ -92,7 +96,11 @@ function ThemeRow({
 					)}
 				</div>
 			</div>
-			<Select value={value} onValueChange={onValueChange}>
+			<Select
+				value={value}
+				onValueChange={onValueChange}
+				onOpenChange={(open) => !open && endThemePreview()}
+			>
 				<SelectTrigger size="sm" className="w-auto min-w-44 px-2">
 					<SelectValue>
 						{isSystem ? (
@@ -116,7 +124,10 @@ function ThemeRow({
 				<SelectContent className="max-h-[320px]">
 					{includeSystem && (
 						<>
-							<SelectItem value={SYSTEM_THEME_ID}>
+							<SelectItem
+								value={SYSTEM_THEME_ID}
+								onFocus={() => previewTheme(SYSTEM_THEME_ID)}
+							>
 								<div className="flex items-center gap-2 min-w-0">
 									<div className="flex shrink-0 -space-x-1">
 										<ThemeSwatch theme={includeSystem.lightTheme} />
@@ -137,7 +148,11 @@ function ThemeRow({
 								{group.group}
 							</SelectLabel>
 							{group.themes.map((theme) => (
-								<SelectItem key={theme.id} value={theme.id}>
+								<SelectItem
+									key={theme.id}
+									value={theme.id}
+									onFocus={() => previewTheme(theme.id)}
+								>
 									<ThemeOptionRow theme={theme} />
 								</SelectItem>
 							))}
