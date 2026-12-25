@@ -105,6 +105,11 @@ to propose a run if you want to review it first. The proposal appears in **Runs*
 and in the chat. You can edit it, and it starts only when you select **Start
 run**.
 
+Ask "teach me what overfitting is" and the agent gives a short lesson. It trains tiny
+networks for a few seconds each, and asks what you expect before it shows the result.
+There are lessons on learning rate, overfitting, data and seeds. They need only
+Python 3.
+
 Ask for a fine-tune and the agent starts the built-in LoRA recipe with
 `run_fine_tune`. It needs no script.
 
