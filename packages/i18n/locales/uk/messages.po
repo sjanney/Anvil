@@ -331,6 +331,10 @@ msgstr "{0, plural, one {# робочий простір} few {# робочі п
 msgid "{0, plural, one {Anvil lost contact with # run. It may still be training.} other {Anvil lost contact with # runs. They may still be training.}}"
 msgstr "{0, plural, one {Anvil втратив зв'язок із # запуском. Можливо, він досі навчається.} few {Anvil втратив зв'язок із # запусками. Можливо, вони досі навчаються.} many {Anvil втратив зв'язок із # запусками. Можливо, вони досі навчаються.} other {Anvil втратив зв'язок із # запуску. Можливо, вони досі навчаються.}}"
 
+#. placeholder {0}: shown.length
+msgid "{0, plural, one {Archive with # unfinished training run?} other {Archive with # unfinished training runs?}}"
+msgstr "{0, plural, one {Архівувати з # незавершеним запуском навчання?} few {Архівувати з # незавершеними запусками навчання?} many {Архівувати з # незавершеними запусками навчання?} other {Архівувати з # незавершеного запуску навчання?}}"
+
 #. placeholder {0}: targets.length
 msgid "{0, plural, one {Archived # automation} other {Archived # automations}}"
 msgstr "{0, plural, one {# автоматизацію архівовано} few {# автоматизації архівовано} many {# автоматизацій архівовано} other {# автоматизації архівовано}}"
@@ -446,6 +450,10 @@ msgstr "{0, plural, one {GPU вільний для запуску} few {Усі #
 #. placeholder {0}: gpus.length
 msgid "{0, plural, one {The GPU is training} other {All # GPUs are training}}"
 msgstr "{0, plural, one {GPU зайнятий навчанням} few {Усі # GPU зайняті навчанням} many {Усі # GPU зайняті навчанням} other {Усі # GPU зайняті навчанням}}"
+
+#. placeholder {0}: names.length
+msgid "{0, plural, one {This cancels the training run \"{name}\". Its saved checkpoints stay. To let it finish, delete later.} other {This cancels # training runs. Their saved checkpoints stay. To let them finish, delete later.}}"
+msgstr "{0, plural, one {Це скасує запуск навчання «{name}». Збережені контрольні точки залишаться. Щоб він завершився, видаліть пізніше.} few {Це скасує # запуски навчання. Збережені контрольні точки залишаться. Щоб вони завершилися, видаліть пізніше.} many {Це скасує # запусків навчання. Збережені контрольні точки залишаться. Щоб вони завершилися, видаліть пізніше.} other {Це скасує # запуску навчання. Збережені контрольні точки залишаться. Щоб вони завершилися, видаліть пізніше.}}"
 
 #. placeholder {0}: move.chats.total - move.chats.ready
 msgid "{0, plural, one {This workspace moved. Its # chat stayed here.} other {This workspace moved. Its # chats stayed here.}}"
@@ -3757,6 +3765,9 @@ msgstr "Архівувати"
 
 msgid "Archive {environmentName}?"
 msgstr "Архівувати {environmentName}?"
+
+msgid "Archive and keep training"
+msgstr "Архівувати й продовжити навчання"
 
 msgid "Archive automation"
 msgstr "Архівувати автоматизацію"
@@ -7133,6 +7144,9 @@ msgstr "Не вдалося зупинити"
 
 msgid "Could not stop the agent"
 msgstr "Не вдалося зупинити агента"
+
+msgid "Could not stop the training runs"
+msgstr "Не вдалося зупинити запуски навчання"
 
 msgid "Could not stop watching"
 msgstr "Не вдалося припинити стеження"
@@ -11846,6 +11860,9 @@ msgstr "Якщо кожен платний запуск, що чекає або 
 
 msgid "If this computer never connected to it, first run <0>ssh {shownTarget}</0> once in a terminal and accept its host key."
 msgstr "Якщо цей комп'ютер ніколи до нього не підключався, спочатку один раз виконайте <0>ssh {shownTarget}</0> у терміналі та прийміть ключ хоста."
+
+msgid "If training goes on, the files stay until it ends. If you stop it, the saved checkpoints stay."
+msgstr "Якщо навчання триватиме, файли залишаться до його кінця. Якщо його зупинити, збережені контрольні точки залишаться."
 
 msgid "If you choose to move, save your branches and export the data you want to keep. Exports do not import Conductor chats into {companyName}."
 msgstr "Якщо вирішите перейти, збережіть гілки й експортуйте потрібні дані. Експорт не імпортує чати Conductor у {companyName}."
@@ -22853,6 +22870,12 @@ msgstr "Зупиніть агента, перш ніж редагувати по
 
 msgid "Stop this team?"
 msgstr "Зупинити цю команду?"
+
+msgid "Stop training and archive"
+msgstr "Зупинити навчання й архівувати"
+
+msgid "Stop training and delete"
+msgstr "Зупинити навчання й видалити"
 
 msgid "Stop waiting"
 msgstr "Не чекати"

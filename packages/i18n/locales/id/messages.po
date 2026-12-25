@@ -337,6 +337,10 @@ msgstr "{0, plural, one {# workspace} other {# workspace}}"
 msgid "{0, plural, one {Anvil lost contact with # run. It may still be training.} other {Anvil lost contact with # runs. They may still be training.}}"
 msgstr "{0, plural, other {Anvil kehilangan kontak dengan # proses. Mungkin masih berlatih.}}"
 
+#. placeholder {0}: shown.length
+msgid "{0, plural, one {Archive with # unfinished training run?} other {Archive with # unfinished training runs?}}"
+msgstr "{0, plural, other {Arsipkan dengan # proses pelatihan yang belum selesai?}}"
+
 #. placeholder {0}: targets.length
 msgid "{0, plural, one {Archived # automation} other {Archived # automations}}"
 msgstr "{0, plural, one {# otomatisasi diarsipkan} other {# otomatisasi diarsipkan}}"
@@ -452,6 +456,10 @@ msgstr "{0, plural, other {Semua (#) GPU siap menerima run}}"
 #. placeholder {0}: gpus.length
 msgid "{0, plural, one {The GPU is training} other {All # GPUs are training}}"
 msgstr "{0, plural, other {Semua (#) GPU sedang melatih}}"
+
+#. placeholder {0}: names.length
+msgid "{0, plural, one {This cancels the training run \"{name}\". Its saved checkpoints stay. To let it finish, delete later.} other {This cancels # training runs. Their saved checkpoints stay. To let them finish, delete later.}}"
+msgstr "{0, plural, =1 {Ini membatalkan proses pelatihan \"{name}\". Titik pemeriksaan yang tersimpan tetap ada. Agar proses ini selesai, hapus nanti.} other {Ini membatalkan # proses pelatihan. Titik pemeriksaan yang tersimpan tetap ada. Agar semuanya selesai, hapus nanti.}}"
 
 #. placeholder {0}: move.chats.total - move.chats.ready
 msgid "{0, plural, one {This workspace moved. Its # chat stayed here.} other {This workspace moved. Its # chats stayed here.}}"
@@ -3763,6 +3771,9 @@ msgstr "Arsipkan"
 
 msgid "Archive {environmentName}?"
 msgstr "Arsipkan {environmentName}?"
+
+msgid "Archive and keep training"
+msgstr "Arsipkan dan lanjutkan pelatihan"
 
 msgid "Archive automation"
 msgstr "Arsipkan otomatisasi"
@@ -7139,6 +7150,9 @@ msgstr "Tidak bisa dihentikan"
 
 msgid "Could not stop the agent"
 msgstr "Tidak dapat menghentikan agen"
+
+msgid "Could not stop the training runs"
+msgstr "Tidak dapat menghentikan proses pelatihan"
 
 msgid "Could not stop watching"
 msgstr "Tidak bisa berhenti memantau"
@@ -11852,6 +11866,9 @@ msgstr "Jika setiap proses berbayar yang menunggu atau berlatih memakai seluruh 
 
 msgid "If this computer never connected to it, first run <0>ssh {shownTarget}</0> once in a terminal and accept its host key."
 msgstr "Jika komputer ini belum pernah terhubung ke sana, jalankan dulu <0>ssh {shownTarget}</0> sekali di terminal dan terima kunci host-nya."
+
+msgid "If training goes on, the files stay until it ends. If you stop it, the saved checkpoints stay."
+msgstr "Jika pelatihan berlanjut, file tetap ada sampai pelatihan selesai. Jika Anda menghentikannya, titik pemeriksaan yang tersimpan tetap ada."
 
 msgid "If you choose to move, save your branches and export the data you want to keep. Exports do not import Conductor chats into {companyName}."
 msgstr "Jika memilih pindah, simpan branch dan ekspor data yang ingin disimpan. Ekspor tidak mengimpor percakapan Conductor ke {companyName}."
@@ -22859,6 +22876,12 @@ msgstr "Hentikan agen sebelum mengedit pesan"
 
 msgid "Stop this team?"
 msgstr "Hentikan tim ini?"
+
+msgid "Stop training and archive"
+msgstr "Hentikan pelatihan dan arsipkan"
+
+msgid "Stop training and delete"
+msgstr "Hentikan pelatihan dan hapus"
 
 msgid "Stop waiting"
 msgstr "Berhenti menunggu"

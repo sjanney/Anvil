@@ -114,6 +114,9 @@ export function buildBulkWorkspaceInspectionSummary(
 	let changedCount = 0;
 	let unpushedCount = 0;
 
+	// ANVIL: names of the training runs that the delete cancels.
+	const activeRuns: string[] = [];
+
 	const items = workspaces.map((workspace): BulkWorkspaceInspectionItem => {
 		const workspaceName = workspace.name || workspace.branch;
 		const inspection = inspections.get(workspace.id);
@@ -158,6 +161,7 @@ export function buildBulkWorkspaceInspectionSummary(
 			};
 		}
 
+		activeRuns.push(...(inspection.preview.activeRuns ?? []));
 		if (inspection.preview.hasChanges) changedCount += 1;
 		if (inspection.preview.hasUnpushedCommits) unpushedCount += 1;
 		return {
@@ -184,6 +188,7 @@ export function buildBulkWorkspaceInspectionSummary(
 		blocked,
 		changedCount,
 		unpushedCount,
+		activeRuns,
 		worktreeCount,
 		items,
 		// Checks never gate deletion — only hard blockers (main workspaces,

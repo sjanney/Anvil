@@ -184,6 +184,11 @@ Anvil runs the command from the project checkout or the originating workspace.
 Only run specs and scripts you trust. Put secrets in your training environment
 instead of the spec, which is saved in the run history.
 
+A run that uses the files of a workspace keeps them until it ends. If you archive
+that workspace, Anvil asks whether to stop the run or let it finish. Its files,
+terminals and chats then stay until the run ends. If you delete the workspace, its
+runs are canceled first and keep their saved checkpoints.
+
 Write results to the folder in `ANVIL_RUN_DIR`:
 
 | File | Content |

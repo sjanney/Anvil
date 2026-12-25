@@ -337,6 +337,10 @@ msgstr "{0, plural, one {워크스페이스 #개} other {워크스페이스 #개
 msgid "{0, plural, one {Anvil lost contact with # run. It may still be training.} other {Anvil lost contact with # runs. They may still be training.}}"
 msgstr "{0, plural, other {Anvil이 실행 #개와 연락이 끊겼습니다. 아직 학습 중일 수 있습니다.}}"
 
+#. placeholder {0}: shown.length
+msgid "{0, plural, one {Archive with # unfinished training run?} other {Archive with # unfinished training runs?}}"
+msgstr "{0, plural, other {끝나지 않은 학습 실행이 #개 있습니다. 보관할까요?}}"
+
 #. placeholder {0}: targets.length
 msgid "{0, plural, one {Archived # automation} other {Archived # automations}}"
 msgstr "{0, plural, one {자동화 #개를 보관했습니다} other {자동화 #개를 보관했습니다}}"
@@ -452,6 +456,10 @@ msgstr "{0, plural, other {GPU #개 모두 실행을 받을 수 있습니다}}"
 #. placeholder {0}: gpus.length
 msgid "{0, plural, one {The GPU is training} other {All # GPUs are training}}"
 msgstr "{0, plural, other {GPU #개 모두 학습 중입니다}}"
+
+#. placeholder {0}: names.length
+msgid "{0, plural, one {This cancels the training run \"{name}\". Its saved checkpoints stay. To let it finish, delete later.} other {This cancels # training runs. Their saved checkpoints stay. To let them finish, delete later.}}"
+msgstr "{0, plural, =1 {학습 실행 \"{name}\"이(가) 취소됩니다. 저장된 체크포인트는 유지됩니다. 끝까지 실행하려면 나중에 삭제하세요.} other {학습 실행 #개가 취소됩니다. 저장된 체크포인트는 유지됩니다. 끝까지 실행하려면 나중에 삭제하세요.}}"
 
 #. placeholder {0}: move.chats.total - move.chats.ready
 msgid "{0, plural, one {This workspace moved. Its # chat stayed here.} other {This workspace moved. Its # chats stayed here.}}"
@@ -3763,6 +3771,9 @@ msgstr "보관"
 
 msgid "Archive {environmentName}?"
 msgstr "{environmentName}을(를) 보관할까요?"
+
+msgid "Archive and keep training"
+msgstr "보관하고 학습 계속"
 
 msgid "Archive automation"
 msgstr "자동화 보관"
@@ -7139,6 +7150,9 @@ msgstr "중지할 수 없습니다"
 
 msgid "Could not stop the agent"
 msgstr "에이전트를 중지할 수 없습니다"
+
+msgid "Could not stop the training runs"
+msgstr "학습 실행을 중지할 수 없습니다"
 
 msgid "Could not stop watching"
 msgstr "감시를 중지할 수 없습니다"
@@ -11852,6 +11866,9 @@ msgstr "대기 중이거나 학습 중인 유료 실행이 모두 시간 제한�
 
 msgid "If this computer never connected to it, first run <0>ssh {shownTarget}</0> once in a terminal and accept its host key."
 msgstr "이 컴퓨터에서 연결한 적이 없다면 먼저 터미널에서 <0>ssh {shownTarget}</0>을(를) 한 번 실행하고 호스트 키를 수락하세요."
+
+msgid "If training goes on, the files stay until it ends. If you stop it, the saved checkpoints stay."
+msgstr "학습을 계속하면 끝날 때까지 파일이 유지됩니다. 중지해도 저장된 체크포인트는 유지됩니다."
 
 msgid "If you choose to move, save your branches and export the data you want to keep. Exports do not import Conductor chats into {companyName}."
 msgstr "이전하기로 결정하면 브랜치를 저장하고 보관할 데이터를 내보내세요. 내보내기 파일로 Conductor 채팅을 {companyName}에 가져올 수는 없습니다."
@@ -22859,6 +22876,12 @@ msgstr "메시지를 편집하기 전에 에이전트를 중지하세요"
 
 msgid "Stop this team?"
 msgstr "이 팀을 중지할까요?"
+
+msgid "Stop training and archive"
+msgstr "학습 중지 후 보관"
+
+msgid "Stop training and delete"
+msgstr "학습 중지 후 삭제"
 
 msgid "Stop waiting"
 msgstr "그만 기다리기"

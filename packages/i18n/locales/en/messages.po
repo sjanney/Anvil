@@ -337,6 +337,10 @@ msgstr "{0, plural, one {# workspace} other {# workspaces}}"
 msgid "{0, plural, one {Anvil lost contact with # run. It may still be training.} other {Anvil lost contact with # runs. They may still be training.}}"
 msgstr "{0, plural, one {Anvil lost contact with # run. It may still be training.} other {Anvil lost contact with # runs. They may still be training.}}"
 
+#. placeholder {0}: shown.length
+msgid "{0, plural, one {Archive with # unfinished training run?} other {Archive with # unfinished training runs?}}"
+msgstr "{0, plural, one {Archive with # unfinished training run?} other {Archive with # unfinished training runs?}}"
+
 #. placeholder {0}: targets.length
 msgid "{0, plural, one {Archived # automation} other {Archived # automations}}"
 msgstr "{0, plural, one {Archived # automation} other {Archived # automations}}"
@@ -452,6 +456,10 @@ msgstr "{0, plural, one {The GPU can take a run} other {All # GPUs can take a ru
 #. placeholder {0}: gpus.length
 msgid "{0, plural, one {The GPU is training} other {All # GPUs are training}}"
 msgstr "{0, plural, one {The GPU is training} other {All # GPUs are training}}"
+
+#. placeholder {0}: names.length
+msgid "{0, plural, one {This cancels the training run \"{name}\". Its saved checkpoints stay. To let it finish, delete later.} other {This cancels # training runs. Their saved checkpoints stay. To let them finish, delete later.}}"
+msgstr "{0, plural, one {This cancels the training run \"{name}\". Its saved checkpoints stay. To let it finish, delete later.} other {This cancels # training runs. Their saved checkpoints stay. To let them finish, delete later.}}"
 
 #. placeholder {0}: move.chats.total - move.chats.ready
 msgid "{0, plural, one {This workspace moved. Its # chat stayed here.} other {This workspace moved. Its # chats stayed here.}}"
@@ -3763,6 +3771,9 @@ msgstr "Archive"
 
 msgid "Archive {environmentName}?"
 msgstr "Archive {environmentName}?"
+
+msgid "Archive and keep training"
+msgstr "Archive and keep training"
 
 msgid "Archive automation"
 msgstr "Archive automation"
@@ -7139,6 +7150,9 @@ msgstr "Could not stop it"
 
 msgid "Could not stop the agent"
 msgstr "Could not stop the agent"
+
+msgid "Could not stop the training runs"
+msgstr "Could not stop the training runs"
 
 msgid "Could not stop watching"
 msgstr "Could not stop watching"
@@ -11852,6 +11866,9 @@ msgstr "If every paid run that waits or trains now uses its full time limit, tha
 
 msgid "If this computer never connected to it, first run <0>ssh {shownTarget}</0> once in a terminal and accept its host key."
 msgstr "If this computer never connected to it, first run <0>ssh {shownTarget}</0> once in a terminal and accept its host key."
+
+msgid "If training goes on, the files stay until it ends. If you stop it, the saved checkpoints stay."
+msgstr "If training goes on, the files stay until it ends. If you stop it, the saved checkpoints stay."
 
 msgid "If you choose to move, save your branches and export the data you want to keep. Exports do not import Conductor chats into {companyName}."
 msgstr "If you choose to move, save your branches and export the data you want to keep. Exports do not import Conductor chats into {companyName}."
@@ -22859,6 +22876,12 @@ msgstr "Stop the agent before you edit a message"
 
 msgid "Stop this team?"
 msgstr "Stop this team?"
+
+msgid "Stop training and archive"
+msgstr "Stop training and archive"
+
+msgid "Stop training and delete"
+msgstr "Stop training and delete"
 
 msgid "Stop waiting"
 msgstr "Stop waiting"
