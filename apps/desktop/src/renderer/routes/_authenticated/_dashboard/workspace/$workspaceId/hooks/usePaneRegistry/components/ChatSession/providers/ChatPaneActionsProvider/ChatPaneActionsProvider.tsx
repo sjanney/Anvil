@@ -52,6 +52,8 @@ export type ChatPaneActions = {
 	editableMessageIds?: ReadonlySet<string> | undefined;
 	/** ANVIL: sends a prompt a card offers. Absent where a prompt would answer an open question instead. */
 	askAgent?: ((prompt: string) => void) | undefined;
+	/** ANVIL: puts the choice from a card in the composer, for the person to send. */
+	fillComposer?: ((prompt: string) => void) | undefined;
 };
 
 const ChatPaneActionsContext = createContext<ChatPaneActions>({});
@@ -75,6 +77,7 @@ export function ChatPaneActionsProvider({
 	editMessage,
 	editableMessageIds,
 	askAgent,
+	fillComposer,
 }: ChatPaneActions & { children: ReactNode }) {
 	const value = useMemo<ChatPaneActions>(
 		() => ({
@@ -90,6 +93,7 @@ export function ChatPaneActionsProvider({
 			editMessage,
 			editableMessageIds,
 			askAgent,
+			fillComposer,
 		}),
 		[
 			sessionId,
@@ -104,6 +108,7 @@ export function ChatPaneActionsProvider({
 			editMessage,
 			editableMessageIds,
 			askAgent,
+			fillComposer,
 		],
 	);
 	return (

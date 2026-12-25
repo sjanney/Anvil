@@ -59,6 +59,7 @@ import { anvilRunCardOwners } from "./utils/anvilRunCardOwners";
 import { anvilRunComparisons } from "./utils/anvilRunComparisons";
 import { copySourceText } from "./utils/copySourceText";
 import { galleryImages } from "./utils/galleryImages";
+import { loraRankCall } from "./utils/loraRankCall";
 import { pluginConnectCall } from "./utils/pluginConnectCall";
 import { replyFooters } from "./utils/replyFooters";
 import { subagentLines } from "./utils/subagentLines";
@@ -254,7 +255,8 @@ export function Transcript({
 						pluginConnectCall(tool) !== null ||
 						// ANVIL: keep training run cards out of collapsed tool groups
 						runCards.owners.get(anvilRunCall(tool)?.runId ?? "") === tool.id ||
-						anvilProposalCall(tool) !== null,
+						anvilProposalCall(tool) !== null ||
+						loraRankCall(tool) !== null,
 				),
 			),
 		[

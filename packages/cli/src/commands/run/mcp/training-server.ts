@@ -22,6 +22,7 @@ import {
 	runLinks,
 } from "../local";
 import { resolveRunTarget } from "../target";
+import { registerCardTools } from "./card-tools";
 import { registerModelTools } from "./model-tools";
 import { structured, withSuggestions } from "./structured";
 import { registerTeamTools } from "./team-tools";
@@ -509,6 +510,7 @@ export function createTrainingServer(
 		experiment: linkInput.experiment,
 		requestId,
 	});
+	registerCardTools(server, host);
 	registerTeamTools(server, host);
 	return server;
 }

@@ -124,6 +124,11 @@ only the host on the same machine.
 | `models_search`, `datasets_search`, `dataset_preview`, `projects_list`, `places_list`, `compute_status` | Find models, data and machines |
 | `experiment_*`, `team_*`, `task_*` | Experiments and agent teams |
 
+`lora_rank_card` shows a card in the chat: what each LoRA rank trains in a model on
+this machine. You try ranks, and **Use rank** puts your choice in the message box.
+`anvil run lora-rank <model>` gives the same numbers as text. They are exact for text
+models without quantization or experts. For others there is no card.
+
 Answers are short by default. `run_get` with `full` gives everything.
 
 - **Messages.** The answer to a start says if Anvil will message the agent

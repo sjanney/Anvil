@@ -404,6 +404,11 @@ export function SessionView({
 		(prompt: string) => composerRef.current?.insertPrompt(prompt),
 		[],
 	);
+	// ANVIL: a card puts the choice here, ready to send
+	const fillComposer = useCallback((prompt: string) => {
+		composerRef.current?.insertPrompt(prompt);
+		composerRef.current?.focus();
+	}, []);
 	const quoteInComposer = useCallback(
 		(text: string) => composerRef.current?.addQuote(text),
 		[],
@@ -826,6 +831,7 @@ export function SessionView({
 			editMessage={editMessage}
 			editableMessageIds={editableIds}
 			askAgent={approvals.length === 0 ? askAgent : undefined}
+			fillComposer={fillComposer}
 			openDiff={openDiff}
 			turnChanges={turnChanges}
 			openFile={openFile}

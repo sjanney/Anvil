@@ -28,6 +28,10 @@ import {
 	playgroundInput,
 } from "../../../runtime/anvil-runs/local-model";
 import { assertLoraPackages } from "../../../runtime/anvil-runs/lora-packages";
+import {
+	LoraShapeError,
+	readLoraShape,
+} from "../../../runtime/anvil-runs/lora-shape";
 import { TrainingError } from "../../../runtime/anvil-runs/training-error";
 import type { TerminalAgentStore } from "../../../terminal-agents/store";
 import { machineOnlyProcedure, router } from "../../index";
@@ -232,6 +236,16 @@ export const anvilRunsRouter = router({
 	modelSize: localRun
 		.input(z.object({ id: hubRepoId }))
 		.query(async ({ input }) => ({ bytes: await readDownloadSize(input.id) })),
+	loraShape: localRun.input(z.object({ id: hubRepoId })).query(({ input }) =>
+		readLoraShape(input.id).catch((error) => {
+			if (error instanceof LoraShapeError)
+				throw new TRPCError({
+					code: "PRECONDITION_FAILED",
+					message: error.message,
+				});
+			throw error;
+		}),
+	),
 	removeModel: localRun
 		.input(z.object({ id: hubRepoId }))
 		.mutation(async ({ ctx, input }) => {

@@ -1,6 +1,7 @@
 export * from "./checkpoints";
 export { type DatasetFormat, datasetFormat } from "./dataset-format";
 export * from "./experiment";
+export * from "./lora-rank";
 export * from "./place";
 export {
 	type GuidedRun,

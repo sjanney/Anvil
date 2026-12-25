@@ -3931,6 +3931,38 @@
 				}
 			]
 		},
+		"run lora-rank": {
+			"runnable": true,
+			"sandbox": false,
+			"options": [
+				{
+					"name": "data-dir",
+					"aliases": [],
+					"type": "string",
+					"required": false
+				},
+				{
+					"name": "rank",
+					"aliases": [],
+					"type": "number",
+					"required": false,
+					"default": 16,
+					"int": true
+				},
+				{
+					"name": "ssh",
+					"aliases": [],
+					"type": "string",
+					"required": false
+				}
+			],
+			"args": [
+				{
+					"name": "model",
+					"required": true
+				}
+			]
+		},
 		"run mcp": {
 			"runnable": true,
 			"sandbox": false,

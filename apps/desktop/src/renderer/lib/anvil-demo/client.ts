@@ -195,6 +195,8 @@ function respond(path: string, input: Record<string, unknown>) {
 						.map(({ id }) => ({ id, reason: "run", neededBytes: null })),
 				},
 			};
+		case "anvilRuns.loraShape":
+			return { parameters: 600_000_000, width: 630_000 };
 		case "anvilRuns.gpuHistory":
 			return demoGpuHistory(Number(input.minutes), Date.now());
 		case "anvilRuns.setTrainingPython": {
