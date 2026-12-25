@@ -346,13 +346,15 @@ export const anvilRunsRouter = router({
 				});
 			}
 			const linked = links(input, ctx.terminalAgentStore);
+			const source = await ctx.anvilRuns.modelSource(input);
 			const run = await ctx.anvilRuns.launch(
 				input.projectId,
 				undefined,
 				evaluationSpec(
 					input,
-					await ctx.anvilRuns.modelSource(input),
+					source,
 					ctx.anvilRuns.pythonPath() ?? undefined,
+					await ctx.anvilRuns.evaluationGpuCount(source),
 				),
 				{
 					...linked,

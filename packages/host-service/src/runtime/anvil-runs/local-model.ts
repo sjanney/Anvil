@@ -160,6 +160,7 @@ export function evaluationSpec(
 	input: z.output<typeof evaluationInput>,
 	source: ModelSource,
 	interpreter = "python3",
+	gpuCount?: number,
 ) {
 	const payload = deflateSync(
 		JSON.stringify({
@@ -183,6 +184,7 @@ export function evaluationSpec(
 			evaluationScript(source),
 			...(payload.match(/.{1,4096}/g) ?? []),
 		],
+		gpuCount,
 		limits: { minFreeDiskGiB: SMALL_RUN_DISK_GIB },
 	});
 }
