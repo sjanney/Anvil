@@ -4,6 +4,7 @@ import { memo } from "react";
 import { AnvilRunCard } from "renderer/routes/_authenticated/_dashboard/components/AnvilRunCard";
 // ANVIL: training run cards in the transcript
 import { AnvilRunProposalCard } from "renderer/routes/_authenticated/_dashboard/components/AnvilRunProposalCard";
+import { LoraRankCard } from "renderer/routes/_authenticated/_dashboard/components/LoraRankCard";
 import { useChatPaneActions } from "../../../../../../providers/ChatPaneActionsProvider";
 import type { ChatForkTarget } from "../../../../../../types";
 import { useAnvilRunCards } from "../../../../providers/AnvilRunCardsProvider";
@@ -12,6 +13,7 @@ import {
 	anvilRunCall,
 	launchesAnvilRun,
 } from "../../../../utils/anvilRunCall";
+import { loraRankCall } from "../../../../utils/loraRankCall";
 import { pluginConnectCall } from "../../../../utils/pluginConnectCall";
 import { rowKindForItem } from "../../../../utils/rowKind";
 import { isNestedTool, subagentLines } from "../../../../utils/subagentLines";
@@ -62,7 +64,7 @@ export const ItemRow = memo(function ItemRow({
 	text,
 }: ItemRowProps) {
 	const runCards = useAnvilRunCards();
-	const { askAgent } = useChatPaneActions();
+	const { askAgent, fillComposer } = useChatPaneActions();
 	if (rowKindForItem(item) === "unknown" || !isKnownItem(item)) {
 		return <UnknownItemRow item={item} />;
 	}
@@ -107,6 +109,18 @@ export const ItemRow = memo(function ItemRow({
 				return (
 					<RailStep>
 						<AnvilRunProposalCard proposalId={proposalId} />
+					</RailStep>
+				);
+			}
+			const loraRank = loraRankCall(item);
+			if (loraRank) {
+				return (
+					<RailStep>
+						<LoraRankCard
+							{...loraRank}
+							fallback={<ToolCallRow item={item} />}
+							onPrompt={fillComposer}
+						/>
 					</RailStep>
 				);
 			}

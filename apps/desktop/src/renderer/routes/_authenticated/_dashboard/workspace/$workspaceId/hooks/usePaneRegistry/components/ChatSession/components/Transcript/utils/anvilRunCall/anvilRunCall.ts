@@ -15,7 +15,7 @@ const STARTS_RUN = new Set([
 const RUN_ID =
 	/\b[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}\b/i;
 
-function outputText(item: ToolCall): string {
+export function outputText(item: ToolCall): string {
 	const parts = item.content.map((content) =>
 		content.type === "terminal"
 			? content.output

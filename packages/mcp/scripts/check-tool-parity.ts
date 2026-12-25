@@ -106,6 +106,7 @@ const CLI_ONLY = new Set([
 	"run limits",
 	"run list",
 	"run logs",
+	"run lora-rank",
 	"run mcp",
 	"run note",
 	"run places",

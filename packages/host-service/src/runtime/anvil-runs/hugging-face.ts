@@ -135,7 +135,7 @@ export async function readHubModel(id: string) {
 	return toHubEntry(catalogEntry.parse(await result.json()));
 }
 
-function hubCache() {
+export function hubCache() {
 	const { HF_HUB_CACHE, HF_HOME } = process.env;
 	return (
 		HF_HUB_CACHE ||
@@ -143,7 +143,7 @@ function hubCache() {
 	);
 }
 
-function cacheFolder(id: string) {
+export function cacheFolder(id: string) {
 	return `models--${id.replaceAll("/", "--")}`;
 }
 
