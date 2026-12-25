@@ -6,6 +6,7 @@ import {
 	type TrainingLimits,
 } from "@anvil/core";
 import type { SessionClient } from "@superset/chat/client";
+import type { TestSet } from "renderer/routes/_authenticated/_dashboard/training/evals/hooks/useTestSets";
 import type { TeamDetails } from "renderer/routes/_authenticated/_dashboard/training/teams/types";
 import type { RunRecord } from "renderer/routes/_authenticated/_dashboard/training/types";
 import { create } from "zustand";
@@ -17,12 +18,15 @@ import {
 } from "./places";
 import { createDemoSessionClient } from "./session";
 import { makeDemoTeams } from "./teams";
+import { makeDemoTestSets } from "./test-sets";
 
 export interface DemoData {
 	id: string;
 	now: number;
 	runs: RunRecord[];
 	teams: TeamDetails[];
+	/** The newest first. */
+	testSets: TestSet[];
 	downloads: string[];
 	chat: SessionClient;
 	python: string | null;
@@ -55,6 +59,7 @@ export const useAnvilDemoStore = create<{
 					(a, b) => b.createdAt - a.createdAt,
 				),
 				teams: makeDemoTeams(now),
+				testSets: makeDemoTestSets(now),
 				downloads: [DEMO_MODELS[0].id, DEMO_MODELS[2].id],
 				python: "/usr/bin/python3",
 				limits: DEFAULT_TRAINING_LIMITS,

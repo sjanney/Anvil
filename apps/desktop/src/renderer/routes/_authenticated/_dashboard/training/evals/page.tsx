@@ -26,6 +26,8 @@ import { useTrainingRuns } from "../hooks/useTrainingRuns";
 import type { EvalExample } from "../utils/parseExamples";
 import { EvalHistory } from "./components/EvalHistory";
 import { ExampleEditor, type LoadedExamples } from "./components/ExampleEditor";
+import { TestSetActions } from "./components/TestSetActions";
+import type { TestSet } from "./hooks/useTestSets";
 
 export const Route = createFileRoute(
 	"/_authenticated/_dashboard/training/evals/",
@@ -68,6 +70,8 @@ function TrainingEvalsPage() {
 		"evals.loaded",
 		null,
 	);
+	/** The test set that the examples came from. */
+	const [setName, setSetName] = useDraftState("evals.setName", "");
 	const [withBase, setWithBase] = useDraftState("evals.withBase", true);
 	const [projectId, setProjectId] = useDraftState("evals.projectId", "");
 	/** The text of the named fields of the form. */
@@ -87,6 +91,15 @@ function TrainingEvalsPage() {
 			projects.some((project) => project.id === id),
 		) ?? projects[0]?.id;
 	const scoring = SCORINGS.find((option) => option === text.scoring) ?? "exact";
+	const maxTokens = Number(text.maxTokens) || undefined;
+	const examples =
+		loaded?.examples ??
+		rows
+			.map((id) => ({
+				prompt: (text[`prompt-${id}`] ?? "").trim(),
+				expected: (text[`expected-${id}`] ?? "").trim(),
+			}))
+			.filter(({ prompt, expected }) => prompt && expected);
 	/** What a failed attempt did start, so that a retry does not start it again. */
 	const partial = useRef<{
 		sent: string;
@@ -98,16 +111,23 @@ function TrainingEvalsPage() {
 			scoring,
 			maxTokens,
 			examples,
+			testSet,
 			targets,
 		}: {
 			projectId: string;
 			scoring: Scoring;
 			maxTokens?: number;
 			examples: EvalExample[];
+			testSet?: string;
 			targets: { model: TestModel; name: string }[];
 		}) => {
 			if (!client) throw new Error(t`The host service is not running`);
-			const sent = JSON.stringify([projectId, scoring, maxTokens, examples]);
+			const sent = JSON.stringify([
+				projectId,
+				scoring,
+				maxTokens,
+				testSet ?? examples,
+			]);
 			if (partial.current?.sent !== sent)
 				partial.current = { sent, runs: new Map() };
 			const { runs } = partial.current;
@@ -123,7 +143,7 @@ function TrainingEvalsPage() {
 							name: target.name,
 							scoring,
 							maxTokens,
-							examples,
+							...(testSet ? { testSet } : { examples }),
 							...target.model.input,
 						}),
 					);
@@ -155,21 +175,15 @@ function TrainingEvalsPage() {
 		event.preventDefault();
 		if (!selectedProject || !model || evaluate.isPending) return;
 		const form = new FormData(event.currentTarget);
-		const examples =
-			loaded?.examples ??
-			rows
-				.map((id) => ({
-					prompt: String(form.get(`prompt-${id}`) ?? "").trim(),
-					expected: String(form.get(`expected-${id}`) ?? "").trim(),
-				}))
-				.filter(({ prompt, expected }) => prompt && expected);
 		if (!examples.length) return;
 		const name = String(form.get("name") ?? "").trim();
 		evaluate.mutate({
 			projectId: selectedProject,
 			scoring,
-			maxTokens: Number(form.get("maxTokens")) || undefined,
+			maxTokens,
 			examples,
+			testSet:
+				loaded?.testSet && `${loaded.testSet.name}@${loaded.testSet.version}`,
 			targets: [
 				{ model, name },
 				...(base && withBase
@@ -177,6 +191,39 @@ function TrainingEvalsPage() {
 					: []),
 			],
 		});
+	}
+
+	function openTestSet({ name, version, ...set }: TestSet) {
+		setLoaded({
+			fileName: null,
+			examples: set.examples,
+			testSet: { name, version, maxTokens: set.maxTokens },
+		});
+		setSetName(name);
+		setText(({ maxTokens: _, ...others }) => ({
+			...others,
+			scoring: set.scoring,
+		}));
+	}
+
+	function editExamples() {
+		const typed = examples.map((example) => ({
+			id: crypto.randomUUID(),
+			...example,
+		}));
+		setText((all) => ({
+			...all,
+			...Object.fromEntries(
+				typed.flatMap(({ id, prompt, expected }) => [
+					[`prompt-${id}`, prompt],
+					[`expected-${id}`, expected],
+				]),
+			),
+			// A test set gave this without filling in the field.
+			maxTokens: text.maxTokens ?? String(loaded?.testSet?.maxTokens ?? ""),
+		}));
+		setRows(typed.map(({ id }) => id));
+		setLoaded(null);
 	}
 
 	return (
@@ -269,14 +316,17 @@ function TrainingEvalsPage() {
 							<Input
 								id="eval-max-tokens"
 								name="maxTokens"
+								key={JSON.stringify(loaded?.testSet)}
 								type="number"
 								min={1}
 								max={2048}
 								defaultValue={text.maxTokens}
 								placeholder={
-									scoring === "number" || scoring === "pattern"
-										? "512"
-										: t`From the expected answer`
+									loaded?.testSet?.maxTokens
+										? String(loaded.testSet.maxTokens)
+										: scoring === "number" || scoring === "pattern"
+											? "512"
+											: t`From the expected answer`
 								}
 							/>
 						</div>
@@ -307,6 +357,33 @@ function TrainingEvalsPage() {
 						loaded={loaded}
 						onLoad={setLoaded}
 						values={text}
+						onEdit={editExamples}
+						actions={
+							<TestSetActions
+								openName={loaded?.testSet?.name}
+								lastName={setName}
+								examples={examples}
+								scoring={scoring}
+								maxTokens={maxTokens ?? loaded?.testSet?.maxTokens ?? undefined}
+								onOpen={openTestSet}
+								onSaved={({ name, version }) => {
+									setLoaded({
+										fileName: null,
+										examples,
+										testSet: {
+											name,
+											version,
+											maxTokens:
+												maxTokens ?? loaded?.testSet?.maxTokens ?? null,
+										},
+									});
+									setSetName(name);
+								}}
+								onDeleted={() =>
+									setLoaded((now) => now && { ...now, testSet: undefined })
+								}
+							/>
+						}
 					/>
 					{evaluate.error && (
 						<p role="alert" className="text-destructive text-sm">

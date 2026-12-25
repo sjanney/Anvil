@@ -1056,6 +1056,9 @@ msgstr "{count, plural, one {# коментар, нові відповіді} fe
 msgid "{count, plural, one {# comment} other {# comments}}"
 msgstr "{count, plural, one {# коментар} few {# коментарі} many {# коментарів} other {# коментаря}}"
 
+msgid "{count, plural, one {# example} other {# examples}}"
+msgstr "{count, plural, one {# приклад} few {# приклади} many {# прикладів} other {# прикладу}}"
+
 msgid "{count, plural, one {# file} other {# files}}"
 msgstr "{count, plural, one {# файл} few {# файли} many {# файлів} other {# файлу}}"
 
@@ -2301,6 +2304,9 @@ msgstr "Маніфест і кілька файлів навичок. Paradev к
 #. placeholder {0}: formatNumber(fits, { notation: "compact", maximumFractionDigits: 1, })
 msgid "A model of up to {0} parameters, with room to fine-tune it."
 msgstr "Модель до {0} параметрів, із запасом для донавчання."
+
+msgid "A name cannot have an @."
+msgstr "Назва не може містити @."
 
 msgid "A new version of Paradev is out. Reload to continue."
 msgstr "Вийшла нова версія Paradev. Перезавантажте, щоб продовжити."
@@ -5150,6 +5156,9 @@ msgstr "Журнал змін"
 
 msgid "Changes"
 msgstr "Зміни"
+
+msgid "Changes become a new version."
+msgstr "Зміни стануть новою версією."
 
 msgid "Changes load when the workspace wakes up"
 msgstr "Зміни завантажаться, коли робочий простір прокинеться"
@@ -8294,6 +8303,9 @@ msgstr "Видалити {id}"
 
 msgid "Delete {name}?"
 msgstr "Видалити {name}?"
+
+msgid "Delete {openName}"
+msgstr "Видалити {openName}"
 
 msgid "Delete {title}?"
 msgstr "Видалити {title}?"
@@ -14623,6 +14635,9 @@ msgstr "Не вдалося розпізнати ім'я"
 msgid "Name of its Dev (optional)"
 msgstr "Ім'я її Dev (необов'язково)"
 
+msgid "Name of the test set"
+msgstr "Назва тестового набору"
+
 msgid "Name updated!"
 msgstr "Ім'я оновлено!"
 
@@ -20645,6 +20660,9 @@ msgstr "Зберегти й продовжити"
 msgid "Save and send"
 msgstr "Зберегти й надіслати"
 
+msgid "Save as a test set"
+msgstr "Зберегти як тестовий набір"
+
 msgid "Save as environment"
 msgstr "Зберегти як середовище"
 
@@ -20719,6 +20737,9 @@ msgstr "Збережено з робочого простору"
 msgctxt "Paradev tool"
 msgid "Saved page storage"
 msgstr "Збережено в сховище сторінки"
+
+msgid "Saved test sets"
+msgstr "Збережені тестові набори"
 
 msgid "Saved to Downloads"
 msgstr "Збережено в «Завантаження»"
@@ -20864,6 +20885,9 @@ msgstr "Шукайте у вмісті файлів і в усіх своїх р
 
 msgid "Search all chats…"
 msgstr "Шукати в усіх чатах…"
+
+msgid "Search all versions"
+msgstr "Шукати в усіх версіях"
 
 msgid "Search and open files in the current workspace"
 msgstr "Знайти й відкрити файли в поточному робочому просторі"
@@ -23757,6 +23781,9 @@ msgstr "Перевірка"
 msgid "Test a model"
 msgstr "Перевірте модель"
 
+msgid "Test set"
+msgstr "Тестовий набір"
+
 msgid "test the signup flow on my dev server"
 msgstr "протестуй реєстрацію на моєму dev-сервері"
 
@@ -24701,6 +24728,9 @@ msgstr "Ця розмова задовга для моделі"
 
 msgid "This data is not on Hugging Face, so Anvil cannot show its rows here. Open a run to see the project that has it."
 msgstr "Цих даних немає на Hugging Face, тому Anvil не може показати тут їхні рядки. Відкрийте запуск, щоб побачити проєкт, де вони лежать."
+
+msgid "This deletes all versions of the test set. Evals that used it keep their results. You cannot undo this."
+msgstr "Буде видалено всі версії тестового набору. Оцінювання, які його використовували, збережуть свої результати. Цю дію не можна скасувати."
 
 msgid "This deletes the Dev and your chat with it, and takes it out of every group. It cannot be undone."
 msgstr "Dev і ваш чат із ним буде видалено, і його буде прибрано з усіх груп. Цю дію не можна скасувати."
@@ -26449,6 +26479,7 @@ msgid "Version"
 msgstr "Версія"
 
 #. placeholder {0}: entry.version
+#. placeholder {0}: loaded.testSet.version
 msgid "Version {0}"
 msgstr "Версія {0}"
 

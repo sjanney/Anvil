@@ -1062,6 +1062,9 @@ msgstr "{count, plural, one {#條評論，有新回覆} other {#條評論，有�
 msgid "{count, plural, one {# comment} other {# comments}}"
 msgstr "{count, plural, one {#條評論} other {#條評論}}"
 
+msgid "{count, plural, one {# example} other {# examples}}"
+msgstr "{count, plural, other {# 個範例}}"
+
 msgid "{count, plural, one {# file} other {# files}}"
 msgstr "{count, plural, one {#個檔案} other {#個檔案}}"
 
@@ -2307,6 +2310,9 @@ msgstr "一個資訊清單檔加幾個技能檔案。Paradev 會把它放到每�
 #. placeholder {0}: formatNumber(fits, { notation: "compact", maximumFractionDigits: 1, })
 msgid "A model of up to {0} parameters, with room to fine-tune it."
 msgstr "最多 {0} 參數的模型，並留有微調空間。"
+
+msgid "A name cannot have an @."
+msgstr "名稱不能包含 @。"
 
 msgid "A new version of Paradev is out. Reload to continue."
 msgstr "Paradev 已有新版本。請重新載入以繼續。"
@@ -5156,6 +5162,9 @@ msgstr "更新日誌"
 
 msgid "Changes"
 msgstr "更改"
+
+msgid "Changes become a new version."
+msgstr "變更會成為新版本。"
 
 msgid "Changes load when the workspace wakes up"
 msgstr "工作區喚醒後將載入更改"
@@ -8300,6 +8309,9 @@ msgstr "刪除 {id}"
 
 msgid "Delete {name}?"
 msgstr "刪除{name}？"
+
+msgid "Delete {openName}"
+msgstr "刪除 {openName}"
 
 msgid "Delete {title}?"
 msgstr "刪除 {title}？"
@@ -14629,6 +14641,9 @@ msgstr "域名無法解析"
 msgid "Name of its Dev (optional)"
 msgstr "它的 Dev 的名稱（選填）"
 
+msgid "Name of the test set"
+msgstr "測試集名稱"
+
 msgid "Name updated!"
 msgstr "姓名已更新！"
 
@@ -20651,6 +20666,9 @@ msgstr "儲存並繼續"
 msgid "Save and send"
 msgstr "儲存並傳送"
 
+msgid "Save as a test set"
+msgstr "儲存為測試集"
+
 msgid "Save as environment"
 msgstr "儲存為環境"
 
@@ -20725,6 +20743,9 @@ msgstr "從工作區儲存"
 msgctxt "Paradev tool"
 msgid "Saved page storage"
 msgstr "已儲存至頁面儲存空間"
+
+msgid "Saved test sets"
+msgstr "已儲存的測試集"
 
 msgid "Saved to Downloads"
 msgstr "已儲存到「下載」資料夾"
@@ -20870,6 +20891,9 @@ msgstr "一次搜尋所有檔案內容和所有工作區。"
 
 msgid "Search all chats…"
 msgstr "搜尋所有聊天…"
+
+msgid "Search all versions"
+msgstr "搜尋所有版本"
 
 msgid "Search and open files in the current workspace"
 msgstr "在目前工作區中搜尋並開啟檔案"
@@ -23763,6 +23787,9 @@ msgstr "測試"
 msgid "Test a model"
 msgstr "測試模型"
 
+msgid "Test set"
+msgstr "測試集"
+
 msgid "test the signup flow on my dev server"
 msgstr "在我的開發伺服器上測試註冊流程"
 
@@ -24707,6 +24734,9 @@ msgstr "此對話對模型來說太長了"
 
 msgid "This data is not on Hugging Face, so Anvil cannot show its rows here. Open a run to see the project that has it."
 msgstr "這些資料不在 Hugging Face 上，因此 Anvil 無法在這裡顯示它的資料列。開啟一次執行即可查看資料所在的專案。"
+
+msgid "This deletes all versions of the test set. Evals that used it keep their results. You cannot undo this."
+msgstr "這會刪除該測試集的所有版本。使用過它的評估會保留結果。此操作無法復原。"
 
 msgid "This deletes the Dev and your chat with it, and takes it out of every group. It cannot be undone."
 msgstr "這會刪除該 Dev 以及你與它的聊天，並將它移出所有群組。此操作無法復原。"
@@ -26455,6 +26485,7 @@ msgid "Version"
 msgstr "版本"
 
 #. placeholder {0}: entry.version
+#. placeholder {0}: loaded.testSet.version
 msgid "Version {0}"
 msgstr "版本{0}"
 

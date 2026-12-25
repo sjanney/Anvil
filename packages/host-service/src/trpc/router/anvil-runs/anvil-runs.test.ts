@@ -5,6 +5,7 @@ import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join, resolve } from "node:path";
 import { PassThrough } from "node:stream";
+import { inflateSync } from "node:zlib";
 import { runSpecSchema } from "@anvil/core";
 import { runMigrations } from "@superset/shared/sqlite-migrations";
 import {
@@ -235,4 +236,33 @@ test("an answer reaches the app while the model writes it", async () => {
 	).catch((error) => error);
 	expect(failure).toBeInstanceOf(TRPCClientError);
 	expect(failure.message).toBe("No memory left");
+});
+
+test("an eval uses the test set that it names", async () => {
+	spyOn(runs, "modelSource").mockResolvedValue({ model: "a" });
+	const examples = [{ prompt: "2 + 2", expected: "4" }];
+	await caller.testSets.save({ name: "math", scoring: "number", examples });
+	const launch = spyOn(runs, "launch").mockResolvedValue(undefined);
+	const evaluation = {
+		id: crypto.randomUUID(),
+		projectId: "project",
+		name: "Eval",
+		model: "org/a",
+	};
+	await caller.evaluate({ ...evaluation, testSet: "math" });
+	expect(launch.mock.calls[0]?.[3]).toMatchObject({
+		configuration: { recipe: "evaluation", testSet: "math@1" },
+	});
+	const payload = launch.mock.calls[0]?.[2].args?.at(-1) ?? "";
+	expect(
+		JSON.parse(inflateSync(Buffer.from(payload, "base64")).toString()),
+	).toMatchObject({ scoring: "number", examples });
+
+	await expect(
+		caller.evaluate({ ...evaluation, testSet: "math", examples }),
+	).rejects.toThrow("not both");
+	await expect(caller.evaluate(evaluation)).rejects.toThrow("not both");
+	await expect(
+		caller.evaluate({ ...evaluation, testSet: "math@2" }),
+	).rejects.toThrow("no test set");
 });

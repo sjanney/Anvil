@@ -122,6 +122,7 @@ import type { RemoteRunProcess, RunProcess } from "./run-process";
 import { listSavedFiles, previewSavedFiles } from "./saved-files";
 import { shareableText } from "./share-safe";
 import { folderBytes } from "./storage";
+import { AnvilTestSets } from "./test-sets";
 import { readTinyTextCheckpoint } from "./tiny-text-checkpoint";
 import { TrainingError } from "./training-error";
 import { TrainingSetup } from "./training-setup";
@@ -234,6 +235,7 @@ export class AnvilRuns {
 	readonly playground = new LocalPlayground();
 	readonly trainingSetup: TrainingSetup;
 	readonly experiments: AnvilExperiments;
+	readonly testSets: AnvilTestSets;
 	readonly places: AnvilPlaces;
 	private readonly gpus = new GpuMonitor(() => this.hasLocalActive());
 	private readonly recording = new Map<string, Promise<void>>();
@@ -265,6 +267,7 @@ export class AnvilRuns {
 		this.experiments = new AnvilExperiments(db, outputRoot, (id, by) =>
 			this.cancel(id, by),
 		);
+		this.testSets = new AnvilTestSets(db);
 		this.places = new AnvilPlaces(db, dependencies.places);
 		this.trainingSetup = new TrainingSetup(
 			join(dirname(outputRoot), "training-python"),

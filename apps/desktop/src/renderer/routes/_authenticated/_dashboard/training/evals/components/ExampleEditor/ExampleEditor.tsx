@@ -3,7 +3,7 @@ import { Button } from "@superset/ui/button";
 import { Label } from "@superset/ui/label";
 import { toast } from "@superset/ui/sonner";
 import { Textarea } from "@superset/ui/textarea";
-import { type ClipboardEvent, useRef, useState } from "react";
+import { type ClipboardEvent, type ReactNode, useRef, useState } from "react";
 import { LuFileUp, LuPlus, LuTrash2 } from "react-icons/lu";
 import {
 	type EvalExample,
@@ -13,13 +13,15 @@ import {
 import { UnusedRows } from "./components/UnusedRows";
 
 const PREVIEW_ROWS = 3;
-const MAX_ROWS = 16;
+export const MAX_ROWS = 16;
 const MAX_FILE_BYTES = 20 * 1024 * 1024;
 
 export interface LoadedExamples {
 	fileName: string | null;
 	examples: EvalExample[];
 	unused?: ParsedExamples["unused"];
+	/** The saved test set that these are, with the version. */
+	testSet?: { name: string; version: number; maxTokens: number | null };
 }
 
 /** Examples come from a file or a paste, or from rows that the form reads by name. */
@@ -28,6 +30,8 @@ export function ExampleEditor({
 	onRowsChange,
 	loaded,
 	onLoad,
+	onEdit,
+	actions,
 	values = {},
 }: {
 	/** What the rows held before, by field name. */
@@ -36,6 +40,10 @@ export function ExampleEditor({
 	onRowsChange: (rows: string[]) => void;
 	loaded: LoadedExamples | null;
 	onLoad: (loaded: LoadedExamples | null) => void;
+	/** Turns the loaded examples into rows. */
+	onEdit: () => void;
+	/** Buttons beside "Open a file". */
+	actions?: ReactNode;
 }) {
 	const { t } = useLingui();
 	const file = useRef<HTMLInputElement>(null);
@@ -78,16 +86,19 @@ export function ExampleEditor({
 						event.target.value = "";
 					}}
 				/>
-				<Button
-					type="button"
-					variant="outline"
-					size="sm"
-					disabled={isReading}
-					onClick={() => file.current?.click()}
-				>
-					<LuFileUp aria-hidden className="size-3.5" />
-					<Trans>Open a file</Trans>
-				</Button>
+				<div className="flex flex-wrap gap-2">
+					{actions}
+					<Button
+						type="button"
+						variant="outline"
+						size="sm"
+						disabled={isReading}
+						onClick={() => file.current?.click()}
+					>
+						<LuFileUp aria-hidden className="size-3.5" />
+						<Trans>Open a file</Trans>
+					</Button>
+				</div>
 			</div>
 			{loaded ? (
 				<div className="overflow-hidden rounded-lg border border-border">
@@ -104,15 +115,34 @@ export function ExampleEditor({
 									· {loaded.fileName}
 								</span>
 							)}
+							{loaded.testSet && (
+								<span className="text-muted-foreground">
+									{" "}
+									· {loaded.testSet.name} ·{" "}
+									<Trans>Version {loaded.testSet.version}</Trans>
+								</span>
+							)}
 						</span>
-						<Button
-							type="button"
-							variant="ghost"
-							size="sm"
-							onClick={() => onLoad(null)}
-						>
-							<Trans>Remove</Trans>
-						</Button>
+						<span className="flex shrink-0">
+							{loaded.examples.length <= MAX_ROWS && (
+								<Button
+									type="button"
+									variant="ghost"
+									size="sm"
+									onClick={onEdit}
+								>
+									<Trans>Edit</Trans>
+								</Button>
+							)}
+							<Button
+								type="button"
+								variant="ghost"
+								size="sm"
+								onClick={() => onLoad(null)}
+							>
+								<Trans>Remove</Trans>
+							</Button>
+						</span>
 					</div>
 					{loaded.unused && <UnusedRows {...loaded.unused} />}
 					<ul className="divide-y divide-border border-border border-t text-xs">

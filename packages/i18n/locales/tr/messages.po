@@ -1062,6 +1062,9 @@ msgstr "{count, plural, one {# yorum, yeni yanıtlar} other {# yorum, yeni yanı
 msgid "{count, plural, one {# comment} other {# comments}}"
 msgstr "{count, plural, one {# yorum} other {# yorum}}"
 
+msgid "{count, plural, one {# example} other {# examples}}"
+msgstr "{count, plural, one {# örnek} other {# örnek}}"
+
 msgid "{count, plural, one {# file} other {# files}}"
 msgstr "{count, plural, one {# dosya} other {# dosya}}"
 
@@ -2307,6 +2310,9 @@ msgstr "Bir manifest ve birkaç beceri dosyası. Paradev onu her ajanın baktı�
 #. placeholder {0}: formatNumber(fits, { notation: "compact", maximumFractionDigits: 1, })
 msgid "A model of up to {0} parameters, with room to fine-tune it."
 msgstr "İnce ayar için yer kalacak şekilde en çok {0} parametreli bir model."
+
+msgid "A name cannot have an @."
+msgstr "Bir adda @ olamaz."
 
 msgid "A new version of Paradev is out. Reload to continue."
 msgstr "Paradev'in yeni bir sürümü çıktı. Devam etmek için yeniden yükleyin."
@@ -5156,6 +5162,9 @@ msgstr "Değişiklik günlüğü"
 
 msgid "Changes"
 msgstr "Değişiklikler"
+
+msgid "Changes become a new version."
+msgstr "Değişiklikler yeni bir sürüm olur."
 
 msgid "Changes load when the workspace wakes up"
 msgstr "Değişiklikler, çalışma alanı uyandığında yüklenir"
@@ -8300,6 +8309,9 @@ msgstr "{id} öğesini sil"
 
 msgid "Delete {name}?"
 msgstr "{name} silinsin mi?"
+
+msgid "Delete {openName}"
+msgstr "{openName} öğesini sil"
 
 msgid "Delete {title}?"
 msgstr "{title} silinsin mi?"
@@ -14629,6 +14641,9 @@ msgstr "Ad çözümlenemedi"
 msgid "Name of its Dev (optional)"
 msgstr "Dev'inin adı (isteğe bağlı)"
 
+msgid "Name of the test set"
+msgstr "Test kümesinin adı"
+
 msgid "Name updated!"
 msgstr "Ad güncellendi!"
 
@@ -20651,6 +20666,9 @@ msgstr "Kaydet ve devam et"
 msgid "Save and send"
 msgstr "Kaydet ve gönder"
 
+msgid "Save as a test set"
+msgstr "Test kümesi olarak kaydet"
+
 msgid "Save as environment"
 msgstr "Ortam olarak kaydet"
 
@@ -20725,6 +20743,9 @@ msgstr "Bir çalışma alanından kaydedildi"
 msgctxt "Paradev tool"
 msgid "Saved page storage"
 msgstr "Sayfa depolamasına kaydedildi"
+
+msgid "Saved test sets"
+msgstr "Kayıtlı test kümeleri"
 
 msgid "Saved to Downloads"
 msgstr "İndirilenler klasörüne kaydedildi"
@@ -20870,6 +20891,9 @@ msgstr "Dosya içeriklerinde ve tüm çalışma alanlarınızda aynı anda arama
 
 msgid "Search all chats…"
 msgstr "Tüm sohbetlerde ara…"
+
+msgid "Search all versions"
+msgstr "Tüm sürümlerde ara"
 
 msgid "Search and open files in the current workspace"
 msgstr "Geçerli çalışma alanında dosya ara ve aç"
@@ -23763,6 +23787,9 @@ msgstr "Test"
 msgid "Test a model"
 msgstr "Bir modeli test edin"
 
+msgid "Test set"
+msgstr "Test kümesi"
+
 msgid "test the signup flow on my dev server"
 msgstr "geliştirme sunucumda kayıt akışını test et"
 
@@ -24707,6 +24734,9 @@ msgstr "Bu konuşma model için fazla uzun"
 
 msgid "This data is not on Hugging Face, so Anvil cannot show its rows here. Open a run to see the project that has it."
 msgstr "Bu veriler Hugging Face’te değil, bu yüzden Anvil satırlarını burada gösteremez. Verilerin bulunduğu projeyi görmek için bir çalıştırma aç."
+
+msgid "This deletes all versions of the test set. Evals that used it keep their results. You cannot undo this."
+msgstr "Test kümesinin tüm sürümleri silinir. Onu kullanan değerlendirmeler sonuçlarını korur. Bunu geri alamazsınız."
 
 msgid "This deletes the Dev and your chat with it, and takes it out of every group. It cannot be undone."
 msgstr "Bu işlem Dev'i ve onunla olan sohbetinizi siler ve onu tüm gruplardan çıkarır. Geri alınamaz."
@@ -26455,6 +26485,7 @@ msgid "Version"
 msgstr "Sürüm"
 
 #. placeholder {0}: entry.version
+#. placeholder {0}: loaded.testSet.version
 msgid "Version {0}"
 msgstr "Sürüm {0}"
 

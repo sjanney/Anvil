@@ -125,6 +125,9 @@ const CLI_ONLY = new Set([
 	"run resume",
 	"run setup",
 	"run starter",
+	"run test-set list",
+	"run test-set remove",
+	"run test-set save",
 	"run alert",
 	"run wait",
 	// ANVIL: teams run on this machine only; "run mcp" serves their tools.

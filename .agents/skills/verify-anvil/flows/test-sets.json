@@ -1,0 +1,26 @@
+[
+	{ "click": "button=Test" },
+	{ "waitFor": "heading=Playground", "timeout": 60000 },
+	{ "click": "link=Evals" },
+	{ "waitFor": "heading=Evals" },
+	{ "click": "combobox=Model" },
+	{ "click": "option~=Seed run A" },
+	{ "waitGone": "option~=Seed run A" },
+	{ "click": "textbox=Prompt" },
+	{ "type": "the model" },
+	{ "click": "textbox=Expected answer" },
+	{ "type": "ending" },
+	{ "click": "button=Save as a test set" },
+	{ "click": "textbox=Name of the test set" },
+	{ "type": "words" },
+	{ "click": "button=Save" },
+	{ "waitGone": "textbox=Name of the test set" },
+	{ "waitFor": "button=Saved test sets" },
+	{ "screenshot": "saved" },
+	{ "click": "button=Run eval" },
+	{
+		"expect": "document.body.innerText.includes('words@1')",
+		"timeout": 30000
+	},
+	{ "screenshot": "run" }
+]

@@ -17,9 +17,12 @@ export default command({
 	options: {
 		dataDir: runOptions.dataDir,
 		...runLinkOptions,
-		examples: string()
-			.required()
-			.desc("JSONL file with prompt and expected on each line"),
+		examples: string().desc(
+			"JSONL file with prompt and expected on each line. Give this or --test-set",
+		),
+		testSet: string().desc(
+			"Saved test set, such as 'math', or 'math@2' for an older version",
+		),
 		name: string().required().desc("Name for the run"),
 		model: string().desc("Hugging Face model ID that is on this machine"),
 		checkpointRun: string().desc("Run ID that saved a checkpoint"),
@@ -28,7 +31,7 @@ export default command({
 		scoring: string()
 			.enum("exact", "contains", "number", "pattern")
 			.desc(
-				"An answer is correct when it is exactly the expected answer (default), contains it, ends with the same number, or matches it as a Python regular expression",
+				"An answer is correct when it is exactly the expected answer (default without a test set), contains it, ends with the same number, or matches it as a Python regular expression",
 			),
 		maxTokens: number()
 			.int()
@@ -50,8 +53,11 @@ export default command({
 			checkpointRunId: options.checkpointRun,
 			checkpoint: options.checkpoint,
 			maxTokens: options.maxTokens,
-			scoring: options.scoring ?? (options.contains ? "contains" : "exact"),
-			examples: parseExamples(await readFile(options.examples, "utf8")),
+			scoring: options.scoring ?? (options.contains ? "contains" : undefined),
+			testSet: options.testSet,
+			examples: options.examples
+				? parseExamples(await readFile(options.examples, "utf8"))
+				: undefined,
 			...runLinks(options),
 		});
 		return { data, message: startedMessage(data) };

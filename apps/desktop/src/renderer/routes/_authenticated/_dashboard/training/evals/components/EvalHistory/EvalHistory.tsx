@@ -30,7 +30,9 @@ export function EvalHistory({ runs }: { runs: EvalRun[] }) {
 											{run.spec.name}
 										</span>
 										<span className="block truncate text-muted-foreground text-xs">
-											{run.configuration?.model}
+											{[run.configuration?.model, run.configuration?.testSet]
+												.filter(Boolean)
+												.join(" · ")}
 										</span>
 									</span>
 									{run.status === "succeeded" && score !== undefined ? (

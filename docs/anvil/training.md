@@ -101,6 +101,12 @@ A checkpoint has **Try it** and **Evaluate** on the page of its run.
   model in the same step. The page of the eval shows each answer. Compare two
   evals to see which examples only one of the models got right. Agents do this
   with `answers_compare`.
+- **Test sets** keep examples, the scoring and the longest answer under a name.
+  Choose **Save as a test set** in Evals. The same name again makes a new version,
+  and an old version never changes, so its scores stay comparable. The run shows
+  which version it used, such as `math@2`. Agents and the CLI use the same sets.
+  A saved test set does not stop a run from training on its rows:
+  [`anvil protect`](protected-sets.md) does that for files.
 
 In an eval, an answer can have 64 tokens, or more if the expected answer is long.
 When you score by number or by regular expression, it can have 512.
@@ -161,7 +167,7 @@ only the host on the same machine.
 | --- | --- |
 | `run_launch`, `run_fine_tune`, `run_propose`, `run_again`, `run_resume`, `run_cancel` | Start, repeat and stop runs |
 | `run_list`, `run_get`, `run_logs`, `checkpoints_list`, `run_note`, `run_branch` | Read runs, save notes, make a branch |
-| `run_evaluate`, `run_answers`, `model_ask`, `runs_compare`, `run_code_diff` | Judge models and runs |
+| `run_evaluate`, `test_sets_list`, `test_set_save`, `run_answers`, `model_ask`, `runs_compare`, `run_code_diff` | Judge models and runs |
 | `dataset_check` | Find problems in a dataset |
 | `models_search`, `datasets_search`, `dataset_preview`, `projects_list`, `places_list`, `compute_status` | Find models, data and machines |
 | `training_setup` | Install the packages for fine-tuning |
@@ -462,6 +468,7 @@ to be running.
 | `anvil run wait <id>` | Wait until a run ends |
 | `anvil run alert <id> --metric loss --above 5` | Ask for one message during a run. Also `--step`, `--quiet-minutes` and `--time-percent` |
 | `anvil run evaluate`, `anvil run ask <prompt>` | Score or try a model or a checkpoint |
+| `anvil run test-set save <name>`, `list`, `remove <name>` | Keep examples for evaluations |
 | `anvil run again <id>`, `resume <id>`, `compare <id> <id>` | Repeat, continue and compare runs |
 | `anvil run setup` | Install the packages for fine-tuning |
 | `anvil run check-data <file or id>` | Find problems in a dataset |

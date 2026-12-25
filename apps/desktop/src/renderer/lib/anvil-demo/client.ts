@@ -30,6 +30,7 @@ import { DEMO_BASETEN_GPUS, DEMO_GPUS, respondToPlaces } from "./places";
 import { writeDemoAnswer } from "./playground";
 import { type DemoData, useAnvilDemoStore } from "./store";
 import { respondToTeams } from "./teams";
+import { respondToTestSets } from "./test-sets";
 
 /** Only what the list of a real host has, so the demo cannot hide a missing field. */
 function demoRunRow({
@@ -496,6 +497,8 @@ function respond(path: string, input: Record<string, unknown>) {
 				configuration: {
 					recipe: isEval ? "evaluation" : "project-script",
 					model: typeof input.model === "string" ? input.model : undefined,
+					testSet:
+						typeof input.testSet === "string" ? input.testSet : undefined,
 				},
 				place: runPlaceSchema.optional().parse(input.place) ?? null,
 				startedBy: "user",
@@ -515,6 +518,8 @@ function respond(path: string, input: Record<string, unknown>) {
 		case "anvilTeams.stopTask":
 			return respondToTeams(path, input, demo, update);
 		default:
+			if (path.startsWith("anvilRuns.testSets."))
+				return respondToTestSets(path, input, demo, update);
 			if (path.startsWith("anvilPlaces."))
 				return respondToPlaces(path, input, demo, update);
 			throw new Error(`Unsupported demo operation: ${path}`);
