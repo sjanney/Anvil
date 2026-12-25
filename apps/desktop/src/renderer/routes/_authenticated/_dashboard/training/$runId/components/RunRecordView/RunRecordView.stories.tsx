@@ -1,5 +1,6 @@
 import type { Meta, StoryObj } from "@storybook/react-vite";
 import { StoryRouter } from "renderer/lib/storybook/StoryRouter";
+import { useTrainingExplanationsStore } from "renderer/stores/training-explanations";
 import { expect, fn, userEvent, waitFor, within } from "storybook/test";
 import {
 	COMPLETED_RECORD,
@@ -204,6 +205,22 @@ export const ExplainsAWord: Story = {
 				within(document.body).getByText(/memorizes its training rows/),
 			).toBeVisible(),
 		);
+	},
+};
+
+export const WithoutExplanations: Story = {
+	args: { ...Overfitting.args },
+	beforeEach: () => {
+		useTrainingExplanationsStore.setState({ shown: false });
+		return () => useTrainingExplanationsStore.setState({ shown: true });
+	},
+	play: async ({ canvas }) => {
+		await expect(
+			await canvas.findByText(/That is a sign of overfitting/),
+		).toBeVisible();
+		await expect(
+			canvas.queryByRole("button", { name: /^What does/ }),
+		).not.toBeInTheDocument();
 	},
 };
 
