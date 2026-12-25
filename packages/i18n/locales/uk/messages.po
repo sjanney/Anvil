@@ -15972,6 +15972,10 @@ msgstr "не в мережі, був {0}"
 msgid "OK"
 msgstr "OK"
 
+#. placeholder {0}: formatBytes(oldCheckpointBytes)
+msgid "Old checkpoints use {0}. You can keep only the best and the last one of each run."
+msgstr "Старі контрольні точки займають {0}. Можна залишити лише найкращу й останню для кожного запуску."
+
 msgid "On"
 msgstr "Увімкнено"
 
@@ -19229,6 +19233,12 @@ msgstr "Прибрати згадку"
 
 msgid "Remove mention {path}"
 msgstr "Прибрати згадку {path}"
+
+msgid "Remove old checkpoints"
+msgstr "Видалити старі контрольні точки"
+
+msgid "Remove old checkpoints?"
+msgstr "Видалити старі контрольні точки?"
 
 msgid "Remove pasted text"
 msgstr "Прибрати вставлений текст"
@@ -24472,6 +24482,10 @@ msgstr "цей файл"
 
 msgid "This file is empty or was deleted."
 msgstr "Цей файл порожній або його видалено."
+
+#. placeholder {0}: formatBytes(data?.bytes ?? 0)
+msgid "This frees about {0}. Each run keeps its best and its last checkpoint, the ones that you chose to keep, and all that have no score. You cannot undo this."
+msgstr "Це звільнить близько {0}. У кожного запуску залишаться найкраща й остання контрольні точки, ті, які ви вирішили зберегти, і всі без оцінки. Цю дію не можна скасувати."
 
 #. placeholder {0}: formatBytes(bytes)
 msgid "This frees about {0}. Runs lose their metrics, logs and checkpoints. Other tools that use a deleted model must download it again. You cannot undo this."

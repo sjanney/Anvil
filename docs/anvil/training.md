@@ -208,6 +208,10 @@ keep** under **Compute**, **Limits**. When a run ends, Anvil then keeps the best
 checkpoint and that many of the last ones. It also keeps every checkpoint that
 you chose to **Always keep**, that another run needs, or that has no score.
 
+**Remove old checkpoints** in **Compute → Storage** does this for all ended runs at
+once: each keeps its best and its last checkpoint. Checkpoints that you kept, that
+another run needs, or that have no score also stay.
+
 Without `gpuCount` or `gpuIds`, CUDA devices are hidden and the script runs on
 the CPU. A script can always use the GPU of a Mac.
 

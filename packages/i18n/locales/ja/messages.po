@@ -15978,6 +15978,10 @@ msgstr "オフライン、最終確認 {0}"
 msgid "OK"
 msgstr "OK"
 
+#. placeholder {0}: formatBytes(oldCheckpointBytes)
+msgid "Old checkpoints use {0}. You can keep only the best and the last one of each run."
+msgstr "古いチェックポイントが {0} を使用しています。各実行の最良と最後のものだけを残せます。"
+
 msgid "On"
 msgstr "オン"
 
@@ -19235,6 +19239,12 @@ msgstr "メンションを削除"
 
 msgid "Remove mention {path}"
 msgstr "メンション{path}を削除"
+
+msgid "Remove old checkpoints"
+msgstr "古いチェックポイントを削除"
+
+msgid "Remove old checkpoints?"
+msgstr "古いチェックポイントを削除しますか？"
 
 msgid "Remove pasted text"
 msgstr "貼り付けたテキストを削除"
@@ -24478,6 +24488,10 @@ msgstr "このファイル"
 
 msgid "This file is empty or was deleted."
 msgstr "このファイルは空か、削除されています。"
+
+#. placeholder {0}: formatBytes(data?.bytes ?? 0)
+msgid "This frees about {0}. Each run keeps its best and its last checkpoint, the ones that you chose to keep, and all that have no score. You cannot undo this."
+msgstr "約{0}が空きます。各実行の最良と最後のチェックポイント、保持すると選んだもの、スコアのないものはすべて残ります。この操作は元に戻せません。"
 
 #. placeholder {0}: formatBytes(bytes)
 msgid "This frees about {0}. Runs lose their metrics, logs and checkpoints. Other tools that use a deleted model must download it again. You cannot undo this."

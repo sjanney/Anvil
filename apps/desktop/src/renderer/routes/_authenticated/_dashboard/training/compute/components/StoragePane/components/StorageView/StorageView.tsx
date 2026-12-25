@@ -28,6 +28,9 @@ export interface StorageViewProps {
 	onDeleteRun: (id: string, name: string) => void;
 	onDeleteModel: (id: string) => void;
 	onDeleteItems: (items: StoredItem[], bytes: number) => void;
+	/** The space of the checkpoints that are neither the best nor the last of a run. */
+	oldCheckpointBytes: number;
+	onRemoveOldCheckpoints: () => void;
 }
 
 /** What uses the disk, the largest first, each with a way to delete it. */
@@ -41,6 +44,8 @@ export function StorageView({
 	onDeleteRun,
 	onDeleteModel,
 	onDeleteItems,
+	oldCheckpointBytes,
+	onRemoveOldCheckpoints,
 }: StorageViewProps) {
 	const { t } = useLingui();
 	const { formatNumber } = useFormat();
@@ -148,6 +153,24 @@ export function StorageView({
 				</>
 			)}
 			{status}
+			{oldCheckpointBytes > 0 && (
+				<div className="flex items-center gap-2 text-[13px]">
+					<p className="min-w-0 flex-1 text-muted-foreground">
+						<Trans>
+							Old checkpoints use {formatBytes(oldCheckpointBytes)}. You can
+							keep only the best and the last one of each run.
+						</Trans>
+					</p>
+					<Button
+						size="xs"
+						variant="outline"
+						disabled={isDeleting}
+						onClick={onRemoveOldCheckpoints}
+					>
+						<Trans>Remove old checkpoints</Trans>
+					</Button>
+				</div>
+			)}
 			{selected.length > 0 && (
 				<div className="flex items-center gap-2 text-[13px]">
 					<output className="min-w-0 flex-1 tabular-nums">

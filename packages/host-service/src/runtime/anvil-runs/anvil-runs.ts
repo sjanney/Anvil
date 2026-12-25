@@ -1162,6 +1162,36 @@ export class AnvilRuns {
 		return this.modelDownloads.remove(model);
 	}
 
+	/** Keeps the best and the last checkpoint of each ended run. With `onlyList`, counts the others. */
+	async removeOldCheckpoints({ onlyList }: { onlyList: boolean }) {
+		const runs = this.db
+			.select({ id: anvilTrainingRuns.id })
+			.from(anvilTrainingRuns)
+			// The script of an interrupted run can still be writing.
+			.where(
+				inArray(anvilTrainingRuns.status, ["succeeded", "failed", "canceled"]),
+			)
+			.all();
+		const total = { runs: 0, checkpoints: 0, bytes: 0 };
+		for (const { id } of runs) {
+			const { removed, bytes } = await pruneCheckpoints(
+				join(this.outputRoot, id),
+				{
+					keepLast: 1,
+					marks: () => this.marks(id),
+					isNeeded: (name) => Boolean(this.dependent(id, name)),
+					onlyList,
+				},
+			);
+			if (removed.length === 0) continue;
+			total.runs += 1;
+			total.checkpoints += removed.length;
+			total.bytes += bytes;
+		}
+		if (!onlyList) this.advance();
+		return total;
+	}
+
 	/** The disk space of each run, largest first. */
 	async storage() {
 		const runs = this.db
