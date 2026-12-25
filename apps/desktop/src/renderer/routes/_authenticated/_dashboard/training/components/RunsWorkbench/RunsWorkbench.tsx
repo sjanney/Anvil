@@ -20,6 +20,7 @@ import {
 import { filterRuns, type RunFilter } from "../../utils/filterRuns";
 import { groupRuns } from "../../utils/groupRuns";
 import { paneWidths } from "../../utils/paneWidths";
+import { type RunSort, sortableMetrics, sortRuns } from "../../utils/sortRuns";
 import { RetryNote } from "../RetryNote";
 import { RunAgentPane } from "../RunAgentPane";
 import { RunList } from "../RunList";
@@ -46,6 +47,7 @@ export function RunsWorkbench({ children }: { children: ReactNode }) {
 		status: "all",
 		projectId: null,
 	});
+	const [sort, setSort] = useState<RunSort>({ by: "date" });
 	if (requested !== ":" && requested !== appliedRequest) {
 		setAppliedRequest(requested);
 		setFilter({
@@ -72,14 +74,20 @@ export function RunsWorkbench({ children }: { children: ReactNode }) {
 		filter.text.trim() !== "" ||
 		filter.status !== "all" ||
 		filter.projectId !== null;
-	const groups = groupRuns(
-		filterRuns(runs, filter, projectNames),
+	const matching = filterRuns(runs, filter, projectNames);
+	const grouped = groupRuns(
+		matching,
 		(experiments.data ?? []).filter(
 			({ projectId }) =>
 				filter.projectId === null || filter.projectId === projectId,
 		),
 		now,
 	).filter(({ runs: members }) => !isFiltered || members.length > 0);
+	// A sorted list is one list: a group in between would hide who is best.
+	const groups =
+		sort.by === "date" || matching.length === 0
+			? grouped
+			: [{ kind: "sorted" as const, runs: sortRuns(matching, sort, now) }];
 
 	const query = filter.text.trim().toLowerCase();
 	const waiting = proposals.filter(
@@ -175,7 +183,10 @@ export function RunsWorkbench({ children }: { children: ReactNode }) {
 						<RunListHeader
 							filter={filter}
 							projects={projects}
+							sort={sort}
+							metrics={sortableMetrics(runs)}
 							onFilter={setFilter}
+							onSort={setSort}
 							onNewRun={() => setNewRunOpen(true)}
 							onNewExperiment={() =>
 								void navigate({
@@ -197,6 +208,7 @@ export function RunsWorkbench({ children }: { children: ReactNode }) {
 								})
 							}
 							groups={groups}
+							sort={sort}
 							placeNameOf={placeNameOf}
 							isLoading={isLoading}
 							now={now}
