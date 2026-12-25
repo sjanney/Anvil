@@ -6965,6 +6965,9 @@ msgstr "Tidak dapat menjangkau {deviceName}."
 msgid "Could not reach a mobile simulator."
 msgstr "Tidak dapat menjangkau simulator seluler."
 
+msgid "Could not reach Hugging Face. Check your connection, then download it again."
+msgstr "Tidak dapat menghubungi Hugging Face. Periksa koneksi Anda, lalu unduh lagi."
+
 msgid "Could not reach the desktop."
 msgstr "Tidak dapat menjangkau desktop."
 
@@ -12482,6 +12485,9 @@ msgstr "Hanya butuh beberapa menit, dan Anda bisa tetap memasang T3 Code selama 
 
 msgid "It takes a few minutes. On Conductor Cloud? Start with the <0>cloud guide</0>."
 msgstr "Hanya butuh beberapa menit. Memakai Conductor Cloud? Mulai dengan <0>panduan cloud</0>."
+
+msgid "It waits for another download."
+msgstr "Menunggu unduhan lain."
 
 #. placeholder {0}: formatNumber(first.step)
 msgid "It was {from} at step {0}."
@@ -23668,6 +23674,9 @@ msgstr "Perangkat sedang offline saat run ini dimulai. Perangkat mungkin sedang 
 msgid "The diff is still up to date. Only comments failed to load."
 msgstr "Diff-nya tetap terbaru. Hanya komentarnya yang gagal dimuat."
 
+msgid "The disk is full. Free some space, then download it again."
+msgstr "Disk penuh. Kosongkan ruang, lalu unduh lagi."
+
 msgid "The dispatcher appears"
 msgstr "Munculnya sang pengatur"
 
@@ -24073,6 +24082,11 @@ msgstr "Pengguna ingin tooltip hanya menampilkan pintasan.\n"
 "1. Temukan tempat tooltip dipanggil.\n"
 "2. Hapus label, pertahankan tombol `HotkeyLabel`.\n"
 "3. Pastikan gaya Kbd tetap terlihat di latar belakang chip."
+
+#. placeholder {0}: formatBytes(progress.savedBytes)
+#. placeholder {1}: formatBytes(progress.totalBytes)
+msgid "The weights are downloading to this machine: {0} of {1}."
+msgstr "Bobot sedang diunduh ke mesin ini: {0} dari {1}."
 
 msgid "The weights are downloading to this machine."
 msgstr "Bobot sedang diunduh ke mesin ini."
@@ -26178,6 +26192,10 @@ msgctxt "Paradev tool"
 msgid "Waited for terminal output"
 msgstr "Selesai menunggu output terminal"
 
+msgid "Waiting"
+msgstr "Menunggu"
+
+msgctxt "model download"
 msgid "Waiting"
 msgstr "Menunggu"
 

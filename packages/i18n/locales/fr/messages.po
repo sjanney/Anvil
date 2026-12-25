@@ -6965,6 +6965,9 @@ msgstr "Impossible de joindre {deviceName}."
 msgid "Could not reach a mobile simulator."
 msgstr "Impossible de joindre un simulateur mobile."
 
+msgid "Could not reach Hugging Face. Check your connection, then download it again."
+msgstr "Impossible de joindre Hugging Face. Vérifiez votre connexion, puis téléchargez-le à nouveau."
+
 msgid "Could not reach the desktop."
 msgstr "Impossible de joindre le bureau."
 
@@ -12482,6 +12485,9 @@ msgstr "Cela prend quelques minutes, et vous pouvez garder T3 Code installé pen
 
 msgid "It takes a few minutes. On Conductor Cloud? Start with the <0>cloud guide</0>."
 msgstr "Cela prend quelques minutes. Sur Conductor Cloud ? Commencez par le <0>guide cloud</0>."
+
+msgid "It waits for another download."
+msgstr "Il attend la fin d’un autre téléchargement."
 
 #. placeholder {0}: formatNumber(first.step)
 msgid "It was {from} at step {0}."
@@ -23668,6 +23674,9 @@ msgstr "L'appareil était hors ligne au démarrage de cette exécution. Il étai
 msgid "The diff is still up to date. Only comments failed to load."
 msgstr "Le diff est toujours à jour. Seuls les commentaires n'ont pas pu être chargés."
 
+msgid "The disk is full. Free some space, then download it again."
+msgstr "Le disque est plein. Libérez de l’espace, puis téléchargez-le à nouveau."
+
 msgid "The dispatcher appears"
 msgstr "Le répartiteur apparaît"
 
@@ -24073,6 +24082,11 @@ msgstr "L’utilisateur veut que l’info-bulle n’affiche que le raccourci.\n"
 "1. Trouver les appels de l’info-bulle.\n"
 "2. Retirer le libellé, garder les touches `HotkeyLabel`.\n"
 "3. Vérifier que le style Kbd reste visible sur le fond de la puce."
+
+#. placeholder {0}: formatBytes(progress.savedBytes)
+#. placeholder {1}: formatBytes(progress.totalBytes)
+msgid "The weights are downloading to this machine: {0} of {1}."
+msgstr "Les poids sont en cours de téléchargement sur cette machine : {0} sur {1}."
 
 msgid "The weights are downloading to this machine."
 msgstr "Les poids se téléchargent sur cette machine."
@@ -26178,6 +26192,10 @@ msgctxt "Paradev tool"
 msgid "Waited for terminal output"
 msgstr "Attente de la sortie du terminal terminée"
 
+msgid "Waiting"
+msgstr "En attente"
+
+msgctxt "model download"
 msgid "Waiting"
 msgstr "En attente"
 

@@ -34,7 +34,10 @@ export function useMachineList({
 		name.toLowerCase().includes(text.trim().toLowerCase());
 
 	const models = downloads.filter(
-		({ status }) => status === "downloaded" || status === "downloading",
+		({ status }) =>
+			status === "downloaded" ||
+			status === "downloading" ||
+			status === "queued",
 	);
 	const saved = checkpoints.data ?? [];
 	const used = formatBytes(

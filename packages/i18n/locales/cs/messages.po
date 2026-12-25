@@ -6965,6 +6965,9 @@ msgstr "Nelze se připojit k {deviceName}."
 msgid "Could not reach a mobile simulator."
 msgstr "Nepodařilo se připojit k mobilnímu simulátoru."
 
+msgid "Could not reach Hugging Face. Check your connection, then download it again."
+msgstr "Hugging Face je nedostupný. Zkontrolujte připojení a stáhněte model znovu."
+
 msgid "Could not reach the desktop."
 msgstr "K ploše se nepodařilo připojit."
 
@@ -12482,6 +12485,9 @@ msgstr "Zabere to pár minut a T3 Code si můžete nechat nainstalovaný, dokud 
 
 msgid "It takes a few minutes. On Conductor Cloud? Start with the <0>cloud guide</0>."
 msgstr "Zabere to pár minut. Používáte Conductor Cloud? Začněte <0>průvodcem pro cloud</0>."
+
+msgid "It waits for another download."
+msgstr "Čeká na jiné stahování."
 
 #. placeholder {0}: formatNumber(first.step)
 msgid "It was {from} at step {0}."
@@ -23668,6 +23674,9 @@ msgstr "Zařízení bylo při spuštění tohoto běhu offline. Mohlo být v re�
 msgid "The diff is still up to date. Only comments failed to load."
 msgstr "Rozdíly jsou stále aktuální. Nenačetly se jen komentáře."
 
+msgid "The disk is full. Free some space, then download it again."
+msgstr "Disk je plný. Uvolněte místo a stáhněte model znovu."
+
 msgid "The dispatcher appears"
 msgstr "Nastupuje dispečer"
 
@@ -24073,6 +24082,11 @@ msgstr "Uživatel chce, aby nápověda zobrazovala jen zkratku.\n"
 "1. Najít místa, kde se nápověda volá.\n"
 "2. Odebrat popisek, ponechat klávesy `HotkeyLabel`.\n"
 "3. Ověřit, že styl Kbd zůstává viditelný na pozadí čipu."
+
+#. placeholder {0}: formatBytes(progress.savedBytes)
+#. placeholder {1}: formatBytes(progress.totalBytes)
+msgid "The weights are downloading to this machine: {0} of {1}."
+msgstr "Váhy se stahují do tohoto počítače: {0} z {1}."
 
 msgid "The weights are downloading to this machine."
 msgstr "Váhy se stahují do tohoto počítače."
@@ -26180,6 +26194,10 @@ msgstr "Čekání na výstup terminálu dokončeno"
 
 msgid "Waiting"
 msgstr "Čekající"
+
+msgctxt "model download"
+msgid "Waiting"
+msgstr "Čeká"
 
 #. placeholder {0}: formatNumber(Math.round(resources.cpuWaitingPercent))
 msgid "Waiting {0}% of the last minute"

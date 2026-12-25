@@ -9,9 +9,12 @@ import type { HubEntry } from "../../../../hooks/useHubCatalog";
 import { licenseLabel, weightBytes } from "../../../../utils/hubModel";
 
 export type HubDownloadStatus =
+	| "queued"
 	| "downloading"
 	| "downloaded"
 	| "failed"
+	| "offline"
+	| "disk-full"
 	| "unavailable"
 	| "access-required"
 	| "canceled";
@@ -118,6 +121,21 @@ export function HubRow({
 							</Trans>
 						</p>
 					)}
+					{status === "offline" && (
+						<p className="text-destructive text-xs">
+							<Trans>
+								Could not reach Hugging Face. Check your connection, then
+								download it again.
+							</Trans>
+						</p>
+					)}
+					{status === "disk-full" && (
+						<p className="text-destructive text-xs">
+							<Trans>
+								The disk is full. Free some space, then download it again.
+							</Trans>
+						</p>
+					)}
 					{status === "failed" && (
 						<p className="text-destructive text-xs">
 							<Trans>Download failed</Trans>
@@ -148,11 +166,15 @@ export function HubRow({
 						type="button"
 						variant="ghost"
 						size="sm"
-						disabled={!canDownload}
+						disabled={
+							!canDownload || status === "downloading" || status === "queued"
+						}
 						onClick={onDownload}
 					>
 						{status === "downloading" ? (
 							<Trans>Downloading</Trans>
+						) : status === "queued" ? (
+							<Trans context="model download">Waiting</Trans>
 						) : (
 							<Trans>Download</Trans>
 						)}

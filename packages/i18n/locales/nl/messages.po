@@ -6965,6 +6965,9 @@ msgstr "{deviceName} is niet bereikbaar."
 msgid "Could not reach a mobile simulator."
 msgstr "Kan geen mobiele simulator bereiken."
 
+msgid "Could not reach Hugging Face. Check your connection, then download it again."
+msgstr "Kan Hugging Face niet bereiken. Controleer je verbinding en download het model opnieuw."
+
 msgid "Could not reach the desktop."
 msgstr "Kan het bureaublad niet bereiken."
 
@@ -12482,6 +12485,9 @@ msgstr "Het duurt een paar minuten, en je kunt T3 Code geïnstalleerd laten terw
 
 msgid "It takes a few minutes. On Conductor Cloud? Start with the <0>cloud guide</0>."
 msgstr "Het duurt een paar minuten. Gebruik je Conductor Cloud? Begin met de <0>cloudgids</0>."
+
+msgid "It waits for another download."
+msgstr "Het wacht op een andere download."
 
 #. placeholder {0}: formatNumber(first.step)
 msgid "It was {from} at step {0}."
@@ -23668,6 +23674,9 @@ msgstr "Het apparaat was offline toen deze run startte. Het stond misschien in s
 msgid "The diff is still up to date. Only comments failed to load."
 msgstr "De diff is nog actueel. Alleen de opmerkingen konden niet worden geladen."
 
+msgid "The disk is full. Free some space, then download it again."
+msgstr "De schijf is vol. Maak ruimte vrij en download het model opnieuw."
+
 msgid "The dispatcher appears"
 msgstr "De dispatcher verschijnt"
 
@@ -24073,6 +24082,11 @@ msgstr "De gebruiker wil dat de tooltip alleen de sneltoets toont.\n"
 "1. Zoek waar de tooltip wordt aangeroepen.\n"
 "2. Verwijder het label, behoud de `HotkeyLabel`-toetsen.\n"
 "3. Controleer dat de Kbd-stijl zichtbaar blijft op de achtergrond van de chip."
+
+#. placeholder {0}: formatBytes(progress.savedBytes)
+#. placeholder {1}: formatBytes(progress.totalBytes)
+msgid "The weights are downloading to this machine: {0} of {1}."
+msgstr "De gewichten worden naar deze machine gedownload: {0} van {1}."
 
 msgid "The weights are downloading to this machine."
 msgstr "De gewichten worden naar deze machine gedownload."
@@ -26180,6 +26194,10 @@ msgstr "Op terminaluitvoer gewacht"
 
 msgid "Waiting"
 msgstr "Wachtend"
+
+msgctxt "model download"
+msgid "Waiting"
+msgstr "Wacht"
 
 #. placeholder {0}: formatNumber(Math.round(resources.cpuWaitingPercent))
 msgid "Waiting {0}% of the last minute"

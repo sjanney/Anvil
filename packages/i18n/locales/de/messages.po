@@ -6965,6 +6965,9 @@ msgstr "{deviceName} ist nicht erreichbar."
 msgid "Could not reach a mobile simulator."
 msgstr "Der mobile Simulator konnte nicht erreicht werden."
 
+msgid "Could not reach Hugging Face. Check your connection, then download it again."
+msgstr "Hugging Face ist nicht erreichbar. Prüfe deine Verbindung und lade das Modell dann erneut herunter."
+
 msgid "Could not reach the desktop."
 msgstr "Der Desktop konnte nicht erreicht werden."
 
@@ -12482,6 +12485,9 @@ msgstr "Es dauert ein paar Minuten, und du kannst T3 Code installiert lassen, w�
 
 msgid "It takes a few minutes. On Conductor Cloud? Start with the <0>cloud guide</0>."
 msgstr "Es dauert nur wenige Minuten. Du nutzt Conductor Cloud? Beginne mit der <0>Cloud-Anleitung</0>."
+
+msgid "It waits for another download."
+msgstr "Es wartet auf einen anderen Download."
 
 #. placeholder {0}: formatNumber(first.step)
 msgid "It was {from} at step {0}."
@@ -23668,6 +23674,9 @@ msgstr "Das Gerät war offline, als dieser Lauf gestartet wurde. Es war vielleic
 msgid "The diff is still up to date. Only comments failed to load."
 msgstr "Der Diff ist weiterhin aktuell. Nur die Kommentare konnten nicht geladen werden."
 
+msgid "The disk is full. Free some space, then download it again."
+msgstr "Der Datenträger ist voll. Gib Speicherplatz frei und lade das Modell dann erneut herunter."
+
 msgid "The dispatcher appears"
 msgstr "Der Disponent tritt auf"
 
@@ -24073,6 +24082,11 @@ msgstr "Der Benutzer möchte, dass der Tooltip nur das Tastenkürzel zeigt.\n"
 "1. Die Aufrufstellen des Tooltips finden.\n"
 "2. Die Beschriftung entfernen, die `HotkeyLabel`-Tasten behalten.\n"
 "3. Prüfen, dass der Kbd-Stil auf dem Chip-Hintergrund sichtbar bleibt."
+
+#. placeholder {0}: formatBytes(progress.savedBytes)
+#. placeholder {1}: formatBytes(progress.totalBytes)
+msgid "The weights are downloading to this machine: {0} of {1}."
+msgstr "Die Gewichte werden auf diesen Rechner heruntergeladen: {0} von {1}."
 
 msgid "The weights are downloading to this machine."
 msgstr "Die Gewichte werden auf diesen Rechner heruntergeladen."
@@ -26180,6 +26194,10 @@ msgstr "Auf Terminalausgabe gewartet"
 
 msgid "Waiting"
 msgstr "Wartend"
+
+msgctxt "model download"
+msgid "Waiting"
+msgstr "Wartet"
 
 #. placeholder {0}: formatNumber(Math.round(resources.cpuWaitingPercent))
 msgid "Waiting {0}% of the last minute"

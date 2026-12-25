@@ -6965,6 +6965,9 @@ msgstr "{deviceName} に接続できませんでした。"
 msgid "Could not reach a mobile simulator."
 msgstr "モバイルシミュレーターに接続できませんでした。"
 
+msgid "Could not reach Hugging Face. Check your connection, then download it again."
+msgstr "Hugging Face に接続できませんでした。接続を確認してから、もう一度ダウンロードしてください。"
+
 msgid "Could not reach the desktop."
 msgstr "デスクトップに接続できませんでした。"
 
@@ -12482,6 +12485,9 @@ msgstr "数分で完了します。試している間、T3 Code はインスト�
 
 msgid "It takes a few minutes. On Conductor Cloud? Start with the <0>cloud guide</0>."
 msgstr "数分で完了します。Conductor Cloud をお使いの場合は、まず<0>クラウドガイド</0>をご覧ください。"
+
+msgid "It waits for another download."
+msgstr "別のダウンロードの完了を待っています。"
 
 #. placeholder {0}: formatNumber(first.step)
 msgid "It was {from} at step {0}."
@@ -23668,6 +23674,9 @@ msgstr "この実行の開始時、デバイスはオフラインでした。ス
 msgid "The diff is still up to date. Only comments failed to load."
 msgstr "差分は最新です。コメントの読み込みだけが失敗しました。"
 
+msgid "The disk is full. Free some space, then download it again."
+msgstr "ディスクがいっぱいです。空き容量を増やしてから、もう一度ダウンロードしてください。"
+
 msgid "The dispatcher appears"
 msgstr "ディスパッチャーの登場"
 
@@ -24073,6 +24082,11 @@ msgstr "ユーザーはツールチップにショートカットだけを表示
 "1. ツールチップの呼び出し箇所を探す。\n"
 "2. ラベルを削除し、`HotkeyLabel` のキーキャップは残す。\n"
 "3. Kbd のスタイルがチップの背景上でも見えることを確認する。"
+
+#. placeholder {0}: formatBytes(progress.savedBytes)
+#. placeholder {1}: formatBytes(progress.totalBytes)
+msgid "The weights are downloading to this machine: {0} of {1}."
+msgstr "重みをこのマシンにダウンロードしています: {0} / {1}。"
 
 msgid "The weights are downloading to this machine."
 msgstr "重みをこのマシンにダウンロードしています。"
@@ -26178,6 +26192,10 @@ msgctxt "Paradev tool"
 msgid "Waited for terminal output"
 msgstr "ターミナル出力を待ちました"
 
+msgid "Waiting"
+msgstr "待機中"
+
+msgctxt "model download"
 msgid "Waiting"
 msgstr "待機中"
 

@@ -6965,6 +6965,9 @@ msgstr "Could not reach {deviceName}."
 msgid "Could not reach a mobile simulator."
 msgstr "Could not reach a mobile simulator."
 
+msgid "Could not reach Hugging Face. Check your connection, then download it again."
+msgstr "Could not reach Hugging Face. Check your connection, then download it again."
+
 msgid "Could not reach the desktop."
 msgstr "Could not reach the desktop."
 
@@ -12482,6 +12485,9 @@ msgstr "It takes a few minutes, and you can keep T3 Code installed while you try
 
 msgid "It takes a few minutes. On Conductor Cloud? Start with the <0>cloud guide</0>."
 msgstr "It takes a few minutes. On Conductor Cloud? Start with the <0>cloud guide</0>."
+
+msgid "It waits for another download."
+msgstr "It waits for another download."
 
 #. placeholder {0}: formatNumber(first.step)
 msgid "It was {from} at step {0}."
@@ -23668,6 +23674,9 @@ msgstr "The device was offline when this run started. It may have been asleep or
 msgid "The diff is still up to date. Only comments failed to load."
 msgstr "The diff is still up to date. Only comments failed to load."
 
+msgid "The disk is full. Free some space, then download it again."
+msgstr "The disk is full. Free some space, then download it again."
+
 msgid "The dispatcher appears"
 msgstr "The dispatcher appears"
 
@@ -24073,6 +24082,11 @@ msgstr "The user wants the tooltip to show only the shortcut.\n"
 "1. Find the tooltip call sites.\n"
 "2. Drop the label, keep the `HotkeyLabel` keycaps.\n"
 "3. Verify the Kbd styling stays visible on the chip background."
+
+#. placeholder {0}: formatBytes(progress.savedBytes)
+#. placeholder {1}: formatBytes(progress.totalBytes)
+msgid "The weights are downloading to this machine: {0} of {1}."
+msgstr "The weights are downloading to this machine: {0} of {1}."
 
 msgid "The weights are downloading to this machine."
 msgstr "The weights are downloading to this machine."
@@ -26178,6 +26192,10 @@ msgctxt "Paradev tool"
 msgid "Waited for terminal output"
 msgstr "Waited for terminal output"
 
+msgid "Waiting"
+msgstr "Waiting"
+
+msgctxt "model download"
 msgid "Waiting"
 msgstr "Waiting"
 

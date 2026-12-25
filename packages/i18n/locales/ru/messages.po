@@ -6965,6 +6965,9 @@ msgstr "Не удалось подключиться к {deviceName}."
 msgid "Could not reach a mobile simulator."
 msgstr "Не удалось подключиться к мобильному симулятору."
 
+msgid "Could not reach Hugging Face. Check your connection, then download it again."
+msgstr "Не удалось подключиться к Hugging Face. Проверьте соединение и скачайте модель снова."
+
 msgid "Could not reach the desktop."
 msgstr "Не удалось подключиться к рабочему столу."
 
@@ -12482,6 +12485,9 @@ msgstr "Это займёт несколько минут, и T3 Code можно
 
 msgid "It takes a few minutes. On Conductor Cloud? Start with the <0>cloud guide</0>."
 msgstr "Это займёт несколько минут. Используете Conductor Cloud? Начните с <0>руководства по облаку</0>."
+
+msgid "It waits for another download."
+msgstr "Ожидает завершения другой загрузки."
 
 #. placeholder {0}: formatNumber(first.step)
 msgid "It was {from} at step {0}."
@@ -23668,6 +23674,9 @@ msgstr "Устройство было не в сети, когда началс�
 msgid "The diff is still up to date. Only comments failed to load."
 msgstr "Diff актуален. Не загрузились только комментарии."
 
+msgid "The disk is full. Free some space, then download it again."
+msgstr "Диск заполнен. Освободите место и скачайте модель снова."
+
 msgid "The dispatcher appears"
 msgstr "Появляется диспетчер"
 
@@ -24073,6 +24082,11 @@ msgstr "Пользователь хочет, чтобы подсказка по�
 "1. Найти места вызова подсказки.\n"
 "2. Убрать подпись, оставить клавиши `HotkeyLabel`.\n"
 "3. Проверить, что стиль Kbd остаётся видимым на фоне чипа."
+
+#. placeholder {0}: formatBytes(progress.savedBytes)
+#. placeholder {1}: formatBytes(progress.totalBytes)
+msgid "The weights are downloading to this machine: {0} of {1}."
+msgstr "Веса загружаются на этот компьютер: {0} из {1}."
 
 msgid "The weights are downloading to this machine."
 msgstr "Веса скачиваются на эту машину."
@@ -26180,6 +26194,10 @@ msgstr "Ожидание вывода терминала завершено"
 
 msgid "Waiting"
 msgstr "Ожидают"
+
+msgctxt "model download"
+msgid "Waiting"
+msgstr "Ожидает"
 
 #. placeholder {0}: formatNumber(Math.round(resources.cpuWaitingPercent))
 msgid "Waiting {0}% of the last minute"

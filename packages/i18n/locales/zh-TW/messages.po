@@ -6965,6 +6965,9 @@ msgstr "無法連線至 {deviceName}。"
 msgid "Could not reach a mobile simulator."
 msgstr "無法連線至行動模擬器。"
 
+msgid "Could not reach Hugging Face. Check your connection, then download it again."
+msgstr "無法連線到 Hugging Face。請檢查網路連線，然後重新下載。"
+
 msgid "Could not reach the desktop."
 msgstr "無法連線至桌面。"
 
@@ -12482,6 +12485,9 @@ msgstr "只需幾分鐘，試用期間可以保留已安裝的 T3 Code。"
 
 msgid "It takes a few minutes. On Conductor Cloud? Start with the <0>cloud guide</0>."
 msgstr "只需幾分鐘。在用 Conductor Cloud？請先看<0>雲端指南</0>。"
+
+msgid "It waits for another download."
+msgstr "正在等待另一個下載完成。"
 
 #. placeholder {0}: formatNumber(first.step)
 msgid "It was {from} at step {0}."
@@ -23668,6 +23674,9 @@ msgstr "此次執行開始時裝置處於離線狀態。裝置可能處於睡眠
 msgid "The diff is still up to date. Only comments failed to load."
 msgstr "差異仍是最新的，只是評論沒能載入。"
 
+msgid "The disk is full. Free some space, then download it again."
+msgstr "磁碟已滿。請釋放一些空間，然後重新下載。"
+
 msgid "The dispatcher appears"
 msgstr "排程員出現"
 
@@ -24073,6 +24082,11 @@ msgstr "使用者希望提示框只顯示快捷鍵。\n"
 "1. 找出提示框的呼叫位置。\n"
 "2. 移除標籤，保留 `HotkeyLabel` 鍵帽。\n"
 "3. 確認 Kbd 樣式在標籤背景上仍然可見。"
+
+#. placeholder {0}: formatBytes(progress.savedBytes)
+#. placeholder {1}: formatBytes(progress.totalBytes)
+msgid "The weights are downloading to this machine: {0} of {1}."
+msgstr "正在將權重下載到這台機器：{0} / {1}。"
 
 msgid "The weights are downloading to this machine."
 msgstr "權重正在下載到這台機器。"
@@ -26178,6 +26192,10 @@ msgctxt "Paradev tool"
 msgid "Waited for terminal output"
 msgstr "已等待終端輸出"
 
+msgid "Waiting"
+msgstr "等待中"
+
+msgctxt "model download"
 msgid "Waiting"
 msgstr "等待中"
 

@@ -6965,6 +6965,9 @@ msgstr "Impossibile raggiungere {deviceName}."
 msgid "Could not reach a mobile simulator."
 msgstr "Impossibile raggiungere un simulatore mobile."
 
+msgid "Could not reach Hugging Face. Check your connection, then download it again."
+msgstr "Impossibile raggiungere Hugging Face. Controlla la connessione, poi scaricalo di nuovo."
+
 msgid "Could not reach the desktop."
 msgstr "Impossibile raggiungere il desktop."
 
@@ -12482,6 +12485,9 @@ msgstr "Bastano pochi minuti, e puoi tenere T3 Code installato mentre lo provi."
 
 msgid "It takes a few minutes. On Conductor Cloud? Start with the <0>cloud guide</0>."
 msgstr "Bastano pochi minuti. Usi Conductor Cloud? Inizia dalla <0>guida al cloud</0>."
+
+msgid "It waits for another download."
+msgstr "Attende un altro download."
 
 #. placeholder {0}: formatNumber(first.step)
 msgid "It was {from} at step {0}."
@@ -23668,6 +23674,9 @@ msgstr "Il dispositivo era offline quando è partita questa esecuzione. Potrebbe
 msgid "The diff is still up to date. Only comments failed to load."
 msgstr "Il diff è comunque aggiornato. Solo i commenti non sono stati caricati."
 
+msgid "The disk is full. Free some space, then download it again."
+msgstr "Il disco è pieno. Libera spazio, poi scaricalo di nuovo."
+
 msgid "The dispatcher appears"
 msgstr "Compare il dispatcher"
 
@@ -24073,6 +24082,11 @@ msgstr "L’utente vuole che il tooltip mostri solo la scorciatoia.\n"
 "1. Trova i punti in cui viene chiamato il tooltip.\n"
 "2. Rimuovi l’etichetta, mantieni i tasti `HotkeyLabel`.\n"
 "3. Verifica che lo stile Kbd resti visibile sullo sfondo del chip."
+
+#. placeholder {0}: formatBytes(progress.savedBytes)
+#. placeholder {1}: formatBytes(progress.totalBytes)
+msgid "The weights are downloading to this machine: {0} of {1}."
+msgstr "I pesi sono in download su questa macchina: {0} di {1}."
 
 msgid "The weights are downloading to this machine."
 msgstr "I pesi sono in download su questa macchina."
@@ -26178,6 +26192,10 @@ msgctxt "Paradev tool"
 msgid "Waited for terminal output"
 msgstr "Attesa dell'output del terminale completata"
 
+msgid "Waiting"
+msgstr "In attesa"
+
+msgctxt "model download"
 msgid "Waiting"
 msgstr "In attesa"
 
