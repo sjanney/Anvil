@@ -317,6 +317,10 @@ function respond(path: string, input: Record<string, unknown>) {
 						projectId: run.projectId,
 					})),
 			);
+		case "anvilRuns.oldCheckpoints":
+			return { runs: 3, checkpoints: 9, bytes: 396e6 };
+		case "anvilRuns.removeOldCheckpoints":
+			return { runs: 0, checkpoints: 0, bytes: 0 };
 		case "anvilRuns.answers":
 			return DEMO_ANSWERS;
 		case "anvilRuns.codeDiff": {
@@ -328,10 +332,6 @@ function respond(path: string, input: Record<string, unknown>) {
 				baseline: before,
 			};
 		}
-		case "anvilRuns.oldCheckpoints":
-			return { runs: 3, checkpoints: 9, bytes: 396e6 };
-		case "anvilRuns.removeOldCheckpoints":
-			return { runs: 0, checkpoints: 0, bytes: 0 };
 		case "anvilRuns.remove":
 			update((state) => ({
 				...state,
