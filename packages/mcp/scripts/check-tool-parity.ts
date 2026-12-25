@@ -112,6 +112,7 @@ const CLI_ONLY = new Set([
 	"run propose",
 	"run resume",
 	"run starter",
+	"run alert",
 	"run wait",
 	// ANVIL: teams run on this machine only; "run mcp" serves their tools.
 	"team add",

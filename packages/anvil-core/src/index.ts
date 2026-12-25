@@ -10,6 +10,7 @@ export {
 	loraRunSchema,
 	suggestRunName,
 } from "./recipes";
+export { type RunAlert, runAlertSchema } from "./run-alert";
 export * from "./run-spec";
 export * from "./team";
 export { isTinyTextModelSpec, tinyTextModelSpec } from "./tiny-text-model";
