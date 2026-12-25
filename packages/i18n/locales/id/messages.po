@@ -181,6 +181,14 @@ msgstr "{0, plural, one {# gagal} other {# gagal}}"
 msgid "{0, plural, one {# file changed} other {# files changed}}"
 msgstr "{0, plural, one {# file berubah} other {# file berubah}}"
 
+#. placeholder {0}: result.files.length
+msgid "{0, plural, one {# file in the folder} other {# files in the folder}}"
+msgstr "{0, plural, other {# file di folder}}"
+
+#. placeholder {0}: result.leftOut.length
+msgid "{0, plural, one {# file stays out} other {# files stay out}}"
+msgstr "{0, plural, other {# file tidak disertakan}}"
+
 #. placeholder {0}: 4
 msgid "{0, plural, one {# file} other {# files}}"
 msgstr "{0, plural, one {# file} other {# file}}"
@@ -3476,6 +3484,9 @@ msgstr "Anvil tidak terhubung ke akun lokal Anda"
 msgid "Anvil keeps the key in the system keychain and does not show it again."
 msgstr "Anvil menyimpan kunci di rantai kunci sistem dan tidak menampilkannya lagi."
 
+msgid "Anvil makes a folder that shows how this run was made. Read it before you share it, because the search for keys can miss one. Nothing is uploaded."
+msgstr "Anvil membuat folder yang menunjukkan bagaimana proses ini dibuat. Baca dulu sebelum membagikannya, karena pencarian kunci bisa melewatkan sesuatu. Tidak ada yang diunggah."
+
 msgid "Anvil marks the run canceled. The training can still run on that machine."
 msgstr "Anvil menandai proses sebagai dibatalkan. Pelatihan masih bisa berjalan di mesin itu."
 
@@ -4794,6 +4805,9 @@ msgstr "Dapat berkomentar"
 
 msgid "Can edit"
 msgstr "Dapat mengedit"
+
+msgid "Can hold a key"
+msgstr "Mungkin memuat kunci"
 
 msgid "Can I buy more cloud GB-hours?"
 msgstr "Bisakah saya membeli GB-jam cloud tambahan?"
@@ -9757,6 +9771,12 @@ msgstr "Sedang dijajaki"
 msgctxt "roadmap"
 msgid "Exploring"
 msgstr "Sedang dijajaki"
+
+msgid "Export and open folder"
+msgstr "Ekspor dan buka folder"
+
+msgid "Export result"
+msgstr "Ekspor hasil"
 
 msgid "Extended thinking: {activeLabel}"
 msgstr "Extended thinking: {activeLabel}"
@@ -15666,6 +15686,9 @@ msgstr "Tidak terikat · atur di Pengaturan → Tautan"
 
 msgid "Not checked yet"
 msgstr "Belum diperiksa"
+
+msgid "Not code"
+msgstr "Bukan kode"
 
 msgid "Not configured"
 msgstr "Belum dikonfigurasi"
@@ -23815,6 +23838,9 @@ msgstr "Run pertama membuatnya, run berikutnya memakainya ulang"
 msgid "The first teams, small ones, ship majority-agent code without reading every line, and their defect rates hold. Nothing mystical behind it: review layers, canaries, fast rollback, and a habit of writing specifications instead of code."
 msgstr "Tim-tim pertama, yang berukuran kecil, merilis kode yang mayoritas ditulis agen tanpa membaca tiap barisnya, dan tingkat cacatnya tetap terjaga. Tidak ada yang gaib di baliknya: lapisan review, canary, rollback cepat, dan kebiasaan menulis spesifikasi alih-alih kode."
 
+msgid "The folder has no code, because Anvil saved none for this run."
+msgstr "Anvil tidak punya kode tersimpan untuk proses ini, jadi folder tidak memuatnya."
+
 msgid "The folder that holds the marketplace file, if it is not at the root."
 msgstr "Folder yang berisi file marketplace, jika tidak berada di root."
 
@@ -25024,6 +25050,9 @@ msgstr "Terlalu tipis untuk diputuskan: hasil {name} dan acuan tumpang tindih an
 #. placeholder {1}: number(best.mean)
 msgid "Too close to call. <0>{0}</0> is slightly ahead ({metric} {1}), but the difference can come from the seed."
 msgstr "Terlalu tipis untuk diputuskan. <0>{0}</0> sedikit unggul ({metric} {1}), tetapi selisihnya bisa berasal dari seed."
+
+msgid "Too large"
+msgstr "Terlalu besar"
 
 msgctxt "the model does not fit in memory"
 msgid "Too large"

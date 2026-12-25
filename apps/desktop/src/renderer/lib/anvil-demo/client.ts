@@ -328,6 +328,14 @@ function respond(path: string, input: Record<string, unknown>) {
 				baseline: before,
 			};
 		}
+		case "anvilRuns.resultFiles":
+		case "anvilRuns.exportResult":
+			return {
+				path: "",
+				files: [{ path: "README.md", bytes: 1840 }],
+				leftOut: [],
+				hasCode: false,
+			};
 		case "anvilRuns.createBranch":
 			return { branch: "anvil/demo", commit: "", leftOut: [] };
 		case "anvilRuns.remove":

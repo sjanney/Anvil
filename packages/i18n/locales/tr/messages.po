@@ -181,6 +181,14 @@ msgstr "{0, plural, one {# başarısız} other {# başarısız}}"
 msgid "{0, plural, one {# file changed} other {# files changed}}"
 msgstr "{0, plural, one {# dosya değişti} other {# dosya değişti}}"
 
+#. placeholder {0}: result.files.length
+msgid "{0, plural, one {# file in the folder} other {# files in the folder}}"
+msgstr "{0, plural, one {Klasörde # dosya} other {Klasörde # dosya}}"
+
+#. placeholder {0}: result.leftOut.length
+msgid "{0, plural, one {# file stays out} other {# files stay out}}"
+msgstr "{0, plural, one {# dosya dışarıda kalıyor} other {# dosya dışarıda kalıyor}}"
+
 #. placeholder {0}: 4
 msgid "{0, plural, one {# file} other {# files}}"
 msgstr "{0, plural, one {# dosya} other {# dosya}}"
@@ -3476,6 +3484,9 @@ msgstr "Anvil yerel hesabınıza bağlı değil"
 msgid "Anvil keeps the key in the system keychain and does not show it again."
 msgstr "Anvil anahtarı sistem anahtar zincirinde saklar ve bir daha göstermez."
 
+msgid "Anvil makes a folder that shows how this run was made. Read it before you share it, because the search for keys can miss one. Nothing is uploaded."
+msgstr "Anvil, bu çalıştırmanın nasıl yapıldığını gösteren bir klasör oluşturur. Paylaşmadan önce okuyun, çünkü anahtar araması birini kaçırabilir. Hiçbir şey yüklenmez."
+
 msgid "Anvil marks the run canceled. The training can still run on that machine."
 msgstr "Anvil çalıştırmayı iptal edildi olarak işaretler. Eğitim o makinede sürebilir."
 
@@ -4794,6 +4805,9 @@ msgstr "Yorum yapabilir"
 
 msgid "Can edit"
 msgstr "Düzenleyebilir"
+
+msgid "Can hold a key"
+msgstr "Anahtar içerebilir"
 
 msgid "Can I buy more cloud GB-hours?"
 msgstr "Daha fazla bulut GB-saati satın alabilir miyim?"
@@ -9757,6 +9771,12 @@ msgstr "Araştırılıyor"
 msgctxt "roadmap"
 msgid "Exploring"
 msgstr "Araştırılıyor"
+
+msgid "Export and open folder"
+msgstr "Dışa aktar ve klasörü aç"
+
+msgid "Export result"
+msgstr "Sonucu dışa aktar"
 
 msgid "Extended thinking: {activeLabel}"
 msgstr "Genişletilmiş düşünme: {activeLabel}"
@@ -15666,6 +15686,9 @@ msgstr "Atanmadı · Ayarlar → Bağlantılar bölümünden yapılandırın"
 
 msgid "Not checked yet"
 msgstr "Henüz denetlenmedi"
+
+msgid "Not code"
+msgstr "Kod değil"
 
 msgid "Not configured"
 msgstr "Yapılandırılmadı"
@@ -23815,6 +23838,9 @@ msgstr "İlk çalıştırma oluşturur, sonrakiler yeniden kullanır"
 msgid "The first teams, small ones, ship majority-agent code without reading every line, and their defect rates hold. Nothing mystical behind it: review layers, canaries, fast rollback, and a habit of writing specifications instead of code."
 msgstr "İlk takımlar, küçük olanlar, her satırı okumadan çoğunlukla ajan üretimi kod göndermeye başlar ve hata oranları bozulmaz. Arkasında gizemli bir şey yok: inceleme katmanları, kanarya sürümleri, hızlı geri alma ve kod yerine spesifikasyon yazma alışkanlığı."
 
+msgid "The folder has no code, because Anvil saved none for this run."
+msgstr "Anvil'de bu çalıştırmanın kayıtlı kodu yok, bu yüzden klasörde de yok."
+
 msgid "The folder that holds the marketplace file, if it is not at the root."
 msgstr "Pazar yeri dosyası kökte değilse, onu içeren klasör."
 
@@ -25024,6 +25050,9 @@ msgstr "Karar vermek için çok yakın: {name} ve referansın sonuçları tohuml
 #. placeholder {1}: number(best.mean)
 msgid "Too close to call. <0>{0}</0> is slightly ahead ({metric} {1}), but the difference can come from the seed."
 msgstr "Karar vermek için çok yakın. <0>{0}</0> az farkla önde ({metric} {1}), ancak fark tohumdan kaynaklanabilir."
+
+msgid "Too large"
+msgstr "Çok büyük"
 
 msgctxt "the model does not fit in memory"
 msgid "Too large"

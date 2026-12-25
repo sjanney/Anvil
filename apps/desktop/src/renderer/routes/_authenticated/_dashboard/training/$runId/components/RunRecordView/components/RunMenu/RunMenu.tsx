@@ -9,6 +9,7 @@ import {
 import {
 	LuEllipsis,
 	LuFolderOpen,
+	LuFolderOutput,
 	LuGitBranch,
 	LuTrash2,
 } from "react-icons/lu";
@@ -17,12 +18,14 @@ export function RunMenu({
 	canDelete,
 	onOpenFolder,
 	onCreateBranch,
+	onExport,
 	onDelete,
 }: {
 	canDelete: boolean;
 	onOpenFolder: () => void;
 	/** Without it, Anvil has no saved code for the run. */
 	onCreateBranch?: () => void;
+	onExport?: () => void;
 	onDelete: () => void;
 }) {
 	const { t } = useLingui();
@@ -47,6 +50,12 @@ export function RunMenu({
 					<DropdownMenuItem onSelect={onCreateBranch}>
 						<LuGitBranch aria-hidden />
 						<Trans>Create branch</Trans>
+					</DropdownMenuItem>
+				)}
+				{onExport && (
+					<DropdownMenuItem onSelect={onExport}>
+						<LuFolderOutput aria-hidden />
+						<Trans>Export result</Trans>
 					</DropdownMenuItem>
 				)}
 				{canDelete && (

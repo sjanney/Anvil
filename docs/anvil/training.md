@@ -272,6 +272,28 @@ Training stops when you quit Anvil. Anvil asks first if a run is active. The run
 then shows that it stopped because Anvil closed, and you can resume it if it
 saved a checkpoint.
 
+## Share a result
+
+**Export result** in the menu of a run, or `anvil run export <id>`, makes a folder
+that shows another person how the run was made:
+
+| File | Holds |
+| --- | --- |
+| `README.md` | What Anvil recorded, how to run it again, and what is not known |
+| `result.json` | The command, settings, seed, versions, data fingerprints and scores |
+| `requirements.txt` | The version of every Python package |
+| `metrics.jsonl` | The last points of the chart |
+| `code/` | The code that the run used |
+
+You see the list of files first. `--list` shows it in a terminal. Only code and
+settings files are copied: data, notebooks and other files stay out. A file with
+something like a key in it also stays out, and Anvil lists it. Keys and the
+folders of your computer are taken out of the command. This check can miss
+something, so read the folder before you share it. Nothing is uploaded.
+
+The table in `README.md` also shows other seeds of the same run, and the runs of
+the same experiment.
+
 ## Compare runs
 
 Select two or more runs in **Runs** and choose **Compare**. The page shows the

@@ -175,6 +175,14 @@ msgstr "{0, plural, one {# з помилкою} few {# з помилкою} many
 msgid "{0, plural, one {# file changed} other {# files changed}}"
 msgstr "{0, plural, one {Змінено # файл} few {Змінено # файли} many {Змінено # файлів} other {Змінено # файлу}}"
 
+#. placeholder {0}: result.files.length
+msgid "{0, plural, one {# file in the folder} other {# files in the folder}}"
+msgstr "{0, plural, one {# файл у папці} few {# файли в папці} many {# файлів у папці} other {# файлу в папці}}"
+
+#. placeholder {0}: result.leftOut.length
+msgid "{0, plural, one {# file stays out} other {# files stay out}}"
+msgstr "{0, plural, one {# файл не включено} few {# файли не включено} many {# файлів не включено} other {# файлу не включено}}"
+
 #. placeholder {0}: 4
 msgid "{0, plural, one {# file} other {# files}}"
 msgstr "{0, plural, one {# файл} few {# файли} many {# файлів} other {# файлу}}"
@@ -3470,6 +3478,9 @@ msgstr "Anvil не підключено до вашого локального �
 msgid "Anvil keeps the key in the system keychain and does not show it again."
 msgstr "Anvil зберігає ключ у системній в'язці ключів і більше його не показує."
 
+msgid "Anvil makes a folder that shows how this run was made. Read it before you share it, because the search for keys can miss one. Nothing is uploaded."
+msgstr "Anvil створить папку, яка показує, як було зроблено цей запуск. Прочитайте її, перш ніж ділитися: пошук ключів може щось пропустити. Нічого не вивантажується."
+
 msgid "Anvil marks the run canceled. The training can still run on that machine."
 msgstr "Anvil позначить запуск як скасований. Навчання на тому комп'ютері може тривати."
 
@@ -4788,6 +4799,9 @@ msgstr "Може коментувати"
 
 msgid "Can edit"
 msgstr "Може редагувати"
+
+msgid "Can hold a key"
+msgstr "Може містити ключ"
 
 msgid "Can I buy more cloud GB-hours?"
 msgstr "Чи можна купити більше хмарних ГБ-годин?"
@@ -9751,6 +9765,12 @@ msgstr "Дослідження"
 msgctxt "roadmap"
 msgid "Exploring"
 msgstr "Досліджуємо"
+
+msgid "Export and open folder"
+msgstr "Експортувати й відкрити папку"
+
+msgid "Export result"
+msgstr "Експортувати результат"
 
 msgid "Extended thinking: {activeLabel}"
 msgstr "Розширене мислення: {activeLabel}"
@@ -15660,6 +15680,9 @@ msgstr "Не прив'язано · налаштуйте в Налаштуван
 
 msgid "Not checked yet"
 msgstr "Ще не перевірено"
+
+msgid "Not code"
+msgstr "Не код"
 
 msgid "Not configured"
 msgstr "Не налаштовано"
@@ -23809,6 +23832,9 @@ msgstr "Перший запуск створює його, наступні ви
 msgid "The first teams, small ones, ship majority-agent code without reading every line, and their defect rates hold. Nothing mystical behind it: review layers, canaries, fast rollback, and a habit of writing specifications instead of code."
 msgstr "Перші команди, невеликі, випускають код, здебільшого написаний агентами, не читаючи кожного рядка, і рівень дефектів у них тримається. Жодної містики: кілька рівнів рев'ю, canary-релізи, швидкий відкат і звичка писати специфікації замість коду."
 
+msgid "The folder has no code, because Anvil saved none for this run."
+msgstr "Anvil не має збереженого коду цього запуску, тому в папці його немає."
+
 msgid "The folder that holds the marketplace file, if it is not at the root."
 msgstr "Папка з файлом маркетплейсу, якщо він не в корені."
 
@@ -25018,6 +25044,9 @@ msgstr "Різниця надто мала: результати {name} і ба�
 #. placeholder {1}: number(best.mean)
 msgid "Too close to call. <0>{0}</0> is slightly ahead ({metric} {1}), but the difference can come from the seed."
 msgstr "Різниця надто мала. <0>{0}</0> трохи попереду ({metric} {1}), але це може бути через сид."
+
+msgid "Too large"
+msgstr "Завеликий"
 
 msgctxt "the model does not fit in memory"
 msgid "Too large"

@@ -417,6 +417,16 @@ export const anvilRunsRouter = router({
 	createBranch: localRun
 		.input(runId)
 		.mutation(({ ctx, input }) => ctx.anvilRuns.createBranch(input.id)),
+	resultFiles: localRun
+		.input(runId)
+		.query(({ ctx, input }) =>
+			ctx.anvilRuns.exportResult(input.id, { write: false }),
+		),
+	exportResult: localRun
+		.input(runId)
+		.mutation(({ ctx, input }) =>
+			ctx.anvilRuns.exportResult(input.id, { write: true }),
+		),
 	remove: localRun
 		.input(runId)
 		.mutation(({ ctx, input }) => ctx.anvilRuns.remove(input.id)),

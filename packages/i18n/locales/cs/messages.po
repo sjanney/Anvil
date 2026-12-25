@@ -181,6 +181,14 @@ msgstr "{0, plural, one {# selhává} few {# selhávají} many {# selhává} oth
 msgid "{0, plural, one {# file changed} other {# files changed}}"
 msgstr "{0, plural, one {# změněný soubor} few {# změněné soubory} many {# změněného souboru} other {# změněných souborů}}"
 
+#. placeholder {0}: result.files.length
+msgid "{0, plural, one {# file in the folder} other {# files in the folder}}"
+msgstr "{0, plural, one {# soubor ve složce} few {# soubory ve složce} many {# souboru ve složce} other {# souborů ve složce}}"
+
+#. placeholder {0}: result.leftOut.length
+msgid "{0, plural, one {# file stays out} other {# files stay out}}"
+msgstr "{0, plural, one {# soubor zůstane venku} few {# soubory zůstanou venku} many {# souboru zůstane venku} other {# souborů zůstane venku}}"
+
 #. placeholder {0}: 4
 msgid "{0, plural, one {# file} other {# files}}"
 msgstr "{0, plural, one {# soubor} few {# soubory} many {# souboru} other {# souborů}}"
@@ -3476,6 +3484,9 @@ msgstr "Anvil není připojený k vašemu místnímu účtu"
 msgid "Anvil keeps the key in the system keychain and does not show it again."
 msgstr "Anvil uchovává klíč v systémové klíčence a znovu ho nezobrazí."
 
+msgid "Anvil makes a folder that shows how this run was made. Read it before you share it, because the search for keys can miss one. Nothing is uploaded."
+msgstr "Anvil vytvoří složku, která ukazuje, jak tento běh vznikl. Před sdílením si ji přečtěte, protože hledání klíčů může některý přehlédnout. Nic se nenahrává."
+
 msgid "Anvil marks the run canceled. The training can still run on that machine."
 msgstr "Anvil označí běh jako zrušený. Trénování na tom počítači může dál běžet."
 
@@ -4794,6 +4805,9 @@ msgstr "Může komentovat"
 
 msgid "Can edit"
 msgstr "Může upravovat"
+
+msgid "Can hold a key"
+msgstr "Může obsahovat klíč"
 
 msgid "Can I buy more cloud GB-hours?"
 msgstr "Mohu si koupit další cloudové GB-hodiny?"
@@ -9757,6 +9771,12 @@ msgstr "Zvažujeme"
 msgctxt "roadmap"
 msgid "Exploring"
 msgstr "Zvažujeme"
+
+msgid "Export and open folder"
+msgstr "Exportovat a otevřít složku"
+
+msgid "Export result"
+msgstr "Exportovat výsledek"
 
 msgid "Extended thinking: {activeLabel}"
 msgstr "Rozšířené přemýšlení: {activeLabel}"
@@ -15666,6 +15686,9 @@ msgstr "Nepřiřazeno · nastavte v Nastavení → Odkazy"
 
 msgid "Not checked yet"
 msgstr "Zatím nezkontrolováno"
+
+msgid "Not code"
+msgstr "Není kód"
 
 msgid "Not configured"
 msgstr "Nenastaveno"
@@ -23815,6 +23838,9 @@ msgstr "První spuštění ho vytvoří, další ho znovu použijí"
 msgid "The first teams, small ones, ship majority-agent code without reading every line, and their defect rates hold. Nothing mystical behind it: review layers, canaries, fast rollback, and a habit of writing specifications instead of code."
 msgstr "První týmy, ty malé, dodávají kód psaný převážně agenty, aniž by četly každý řádek, a jejich chybovost drží. Nic mystického za tím není: vrstvy revizí, kanárkové nasazení, rychlý rollback a zvyk psát specifikace místo kódu."
 
+msgid "The folder has no code, because Anvil saved none for this run."
+msgstr "Anvil nemá pro tento běh uložený kód, takže ve složce žádný není."
+
 msgid "The folder that holds the marketplace file, if it is not at the root."
 msgstr "Složka se souborem marketplace, pokud není v kořeni."
 
@@ -25024,6 +25050,9 @@ msgstr "Příliš těsné: výsledky {name} a výchozí varianty se mezi seedy p
 #. placeholder {1}: number(best.mean)
 msgid "Too close to call. <0>{0}</0> is slightly ahead ({metric} {1}), but the difference can come from the seed."
 msgstr "Příliš těsné. <0>{0}</0> je mírně napřed ({metric} {1}), ale rozdíl může způsobovat seed."
+
+msgid "Too large"
+msgstr "Příliš velké"
 
 msgctxt "the model does not fit in memory"
 msgid "Too large"
