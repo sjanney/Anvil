@@ -64,7 +64,7 @@ function TrainingPlaygroundPage() {
 	// A checkpoint is most useful next to the model it was trained from.
 	const comparison =
 		chosen.compared === null ? null : (find(chosen.compared) ?? baseOf(model));
-	const { turns, pending, continues, send, startOver } = useConversation(
+	const { turns, pending, live, continues, send, startOver } = useConversation(
 		[model, comparison].filter(
 			(entry, index, all): entry is TestModel =>
 				!!entry && all.findIndex((other) => other?.key === entry.key) === index,
@@ -80,13 +80,18 @@ function TrainingPlaygroundPage() {
 		event.preventDefault();
 		const asking = prompt.trim();
 		if (!asking || !client || !model || pending) return;
-		const isAnswered = await send(asking, (entry, question) =>
-			client.anvilRuns.playground.mutate({
+		const isAnswered = await send(asking, async (entry, question, onText) => {
+			const parts = await client.anvilRuns.playgroundStream.mutate({
 				...entry.input,
 				...question,
 				...playgroundOptionsInput(options),
-			}),
-		);
+			});
+			for await (const part of parts) {
+				if (part.type === "answer") return part.answer;
+				onText(part.text);
+			}
+			throw new Error(t`The host service is not running`);
+		});
 		// Keep a question that failed, and one that was typed meanwhile.
 		if (isAnswered)
 			setPrompt((now: string) => (now.trim() === asking ? "" : now));
@@ -167,6 +172,7 @@ function TrainingPlaygroundPage() {
 										<PlaygroundResults
 											{...turn}
 											pending={isNewest ? pending : null}
+											live={live}
 										/>
 									</div>
 								);

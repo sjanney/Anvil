@@ -14,6 +14,8 @@ interface Turn {
 type Ask = (
 	model: TestModel,
 	question: { prompt: string; history: { prompt: string; answer: string }[] },
+	/** Shows each new part of the answer while the model writes it. */
+	onText: (text: string) => void,
 ) => Promise<Omit<PlaygroundResult, "model">>;
 
 /** Questions to one or two models. Each model sees only its own earlier answers. */
@@ -23,7 +25,9 @@ export function useConversation(models: TestModel[]) {
 		key: string;
 		turns: Turn[];
 		pending: TestModel | null;
-	}>({ key, turns: [], pending: null });
+		/** What the pending model wrote so far. */
+		live: string;
+	}>({ key, turns: [], pending: null, live: "" });
 	// Another choice of models starts over with the next question.
 	const isSame = saved.key === key;
 
@@ -36,6 +40,7 @@ export function useConversation(models: TestModel[]) {
 				key,
 				turns: [...earlier, { prompt, results: [...results] }],
 				pending,
+				live: "",
 			});
 		for (const model of models) {
 			show(model);
@@ -48,7 +53,12 @@ export function useConversation(models: TestModel[]) {
 				})
 				.slice(-MAX_HISTORY);
 			try {
-				results.push({ model, ...(await ask(model, { prompt, history })) });
+				results.push({
+					model,
+					...(await ask(model, { prompt, history }, (text) =>
+						setSaved((now) => ({ ...now, live: now.live + text })),
+					)),
+				});
 			} catch (failure) {
 				results.push({ model, error: errorMessage(failure) });
 			}
@@ -60,9 +70,10 @@ export function useConversation(models: TestModel[]) {
 	return {
 		turns: saved.turns,
 		pending: saved.pending,
+		live: saved.live,
 		/** The next question continues these turns. */
 		continues: isSame && saved.turns.length > 0,
 		send,
-		startOver: () => setSaved({ key, turns: [], pending: null }),
+		startOver: () => setSaved({ key, turns: [], pending: null, live: "" }),
 	};
 }

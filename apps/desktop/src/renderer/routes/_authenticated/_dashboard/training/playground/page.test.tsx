@@ -49,6 +49,9 @@ const checkpoints = {
 	"anvilRuns.checkpoints": () => ["a", "b"].map(checkpoint),
 };
 const linkToA = { run: "a", checkpoint: "final" };
+async function* written(answer: object) {
+	yield { type: "answer", answer };
+}
 const picker = () => document.getElementById("playground-model") as HTMLElement;
 
 test("a new click on a link to a model wins over an older choice", async () => {
@@ -75,9 +78,9 @@ test("the options go to the model with the prompt", async () => {
 	const sent: object[] = [];
 	host = startTestHost({
 		...checkpoints,
-		"anvilRuns.playground": (input: object) => {
+		"anvilRuns.playgroundStream": (input: object) => {
 			sent.push(input);
-			return { text: "Hi", cut: false, leftOut: 0 };
+			return written({ text: "Hi", cut: false, leftOut: 0 });
 		},
 	});
 	await open(linkToA);
@@ -111,10 +114,14 @@ test("a follow-up brings the earlier answers of the same model", async () => {
 	const sent: { prompt: string; history: object[] }[] = [];
 	host = startTestHost({
 		...checkpoints,
-		"anvilRuns.playground": (input: (typeof sent)[number]) => {
+		"anvilRuns.playgroundStream": (input: (typeof sent)[number]) => {
 			sent.push(input);
 			if (input.prompt === "Fail") throw new Error("No memory left");
-			return { text: `Answer ${sent.length}`, cut: false, leftOut: 0 };
+			return written({
+				text: `Answer ${sent.length}`,
+				cut: false,
+				leftOut: 0,
+			});
 		},
 	});
 	await open(linkToA);
@@ -142,4 +149,27 @@ test("a follow-up brings the earlier answers of the same model", async () => {
 	fireEvent.click(screen.getByRole("button", { name: "Start over" }));
 	await ask("Four");
 	expect(sent.at(-1)?.history).toEqual([]);
+});
+
+test("shows the text while the model writes it", async () => {
+	const end = Promise.withResolvers<void>();
+	host = startTestHost({
+		...checkpoints,
+		"anvilRuns.playgroundStream": async function* () {
+			yield { type: "text", text: "Hel" };
+			yield { type: "text", text: "lo wor" };
+			await end.promise;
+			yield* written({ text: "Hello world", cut: false, leftOut: 0 });
+		},
+	});
+	await open(linkToA);
+	fireEvent.change(screen.getByLabelText("Prompt"), {
+		target: { value: "Hi" },
+	});
+	fireEvent.submit(document.querySelector("form") as HTMLElement);
+	await act(settle);
+	expect(screen.getByText("Hello wor")).toBeTruthy();
+	end.resolve();
+	await act(settle);
+	expect(screen.getByText("Hello world")).toBeTruthy();
 });

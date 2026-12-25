@@ -17,13 +17,19 @@ export function PlaygroundResults({
 	prompt,
 	results,
 	pending,
+	live,
 }: {
 	prompt: string;
 	results: PlaygroundResult[];
 	/** The model that is answering now. */
 	pending: TestModel | null;
+	/** What that model wrote so far. */
+	live?: string;
 }) {
-	const cards = [...results, ...(pending ? [{ model: pending }] : [])];
+	const cards = [
+		...results,
+		...(pending ? [{ model: pending, text: live || undefined }] : []),
+	];
 	return (
 		<div className="space-y-3">
 			<p className="line-clamp-3 select-text whitespace-pre-wrap break-words text-muted-foreground text-sm">

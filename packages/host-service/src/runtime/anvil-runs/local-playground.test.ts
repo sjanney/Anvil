@@ -39,6 +39,10 @@ def stream_generate(model, tokenizer, prompt, max_tokens, sampler):
         time.sleep(60)
     if prompt == "break":
         raise ValueError("No memory left")
+    if prompt == "slowly":
+        yield Part("One\\n", None)
+        while not os.path.exists(model.path + "/go"):
+            time.sleep(0.005)
     print("A library can print too")
     yield Part(f"{prompt}|{max_tokens}|{sampler}", "stop")
 `;
@@ -99,12 +103,20 @@ function setup(idleMs?: number) {
 			options.signal,
 			join(root, "python"),
 		);
+	const listen = (source: { model: string }, onText: (text: string) => void) =>
+		playground.generate(
+			{ prompt: "slowly", maxTokens: 5, temperature: 0 },
+			source,
+			undefined,
+			join(root, "python"),
+			onText,
+		);
 	const loads = () =>
 		readFileSync(join(root, "loads"), "utf8")
 			.trim()
 			.split("\n")
 			.filter(Boolean);
-	return { playground, model, ask, loads, write };
+	return { playground, model, ask, listen, loads, write };
 }
 
 async function until(condition: () => boolean) {
@@ -169,6 +181,19 @@ test.skipIf(!python)(
 		expect(isRunning(second)).toBe(true);
 	},
 );
+
+test.skipIf(!python)("gives the text before the answer ends", async () => {
+	const { model, listen, write } = setup();
+	const a = model("a");
+	const parts: string[] = [];
+	const answer = await listen(a, (text) => {
+		parts.push(text);
+		// The model waits for this file, so the text came while it was writing.
+		write("a/go", "");
+	});
+	expect(parts[0]).toBe("One\n");
+	expect(answer?.text).toBe("One\nslowly|5|0");
+});
 
 test.skipIf(!python)("a large model does not stay loaded", async () => {
 	const { model, ask, loads } = setup();
