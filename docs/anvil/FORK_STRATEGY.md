@@ -42,6 +42,7 @@ with small, predictable merges.
 | Deep links | Schemes `anvil` and `anvil-dev` | `packages/shared/src/constants.ts` |
 | App home | `~/.anvil` | `packages/agent-setup/src/paths.ts` |
 | No sharing with an installed Paradev | Legacy profile pin and `~/.superset` move turned off | `apps/desktop/src/main/index.ts`, `legacy-home-move.ts` |
+| Cursor and Gemini hooks | The shared settings run the script of the copy that owns the terminal, so two copies of Anvil do not break each other | `packages/agent-setup/src/anvil-hook-command.ts`, `agent-wrappers-cursor.ts`, `agent-wrappers-gemini.ts` |
 | CLI | Shown name `anvil`; `paradev` and `superset` stay as aliases | `cli.config.ts`, `bin-aliases.ts`, `bundled-cli.ts` |
 | Icons and mark | Replaced files; SVG sources in `docs/anvil/assets`. The mark is `renderer/components/AnvilMark` | icon files, `SupersetLogo.tsx` |
 | Hardcoded names outside the catalogs | "Paradev" changed to "Anvil" in string literals: CLI output, host service errors, agent wrappers, prompts, checkpoint commit author. One-word swaps, not marked line by line | `packages/cli`, `packages/host-service`, `packages/agent-setup`, `packages/shared`, `apps/desktop` |
@@ -50,7 +51,6 @@ with small, predictable merges.
 | Repository files | README, contributing, security, issue and PR templates written for Anvil. On a merge, keep Anvil's version | `README.md`, `CONTRIBUTING.md`, `SECURITY.md`, `DEVELOPMENT.md`, `CODE_OF_CONDUCT.md`, `.github/` |
 | Paradev's workflows | Deleted, with the files that only they used. Anvil keeps `anvil-ci.yml`, `build-desktop.yml` and `release-desktop.yml`. If a merge brings others back, delete them again | `.github/workflows`, `.github/actions`, `.github/templates`, `scripts/deploy-paradev-staging` |
 | Tools of the agents that Anvil starts | Claude and Codex get `anvil run mcp`, in chats and terminals. Paradev's cloud tools are hidden | `packages/agent-setup/src/anvil-tools.ts`, `managed-skills.ts`, the Claude and Codex wrappers, `acpAdapter.ts`, `acpLaunch.ts` |
-| Cursor and Gemini hooks | The shared settings run the script of the copy that owns the terminal, so two copies of Anvil do not break each other | `packages/agent-setup/src/anvil-hook-command.ts`, `agent-wrappers-cursor.ts`, `agent-wrappers-gemini.ts` |
 | Instructions and tools for coding agents | Written for Anvil. Paradev's skills and commands for its cloud, mobile app, billing and tickets are deleted, and so are the settings that connected agents to its services. On a merge, keep Anvil's version, and delete what comes back | `AGENTS.md`, `.agents/`, `.claude/settings.json`, `.codex/config.toml`, `.mastracode/mcp.json`, `opencode.json`, `.paradev/config.*` |
 | Pages | Need Paradev's cloud storage. Publishing says so, and agents are not sent there instead of an artifact | `page/page.ts`, `page/assets/assets.ts`, `artifact-guard.template.sh` |
 | Star button, changelog feed, first-open email event | The button stars this repo. The other two contacted paradev.com and Resend, and are off in Anvil | `github-star/index.ts`, `useReleaseNotesCard.tsx`, `activation-events.ts` |
