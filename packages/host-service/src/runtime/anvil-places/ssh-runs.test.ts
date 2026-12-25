@@ -144,6 +144,8 @@ test("a run survives a host restart and brings its results back", async () => {
 	expect(ended?.logTail.match(/started/g)).toHaveLength(1);
 	expect(ended?.status).toBe("succeeded");
 	expect(ended?.provenance?.environment?.python).toStartWith("3.");
+	// This computer did not train it.
+	expect(ended?.provenance?.machine).toBeUndefined();
 	expect(readFileSync(output(id, "checkpoints/last.txt"), "utf8")).toBe(
 		"saved",
 	);
