@@ -9,7 +9,7 @@ const NON_FINITE_SAMPLES = 3;
 const EXPLODED_SAMPLES = 5;
 // Python writes NaN and Infinity, which JSON.parse refuses.
 const TRAIN_LOSS =
-	/"(?:train_|training_)?loss"\s*:\s*(NaN|-?Infinity|-?\d[\d.eE+-]*)/;
+	/"(?:train(?:ing)?[_/])?loss"\s*:\s*(NaN|-?Infinity|-?\d[\d.eE+-]*)/;
 
 export async function readTrainingLosses(runDir: string): Promise<number[]> {
 	const losses = await readLosses(join(runDir, "metrics.jsonl"));

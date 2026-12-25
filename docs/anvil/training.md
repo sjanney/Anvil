@@ -184,8 +184,9 @@ Write results to the folder in `ANVIL_RUN_DIR`:
 | `checkpoints/` | One file or folder for each checkpoint |
 
 If the script writes no metrics files, Anvil reads its output instead. It knows
-the logs of Hugging Face Trainer, and lines such as `step 10 loss 0.5`. It also
-finds checkpoints that Trainer saves in the project.
+the logs of Hugging Face Trainer, lines such as `step 10 loss 0.5`, JSON lines
+such as `{"step": 10, "loss": 0.5}`, and the values beside a `tqdm` progress bar.
+It also finds checkpoints that Trainer saves in the project.
 
 ### Checkpoints
 
