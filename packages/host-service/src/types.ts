@@ -10,6 +10,7 @@ import type { PageWatchManager } from "./page-watch/index.ts";
 import type { ApiAuthProvider } from "./providers/auth/types";
 import type { AgentJobRunner } from "./runtime/agent-jobs";
 import type { AnvilRuns } from "./runtime/anvil-runs";
+import type { ExperimentWatch } from "./runtime/anvil-runs/stalled-experiments";
 import type { AnvilTeams } from "./runtime/anvil-teams";
 import type { WorkspaceFilesystemManager } from "./runtime/filesystem";
 import type { GitCredentialProvider, GitFactory } from "./runtime/git";
@@ -33,6 +34,7 @@ export interface HostServiceRuntime {
 	};
 	agentJobs?: AgentJobRunner;
 	anvilRuns?: AnvilRuns;
+	experimentWatch?: ExperimentWatch;
 	anvilTeams?: AnvilTeams;
 }
 

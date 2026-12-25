@@ -1,3 +1,4 @@
+import { anvilDarkThemes } from "../anvil-dark";
 import type { Theme } from "../types";
 import { catppuccinLatteTheme } from "./catppuccin-latte";
 import { darkTheme } from "./ember";
@@ -15,6 +16,8 @@ export const builtInThemes: Theme[] = [
 	catppuccinLatteTheme,
 	solarizedLightTheme,
 	vellumTheme,
+	// ANVIL: more dark themes.
+	...anvilDarkThemes,
 ];
 
 /**

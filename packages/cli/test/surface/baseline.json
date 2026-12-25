@@ -3346,6 +3346,30 @@
 				}
 			]
 		},
+		"run branch": {
+			"runnable": true,
+			"sandbox": false,
+			"options": [
+				{
+					"name": "data-dir",
+					"aliases": [],
+					"type": "string",
+					"required": false
+				},
+				{
+					"name": "ssh",
+					"aliases": [],
+					"type": "string",
+					"required": false
+				}
+			],
+			"args": [
+				{
+					"name": "id",
+					"required": true
+				}
+			]
+		},
 		"run cancel": {
 			"runnable": true,
 			"sandbox": false,
@@ -3366,6 +3390,30 @@
 			"args": [
 				{
 					"name": "id",
+					"required": true
+				}
+			]
+		},
+		"run check-data": {
+			"runnable": true,
+			"sandbox": false,
+			"options": [
+				{
+					"name": "data-dir",
+					"aliases": [],
+					"type": "string",
+					"required": false
+				},
+				{
+					"name": "project",
+					"aliases": [],
+					"type": "string",
+					"required": false
+				}
+			],
+			"args": [
+				{
+					"name": "dataset",
 					"required": true
 				}
 			]
@@ -3613,6 +3661,36 @@
 			"options": [
 				{
 					"name": "data-dir",
+					"aliases": [],
+					"type": "string",
+					"required": false
+				}
+			],
+			"args": [
+				{
+					"name": "id",
+					"required": true
+				}
+			]
+		},
+		"run export": {
+			"runnable": true,
+			"sandbox": false,
+			"options": [
+				{
+					"name": "data-dir",
+					"aliases": [],
+					"type": "string",
+					"required": false
+				},
+				{
+					"name": "list",
+					"aliases": [],
+					"type": "boolean",
+					"required": false
+				},
+				{
+					"name": "ssh",
 					"aliases": [],
 					"type": "string",
 					"required": false
@@ -4109,6 +4187,31 @@
 					"required": true
 				}
 			]
+		},
+		"run setup": {
+			"runnable": true,
+			"sandbox": false,
+			"options": [
+				{
+					"name": "cancel",
+					"aliases": [],
+					"type": "boolean",
+					"required": false
+				},
+				{
+					"name": "data-dir",
+					"aliases": [],
+					"type": "string",
+					"required": false
+				},
+				{
+					"name": "ssh",
+					"aliases": [],
+					"type": "string",
+					"required": false
+				}
+			],
+			"args": []
 		},
 		"run starter": {
 			"runnable": true,

@@ -1,4 +1,9 @@
 export * from "./checkpoints";
+export {
+	type DatasetCheck,
+	datasetCheckSchema,
+	datasetCheckScript,
+} from "./dataset-check";
 export { type DatasetFormat, datasetFormat } from "./dataset-format";
 export * from "./experiment";
 export * from "./place";
@@ -7,6 +12,7 @@ export {
 	guidedRunSchema,
 	guidedRunSpec,
 	isDatasetFile,
+	LORA_DISK_GIB,
 	loraRunSchema,
 	suggestRunName,
 } from "./recipes";

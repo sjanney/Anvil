@@ -23,6 +23,7 @@ import {
 } from "../local";
 import { resolveRunTarget } from "../target";
 import { registerModelTools } from "./model-tools";
+import { markOutsideText, OUTSIDE_TEXT_RULE } from "./outside-text";
 import { structured, withSuggestions } from "./structured";
 import { registerTeamTools } from "./team-tools";
 
@@ -84,8 +85,13 @@ const reads = {
 export function createTrainingServer(
 	host: () => ReturnType<typeof localRunClient>,
 ) {
-	const server = withSuggestions(
-		new McpServer({ name: "anvil-training", version: "1.0.0" }),
+	const server = markOutsideText(
+		withSuggestions(
+			new McpServer(
+				{ name: "anvil-training", version: "1.0.0" },
+				{ instructions: OUTSIDE_TEXT_RULE },
+			),
+		),
 	);
 
 	server.registerTool(
@@ -503,6 +509,23 @@ export function createTrainingServer(
 			annotations: reads,
 		},
 		async () => structured({ compute: await host().anvilRuns.compute.query() }),
+	);
+	server.registerTool(
+		"training_setup",
+		{
+			description:
+				"Read if this machine has the Python packages for run_fine_tune, or install them in a Python that belongs to Anvil. The user's own Python does not change. The install downloads several GB, so ask the user before you use action start. It goes on in the background: read the status again later.",
+			inputSchema: {
+				action: z.enum(["status", "start", "cancel"]).default("status"),
+			},
+			annotations: { ...writes, openWorldHint: true },
+		},
+		async ({ action }) => {
+			const { anvilRuns } = host();
+			if (action === "start") await anvilRuns.startTrainingSetup.mutate();
+			if (action === "cancel") await anvilRuns.cancelTrainingSetup.mutate();
+			return structured({ setup: await anvilRuns.trainingSetup.query() });
+		},
 	);
 	registerModelTools(server, host, {
 		project,

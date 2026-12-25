@@ -141,7 +141,7 @@ export function HubBrowser({ kind, onSelect, selectLabel }: HubBrowserProps) {
 								kind={kind}
 								entry={entry}
 								status={downloads.find(({ id }) => id === entry.id)?.status}
-								canDownload={!active && !download.isPending}
+								canDownload={!download.isPending}
 								onDownload={
 									kind === "models"
 										? () => download.mutate(entry.id)

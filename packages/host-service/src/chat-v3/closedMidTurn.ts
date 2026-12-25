@@ -10,6 +10,8 @@ export type ClosedMidTurnChat = {
 	title: string | null;
 };
 
+type PromptContent = ClosedChat["prompts"][number];
+
 type Paused = { sessionId: string; title: string | null; replaced: boolean };
 
 export function createClosedMidTurn(options: {
@@ -46,10 +48,14 @@ export function createClosedMidTurn(options: {
 		};
 	};
 
-	const resumeOne = async (chat: ClosedChat, paused: Paused) => {
+	const resumeOne = async (
+		chat: ClosedChat,
+		paused: Paused,
+		continueWith: PromptContent = CONTINUE,
+	) => {
 		const runtime = options.runtime();
 		const continued = [
-			...(chat.interrupted ? [CONTINUE] : []),
+			...(chat.interrupted ? [continueWith] : []),
 			...chat.prompts,
 		];
 		const onlyQueue = continued.length === 0;
@@ -129,6 +135,22 @@ export function createClosedMidTurn(options: {
 				resuming = null;
 			});
 			return resuming;
+		},
+
+		/** ANVIL: continues one chat without the prompt. It stays offered if that fails. */
+		async continueNow(sessionId: string, text: string): Promise<boolean> {
+			const chat = chats.get(sessionId);
+			const paused = chat && pausedIn(chat);
+			if (!chat || !paused) return false;
+			// Forgotten first, so an answer to the prompt cannot resume it as well.
+			forget(sessionId);
+			try {
+				await resumeOne(chat, paused, [{ type: "text", text }]);
+			} catch (error) {
+				this.add(chat);
+				throw error;
+			}
+			return true;
 		},
 
 		keepPaused(): void {

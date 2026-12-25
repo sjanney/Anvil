@@ -12,6 +12,7 @@ import {
 import { Checkbox } from "@superset/ui/checkbox";
 import { Label } from "@superset/ui/label";
 import { useId } from "react";
+import { ActiveRunsWarning } from "renderer/routes/_authenticated/_dashboard/components/ActiveRunsWarning";
 import { shouldConfirmDeleteDialogKey } from "../../utils/shouldConfirmDeleteDialogKey";
 
 interface DestroyConfirmPaneProps {
@@ -27,6 +28,8 @@ interface DestroyConfirmPaneProps {
 	onDeleteBranchChange: (next: boolean) => void;
 	hasChanges: boolean;
 	hasUnpushedCommits: boolean;
+	/** ANVIL: names of the training runs that the delete cancels. */
+	activeRuns?: string[];
 	canConfirm: boolean;
 	blockingReason: string | null;
 	/** The host can't run the delete now; host settings can remove a host that is gone. */
@@ -46,6 +49,7 @@ export function DestroyConfirmPane({
 	onDeleteBranchChange,
 	hasChanges,
 	hasUnpushedCommits,
+	activeRuns = [],
 	canConfirm,
 	blockingReason,
 	isHostOffline = false,
@@ -107,6 +111,7 @@ export function DestroyConfirmPane({
 						)}
 					</div>
 				</div>
+				<ActiveRunsWarning names={activeRuns} />
 				{blockingReason && (
 					<div className="px-4 pb-2">
 						<div className="text-xs text-destructive bg-destructive/10 border border-destructive/20 rounded-md px-2.5 py-1.5">

@@ -82,7 +82,7 @@ export function RunResults({
 										className={cn(
 											CELL,
 											isBetter
-												? "text-emerald-700 dark:text-emerald-400"
+												? "text-[var(--anvil-good)]"
 												: "text-muted-foreground",
 										)}
 									>

@@ -1,0 +1,1 @@
+export { splitMatches } from "./splitMatches";

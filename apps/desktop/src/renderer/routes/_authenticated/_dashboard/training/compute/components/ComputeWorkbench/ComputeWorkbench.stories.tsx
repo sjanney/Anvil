@@ -149,6 +149,34 @@ export const Storage: Story = {
 	},
 };
 
+export const StorageOldCheckpoints: Story = {
+	args: { path: "/training/compute?view=storage" },
+	play: async ({ canvas }) => {
+		await expect(
+			await canvas.findByText(/^Old checkpoints use 396 MB/),
+		).toBeVisible();
+		await expect(
+			canvas.getByRole("button", { name: "Remove old checkpoints" }),
+		).toBeEnabled();
+	},
+};
+
+export const StoragePicksSeveral: Story = {
+	args: { path: "/training/compute?view=storage" },
+	play: async ({ canvas }) => {
+		const boxes = await canvas.findAllByRole("checkbox", { name: /^Select / });
+		const free = boxes.filter((box) => !box.hasAttribute("disabled"));
+		await userEvent.click(free[0] as Element);
+		await userEvent.click(free[1] as Element);
+		await expect(canvas.getByRole("status")).toHaveTextContent(
+			/^2 selected · /,
+		);
+		await expect(canvas.getByRole("button", { name: "Delete" })).toBeEnabled();
+		await userEvent.click(canvas.getByRole("button", { name: "Clear" }));
+		await expect(canvas.queryByRole("status")).not.toBeInTheDocument();
+	},
+};
+
 export const LimitsSaveOnlyAChange: Story = {
 	args: { path: "/training/compute?view=limits" },
 	play: async ({ canvas }) => {

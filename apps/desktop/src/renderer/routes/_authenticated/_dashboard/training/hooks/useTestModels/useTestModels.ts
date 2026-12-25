@@ -71,7 +71,8 @@ export function useTestModels(
 		: models.find(({ key }) => key === search.model);
 	return {
 		models,
-		initial: asked ?? models[0],
+		// Another model in its place would get a score that belongs to this one.
+		initial: search.run || search.model ? asked : models[0],
 		isLoading: !client || checkpoints.isPending || downloads.isPending,
 		baseOf: (model: TestModel | undefined) =>
 			model?.baseModel

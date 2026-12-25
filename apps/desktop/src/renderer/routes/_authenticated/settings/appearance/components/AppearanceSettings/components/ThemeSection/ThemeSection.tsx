@@ -1,7 +1,6 @@
 import { plural } from "@lingui/core/macro";
 import { Trans, useLingui } from "@lingui/react/macro";
 import { errorMessage } from "@superset/i18n/errors";
-import { COMPANY } from "@superset/shared/constants";
 import { Button } from "@superset/ui/button";
 import {
 	Select,
@@ -14,7 +13,7 @@ import {
 	SelectValue,
 } from "@superset/ui/select";
 import { toast } from "@superset/ui/sonner";
-import { type ChangeEvent, useRef, useState } from "react";
+import { type ChangeEvent, useEffect, useRef, useState } from "react";
 import {
 	HiOutlineArrowDownTray,
 	HiOutlineArrowTopRightOnSquare,
@@ -43,6 +42,8 @@ import {
 
 import { ImportThemeWarningDialog } from "./components/ImportThemeWarningDialog";
 
+const THEME_GUIDE_URL =
+	"https://github.com/sjanney/Anvil/blob/main/docs/anvil/themes.md";
 const MAX_THEME_FILE_SIZE = 256 * 1024; // 256 KB
 
 function ThemeOptionRow({ theme }: { theme: Theme }) {
@@ -50,6 +51,12 @@ function ThemeOptionRow({ theme }: { theme: Theme }) {
 		<div className="flex items-center gap-2 min-w-0">
 			<ThemeSwatch theme={theme} />
 			<span className="truncate">{theme.name}</span>
+			{/* ANVIL: credit the author. */}
+			{theme.author && (
+				<span className="truncate text-muted-foreground text-xs">
+					{theme.author}
+				</span>
+			)}
 		</div>
 	);
 }
@@ -76,6 +83,10 @@ function ThemeRow({
 	options,
 	includeSystem,
 }: ThemeRowProps) {
+	// ANVIL: the app shows the highlighted theme until the list closes.
+	const previewTheme = useThemeStore((state) => state.previewTheme);
+	const endThemePreview = useThemeStore((state) => state.endThemePreview);
+	useEffect(() => endThemePreview, [endThemePreview]);
 	const isSystem = includeSystem !== undefined && value === SYSTEM_THEME_ID;
 	const searchQuery = useSettingsSearchQuery();
 	return (
@@ -92,7 +103,11 @@ function ThemeRow({
 					)}
 				</div>
 			</div>
-			<Select value={value} onValueChange={onValueChange}>
+			<Select
+				value={value}
+				onValueChange={onValueChange}
+				onOpenChange={(open) => !open && endThemePreview()}
+			>
 				<SelectTrigger size="sm" className="w-auto min-w-44 px-2">
 					<SelectValue>
 						{isSystem ? (
@@ -116,7 +131,10 @@ function ThemeRow({
 				<SelectContent className="max-h-[320px]">
 					{includeSystem && (
 						<>
-							<SelectItem value={SYSTEM_THEME_ID}>
+							<SelectItem
+								value={SYSTEM_THEME_ID}
+								onFocus={() => previewTheme(SYSTEM_THEME_ID)}
+							>
 								<div className="flex items-center gap-2 min-w-0">
 									<div className="flex shrink-0 -space-x-1">
 										<ThemeSwatch theme={includeSystem.lightTheme} />
@@ -137,7 +155,11 @@ function ThemeRow({
 								{group.group}
 							</SelectLabel>
 							{group.themes.map((theme) => (
-								<SelectItem key={theme.id} value={theme.id}>
+								<SelectItem
+									key={theme.id}
+									value={theme.id}
+									onFocus={() => previewTheme(theme.id)}
+								>
 									<ThemeOptionRow theme={theme} />
 								</SelectItem>
 							))}
@@ -350,7 +372,7 @@ export function ThemeSection() {
 		const url = URL.createObjectURL(blob);
 		const link = document.createElement("a");
 		link.href = url;
-		link.download = "superset-theme-base.json";
+		link.download = "anvil-theme.json";
 		link.click();
 		URL.revokeObjectURL(url);
 	};
@@ -368,25 +390,16 @@ export function ThemeSection() {
 					message: "Theme",
 				})}
 				hint={
+					// ANVIL: Paradev's marketplace and docs are not for Anvil.
 					<Trans>
-						Pick a theme or follow your system appearance. Browse the{" "}
+						Pick a theme or follow your system appearance. See{" "}
 						<a
-							href={`${COMPANY.MARKETING_URL}/marketplace/themes`}
+							href={THEME_GUIDE_URL}
 							target="_blank"
 							rel="noopener noreferrer"
 							className="inline-flex items-center gap-0.5 text-primary hover:underline"
 						>
-							marketplace
-							<HiOutlineArrowTopRightOnSquare className="h-3 w-3" />
-						</a>{" "}
-						or{" "}
-						<a
-							href={`${COMPANY.DOCS_URL}/custom-themes`}
-							target="_blank"
-							rel="noopener noreferrer"
-							className="inline-flex items-center gap-0.5 text-primary hover:underline"
-						>
-							docs
+							more themes and how to make one
 							<HiOutlineArrowTopRightOnSquare className="h-3 w-3" />
 						</a>
 						.

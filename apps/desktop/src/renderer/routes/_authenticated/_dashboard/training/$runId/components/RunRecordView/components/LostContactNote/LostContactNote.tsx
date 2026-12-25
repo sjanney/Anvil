@@ -16,10 +16,10 @@ export function LostContactNote({
 		timeStyle: "short",
 	});
 	return (
-		<output className="flex gap-2 rounded-md border border-amber-500/40 px-3 py-2.5 text-[13px]">
+		<output className="flex gap-2 rounded-md border border-warning/40 px-3 py-2.5 text-[13px]">
 			<LuCircleAlert
 				aria-hidden
-				className="mt-0.5 size-3.5 shrink-0 text-amber-600 dark:text-amber-400"
+				className="mt-0.5 size-3.5 shrink-0 text-warning"
 			/>
 			<span className="min-w-0 space-y-0.5">
 				<span className="block font-medium">

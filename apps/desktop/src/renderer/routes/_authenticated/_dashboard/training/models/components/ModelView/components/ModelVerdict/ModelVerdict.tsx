@@ -5,6 +5,11 @@ import type { HubDownloadStatus } from "../../../../../components/HubBrowser";
 import type { TrainingMemory } from "../../../../../utils/trainingMemory";
 import type { modelFit } from "../../../../utils/modelFit";
 
+export interface DownloadProgress {
+	savedBytes: number;
+	totalBytes: number;
+}
+
 /** Whether this machine can train the model, then what is missing before it can be used. */
 export function ModelVerdict({
 	weightBytes,
@@ -13,6 +18,7 @@ export function ModelVerdict({
 	isTextModel,
 	isGated,
 	status,
+	progress,
 	freeDiskBytes,
 }: {
 	weightBytes: number | null;
@@ -21,6 +27,8 @@ export function ModelVerdict({
 	isTextModel: boolean;
 	isGated: boolean;
 	status?: HubDownloadStatus;
+	/** Null until the size of the download is known. */
+	progress?: DownloadProgress | null;
 	freeDiskBytes: number | null;
 }) {
 	const formatBytes = useFormatBytes();
@@ -78,8 +86,16 @@ export function ModelVerdict({
 			<h2 className="font-semibold text-[15px] leading-snug">{title}</h2>
 			<p className="max-w-[80ch] text-[13px] text-muted-foreground">
 				{reason}{" "}
-				{status === "downloading" ? (
+				{status === "downloading" && progress ? (
+					<Trans>
+						The weights are downloading to this machine:{" "}
+						{formatBytes(progress.savedBytes)} of{" "}
+						{formatBytes(progress.totalBytes)}.
+					</Trans>
+				) : status === "downloading" ? (
 					<Trans>The weights are downloading to this machine.</Trans>
+				) : status === "queued" ? (
+					<Trans>It waits for another download.</Trans>
 				) : status === "downloaded" ? (
 					<Trans>It is on this machine and ready to use.</Trans>
 				) : status === "unavailable" ? (
@@ -88,6 +104,19 @@ export function ModelVerdict({
 					<Trans>
 						Sign in with Hugging Face and request access to this model.
 					</Trans>
+				) : status === "offline" ? (
+					<span role="alert" className="text-destructive">
+						<Trans>
+							Could not reach Hugging Face. Check your connection, then download
+							it again.
+						</Trans>
+					</span>
+				) : status === "disk-full" ? (
+					<span role="alert" className="text-destructive">
+						<Trans>
+							The disk is full. Free some space, then download it again.
+						</Trans>
+					</span>
 				) : status === "failed" ? (
 					<span role="alert" className="text-destructive">
 						<Trans>Download failed</Trans>
