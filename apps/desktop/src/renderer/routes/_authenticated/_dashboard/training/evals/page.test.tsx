@@ -4,7 +4,7 @@ import {
 	settle,
 	startTestHost,
 } from "renderer/lib/anvil-demo/fixtures/testHost";
-import { clearDrafts } from "../hooks/useDraftState";
+import { clearDrafts, setDraft } from "../hooks/useDraftState";
 
 (
 	globalThis as { IS_REACT_ACT_ENVIRONMENT?: boolean }
@@ -102,4 +102,49 @@ test("a retry does not start the part that did start", async () => {
 	fireEvent.click(start);
 	await act(settle);
 	expect(started).toEqual(["Eval of Run a", "Eval of Run a (base model)"]);
+});
+
+test("the longest answer that you choose goes to the eval", async () => {
+	const sent: (number | undefined)[] = [];
+	host = startTestHost({
+		...checkpoints,
+		"anvilRuns.evaluate": ({ maxTokens }: { maxTokens?: number }) => {
+			sent.push(maxTokens);
+			return { id: "eval" };
+		},
+	});
+	await open(linkToA);
+	for (const [field, value] of [
+		["prompt-first", "2 + 2"],
+		["expected-first", "4"],
+		["maxTokens", "500"],
+	])
+		fireEvent.change(
+			document.querySelector(`[name="${field}"]`) as HTMLElement,
+			{ target: { value } },
+		);
+	fireEvent.click(screen.getByRole("button", { name: "Run eval" }));
+	await act(settle);
+	expect(sent).toEqual([500]);
+});
+
+test("the scoring that you choose goes to the eval", async () => {
+	const sent: string[] = [];
+	host = startTestHost({
+		...checkpoints,
+		"anvilRuns.evaluate": ({ scoring }: { scoring: string }) => {
+			sent.push(scoring);
+			return { id: "eval" };
+		},
+	});
+	setDraft("evals.text", { scoring: "number" });
+	await open(linkToA);
+	for (const field of ["prompt-first", "expected-first"])
+		fireEvent.change(
+			document.querySelector(`[name="${field}"]`) as HTMLElement,
+			{ target: { value: "4" } },
+		);
+	fireEvent.click(screen.getByRole("button", { name: "Run eval" }));
+	await act(settle);
+	expect(sent).toEqual(["number"]);
 });

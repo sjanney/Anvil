@@ -1,4 +1,4 @@
-import { Trans } from "@lingui/react/macro";
+import { Plural, Trans } from "@lingui/react/macro";
 import { LuPackage } from "react-icons/lu";
 import { ModelIcon } from "../../../../components/ModelIcon";
 import type { TestModel } from "../../../hooks/useTestModels";
@@ -6,6 +6,10 @@ import type { TestModel } from "../../../hooks/useTestModels";
 export interface PlaygroundResult {
 	model: TestModel;
 	text?: string;
+	/** The answer reached the length limit. */
+	cut?: boolean;
+	/** Earlier questions that did not fit in the context of the model. */
+	leftOut?: number;
 	error?: string;
 }
 
@@ -26,7 +30,7 @@ export function PlaygroundResults({
 				{prompt}
 			</p>
 			<div className="grid gap-3 @min-[620px]:grid-cols-[repeat(auto-fit,minmax(min(100%,16rem),1fr))]">
-				{cards.map(({ model, text, error }: PlaygroundResult) => (
+				{cards.map(({ model, text, cut, leftOut, error }: PlaygroundResult) => (
 					<section
 						key={model.key}
 						className="min-w-0 rounded-lg border border-border bg-background"
@@ -61,6 +65,20 @@ export function PlaygroundResults({
 								{text || (
 									<span className="text-muted-foreground">
 										<Trans>The model gave an empty answer.</Trans>
+									</span>
+								)}
+								{cut && (
+									<span className="mt-2 block text-muted-foreground text-xs">
+										<Trans>The answer stopped at the length limit.</Trans>
+									</span>
+								)}
+								{!!leftOut && (
+									<span className="mt-2 block text-muted-foreground text-xs">
+										<Plural
+											value={leftOut}
+											one="The model did not see the oldest question. The conversation is too long for it."
+											other="The model did not see the # oldest questions. The conversation is too long for it."
+										/>
 									</span>
 								)}
 							</p>

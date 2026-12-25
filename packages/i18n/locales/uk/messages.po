@@ -1388,6 +1388,9 @@ msgstr "{label}: витрати"
 msgid "{left} is left for new runs."
 msgstr "На нові запуски залишається {left}."
 
+msgid "{leftOut, plural, one {The model did not see the oldest question. The conversation is too long for it.} other {The model did not see the # oldest questions. The conversation is too long for it.}}"
+msgstr "{leftOut, plural, one {Модель не бачила # найстаріше запитання. Розмова задовга для неї.} few {Модель не бачила # найстаріші запитання. Розмова задовга для неї.} many {Модель не бачила # найстаріших запитань. Розмова задовга для неї.} other {Модель не бачила # найстарішого запитання. Розмова задовга для неї.}}"
+
 msgid "{level} · {gate} · {statusLabel}"
 msgstr "{level} · {gate} · {statusLabel}"
 
@@ -2109,6 +2112,9 @@ msgstr "Seed-раунд на $11,5 млн на чолі з Union Square Ventures
 
 msgid "0 keeps all. Otherwise, when a run ends, Anvil deletes older checkpoints. It keeps the best one, those you keep and those another run needs."
 msgstr "0 — зберігати всі. Інакше після завершення запуску Anvil видаляє старі контрольні точки. Залишаються найкраща, ті, що ви вирішили зберегти, і ті, що потрібні іншому запуску."
+
+msgid "0: the same answer each time"
+msgstr "0: щоразу та сама відповідь"
 
 msgid "1 checkpoint saved"
 msgstr "Збережено 1 контрольну точку"
@@ -3927,6 +3933,9 @@ msgstr "за зростанням"
 #. placeholder {0}: dev.name
 msgid "Ask {0} to restart"
 msgstr "Попросити {0} почати знову"
+
+msgid "Ask a follow-up question"
+msgstr "Поставте уточнювальне запитання"
 
 msgid "Ask a member to add you to this channel"
 msgstr "Попросіть учасника додати вас до цього каналу"
@@ -8094,6 +8103,10 @@ msgstr "Налаштуйте вигляд Paradev на своєму пристр
 msgid "Customize keyboard shortcuts for your workflow. Press <0>{0}</0> to open this page anytime."
 msgstr "Налаштуйте комбінації клавіш під свій робочий процес. Натисніть <0>{0}</0>, щоб будь-коли відкрити цю сторінку."
 
+#. placeholder {0}: formatNumber(cut.length)
+msgid "Cut off ({0})"
+msgstr "Обрізані ({0})"
+
 msgid "Cyan"
 msgstr "Блакитний"
 
@@ -9467,6 +9480,9 @@ msgstr "Завершено"
 
 msgid "Ending the call"
 msgstr "Завершення дзвінка"
+
+msgid "Ends with the expected number"
+msgstr "Закінчується очікуваним числом"
 
 msgid "Ensure no regression"
 msgstr "Переконайся, що немає регресії"
@@ -11072,6 +11088,9 @@ msgstr "За знімками worktree до і після цього ходу. �
 msgid "From snapshots of the worktree before and after this turn. Another chat worked here at the same time, so this list has only the files this chat edited with its file tools. Other changes are listed apart."
 msgstr "За знімками worktree до і після цього ходу. Одночасно тут працював інший чат, тому в цьому списку лише файли, які цей чат змінив своїми інструментами для файлів. Інші зміни показано окремо."
 
+msgid "From the expected answer"
+msgstr "За очікуваною відповіддю"
+
 msgid "From your runs"
 msgstr "З ваших запусків"
 
@@ -12424,6 +12443,9 @@ msgstr "Встановлює Paradev на машину, до якої ви ма�
 msgid "Instructions"
 msgstr "Інструкції"
 
+msgid "Instructions that the models get before each prompt"
+msgstr "Інструкції, які моделі отримують перед кожним промптом"
+
 msgid "Integrations"
 msgstr "Інтеграції"
 
@@ -13763,6 +13785,9 @@ msgstr "Найдовший дозволений"
 msgid "Longest allowed ({longest})"
 msgstr "Найдовший дозволений ({longest})"
 
+msgid "Longest answer, in tokens"
+msgstr "Найдовша відповідь, у токенах"
+
 msgid "Longest run (hours)"
 msgstr "Найдовший запуск (години)"
 
@@ -13988,6 +14013,9 @@ msgstr "Дотримуватися наявних патернів"
 
 msgid "Match shortcuts to the labels on your keyboard (e.g. ⌘Z always fires on the key labeled \"Z\" — physical KeyY on QWERTZ). When off, shortcuts are anchored to physical key positions and ignore the current input source."
 msgstr "Зіставляти комбінації клавіш із позначками на клавіатурі (наприклад, ⌘Z завжди спрацьовує на клавіші з позначкою «Z» — фізична KeyY на QWERTZ). Якщо вимкнено, комбінації прив'язані до фізичного розташування клавіш і не враховують поточне джерело введення."
+
+msgid "Matches a regular expression"
+msgstr "Відповідає регулярному виразу"
 
 msgid "Max"
 msgstr "Макс."
@@ -22808,6 +22836,9 @@ msgstr "Почати новий сеанс"
 msgid "Start or stop the workspace run command"
 msgstr "Запустити або зупинити команду запуску робочого простору"
 
+msgid "Start over"
+msgstr "Почати знову"
+
 msgid "Start run"
 msgstr "Почати запуск"
 
@@ -23418,6 +23449,9 @@ msgstr "Системний дизайн"
 msgid "System memory"
 msgstr "Системна пам'ять"
 
+msgid "System prompt"
+msgstr "Системний промпт"
+
 msgid "System RAM share"
 msgstr "Частка системної RAM"
 
@@ -23631,6 +23665,10 @@ msgstr "Скажіть Claude Code або Codex, що ви хочете покр
 msgid "Tell us what is wrong with it. Reporting does not remove the page on its own."
 msgstr "Розкажіть, що з нею не так. Сама скарга не видаляє сторінку."
 
+msgid "Temperature"
+msgstr "Температура"
+
+msgctxt "how random the answers of a model are"
 msgid "Temperature"
 msgstr "Температура"
 
@@ -23869,6 +23907,9 @@ msgstr "Агент використовує свої навички й інст�
 
 msgid "The agent watching the page reads each comment. It updates the page and replies in the thread."
 msgstr "Агент, який стежить за сторінкою, читає кожен коментар. Він оновлює сторінку й відповідає в треді."
+
+msgid "The answer stopped at the length limit."
+msgstr "Відповідь зупинилася на межі довжини."
 
 msgid "The API key is in the system keychain."
 msgstr "Ключ API зберігається в системній в'язці ключів."
