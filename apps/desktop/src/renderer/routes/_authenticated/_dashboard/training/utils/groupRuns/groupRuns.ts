@@ -22,7 +22,7 @@ export interface RunListExperiment {
 }
 
 export type RunListGroup<Run> =
-	| { kind: "needs-you" | "now" | "earlier"; runs: Run[] }
+	| { kind: "needs-you" | "now" | "earlier" | "sorted"; runs: Run[] }
 	| { kind: "experiment"; experiment: RunListExperiment; runs: Run[] };
 
 const isActive = ({ status }: GroupableRun) =>

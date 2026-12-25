@@ -11,6 +11,7 @@ import { rm } from "node:fs/promises";
 import { dirname, join, resolve, sep } from "node:path";
 import {
 	DEFAULT_TRAINING_LIMITS,
+	isDatasetFile,
 	isPaidPlace,
 	minFreeDiskGiB,
 	newestFirst,
@@ -71,9 +72,11 @@ import {
 	readCheckpoints,
 } from "./checkpoints";
 import { pythonVersion, readTrainingCompute } from "./compute";
+import { checkDataset } from "./dataset-check";
 import {
 	AnvilExperiments,
 	assertExperimentAccepts,
+	assertMetricIsWritten,
 	experimentBudget,
 } from "./experiments";
 import {
@@ -89,10 +92,12 @@ import {
 } from "./gpu";
 import { GpuMonitor } from "./gpu-monitor";
 import { HubDownloads } from "./hugging-face";
+import type { KeepAwake } from "./keep-awake";
 import { evaluationPayload, type ModelSource } from "./local-model";
 import { LocalPlayground } from "./local-playground";
 import { ENDED_FILE, STOP_GRACE_MS, startRunProcess } from "./local-process";
 import { LogMetrics } from "./log-metrics";
+import { readMachine } from "./machine";
 import type { AgentNotice, Canceler, FinishedRun } from "./notify-agent";
 import {
 	deleteSnapshot,
@@ -105,16 +110,26 @@ import {
 	readEnvironment,
 	shareSnapshot,
 } from "./reproducibility";
+import {
+	collectResult,
+	RESULT_FOLDER,
+	type ResultPlan,
+	writeResult,
+} from "./result-export";
+import { createRunBranch } from "./run-branch";
 import type { RemoteRunProcess, RunProcess } from "./run-process";
+import { listSavedFiles, previewSavedFiles } from "./saved-files";
 import { folderBytes } from "./storage";
 import { readTinyTextCheckpoint } from "./tiny-text-checkpoint";
 import { TrainingError } from "./training-error";
+import { TrainingSetup } from "./training-setup";
 import {
 	findDivergence,
 	findStopReason,
 	readRunActivity,
 	readTrainingLosses,
 } from "./watchdog";
+import { findRunWorkspacePath } from "./workspace-runs";
 
 const LOG_TAIL_CHARS = 64 * 1024;
 const LOG_FLUSH_MS = 1000;
@@ -180,6 +195,8 @@ export interface AnvilRunsDependencies {
 	gpuOvertakeMs?: number;
 	notifyAgent?: (agent: TerminalAgentBinding, notice: AgentNotice) => void;
 	places?: PlacesDependencies;
+	/** Without it, the computer can go to sleep during a run. */
+	keepAwake?: KeepAwake;
 }
 interface ActiveRun {
 	id: string;
@@ -213,6 +230,7 @@ interface ActiveRun {
 export class AnvilRuns {
 	readonly modelDownloads = new HubDownloads();
 	readonly playground = new LocalPlayground();
+	readonly trainingSetup: TrainingSetup;
 	readonly experiments: AnvilExperiments;
 	readonly places: AnvilPlaces;
 	private readonly gpus = new GpuMonitor(() => this.hasLocalActive());
@@ -246,6 +264,10 @@ export class AnvilRuns {
 			this.cancel(id, by),
 		);
 		this.places = new AnvilPlaces(db, dependencies.places);
+		this.trainingSetup = new TrainingSetup(
+			join(dirname(outputRoot), "training-python"),
+			(python) => this.setPythonPath(python),
+		);
 		this.closeAbandonedRuns("running", "interrupted");
 		this.abandoned = [
 			...this.closeAbandonedRuns("canceling", "failed", true),
@@ -470,6 +492,8 @@ export class AnvilRuns {
 	) {
 		if (this.find(id)) return this.find(id);
 		this.assertAccepts(projectId, options.experimentId);
+		if (options.configuration?.recipe !== "evaluation")
+			await this.assertMetricIsWritten(options.experimentId);
 		if (spec.resume) await this.assertResumable(spec.resume);
 		await this.assertPlaceCanRun(spec, options);
 		const provenance = await this.provenance(projectId, workspaceId, spec, id);
@@ -575,6 +599,7 @@ export class AnvilRuns {
 		const started = this.find(newId);
 		if (started) return { run: started, differences };
 		this.assertAccepts(original.projectId, options.experimentId);
+		await this.assertMetricIsWritten(options.experimentId);
 		if (spec.resume) await this.assertResumable(spec.resume);
 		await this.assertPlaceCanRun(spec, options);
 		if (!exact) {
@@ -697,6 +722,33 @@ export class AnvilRuns {
 		return null;
 	}
 
+	checkDataset(
+		projectId: string,
+		workspaceId: string | undefined,
+		dataset: string,
+	) {
+		const cwd =
+			(workspaceId && this.workspacePath(projectId, workspaceId)) ||
+			this.projectPath(projectId);
+		if (!cwd)
+			throw new TrainingError(
+				"NOT_FOUND",
+				"The project is unavailable on this host.",
+			);
+		const found = isDatasetFile(dataset)
+			? this.findData(projectId, workspaceId, dataset)
+			: dataset;
+		if (!found)
+			throw new TrainingError(
+				"PRECONDITION_FAILED",
+				`The dataset file does not exist: ${dataset}. Give a path relative to the project, or a full path.`,
+			);
+		return checkDataset(found, {
+			interpreter: this.pythonPath() ?? undefined,
+			cwd,
+		});
+	}
+
 	note(id: string, notes: { hypothesis?: string; conclusion?: string }) {
 		this.require(id);
 		if (Object.values(notes).some((value) => value !== undefined))
@@ -723,8 +775,18 @@ export class AnvilRuns {
 				set: { trainingLimits },
 			})
 			.run();
+		this.updateKeepAwake();
 		this.advance();
 		return this.limits();
+	}
+
+	/** A run on the user's own machine goes on without this computer. */
+	private updateKeepAwake() {
+		const { keepAwake } = this.dependencies;
+		if (!this.limits().keepAwake) return keepAwake?.stop();
+		keepAwake?.set(
+			[...this.active.values()].some(({ place }) => place?.kind !== "ssh"),
+		);
 	}
 
 	private require(id: string): Run {
@@ -741,6 +803,12 @@ export class AnvilRuns {
 				`The queue already holds ${maxQueuedRuns} runs, the limit on this host. Wait for a run to finish.`,
 			);
 		if (experimentId) assertExperimentAccepts(this.db, experimentId, projectId);
+	}
+
+	/** A proposal must pass this too, before a person sees it. */
+	async assertMetricIsWritten(experimentId: string | undefined) {
+		if (experimentId)
+			await assertMetricIsWritten(this.db, this.outputRoot, experimentId);
 	}
 
 	private async assertHasGpus(spec: RunSpec) {
@@ -791,6 +859,31 @@ export class AnvilRuns {
 		return { cwd, workspaceId: undefined };
 	}
 
+	/** The files that a run would save now. Null if Anvil would save no code. */
+	filesToSave(projectId: string, workspaceId?: string) {
+		const cwd = workspaceId
+			? this.workspacePath(projectId, workspaceId)
+			: this.projectPath(projectId);
+		return cwd ? previewSavedFiles(cwd) : null;
+	}
+
+	/** The files that a run saved although they are not in its commit. */
+	savedFiles(id: string) {
+		const run = this.require(id);
+		const snapshot = run.provenance?.snapshot;
+		if (!snapshot)
+			throw new TrainingError(
+				"PRECONDITION_FAILED",
+				"Anvil has no saved code for this run.",
+			);
+		return listSavedFiles(this.checkout(run).cwd, snapshot).catch(() => {
+			throw new TrainingError(
+				"PRECONDITION_FAILED",
+				"The saved code of this run is not in this repository.",
+			);
+		});
+	}
+
 	/** What changed in the code from the run `from` to the run `id`, and what `from` ran with. */
 	async codeDiff(id: string, from: string) {
 		const run = this.require(id);
@@ -818,6 +911,116 @@ export class AnvilRuns {
 			);
 		});
 		return { patch, baseline: baseline.provenance };
+	}
+
+	/** Makes a branch with the code of a run, and says in its commit what the run showed. */
+	async createBranch(id: string) {
+		const run = this.require(id);
+		const snapshot = run.provenance?.snapshot;
+		if (!snapshot)
+			throw new TrainingError(
+				"PRECONDITION_FAILED",
+				"Anvil has no saved code for this run.",
+			);
+		const { metrics } = await this.artifacts(id);
+		const results = Object.entries(metrics ?? {}).map(
+			([name, value]) => `- ${name}: ${value}`,
+		);
+		return createRunBranch(this.checkout(run).cwd, {
+			id,
+			name: run.spec.name,
+			args: run.spec.args,
+			snapshot,
+			notes: [
+				...(run.hypothesis ? [`Hypothesis: ${run.hypothesis}`] : []),
+				...(run.conclusion ? [`Conclusion: ${run.conclusion}`] : []),
+				...(results.length > 0 ? [`Results:\n${results.join("\n")}`] : []),
+			],
+		}).catch((error) => {
+			const reason = String(error);
+			throw new TrainingError(
+				"PRECONDITION_FAILED",
+				/reference already exists/.test(reason)
+					? "This run already has a branch."
+					: "Git could not make the branch. The saved code may not be in this repository.",
+			);
+		});
+	}
+
+	/** The files of a folder that shows how a run was made. Without `write`, only their names. */
+	async exportResult(
+		id: string,
+		{ write }: { write: boolean },
+	): Promise<ResultPlan & { path: string }> {
+		const run = this.require(id);
+		if (["queued", "running", "canceling"].includes(run.status))
+			throw new TrainingError(
+				"PRECONDITION_FAILED",
+				"Wait for the run to end before you export it.",
+			);
+		// Its arguments hold the test rows.
+		if (run.configuration?.recipe === "evaluation")
+			throw new TrainingError(
+				"PRECONDITION_FAILED",
+				"Export the run that trained the model, not its evaluation.",
+			);
+		const { samples, dataReport } = await this.progress(id);
+		const { metrics } = await this.artifacts(id);
+		const snapshot = run.provenance?.snapshot;
+		const checkout = snapshot ? this.checkout(run).cwd : undefined;
+		const { contents, plan } = await collectResult(
+			{
+				...run,
+				samples,
+				dataReport,
+				metrics,
+				others: await this.relatedResults(run),
+			},
+			snapshot && checkout ? { cwd: checkout, snapshot } : null,
+			[checkout, this.projectPath(run.projectId)].filter(
+				(path) => !!path,
+			) as string[],
+		);
+		const path = join(this.outputRoot, id, RESULT_FOLDER);
+		if (write) await writeResult(path, contents);
+		return { ...plan, path };
+	}
+
+	/** The finished runs to judge a run against: other seeds, and its experiment. */
+	private async relatedResults(run: Run) {
+		const setup = (other: Pick<Run, "spec" | "provenance">) =>
+			JSON.stringify([
+				other.spec.command,
+				other.spec.args,
+				other.provenance?.code,
+			]);
+		const others = this.db
+			.select()
+			.from(anvilTrainingRuns)
+			.where(
+				and(
+					eq(anvilTrainingRuns.projectId, run.projectId),
+					eq(anvilTrainingRuns.status, "succeeded"),
+					ne(anvilTrainingRuns.id, run.id),
+				),
+			)
+			.orderBy(desc(anvilTrainingRuns.createdAt))
+			.limit(1000)
+			.all()
+			.filter(
+				(other) =>
+					other.configuration?.recipe !== "evaluation" &&
+					((run.experimentId && other.experimentId === run.experimentId) ||
+						setup(other) === setup(run)),
+			)
+			.slice(0, 50);
+		return Promise.all(
+			others.map(async ({ id, spec }) => ({
+				name: spec.name,
+				seed: spec.seed ?? null,
+				metrics: (await this.artifacts(id)).metrics,
+			})),
+		);
 	}
 
 	/** Repeats and resumed runs stay in the experiment while it is active. */
@@ -933,6 +1136,15 @@ export class AnvilRuns {
 	}
 
 	/** Turns a run and one of its checkpoints into something that a script can open. */
+	/** Without a request, the queue hides NVIDIA GPUs from the script. */
+	async evaluationGpuCount(source: ModelSource) {
+		if (source.tiny) return undefined;
+		const gpus = await (this.dependencies.discoverGpus ?? discoverGpus)().catch(
+			() => [],
+		);
+		return gpus.length > 0 ? 1 : undefined;
+	}
+
 	async modelSource({
 		model,
 		checkpointRunId,
@@ -1054,6 +1266,67 @@ export class AnvilRuns {
 				? `The run "${name}" needs a checkpoint of this run. Wait for it to end, or cancel it.`
 				: `The proposal "${name}" needs a checkpoint of this run. Approve or decline it first.`,
 		);
+	}
+
+	/** Removes a downloaded model. False while it downloads. */
+	async removeModel(model: string) {
+		const name = model.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+		// `org/model` must not match `org/model-large`.
+		const mention = new RegExp(`(?<![\\w./-])${name}(?![\\w./-])`);
+		const user = this.db
+			.select({
+				spec: anvilTrainingRuns.spec,
+				configuration: anvilTrainingRuns.configuration,
+				place: anvilTrainingRuns.place,
+			})
+			.from(anvilTrainingRuns)
+			.where(
+				inArray(anvilTrainingRuns.status, ["queued", "running", "canceling"]),
+			)
+			.all()
+			.find(
+				({ spec, configuration, place }) =>
+					// Another machine has its own copy.
+					!place &&
+					(configuration?.model === model ||
+						mention.test([...spec.args, evaluationPayload(spec)].join("\n"))),
+			);
+		if (user)
+			throw new TrainingError(
+				"PRECONDITION_FAILED",
+				`The run "${user.spec.name}" uses this model. Wait for it to end, or cancel it.`,
+			);
+		return this.modelDownloads.remove(model);
+	}
+
+	/** Keeps the best and the last checkpoint of each ended run. With `onlyList`, counts the others. */
+	async removeOldCheckpoints({ onlyList }: { onlyList: boolean }) {
+		const runs = this.db
+			.select({ id: anvilTrainingRuns.id })
+			.from(anvilTrainingRuns)
+			// The script of an interrupted run can still be writing.
+			.where(
+				inArray(anvilTrainingRuns.status, ["succeeded", "failed", "canceled"]),
+			)
+			.all();
+		const total = { runs: 0, checkpoints: 0, bytes: 0 };
+		for (const { id } of runs) {
+			const { removed, bytes } = await pruneCheckpoints(
+				join(this.outputRoot, id),
+				{
+					keepLast: 1,
+					marks: () => this.marks(id),
+					isNeeded: (name) => Boolean(this.dependent(id, name)),
+					onlyList,
+				},
+			);
+			if (removed.length === 0) continue;
+			total.runs += 1;
+			total.checkpoints += removed.length;
+			total.bytes += bytes;
+		}
+		if (!onlyList) this.advance();
+		return total;
 	}
 
 	/** The disk space of each run, largest first. */
@@ -1325,9 +1598,11 @@ export class AnvilRuns {
 	// The supervisor outlives the host, so shutdown does not wait for the trainer.
 	async stop() {
 		this.stopped = true;
+		this.dependencies.keepAwake?.stop();
 		this.playground.stop();
 		this.recovery.resolve();
 		this.modelDownloads.stop();
+		this.trainingSetup.cancel();
 		this.gpus.stop();
 		this.places.stop();
 		clearTimeout(this.diskRetry);
@@ -1876,7 +2151,7 @@ export class AnvilRuns {
 	private runFolder({ projectId, provenance }: StoredRun) {
 		const workspaceId = provenance?.workspaceId ?? null;
 		const cwd = workspaceId
-			? this.workspacePath(projectId, workspaceId)
+			? findRunWorkspacePath(this.db, projectId, workspaceId)
 			: this.projectPath(projectId);
 		if (!cwd)
 			throw new Error(
@@ -1953,7 +2228,7 @@ export class AnvilRuns {
 		// Code can change while the run waits. Record the code that the run used.
 		const waited = Date.now() - run.createdAt > QUEUE_WAIT_MS;
 		// Another machine gets the code from the launch and reports its own Python.
-		const [environment, data, code] = await Promise.all([
+		const [environment, data, code, machine] = await Promise.all([
 			run.place ? undefined : readEnvironment(run.spec.command, cwd),
 			// ANVIL: the script of an exact local run reads the saved copy.
 			fingerprintData(
@@ -1963,6 +2238,7 @@ export class AnvilRuns {
 			waited && !exact && !run.place
 				? readCode(cwd, run.spec.args, run.id)
 				: null,
+			run.place ? undefined : readMachine(),
 		]);
 		if (this.stopped) return;
 		this.update(run.id, {
@@ -1975,6 +2251,7 @@ export class AnvilRuns {
 						: code.tree !== tree,
 				}),
 				...(environment !== undefined && { environment }),
+				...(machine && { machine }),
 				data,
 			},
 		});
@@ -2036,6 +2313,7 @@ export class AnvilRuns {
 			setTimeout(() => this.end(active, exitCode), OUTPUT_DRAIN_MS).unref();
 		});
 		this.active.set(id, active);
+		this.updateKeepAwake();
 		lease?.compromised.addEventListener(
 			"abort",
 			() => {
@@ -2241,6 +2519,7 @@ export class AnvilRuns {
 			return;
 		}
 		this.active.delete(active.id);
+		if (!this.stopped) this.updateKeepAwake();
 		void active.lease?.release();
 		this.notify(active.id, status, active.canceledBy);
 		this.advance();

@@ -6,6 +6,10 @@ import {
 	isSupersetManagedHookCommand,
 	writeFileIfChanged,
 } from "./agent-wrappers-common";
+import {
+	getPerTerminalHookCommand,
+	isPerTerminalHookCommand,
+} from "./anvil-hook-command";
 import { getTemplatePath } from "./config";
 import {
 	ensureManagedJsonHooks,
@@ -44,9 +48,8 @@ export function getCursorHookScriptContent(): string {
 		.replaceAll("{{APP_HOME_DIR_NAME}}", APP_HOME_DIR_NAME);
 }
 
-// Cursor invokes the hook script with the event name as argv; the script
-// path is absolute (per-install), so the outside-Superset guard lives inside
-// the script rather than in the registered command.
+// Cursor invokes the hook script with the event name as argv.
+// ANVIL: the script is that of the app that owns the terminal, not one install's.
 const CURSOR_MANAGED_EVENT_ARGS: Record<string, string> = {
 	sessionStart: "SessionStart",
 	sessionEnd: "SessionEnd",
@@ -77,7 +80,11 @@ function cursorHooksSpec(
 				eventName,
 				[
 					{
-						command: `${hookScriptPath} ${arg}`,
+						command: getPerTerminalHookCommand(CURSOR_HOOK_SCRIPT_NAME, {
+							arg,
+							reply:
+								arg === "PermissionRequest" ? '{"continue":true}' : undefined,
+						}),
 						...(eventName === "postToolUse" ||
 						eventName === "postToolUseFailure"
 							? { matcher: CURSOR_POST_TOOL_MATCHER }
@@ -88,6 +95,7 @@ function cursorHooksSpec(
 		),
 		cleanEntry: (entry) =>
 			entry.command?.includes(hookScriptPath) ||
+			isPerTerminalHookCommand(entry.command, CURSOR_HOOK_SCRIPT_NAME) ||
 			isSupersetManagedHookCommand(
 				entry.command,
 				CURSOR_HOOK_SCRIPT_NAME,

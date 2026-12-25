@@ -88,8 +88,22 @@ learning rate if you want to.</li>
 <tr><td>Plain text</td><td><code>text</code></td></tr>
 </tbody>
 </table></div>
-<p>Anvil keeps 10% of the rows, from 2 to 100, to measure the validation loss before
-and after training. The split is the same for each seed.</p>
+<p>A conversation teaches each assistant turn. User turns at the end are dropped.</p>
+<p>Anvil keeps about 10% of the rows, from 2 to 100 different rows, to measure the
+validation loss before and after training. The content of a row decides its
+side, so the seed and the number of examples do not change these rows. The
+number of examples limits the training rows only, and the seed decides which
+rows those are. For a dataset on Hugging Face, Anvil reads the first 10,000 rows,
+or 1.25 times the number of examples if that is more. The held-out rows come from
+the first 10,000.</p>
+<p>A broken or empty row is left out, and so is a row with no answer within 512
+tokens. The page of the run shows how many rows were used, held out and left
+out. Training stops with an error if a loss is not a number.</p>
+<p>The recipe records the version of the model and the dataset on Hugging Face. A
+repeat or a resumed run uses the same versions.</p>
+<p>Each checkpoint keeps the optimizer, the step and the history. <code>resume</code> goes on
+to the number of steps of the first run. A checkpoint from an older Anvil keeps
+only the weights, so its step count starts again.</p>
 <p>The recipe uses MLX on Apple chips, and PEFT on NVIDIA GPUs or the processor.
 Install the packages in the Python that Anvil uses:</p>
 <pre class="command" tabindex="0"><code class="language-bash">python3 -m pip install mlx-lm datasets torch transformers    # Apple chips

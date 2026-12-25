@@ -44,7 +44,7 @@ export function ModelPane({
 			entry={listed ?? hub.data ?? null}
 			isLoading={!listed && !saved && hub.isPending}
 			download={saved}
-			canDownload={!models.active && !models.download.isPending}
+			canDownload={!models.download.isPending}
 			memory={trainingMemory(compute)}
 			freeDiskBytes={compute?.freeDiskBytes ?? null}
 			results={modelResults(id, history)}

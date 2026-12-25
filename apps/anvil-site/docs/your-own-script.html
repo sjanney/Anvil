@@ -84,9 +84,26 @@ instead of the spec, which is saved in the run history.</p>
 <tr><td><code>checkpoints/</code></td><td>One file or folder for each checkpoint</td></tr>
 </tbody>
 </table></div>
+<p>Text in these files is ignored, and the numbers beside it count. The chart covers
+the whole run. For a long run it shows a few hundred points, and keeps the first,
+the last, and the highest and lowest of each part.</p>
 <p>If the script writes no metrics files, Anvil reads its output instead. It knows
 the logs of Hugging Face Trainer, and lines such as <code>step 10 loss 0.5</code>. It also
 finds checkpoints that Trainer saves in the project.</p>
+<h2 id="checkpoints">Checkpoints</h2>
+<p>Anvil copies the checkpoints of a script into the folder of its run, with their
+subfolders. It does not follow symbolic links. If two runs used the same folder
+when a checkpoint was written, Anvil does not guess which one saved it. The
+output of the run says where the files are.</p>
+<p>Checkpoints are in order of their training step: from <code>anvil_checkpoint.json</code>,
+then <code>trainer_state.json</code>, then the number in the name. <strong>Best</strong> is the lowest
+validation loss, or the best value of the metric of an experiment. If the
+checkpoints do not have that metric, or have several validation losses and none
+is called <code>validation_loss</code>, <code>eval_loss</code> or <code>val_loss</code>, no checkpoint is best.</p>
+<p>Anvil keeps every checkpoint. To remove old ones, set <strong>Last checkpoints to
+keep</strong> under <strong>Compute</strong>, <strong>Limits</strong>. When a run ends, Anvil then keeps the best
+checkpoint and that many of the last ones. It also keeps every checkpoint that
+you chose to <strong>Always keep</strong>, that another run needs, or that has no score.</p>
 <p>Without <code>gpuCount</code> or <code>gpuIds</code>, CUDA devices are hidden and the script runs on
 the CPU. A script can always use the GPU of a Mac.</p>
 </div>

@@ -76,7 +76,7 @@ Anvil runs one CPU job at a time. GPU jobs run side by side when their GPUs are 
 
 ## While it runs
 
-When a run ends, Anvil sends a message to your session if `willNotify` was true in the answer to the launch. If it was false, `notifyReason` says why: use `anvil run wait ID` in the background. This includes runs that are canceled or interrupted, and proposals that the user declines or changes. Do not start a canceled run or a declined proposal again unless the user asks. Finish your turn and tell the user what is running. Do not poll in a loop. If no message arrives, read the run when the user returns.
+When a run ends, Anvil sends a message to your session if `willNotify` was true in the answer to the launch. If it was false, `notifyReason` says why: use `anvil run wait ID` in the background. This includes runs that are canceled or interrupted, and proposals that the user declines or changes. Do not start a canceled run or a declined proposal again unless the user asks. Finish your turn and tell the user what is running. Do not poll in a loop. For a long run, ask for one message on the way with `run_alert` or `anvil run alert ID`, for example when the loss is above a value, or when no new metrics arrive for 30 minutes. If no message arrives, read the run when the user returns.
 
 ## When it stops
 

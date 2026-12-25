@@ -14,6 +14,7 @@ import { pipeline } from "node:stream/promises";
 import { boolean, CLIError, string } from "@superset/cli-framework";
 import { CANONICAL_URLS } from "@superset/shared/constants";
 import { acquireInstallUpdateLock } from "@superset/shared/install-update-lock";
+import { refuseInAnvil } from "../../lib/anvil-unavailable";
 import { command } from "../../lib/command";
 import { env, isDesktopBundled } from "../../lib/env";
 import { atomicReplace, backupRootFor } from "./atomic-replace";
@@ -111,7 +112,9 @@ function resolveInstallRoot(): string {
 
 export default command({
 	sandbox: false,
-	description: "Update the Anvil CLI and host service to the latest release",
+	// ANVIL
+	description:
+		"Not available: the Anvil CLI is part of the Anvil app and updates with it",
 	skipMiddleware: true,
 	options: {
 		check: boolean().desc("Only check for updates; don't install"),
@@ -124,6 +127,7 @@ export default command({
 		),
 	},
 	run: async ({ options }) => {
+		refuseInAnvil("update"); // ANVIL: this would replace the CLI with Paradev's.
 		if (isDesktopBundled()) {
 			throw new CLIError(
 				"This CLI is bundled with the Anvil desktop app and updates together with the app.",

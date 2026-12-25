@@ -16,6 +16,8 @@ export interface ExperimentRow {
 	status: ExperimentStatus;
 	conclusion: string | null;
 	createdAt: number;
+	/** Since when nothing runs and no agent continues it. */
+	stalledAt?: number | null;
 }
 
 export function ExperimentList({
@@ -70,13 +72,24 @@ export function ExperimentList({
 									)}
 									{` · ${formatRelativeTime(experiment.createdAt, now)}`}
 								</span>
+								{experiment.stalledAt != null && (
+									<span className="block text-muted-foreground text-xs">
+										<Trans>
+											Nothing is running, and its agent has stopped. Open it to
+											continue.
+										</Trans>
+									</span>
+								)}
 								{experiment.conclusion && (
 									<span className="line-clamp-2 block text-muted-foreground text-xs">
 										{experiment.conclusion}
 									</span>
 								)}
 							</span>
-							<ExperimentStatusBadge status={experiment.status} />
+							<ExperimentStatusBadge
+								status={experiment.status}
+								isStalled={experiment.stalledAt != null}
+							/>
 							<LuChevronRight
 								aria-hidden
 								className="size-3.5 shrink-0 text-muted-foreground"

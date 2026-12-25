@@ -3,6 +3,8 @@ import { Button } from "@superset/ui/button";
 import { cn } from "@superset/ui/utils";
 import { useLayoutEffect, useRef, useState } from "react";
 import { LuArrowDown } from "react-icons/lu";
+import { OutputTools } from "./components/OutputTools";
+import { splitMatches } from "./utils/splitMatches";
 
 /** How close to the end still counts as reading the end. */
 const END_SLACK = 8;
@@ -10,14 +12,29 @@ const END_SLACK = 8;
 interface RunOutputProps {
 	logTail: string;
 	logTruncated: boolean;
-	/** Takes all the height that its parent has. */
+	/** Takes all the height that its parent has, and adds search, copy and download. */
 	fill?: boolean;
+	fileName?: string;
+	/** The line that says why the run failed. */
+	errorLine?: string | null;
 }
 
-export function RunOutput({ logTail, logTruncated, fill }: RunOutputProps) {
+export function RunOutput({
+	logTail,
+	logTruncated,
+	fill,
+	fileName = "output.log",
+	errorLine,
+}: RunOutputProps) {
 	const ref = useRef<HTMLPreElement>(null);
 	const [isAtEnd, setAtEnd] = useState(true);
 	const [shown, setShown] = useState(logTail);
+	const [query, setQuery] = useState("");
+	const [wanted, setWanted] = useState(0);
+	const mark = useRef<HTMLElement>(null);
+	const parts = splitMatches(shown, query);
+	const matchCount = (parts.length - 1) / 2;
+	const current = Math.min(wanted, matchCount - 1);
 	// A long log drops its oldest lines. Away from the end, that would move the text.
 	if (shown !== logTail && (isAtEnd || logTail.startsWith(shown)))
 		setShown(logTail);
@@ -25,6 +42,17 @@ export function RunOutput({ logTail, logTruncated, fill }: RunOutputProps) {
 		const log = ref.current;
 		if (log && isAtEnd && shown) log.scrollTop = log.scrollHeight;
 	}, [shown, isAtEnd]);
+	// biome-ignore lint/correctness/useExhaustiveDependencies: only another match may move the text, not new output.
+	useLayoutEffect(() => {
+		const log = ref.current;
+		if (log && mark.current)
+			log.scrollTop =
+				mark.current.offsetTop - log.offsetTop - log.clientHeight / 2;
+	}, [query, current]);
+	const search = (text: string, match = 0) => {
+		setQuery(text);
+		setWanted(match);
+	};
 	if (!logTail.trim()) {
 		return (
 			<p className="text-muted-foreground text-sm">
@@ -34,6 +62,22 @@ export function RunOutput({ logTail, logTruncated, fill }: RunOutputProps) {
 	}
 	return (
 		<div className={cn("flex flex-col gap-2", fill && "h-full min-h-0")}>
+			{fill && (
+				<OutputTools
+					log={logTail}
+					fileName={fileName}
+					query={query}
+					current={current}
+					matchCount={matchCount}
+					onSearch={search}
+					onMove={setWanted}
+					onShowError={
+						errorLine
+							? () => search(errorLine, Number.POSITIVE_INFINITY)
+							: undefined
+					}
+				/>
+			)}
 			{logTruncated && (
 				<p className="text-muted-foreground text-xs">
 					<Trans>Only the latest output is kept.</Trans>
@@ -52,7 +96,24 @@ export function RunOutput({ logTail, logTruncated, fill }: RunOutputProps) {
 						fill ? "min-h-0 flex-1" : "max-h-[420px]",
 					)}
 				>
-					{shown}
+					{parts.map((part, index) => {
+						if (index % 2 === 0) return part;
+						const isCurrent = (index - 1) / 2 === current;
+						return (
+							<mark
+								// biome-ignore lint/suspicious/noArrayIndexKey: a match is its place in the text.
+								key={index}
+								ref={isCurrent ? mark : undefined}
+								aria-current={isCurrent || undefined}
+								className={cn(
+									"rounded-sm text-inherit",
+									isCurrent ? "bg-(--highlight-active)" : "bg-highlight-match",
+								)}
+							>
+								{part}
+							</mark>
+						);
+					})}
 				</pre>
 				{!isAtEnd && (
 					<Button

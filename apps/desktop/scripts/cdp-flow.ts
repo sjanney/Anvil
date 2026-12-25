@@ -315,6 +315,16 @@ function findInPage(spec: FindSpec): Found {
 		if (spec.enabled && disabled) {
 			return { ok: false, gone: false, why: "disabled", count };
 		}
+		// ANVIL: a slow machine draws few frames, so a menu that opens can look still.
+		const isAnimated = document.getAnimations().some((animation) => {
+			const effect = animation.effect as KeyframeEffect | null;
+			return (
+				animation.playState === "running" &&
+				effect?.getComputedTiming().endTime !== Number.POSITIVE_INFINITY &&
+				effect?.target?.contains(el)
+			);
+		});
+		if (isAnimated) return { ok: false, gone: false, why: "animated", count };
 		const top = topAt(at);
 		const why = blocker(top);
 		if (why) return { ok: false, gone: false, outside: !top, why, count };

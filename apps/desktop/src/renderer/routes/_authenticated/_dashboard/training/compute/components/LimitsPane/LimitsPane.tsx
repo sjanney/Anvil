@@ -3,16 +3,22 @@ import { Trans } from "@lingui/react/macro";
 import { Button } from "@superset/ui/button";
 import { Input } from "@superset/ui/input";
 import { Label } from "@superset/ui/label";
+import { Switch } from "@superset/ui/switch";
 import { type FormEvent, type ReactNode, useId, useState } from "react";
 import { ComputePane } from "../ComputePane";
 import { ComputeVerdict } from "../ComputeVerdict";
 import { SpendingFields } from "./components/SpendingFields";
 
 export interface LimitsValue
-	extends Omit<TrainingLimits, "maxQueuedRuns" | "keepLastCheckpoints"> {
+	extends Omit<
+		TrainingLimits,
+		"maxQueuedRuns" | "keepLastCheckpoints" | "keepAwake"
+	> {
 	interpreter: string | null;
 	/** Absent for a host that cannot remove old checkpoints. */
 	keepLastCheckpoints?: number;
+	/** Absent for a host that cannot keep its computer awake. */
+	keepAwake?: boolean;
 }
 
 function readSpending(form: HTMLFormElement): SpendingLimits {
@@ -33,6 +39,9 @@ function readForm(form: HTMLFormElement): LimitsValue {
 		...(data.has("checkpoints") && {
 			keepLastCheckpoints: Math.round(Number(data.get("checkpoints"))),
 		}),
+		...(form.elements.namedItem("keepAwake") && {
+			keepAwake: data.has("keepAwake"),
+		}),
 	};
 }
 
@@ -44,6 +53,7 @@ export function LimitsPane({
 	error,
 	onSave,
 	back,
+	setup,
 }: {
 	value: LimitsValue;
 	/** Set when this host can rent GPUs. */
@@ -53,6 +63,8 @@ export function LimitsPane({
 	/** The spending limits come only when they changed. */
 	onSave: (value: LimitsValue, spending?: SpendingLimits) => void;
 	back?: ReactNode;
+	/** If the Python has the training packages. */
+	setup?: ReactNode;
 }) {
 	const id = useId();
 	const [isChanged, setChanged] = useState(false);
@@ -62,6 +74,7 @@ export function LimitsPane({
 		value.stallMinutes,
 		value.minFreeDiskGiB,
 		value.keepLastCheckpoints,
+		value.keepAwake,
 		spending?.maxUsdPerMonth,
 		spending?.maxUsdPerRun,
 	]);
@@ -181,7 +194,7 @@ export function LimitsPane({
 				id={id}
 				key={`${saved}:${resets}`}
 				onSubmit={submit}
-				onInput={(event) => {
+				onChange={(event) => {
 					const form = readForm(event.currentTarget);
 					const money = spending && readSpending(event.currentTarget);
 					setChanged(
@@ -191,6 +204,7 @@ export function LimitsPane({
 							form.stallMinutes,
 							form.minFreeDiskGiB,
 							form.keepLastCheckpoints,
+							form.keepAwake,
 							money?.maxUsdPerMonth,
 							money?.maxUsdPerRun,
 						]) !== saved,
@@ -218,6 +232,7 @@ export function LimitsPane({
 							one in your virtual environment.
 						</Trans>
 					</p>
+					{setup}
 				</div>
 				{fields.map(({ name, label, hint, min, max, defaultValue }) => (
 					<div key={name} className="contents">
@@ -243,6 +258,31 @@ export function LimitsPane({
 						</div>
 					</div>
 				))}
+				{value.keepAwake !== undefined && (
+					<>
+						<Label
+							htmlFor={`${id}-awake`}
+							className="h-8 items-center font-normal text-[13px]"
+						>
+							<Trans>Keep a Mac awake during runs</Trans>
+						</Label>
+						<div className="space-y-1.5">
+							<div className="flex h-8 items-center">
+								<Switch
+									id={`${id}-awake`}
+									name="keepAwake"
+									defaultChecked={value.keepAwake}
+								/>
+							</div>
+							<p className="text-muted-foreground text-xs">
+								<Trans>
+									Also for 10 minutes after a run, so that an agent can start
+									the next one. A Mac with a closed lid still sleeps.
+								</Trans>
+							</p>
+						</div>
+					</>
+				)}
 				{spending && <SpendingFields id={id} value={spending} />}
 			</form>
 			{error && (

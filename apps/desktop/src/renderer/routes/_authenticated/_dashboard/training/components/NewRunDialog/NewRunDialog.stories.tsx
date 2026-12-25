@@ -2,6 +2,7 @@ import type { Meta, StoryObj } from "@storybook/react-vite";
 import { type ComponentProps, useState } from "react";
 import { expect, fn, userEvent, waitFor, within } from "storybook/test";
 import { PROJECTS } from "../../fixtures";
+import { SavedFiles } from "../SavedFiles";
 import { NewRunDialog } from "./NewRunDialog";
 
 const meta = {
@@ -23,6 +24,35 @@ export default meta;
 type Story = StoryObj<typeof meta>;
 
 export const Empty: Story = {};
+
+export const FilesThatWillBeSaved: Story = {
+	args: {
+		filesToSave: () => (
+			<SavedFiles
+				isPreview
+				files={[
+					{
+						path: "data/customer-notes.jsonl",
+						change: "new",
+						sizeBytes: 482_113,
+					},
+				]}
+				total={1}
+				totalBytes={482_113}
+			/>
+		),
+	},
+	play: async ({ args }) => {
+		const dialog = within(document.body);
+		await userEvent.click(
+			await dialog.findByRole("button", { name: /will save 1 uncommitted/ }),
+		);
+		await expect(
+			await dialog.findByText("data/customer-notes.jsonl"),
+		).toBeVisible();
+		await expect(args.onLaunch).not.toHaveBeenCalled();
+	},
+};
 
 export const StaysOpenWhenFocusLeaves: Story = {
 	render: (args) => (
@@ -118,7 +148,11 @@ async function chooseRecipe(name: string) {
 }
 
 export const FineTune: Story = {
-	args: { guidedAvailable: true, compute: COMPUTE },
+	args: {
+		guidedAvailable: true,
+		compute: COMPUTE,
+		dataCheck: ({ dataset }) => <p>Checked {dataset}</p>,
+	},
 	play: async ({ args }) => {
 		const dialog = within(document.body);
 		await userEvent.type(
@@ -131,6 +165,7 @@ export const FineTune: Story = {
 		);
 		await userEvent.click(dialog.getByRole("button", { name: "Review" }));
 		await expect(await dialog.findByText("Apple M4 Pro")).toBeVisible();
+		await expect(dialog.getByText("Checked data/tickets.jsonl")).toBeVisible();
 		await userEvent.click(dialog.getByRole("button", { name: "Start run" }));
 		await expect(args.onLaunch).toHaveBeenCalledWith({
 			projectId: "proj-support",
@@ -248,6 +283,24 @@ const PLACES: ComponentProps<typeof NewRunDialog>["places"] = {
 	},
 };
 
+export const NeedsPackages: Story = {
+	args: {
+		guidedAvailable: true,
+		compute: COMPUTE,
+		places: PLACES,
+		setup: <button type="button">Set up training</button>,
+	},
+	play: async () => {
+		const dialog = within(document.body);
+		const setup = () =>
+			dialog.queryByRole("button", { name: "Set up training" });
+		await dialog.findByRole("combobox", { name: "Recipe" });
+		await expect(setup()).toBeInTheDocument();
+		await userEvent.click(dialog.getByRole("radio", { name: /RTX 4090/ }));
+		await expect(setup()).not.toBeInTheDocument();
+	},
+};
+
 export const RentedGpu: Story = {
 	args: {
 		guidedAvailable: true,
@@ -343,6 +396,32 @@ export const SettingOutOfRange: Story = {
 		).toHaveAccessibleDescription("Enter a value.");
 		await expect(dialog.queryByText(/learningRate/)).not.toBeInTheDocument();
 		await expect(args.onLaunch).not.toHaveBeenCalled();
+	},
+};
+
+export const ExplainsASetting: Story = {
+	args: { guidedAvailable: true },
+	play: async () => {
+		const dialog = within(document.body);
+		await userEvent.click(
+			await dialog.findByRole("button", { name: "Training settings" }),
+		);
+		await userEvent.click(
+			await dialog.findByRole("button", {
+				name: "What does “Learning rate” mean?",
+			}),
+		);
+		await waitFor(() =>
+			expect(
+				within(document.body).getByText(
+					/How much the model changes at each step/,
+				),
+			).toBeVisible(),
+		);
+		await userEvent.keyboard("{Escape}");
+		await expect(
+			dialog.getByRole("spinbutton", { name: "Learning rate" }),
+		).toBeVisible();
 	},
 };
 

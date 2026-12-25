@@ -1,4 +1,5 @@
 import { Trans, useLingui } from "@lingui/react/macro";
+import { formatElapsed } from "@superset/i18n/format";
 import { useFormat } from "@superset/i18n/use-format";
 import { Button } from "@superset/ui/button";
 import { Kbd } from "@superset/ui/kbd";
@@ -10,6 +11,8 @@ import { RUN_COLORS } from "../../constants";
 import type { TrainingRunRow } from "../../types";
 import { distinctNames } from "../../utils/distinctNames";
 import type { RunListGroup } from "../../utils/groupRuns";
+import { metricFormat, metricLabel } from "../../utils/runMetrics";
+import type { RunSort } from "../../utils/sortRuns";
 import { RunListRow } from "../RunListRow";
 
 const STEP: Record<string, number> = {
@@ -25,6 +28,7 @@ export interface RunListProps {
 	openProposalId?: string | null;
 	onOpenProposal?: (proposalId: string) => void;
 	groups: RunListGroup<TrainingRunRow>[];
+	sort?: RunSort;
 	placeNameOf?: (run: TrainingRunRow) => string | null;
 	isLoading: boolean;
 	now: number;
@@ -47,6 +51,7 @@ export function RunList({
 	openProposalId,
 	onOpenProposal,
 	groups,
+	sort = { by: "date" },
 	placeNameOf,
 	isLoading,
 	now,
@@ -61,6 +66,20 @@ export function RunList({
 }: RunListProps) {
 	const { t } = useLingui();
 	const { formatNumber } = useFormat();
+
+	const sortLabel = sort.by === "metric" ? metricLabel(sort.key) : t`Duration`;
+	/** What the list is sorted by, so that the order explains itself. */
+	const sortedValue = (run: TrainingRunRow) => {
+		if (sort.by === "date") return undefined;
+		if (sort.by === "duration")
+			return run.startedAt === null
+				? "—"
+				: formatElapsed(run.startedAt, run.finishedAt ?? now);
+		const value = run.metrics?.[sort.key];
+		return value === undefined
+			? "—"
+			: formatNumber(value, metricFormat(sort.key, value));
+	};
 
 	const handleKeyDown = (event: KeyboardEvent<HTMLDivElement>) => {
 		if (event.metaKey || event.ctrlKey || event.altKey) return;
@@ -147,6 +166,7 @@ export function RunList({
 								isExperiment
 									? group.experiment.goal
 									: {
+											sorted: sortLabel,
 											"needs-you": t`Needs you`,
 											now: t({ message: "Now", context: "training runs" }),
 											earlier: t({
@@ -188,7 +208,9 @@ export function RunList({
 								</button>
 							) : (
 								<h3 className="flex h-7 items-center px-3.5 text-muted-foreground text-xs">
-									{group.kind === "needs-you" ? (
+									{group.kind === "sorted" ? (
+										sortLabel
+									) : group.kind === "needs-you" ? (
 										<Trans>Needs you</Trans>
 									) : group.kind === "now" ? (
 										<Trans context="training runs">Now</Trans>
@@ -206,6 +228,7 @@ export function RunList({
 											run={run}
 											placeName={placeNameOf?.(run)}
 											name={names[index] ?? run.spec.name}
+											value={sortedValue(run)}
 											now={now}
 											isOpen={openRunId === run.id}
 											compareColor={

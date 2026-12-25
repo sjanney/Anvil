@@ -72,7 +72,8 @@
 <li><strong>Playground</strong> asks one or two models the same question. It selects the base
 model of your checkpoint for you.</li>
 <li><strong>Evals</strong> scores a model on up to 1,000 prompts with an expected answer. An
-answer is correct if it is exactly the expected answer, or if it contains it.
+answer is correct if it is exactly the expected answer, or if it contains it as
+whole words or numbers: 14 does not contain 4.
 Open a JSONL file, or paste JSON lines into a prompt. Anvil can score the base
 model in the same step. The page of the eval shows each answer.</li>
 </ul>

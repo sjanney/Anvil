@@ -1,3 +1,4 @@
+export * from "./anvil-skills"; // ANVIL
 export * from "./manifests.generated";
 
 import { CANONICAL_URLS } from "../app-identity";
