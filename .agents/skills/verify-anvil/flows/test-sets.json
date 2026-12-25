@@ -1,8 +1,8 @@
 [
 	{ "click": "button=Test" },
-	{ "waitFor": "heading=Playground", "timeout": 60000 },
+	{ "waitFor": "combobox=Compare with", "timeout": 60000 },
 	{ "click": "link=Evals" },
-	{ "waitFor": "heading=Evals" },
+	{ "waitFor": "button=Run eval" },
 	{ "click": "combobox=Model" },
 	{ "click": "option~=Seed run A" },
 	{ "waitGone": "option~=Seed run A" },

@@ -39,7 +39,7 @@ export function PlaygroundOptions({
 	return (
 		<AnvilDisclosure
 			label={<Trans>Options</Trans>}
-			className="mb-3 text-sm"
+			className="mb-2 text-[13px]"
 			triggerClassName="text-muted-foreground"
 		>
 			<div className="grid gap-3 px-px pt-2 pb-1 @min-[520px]:grid-cols-2">

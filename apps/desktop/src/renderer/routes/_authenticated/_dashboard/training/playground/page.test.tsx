@@ -30,7 +30,7 @@ afterEach(() => {
 async function open(search: object, at = host) {
 	spies = [
 		// The header needs the window of the app.
-		spyOn(pageHeader, "PageHeader").mockReturnValue(null as never),
+		spyOn(pageHeader, "PageHeader").mockImplementation(({ end }) => <>{end}</>),
 		spyOn(Route, "useSearch").mockReturnValue(search as never),
 	];
 	const page = render(<Page />, at);

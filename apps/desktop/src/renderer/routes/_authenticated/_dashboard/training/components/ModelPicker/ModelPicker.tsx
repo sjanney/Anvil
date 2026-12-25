@@ -41,7 +41,7 @@ export function ModelPicker({
 				className="size-4 shrink-0 text-[var(--anvil-ink-blue)]"
 			/>
 		) : (
-			<ModelIcon id={model.name} className="size-5 shrink-0" />
+			<ModelIcon id={model.name} className="size-4 shrink-0" />
 		);
 	const groups = [
 		{
@@ -63,9 +63,10 @@ export function ModelPicker({
 					id={id}
 					type="button"
 					variant="outline"
+					size="sm"
 					role="combobox"
 					aria-expanded={open}
-					className="w-full min-w-0 justify-start gap-2 bg-background font-normal"
+					className="min-w-0 flex-1 justify-start gap-2 bg-background font-normal text-[13px]"
 				>
 					{value ? (
 						<>

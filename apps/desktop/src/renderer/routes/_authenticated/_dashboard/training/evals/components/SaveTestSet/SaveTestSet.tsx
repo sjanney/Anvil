@@ -43,7 +43,7 @@ export function SaveTestSet({
 			}}
 		>
 			<PopoverTrigger asChild>
-				<Button type="button" variant="outline" size="sm" disabled={disabled}>
+				<Button type="button" variant="outline" size="xs" disabled={disabled}>
 					<Trans>Save as a test set</Trans>
 				</Button>
 			</PopoverTrigger>

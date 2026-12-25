@@ -10,12 +10,12 @@ type EvalRun = ReturnType<typeof useTrainingRuns>["runs"][number];
 export function EvalHistory({ runs }: { runs: EvalRun[] }) {
 	const { formatNumber } = useFormat();
 	return (
-		<section className="overflow-hidden rounded-xl border border-border bg-card">
-			<h2 className="px-4 py-3 font-medium">
+		<section className="shrink-0 border-border border-t @min-[830px]:w-72 @min-[830px]:overflow-y-auto @min-[830px]:border-t-0 @min-[830px]:border-l">
+			<h2 className="px-3.5 pt-3 pb-1.5 text-muted-foreground text-xs">
 				<Trans>Recent evals</Trans>
 			</h2>
 			{runs.length ? (
-				<ul className="divide-y divide-border border-border border-t">
+				<ul className="px-1.5 pb-3">
 					{runs.map((run) => {
 						const score = headlineMetric(run.metrics)?.value;
 						return (
@@ -23,12 +23,10 @@ export function EvalHistory({ runs }: { runs: EvalRun[] }) {
 								<Link
 									to="/training/$runId"
 									params={{ runId: run.id }}
-									className="flex items-center justify-between gap-2 px-4 py-3 text-sm hover:bg-fill-hover"
+									className="flex items-center justify-between gap-2 rounded-md px-2 py-1.5 text-[13px] hover:bg-fill-hover focus-visible:outline"
 								>
 									<span className="min-w-0">
-										<span className="block truncate font-medium">
-											{run.spec.name}
-										</span>
+										<span className="block truncate">{run.spec.name}</span>
 										<span className="block truncate text-muted-foreground text-xs">
 											{[run.configuration?.model, run.configuration?.testSet]
 												.filter(Boolean)
@@ -54,7 +52,7 @@ export function EvalHistory({ runs }: { runs: EvalRun[] }) {
 					})}
 				</ul>
 			) : (
-				<p className="border-border border-t p-4 text-muted-foreground text-sm">
+				<p className="px-3.5 pb-3 text-[13px] text-muted-foreground">
 					<Trans>No evals yet</Trans>
 				</p>
 			)}

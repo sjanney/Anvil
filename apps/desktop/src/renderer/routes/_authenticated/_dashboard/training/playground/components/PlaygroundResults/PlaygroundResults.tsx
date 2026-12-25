@@ -31,26 +31,26 @@ export function PlaygroundResults({
 		...(pending ? [{ model: pending, text: live || undefined }] : []),
 	];
 	return (
-		<div className="space-y-3">
-			<p className="line-clamp-3 select-text whitespace-pre-wrap break-words text-muted-foreground text-sm">
+		<div className="space-y-2">
+			<p className="line-clamp-3 select-text whitespace-pre-wrap break-words text-[13px] text-muted-foreground">
 				{prompt}
 			</p>
-			<div className="grid gap-3 @min-[620px]:grid-cols-[repeat(auto-fit,minmax(min(100%,16rem),1fr))]">
+			<div className="grid gap-2 @min-[620px]:grid-cols-[repeat(auto-fit,minmax(min(100%,16rem),1fr))]">
 				{cards.map(({ model, text, cut, leftOut, error }: PlaygroundResult) => (
 					<section
 						key={model.key}
 						className="min-w-0 rounded-lg border border-border bg-background"
 					>
-						<div className="flex min-w-0 items-center gap-2 border-border border-b px-3.5 py-2.5">
+						<div className="flex min-w-0 items-center gap-2 border-border border-b px-3 py-1.5">
 							{model.kind === "checkpoint" ? (
 								<LuPackage
 									aria-hidden
 									className="size-4 shrink-0 text-[var(--anvil-ink-blue)]"
 								/>
 							) : (
-								<ModelIcon id={model.name} className="size-6 shrink-0" />
+								<ModelIcon id={model.name} className="size-4 shrink-0" />
 							)}
-							<h3 className="min-w-0 truncate font-medium text-sm">
+							<h3 className="min-w-0 truncate font-medium text-[13px]">
 								{model.name}
 							</h3>
 							{model.checkpoint && (
@@ -62,12 +62,12 @@ export function PlaygroundResults({
 						{error !== undefined ? (
 							<p
 								role="alert"
-								className="select-text break-words p-4 text-destructive text-sm"
+								className="select-text break-words px-3 py-2.5 text-[13px] text-destructive"
 							>
 								{error}
 							</p>
 						) : text !== undefined ? (
-							<p className="select-text whitespace-pre-wrap break-words p-4 text-sm leading-relaxed">
+							<p className="select-text whitespace-pre-wrap break-words px-3 py-2.5 text-[13px] leading-relaxed">
 								{text || (
 									<span className="text-muted-foreground">
 										<Trans>The model gave an empty answer.</Trans>
@@ -89,7 +89,7 @@ export function PlaygroundResults({
 								)}
 							</p>
 						) : (
-							<output className="block p-4 text-muted-foreground text-sm">
+							<output className="block px-3 py-2.5 text-[13px] text-muted-foreground">
 								<Trans>Loading the model and generating…</Trans>
 							</output>
 						)}
