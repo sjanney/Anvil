@@ -271,7 +271,7 @@ export function createTrainingServer(
 		"experiment_start",
 		{
 			description:
-				"Start an experiment: a goal, one metric from metrics.json, and a budget of runs and minutes. Anvil refuses runs over the budget. Then launch runs with its ID.",
+				"Start an experiment: a goal, one metric, and a budget of runs and minutes. The metric is a number that each run reports: a key of metrics.json, a printed `METRIC name=value` or `name: value` line, or run_seconds for the time of the run. A run can be any command, not only training. Anvil refuses runs over the budget. Then launch runs with its ID.",
 			inputSchema: { ...experimentInputSchema.shape, project },
 			annotations: writes,
 		},

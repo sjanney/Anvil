@@ -198,6 +198,24 @@ test("explains a metric that never appears", async () => {
 	expect(failure.hint).toContain("val_bpb:          1.012000");
 });
 
+test("uses the time of each run as the metric run_seconds", async () => {
+	const { baseline, real } = threeCommits();
+	const log = repo.writeLog(
+		"results.tsv",
+		results([
+			[baseline, "1", "1", "keep", "a"],
+			[real, "0.9", "1", "keep", "b"],
+		]),
+	);
+	const result = await audit(
+		options(log, { command: "true", metric: "run_seconds", repeats: 2 }),
+		quiet,
+	);
+	const fresh = result.commits.flatMap(({ fresh }) => fresh);
+	expect(fresh).toHaveLength(4);
+	expect(fresh.every((seconds) => seconds > 0 && seconds < 60)).toBe(true);
+});
+
 test("says when every run gives the same number", async () => {
 	repo = exampleRepo();
 	const baseline = repo.commit("baseline", {

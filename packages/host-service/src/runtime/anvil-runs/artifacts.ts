@@ -9,7 +9,7 @@ import {
 	limitCheckpoints,
 	readCheckpoints,
 } from "./checkpoints";
-import { LOG_METRICS_FILE } from "./log-metrics";
+import { LOG_METRICS_FILE, PRINTED_METRICS_FILE } from "./log-metrics";
 import {
 	parseMetricSample,
 	readMetricCurve,
@@ -36,10 +36,13 @@ export async function readRunMetrics(
 	directory: string,
 	samples = readSamples(directory, readLastSamples),
 ) {
-	return (
-		(await readMetrics(join(directory, "metrics.json"))) ??
-		lastValues(await samples)
-	);
+	const saved = await readMetrics(join(directory, "metrics.json"));
+	if (saved) return saved;
+	const [chart, printed] = await Promise.all([
+		samples.then(lastValues),
+		readMetrics(join(directory, PRINTED_METRICS_FILE)),
+	]);
+	return chart || printed ? { ...chart, ...printed } : null;
 }
 
 /** What the script recorded, or else what Anvil read from its output. */

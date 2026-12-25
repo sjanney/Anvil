@@ -1,6 +1,6 @@
 import { readFileSync, statSync } from "node:fs";
 import { basename, resolve } from "node:path";
-import { readOutputMetrics } from "@anvil/core";
+import { RUN_SECONDS, readOutputMetrics } from "@anvil/core";
 import { type Direction, LogError, readLoopLog } from "./formats";
 import {
 	addWorktree,
@@ -217,7 +217,11 @@ export async function audit(
 				signal: io.signal,
 			});
 			if (ran.stopped) return result("stopped", [resumeNote]);
-			const value = readOutputMetrics(ran.output)[metric];
+			const value =
+				readOutputMetrics(ran.output)[metric] ??
+				(metric === RUN_SECONDS && ran.exitCode === 0
+					? ran.seconds
+					: undefined);
 			const failure: FreshRun["failure"] = ran.timedOut
 				? "timeout"
 				: ran.exitCode !== 0

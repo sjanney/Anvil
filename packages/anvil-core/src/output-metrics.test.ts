@@ -1,5 +1,5 @@
 import { expect, test } from "bun:test";
-import { readOutputMetrics } from "./output-metrics";
+import { readOutputMetricLine, readOutputMetrics } from "./output-metrics";
 
 test("reads METRIC lines and name: value lines, and keeps the last value", () => {
 	const output = [
@@ -23,4 +23,12 @@ test("ignores text that is not a lone name and number", () => {
 	expect(
 		readOutputMetrics("loss: nan\nepoch 3: 0.5 done\nbest: 0.4 at step 9"),
 	).toEqual({});
+});
+
+test("reads one line at a time for a log that streams", () => {
+	expect(readOutputMetricLine("METRIC build_s=12.5")).toEqual([
+		"build_s",
+		12.5,
+	]);
+	expect(readOutputMetricLine("Building 12 files")).toBeNull();
 });

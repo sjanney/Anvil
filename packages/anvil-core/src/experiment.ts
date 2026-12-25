@@ -1,4 +1,5 @@
 import { z } from "zod";
+import { RUN_SECONDS } from "./output-metrics";
 import type { DataFingerprint, RunSpec, RunStatus } from "./run-spec";
 import {
 	compareSeeds,
@@ -14,7 +15,9 @@ export const experimentInputSchema = z.object({
 		.trim()
 		.min(1)
 		.max(100)
-		.describe("Name of a number in metrics.json, for example validation_loss"),
+		.describe(
+			"Name of a number that each run reports: a key of metrics.json, a printed `METRIC name=value` or `name: value` line, or run_seconds for the time of the run. For example validation_loss",
+		),
 	direction: z.enum(["min", "max"]).describe("min when lower is better"),
 	target: z.number().optional().describe("Metric value that meets the goal"),
 	maxRuns: z.number().int().min(1).max(200).default(10),
@@ -158,9 +161,11 @@ function otherMetrics(runs: readonly ExperimentRun[], metric: string) {
 		finished.some(({ metrics }) => metrics && metric in metrics)
 	)
 		return null;
-	return [
-		...new Set(finished.flatMap(({ metrics }) => Object.keys(metrics ?? {}))),
-	].sort();
+	// Anvil measures the time of every run, so it says nothing about the script.
+	const written = finished.flatMap(({ metrics }) =>
+		Object.keys(metrics ?? {}).filter((name) => name !== RUN_SECONDS),
+	);
+	return [...new Set(written)].sort();
 }
 
 function setupKey({ id, spec, code, data }: ExperimentRun) {

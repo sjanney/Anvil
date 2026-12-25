@@ -458,6 +458,51 @@ test("an experiment stops new runs when no run writes its metric", async () => {
 	expect(runs.find("third")?.status).toBe("succeeded");
 });
 
+test("an experiment reads printed numbers and the time of a run", async () => {
+	using host = setup();
+	const runs = host.open();
+	const start = (metric: string, direction: "min" | "max") =>
+		runs.experiments.start("project", undefined, {
+			goal: "A faster build",
+			metric,
+			direction,
+			maxRuns: 10,
+			maxMinutes: 60,
+		}).id;
+	const score = start("score", "max");
+	runs.enqueue("project", spec("printed"), "printed", { experimentId: score });
+	host.children[0]?.stdout.write("building\nMETRIC score=0.7\nscore: 0.75\n");
+	await new Promise((resolve) => setImmediate(resolve));
+	host.children[0]?.emit("close", 0);
+	expect((await runs.experiments.get(score)).results.best?.mean).toBe(0.75);
+
+	const time = start("run_seconds", "min");
+	for (const [id, activeMs] of [
+		["slow", 4000],
+		["fast", 2000],
+		["own", 1000],
+	] as const) {
+		host.db
+			.insert(schema.anvilTrainingRuns)
+			.values({
+				id,
+				projectId: "project",
+				spec: spec(id),
+				status: "succeeded",
+				createdAt: 1,
+				startedAt: 1,
+				activeMs,
+				experimentId: time,
+			})
+			.run();
+		mkdirSync(join(host.root, id), { recursive: true });
+	}
+	// A time that the script reports itself wins over the one that Anvil measured.
+	writeFileSync(join(host.root, "own", "metrics.json"), '{"run_seconds":9}');
+	const { results } = await runs.experiments.get(time);
+	expect(results.candidates.map(({ mean }) => mean)).toEqual([2, 4, 9]);
+});
+
 test("the computer stays awake for a run, unless the user turned that off", async () => {
 	using host = setup();
 	let held = 0;

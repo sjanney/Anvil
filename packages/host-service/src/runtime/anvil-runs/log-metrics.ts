@@ -1,7 +1,10 @@
-import { appendFileSync, writeFileSync } from "node:fs";
+import { appendFileSync, renameSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
+import { readOutputMetricLine } from "@anvil/core";
 
 export const LOG_METRICS_FILE = "log-metrics.jsonl";
+/** The last value of each `METRIC name=value` or `name: value` line that a run printed. */
+export const PRINTED_METRICS_FILE = "printed-metrics.json";
 
 const NUMBER = String.raw`[-+]?(?:\d+\.?\d*(?:e[-+]?\d+)?|\.\d+|nan|inf(?:inity)?)`;
 const TRAINER_LOG = /\{[^{}]*'(?:eval_)?loss'[^{}]*\}/g;
@@ -33,6 +36,8 @@ export class LogMetrics {
 	private last = 0;
 	private offset = 0;
 	private pending = "";
+	private printed = new Map<string, number>();
+	private printedChanged = false;
 
 	constructor(private readonly runDir: string) {}
 
@@ -43,6 +48,11 @@ export class LogMetrics {
 	}
 
 	private readLine(line: string) {
+		const printed = readOutputMetricLine(line);
+		if (printed) {
+			this.printed.set(...printed);
+			this.printedChanged = true;
+		}
 		const bar = PROGRESS_BAR.exec(line);
 		// Evaluation shows a second, shorter bar.
 		if (bar && Number(bar[2]) >= this.bar.total)
@@ -89,6 +99,7 @@ export class LogMetrics {
 	}
 
 	flush() {
+		this.flushPrinted();
 		if (!this.pending) return;
 		try {
 			appendFileSync(join(this.runDir, LOG_METRICS_FILE), this.pending);
@@ -96,6 +107,21 @@ export class LogMetrics {
 			// The chart is optional. The run is not.
 		}
 		this.pending = "";
+	}
+
+	private flushPrinted() {
+		if (!this.printedChanged) return;
+		this.printedChanged = false;
+		const file = join(this.runDir, PRINTED_METRICS_FILE);
+		try {
+			writeFileSync(
+				`${file}.partial`,
+				JSON.stringify(Object.fromEntries(this.printed)),
+			);
+			renameSync(`${file}.partial`, file);
+		} catch {
+			// The run goes on without them.
+		}
 	}
 
 	end() {

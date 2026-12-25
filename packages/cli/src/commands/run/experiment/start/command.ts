@@ -9,7 +9,11 @@ export default command({
 		dataDir: runOptions.dataDir,
 		project: string().desc("Project name, path, or ID on this host"),
 		goal: string().required().desc("What you want to achieve"),
-		metric: string().required().desc("Name of a number in metrics.json"),
+		metric: string()
+			.required()
+			.desc(
+				"Name of a number that each run reports: in metrics.json, a printed METRIC name=value or name: value line, or run_seconds",
+			),
 		direction: string()
 			.enum("min", "max")
 			.required()
