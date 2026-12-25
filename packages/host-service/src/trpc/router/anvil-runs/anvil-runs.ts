@@ -238,7 +238,8 @@ export const anvilRunsRouter = router({
 			if (!(await ctx.anvilRuns.modelDownloads.remove(input.id)))
 				throw new TRPCError({
 					code: "CONFLICT",
-					message: "This model is downloading. Cancel the download first.",
+					message:
+						"This model is downloading or waiting. Cancel the download first.",
 				});
 			return ctx.anvilRuns.modelDownloads.list();
 		}),
@@ -248,17 +249,10 @@ export const anvilRunsRouter = router({
 	downloadModel: localRun
 		.input(z.object({ id: hubRepoId }))
 		.mutation(({ ctx, input }) => {
-			if (
-				!ctx.anvilRuns.modelDownloads.start(
-					input.id,
-					ctx.anvilRuns.pythonPath() ?? undefined,
-				)
-			) {
-				throw new TRPCError({
-					code: "CONFLICT",
-					message: "Another model download is active.",
-				});
-			}
+			ctx.anvilRuns.modelDownloads.start(
+				input.id,
+				ctx.anvilRuns.pythonPath() ?? undefined,
+			);
 			return ctx.anvilRuns.modelDownloads.list();
 		}),
 	cancelModelDownload: localRun

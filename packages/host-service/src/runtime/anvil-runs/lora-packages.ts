@@ -1,14 +1,23 @@
 import { execFile } from "node:child_process";
 import { arch, platform } from "node:os";
 import { promisify } from "node:util";
+import { z } from "zod";
 import { TrainingError } from "./training-error";
 
 const MLX_PACKAGES = ["mlx_lm", "datasets"];
 const PEFT_PACKAGES = ["torch", "transformers", "peft", "datasets"];
 
+const pythonState = z.object({
+	python: z.string(),
+	missing: z.array(z.string()),
+});
+
 const listMissing = `
 import importlib.util, json, sys
-print(json.dumps([name for name in sys.argv[1:] if importlib.util.find_spec(name) is None]))
+print(json.dumps({
+    "python": sys.executable,
+    "missing": [name for name in sys.argv[1:] if importlib.util.find_spec(name) is None],
+}))
 `.trim();
 
 /** Where the training packages must be. */
@@ -33,10 +42,10 @@ export async function assertLoraPackages(
 	interpreter = "python3",
 	host: PythonHost = thisComputer(interpreter),
 ) {
-	const missing = await host
+	const { python, missing } = await host
 		.run(listMissing, [...MLX_PACKAGES, ...PEFT_PACKAGES])
 		.then(
-			(output) => JSON.parse(output) as string[],
+			(output) => pythonState.parse(JSON.parse(output)),
 			() => {
 				throw new TrainingError(
 					"PRECONDITION_FAILED",
@@ -52,8 +61,12 @@ export async function assertLoraPackages(
 	const needed = lacks(isApple ? MLX_PACKAGES : PEFT_PACKAGES)
 		.map((name) => name.replace("_", "-"))
 		.join(" ");
+	// The full path, because `python3` in a terminal can be another Python.
+	const command = /^[\w@%+=:,./-]+$/.test(python)
+		? python
+		: `'${python.replaceAll("'", "'\\''")}'`;
 	throw new TrainingError(
 		"PRECONDITION_FAILED",
-		`LoRA training needs more Python packages. Run this command, then start the run again: ${interpreter} -m pip install ${needed}`,
+		`LoRA training needs more Python packages. Run this command, then start the run again: ${command} -m pip install ${needed}`,
 	);
 }

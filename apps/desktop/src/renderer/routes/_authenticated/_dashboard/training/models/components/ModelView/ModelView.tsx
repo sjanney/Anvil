@@ -24,7 +24,7 @@ import { MemoryBar } from "./components/MemoryBar";
 import { ModelFacts } from "./components/ModelFacts";
 import { ModelResults } from "./components/ModelResults";
 import { ModelUses } from "./components/ModelUses";
-import { ModelVerdict } from "./components/ModelVerdict";
+import { type DownloadProgress, ModelVerdict } from "./components/ModelVerdict";
 
 const TEXT_TASKS = ["text-generation", "image-text-to-text"];
 
@@ -37,8 +37,9 @@ export interface ModelViewProps {
 		status: HubDownloadStatus;
 		sizeBytes: number | null;
 		textGeneration: boolean;
+		progress?: DownloadProgress | null;
 	};
-	/** False while another model downloads. */
+	/** False while a request to download is sent. */
 	canDownload: boolean;
 	memory: TrainingMemory | null;
 	freeDiskBytes: number | null;
@@ -116,7 +117,8 @@ export function ModelView({
 								<LuTrash2 aria-hidden className="size-3.5" />
 							</Button>
 						)}
-						{download?.status === "downloading" ? (
+						{download?.status === "downloading" ||
+						download?.status === "queued" ? (
 							<Button size="xs" variant="outline" onClick={onCancelDownload}>
 								<LuX aria-hidden />
 								<Trans>Cancel download</Trans>
@@ -171,6 +173,7 @@ export function ModelView({
 									isTextModel={isTextModel}
 									isGated={!!entry?.gated}
 									status={download?.status}
+									progress={download?.progress}
 									freeDiskBytes={freeDiskBytes}
 								/>
 							</div>

@@ -6965,6 +6965,9 @@ msgstr "No se pudo conectar con {deviceName}."
 msgid "Could not reach a mobile simulator."
 msgstr "No se pudo acceder a un simulador móvil."
 
+msgid "Could not reach Hugging Face. Check your connection, then download it again."
+msgstr "No se pudo conectar con Hugging Face. Comprueba tu conexión y descárgalo de nuevo."
+
 msgid "Could not reach the desktop."
 msgstr "No se pudo acceder al escritorio."
 
@@ -12482,6 +12485,9 @@ msgstr "Lleva unos minutos, y puedes dejar T3 Code instalado mientras lo pruebas
 
 msgid "It takes a few minutes. On Conductor Cloud? Start with the <0>cloud guide</0>."
 msgstr "Lleva unos minutos. ¿Usas Conductor Cloud? Empieza por la <0>guía de la nube</0>."
+
+msgid "It waits for another download."
+msgstr "Espera a que termine otra descarga."
 
 #. placeholder {0}: formatNumber(first.step)
 msgid "It was {from} at step {0}."
@@ -23677,6 +23683,9 @@ msgstr "El dispositivo estaba sin conexión cuando empezó esta ejecución. Pued
 msgid "The diff is still up to date. Only comments failed to load."
 msgstr "El diff sigue actualizado: solo fallaron los comentarios."
 
+msgid "The disk is full. Free some space, then download it again."
+msgstr "El disco está lleno. Libera espacio y descárgalo de nuevo."
+
 msgid "The dispatcher appears"
 msgstr "Aparece el despachador"
 
@@ -24082,6 +24091,11 @@ msgstr "El usuario quiere que el tooltip muestre solo el atajo.\n"
 "1. Buscar dónde se llama al tooltip.\n"
 "2. Quitar la etiqueta y mantener las teclas `HotkeyLabel`.\n"
 "3. Comprobar que el estilo Kbd sigue visible sobre el fondo del chip."
+
+#. placeholder {0}: formatBytes(progress.savedBytes)
+#. placeholder {1}: formatBytes(progress.totalBytes)
+msgid "The weights are downloading to this machine: {0} of {1}."
+msgstr "Los pesos se están descargando en esta máquina: {0} de {1}."
 
 msgid "The weights are downloading to this machine."
 msgstr "Los pesos se están descargando en esta máquina."
@@ -26187,6 +26201,10 @@ msgctxt "Paradev tool"
 msgid "Waited for terminal output"
 msgstr "Se esperó la salida de la terminal"
 
+msgid "Waiting"
+msgstr "En espera"
+
+msgctxt "model download"
 msgid "Waiting"
 msgstr "En espera"
 

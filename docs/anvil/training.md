@@ -86,7 +86,8 @@ adapters from the MLX recipe with `mlx-lm`, and other models with `torch` and
 
 **Models** searches Hugging Face. It shows models that fit your machine first.
 The memory figure is only for loading the weights, and training needs more.
-Anvil asks before a large download. For a gated model, accept access on the Hub
+Anvil asks before a large download. Downloads run one after another, and a failed one
+says why. For a gated model, accept access on the Hub
 and sign in on the host with `hf auth login`.
 
 **Datasets** starts with a short list that works with the LoRA recipe. Preview
