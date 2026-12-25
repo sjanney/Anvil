@@ -1,5 +1,5 @@
 import type { Meta, StoryObj } from "@storybook/react-vite";
-import { expect, userEvent, within } from "storybook/test";
+import { expect, spyOn, userEvent, waitFor, within } from "storybook/test";
 import { RunProgressChart } from "./RunProgressChart";
 
 const baseline = {
@@ -86,7 +86,33 @@ export const NoLogScaleForZero: Story = {
 	},
 	play: async ({ canvas }) => {
 		await canvas.findByRole("heading", { name: "Progress" });
-		await expect(canvas.queryByRole("button")).not.toBeInTheDocument();
+		await expect(
+			canvas.queryByRole("button", { name: "Log scale" }),
+		).not.toBeInTheDocument();
+	},
+};
+
+export const SavesAPicture: Story = {
+	args: { series: [{ ...baseline, name: "Baseline <1>" }] },
+	play: async ({ canvas, canvasElement }) => {
+		await waitFor(() =>
+			expect(
+				canvasElement.querySelector("path.recharts-line-curve"),
+			).toBeInTheDocument(),
+		);
+		const createUrl = spyOn(URL, "createObjectURL");
+		const click = spyOn(HTMLAnchorElement.prototype, "click");
+		click.mockImplementation(() => {});
+		await userEvent.click(
+			canvas.getByRole("button", { name: "Save chart as picture" }),
+		);
+		await waitFor(() => expect(click).toHaveBeenCalledOnce());
+		const blob = createUrl.mock.calls[0]?.[0] as Blob;
+		click.mockRestore();
+		createUrl.mockRestore();
+		await expect(blob.type).toBe("image/png");
+		const { width, height } = await createImageBitmap(blob);
+		await expect(width).toBeGreaterThan(height);
 	},
 };
 

@@ -16,7 +16,7 @@ import {
 import { Toggle } from "@superset/ui/toggle";
 import { cn } from "@superset/ui/utils";
 import { useReducedMotion } from "framer-motion";
-import { useState } from "react";
+import { useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import {
 	CartesianGrid,
@@ -34,6 +34,7 @@ import {
 	metricLabel,
 } from "../../utils/runMetrics";
 import { CurveEndPoint } from "./components/CurveEndPoint";
+import { SavePictureButton } from "./components/SavePictureButton";
 import { smooth } from "./utils/smooth";
 
 interface RunProgressChartProps {
@@ -55,6 +56,7 @@ export function RunProgressChart({
 	const { formatNumber } = useFormat();
 	const reducedMotion = useReducedMotion();
 	const [overlay, setOverlay] = useState<HTMLDivElement | null>(null);
+	const chartRef = useRef<HTMLDivElement>(null);
 	const [wantsSmooth, setSmooth] = useState(false);
 	const [wantsLog, setLog] = useState(false);
 	const [selectedMetric, setSelectedMetric] = useState<string | undefined>();
@@ -161,6 +163,19 @@ export function RunProgressChart({
 								<Trans>Log scale</Trans>
 							</Toggle>
 						)}
+						<SavePictureButton
+							title={metricLabel(metric)}
+							legend={shown.map(({ name, index }) => ({
+								name,
+								color: RUN_COLORS[index % RUN_COLORS.length] ?? "",
+								dash: RUN_DASHES[index % RUN_DASHES.length],
+							}))}
+							findChart={() =>
+								chartRef.current?.querySelector<SVGSVGElement>(
+									"svg.recharts-surface",
+								)
+							}
+						/>
 					</div>
 				)}
 				{!compact && metrics.length > 1 ? (
@@ -182,7 +197,7 @@ export function RunProgressChart({
 					</span>
 				)}
 			</div>
-			<div className="relative">
+			<div ref={chartRef} className="relative">
 				<ChartContainer
 					config={config}
 					className={
