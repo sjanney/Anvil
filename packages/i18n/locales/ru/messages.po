@@ -11637,6 +11637,9 @@ msgstr "Как это работает"
 msgid "How many hidden terminals stay fully loaded ({MIN_TERMINAL_PARKED_RUNTIME_CAP}–{MAX_TERMINAL_PARKED_RUNTIME_CAP}); older ones keep running but reload their last 1,000 lines when reopened"
 msgstr "Сколько скрытых терминалов остаются полностью загруженными ({MIN_TERMINAL_PARKED_RUNTIME_CAP}–{MAX_TERMINAL_PARKED_RUNTIME_CAP}); более старые продолжают работать, но при повторном открытии подгружают последние 1 000 строк"
 
+msgid "How many times the model is adjusted. Each step uses a few rows. More steps take longer, and with too many the model can start to memorize the rows."
+msgstr "Сколько раз модель корректируется. На каждом шаге используется несколько строк. Чем больше шагов, тем дольше обучение, а если их слишком много, модель может начать запоминать строки."
+
 msgid "How many triggers can one automation have?"
 msgstr "Сколько триггеров может быть у одной автоматизации?"
 
@@ -11645,6 +11648,12 @@ msgstr "Сколько работы агентов запускают инжен
 
 msgid "How much does it cost?"
 msgstr "Сколько это стоит?"
+
+msgid "How much the adapter can learn. A larger one can learn more, but it uses more memory and memorizes a small dataset more easily."
+msgstr "Сколько может выучить адаптер. Больший выучит больше, но займёт больше памяти и легче запомнит небольшой набор данных."
+
+msgid "How much the model changes at each step. If it is too high, the loss jumps or grows. If it is too low, the model learns very slowly."
+msgstr "Насколько сильно модель меняется на каждом шаге. Если значение слишком высокое, потери скачут или растут. Если слишком низкое, модель учится очень медленно."
 
 msgid "How should the agent's actions be approved?"
 msgstr "Как одобрять действия агента?"
@@ -11678,6 +11687,9 @@ msgstr "Как мы защищаем код"
 
 msgid "How we work"
 msgstr "Как мы работаем"
+
+msgid "How wrong the model is on rows that it did not train on. Lower is better. It tells you more about new data than the training loss does."
+msgstr "Насколько модель ошибается на строках, на которых не обучалась. Чем меньше, тем лучше. О новых данных это говорит больше, чем потери при обучении."
 
 msgid "How you run agents"
 msgstr "Как вы запускаете агентов"
@@ -16930,6 +16942,9 @@ msgstr "Вывод обрезан"
 
 msgid "Overage"
 msgstr "Перерасход"
+
+msgid "Overfitting"
+msgstr "Переобучение"
 
 msgid "Overflow Fade"
 msgstr "Затухание переполнения"
@@ -23837,6 +23852,9 @@ msgstr "Модель отказалась продолжать"
 msgid "The model gave an empty answer."
 msgstr "Модель дала пустой ответ."
 
+msgid "The model memorizes its training rows and gets worse on new ones. You can try an earlier checkpoint, fewer steps, or more varied data."
+msgstr "Модель запоминает обучающие строки и хуже работает на новых. Попробуйте более раннюю контрольную точку, меньше шагов или более разнообразные данные."
+
 msgid "The most it can cost includes {setup} minutes of setup, to start the machine and to copy the results back."
 msgstr "В максимальную стоимость входят {setup} минут подготовки: запуск машины и копирование результатов обратно."
 
@@ -23866,6 +23884,9 @@ msgstr "Сетевое соединение изменилось"
 
 msgid "The new account becomes the default. Your previous sign-in stays available."
 msgstr "Новая учётная запись станет основной. Прежний вход останется доступным."
+
+msgid "The number that decides what is random in a run, such as the order of the rows. If other seeds give a similar result, it is less likely to be luck."
+msgstr "Число, которое определяет случайное в запуске, например порядок строк. Если другие сиды дают похожий результат, случайность менее вероятна."
 
 msgid "The open-source workspace for Claude Code, Codex, and any agent. Locally or in the cloud."
 msgstr "Рабочая область с открытым исходным кодом для Claude Code, Codex и любого агента. Локально или в облаке."
@@ -26456,6 +26477,9 @@ msgstr "Что нужно сделать?"
 
 msgid "What do you want to train?"
 msgstr "Что вы хотите обучить?"
+
+msgid "What does “{name}” mean?"
+msgstr "Что значит «{name}»?"
 
 msgid "What early users say"
 msgstr "Что говорят первые пользователи"

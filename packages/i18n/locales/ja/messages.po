@@ -11637,6 +11637,9 @@ msgstr "仕組み"
 msgid "How many hidden terminals stay fully loaded ({MIN_TERMINAL_PARKED_RUNTIME_CAP}–{MAX_TERMINAL_PARKED_RUNTIME_CAP}); older ones keep running but reload their last 1,000 lines when reopened"
 msgstr "完全に読み込まれたまま保持する非表示ターミナルの数({MIN_TERMINAL_PARKED_RUNTIME_CAP}–{MAX_TERMINAL_PARKED_RUNTIME_CAP})。それより古いものは動き続けますが、再表示時に直近1,000行を再読み込みします"
 
+msgid "How many times the model is adjusted. Each step uses a few rows. More steps take longer, and with too many the model can start to memorize the rows."
+msgstr "モデルを調整する回数です。各ステップで数行を使います。ステップを増やすと時間がかかり、多すぎるとモデルが行を暗記し始めることがあります。"
+
 msgid "How many triggers can one automation have?"
 msgstr "1つのオートメーションにトリガーはいくつ設定できますか？"
 
@@ -11645,6 +11648,12 @@ msgstr "Paradevリーダーボードで見る、エンジニアが動かして�
 
 msgid "How much does it cost?"
 msgstr "料金はいくらですか？"
+
+msgid "How much the adapter can learn. A larger one can learn more, but it uses more memory and memorizes a small dataset more easily."
+msgstr "アダプターが学習できる量です。大きいほど多くを学習できますが、メモリを多く使い、小さなデータセットを暗記しやすくなります。"
+
+msgid "How much the model changes at each step. If it is too high, the loss jumps or grows. If it is too low, the model learns very slowly."
+msgstr "各ステップでモデルが変化する大きさです。高すぎると損失が跳ねたり増えたりします。低すぎると学習がとても遅くなります。"
 
 msgid "How should the agent's actions be approved?"
 msgstr "エージェントの操作をどう承認しますか？"
@@ -11678,6 +11687,9 @@ msgstr "コードを守る仕組み"
 
 msgid "How we work"
 msgstr "私たちの働き方"
+
+msgid "How wrong the model is on rows that it did not train on. Lower is better. It tells you more about new data than the training loss does."
+msgstr "トレーニングに使っていない行で、モデルがどれだけ間違えるかを示します。低いほど良い値です。新しいデータについては、トレーニング損失より参考になります。"
 
 msgid "How you run agents"
 msgstr "エージェントの実行方法"
@@ -16930,6 +16942,9 @@ msgstr "出力は省略されました"
 
 msgid "Overage"
 msgstr "超過"
+
+msgid "Overfitting"
+msgstr "過学習"
 
 msgid "Overflow Fade"
 msgstr "Overflow Fade"
@@ -23837,6 +23852,9 @@ msgstr "モデルが続行を拒否しました"
 msgid "The model gave an empty answer."
 msgstr "モデルの回答は空でした。"
 
+msgid "The model memorizes its training rows and gets worse on new ones. You can try an earlier checkpoint, fewer steps, or more varied data."
+msgstr "モデルがトレーニング用の行を暗記し、新しい行での性能が下がることです。前のチェックポイント、少ないステップ、より多様なデータを試してください。"
+
 msgid "The most it can cost includes {setup} minutes of setup, to start the machine and to copy the results back."
 msgstr "最大費用には、マシンの起動と結果のコピーにかかる準備時間 {setup} 分が含まれます。"
 
@@ -23866,6 +23884,9 @@ msgstr "ネットワーク接続が変更されました"
 
 msgid "The new account becomes the default. Your previous sign-in stays available."
 msgstr "新しいアカウントがデフォルトになります。以前のログインも引き続き使用できます。"
+
+msgid "The number that decides what is random in a run, such as the order of the rows. If other seeds give a similar result, it is less likely to be luck."
+msgstr "行の順序など、実行内のランダムな部分を決める数値です。別のシードでも近い結果になれば、偶然である可能性は低くなります。"
 
 msgid "The open-source workspace for Claude Code, Codex, and any agent. Locally or in the cloud."
 msgstr "Claude Code、Codex、そしてあらゆるエージェントのための、オープンソースのワークスペース。ローカルでもクラウドでも。"
@@ -26456,6 +26477,9 @@ msgstr "何をしますか?"
 
 msgid "What do you want to train?"
 msgstr "何を学習させますか？"
+
+msgid "What does “{name}” mean?"
+msgstr "「{name}」とは？"
 
 msgid "What early users say"
 msgstr "初期ユーザーの声"

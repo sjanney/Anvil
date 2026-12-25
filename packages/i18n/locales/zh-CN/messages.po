@@ -11637,6 +11637,9 @@ msgstr "工作方式"
 msgid "How many hidden terminals stay fully loaded ({MIN_TERMINAL_PARKED_RUNTIME_CAP}–{MAX_TERMINAL_PARKED_RUNTIME_CAP}); older ones keep running but reload their last 1,000 lines when reopened"
 msgstr "有多少个隐藏终端保持完整加载（{MIN_TERMINAL_PARKED_RUNTIME_CAP}–{MAX_TERMINAL_PARKED_RUNTIME_CAP}）；更早的终端继续运行，但重新打开时只加载最后1,000行"
 
+msgid "How many times the model is adjusted. Each step uses a few rows. More steps take longer, and with too many the model can start to memorize the rows."
+msgstr "模型被调整的次数。每一步使用几行数据。步数越多耗时越长，步数过多时模型可能开始死记这些行。"
+
 msgid "How many triggers can one automation have?"
 msgstr "一个自动化可以有多少个触发器？"
 
@@ -11645,6 +11648,12 @@ msgstr "Paradev 排行榜上工程师运行了多少智能体工作量：token�
 
 msgid "How much does it cost?"
 msgstr "价格是多少？"
+
+msgid "How much the adapter can learn. A larger one can learn more, but it uses more memory and memorizes a small dataset more easily."
+msgstr "适配器能学到多少。较大的适配器能学得更多，但占用更多内存，也更容易死记小数据集。"
+
+msgid "How much the model changes at each step. If it is too high, the loss jumps or grows. If it is too low, the model learns very slowly."
+msgstr "模型在每一步变化的幅度。过高时，损失会跳动或上升。过低时，模型学得非常慢。"
 
 msgid "How should the agent's actions be approved?"
 msgstr "智能体的操作应如何批准？"
@@ -11678,6 +11687,9 @@ msgstr "我们如何保护代码"
 
 msgid "How we work"
 msgstr "我们的工作方式"
+
+msgid "How wrong the model is on rows that it did not train on. Lower is better. It tells you more about new data than the training loss does."
+msgstr "模型在未参与训练的行上错得有多严重。越低越好。对于新数据，它比训练损失更能说明问题。"
 
 msgid "How you run agents"
 msgstr "运行智能体的方式"
@@ -16930,6 +16942,9 @@ msgstr "输出已截断"
 
 msgid "Overage"
 msgstr "超额"
+
+msgid "Overfitting"
+msgstr "过拟合"
 
 msgid "Overflow Fade"
 msgstr "溢出渐隐"
@@ -23837,6 +23852,9 @@ msgstr "模型拒绝继续"
 msgid "The model gave an empty answer."
 msgstr "模型给出了空回答。"
 
+msgid "The model memorizes its training rows and gets worse on new ones. You can try an earlier checkpoint, fewer steps, or more varied data."
+msgstr "模型死记训练用的行，在新行上表现变差。可以尝试更早的检查点、更少的步数或更多样的数据。"
+
 msgid "The most it can cost includes {setup} minutes of setup, to start the machine and to copy the results back."
 msgstr "最高费用包含 {setup} 分钟的准备时间，用于启动机器和将结果复制回来。"
 
@@ -23866,6 +23884,9 @@ msgstr "网络连接已变更"
 
 msgid "The new account becomes the default. Your previous sign-in stays available."
 msgstr "新账户将成为默认账户。之前的登录仍可使用。"
+
+msgid "The number that decides what is random in a run, such as the order of the rows. If other seeds give a similar result, it is less likely to be luck."
+msgstr "决定一次运行中哪些内容是随机的数字，例如行的顺序。如果其他种子得到相近的结果，就不太可能是运气。"
 
 msgid "The open-source workspace for Claude Code, Codex, and any agent. Locally or in the cloud."
 msgstr "开源工作区，容纳Claude Code、Codex和任何智能体。本地或云端皆可运行。"
@@ -26456,6 +26477,9 @@ msgstr "你想做什么？"
 
 msgid "What do you want to train?"
 msgstr "你想训练什么？"
+
+msgid "What does “{name}” mean?"
+msgstr "“{name}”是什么意思？"
 
 msgid "What early users say"
 msgstr "早期用户怎么说"

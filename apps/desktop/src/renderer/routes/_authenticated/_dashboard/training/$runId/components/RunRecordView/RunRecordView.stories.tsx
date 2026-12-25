@@ -165,6 +165,20 @@ export const Overfitting: Story = {
 	},
 };
 
+export const ExplainsAWord: Story = {
+	args: { ...Overfitting.args },
+	play: async ({ canvas }) => {
+		await userEvent.click(
+			await canvas.findByRole("button", {
+				name: "What does “Overfitting” mean?",
+			}),
+		);
+		await expect(
+			await within(document.body).findByText(/memorizes its training rows/),
+		).toBeVisible();
+	},
+};
+
 export const RowsLeftOut: Story = {
 	args: {
 		run: {

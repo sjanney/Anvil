@@ -11637,6 +11637,9 @@ msgstr "작동 방식"
 msgid "How many hidden terminals stay fully loaded ({MIN_TERMINAL_PARKED_RUNTIME_CAP}–{MAX_TERMINAL_PARKED_RUNTIME_CAP}); older ones keep running but reload their last 1,000 lines when reopened"
 msgstr "숨겨진 터미널을 몇 개까지 완전히 불러온 상태로 둘지 정합니다({MIN_TERMINAL_PARKED_RUNTIME_CAP}–{MAX_TERMINAL_PARKED_RUNTIME_CAP}). 나머지는 계속 실행되지만 다시 열 때 마지막 1,000줄만 불러옵니다"
 
+msgid "How many times the model is adjusted. Each step uses a few rows. More steps take longer, and with too many the model can start to memorize the rows."
+msgstr "모델을 조정하는 횟수입니다. 각 단계에서 몇 개의 행을 사용합니다. 단계가 많을수록 오래 걸리고, 너무 많으면 모델이 행을 외우기 시작할 수 있습니다."
+
 msgid "How many triggers can one automation have?"
 msgstr "자동화 하나에 트리거를 몇 개까지 둘 수 있나요?"
 
@@ -11645,6 +11648,12 @@ msgstr "Paradev 리더보드에서 보는 엔지니어들의 에이전트 작업
 
 msgid "How much does it cost?"
 msgstr "비용은 얼마인가요?"
+
+msgid "How much the adapter can learn. A larger one can learn more, but it uses more memory and memorizes a small dataset more easily."
+msgstr "어댑터가 학습할 수 있는 양입니다. 클수록 더 많이 학습할 수 있지만, 메모리를 더 쓰고 작은 데이터셋을 더 쉽게 외웁니다."
+
+msgid "How much the model changes at each step. If it is too high, the loss jumps or grows. If it is too low, the model learns very slowly."
+msgstr "각 단계에서 모델이 바뀌는 정도입니다. 너무 높으면 손실이 튀거나 커집니다. 너무 낮으면 모델이 아주 느리게 학습합니다."
 
 msgid "How should the agent's actions be approved?"
 msgstr "에이전트의 작업을 어떻게 승인할까요?"
@@ -11678,6 +11687,9 @@ msgstr "코드를 보호하는 방법"
 
 msgid "How we work"
 msgstr "일하는 방식"
+
+msgid "How wrong the model is on rows that it did not train on. Lower is better. It tells you more about new data than the training loss does."
+msgstr "학습에 쓰지 않은 행에서 모델이 얼마나 틀리는지를 나타냅니다. 낮을수록 좋습니다. 새로운 데이터에 대해서는 학습 손실보다 더 많은 것을 알려 줍니다."
 
 msgid "How you run agents"
 msgstr "에이전트 실행 방식"
@@ -16930,6 +16942,9 @@ msgstr "출력이 잘렸습니다"
 
 msgid "Overage"
 msgstr "초과"
+
+msgid "Overfitting"
+msgstr "과적합"
 
 msgid "Overflow Fade"
 msgstr "오버플로 페이드"
@@ -23837,6 +23852,9 @@ msgstr "모델이 계속하기를 거부했습니다"
 msgid "The model gave an empty answer."
 msgstr "모델이 빈 답변을 냈습니다."
 
+msgid "The model memorizes its training rows and gets worse on new ones. You can try an earlier checkpoint, fewer steps, or more varied data."
+msgstr "모델이 학습 행을 외워서 새로운 행에서는 성능이 떨어지는 현상입니다. 더 이른 체크포인트, 더 적은 단계, 더 다양한 데이터를 시도해 보세요."
+
 msgid "The most it can cost includes {setup} minutes of setup, to start the machine and to copy the results back."
 msgstr "최대 비용에는 컴퓨터를 시작하고 결과를 복사해 오는 준비 시간 {setup}분이 포함됩니다."
 
@@ -23866,6 +23884,9 @@ msgstr "네트워크 연결이 바뀌었습니다"
 
 msgid "The new account becomes the default. Your previous sign-in stays available."
 msgstr "새 계정이 기본 계정이 됩니다. 이전 로그인도 계속 사용할 수 있습니다."
+
+msgid "The number that decides what is random in a run, such as the order of the rows. If other seeds give a similar result, it is less likely to be luck."
+msgstr "행의 순서처럼 실행에서 무작위인 부분을 정하는 숫자입니다. 다른 시드에서도 비슷한 결과가 나오면 우연일 가능성이 낮아집니다."
 
 msgid "The open-source workspace for Claude Code, Codex, and any agent. Locally or in the cloud."
 msgstr "Claude Code, Codex, 그리고 모든 에이전트를 위한 오픈 소스 워크스페이스. 로컬에서도 클라우드에서도."
@@ -26456,6 +26477,9 @@ msgstr "무엇을 하고 싶으신가요?"
 
 msgid "What do you want to train?"
 msgstr "어떤 모델을 학습하고 싶으신가요?"
+
+msgid "What does “{name}” mean?"
+msgstr "“{name}”의 뜻"
 
 msgid "What early users say"
 msgstr "초기 사용자들의 이야기"

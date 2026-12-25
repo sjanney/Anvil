@@ -11637,6 +11637,9 @@ msgstr "Cara kerjanya"
 msgid "How many hidden terminals stay fully loaded ({MIN_TERMINAL_PARKED_RUNTIME_CAP}–{MAX_TERMINAL_PARKED_RUNTIME_CAP}); older ones keep running but reload their last 1,000 lines when reopened"
 msgstr "Berapa banyak terminal tersembunyi yang tetap dimuat penuh ({MIN_TERMINAL_PARKED_RUNTIME_CAP}–{MAX_TERMINAL_PARKED_RUNTIME_CAP}); yang lebih lama tetap berjalan tapi memuat ulang 1.000 baris terakhirnya saat dibuka lagi"
 
+msgid "How many times the model is adjusted. Each step uses a few rows. More steps take longer, and with too many the model can start to memorize the rows."
+msgstr "Berapa kali model disesuaikan. Setiap langkah memakai beberapa baris. Lebih banyak langkah butuh waktu lebih lama, dan jika terlalu banyak model bisa mulai menghafal barisnya."
+
 msgid "How many triggers can one automation have?"
 msgstr "Berapa banyak pemicu yang bisa dimiliki satu otomatisasi?"
 
@@ -11645,6 +11648,12 @@ msgstr "Seberapa banyak pekerjaan agen yang dijalankan engineer, di papan pering
 
 msgid "How much does it cost?"
 msgstr "Berapa biayanya?"
+
+msgid "How much the adapter can learn. A larger one can learn more, but it uses more memory and memorizes a small dataset more easily."
+msgstr "Seberapa banyak adapter bisa belajar. Yang lebih besar bisa belajar lebih banyak, tetapi memakai lebih banyak memori dan lebih mudah menghafal set data kecil."
+
+msgid "How much the model changes at each step. If it is too high, the loss jumps or grows. If it is too low, the model learns very slowly."
+msgstr "Seberapa besar model berubah di setiap langkah. Jika terlalu tinggi, loss melonjak atau naik. Jika terlalu rendah, model belajar sangat lambat."
 
 msgid "How should the agent's actions be approved?"
 msgstr "Bagaimana tindakan agen harus disetujui?"
@@ -11678,6 +11687,9 @@ msgstr "Cara kami melindungi kode"
 
 msgid "How we work"
 msgstr "Cara kami bekerja"
+
+msgid "How wrong the model is on rows that it did not train on. Lower is better. It tells you more about new data than the training loss does."
+msgstr "Seberapa salah model pada baris yang tidak dipakai untuk melatihnya. Lebih rendah lebih baik. Nilai ini lebih menggambarkan data baru daripada loss pelatihan."
 
 msgid "How you run agents"
 msgstr "Cara Anda menjalankan agen"
@@ -16930,6 +16942,9 @@ msgstr "Output dipotong"
 
 msgid "Overage"
 msgstr "Kelebihan"
+
+msgid "Overfitting"
+msgstr "Overfitting"
 
 msgid "Overflow Fade"
 msgstr "Overflow Fade"
@@ -23837,6 +23852,9 @@ msgstr "Model menolak untuk melanjutkan"
 msgid "The model gave an empty answer."
 msgstr "Model memberikan jawaban kosong."
 
+msgid "The model memorizes its training rows and gets worse on new ones. You can try an earlier checkpoint, fewer steps, or more varied data."
+msgstr "Model menghafal baris pelatihannya dan memburuk pada baris baru. Coba titik pemeriksaan yang lebih awal, langkah lebih sedikit, atau data yang lebih beragam."
+
 msgid "The most it can cost includes {setup} minutes of setup, to start the machine and to copy the results back."
 msgstr "Biaya paling besar mencakup {setup} menit persiapan, untuk menyalakan mesin dan menyalin hasil kembali."
 
@@ -23866,6 +23884,9 @@ msgstr "Koneksi jaringan berubah"
 
 msgid "The new account becomes the default. Your previous sign-in stays available."
 msgstr "Akun baru menjadi akun default. Login sebelumnya tetap tersedia."
+
+msgid "The number that decides what is random in a run, such as the order of the rows. If other seeds give a similar result, it is less likely to be luck."
+msgstr "Angka yang menentukan apa yang acak dalam sebuah proses, seperti urutan baris. Jika seed lain memberi hasil serupa, kecil kemungkinan itu hanya keberuntungan."
 
 msgid "The open-source workspace for Claude Code, Codex, and any agent. Locally or in the cloud."
 msgstr "Workspace open source untuk Claude Code, Codex, dan agen apa pun. Secara lokal atau di cloud."
@@ -26456,6 +26477,9 @@ msgstr "Apa yang ingin Anda lakukan?"
 
 msgid "What do you want to train?"
 msgstr "Apa yang ingin Anda latih?"
+
+msgid "What does “{name}” mean?"
+msgstr "Apa arti “{name}”?"
 
 msgid "What early users say"
 msgstr "Kata para pengguna awal"
