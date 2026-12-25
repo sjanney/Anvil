@@ -84,7 +84,7 @@ function setup() {
 		isAuthenticated: true,
 		organizationId: "org",
 		api: null,
-
+		runtime: {},
 		eventBus: {
 			broadcastProjectChanged: (e: { projectId: string; eventType: string }) =>
 				events.push({ kind: "project", id: e.projectId, type: e.eventType }),
