@@ -52,13 +52,13 @@ with small, predictable merges.
 | Tools of the agents that Anvil starts | Claude and Codex get `anvil run mcp`, in chats and terminals. Paradev's cloud tools are hidden | `packages/agent-setup/src/anvil-tools.ts`, `managed-skills.ts`, the Claude and Codex wrappers, `acpAdapter.ts`, `acpLaunch.ts` |
 | Instructions and tools for coding agents | Written for Anvil. Paradev's skills and commands for its cloud, mobile app, billing and tickets are deleted, and so are the settings that connected agents to its services. On a merge, keep Anvil's version, and delete what comes back | `AGENTS.md`, `.agents/`, `.claude/settings.json`, `.codex/config.toml`, `.mastracode/mcp.json`, `opencode.json`, `.paradev/config.*` |
 | Pages | Need Paradev's cloud storage. Publishing says so, and agents are not sent there instead of an artifact | `page/page.ts`, `page/assets/assets.ts`, `artifact-guard.template.sh` |
+| `anvil update`, `anvil hosts add`, `anvil feedback` | The first two would install Paradev's builds, so they stop and say what to do instead. Feedback from a local Anvil points to this repo's issues | `packages/cli/src/lib/anvil-unavailable.ts`, `support/anvil-feedback.ts` |
 | Star button, changelog feed, first-open email event | The button stars this repo. The other two contacted paradev.com and Resend, and are off in Anvil | `github-star/index.ts`, `useReleaseNotesCard.tsx`, `activation-events.ts` |
 | Build and demo files committed by mistake | Deleted. If a merge brings them back, delete them again | `packages/cli/*.bun-build`, `packages/cli/demo` |
 
 Kept as "Paradev" on purpose: `LICENSE`, the translated READMEs in `readme/`, the terminal
-version reply `Paradev (xterm.js)` (agents detect it), `anvil feedback` (it sends
-to the Paradev team), hosted service URLs, and old app names used to find
-existing data.
+version reply `Paradev (xterm.js)` (agents detect it), hosted service URLs, and
+old app names used to find existing data.
 
 Not rebranded yet (follow-up, low risk): marketing site, docs site, mobile app,
 email templates, the `COMPANY` URLs (they still point at paradev.com /
