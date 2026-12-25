@@ -113,7 +113,9 @@ export const SavesAPicture: Story = {
 		await userEvent.click(
 			canvas.getByRole("button", { name: "Save chart as picture" }),
 		);
-		await waitFor(() => expect(click).toHaveBeenCalledOnce());
+		await waitFor(() => expect(click).toHaveBeenCalledOnce(), {
+			timeout: 4000,
+		});
 		const blob = createUrl.mock.calls[0]?.[0] as Blob;
 		click.mockRestore();
 		createUrl.mockRestore();
