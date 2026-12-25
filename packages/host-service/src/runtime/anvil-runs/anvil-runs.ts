@@ -11,6 +11,7 @@ import { rm } from "node:fs/promises";
 import { dirname, join, resolve, sep } from "node:path";
 import {
 	DEFAULT_TRAINING_LIMITS,
+	isDatasetFile,
 	isPaidPlace,
 	minFreeDiskGiB,
 	newestFirst,
@@ -71,6 +72,7 @@ import {
 	readCheckpoints,
 } from "./checkpoints";
 import { pythonVersion, readTrainingCompute } from "./compute";
+import { checkDataset } from "./dataset-check";
 import {
 	AnvilExperiments,
 	assertExperimentAccepts,
@@ -114,6 +116,7 @@ import type { RemoteRunProcess, RunProcess } from "./run-process";
 import { folderBytes } from "./storage";
 import { readTinyTextCheckpoint } from "./tiny-text-checkpoint";
 import { TrainingError } from "./training-error";
+import { TrainingSetup } from "./training-setup";
 import {
 	findDivergence,
 	findStopReason,
@@ -209,6 +212,7 @@ interface ActiveRun {
 export class AnvilRuns {
 	readonly modelDownloads = new HubDownloads();
 	readonly playground = new LocalPlayground();
+	readonly trainingSetup: TrainingSetup;
 	readonly experiments: AnvilExperiments;
 	readonly places: AnvilPlaces;
 	private readonly gpus = new GpuMonitor(() => this.hasLocalActive());
@@ -239,6 +243,10 @@ export class AnvilRuns {
 			this.cancel(id, by),
 		);
 		this.places = new AnvilPlaces(db, dependencies.places);
+		this.trainingSetup = new TrainingSetup(
+			join(dirname(outputRoot), "training-python"),
+			(python) => this.setPythonPath(python),
+		);
 		this.closeAbandonedRuns("running", "interrupted");
 		this.abandoned = [
 			...this.closeAbandonedRuns("canceling", "failed", true),
@@ -663,6 +671,33 @@ export class AnvilRuns {
 		if (own && existsSync(resolve(own, path))) return path;
 		if (main && existsSync(resolve(main, path))) return resolve(main, path);
 		return null;
+	}
+
+	checkDataset(
+		projectId: string,
+		workspaceId: string | undefined,
+		dataset: string,
+	) {
+		const cwd =
+			(workspaceId && this.workspacePath(projectId, workspaceId)) ||
+			this.projectPath(projectId);
+		if (!cwd)
+			throw new TrainingError(
+				"NOT_FOUND",
+				"The project is unavailable on this host.",
+			);
+		const found = isDatasetFile(dataset)
+			? this.findData(projectId, workspaceId, dataset)
+			: dataset;
+		if (!found)
+			throw new TrainingError(
+				"PRECONDITION_FAILED",
+				`The dataset file does not exist: ${dataset}. Give a path relative to the project, or a full path.`,
+			);
+		return checkDataset(found, {
+			interpreter: this.pythonPath() ?? undefined,
+			cwd,
+		});
 	}
 
 	note(id: string, notes: { hypothesis?: string; conclusion?: string }) {
@@ -1453,6 +1488,7 @@ export class AnvilRuns {
 	async stop() {
 		this.stopped = true;
 		this.modelDownloads.stop();
+		this.trainingSetup.cancel();
 		this.gpus.stop();
 		this.places.stop();
 		clearTimeout(this.diskRetry);

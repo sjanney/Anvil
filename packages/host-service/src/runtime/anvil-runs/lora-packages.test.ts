@@ -18,5 +18,5 @@ test("the install command names the Python that Anvil uses", async () => {
 test("the real Python reports its own path", async () => {
 	const error = await assertLoraPackages("python3").catch((cause) => cause);
 	// Passes where the packages are installed.
-	if (error) expect(error.message).toMatch(/: '?\/.+ -m pip install /);
+	if (error) expect(error.message).toMatch(/run: .?\/.+ -m pip install /);
 });

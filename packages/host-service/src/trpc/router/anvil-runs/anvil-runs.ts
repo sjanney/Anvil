@@ -229,6 +229,26 @@ export const anvilRunsRouter = router({
 	datasetPreview: localRun
 		.input(z.object({ id: hubRepoId }))
 		.query(({ input }) => previewDataset(input.id)),
+	datasetCheck: localRun
+		.input(
+			z.object({
+				projectId: z.string(),
+				workspaceId: z.string().optional(),
+				dataset: z
+					.string()
+					.trim()
+					.min(1)
+					.max(2048)
+					.refine((value) => !value.startsWith("-") && !value.includes("\0")),
+			}),
+		)
+		.query(({ ctx, input }) =>
+			ctx.anvilRuns.checkDataset(
+				input.projectId,
+				input.workspaceId,
+				input.dataset,
+			),
+		),
 	modelSize: localRun
 		.input(z.object({ id: hubRepoId }))
 		.query(async ({ input }) => ({ bytes: await readDownloadSize(input.id) })),
@@ -382,6 +402,18 @@ export const anvilRunsRouter = router({
 			}
 			return { interpreter: ctx.anvilRuns.pythonPath() };
 		}),
+	trainingSetup: localRun.query(({ ctx }) =>
+		ctx.anvilRuns.trainingSetup.status(ctx.anvilRuns.pythonPath() ?? "python3"),
+	),
+	startTrainingSetup: localRun.mutation(({ ctx }) => {
+		// It takes minutes. The caller reads the status.
+		void ctx.anvilRuns.trainingSetup.start();
+		return { started: true };
+	}),
+	cancelTrainingSetup: localRun.mutation(({ ctx }) => {
+		ctx.anvilRuns.trainingSetup.cancel();
+		return { canceled: true };
+	}),
 	compute: localRun.query(async ({ ctx }) => ({
 		interpreter: ctx.anvilRuns.pythonPath(),
 		...(await ctx.anvilRuns.compute()),

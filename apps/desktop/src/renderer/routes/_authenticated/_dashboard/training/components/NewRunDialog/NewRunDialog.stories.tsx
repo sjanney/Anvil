@@ -118,7 +118,11 @@ async function chooseRecipe(name: string) {
 }
 
 export const FineTune: Story = {
-	args: { guidedAvailable: true, compute: COMPUTE },
+	args: {
+		guidedAvailable: true,
+		compute: COMPUTE,
+		dataCheck: ({ dataset }) => <p>Checked {dataset}</p>,
+	},
 	play: async ({ args }) => {
 		const dialog = within(document.body);
 		await userEvent.type(
@@ -131,6 +135,7 @@ export const FineTune: Story = {
 		);
 		await userEvent.click(dialog.getByRole("button", { name: "Review" }));
 		await expect(await dialog.findByText("Apple M4 Pro")).toBeVisible();
+		await expect(dialog.getByText("Checked data/tickets.jsonl")).toBeVisible();
 		await userEvent.click(dialog.getByRole("button", { name: "Start run" }));
 		await expect(args.onLaunch).toHaveBeenCalledWith({
 			projectId: "proj-support",
@@ -245,6 +250,24 @@ const PLACES: ComponentProps<typeof NewRunDialog>["places"] = {
 		reservedUsd: 0,
 		limits: { maxUsdPerMonth: 20, maxUsdPerRun: 5 },
 		charges: [],
+	},
+};
+
+export const NeedsPackages: Story = {
+	args: {
+		guidedAvailable: true,
+		compute: COMPUTE,
+		places: PLACES,
+		setup: <button type="button">Set up training</button>,
+	},
+	play: async () => {
+		const dialog = within(document.body);
+		const setup = () =>
+			dialog.queryByRole("button", { name: "Set up training" });
+		await dialog.findByRole("combobox", { name: "Recipe" });
+		await expect(setup()).toBeInTheDocument();
+		await userEvent.click(dialog.getByRole("radio", { name: /RTX 4090/ }));
+		await expect(setup()).not.toBeInTheDocument();
 	},
 };
 

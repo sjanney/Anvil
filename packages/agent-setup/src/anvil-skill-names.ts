@@ -45,6 +45,21 @@ export function anvilSkillDirName(skillName: string): string {
 		: `${ANVIL_NAMESPACE}-${skillName}`;
 }
 
+/** Paradev's skills also describe its cloud. The bundle stays the same for merges, so each copy says what to skip. */
+export const ANVIL_LOCAL_NOTE =
+	"> **In Anvil:** Anvil runs on this machine. It has no sign-in, Pages, automations, cloud workspaces or Paradev connector, so skip every step that needs one. `anvil` and `paradev` are the same command. To update it, update the app.";
+
+function withLocalNote(contents: string): string {
+	const end = contents.startsWith("---\n")
+		? contents.indexOf("\n---\n", 4)
+		: -1;
+	if (end === -1) return contents;
+	const name = /^name: *(.+)$/m.exec(contents.slice(0, end))?.[1];
+	if (!name || name.startsWith(`${ANVIL_NAMESPACE}-`)) return contents;
+	const bodyAt = end + "\n---\n".length;
+	return `${contents.slice(0, bodyAt)}\n${ANVIL_LOCAL_NOTE}\n${contents.slice(bodyAt)}`;
+}
+
 const TEXT_FILE = /\.(md|ya?ml)$/;
 const MANIFESTS = new Set([
 	"plugin.json",
@@ -65,7 +80,8 @@ export function withAnvilNames(
 		return `${JSON.stringify(manifest, null, "\t")}\n`;
 	}
 	if (!TEXT_FILE.test(relativePath)) return contents;
-	return contents.replace(
+	const named = contents.replaceAll("Paradev (formerly Superset)", "Anvil");
+	return withLocalNote(named).replace(
 		/(paradev:|\$paradev-)([a-z0-9]+(?:-[a-z0-9]+)*)/g,
 		(found, prefix: string, skill: string) => {
 			if (!skillNames.includes(skill)) return found;

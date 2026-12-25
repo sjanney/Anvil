@@ -93,6 +93,7 @@ const CLI_ONLY = new Set([
 	"run ask",
 	"run branch",
 	"run cancel",
+	"run check-data",
 	"run compare",
 	"run evaluate",
 	"run export",
@@ -113,6 +114,7 @@ const CLI_ONLY = new Set([
 	"run places",
 	"run propose",
 	"run resume",
+	"run setup",
 	"run starter",
 	"run wait",
 	// ANVIL: teams run on this machine only; "run mcp" serves their tools.

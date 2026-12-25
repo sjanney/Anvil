@@ -3463,11 +3463,20 @@ msgstr "Anthropic отклонил этот токен."
 msgid "Anvil also stops a run when its loss explodes or is not a number."
 msgstr "Anvil также останавливает запуск, если его функция потерь резко растёт или не является числом."
 
+msgid "Anvil can check the data when Python has the training packages."
+msgstr "Anvil может проверить данные, когда в Python есть пакеты для обучения."
+
+msgid "Anvil can install them in its own Python, so yours does not change. They can take 6 GB of disk space."
+msgstr "Anvil может установить их в собственный Python, поэтому ваш не изменится. Они могут занять 6 ГБ на диске."
+
 msgid "Anvil connects with SSH, using your own keys and SSH settings."
 msgstr "Anvil подключается по SSH с вашими ключами и настройками SSH."
 
 msgid "Anvil could not load other machines, so this run trains on this machine."
 msgstr "Anvil не смог загрузить другие компьютеры, поэтому этот запуск обучается на этом компьютере."
+
+msgid "Anvil could not reach the Python package server. Check your connection."
+msgstr "Anvil не удалось связаться с сервером пакетов Python. Проверьте соединение."
 
 msgid "Anvil could not reach this machine"
 msgstr "Anvil не смог связаться с этим компьютером"
@@ -3483,6 +3492,9 @@ msgstr "Anvil не нашёл GPU, поэтому запуски идут на C
 
 msgid "Anvil found no GPU. Runs there use the CPU."
 msgstr "Anvil не нашёл GPU. Запуски там используют CPU."
+
+msgid "Anvil found no problems."
+msgstr "Anvil не нашёл проблем."
 
 msgid "Anvil has no saved code for this run. It saves the code of each run in a Git project."
 msgstr "У Anvil нет сохранённого кода этого запуска. Код каждого запуска сохраняется в проекте Git."
@@ -3501,6 +3513,9 @@ msgstr "Anvil создаст папку, которая показывает, к
 
 msgid "Anvil marks the run canceled. The training can still run on that machine."
 msgstr "Anvil отметит запуск как отменённый. Обучение на том компьютере может продолжаться."
+
+msgid "Anvil needs Python 3.10 or newer. Install it from python.org."
+msgstr "Anvil нужен Python 3.10 или новее. Установите его с python.org."
 
 msgid "Anvil reads Hugging Face Trainer logs, and lines such as \"step 10 loss 0.5\". For any other script, write one line for each step:"
 msgstr "Anvil читает логи Hugging Face Trainer и строки вида \"step 10 loss 0.5\". Для любого другого скрипта пишите по одной строке на каждый шаг:"
@@ -4983,6 +4998,9 @@ msgstr "Записывать содержимое экрана"
 msgid "Card"
 msgstr "Карточка"
 
+msgid "Card numbers"
+msgstr "Номера карт"
+
 msgid "Careers"
 msgstr "Вакансии"
 
@@ -5287,6 +5305,9 @@ msgstr "Проверяю пул-реквесты"
 
 msgid "Checking pull requests in {what}"
 msgstr "Проверяю пул-реквесты в {what}"
+
+msgid "Checking the data…"
+msgstr "Проверка данных…"
 
 msgid "Checking the download…"
 msgstr "Проверка загрузки…"
@@ -6636,6 +6657,9 @@ msgstr "Скопировано в буфер обмена."
 
 msgid "Copied!"
 msgstr "Скопировано!"
+
+msgid "Copies of another row"
+msgstr "Копии другой строки"
 
 msgid "Copy"
 msgstr "Копировать"
@@ -8094,6 +8118,9 @@ msgstr "Данные"
 msgid "Data & APIs"
 msgstr "Данные и API"
 
+msgid "Data check"
+msgstr "Проверка данных"
+
 msgid "Data display"
 msgstr "Отображение данных"
 
@@ -9357,6 +9384,9 @@ msgstr "Email"
 msgid "Email address"
 msgstr "Адрес email"
 
+msgid "Email addresses"
+msgstr "Адреса эл. почты"
+
 msgid "Email hidden"
 msgstr "Email скрыт"
 
@@ -10592,6 +10622,9 @@ msgstr "Дообучите открытую модель на своих дан�
 msgid "Fine-tune with LoRA"
 msgstr "Донастроить с помощью LoRA"
 
+msgid "Fine-tuning needs more Python packages"
+msgstr "Для дообучения нужны дополнительные пакеты Python"
+
 msgid "Finish review"
 msgstr "Завершить ревью"
 
@@ -10623,6 +10656,10 @@ msgstr "Первая страница"
 
 msgid "First rows"
 msgstr "Первые строки"
+
+#. placeholder {0}: formatList(examples.map(String))
+msgid "First rows: {0}"
+msgstr "Первые строки: {0}"
 
 msgid "First time? Turn on device code sign-in in <0>ChatGPT settings</0>."
 msgstr "Впервые? Включите вход по коду устройства в <0>настройках ChatGPT</0>."
@@ -13669,6 +13706,9 @@ msgstr "Логотипы"
 msgid "Logs"
 msgstr "Логи"
 
+msgid "Long rows, which can be cut off"
+msgstr "Длинные строки, которые могут быть обрезаны"
+
 msgid "Long-horizon reliability crosses a threshold. Work assigned at 6pm is mergeable at 9am often enough that not scheduling the overnight shift feels like leaving a factory idle."
 msgstr "Надёжность на длинной дистанции переходит порог. Работа, выданная в 18:00, достаточно часто готова к объединению в 9:00, чтобы не поставить ночную смену казалось простоем фабрики."
 
@@ -14345,6 +14385,10 @@ msgstr "Подключено несколько аккаунтов Linear. От�
 
 msgid "More ways to create"
 msgstr "Другие способы создания"
+
+#. placeholder {0}: uneven.label
+msgid "Most answers are “{0}”"
+msgstr "Большинство ответов — «{0}»"
 
 msgid "most developers"
 msgstr "большинство разработчиков"
@@ -20196,6 +20240,10 @@ msgstr "Строки изменены"
 msgid "Rows per page"
 msgstr "Строк на странице"
 
+#. placeholder {0}: formatList(examples.map(String))
+msgid "Rows: {0}"
+msgstr "Строки: {0}"
+
 msgid "Run"
 msgstr "Запустить"
 
@@ -21505,6 +21553,9 @@ msgstr "Настроить проект…"
 msgid "Set up this project for Paradev"
 msgstr "Настроить этот проект под Paradev"
 
+msgid "Set up training"
+msgstr "Настроить обучение"
+
 msgid "Set up with agent"
 msgstr "Настроить с агентом"
 
@@ -21537,6 +21588,9 @@ msgstr "Настройка новой рабочей области…"
 
 msgid "Setting up this environment in the background"
 msgstr "Это окружение настраивается в фоновом режиме"
+
+msgid "Setting up training"
+msgstr "Настройка обучения"
 
 msgctxt "Paradev tool"
 msgid "Setting workspace description"
@@ -23887,6 +23941,9 @@ msgstr "Diff актуален. Не загрузились только комм
 msgid "The disk is full. Free some space, then download it again."
 msgstr "Диск заполнен. Освободите место и скачайте модель снова."
 
+msgid "The disk is full. Free some space, then try again."
+msgstr "Диск заполнен. Освободите место и повторите попытку."
+
 msgid "The dispatcher appears"
 msgstr "Появляется диспетчер"
 
@@ -24475,6 +24532,9 @@ msgstr "У этой сборки нет снимка для восстановл
 msgid "This can take 30 minutes or more. You don't need to stay here: Paradev notifies you if the agent has a question and when it finishes."
 msgstr "Это может занять 30 минут или больше. Вам не нужно оставаться здесь: Paradev уведомит вас, если у агента появится вопрос и когда он закончит."
 
+msgid "This can take several minutes. You can leave this page."
+msgstr "Это может занять несколько минут. Эту страницу можно закрыть."
+
 msgid "This cannot be undone."
 msgstr "Это нельзя отменить."
 
@@ -24778,6 +24838,9 @@ msgstr "Этот пул-реквест больше недоступен."
 
 msgid "This pull request link is invalid."
 msgstr "Эта ссылка на пул-реквест недействительна."
+
+msgid "This Python has the packages for fine-tuning."
+msgstr "В этом Python есть пакеты для дообучения."
 
 msgid "This recording is too long to transcribe"
 msgstr "Эта запись слишком длинная для расшифровки"
@@ -25323,6 +25386,14 @@ msgstr "Обучение"
 
 msgid "Training {activeName}"
 msgstr "Обучается {activeName}"
+
+#. placeholder {0}: formatNumber(usable)
+#. placeholder {1}: formatNumber(rows)
+msgid "Training can use {0} of {1} rows."
+msgstr "Для обучения подходит строк: {0} из {1}."
+
+msgid "Training could not be set up"
+msgstr "Не удалось настроить обучение"
 
 msgid "Training has cost {spent} of your {limit} limit for {month}"
 msgstr "Обучение стоило {spent} из вашего лимита {limit} за {month}"

@@ -3463,11 +3463,20 @@ msgstr "Anthropic bu token'ı reddetti."
 msgid "Anvil also stops a run when its loss explodes or is not a number."
 msgstr "Anvil, kaybı aşırı büyüyen veya sayı olmayan bir çalıştırmayı da durdurur."
 
+msgid "Anvil can check the data when Python has the training packages."
+msgstr "Python'da eğitim paketleri olduğunda Anvil verileri denetleyebilir."
+
+msgid "Anvil can install them in its own Python, so yours does not change. They can take 6 GB of disk space."
+msgstr "Anvil bunları kendi Python'una kurabilir, böylece sizinki değişmez. 6 GB disk alanı kaplayabilirler."
+
 msgid "Anvil connects with SSH, using your own keys and SSH settings."
 msgstr "Anvil, kendi anahtarlarınız ve SSH ayarlarınızla SSH üzerinden bağlanır."
 
 msgid "Anvil could not load other machines, so this run trains on this machine."
 msgstr "Anvil diğer makineleri yükleyemedi, bu yüzden bu çalıştırma bu makinede eğitilir."
+
+msgid "Anvil could not reach the Python package server. Check your connection."
+msgstr "Anvil, Python paket sunucusuna ulaşamadı. Bağlantınızı kontrol edin."
 
 msgid "Anvil could not reach this machine"
 msgstr "Anvil bu makineye ulaşamadı"
@@ -3483,6 +3492,9 @@ msgstr "Anvil GPU bulamadı, bu yüzden çalıştırmalar sırayla CPU’yu kull
 
 msgid "Anvil found no GPU. Runs there use the CPU."
 msgstr "Anvil GPU bulamadı. Oradaki çalıştırmalar CPU kullanır."
+
+msgid "Anvil found no problems."
+msgstr "Anvil hiçbir sorun bulmadı."
 
 msgid "Anvil has no saved code for this run. It saves the code of each run in a Git project."
 msgstr "Anvil’de bu çalıştırmanın kayıtlı kodu yok. Anvil, Git projelerinde her çalıştırmanın kodunu kaydeder."
@@ -3501,6 +3513,9 @@ msgstr "Anvil, bu çalıştırmanın nasıl yapıldığını gösteren bir klas�
 
 msgid "Anvil marks the run canceled. The training can still run on that machine."
 msgstr "Anvil çalıştırmayı iptal edildi olarak işaretler. Eğitim o makinede sürebilir."
+
+msgid "Anvil needs Python 3.10 or newer. Install it from python.org."
+msgstr "Anvil için Python 3.10 veya daha yenisi gerekir. python.org adresinden kurun."
 
 msgid "Anvil reads Hugging Face Trainer logs, and lines such as \"step 10 loss 0.5\". For any other script, write one line for each step:"
 msgstr "Anvil, Hugging Face Trainer günlüklerini ve \"step 10 loss 0.5\" gibi satırları okur. Başka bir betik için her adımda bir satır yaz:"
@@ -4983,6 +4998,9 @@ msgstr "Ekranınızın içeriğini yakalama"
 msgid "Card"
 msgstr "Kart"
 
+msgid "Card numbers"
+msgstr "Kart numaraları"
+
 msgid "Careers"
 msgstr "Kariyer"
 
@@ -5287,6 +5305,9 @@ msgstr "Pull request'ler kontrol ediliyor"
 
 msgid "Checking pull requests in {what}"
 msgstr "{what} içindeki pull request'ler kontrol ediliyor"
+
+msgid "Checking the data…"
+msgstr "Veriler denetleniyor…"
 
 msgid "Checking the download…"
 msgstr "İndirme doğrulanıyor…"
@@ -6636,6 +6657,9 @@ msgstr "Panoya kopyalandı."
 
 msgid "Copied!"
 msgstr "Kopyalandı!"
+
+msgid "Copies of another row"
+msgstr "Başka bir satırın kopyaları"
 
 msgid "Copy"
 msgstr "Kopyala"
@@ -8094,6 +8118,9 @@ msgstr "Veri"
 msgid "Data & APIs"
 msgstr "Veri ve API'ler"
 
+msgid "Data check"
+msgstr "Veri denetimi"
+
 msgid "Data display"
 msgstr "Veri gösterimi"
 
@@ -9357,6 +9384,9 @@ msgstr "E-posta"
 msgid "Email address"
 msgstr "E-posta adresi"
 
+msgid "Email addresses"
+msgstr "E-posta adresleri"
+
 msgid "Email hidden"
 msgstr "E-posta gizli"
 
@@ -10592,6 +10622,9 @@ msgstr "Açık bir modele verilerinizle ince ayar yapın veya kendi eğitim beti
 msgid "Fine-tune with LoRA"
 msgstr "LoRA ile ince ayar yap"
 
+msgid "Fine-tuning needs more Python packages"
+msgstr "İnce ayar için daha fazla Python paketi gerekiyor"
+
 msgid "Finish review"
 msgstr "İncelemeyi bitir"
 
@@ -10623,6 +10656,10 @@ msgstr "İlk sayfa"
 
 msgid "First rows"
 msgstr "İlk satırlar"
+
+#. placeholder {0}: formatList(examples.map(String))
+msgid "First rows: {0}"
+msgstr "İlk satırlar: {0}"
 
 msgid "First time? Turn on device code sign-in in <0>ChatGPT settings</0>."
 msgstr "İlk kez mi? <0>ChatGPT ayarlarında</0> cihaz koduyla oturum açmayı etkinleştirin."
@@ -13669,6 +13706,9 @@ msgstr "Logolar"
 msgid "Logs"
 msgstr "Günlükler"
 
+msgid "Long rows, which can be cut off"
+msgstr "Kesilebilecek uzun satırlar"
+
 msgid "Long-horizon reliability crosses a threshold. Work assigned at 6pm is mergeable at 9am often enough that not scheduling the overnight shift feels like leaving a factory idle."
 msgstr "Uzun vadeli güvenilirlik bir eşiği aşar. Akşam 18.00'de verilen iş, sabah 09.00'da yeterince sık birleştirilebilir hâle gelir; gece vardiyasını planlamamak, fabrikayı boş bırakmak gibi hissettirir."
 
@@ -14345,6 +14385,10 @@ msgstr "Birden fazla Linear hesabı bağlı. Linear bağlantısını kesin, ard�
 
 msgid "More ways to create"
 msgstr "Diğer oluşturma yolları"
+
+#. placeholder {0}: uneven.label
+msgid "Most answers are “{0}”"
+msgstr "Yanıtların çoğu “{0}”"
 
 msgid "most developers"
 msgstr "çoğu geliştirici"
@@ -20196,6 +20240,10 @@ msgstr "Satırlar değişti"
 msgid "Rows per page"
 msgstr "Sayfa başına satır"
 
+#. placeholder {0}: formatList(examples.map(String))
+msgid "Rows: {0}"
+msgstr "Satırlar: {0}"
+
 msgid "Run"
 msgstr "Çalıştır"
 
@@ -21505,6 +21553,9 @@ msgstr "Projeyi kur…"
 msgid "Set up this project for Paradev"
 msgstr "Bu projeyi Paradev için kur"
 
+msgid "Set up training"
+msgstr "Eğitimi kur"
+
 msgid "Set up with agent"
 msgstr "Ajanla kur"
 
@@ -21537,6 +21588,9 @@ msgstr "Yeni çalışma alanı hazırlanıyor…"
 
 msgid "Setting up this environment in the background"
 msgstr "Bu ortam arka planda kuruluyor"
+
+msgid "Setting up training"
+msgstr "Eğitim kuruluyor"
 
 msgctxt "Paradev tool"
 msgid "Setting workspace description"
@@ -23887,6 +23941,9 @@ msgstr "Fark hâlâ güncel. Yalnızca yorumlar yüklenemedi."
 msgid "The disk is full. Free some space, then download it again."
 msgstr "Disk dolu. Biraz yer açın, sonra yeniden indirin."
 
+msgid "The disk is full. Free some space, then try again."
+msgstr "Disk dolu. Biraz yer açın, sonra yeniden deneyin."
+
 msgid "The dispatcher appears"
 msgstr "Dağıtıcı ortaya çıkar"
 
@@ -24475,6 +24532,9 @@ msgstr "Bu derlemenin geri yüklenecek bir anlık görüntüsü yok"
 msgid "This can take 30 minutes or more. You don't need to stay here: Paradev notifies you if the agent has a question and when it finishes."
 msgstr "Bu işlem 30 dakika veya daha uzun sürebilir. Burada beklemeniz gerekmez: ajanın bir sorusu olduğunda ve ajan işini bitirdiğinde Paradev size haber verir."
 
+msgid "This can take several minutes. You can leave this page."
+msgstr "Bu birkaç dakika sürebilir. Bu sayfadan ayrılabilirsiniz."
+
 msgid "This cannot be undone."
 msgstr "Bu geri alınamaz."
 
@@ -24778,6 +24838,9 @@ msgstr "Bu pull request artık kullanılamıyor."
 
 msgid "This pull request link is invalid."
 msgstr "Bu pull request bağlantısı geçersiz."
+
+msgid "This Python has the packages for fine-tuning."
+msgstr "Bu Python'da ince ayar paketleri var."
 
 msgid "This recording is too long to transcribe"
 msgstr "Bu kayıt yazıya dökmek için çok uzun"
@@ -25323,6 +25386,14 @@ msgstr "Eğitiliyor"
 
 msgid "Training {activeName}"
 msgstr "{activeName} eğitiliyor"
+
+#. placeholder {0}: formatNumber(usable)
+#. placeholder {1}: formatNumber(rows)
+msgid "Training can use {0} of {1} rows."
+msgstr "Eğitim, {1} satırdan {0} tanesini kullanabilir."
+
+msgid "Training could not be set up"
+msgstr "Eğitim kurulamadı"
 
 msgid "Training has cost {spent} of your {limit} limit for {month}"
 msgstr "Eğitim, {month} için {limit} sınırınızın {spent} tutarını kullandı"

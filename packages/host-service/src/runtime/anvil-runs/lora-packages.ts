@@ -37,36 +37,65 @@ function thisComputer(interpreter: string): PythonHost {
 	};
 }
 
-/** Says what to install before the run starts, not after it fails. */
-export async function assertLoraPackages(
-	interpreter = "python3",
+/** What this computer needs for training, tests of a model and evals. */
+export function packagesToInstall(
+	isApple = platform() === "darwin" && arch() === "arm64",
+) {
+	return isApple
+		? ["mlx-lm", "datasets", "torch", "transformers"]
+		: ["torch", "transformers", "peft", "datasets"];
+}
+
+/** Null when the interpreter is not a working Python 3. */
+export async function missingLoraPackages(
+	interpreter: string,
 	host: PythonHost = thisComputer(interpreter),
 ) {
-	const { python, missing } = await host
+	const found = await host
 		.run(listMissing, [...MLX_PACKAGES, ...PEFT_PACKAGES])
-		.then(
-			(output) => pythonState.parse(JSON.parse(output)),
-			() => {
-				throw new TrainingError(
-					"PRECONDITION_FAILED",
-					`${interpreter} is not a working Python 3. Choose another Python in Compute.`,
-				);
-			},
-		);
+		.then((output) => pythonState.parse(JSON.parse(output)))
+		.catch(() => null);
+	if (!found) return null;
+	const { python, missing } = found;
 	const lacks = (packages: string[]) =>
 		packages.filter((name) => missing.includes(name));
 	const { isApple } = host;
-	if (isApple && lacks(MLX_PACKAGES).length === 0) return;
-	if (lacks(PEFT_PACKAGES).length === 0) return;
-	const needed = lacks(isApple ? MLX_PACKAGES : PEFT_PACKAGES)
-		.map((name) => name.replace("_", "-"))
-		.join(" ");
+	const isEnough =
+		(isApple && lacks(MLX_PACKAGES).length === 0) ||
+		lacks(PEFT_PACKAGES).length === 0;
+	return {
+		python,
+		needed: isEnough
+			? []
+			: lacks(isApple ? MLX_PACKAGES : PEFT_PACKAGES).map((name) =>
+					name.replace("_", "-"),
+				),
+	};
+}
+
+/** Says what to install before the run starts, not after it fails. */
+export async function assertLoraPackages(
+	interpreter = "python3",
+	/** Absent for this computer, which Anvil can set up itself. */
+	host?: PythonHost,
+) {
+	const found = await missingLoraPackages(interpreter, host);
+	if (!found)
+		throw new TrainingError(
+			"PRECONDITION_FAILED",
+			`${interpreter} is not a working Python 3. Choose another Python in Compute.`,
+		);
+	const { python, needed } = found;
+	if (needed.length === 0) return;
 	// The full path, because `python3` in a terminal can be another Python.
 	const command = /^[\w@%+=:,./-]+$/.test(python)
 		? python
 		: `'${python.replaceAll("'", "'\\''")}'`;
+	const install = `${command} -m pip install ${needed.join(" ")}`;
 	throw new TrainingError(
 		"PRECONDITION_FAILED",
-		`LoRA training needs more Python packages. Run this command, then start the run again: ${command} -m pip install ${needed}`,
+		host
+			? `LoRA training needs more Python packages. Run this command, then start the run again: ${install}`
+			: `LoRA training needs more Python packages. Choose "Set up training" in Compute → Limits, or run "anvil run setup". To use your own Python, run: ${install}`,
 	);
 }

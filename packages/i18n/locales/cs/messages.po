@@ -3463,11 +3463,20 @@ msgstr "Anthropic tento token odmítl."
 msgid "Anvil also stops a run when its loss explodes or is not a number."
 msgstr "Anvil také zastaví běh, když jeho ztráta prudce vzroste nebo není číslo."
 
+msgid "Anvil can check the data when Python has the training packages."
+msgstr "Anvil může data zkontrolovat, když má Python trénovací balíčky."
+
+msgid "Anvil can install them in its own Python, so yours does not change. They can take 6 GB of disk space."
+msgstr "Anvil je může nainstalovat do vlastního Pythonu, takže ten váš se nezmění. Mohou zabrat 6 GB místa na disku."
+
 msgid "Anvil connects with SSH, using your own keys and SSH settings."
 msgstr "Anvil se připojuje přes SSH s vašimi klíči a nastavením SSH."
 
 msgid "Anvil could not load other machines, so this run trains on this machine."
 msgstr "Anvil nemohl načíst ostatní počítače, takže tento běh trénuje na tomto počítači."
+
+msgid "Anvil could not reach the Python package server. Check your connection."
+msgstr "Anvil se nedokázal spojit se serverem balíčků Pythonu. Zkontrolujte připojení."
 
 msgid "Anvil could not reach this machine"
 msgstr "Anvil se k tomuto počítači nedostal"
@@ -3483,6 +3492,9 @@ msgstr "Anvil nenašel žádnou GPU, takže běhy používají CPU, jeden po dru
 
 msgid "Anvil found no GPU. Runs there use the CPU."
 msgstr "Anvil nenašel žádné GPU. Běhy tam používají CPU."
+
+msgid "Anvil found no problems."
+msgstr "Anvil nenašel žádné problémy."
 
 msgid "Anvil has no saved code for this run. It saves the code of each run in a Git project."
 msgstr "Anvil nemá pro tento běh uložený kód. Kód každého běhu ukládá v projektu Git."
@@ -3501,6 +3513,9 @@ msgstr "Anvil vytvoří složku, která ukazuje, jak tento běh vznikl. Před sd
 
 msgid "Anvil marks the run canceled. The training can still run on that machine."
 msgstr "Anvil označí běh jako zrušený. Trénování na tom počítači může dál běžet."
+
+msgid "Anvil needs Python 3.10 or newer. Install it from python.org."
+msgstr "Anvil potřebuje Python 3.10 nebo novější. Nainstalujte ho z python.org."
 
 msgid "Anvil reads Hugging Face Trainer logs, and lines such as \"step 10 loss 0.5\". For any other script, write one line for each step:"
 msgstr "Anvil čte protokoly Hugging Face Trainer a řádky jako \"step 10 loss 0.5\". U jiného skriptu zapište pro každý krok jeden řádek:"
@@ -4983,6 +4998,9 @@ msgstr "Zaznamenávat obsah obrazovky"
 msgid "Card"
 msgstr "Karta"
 
+msgid "Card numbers"
+msgstr "Čísla karet"
+
 msgid "Careers"
 msgstr "Kariéra"
 
@@ -5287,6 +5305,9 @@ msgstr "Kontroluji pull requesty"
 
 msgid "Checking pull requests in {what}"
 msgstr "Kontroluji pull requesty v {what}"
+
+msgid "Checking the data…"
+msgstr "Kontrolují se data…"
 
 msgid "Checking the download…"
 msgstr "Kontroluji stažený soubor…"
@@ -6636,6 +6657,9 @@ msgstr "Zkopírováno do schránky."
 
 msgid "Copied!"
 msgstr "Zkopírováno!"
+
+msgid "Copies of another row"
+msgstr "Kopie jiného řádku"
 
 msgid "Copy"
 msgstr "Kopírovat"
@@ -8094,6 +8118,9 @@ msgstr "Data"
 msgid "Data & APIs"
 msgstr "Data a API"
 
+msgid "Data check"
+msgstr "Kontrola dat"
+
 msgid "Data display"
 msgstr "Zobrazení dat"
 
@@ -9357,6 +9384,9 @@ msgstr "E-mail"
 msgid "Email address"
 msgstr "E-mailová adresa"
 
+msgid "Email addresses"
+msgstr "E-mailové adresy"
+
 msgid "Email hidden"
 msgstr "E-mail skrytý"
 
@@ -10592,6 +10622,9 @@ msgstr "Dolaďte otevřený model na svých datech nebo spusťte vlastní tréno
 msgid "Fine-tune with LoRA"
 msgstr "Doladit pomocí LoRA"
 
+msgid "Fine-tuning needs more Python packages"
+msgstr "Doladění potřebuje další balíčky Pythonu"
+
 msgid "Finish review"
 msgstr "Dokončit revizi"
 
@@ -10623,6 +10656,10 @@ msgstr "První stránka"
 
 msgid "First rows"
 msgstr "První řádky"
+
+#. placeholder {0}: formatList(examples.map(String))
+msgid "First rows: {0}"
+msgstr "První řádky: {0}"
 
 msgid "First time? Turn on device code sign-in in <0>ChatGPT settings</0>."
 msgstr "Poprvé? Zapněte přihlášení kódem zařízení v <0>nastavení ChatGPT</0>."
@@ -13669,6 +13706,9 @@ msgstr "Loga"
 msgid "Logs"
 msgstr "Protokoly"
 
+msgid "Long rows, which can be cut off"
+msgstr "Dlouhé řádky, které mohou být oříznuty"
+
 msgid "Long-horizon reliability crosses a threshold. Work assigned at 6pm is mergeable at 9am often enough that not scheduling the overnight shift feels like leaving a factory idle."
 msgstr "Spolehlivost na dlouhém horizontu překročí práh. Práce zadaná v 18:00 je v 9:00 připravená ke sloučení tak často, že neplánovat noční směnu působí jako nechat továrnu stát."
 
@@ -14345,6 +14385,10 @@ msgstr "Je připojeno více účtů Linear. Odpojte Linear a pak připojte úče
 
 msgid "More ways to create"
 msgstr "Další způsoby vytvoření"
+
+#. placeholder {0}: uneven.label
+msgid "Most answers are “{0}”"
+msgstr "Většina odpovědí je „{0}“"
 
 msgid "most developers"
 msgstr "většina vývojářů"
@@ -20196,6 +20240,10 @@ msgstr "Změněny řádky"
 msgid "Rows per page"
 msgstr "Řádků na stránku"
 
+#. placeholder {0}: formatList(examples.map(String))
+msgid "Rows: {0}"
+msgstr "Řádky: {0}"
+
 msgid "Run"
 msgstr "Spustit"
 
@@ -21505,6 +21553,9 @@ msgstr "Nastavit projekt…"
 msgid "Set up this project for Paradev"
 msgstr "Připravit tento projekt pro Paradev"
 
+msgid "Set up training"
+msgstr "Nastavit trénování"
+
 msgid "Set up with agent"
 msgstr "Nastavit pomocí agenta"
 
@@ -21537,6 +21588,9 @@ msgstr "Připravuje se nový pracovní prostor…"
 
 msgid "Setting up this environment in the background"
 msgstr "Toto prostředí se nastavuje na pozadí"
+
+msgid "Setting up training"
+msgstr "Nastavuje se trénování"
 
 msgctxt "Paradev tool"
 msgid "Setting workspace description"
@@ -23887,6 +23941,9 @@ msgstr "Rozdíly jsou stále aktuální. Nenačetly se jen komentáře."
 msgid "The disk is full. Free some space, then download it again."
 msgstr "Disk je plný. Uvolněte místo a stáhněte model znovu."
 
+msgid "The disk is full. Free some space, then try again."
+msgstr "Disk je plný. Uvolněte místo a zkuste to znovu."
+
 msgid "The dispatcher appears"
 msgstr "Nastupuje dispečer"
 
@@ -24475,6 +24532,9 @@ msgstr "Toto sestavení nemá snímek k obnovení"
 msgid "This can take 30 minutes or more. You don't need to stay here: Paradev notifies you if the agent has a question and when it finishes."
 msgstr "Může to trvat 30 minut nebo déle. Nemusíte tu zůstávat: Paradev vám dá vědět, když bude mít agent dotaz a až skončí."
 
+msgid "This can take several minutes. You can leave this page."
+msgstr "Může to trvat několik minut. Tuto stránku můžete opustit."
+
 msgid "This cannot be undone."
 msgstr "Nelze vrátit zpět."
 
@@ -24778,6 +24838,9 @@ msgstr "Tento pull request už není dostupný."
 
 msgid "This pull request link is invalid."
 msgstr "Tento odkaz na pull request je neplatný."
+
+msgid "This Python has the packages for fine-tuning."
+msgstr "Tento Python má balíčky pro doladění."
 
 msgid "This recording is too long to transcribe"
 msgstr "Tato nahrávka je na přepis příliš dlouhá"
@@ -25323,6 +25386,14 @@ msgstr "Trénuje"
 
 msgid "Training {activeName}"
 msgstr "Trénuje se {activeName}"
+
+#. placeholder {0}: formatNumber(usable)
+#. placeholder {1}: formatNumber(rows)
+msgid "Training can use {0} of {1} rows."
+msgstr "Trénování může použít {0} z {1} řádků."
+
+msgid "Training could not be set up"
+msgstr "Trénování se nepodařilo nastavit"
 
 msgid "Training has cost {spent} of your {limit} limit for {month}"
 msgstr "Trénování stálo {spent} z vašeho limitu {limit} za {month}"

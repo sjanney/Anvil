@@ -3463,11 +3463,20 @@ msgstr "Anthropic rejected this token."
 msgid "Anvil also stops a run when its loss explodes or is not a number."
 msgstr "Anvil also stops a run when its loss explodes or is not a number."
 
+msgid "Anvil can check the data when Python has the training packages."
+msgstr "Anvil can check the data when Python has the training packages."
+
+msgid "Anvil can install them in its own Python, so yours does not change. They can take 6 GB of disk space."
+msgstr "Anvil can install them in its own Python, so yours does not change. They can take 6 GB of disk space."
+
 msgid "Anvil connects with SSH, using your own keys and SSH settings."
 msgstr "Anvil connects with SSH, using your own keys and SSH settings."
 
 msgid "Anvil could not load other machines, so this run trains on this machine."
 msgstr "Anvil could not load other machines, so this run trains on this machine."
+
+msgid "Anvil could not reach the Python package server. Check your connection."
+msgstr "Anvil could not reach the Python package server. Check your connection."
 
 msgid "Anvil could not reach this machine"
 msgstr "Anvil could not reach this machine"
@@ -3483,6 +3492,9 @@ msgstr "Anvil found no GPU, so runs use the CPU, one at a time."
 
 msgid "Anvil found no GPU. Runs there use the CPU."
 msgstr "Anvil found no GPU. Runs there use the CPU."
+
+msgid "Anvil found no problems."
+msgstr "Anvil found no problems."
 
 msgid "Anvil has no saved code for this run. It saves the code of each run in a Git project."
 msgstr "Anvil has no saved code for this run. It saves the code of each run in a Git project."
@@ -3501,6 +3513,9 @@ msgstr "Anvil makes a folder that shows how this run was made. Read it before yo
 
 msgid "Anvil marks the run canceled. The training can still run on that machine."
 msgstr "Anvil marks the run canceled. The training can still run on that machine."
+
+msgid "Anvil needs Python 3.10 or newer. Install it from python.org."
+msgstr "Anvil needs Python 3.10 or newer. Install it from python.org."
 
 msgid "Anvil reads Hugging Face Trainer logs, and lines such as \"step 10 loss 0.5\". For any other script, write one line for each step:"
 msgstr "Anvil reads Hugging Face Trainer logs, and lines such as \"step 10 loss 0.5\". For any other script, write one line for each step:"
@@ -4983,6 +4998,9 @@ msgstr "Capture content of your screen"
 msgid "Card"
 msgstr "Card"
 
+msgid "Card numbers"
+msgstr "Card numbers"
+
 msgid "Careers"
 msgstr "Careers"
 
@@ -5287,6 +5305,9 @@ msgstr "Checking pull requests"
 
 msgid "Checking pull requests in {what}"
 msgstr "Checking pull requests in {what}"
+
+msgid "Checking the data…"
+msgstr "Checking the data…"
 
 msgid "Checking the download…"
 msgstr "Checking the download…"
@@ -6636,6 +6657,9 @@ msgstr "Copied to clipboard."
 
 msgid "Copied!"
 msgstr "Copied!"
+
+msgid "Copies of another row"
+msgstr "Copies of another row"
 
 msgid "Copy"
 msgstr "Copy"
@@ -8094,6 +8118,9 @@ msgstr "Data"
 msgid "Data & APIs"
 msgstr "Data & APIs"
 
+msgid "Data check"
+msgstr "Data check"
+
 msgid "Data display"
 msgstr "Data display"
 
@@ -9357,6 +9384,9 @@ msgstr "Email"
 msgid "Email address"
 msgstr "Email address"
 
+msgid "Email addresses"
+msgstr "Email addresses"
+
 msgid "Email hidden"
 msgstr "Email hidden"
 
@@ -10592,6 +10622,9 @@ msgstr "Fine-tune an open model on your data, or run your own training script."
 msgid "Fine-tune with LoRA"
 msgstr "Fine-tune with LoRA"
 
+msgid "Fine-tuning needs more Python packages"
+msgstr "Fine-tuning needs more Python packages"
+
 msgid "Finish review"
 msgstr "Finish review"
 
@@ -10623,6 +10656,10 @@ msgstr "First page"
 
 msgid "First rows"
 msgstr "First rows"
+
+#. placeholder {0}: formatList(examples.map(String))
+msgid "First rows: {0}"
+msgstr "First rows: {0}"
 
 msgid "First time? Turn on device code sign-in in <0>ChatGPT settings</0>."
 msgstr "First time? Turn on device code sign-in in <0>ChatGPT settings</0>."
@@ -13669,6 +13706,9 @@ msgstr "Logos"
 msgid "Logs"
 msgstr "Logs"
 
+msgid "Long rows, which can be cut off"
+msgstr "Long rows, which can be cut off"
+
 msgid "Long-horizon reliability crosses a threshold. Work assigned at 6pm is mergeable at 9am often enough that not scheduling the overnight shift feels like leaving a factory idle."
 msgstr "Long-horizon reliability crosses a threshold. Work assigned at 6pm is mergeable at 9am often enough that not scheduling the overnight shift feels like leaving a factory idle."
 
@@ -14345,6 +14385,10 @@ msgstr "More than one Linear account is connected. Disconnect Linear, then conne
 
 msgid "More ways to create"
 msgstr "More ways to create"
+
+#. placeholder {0}: uneven.label
+msgid "Most answers are “{0}”"
+msgstr "Most answers are “{0}”"
 
 msgid "most developers"
 msgstr "most developers"
@@ -20196,6 +20240,10 @@ msgstr "Rows changed"
 msgid "Rows per page"
 msgstr "Rows per page"
 
+#. placeholder {0}: formatList(examples.map(String))
+msgid "Rows: {0}"
+msgstr "Rows: {0}"
+
 msgid "Run"
 msgstr "Run"
 
@@ -21505,6 +21553,9 @@ msgstr "Set up project…"
 msgid "Set up this project for Paradev"
 msgstr "Set up this project for Paradev"
 
+msgid "Set up training"
+msgstr "Set up training"
+
 msgid "Set up with agent"
 msgstr "Set up with agent"
 
@@ -21537,6 +21588,9 @@ msgstr "Setting up the new workspace…"
 
 msgid "Setting up this environment in the background"
 msgstr "Setting up this environment in the background"
+
+msgid "Setting up training"
+msgstr "Setting up training"
 
 msgctxt "Paradev tool"
 msgid "Setting workspace description"
@@ -23887,6 +23941,9 @@ msgstr "The diff is still up to date. Only comments failed to load."
 msgid "The disk is full. Free some space, then download it again."
 msgstr "The disk is full. Free some space, then download it again."
 
+msgid "The disk is full. Free some space, then try again."
+msgstr "The disk is full. Free some space, then try again."
+
 msgid "The dispatcher appears"
 msgstr "The dispatcher appears"
 
@@ -24475,6 +24532,9 @@ msgstr "This build has no snapshot to restore"
 msgid "This can take 30 minutes or more. You don't need to stay here: Paradev notifies you if the agent has a question and when it finishes."
 msgstr "This can take 30 minutes or more. You don't need to stay here: Paradev notifies you if the agent has a question and when it finishes."
 
+msgid "This can take several minutes. You can leave this page."
+msgstr "This can take several minutes. You can leave this page."
+
 msgid "This cannot be undone."
 msgstr "This cannot be undone."
 
@@ -24778,6 +24838,9 @@ msgstr "This pull request is no longer available."
 
 msgid "This pull request link is invalid."
 msgstr "This pull request link is invalid."
+
+msgid "This Python has the packages for fine-tuning."
+msgstr "This Python has the packages for fine-tuning."
 
 msgid "This recording is too long to transcribe"
 msgstr "This recording is too long to transcribe"
@@ -25323,6 +25386,14 @@ msgstr "Training"
 
 msgid "Training {activeName}"
 msgstr "Training {activeName}"
+
+#. placeholder {0}: formatNumber(usable)
+#. placeholder {1}: formatNumber(rows)
+msgid "Training can use {0} of {1} rows."
+msgstr "Training can use {0} of {1} rows."
+
+msgid "Training could not be set up"
+msgstr "Training could not be set up"
 
 msgid "Training has cost {spent} of your {limit} limit for {month}"
 msgstr "Training has cost {spent} of your {limit} limit for {month}"

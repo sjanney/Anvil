@@ -3463,11 +3463,20 @@ msgstr "Anthropic odrzucił ten token."
 msgid "Anvil also stops a run when its loss explodes or is not a number."
 msgstr "Anvil zatrzymuje też uruchomienie, gdy jego strata gwałtownie rośnie lub nie jest liczbą."
 
+msgid "Anvil can check the data when Python has the training packages."
+msgstr "Anvil może sprawdzić dane, gdy Python ma pakiety treningowe."
+
+msgid "Anvil can install them in its own Python, so yours does not change. They can take 6 GB of disk space."
+msgstr "Anvil może zainstalować je we własnym Pythonie, więc Twój się nie zmieni. Mogą zająć 6 GB miejsca na dysku."
+
 msgid "Anvil connects with SSH, using your own keys and SSH settings."
 msgstr "Anvil łączy się przez SSH, używając Twoich kluczy i ustawień SSH."
 
 msgid "Anvil could not load other machines, so this run trains on this machine."
 msgstr "Anvil nie mógł wczytać innych komputerów, więc to uruchomienie trenuje na tym komputerze."
+
+msgid "Anvil could not reach the Python package server. Check your connection."
+msgstr "Anvil nie mógł połączyć się z serwerem pakietów Pythona. Sprawdź połączenie."
 
 msgid "Anvil could not reach this machine"
 msgstr "Anvil nie mógł połączyć się z tym komputerem"
@@ -3483,6 +3492,9 @@ msgstr "Anvil nie znalazł GPU, więc uruchomienia używają CPU, jedno po drugi
 
 msgid "Anvil found no GPU. Runs there use the CPU."
 msgstr "Anvil nie znalazł GPU. Uruchomienia tam używają CPU."
+
+msgid "Anvil found no problems."
+msgstr "Anvil nie znalazł problemów."
 
 msgid "Anvil has no saved code for this run. It saves the code of each run in a Git project."
 msgstr "Anvil nie ma zapisanego kodu tego przebiegu. Zapisuje kod każdego przebiegu w projekcie Git."
@@ -3501,6 +3513,9 @@ msgstr "Anvil tworzy folder, który pokazuje, jak powstał ten przebieg. Przeczy
 
 msgid "Anvil marks the run canceled. The training can still run on that machine."
 msgstr "Anvil oznaczy uruchomienie jako anulowane. Trening na tym komputerze może nadal trwać."
+
+msgid "Anvil needs Python 3.10 or newer. Install it from python.org."
+msgstr "Anvil potrzebuje Pythona 3.10 lub nowszego. Zainstaluj go z python.org."
 
 msgid "Anvil reads Hugging Face Trainer logs, and lines such as \"step 10 loss 0.5\". For any other script, write one line for each step:"
 msgstr "Anvil czyta dzienniki Hugging Face Trainer i wiersze takie jak \"step 10 loss 0.5\". W każdym innym skrypcie zapisuj jeden wiersz na krok:"
@@ -4983,6 +4998,9 @@ msgstr "Przechwytywać zawartość ekranu"
 msgid "Card"
 msgstr "Karta"
 
+msgid "Card numbers"
+msgstr "Numery kart"
+
 msgid "Careers"
 msgstr "Kariera"
 
@@ -5287,6 +5305,9 @@ msgstr "Sprawdzam pull requesty"
 
 msgid "Checking pull requests in {what}"
 msgstr "Sprawdzam pull requesty w {what}"
+
+msgid "Checking the data…"
+msgstr "Sprawdzanie danych…"
 
 msgid "Checking the download…"
 msgstr "Sprawdzam pobrany plik…"
@@ -6636,6 +6657,9 @@ msgstr "Skopiowano do schowka."
 
 msgid "Copied!"
 msgstr "Skopiowano!"
+
+msgid "Copies of another row"
+msgstr "Kopie innego wiersza"
 
 msgid "Copy"
 msgstr "Kopiuj"
@@ -8094,6 +8118,9 @@ msgstr "Dane"
 msgid "Data & APIs"
 msgstr "Dane i API"
 
+msgid "Data check"
+msgstr "Kontrola danych"
+
 msgid "Data display"
 msgstr "Prezentacja danych"
 
@@ -9357,6 +9384,9 @@ msgstr "E-mail"
 msgid "Email address"
 msgstr "Adres e-mail"
 
+msgid "Email addresses"
+msgstr "Adresy e-mail"
+
 msgid "Email hidden"
 msgstr "E-mail ukryty"
 
@@ -10592,6 +10622,9 @@ msgstr "Dostrój otwarty model na swoich danych lub uruchom własny skrypt treni
 msgid "Fine-tune with LoRA"
 msgstr "Dostrój za pomocą LoRA"
 
+msgid "Fine-tuning needs more Python packages"
+msgstr "Dostrajanie wymaga dodatkowych pakietów Pythona"
+
 msgid "Finish review"
 msgstr "Zakończ przegląd"
 
@@ -10623,6 +10656,10 @@ msgstr "Pierwsza strona"
 
 msgid "First rows"
 msgstr "Pierwsze wiersze"
+
+#. placeholder {0}: formatList(examples.map(String))
+msgid "First rows: {0}"
+msgstr "Pierwsze wiersze: {0}"
 
 msgid "First time? Turn on device code sign-in in <0>ChatGPT settings</0>."
 msgstr "Pierwszy raz? Włącz logowanie kodem urządzenia w <0>ustawieniach ChatGPT</0>."
@@ -13669,6 +13706,9 @@ msgstr "Logo"
 msgid "Logs"
 msgstr "Logi"
 
+msgid "Long rows, which can be cut off"
+msgstr "Długie wiersze, które mogą zostać ucięte"
+
 msgid "Long-horizon reliability crosses a threshold. Work assigned at 6pm is mergeable at 9am often enough that not scheduling the overnight shift feels like leaving a factory idle."
 msgstr "Niezawodność na długim horyzoncie przekracza próg. Praca zlecona o 18:00 jest gotowa do scalenia o 9:00 na tyle często, że rezygnacja z nocnej zmiany zaczyna przypominać zostawienie fabryki na biegu jałowym."
 
@@ -14345,6 +14385,10 @@ msgstr "Połączono więcej niż jedno konto Linear. Rozłącz Linear, a potem p
 
 msgid "More ways to create"
 msgstr "Więcej sposobów tworzenia"
+
+#. placeholder {0}: uneven.label
+msgid "Most answers are “{0}”"
+msgstr "Większość odpowiedzi to „{0}”"
 
 msgid "most developers"
 msgstr "większość programistów"
@@ -20196,6 +20240,10 @@ msgstr "Zmieniono wiersze"
 msgid "Rows per page"
 msgstr "Wierszy na stronę"
 
+#. placeholder {0}: formatList(examples.map(String))
+msgid "Rows: {0}"
+msgstr "Wiersze: {0}"
+
 msgid "Run"
 msgstr "Uruchom"
 
@@ -21505,6 +21553,9 @@ msgstr "Skonfiguruj projekt…"
 msgid "Set up this project for Paradev"
 msgstr "Skonfiguruj ten projekt pod Paradev"
 
+msgid "Set up training"
+msgstr "Skonfiguruj trenowanie"
+
 msgid "Set up with agent"
 msgstr "Przygotuj z agentem"
 
@@ -21537,6 +21588,9 @@ msgstr "Konfigurowanie nowego obszaru roboczego…"
 
 msgid "Setting up this environment in the background"
 msgstr "To środowisko jest konfigurowane w tle"
+
+msgid "Setting up training"
+msgstr "Konfigurowanie trenowania"
 
 msgctxt "Paradev tool"
 msgid "Setting workspace description"
@@ -23887,6 +23941,9 @@ msgstr "Różnice są nadal aktualne. Nie udało się wczytać tylko komentarzy.
 msgid "The disk is full. Free some space, then download it again."
 msgstr "Dysk jest pełny. Zwolnij miejsce, a potem pobierz model ponownie."
 
+msgid "The disk is full. Free some space, then try again."
+msgstr "Dysk jest pełny. Zwolnij miejsce, a potem spróbuj ponownie."
+
 msgid "The dispatcher appears"
 msgstr "Pojawia się dyspozytor"
 
@@ -24475,6 +24532,9 @@ msgstr "Ta kompilacja nie ma migawki do przywrócenia"
 msgid "This can take 30 minutes or more. You don't need to stay here: Paradev notifies you if the agent has a question and when it finishes."
 msgstr "Może to potrwać 30 minut lub dłużej. Nie musisz tu czekać: Paradev powiadomi cię, gdy agent będzie miał pytanie i gdy skończy."
 
+msgid "This can take several minutes. You can leave this page."
+msgstr "To może potrwać kilka minut. Możesz opuścić tę stronę."
+
 msgid "This cannot be undone."
 msgstr "Tej operacji nie można cofnąć."
 
@@ -24778,6 +24838,9 @@ msgstr "Ten pull request nie jest już dostępny."
 
 msgid "This pull request link is invalid."
 msgstr "Ten link do pull requesta jest nieprawidłowy."
+
+msgid "This Python has the packages for fine-tuning."
+msgstr "Ten Python ma pakiety do dostrajania."
 
 msgid "This recording is too long to transcribe"
 msgstr "To nagranie jest za długie do transkrypcji"
@@ -25323,6 +25386,14 @@ msgstr "Trenuje"
 
 msgid "Training {activeName}"
 msgstr "Trenowanie: {activeName}"
+
+#. placeholder {0}: formatNumber(usable)
+#. placeholder {1}: formatNumber(rows)
+msgid "Training can use {0} of {1} rows."
+msgstr "Trenowanie może użyć {0} z {1} wierszy."
+
+msgid "Training could not be set up"
+msgstr "Nie udało się skonfigurować trenowania"
 
 msgid "Training has cost {spent} of your {limit} limit for {month}"
 msgstr "Trenowanie kosztowało {spent} z Twojego limitu {limit} na {month}"
