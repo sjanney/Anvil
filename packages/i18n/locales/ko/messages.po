@@ -567,6 +567,12 @@ msgstr "{0}은(는) 이 조직의 작업에 이미 사용 중입니다."
 msgid "{0} is building self-improving software. It starts with giving engineers the best tools that adapt to their needs over time. We're 3 ex-YC CTOs building a tool that we love."
 msgstr "{0}는 스스로 나아지는 소프트웨어를 만듭니다. 그 시작은 엔지니어에게 시간이 지날수록 필요에 맞춰지는 최고의 도구를 주는 일입니다. 우리는 우리가 사랑하는 도구를 만드는 YC 출신 CTO 3인입니다."
 
+#. placeholder {0}: formatBytes(freeDiskBytes)
+#. placeholder {1}: formatBytes(FINE_TUNE_DISK_BYTES)
+#. placeholder {2}: formatBytes(minFreeDiskBytes)
+msgid "{0} is free now. A fine-tune starts with {1}, and a run of your own script with {2}."
+msgstr "현재 여유 공간은 {0}입니다. 파인튜닝은 {1}, 직접 작성한 스크립트 실행은 {2}가 비어 있으면 시작됩니다."
+
 #. placeholder {0}: params?.repoFullName
 msgid "{0} is not a repository the GitHub App is installed on"
 msgstr "{0}은(는) GitHub App이 설치된 리포지토리가 아닙니다"
@@ -22129,6 +22135,9 @@ msgstr "일부 모델은 대체 단가로 계산했습니다"
 #. placeholder {0}: error.message
 msgid "Some repositories could not be loaded: {0}"
 msgstr "일부 리포지토리를 불러오지 못했습니다: {0}"
+
+msgid "Some runs wait for disk space"
+msgstr "일부 실행이 디스크 공간을 기다리고 있습니다"
 
 msgid "Some themes were skipped"
 msgstr "일부 테마를 건너뛰었습니다"

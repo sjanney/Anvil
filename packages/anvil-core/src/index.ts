@@ -7,6 +7,7 @@ export {
 	guidedRunSchema,
 	guidedRunSpec,
 	isDatasetFile,
+	LORA_DISK_GIB,
 	loraRunSchema,
 	suggestRunName,
 } from "./recipes";

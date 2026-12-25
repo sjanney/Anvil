@@ -1,12 +1,16 @@
 import { mkdtemp, rm, writeFile } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import path from "node:path";
+import { freePort } from "./free-port";
 import type { LocalSession } from "./local-account";
 
 const DESKTOP_DIR = path.resolve(import.meta.dir, "../../desktop");
 
-export function developmentDesktop(dataDir: string) {
-	const vitePort = process.env.DESKTOP_VITE_PORT || "5173";
+const FIRST_WINDOW_PORT = 5173;
+
+export async function developmentDesktop(dataDir: string) {
+	const vitePort =
+		process.env.DESKTOP_VITE_PORT || String(await freePort(FIRST_WINDOW_PORT));
 	return {
 		origins: [`http://localhost:${vitePort}`, `http://127.0.0.1:${vitePort}`],
 		env: {
@@ -20,7 +24,7 @@ export function developmentDesktop(dataDir: string) {
 }
 
 export async function launchDesktop(
-	desktop: ReturnType<typeof developmentDesktop>,
+	desktop: Awaited<ReturnType<typeof developmentDesktop>>,
 	apiUrl: string,
 	session: LocalSession,
 ): Promise<number> {

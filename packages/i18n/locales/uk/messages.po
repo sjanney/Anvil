@@ -561,6 +561,12 @@ msgstr "{0} уже використовується для завдань у ц�
 msgid "{0} is building self-improving software. It starts with giving engineers the best tools that adapt to their needs over time. We're 3 ex-YC CTOs building a tool that we love."
 msgstr "{0} створює програмне забезпечення, що самовдосконалюється. Усе починається з того, щоб дати інженерам найкращі інструменти, які з часом підлаштовуються під їхні потреби. Нас троє, ми колишні CTO з YC і створюємо інструмент, який самі любимо."
 
+#. placeholder {0}: formatBytes(freeDiskBytes)
+#. placeholder {1}: formatBytes(FINE_TUNE_DISK_BYTES)
+#. placeholder {2}: formatBytes(minFreeDiskBytes)
+msgid "{0} is free now. A fine-tune starts with {1}, and a run of your own script with {2}."
+msgstr "Зараз вільно {0}. Донавчання починається з {1}, а запуск власного скрипту — з {2}."
+
 #. placeholder {0}: params?.repoFullName
 msgid "{0} is not a repository the GitHub App is installed on"
 msgstr "GitHub App не встановлено в репозиторії {0}"
@@ -22123,6 +22129,9 @@ msgstr "Для деяких моделей застосовано резервн
 #. placeholder {0}: error.message
 msgid "Some repositories could not be loaded: {0}"
 msgstr "Не вдалося завантажити деякі репозиторії: {0}"
+
+msgid "Some runs wait for disk space"
+msgstr "Деякі запуски чекають на місце на диску"
 
 msgid "Some themes were skipped"
 msgstr "Деякі теми пропущено"

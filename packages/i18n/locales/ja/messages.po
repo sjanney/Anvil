@@ -567,6 +567,12 @@ msgstr "{0} はこの組織のタスクですでに使われています。"
 msgid "{0} is building self-improving software. It starts with giving engineers the best tools that adapt to their needs over time. We're 3 ex-YC CTOs building a tool that we love."
 msgstr "{0}は自己改善するソフトウェアを作っています。その第一歩は、時間とともにニーズに適応していく最高のツールをエンジニアに届けることです。私たちはYC出身の元CTO3人で、自分たちが気に入って使えるツールを作っています。"
 
+#. placeholder {0}: formatBytes(freeDiskBytes)
+#. placeholder {1}: formatBytes(FINE_TUNE_DISK_BYTES)
+#. placeholder {2}: formatBytes(minFreeDiskBytes)
+msgid "{0} is free now. A fine-tune starts with {1}, and a run of your own script with {2}."
+msgstr "現在の空き容量は {0} です。ファインチューニングは {1}、独自のスクリプトの実行は {2} の空きがあれば始まります。"
+
 #. placeholder {0}: params?.repoFullName
 msgid "{0} is not a repository the GitHub App is installed on"
 msgstr "{0} は GitHub App がインストールされているリポジトリではありません"
@@ -22129,6 +22135,9 @@ msgstr "一部のモデルはフォールバックのレートで計算してい
 #. placeholder {0}: error.message
 msgid "Some repositories could not be loaded: {0}"
 msgstr "一部のリポジトリを読み込めませんでした: {0}"
+
+msgid "Some runs wait for disk space"
+msgstr "一部の実行がディスク容量を待っています"
 
 msgid "Some themes were skipped"
 msgstr "一部のテーマはスキップされました"
