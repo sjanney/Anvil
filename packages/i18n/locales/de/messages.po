@@ -1816,6 +1816,9 @@ msgstr "{toolName} unterbrochen"
 msgid "{tools} aren't set up yet. You can set them up later in Settings."
 msgstr "{tools} sind noch nicht eingerichtet. Du kannst sie später in den Einstellungen einrichten."
 
+msgid "{total, plural, one {# uncommitted file saved with this run} other {# uncommitted files saved with this run}}"
+msgstr "{total, plural, one {# nicht committete Datei mit diesem Lauf gespeichert} other {# nicht committete Dateien mit diesem Lauf gespeichert}}"
+
 msgid "{total, plural, one {The check passed} other {All # checks passed}}"
 msgstr "{total, plural, one {Die Prüfung wurde bestanden} other {Alle # Prüfungen bestanden}}"
 
@@ -3450,6 +3453,9 @@ msgstr "Anvil hält einige Zeilen zurück, um den Validierungsverlust zu messen.
 msgid "Anvil is not connected to your local account"
 msgstr "Anvil ist nicht mit deinem lokalen Konto verbunden"
 
+msgid "Anvil keeps a copy in the Git folder of this project. If a file should not be there, add it to .gitignore before the next run."
+msgstr "Anvil bewahrt eine Kopie im Git-Ordner dieses Projekts auf. Wenn eine Datei dort nicht hingehört, trage sie vor dem nächsten Lauf in .gitignore ein."
+
 msgid "Anvil keeps the key in the system keychain and does not show it again."
 msgstr "Anvil speichert den Schlüssel im Schlüsselbund des Systems und zeigt ihn nicht wieder an."
 
@@ -5028,6 +5034,10 @@ msgstr "Datenschutzeinstellungen ändern"
 
 msgid "Change-failure rate at or below the human-era baseline for two consecutive quarters."
 msgstr "Change-Failure-Rate auf oder unter dem Niveau der Menschen-Ära über zwei Quartale in Folge."
+
+msgctxt "file saved with a run"
+msgid "Changed"
+msgstr "Geändert"
 
 msgctxt "Paradev tool"
 msgid "Changed environment config"
@@ -14527,6 +14537,10 @@ msgctxt "badge on a page published since the menu was last opened"
 msgid "New"
 msgstr "Neu"
 
+msgctxt "file saved with a run"
+msgid "New"
+msgstr "Neu"
+
 msgid "New {providerLabel} agents will use {accountLabel}."
 msgstr "Neue {providerLabel}-Agenten nutzen {accountLabel}."
 
@@ -16104,6 +16118,9 @@ msgstr "Nur der Autor kann einen Kommentar bearbeiten"
 
 msgid "Only the first {MAX_ATTACHMENTS} files were sent"
 msgstr "Nur die ersten {MAX_ATTACHMENTS} Dateien wurden gesendet"
+
+msgid "Only the first {shown} files are shown."
+msgstr "Nur die ersten {shown} Dateien werden angezeigt."
 
 msgid "Only the host owner can let cloud workspaces reach it"
 msgstr "Nur der Host-Inhaber kann Cloud-Arbeitsbereichen den Zugriff erlauben"

@@ -124,6 +124,8 @@ function respond(path: string, input: Record<string, unknown>) {
 			};
 		case "project.list":
 			return [...DEMO_PROJECTS].map(([id, name]) => ({ id, name }));
+		case "anvilRuns.savedFiles":
+			return { files: [], total: 0, totalBytes: 0, committed: 0 };
 		case "anvilRuns.list":
 			return demo.runs.map(demoRunRow);
 		case "anvilRuns.get":

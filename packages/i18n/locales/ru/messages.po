@@ -1816,6 +1816,9 @@ msgstr "{toolName} прерван"
 msgid "{tools} aren't set up yet. You can set them up later in Settings."
 msgstr "{tools} ещё не настроены. Их можно настроить позже в Настройках."
 
+msgid "{total, plural, one {# uncommitted file saved with this run} other {# uncommitted files saved with this run}}"
+msgstr "{total, plural, one {# незакоммиченный файл сохранён с этим запуском} few {# незакоммиченных файла сохранены с этим запуском} many {# незакоммиченных файлов сохранены с этим запуском} other {# незакоммиченного файла сохранены с этим запуском}}"
+
 msgid "{total, plural, one {The check passed} other {All # checks passed}}"
 msgstr "{total, plural, one {Проверка пройдена} few {Все # проверки пройдены} many {Все # проверок пройдены} other {Все # проверки пройдены}}"
 
@@ -3450,6 +3453,9 @@ msgstr "Anvil откладывает часть строк, чтобы изме�
 msgid "Anvil is not connected to your local account"
 msgstr "Anvil не подключён к вашей локальной учётной записи"
 
+msgid "Anvil keeps a copy in the Git folder of this project. If a file should not be there, add it to .gitignore before the next run."
+msgstr "Anvil хранит копию в папке Git этого проекта. Если какого-то файла там быть не должно, добавьте его в .gitignore перед следующим запуском."
+
 msgid "Anvil keeps the key in the system keychain and does not show it again."
 msgstr "Anvil хранит ключ в системной связке ключей и больше его не показывает."
 
@@ -5028,6 +5034,10 @@ msgstr "Изменять настройки конфиденциальности
 
 msgid "Change-failure rate at or below the human-era baseline for two consecutive quarters."
 msgstr "Доля неудачных изменений на уровне человеческой эпохи или ниже два квартала подряд."
+
+msgctxt "file saved with a run"
+msgid "Changed"
+msgstr "Изменён"
 
 msgctxt "Paradev tool"
 msgid "Changed environment config"
@@ -14527,6 +14537,10 @@ msgctxt "badge on a page published since the menu was last opened"
 msgid "New"
 msgstr "Новая"
 
+msgctxt "file saved with a run"
+msgid "New"
+msgstr "Новый"
+
 msgid "New {providerLabel} agents will use {accountLabel}."
 msgstr "Новые агенты {providerLabel} будут использовать {accountLabel}."
 
@@ -16104,6 +16118,9 @@ msgstr "Изменить комментарий может только авто
 
 msgid "Only the first {MAX_ATTACHMENTS} files were sent"
 msgstr "Отправлены только первые {MAX_ATTACHMENTS} файлов"
+
+msgid "Only the first {shown} files are shown."
+msgstr "Показаны только первые файлы: {shown}."
 
 msgid "Only the host owner can let cloud workspaces reach it"
 msgstr "Разрешить облачным рабочим областям доступ к хосту может только его владелец"

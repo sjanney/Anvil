@@ -1816,6 +1816,9 @@ msgstr "{toolName} 중단됨"
 msgid "{tools} aren't set up yet. You can set them up later in Settings."
 msgstr "{tools}이(가) 아직 설정되지 않았습니다. 나중에 설정에서 설정할 수 있습니다."
 
+msgid "{total, plural, one {# uncommitted file saved with this run} other {# uncommitted files saved with this run}}"
+msgstr "{total, plural, other {커밋되지 않은 파일 #개가 이 실행과 함께 저장됨}}"
+
 msgid "{total, plural, one {The check passed} other {All # checks passed}}"
 msgstr "{total, plural, one {#개 검사를 모두 통과했습니다} other {#개 검사를 모두 통과했습니다}}"
 
@@ -3450,6 +3453,9 @@ msgstr "Anvil은 검증 손실을 측정하기 위해 일부 행을 따로 둡�
 msgid "Anvil is not connected to your local account"
 msgstr "Anvil이 로컬 계정에 연결되어 있지 않습니다"
 
+msgid "Anvil keeps a copy in the Git folder of this project. If a file should not be there, add it to .gitignore before the next run."
+msgstr "Anvil은 이 프로젝트의 Git 폴더에 사본을 보관합니다. 있으면 안 되는 파일은 다음 실행 전에 .gitignore에 추가하세요."
+
 msgid "Anvil keeps the key in the system keychain and does not show it again."
 msgstr "Anvil은 키를 시스템 키체인에 보관하며 다시 표시하지 않습니다."
 
@@ -5028,6 +5034,10 @@ msgstr "개인정보 보호 관련 설정 변경"
 
 msgid "Change-failure rate at or below the human-era baseline for two consecutive quarters."
 msgstr "변경 실패율이 두 분기 연속으로 사람이 하던 시절의 기준치 이하를 유지합니다."
+
+msgctxt "file saved with a run"
+msgid "Changed"
+msgstr "변경됨"
 
 msgctxt "Paradev tool"
 msgid "Changed environment config"
@@ -14527,6 +14537,10 @@ msgctxt "badge on a page published since the menu was last opened"
 msgid "New"
 msgstr "새 항목"
 
+msgctxt "file saved with a run"
+msgid "New"
+msgstr "새 파일"
+
 msgid "New {providerLabel} agents will use {accountLabel}."
 msgstr "새 {providerLabel} 에이전트는 {accountLabel}을(를) 사용합니다."
 
@@ -16104,6 +16118,9 @@ msgstr "작성자만 코멘트를 수정할 수 있습니다"
 
 msgid "Only the first {MAX_ATTACHMENTS} files were sent"
 msgstr "처음 {MAX_ATTACHMENTS}개 파일만 전송되었습니다"
+
+msgid "Only the first {shown} files are shown."
+msgstr "처음 {shown}개 파일만 표시됩니다."
 
 msgid "Only the host owner can let cloud workspaces reach it"
 msgstr "호스트 소유자만 클라우드 워크스페이스의 접근을 허용할 수 있습니다"

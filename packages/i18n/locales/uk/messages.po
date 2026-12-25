@@ -1810,6 +1810,9 @@ msgstr "{toolName}: перервано"
 msgid "{tools} aren't set up yet. You can set them up later in Settings."
 msgstr "{tools} ще не налаштовано. Їх можна налаштувати пізніше в Налаштуваннях."
 
+msgid "{total, plural, one {# uncommitted file saved with this run} other {# uncommitted files saved with this run}}"
+msgstr "{total, plural, one {# незакомічений файл збережено з цим запуском} few {# незакомічені файли збережено з цим запуском} many {# незакомічених файлів збережено з цим запуском} other {# незакоміченого файлу збережено з цим запуском}}"
+
 msgid "{total, plural, one {The check passed} other {All # checks passed}}"
 msgstr "{total, plural, =1 {Перевірку пройдено} one {Пройдено всі перевірки: #} few {Пройдено всі перевірки: #} many {Пройдено всі перевірки: #} other {Пройдено всі перевірки: #}}"
 
@@ -3444,6 +3447,9 @@ msgstr "Anvil відкладає частину рядків, щоб вимір�
 msgid "Anvil is not connected to your local account"
 msgstr "Anvil не підключено до вашого локального облікового запису"
 
+msgid "Anvil keeps a copy in the Git folder of this project. If a file should not be there, add it to .gitignore before the next run."
+msgstr "Anvil зберігає копію в папці Git цього проєкту. Якщо якогось файлу там не має бути, додайте його до .gitignore перед наступним запуском."
+
 msgid "Anvil keeps the key in the system keychain and does not show it again."
 msgstr "Anvil зберігає ключ у системній в'язці ключів і більше його не показує."
 
@@ -5022,6 +5028,10 @@ msgstr "Змінювати налаштування конфіденційнос
 
 msgid "Change-failure rate at or below the human-era baseline for two consecutive quarters."
 msgstr "Частка невдалих змін не вища за базовий рівень часів, коли код писали люди, два квартали поспіль."
+
+msgctxt "file saved with a run"
+msgid "Changed"
+msgstr "Змінено"
 
 msgctxt "Paradev tool"
 msgid "Changed environment config"
@@ -14521,6 +14531,10 @@ msgctxt "badge on a page published since the menu was last opened"
 msgid "New"
 msgstr "Нове"
 
+msgctxt "file saved with a run"
+msgid "New"
+msgstr "Новий"
+
 msgid "New {providerLabel} agents will use {accountLabel}."
 msgstr "Нові агенти {providerLabel} використовуватимуть {accountLabel}."
 
@@ -16098,6 +16112,9 @@ msgstr "Лише автор може редагувати коментар"
 
 msgid "Only the first {MAX_ATTACHMENTS} files were sent"
 msgstr "Надіслано лише перші {MAX_ATTACHMENTS} файлів"
+
+msgid "Only the first {shown} files are shown."
+msgstr "Показано лише перші файли: {shown}."
 
 msgid "Only the host owner can let cloud workspaces reach it"
 msgstr "Дозволити хмарним робочим просторам доступ до хоста може лише його власник"

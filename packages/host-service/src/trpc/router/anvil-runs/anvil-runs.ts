@@ -417,6 +417,9 @@ export const anvilRunsRouter = router({
 	answers: localRun
 		.input(runId)
 		.query(({ ctx, input }) => ctx.anvilRuns.answers(input.id)),
+	savedFiles: localRun
+		.input(runId)
+		.query(({ ctx, input }) => ctx.anvilRuns.savedFiles(input.id)),
 	codeDiff: localRun
 		.input(runId.extend({ from: z.uuid() }))
 		.query(({ ctx, input }) => ctx.anvilRuns.codeDiff(input.id, input.from)),

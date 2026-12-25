@@ -1816,6 +1816,9 @@ msgstr "{toolName} onderbroken"
 msgid "{tools} aren't set up yet. You can set them up later in Settings."
 msgstr "{tools} zijn nog niet ingesteld. Je kunt ze later instellen in Instellingen."
 
+msgid "{total, plural, one {# uncommitted file saved with this run} other {# uncommitted files saved with this run}}"
+msgstr "{total, plural, one {# niet-gecommit bestand opgeslagen met deze run} other {# niet-gecommitte bestanden opgeslagen met deze run}}"
+
 msgid "{total, plural, one {The check passed} other {All # checks passed}}"
 msgstr "{total, plural, one {De check is geslaagd} other {Alle # checks geslaagd}}"
 
@@ -3450,6 +3453,9 @@ msgstr "Anvil houdt enkele rijen apart om het validatieverlies te meten."
 msgid "Anvil is not connected to your local account"
 msgstr "Anvil is niet verbonden met je lokale account"
 
+msgid "Anvil keeps a copy in the Git folder of this project. If a file should not be there, add it to .gitignore before the next run."
+msgstr "Anvil bewaart een kopie in de Git-map van dit project. Hoort een bestand daar niet, voeg het dan vóór de volgende run toe aan .gitignore."
+
 msgid "Anvil keeps the key in the system keychain and does not show it again."
 msgstr "Anvil bewaart de sleutel in de sleutelhanger van het systeem en toont hem niet meer."
 
@@ -5028,6 +5034,10 @@ msgstr "Je privacyinstellingen wijzigen"
 
 msgid "Change-failure rate at or below the human-era baseline for two consecutive quarters."
 msgstr "Het percentage mislukte wijzigingen ligt twee kwartalen op rij op of onder het niveau van het menselijke tijdperk."
+
+msgctxt "file saved with a run"
+msgid "Changed"
+msgstr "Gewijzigd"
 
 msgctxt "Paradev tool"
 msgid "Changed environment config"
@@ -14527,6 +14537,10 @@ msgctxt "badge on a page published since the menu was last opened"
 msgid "New"
 msgstr "Nieuw"
 
+msgctxt "file saved with a run"
+msgid "New"
+msgstr "Nieuw"
+
 msgid "New {providerLabel} agents will use {accountLabel}."
 msgstr "Nieuwe {providerLabel}-agents gebruiken {accountLabel}."
 
@@ -16104,6 +16118,9 @@ msgstr "Alleen de auteur kan een opmerking bewerken"
 
 msgid "Only the first {MAX_ATTACHMENTS} files were sent"
 msgstr "Alleen de eerste {MAX_ATTACHMENTS} bestanden zijn verzonden"
+
+msgid "Only the first {shown} files are shown."
+msgstr "Alleen de eerste {shown} bestanden worden getoond."
 
 msgid "Only the host owner can let cloud workspaces reach it"
 msgstr "Alleen de eigenaar van de host kan cloudwerkruimtes er toegang toe geven"

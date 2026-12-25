@@ -1816,6 +1816,9 @@ msgstr "{toolName} interrompu"
 msgid "{tools} aren't set up yet. You can set them up later in Settings."
 msgstr "{tools} ne sont pas encore configurés. Vous pourrez les configurer plus tard dans les Paramètres."
 
+msgid "{total, plural, one {# uncommitted file saved with this run} other {# uncommitted files saved with this run}}"
+msgstr "{total, plural, one {# fichier non commité enregistré avec cette exécution} many {# fichiers non commités enregistrés avec cette exécution} other {# fichiers non commités enregistrés avec cette exécution}}"
+
 msgid "{total, plural, one {The check passed} other {All # checks passed}}"
 msgstr "{total, plural, one {La vérification a réussi} other {Les # vérifications ont toutes réussi}}"
 
@@ -3450,6 +3453,9 @@ msgstr "Anvil met quelques lignes de côté pour mesurer la perte de validation.
 msgid "Anvil is not connected to your local account"
 msgstr "Anvil n’est pas connecté à votre compte local"
 
+msgid "Anvil keeps a copy in the Git folder of this project. If a file should not be there, add it to .gitignore before the next run."
+msgstr "Anvil garde une copie dans le dossier Git de ce projet. Si un fichier ne doit pas s’y trouver, ajoutez-le à .gitignore avant la prochaine exécution."
+
 msgid "Anvil keeps the key in the system keychain and does not show it again."
 msgstr "Anvil conserve la clé dans le trousseau du système et ne l'affiche plus."
 
@@ -5028,6 +5034,10 @@ msgstr "Modifier vos paramètres de confidentialité"
 
 msgid "Change-failure rate at or below the human-era baseline for two consecutive quarters."
 msgstr "Taux d'échec des changements égal ou inférieur au niveau de référence de l'ère humaine pendant deux trimestres consécutifs."
+
+msgctxt "file saved with a run"
+msgid "Changed"
+msgstr "Modifié"
 
 msgctxt "Paradev tool"
 msgid "Changed environment config"
@@ -14527,6 +14537,10 @@ msgctxt "badge on a page published since the menu was last opened"
 msgid "New"
 msgstr "Nouveau"
 
+msgctxt "file saved with a run"
+msgid "New"
+msgstr "Nouveau"
+
 msgid "New {providerLabel} agents will use {accountLabel}."
 msgstr "Les nouveaux agents {providerLabel} utiliseront {accountLabel}."
 
@@ -16104,6 +16118,9 @@ msgstr "Seul l'auteur peut modifier un commentaire"
 
 msgid "Only the first {MAX_ATTACHMENTS} files were sent"
 msgstr "Seuls les {MAX_ATTACHMENTS} premiers fichiers ont été envoyés"
+
+msgid "Only the first {shown} files are shown."
+msgstr "Seuls les {shown} premiers fichiers sont affichés."
 
 msgid "Only the host owner can let cloud workspaces reach it"
 msgstr "Seul le propriétaire de l'hôte peut autoriser les espaces de travail cloud à y accéder"
