@@ -51,7 +51,7 @@ function seedBundledPlugin(): void {
 		path.join(BUNDLED_PLUGIN, ".claude-plugin", "plugin.json"),
 		JSON.stringify({ name: "paradev", version: "0.3.0" }),
 	);
-	for (const name of ["feedback", "10x", "orchestrate"]) {
+	for (const name of ["setup", "browser", "orchestrate"]) {
 		const dir = path.join(BUNDLED_PLUGIN, "skills", name);
 		mkdirSync(dir, { recursive: true });
 		writeFileSync(path.join(dir, "SKILL.md"), skillMd(name));
@@ -140,25 +140,22 @@ afterEach(() => {
 
 describe("withManagedMarker", () => {
 	it("inserts the marker after the frontmatter block", () => {
-		const marked = withManagedMarker(skillMd("feedback"));
+		const marked = withManagedMarker(skillMd("setup"));
 		const lines = marked.split("\n");
 		expect(lines[lines.indexOf("---", 1) + 1]).toBe(MANAGED_SKILL_MARKER);
 	});
 
 	it("is idempotent", () => {
-		const marked = withManagedMarker(skillMd("feedback"));
+		const marked = withManagedMarker(skillMd("setup"));
 		expect(withManagedMarker(marked)).toBe(marked);
 	});
 });
 
 describe("setFrontmatterName", () => {
 	it("rewrites only the frontmatter name", () => {
-		const renamed = setFrontmatterName(
-			skillMd("feedback"),
-			"superset-feedback",
-		);
-		expect(renamed).toContain("name: superset-feedback");
-		expect(renamed).toContain("# feedback body");
+		const renamed = setFrontmatterName(skillMd("setup"), "superset-setup");
+		expect(renamed).toContain("name: superset-setup");
+		expect(renamed).toContain("# setup body");
 	});
 });
 
@@ -174,7 +171,7 @@ describe("createManagedSkills", () => {
 				),
 			).name,
 		).toBe("anvil");
-		for (const name of ["feedback", "10x", "orchestrate"]) {
+		for (const name of ["setup", "browser", "orchestrate"]) {
 			expect(
 				readFileSync(
 					path.join(claudePlugin, "skills", name, "SKILL.md"),
@@ -202,8 +199,8 @@ describe("createManagedSkills", () => {
 		await run();
 
 		for (const dirName of [
-			"anvil-feedback",
-			"anvil-10x",
+			"anvil-setup",
+			"anvil-browser",
 			"anvil-orchestrate",
 		]) {
 			const content = readFileSync(
@@ -220,21 +217,19 @@ describe("createManagedSkills", () => {
 		).toBe(true);
 	});
 
-	it("provisions in-app commands for feedback and 10x only", async () => {
+	it("provisions an in-app command for setup only", async () => {
 		await run();
 
-		for (const file of ["feedback.md", "10x.md"]) {
-			expect(readFileSync(path.join(commandsDir, file), "utf-8")).toContain(
-				MANAGED_SKILL_MARKER,
-			);
-		}
+		expect(readFileSync(path.join(commandsDir, "setup.md"), "utf-8")).toContain(
+			MANAGED_SKILL_MARKER,
+		);
 		expect(existsSync(path.join(commandsDir, "orchestrate.md"))).toBe(false);
 	});
 
 	it("never touches a user-owned plugin dir or files without markers", async () => {
 		mkdirSync(claudePlugin, { recursive: true });
 		writeFileSync(path.join(claudePlugin, "SKILL.md"), "users own plugin\n");
-		const userSkill = path.join(agentsSkills, "anvil-feedback", "SKILL.md");
+		const userSkill = path.join(agentsSkills, "anvil-setup", "SKILL.md");
 		mkdirSync(path.dirname(userSkill), { recursive: true });
 		writeFileSync(userSkill, "my own skill\n");
 
@@ -248,11 +243,11 @@ describe("createManagedSkills", () => {
 	});
 
 	it("reaps stale managed dirs from earlier versions but keeps user dirs", async () => {
-		const staleClaude = path.join(claudeSkills, "anvil-feedback");
+		const staleClaude = path.join(claudeSkills, "anvil-setup");
 		mkdirSync(staleClaude, { recursive: true });
 		writeFileSync(
 			path.join(staleClaude, "SKILL.md"),
-			withManagedMarker(skillMd("anvil-feedback")),
+			withManagedMarker(skillMd("anvil-setup")),
 		);
 		const staleAgents = path.join(agentsSkills, "superset-orchestration");
 		mkdirSync(staleAgents, { recursive: true });
@@ -290,7 +285,7 @@ describe("createManagedSkills", () => {
 		expect(existsSync(path.join(claudePlugin, MANAGED_SENTINEL_NAME))).toBe(
 			true,
 		);
-		expect(existsSync(path.join(agentsSkills, "anvil-feedback"))).toBe(true);
+		expect(existsSync(path.join(agentsSkills, "anvil-setup"))).toBe(true);
 		expect(existsSync(stale)).toBe(false);
 	});
 
@@ -314,34 +309,29 @@ describe("createManagedSkills", () => {
 
 	it("removes files from the plugin dir that left the bundle", async () => {
 		await run();
-		const removed = path.join(BUNDLED_PLUGIN, "skills", "10x");
+		const removed = path.join(BUNDLED_PLUGIN, "skills", "browser");
 		rmSync(removed, { recursive: true });
 
 		await run();
 
-		expect(existsSync(path.join(claudePlugin, "skills", "10x"))).toBe(false);
-		expect(existsSync(path.join(claudePlugin, "skills", "feedback"))).toBe(
-			true,
+		expect(existsSync(path.join(claudePlugin, "skills", "browser"))).toBe(
+			false,
 		);
+		expect(existsSync(path.join(claudePlugin, "skills", "setup"))).toBe(true);
 	});
 
 	it("withholds a disabled skill from every surface and reaps it if already provisioned", async () => {
 		await run();
-		expect(existsSync(path.join(agentsSkills, "anvil-feedback"))).toBe(true);
+		expect(existsSync(path.join(agentsSkills, "anvil-setup"))).toBe(true);
 
-		await run(["feedback"]);
+		await run(["setup"]);
 
-		expect(existsSync(path.join(agentsSkills, "anvil-feedback"))).toBe(false);
-		expect(existsSync(path.join(commandsDir, "feedback.md"))).toBe(false);
-		expect(existsSync(path.join(claudePlugin, "skills", "feedback"))).toBe(
-			false,
-		);
+		expect(existsSync(path.join(agentsSkills, "anvil-setup"))).toBe(false);
+		expect(existsSync(path.join(commandsDir, "setup.md"))).toBe(false);
+		expect(existsSync(path.join(claudePlugin, "skills", "setup"))).toBe(false);
 		// Untouched skills stay provisioned.
-		expect(existsSync(path.join(agentsSkills, "anvil-10x"))).toBe(true);
-		expect(readFileSync(path.join(commandsDir, "10x.md"), "utf-8")).toContain(
-			MANAGED_SKILL_MARKER,
-		);
-		expect(existsSync(path.join(claudePlugin, "skills", "10x"))).toBe(true);
+		expect(existsSync(path.join(agentsSkills, "anvil-browser"))).toBe(true);
+		expect(existsSync(path.join(claudePlugin, "skills", "browser"))).toBe(true);
 	});
 });
 
@@ -402,32 +392,28 @@ describe("createManagedSkills with plugin sources", () => {
 		expect(
 			existsSync(path.join(claudePlugin, "skills", "github-issue-triage")),
 		).toBe(false);
-		expect(existsSync(path.join(agentsSkills, "anvil-feedback"))).toBe(true);
-		expect(existsSync(path.join(claudePlugin, "skills", "feedback"))).toBe(
-			true,
-		);
+		expect(existsSync(path.join(agentsSkills, "anvil-setup"))).toBe(true);
+		expect(existsSync(path.join(claudePlugin, "skills", "setup"))).toBe(true);
 	});
 
 	it("disables one plugin's skill without touching the same name elsewhere", async () => {
-		const github = seedMarketplacePlugin("github", ["feedback"]);
-		await run(["github/feedback"], [github]);
+		const github = seedMarketplacePlugin("github", ["setup"]);
+		await run(["github/setup"], [github]);
 
-		expect(existsSync(path.join(agentsSkills, "github-feedback"))).toBe(false);
-		expect(
-			existsSync(path.join(claudePlugin, "skills", "github-feedback")),
-		).toBe(false);
-		expect(existsSync(path.join(agentsSkills, "anvil-feedback"))).toBe(true);
-		expect(existsSync(path.join(claudePlugin, "skills", "feedback"))).toBe(
-			true,
+		expect(existsSync(path.join(agentsSkills, "github-setup"))).toBe(false);
+		expect(existsSync(path.join(claudePlugin, "skills", "github-setup"))).toBe(
+			false,
 		);
+		expect(existsSync(path.join(agentsSkills, "anvil-setup"))).toBe(true);
+		expect(existsSync(path.join(claudePlugin, "skills", "setup"))).toBe(true);
 	});
 
 	it("keeps a bare disable scoped to the bundled plugin", async () => {
-		const github = seedMarketplacePlugin("github", ["feedback"]);
-		await run(["feedback"], [github]);
+		const github = seedMarketplacePlugin("github", ["setup"]);
+		await run(["setup"], [github]);
 
-		expect(existsSync(path.join(agentsSkills, "anvil-feedback"))).toBe(false);
-		expect(existsSync(path.join(agentsSkills, "github-feedback"))).toBe(true);
+		expect(existsSync(path.join(agentsSkills, "anvil-setup"))).toBe(false);
+		expect(existsSync(path.join(agentsSkills, "github-setup"))).toBe(true);
 	});
 
 	it("refuses a plugin that would take over the bundled directory", async () => {
@@ -435,7 +421,7 @@ describe("createManagedSkills with plugin sources", () => {
 		await run(undefined, [impostor]);
 
 		expect(existsSync(path.join(agentsSkills, "superset-evil"))).toBe(false);
-		expect(existsSync(path.join(agentsSkills, "anvil-feedback"))).toBe(true);
+		expect(existsSync(path.join(agentsSkills, "anvil-setup"))).toBe(true);
 		expect(
 			JSON.parse(
 				readFileSync(
@@ -518,7 +504,7 @@ describe("createManagedSkills without an explicit source list", () => {
 		expect(existsSync(path.join(agentsSkills, "github-issue-triage"))).toBe(
 			false,
 		);
-		expect(existsSync(path.join(agentsSkills, "anvil-feedback"))).toBe(true);
+		expect(existsSync(path.join(agentsSkills, "anvil-setup"))).toBe(true);
 	});
 
 	it("provisions the bundled plugin when the file is absent", async () => {
@@ -528,12 +514,12 @@ describe("createManagedSkills without an explicit source list", () => {
 			installedPluginsFile: INSTALLED_PLUGINS_FILE,
 		});
 
-		expect(existsSync(path.join(agentsSkills, "anvil-feedback"))).toBe(true);
+		expect(existsSync(path.join(agentsSkills, "anvil-setup"))).toBe(true);
 	});
 });
 describe("createManagedSkills superset copies from earlier builds", () => {
 	function seedLegacyCopies(): void {
-		for (const skill of ["feedback", "orchestrate"]) {
+		for (const skill of ["setup", "orchestrate"]) {
 			const dir = path.join(legacyClaudePlugin, "skills", skill);
 			mkdirSync(dir, { recursive: true });
 			writeFileSync(path.join(dir, "SKILL.md"), skillMd(skill));
@@ -550,8 +536,8 @@ describe("createManagedSkills superset copies from earlier builds", () => {
 		);
 		mkdirSync(legacyCommandsDir, { recursive: true });
 		writeFileSync(
-			path.join(legacyCommandsDir, "feedback.md"),
-			withManagedMarker(skillMd("feedback")),
+			path.join(legacyCommandsDir, "setup.md"),
+			withManagedMarker(skillMd("setup")),
 		);
 	}
 
@@ -566,20 +552,18 @@ describe("createManagedSkills superset copies from earlier builds", () => {
 		await run();
 
 		expect(existsSync(legacyClaudePlugin)).toBe(false);
-		expect(existsSync(path.join(agentsSkills, "superset-feedback"))).toBe(
-			false,
-		);
+		expect(existsSync(path.join(agentsSkills, "superset-setup"))).toBe(false);
 		expect(existsSync(path.join(agentsSkills, "superset-orchestrate"))).toBe(
 			false,
 		);
-		expect(existsSync(path.join(legacyCommandsDir, "feedback.md"))).toBe(false);
+		expect(existsSync(path.join(legacyCommandsDir, "setup.md"))).toBe(false);
 		expect(readFileSync(mine, "utf-8")).toBe(skillMd("superset-mine"));
 		expect(readFileSync(mineCommand, "utf-8")).toBe("my command\n");
 		expect(existsSync(path.join(claudePlugin, "skills", "orchestrate"))).toBe(
 			true,
 		);
 		expect(existsSync(path.join(agentsSkills, "anvil-orchestrate"))).toBe(true);
-		expect(existsSync(path.join(commandsDir, "feedback.md"))).toBe(true);
+		expect(existsSync(path.join(commandsDir, "setup.md"))).toBe(true);
 	});
 
 	it("keeps a superset plugin dir the user owns", async () => {
@@ -599,18 +583,16 @@ describe("createManagedSkills superset copies from earlier builds", () => {
 				"utf-8",
 			),
 		).toBe("# mine");
-		expect(existsSync(path.join(claudePlugin, "skills", "feedback"))).toBe(
-			true,
-		);
+		expect(existsSync(path.join(claudePlugin, "skills", "setup"))).toBe(true);
 	});
 
 	it("removes the superset copy from a profile's own Claude dir", async () => {
 		const profile = path.join(TEST_ROOT, "profile");
 		const legacy = path.join(profile, "skills", "superset");
-		mkdirSync(path.join(legacy, "skills", "feedback"), { recursive: true });
+		mkdirSync(path.join(legacy, "skills", "setup"), { recursive: true });
 		writeFileSync(
-			path.join(legacy, "skills", "feedback", "SKILL.md"),
-			skillMd("feedback"),
+			path.join(legacy, "skills", "setup", "SKILL.md"),
+			skillMd("setup"),
 		);
 		writeFileSync(
 			path.join(legacy, MANAGED_SENTINEL_NAME),
@@ -625,7 +607,7 @@ describe("createManagedSkills superset copies from earlier builds", () => {
 
 		expect(existsSync(legacy)).toBe(false);
 		expect(
-			existsSync(path.join(profile, "skills", "anvil", "skills", "feedback")),
+			existsSync(path.join(profile, "skills", "anvil", "skills", "setup")),
 		).toBe(true);
 	});
 });
@@ -635,14 +617,12 @@ describe("createManagedSkills names for other agents", () => {
 		await run();
 
 		const primary = readFileSync(
-			path.join(agentsSkills, "anvil-feedback", "SKILL.md"),
+			path.join(agentsSkills, "anvil-setup", "SKILL.md"),
 			"utf-8",
 		);
-		expect(primary).toContain("name: anvil-feedback");
-		expect(primary).toContain("description: test feedback skill");
-		expect(existsSync(path.join(agentsSkills, "superset-feedback"))).toBe(
-			false,
-		);
+		expect(primary).toContain("name: anvil-setup");
+		expect(primary).toContain("description: test setup skill");
+		expect(existsSync(path.join(agentsSkills, "superset-setup"))).toBe(false);
 		expect(
 			existsSync(
 				path.join(agentsSkills, "anvil-orchestrate", "agents", "openai.yaml"),
@@ -651,16 +631,16 @@ describe("createManagedSkills names for other agents", () => {
 	});
 
 	it("honours a disable under either name", async () => {
-		for (const key of ["superset/feedback", "paradev/feedback"]) {
+		for (const key of ["superset/setup", "paradev/setup"]) {
 			await run();
 			await run([key]);
 
-			expect(existsSync(path.join(agentsSkills, "anvil-feedback"))).toBe(false);
-			expect(existsSync(path.join(commandsDir, "feedback.md"))).toBe(false);
-			expect(existsSync(path.join(claudePlugin, "skills", "feedback"))).toBe(
+			expect(existsSync(path.join(agentsSkills, "anvil-setup"))).toBe(false);
+			expect(existsSync(path.join(commandsDir, "setup.md"))).toBe(false);
+			expect(existsSync(path.join(claudePlugin, "skills", "setup"))).toBe(
 				false,
 			);
-			expect(existsSync(path.join(agentsSkills, "anvil-10x"))).toBe(true);
+			expect(existsSync(path.join(agentsSkills, "anvil-browser"))).toBe(true);
 		}
 	});
 
@@ -674,9 +654,9 @@ describe("createManagedSkills names for other agents", () => {
 	it("writes in-app commands under the anvil namespace only", async () => {
 		await run();
 
-		expect(
-			readFileSync(path.join(commandsDir, "feedback.md"), "utf-8"),
-		).toContain(MANAGED_SKILL_MARKER);
-		expect(existsSync(path.join(legacyCommandsDir, "feedback.md"))).toBe(false);
+		expect(readFileSync(path.join(commandsDir, "setup.md"), "utf-8")).toContain(
+			MANAGED_SKILL_MARKER,
+		);
+		expect(existsSync(path.join(legacyCommandsDir, "setup.md"))).toBe(false);
 	});
 });

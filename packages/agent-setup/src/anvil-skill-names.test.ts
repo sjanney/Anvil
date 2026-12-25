@@ -3,13 +3,19 @@ import {
 	existsSync,
 	mkdirSync,
 	mkdtempSync,
+	readdirSync,
 	readFileSync,
 	rmSync,
 	writeFileSync,
 } from "node:fs";
 import { tmpdir } from "node:os";
 import path from "node:path";
-import { anvilSkillDirName, withAnvilNames } from "./anvil-skill-names";
+import { ANVIL_HIDDEN_SKILLS, ANVIL_SKILLS } from "@superset/shared/plugins";
+import {
+	ANVIL_LOCAL_NOTE,
+	anvilSkillDirName,
+	withAnvilNames,
+} from "./anvil-skill-names";
 import { getBundledPluginDir } from "./config";
 import { createManagedSkills } from "./managed-skills";
 
@@ -133,5 +139,38 @@ describe("Anvil's names in the bundled skills", () => {
 			"anvil:panes paradev:other $anvil-panes paradev-panes.log",
 		);
 		expect(withAnvilNames("run.sh", text, ["panes"])).toBe(text);
+	});
+});
+
+describe("Skills that need Paradev's cloud", () => {
+	it("gives them to no agent, and hides only skills that exist", async () => {
+		await provision();
+
+		const bundled = readdirSync(path.join(getBundledPluginDir(), "skills"));
+		expect(bundled).toEqual(expect.arrayContaining([...ANVIL_HIDDEN_SKILLS]));
+		const wanted = ANVIL_SKILLS.map(({ name }) => name).sort();
+		expect(
+			readdirSync(inHome(".claude", "skills", "anvil", "skills")).sort(),
+		).toEqual(wanted);
+		expect(readdirSync(inHome(".agents", "skills")).sort()).toEqual(
+			wanted.map(anvilSkillDirName).sort(),
+		);
+		expect(readdirSync(inHome(".agents", "commands", "anvil"))).toEqual([
+			"setup.md",
+		]);
+	});
+
+	it("tells an agent which steps of Paradev's skills to skip", async () => {
+		await provision();
+
+		for (const { name } of ANVIL_SKILLS) {
+			const text = readFileSync(
+				inHome(".claude", "skills", "anvil", "skills", name, "SKILL.md"),
+				"utf8",
+			);
+			expect(text.startsWith(`---\nname: ${name}\n`)).toBe(true);
+			expect(text.includes(ANVIL_LOCAL_NOTE)).toBe(!name.startsWith("anvil-"));
+			expect(text).not.toContain("formerly Superset");
+		}
 	});
 });
