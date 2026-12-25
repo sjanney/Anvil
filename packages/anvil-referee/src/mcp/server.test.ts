@@ -31,6 +31,8 @@ async function connect() {
 	};
 }
 
+// A change to this package or to @anvil/core, also one from main, needs
+// `bun run --cwd packages/anvil-referee build:plugin`.
 test("the plugin's server was built from the current code", () => {
 	const server = readFileSync(
 		join(import.meta.dir, "../../plugin/server/anvil-referee-mcp.js"),
