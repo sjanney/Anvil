@@ -33,26 +33,6 @@ export default meta;
 
 type Story = StoryObj<typeof meta>;
 
-export const TwoFinishedRuns: Story = {
-	play: async ({ canvasElement }) => {
-		const canvas = within(canvasElement);
-		const lossRow = canvas.getByRole("rowheader", { name: "Eval loss" })
-			.parentElement as HTMLElement;
-		await expect(
-			within(lossRow).getByRole("img", { name: "Best" }),
-		).toBeVisible();
-		await expect(within(lossRow).getByText("1.121")).toBeVisible();
-		await expect(canvas.getByText(/has the best result/)).toBeVisible();
-		await expect(
-			canvas.getByRole("rowheader", { name: "--rank" }),
-		).toBeVisible();
-	},
-};
-
-export const WithFailedRun: Story = {
-	args: { runs: [LORA_RANK_16_RECORD, LORA_RANK_32_RECORD, FAILED_RECORD] },
-};
-
 const onComputer = (processor: string, system: string) => ({
 	workspaceId: null,
 	commit: null,
@@ -80,4 +60,24 @@ export const OnTwoComputers: Story = {
 			within(row).getByText("Apple M3 Pro, 36 GB, macOS 15.2"),
 		).toBeVisible();
 	},
+};
+
+export const TwoFinishedRuns: Story = {
+	play: async ({ canvasElement }) => {
+		const canvas = within(canvasElement);
+		const lossRow = canvas.getByRole("rowheader", { name: "Eval loss" })
+			.parentElement as HTMLElement;
+		await expect(
+			within(lossRow).getByRole("img", { name: "Best" }),
+		).toBeVisible();
+		await expect(within(lossRow).getByText("1.121")).toBeVisible();
+		await expect(canvas.getByText(/has the best result/)).toBeVisible();
+		await expect(
+			canvas.getByRole("rowheader", { name: "--rank" }),
+		).toBeVisible();
+	},
+};
+
+export const WithFailedRun: Story = {
+	args: { runs: [LORA_RANK_16_RECORD, LORA_RANK_32_RECORD, FAILED_RECORD] },
 };
