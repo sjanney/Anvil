@@ -4,6 +4,6 @@
 		"types": ["bun"],
 		"jsx": "react-jsx"
 	},
-	"include": ["src"],
+	"include": ["src", "scripts/check-outside-requests.ts"],
 	"exclude": ["node_modules"]
 }
