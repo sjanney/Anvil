@@ -751,6 +751,12 @@ function mouse(
 	});
 }
 
+// ANVIL: two frames, so a change that waits to be drawn is drawn. A hidden window draws none.
+const NEXT_FRAME = `new Promise((done) => {
+	setTimeout(done, 500);
+	requestAnimationFrame(() => requestAnimationFrame(done));
+})`;
+
 // ANVIL: runs in the renderer. Keeps what happened after the last click, for a step that fails next.
 function watchClick() {
 	const page = window as unknown as {
@@ -837,14 +843,25 @@ async function runStep(
 ): Promise<string> {
 	const timeoutMs = step.timeout ?? DEFAULT_TIMEOUT_MS;
 	if (step.click !== undefined) {
-		const at = await locate(cdp, step, step.click, {
-			nth: step.nth,
-			scroll: true,
-			hit: true,
-			enabled: true,
-		});
+		const how = { nth: step.nth, scroll: true, hit: true, enabled: true };
+		let at = await locate(cdp, step, step.click, how);
 		await cdp.evaluate(`(${watchClick.toString()})()`); // ANVIL
 		await mouse(cdp, "mouseMoved", at, false);
+		// ANVIL: a page that still loads can move the target after it was found.
+		const deadline = Date.now() + timeoutMs;
+		for (;;) {
+			await cdp.evaluate(NEXT_FRAME);
+			const now = await cdp.find({
+				target: step.click,
+				within: step.within,
+				...how,
+			});
+			if (now.ok && Math.hypot(now.x - at.x, now.y - at.y) < 1) break;
+			if (Date.now() > deadline)
+				throw new Error(`${step.click}: it does not stop moving`);
+			at = await locate(cdp, step, step.click, how);
+			await mouse(cdp, "mouseMoved", at, false);
+		}
 		await mouse(cdp, "mousePressed", at, true);
 		await mouse(cdp, "mouseReleased", at, false);
 		return `click ${step.click}`;
