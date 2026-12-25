@@ -1,0 +1,1 @@
+export { isNewAccount } from "./isNewAccount";

@@ -4,15 +4,22 @@ import { Badge } from "@superset/ui/badge";
 
 export function ExperimentStatusBadge({
 	status,
+	isStalled = false,
 }: {
 	status: ExperimentStatus;
+	/** Nothing runs, and its agent does not continue. */
+	isStalled?: boolean;
 }) {
 	return (
 		<Badge
-			variant={status === "achieved" ? "success" : "outline"}
+			variant={
+				isStalled ? "warning" : status === "achieved" ? "success" : "outline"
+			}
 			className="shrink-0"
 		>
-			{status === "active" ? (
+			{isStalled ? (
+				<Trans context="experiment status">Stalled</Trans>
+			) : status === "active" ? (
 				<Trans context="experiment status">Active</Trans>
 			) : status === "achieved" ? (
 				<Trans context="experiment status">Goal met</Trans>

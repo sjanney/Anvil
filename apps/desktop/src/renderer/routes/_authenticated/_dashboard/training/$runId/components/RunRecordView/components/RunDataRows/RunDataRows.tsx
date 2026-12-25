@@ -1,21 +1,14 @@
-import { Trans, useLingui } from "@lingui/react/macro";
+import { Trans } from "@lingui/react/macro";
 import { useFormat } from "@superset/i18n/use-format";
+import { useSkipReasons } from "../../../../../hooks/useSkipReasons";
 import type { RunDataReport } from "../../../../../types";
 
 const HASH_LENGTH = 8;
 
 /** The rows that the recipe used, held out and left out. */
 export function RunDataRows({ report }: { report: RunDataReport }) {
-	const { t } = useLingui();
 	const { formatNumber } = useFormat();
-	const reasons: Record<string, string> = {
-		too_long: t`No answer inside the length limit`,
-		empty_content: t`Empty content`,
-		broken_turns: t`Broken conversation`,
-		no_answer: t`No assistant answer`,
-		no_columns: t`No column that the recipe can read`,
-		template_error: t`Refused by the chat template`,
-	};
+	const reasons = useSkipReasons();
 	const skipped = Object.entries(report.skipped);
 	const revisions = [report.model, report.dataset].flatMap((source) =>
 		source?.revision ? [source] : [],

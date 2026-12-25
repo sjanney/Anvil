@@ -27,6 +27,7 @@ import {
 	createChatV3Mount,
 	registerChatV3Routes,
 } from "./chat-v3";
+import { createChatReopener } from "./chat-v3/anvilReopenChat";
 import { createDb, type HostDb } from "./db";
 import { EventBus, GitWatcher, registerEventBusRoute } from "./events";
 import { agentIsBusy, PageWatchManager } from "./page-watch/index.ts";
@@ -46,6 +47,7 @@ import {
 	noticeText,
 } from "./runtime/anvil-runs/notify-agent";
 import { RunAlerts } from "./runtime/anvil-runs/run-alerts";
+import { ExperimentWatch } from "./runtime/anvil-runs/stalled-experiments";
 import { AnvilTeams } from "./runtime/anvil-teams";
 import {
 	ARCHIVED_WORKSPACE_CLEANUP_TICK_MS,
@@ -94,6 +96,7 @@ import {
 	disposeLocalMobileDevices,
 	startLocalMobileDeviceCleanup,
 } from "./trpc/router/mobile";
+import { restartStoppedChat } from "./trpc/router/sessions/session-service";
 import {
 	resumeCrashedAgentSessions,
 	resumeSessionDepsFor,
@@ -356,12 +359,24 @@ export function createApp(options: CreateAppOptions): CreateAppResult {
 		runtime: () => chatV3.existingRuntime(),
 		api,
 	});
+	const reopenChat = createChatReopener({
+		chat: () => chatV3.existingRuntime(),
+		isOffered: (sessionId) =>
+			chatV3.closedMidTurn().some((chat) => chat.sessionId === sessionId),
+		restart: (chat, terminalId) =>
+			restartStoppedChat(chatAgentContext, chat, terminalId),
+	});
 	const agentOutbox =
 		process.env.SUPERSET_HOST_RUN_MODE === "sandbox" ||
 		process.platform === "win32"
 			? undefined
 			: new AgentOutbox(db, {
-					getAgent: (recipient) => findRecipient(terminalAgentStore, recipient),
+					getAgent: (recipient) => {
+						const agent = findRecipient(terminalAgentStore, recipient);
+						// The next check finds the agent that this starts.
+						if (!agent) reopenChat(recipient);
+						return agent;
+					},
 					send: async (agent, text) => {
 						const result = await sendToAgent({
 							terminalId: agent.terminalId,
@@ -391,9 +406,16 @@ export function createApp(options: CreateAppOptions): CreateAppResult {
 					agentOutbox.add(agent, noticeText(notice)),
 			},
 		);
+	const experimentWatch =
+		agentOutbox &&
+		new ExperimentWatch(db, {
+			getAgent: (recipient) => findRecipient(terminalAgentStore, recipient),
+			send: (recipient, text) => agentOutbox.add(recipient, text),
+		});
 	const runtime = {
 		agentJobs,
 		anvilRuns,
+		experimentWatch,
 		anvilTeams: undefined as AnvilTeams | undefined,
 		runAlerts: undefined as RunAlerts | undefined,
 		filesystem,
@@ -733,6 +755,7 @@ export function createApp(options: CreateAppOptions): CreateAppResult {
 	const dispose = async (): Promise<void> => {
 		runtime.runAlerts?.stop();
 		runtime.anvilTeams?.stop();
+		experimentWatch?.stop();
 		agentOutbox?.stop();
 		await anvilRuns?.stop();
 		stopChatSync?.();

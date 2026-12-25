@@ -1,5 +1,4 @@
 import { msg } from "@lingui/core/macro";
-import { CANONICAL_URLS } from "@superset/shared/constants";
 import { BookOpenIcon, HistoryIcon, SettingsIcon } from "lucide-react";
 import { TbStack2 } from "react-icons/tb";
 import { type SwitcherOpenedVia, useFrameStackStore } from "../../core/frames";
@@ -67,7 +66,12 @@ export const navigationProvider: CommandProvider = {
 				icon: BookOpenIcon,
 				keywords: ["docs", "help"],
 				run: () => {
-					window.open(CANONICAL_URLS.DOCS, "_blank", "noreferrer");
+					// ANVIL
+					window.open(
+						"https://github.com/sjanney/Anvil/tree/main/docs/anvil",
+						"_blank",
+						"noreferrer",
+					);
 				},
 			},
 		];

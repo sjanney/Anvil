@@ -433,10 +433,18 @@ describe("refreshStoredAuth", () => {
 
 	it("a holder slower than the stale threshold keeps its lock by heartbeat", async () => {
 		const h = makeHarness(staleAuth());
-		h.deps.lockStaleMs = 40;
+		// Far longer than a busy machine pauses, so only the heartbeat decides.
+		h.deps.lockStaleMs = 60_000;
+		h.deps.lockTimeoutMs = 60_000;
 		const realRefresh = h.deps.refresh;
 		h.deps.refresh = async (token) => {
-			await new Promise((resolve) => setTimeout(resolve, 150));
+			const almostStale = new Date(Date.now() - 50_000);
+			fs.utimesSync(h.deps.lockPath, almostStale, almostStale);
+			while (
+				fs.statSync(h.deps.lockPath).mtimeMs <=
+				almostStale.getTime() + 1000
+			)
+				await new Promise((resolve) => setTimeout(resolve, 5));
 			return realRefresh(token);
 		};
 		try {

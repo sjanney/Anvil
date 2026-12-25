@@ -11,6 +11,7 @@ import { Button } from "@superset/ui/button";
 import { Checkbox } from "@superset/ui/checkbox";
 import { Label } from "@superset/ui/label";
 import { useId } from "react";
+import { ActiveRunsWarning } from "renderer/routes/_authenticated/_dashboard/components/ActiveRunsWarning";
 import type { BulkDeleteWorkspaceTarget } from "renderer/routes/_authenticated/_dashboard/stores/bulkDeleteWorkspacesIntent";
 import { BulkDeleteWorkspacesFailures } from "./components/BulkDeleteWorkspacesFailures";
 import { useBulkWorkspaceDelete } from "./hooks/useBulkWorkspaceDelete";
@@ -44,6 +45,7 @@ export function BulkDeleteWorkspacesDialog({
 		setDeleteBranch,
 	} = useBulkWorkspaceDelete({ requestId, workspaces, onDeleted });
 	const {
+		activeRuns,
 		canConfirm,
 		changedCount,
 		items,
@@ -135,6 +137,8 @@ export function BulkDeleteWorkspacesDialog({
 					</ul>
 				</div>
 
+				<ActiveRunsWarning names={activeRuns} />
+
 				{!onlySharedCheckout && (
 					<div className="px-4 pb-2">
 						<div className="flex items-center gap-2">
@@ -171,6 +175,8 @@ export function BulkDeleteWorkspacesDialog({
 					>
 						{uncheckedCount > 0 ? (
 							<Trans>Delete without checking</Trans>
+						) : activeRuns.length > 0 ? (
+							<Trans>Stop training and delete</Trans>
 						) : hasWarnings ? (
 							<Trans>Delete anyway</Trans>
 						) : (

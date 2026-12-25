@@ -5,7 +5,12 @@ import { toast } from "@superset/ui/sonner";
 import { Textarea } from "@superset/ui/textarea";
 import { type ClipboardEvent, useRef, useState } from "react";
 import { LuFileUp, LuPlus, LuTrash2 } from "react-icons/lu";
-import { type EvalExample, parseExamples } from "../../../utils/parseExamples";
+import {
+	type EvalExample,
+	type ParsedExamples,
+	parseExamples,
+} from "../../../utils/parseExamples";
+import { UnusedRows } from "./components/UnusedRows";
 
 const PREVIEW_ROWS = 3;
 const MAX_ROWS = 16;
@@ -14,6 +19,7 @@ const MAX_FILE_BYTES = 20 * 1024 * 1024;
 export interface LoadedExamples {
 	fileName: string | null;
 	examples: EvalExample[];
+	unused?: ParsedExamples["unused"];
 }
 
 /** Examples come from a file or a paste, or from rows that the form reads by name. */
@@ -38,10 +44,10 @@ export function ExampleEditor({
 	async function open(chosen: File | undefined) {
 		if (!chosen) return;
 		setIsReading(true);
-		const examples =
-			chosen.size > MAX_FILE_BYTES ? [] : parseExamples(await chosen.text());
+		const parsed =
+			chosen.size > MAX_FILE_BYTES ? null : parseExamples(await chosen.text());
 		setIsReading(false);
-		if (examples.length) onLoad({ fileName: chosen.name, examples });
+		if (parsed?.examples.length) onLoad({ fileName: chosen.name, ...parsed });
 		else
 			toast.error(
 				t`No examples found. Use JSON lines with a prompt and an expected answer.`,
@@ -49,10 +55,10 @@ export function ExampleEditor({
 	}
 
 	function pasteLines(event: ClipboardEvent) {
-		const examples = parseExamples(event.clipboardData.getData("text"));
-		if (!examples.length) return;
+		const parsed = parseExamples(event.clipboardData.getData("text"));
+		if (!parsed.examples.length) return;
 		event.preventDefault();
-		onLoad({ fileName: null, examples });
+		onLoad({ fileName: null, ...parsed });
 	}
 
 	return (
@@ -108,6 +114,7 @@ export function ExampleEditor({
 							<Trans>Remove</Trans>
 						</Button>
 					</div>
+					{loaded.unused && <UnusedRows {...loaded.unused} />}
 					<ul className="divide-y divide-border border-border border-t text-xs">
 						{loaded.examples
 							.slice(0, PREVIEW_ROWS)
