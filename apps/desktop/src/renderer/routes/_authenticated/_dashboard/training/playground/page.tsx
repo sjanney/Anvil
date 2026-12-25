@@ -15,11 +15,14 @@ import { useDraftState } from "../hooks/useDraftState";
 import { useModelLink } from "../hooks/useModelLink";
 import { type TestModel, useTestModels } from "../hooks/useTestModels";
 import {
+	NO_PLAYGROUND_OPTIONS,
+	PlaygroundOptions,
+	playgroundOptionsInput,
+} from "./components/PlaygroundOptions";
+import {
 	type PlaygroundResult,
 	PlaygroundResults,
 } from "./components/PlaygroundResults";
-
-const MAX_TOKENS = 256;
 
 export const Route = createFileRoute(
 	"/_authenticated/_dashboard/training/playground/",
@@ -41,6 +44,10 @@ function TrainingPlaygroundPage() {
 	const search = Route.useSearch();
 	const { models, initial, isLoading, baseOf } = useTestModels(search);
 	const [prompt, setPrompt] = useDraftState("playground.prompt", "");
+	const [options, setOptions] = useDraftState(
+		"playground.options",
+		NO_PLAYGROUND_OPTIONS,
+	);
 	const [saved, setSaved] = useDraftState<{
 		link: string | null;
 		model?: string;
@@ -76,7 +83,7 @@ function TrainingPlaygroundPage() {
 				const { text, cut } = await client.anvilRuns.playground.mutate({
 					...entry.input,
 					prompt: asking,
-					maxTokens: MAX_TOKENS,
+					...playgroundOptionsInput(options),
 				});
 				results.push({ model: entry, text, cut });
 			} catch (failure) {
@@ -169,6 +176,7 @@ function TrainingPlaygroundPage() {
 					)}
 				</section>
 				<div className="border-border border-t p-4">
+					<PlaygroundOptions value={options} onChange={setOptions} />
 					<div className="flex items-end gap-3">
 						<Textarea
 							id="playground-prompt"

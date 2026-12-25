@@ -11,6 +11,11 @@ export default command({
 		checkpointRun: string().desc("Run ID that saved a checkpoint"),
 		checkpoint: string().desc("Checkpoint name of that run"),
 		maxTokens: number().int().min(1).max(1024).desc("Most tokens to write"),
+		system: string().desc("Instructions that come before the prompt"),
+		temperature: number()
+			.min(0)
+			.max(2)
+			.desc("How random the answer is (default 0, the same each time)"),
 	},
 	skipMiddleware: true,
 	sandbox: false,
@@ -23,6 +28,8 @@ export default command({
 			checkpointRunId: options.checkpointRun,
 			checkpoint: options.checkpoint,
 			maxTokens: options.maxTokens,
+			system: options.system,
+			temperature: options.temperature,
 		});
 		return {
 			data,

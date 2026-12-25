@@ -20,6 +20,10 @@ export const playgroundInput = z.object({
 	...checkpointChoice,
 	prompt: z.string().trim().min(1).max(4096),
 	maxTokens: z.number().int().min(1).max(1024).default(96),
+	/** Instructions that come before the prompt. */
+	system: z.string().trim().max(4096).optional(),
+	/** At 0, a model gives the same answer each time. */
+	temperature: z.number().min(0).max(2).default(0),
 });
 
 export const evaluationScoring = z.enum(["exact", "contains"]);
@@ -65,20 +69,29 @@ def read_config(source):
         path = hf_hub_download(source, "config.json", local_files_only=True)
     return json.loads(Path(path).read_text())
 
-def with_template(tokenizer, prompt):
+def with_template(tokenizer, prompt, system):
+    joined = system + "\\n\\n" + prompt if system else prompt
     if not getattr(tokenizer, "chat_template", None):
-        return None
-    messages = [{"role": "user", "content": prompt}]
-    return tokenizer.apply_chat_template(messages, add_generation_prompt=True, enable_thinking=False, return_dict=False)
+        return joined
+    def apply(messages):
+        return tokenizer.apply_chat_template(messages, add_generation_prompt=True, enable_thinking=False, return_dict=False)
+    if system:
+        from jinja2 import TemplateError
+        try:
+            return apply([{"role": "system", "content": system}, {"role": "user", "content": prompt}])
+        except TemplateError:
+            pass  # Some templates, such as Gemma's, refuse a system prompt.
+    return apply([{"role": "user", "content": joined}])
 
 adapter = source.get("adapter")
 if (adapter and (Path(adapter) / "adapters.safetensors").exists()) or "quantization" in read_config(source["model"]):
     from mlx_lm import load, stream_generate
+    from mlx_lm.sample_utils import make_sampler
     model, tokenizer = load(source["model"], adapter_path=adapter)
 
-    def complete(prompt, max_tokens):
+    def complete(prompt, max_tokens, system=None, temperature=0):
         text = ""
-        for part in stream_generate(model, tokenizer, with_template(tokenizer, prompt) or prompt, max_tokens=max_tokens):
+        for part in stream_generate(model, tokenizer, with_template(tokenizer, prompt, system), max_tokens=max_tokens, sampler=make_sampler(temperature)):
             text += part.text
         return text, part.finish_reason == "length"
 else:
@@ -95,11 +108,14 @@ else:
     stops = model.generation_config.eos_token_id
     stops = stops if isinstance(stops, list) else [stops]
 
-    def complete(prompt, max_tokens):
-        tokens = with_template(tokenizer, prompt) or tokenizer(prompt, truncation=True, max_length=4096).input_ids
+    def complete(prompt, max_tokens, system=None, temperature=0):
+        tokens = with_template(tokenizer, prompt, system)
+        if isinstance(tokens, str):
+            tokens = tokenizer(tokens, truncation=True, max_length=4096).input_ids
+        sampling = {"do_sample": True, "temperature": float(temperature)} if temperature else {"do_sample": False}
         inputs = torch.tensor([tokens], device=device)
         with torch.inference_mode():
-            output = model.generate(inputs, attention_mask=torch.ones_like(inputs), max_new_tokens=max_tokens, do_sample=False, pad_token_id=tokenizer.eos_token_id)
+            output = model.generate(inputs, attention_mask=torch.ones_like(inputs), max_new_tokens=max_tokens, **sampling, pad_token_id=tokenizer.eos_token_id)
         written = output[0][len(tokens):].tolist()
         return tokenizer.decode(written, skip_special_tokens=True), len(written) >= max_tokens and written[-1] not in stops
 `.trim();
@@ -110,7 +126,7 @@ weights = source["tiny"]["weights"]
 tokens = {character: index for index, character in enumerate(alphabet)}
 next_tokens = [max(range(len(row)), key=row.__getitem__) for row in weights]
 
-def complete(prompt, max_tokens):
+def complete(prompt, max_tokens, system=None, temperature=0):
     last = tokens.get(prompt[-1], tokens.get(" ", 0)) if prompt else tokens.get(" ", 0)
     result = []
     for _ in range(max_tokens):
@@ -159,7 +175,7 @@ import sys
 request = json.loads(sys.argv[1])
 source = request["source"]
 ${source.tiny ? loadTinyTextModel : loadModel}
-text, cut = complete(request["prompt"], request["maxTokens"])
+text, cut = complete(request["prompt"], request["maxTokens"], request.get("system"), request["temperature"])
 print("${RESULT_MARK}" + json.dumps({"text": text, "cut": cut}))
 `.trim();
 }
@@ -262,7 +278,10 @@ export class LocalPlayground {
 	private active = false;
 
 	async generate(
-		input: Pick<z.output<typeof playgroundInput>, "prompt" | "maxTokens">,
+		input: Pick<
+			z.output<typeof playgroundInput>,
+			"prompt" | "maxTokens" | "system" | "temperature"
+		>,
 		source: ModelSource,
 		signal?: AbortSignal,
 		interpreter = "python3",
@@ -278,6 +297,8 @@ export class LocalPlayground {
 					JSON.stringify({
 						prompt: input.prompt,
 						maxTokens: input.maxTokens,
+						system: input.system,
+						temperature: input.temperature,
 						source,
 					}),
 				],

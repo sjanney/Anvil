@@ -84,7 +84,8 @@ Clear the field to return to `python3`.
 A checkpoint has **Try it** and **Evaluate** on the page of its run.
 
 - **Playground** asks one or two models the same question. It selects the base
-  model of your checkpoint for you.
+  model of your checkpoint for you. **Options** sets a system prompt, the
+  temperature and the longest answer.
 - **Evals** scores a model on up to 1,000 prompts with an expected answer. An
   answer is correct if it is exactly the expected answer, or if it contains it as
   whole words or numbers: 14 does not contain 4.

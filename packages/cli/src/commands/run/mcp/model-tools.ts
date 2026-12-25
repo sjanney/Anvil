@@ -187,15 +187,28 @@ export function registerModelTools(
 				...modelChoice,
 				prompt: z.string().trim().min(1).max(4096),
 				maxTokens: z.number().int().min(1).max(1024).optional(),
+				system: z
+					.string()
+					.max(4096)
+					.optional()
+					.describe("Instructions that come before the prompt"),
+				temperature: z
+					.number()
+					.min(0)
+					.max(2)
+					.optional()
+					.describe("0, the default, gives the same answer each time"),
 			},
 			annotations: reads,
 		},
-		async ({ prompt, maxTokens, ...choice }) =>
+		async ({ prompt, maxTokens, system, temperature, ...choice }) =>
 			structured({
 				answer: await host().anvilRuns.playground.mutate({
 					...chosenModel(choice),
 					prompt,
 					maxTokens,
+					system,
+					temperature,
 				}),
 			}),
 	);
