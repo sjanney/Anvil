@@ -77,7 +77,7 @@ test("the options go to the model with the prompt", async () => {
 		...checkpoints,
 		"anvilRuns.playground": (input: object) => {
 			sent.push(input);
-			return { text: "Hi", cut: false };
+			return { text: "Hi", cut: false, leftOut: 0 };
 		},
 	});
 	await open(linkToA);
@@ -91,6 +91,7 @@ test("the options go to the model with the prompt", async () => {
 	write("Prompt", "Hello");
 	await ask();
 	fireEvent.click(screen.getByRole("button", { name: "Options" }));
+	write("Prompt", "Hello");
 	write("System prompt", "Be brief.");
 	write("Temperature", "0.7");
 	write("Longest answer, in tokens", "20");
@@ -104,4 +105,41 @@ test("the options go to the model with the prompt", async () => {
 			maxTokens: 20,
 		}),
 	]);
+});
+
+test("a follow-up brings the earlier answers of the same model", async () => {
+	const sent: { prompt: string; history: object[] }[] = [];
+	host = startTestHost({
+		...checkpoints,
+		"anvilRuns.playground": (input: (typeof sent)[number]) => {
+			sent.push(input);
+			if (input.prompt === "Fail") throw new Error("No memory left");
+			return { text: `Answer ${sent.length}`, cut: false, leftOut: 0 };
+		},
+	});
+	await open(linkToA);
+	const prompt = screen.getByLabelText("Prompt") as HTMLTextAreaElement;
+	const ask = async (value: string) => {
+		fireEvent.change(prompt, { target: { value } });
+		fireEvent.submit(document.querySelector("form") as HTMLElement);
+		await act(settle);
+	};
+	await ask("One");
+	expect(prompt.value).toBe("");
+	await ask("Fail");
+	expect(prompt.value).toBe("Fail");
+	await ask("Two");
+	// The question that failed is not a part of the conversation of the model.
+	expect(sent.at(-1)?.history).toEqual([{ prompt: "One", answer: "Answer 1" }]);
+	expect(screen.getByText("Answer 1")).toBeTruthy();
+
+	fireEvent.click(picker());
+	fireEvent.click(screen.getByRole("option", { name: /Run b/ }));
+	await ask("Three");
+	expect(sent.at(-1)?.history).toEqual([]);
+	expect(screen.queryByText("Answer 1")).toBeNull();
+
+	fireEvent.click(screen.getByRole("button", { name: "Start over" }));
+	await ask("Four");
+	expect(sent.at(-1)?.history).toEqual([]);
 });

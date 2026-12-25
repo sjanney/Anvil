@@ -1,11 +1,15 @@
 import { Trans, useLingui } from "@lingui/react/macro";
-import { errorMessage } from "@superset/i18n/errors";
 import { Button } from "@superset/ui/button";
 import { Label } from "@superset/ui/label";
 import { Textarea } from "@superset/ui/textarea";
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { type FormEvent, type KeyboardEvent, useState } from "react";
-import { LuArrowRight, LuMessageSquare, LuSend } from "react-icons/lu";
+import { type FormEvent, type KeyboardEvent, useEffect, useRef } from "react";
+import {
+	LuArrowRight,
+	LuMessageSquare,
+	LuRotateCcw,
+	LuSend,
+} from "react-icons/lu";
 import { useAnvilHost } from "renderer/lib/anvil-demo/useAnvilHost";
 import { AnvilSectionIntro } from "../../components/AnvilSectionIntro";
 import { ModelPicker } from "../components/ModelPicker";
@@ -19,10 +23,8 @@ import {
 	PlaygroundOptions,
 	playgroundOptionsInput,
 } from "./components/PlaygroundOptions";
-import {
-	type PlaygroundResult,
-	PlaygroundResults,
-} from "./components/PlaygroundResults";
+import { PlaygroundResults } from "./components/PlaygroundResults";
+import { useConversation } from "./hooks/useConversation";
 
 export const Route = createFileRoute(
 	"/_authenticated/_dashboard/training/playground/",
@@ -62,35 +64,32 @@ function TrainingPlaygroundPage() {
 	// A checkpoint is most useful next to the model it was trained from.
 	const comparison =
 		chosen.compared === null ? null : (find(chosen.compared) ?? baseOf(model));
-	const [session, setSession] = useState<{
-		prompt: string;
-		results: PlaygroundResult[];
-		pending: TestModel | null;
-	}>();
+	const { turns, pending, continues, send, startOver } = useConversation(
+		[model, comparison].filter(
+			(entry, index, all): entry is TestModel =>
+				!!entry && all.findIndex((other) => other?.key === entry.key) === index,
+		),
+	);
+	const form = useRef<HTMLFormElement>(null);
+	// biome-ignore lint/correctness/useExhaustiveDependencies: each answer pushes the prompt down.
+	useEffect(() => {
+		if (turns.length > 1) form.current?.scrollIntoView({ block: "end" });
+	}, [turns, pending]);
 
 	async function submit(event: FormEvent<HTMLFormElement>) {
 		event.preventDefault();
 		const asking = prompt.trim();
-		if (!asking || !client || !model || session?.pending) return;
-		const queue = [model, comparison].filter(
-			(entry, index, all): entry is TestModel =>
-				!!entry && all.findIndex((other) => other?.key === entry.key) === index,
+		if (!asking || !client || !model || pending) return;
+		const isAnswered = await send(asking, (entry, question) =>
+			client.anvilRuns.playground.mutate({
+				...entry.input,
+				...question,
+				...playgroundOptionsInput(options),
+			}),
 		);
-		const results: PlaygroundResult[] = [];
-		for (const entry of queue) {
-			setSession({ prompt: asking, results: [...results], pending: entry });
-			try {
-				const { text, cut } = await client.anvilRuns.playground.mutate({
-					...entry.input,
-					prompt: asking,
-					...playgroundOptionsInput(options),
-				});
-				results.push({ model: entry, text, cut });
-			} catch (failure) {
-				results.push({ model: entry, error: errorMessage(failure) });
-			}
-		}
-		setSession({ prompt: asking, results, pending: null });
+		// Keep a question that failed, and one that was typed meanwhile.
+		if (isAnswered)
+			setPrompt((now: string) => (now.trim() === asking ? "" : now));
 	}
 
 	function submitOnEnter(event: KeyboardEvent<HTMLTextAreaElement>) {
@@ -124,6 +123,7 @@ function TrainingPlaygroundPage() {
 				}
 			/>
 			<form
+				ref={form}
 				onSubmit={(event) => void submit(event)}
 				className="@container flex min-h-0 min-w-0 flex-1 flex-col overflow-hidden rounded-xl border border-border bg-card"
 			>
@@ -155,8 +155,23 @@ function TrainingPlaygroundPage() {
 					</div>
 				</div>
 				<section className="flex min-h-56 min-w-0 flex-1 flex-col p-4 sm:p-5">
-					{session ? (
-						<PlaygroundResults {...session} />
+					{turns.length > 0 ? (
+						<div className="space-y-6">
+							{turns.map((turn, index) => {
+								const isNewest = index === turns.length - 1;
+								return (
+									<div
+										// biome-ignore lint/suspicious/noArrayIndexKey: turns are only added at the end.
+										key={index}
+									>
+										<PlaygroundResults
+											{...turn}
+											pending={isNewest ? pending : null}
+										/>
+									</div>
+								);
+							})}
+						</div>
 					) : (
 						<div className="m-auto flex max-w-sm flex-col items-center gap-3 py-5 text-center text-muted-foreground text-sm">
 							<span className="grid size-10 place-items-center rounded-xl border border-border bg-background">
@@ -176,7 +191,23 @@ function TrainingPlaygroundPage() {
 					)}
 				</section>
 				<div className="border-border border-t p-4">
-					<PlaygroundOptions value={options} onChange={setOptions} />
+					<div className="flex items-start gap-3">
+						<div className="min-w-0 flex-1">
+							<PlaygroundOptions value={options} onChange={setOptions} />
+						</div>
+						{turns.length > 0 && (
+							<Button
+								type="button"
+								variant="ghost"
+								size="xs"
+								disabled={!!pending}
+								onClick={startOver}
+							>
+								<LuRotateCcw aria-hidden />
+								<Trans>Start over</Trans>
+							</Button>
+						)}
+					</div>
 					<div className="flex items-end gap-3">
 						<Textarea
 							id="playground-prompt"
@@ -189,18 +220,15 @@ function TrainingPlaygroundPage() {
 							maxLength={4096}
 							rows={2}
 							onKeyDown={submitOnEnter}
-							placeholder={t`What should the models answer?`}
+							placeholder={
+								continues
+									? t`Ask a follow-up question`
+									: t`What should the models answer?`
+							}
 						/>
-						<Button
-							type="submit"
-							disabled={!client || !model || !!session?.pending}
-						>
+						<Button type="submit" disabled={!client || !model || !!pending}>
 							<LuSend aria-hidden className="size-3.5" />
-							{session?.pending ? (
-								<Trans>Running</Trans>
-							) : (
-								<Trans>Generate</Trans>
-							)}
+							{pending ? <Trans>Running</Trans> : <Trans>Generate</Trans>}
 						</Button>
 					</div>
 				</div>

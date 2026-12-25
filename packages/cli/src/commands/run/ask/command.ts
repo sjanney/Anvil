@@ -1,3 +1,4 @@
+import { readFile } from "node:fs/promises";
 import { number, positional, string } from "@superset/cli-framework";
 import { command } from "../../../lib/command";
 import { localRunClient, runOptions } from "../local";
@@ -12,6 +13,9 @@ export default command({
 		checkpoint: string().desc("Checkpoint name of that run"),
 		maxTokens: number().int().min(1).max(1024).desc("Most tokens to write"),
 		system: string().desc("Instructions that come before the prompt"),
+		history: string().desc(
+			'JSON file with earlier questions: [{"prompt": "...", "answer": "..."}]',
+		),
 		temperature: number()
 			.min(0)
 			.max(2)
@@ -30,6 +34,9 @@ export default command({
 			maxTokens: options.maxTokens,
 			system: options.system,
 			temperature: options.temperature,
+			history: options.history
+				? JSON.parse(await readFile(options.history, "utf8"))
+				: undefined,
 		});
 		return {
 			data,

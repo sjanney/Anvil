@@ -25,10 +25,14 @@ class Model:
     def parameters(self):
         return Weight(int(open(self.path + "/size").read()))
 
+class Tokenizer:
+    def encode(self, text):
+        return text.split()
+
 def load(path, adapter_path=None):
     with open(os.path.join(os.path.dirname(path), "loads"), "a") as loads:
         loads.write(f"{os.getpid()}\\n")
-    return Model(path), None
+    return Model(path), Tokenizer()
 
 def stream_generate(model, tokenizer, prompt, max_tokens, sampler):
     if prompt == "wait":
@@ -78,6 +82,7 @@ function setup(idleMs?: number) {
 		options: {
 			system?: string;
 			temperature?: number;
+			history?: { prompt: string; answer: string }[];
 			signal?: AbortSignal;
 		} = {},
 	) =>
@@ -87,6 +92,7 @@ function setup(idleMs?: number) {
 				maxTokens: 5,
 				temperature: 0,
 				system: options.system,
+				history: options.history,
 				...(options.temperature && { temperature: options.temperature }),
 			},
 			source,
@@ -119,9 +125,36 @@ test.skipIf(!python)("sends the options to the model", async () => {
 	const a = model("a");
 	expect(
 		await ask(a, "Hello", { system: "Be brief.", temperature: 0.5 }),
-	).toEqual({ text: "Be brief.\n\nHello|5|0.5", cut: false });
-	expect(await ask(a)).toEqual({ text: "Hello|5|0", cut: false });
+	).toEqual({ text: "Be brief.\n\nHello|5|0.5", cut: false, leftOut: 0 });
+	expect(await ask(a)).toEqual({ text: "Hello|5|0", cut: false, leftOut: 0 });
 });
+
+test.skipIf(!python)(
+	"a follow-up comes with the earlier questions that fit",
+	async () => {
+		const { model, ask, write } = setup();
+		const a = model("a");
+		const history = [
+			{ prompt: "one", answer: "1" },
+			{ prompt: "two", answer: "2" },
+		];
+		expect(await ask(a, "three", { history, system: "Count." })).toEqual({
+			text: "Count.\n\none\n\n1\n\ntwo\n\n2\n\nthree|5|0",
+			cut: false,
+			leftOut: 0,
+		});
+		// 5 tokens for the answer leave room for one question, its answer and the prompt.
+		write(
+			"a/config.json",
+			'{"quantization": {}, "max_position_embeddings": 8}',
+		);
+		expect(await ask(a, "three", { history })).toEqual({
+			text: "two\n\n2\n\nthree|5|0",
+			cut: false,
+			leftOut: 1,
+		});
+	},
+);
 
 test.skipIf(!python)(
 	"two small models stay loaded, and a third takes a place",
@@ -189,6 +222,6 @@ test.skipIf(!python)(
 		const { model, ask } = setup();
 		const a = model("a");
 		await expect(ask(a, "break")).rejects.toThrow("ValueError: No memory left");
-		expect(await ask(a)).toMatchObject({ cut: false });
+		expect(await ask(a)).toMatchObject({ cut: false, leftOut: 0 });
 	},
 );

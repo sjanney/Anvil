@@ -198,10 +198,17 @@ export function registerModelTools(
 					.max(2)
 					.optional()
 					.describe("0, the default, gives the same answer each time"),
+				history: z
+					.array(z.object({ prompt: z.string(), answer: z.string() }))
+					.max(50)
+					.optional()
+					.describe(
+						"For a follow-up: earlier prompts with the answers of this model, oldest first. leftOut in the result counts those that did not fit",
+					),
 			},
 			annotations: reads,
 		},
-		async ({ prompt, maxTokens, system, temperature, ...choice }) =>
+		async ({ prompt, maxTokens, system, temperature, history, ...choice }) =>
 			structured({
 				answer: await host().anvilRuns.playground.mutate({
 					...chosenModel(choice),
@@ -209,6 +216,7 @@ export function registerModelTools(
 					maxTokens,
 					system,
 					temperature,
+					history,
 				}),
 			}),
 	);
