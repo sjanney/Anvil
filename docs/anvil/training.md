@@ -187,6 +187,10 @@ If the script writes no metrics files, Anvil reads its output instead. It knows
 the logs of Hugging Face Trainer, and lines such as `step 10 loss 0.5`. It also
 finds checkpoints that Trainer saves in the project.
 
+Drag across a chart to zoom into those steps. **Reset zoom** shows the whole run
+again. If you drag past the right edge of a run that still trains, new steps are
+added as they arrive.
+
 ### Checkpoints
 
 Anvil copies the checkpoints of a script into the folder of its run, with their
