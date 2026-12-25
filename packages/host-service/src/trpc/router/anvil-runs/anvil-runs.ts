@@ -6,6 +6,7 @@ import {
 	isDatasetFile,
 	type RunPlace,
 	type RunSpec,
+	runAlertSchema,
 	runPlaceSchema,
 	runSpecSchema,
 	trainingLimitsSchema,
@@ -692,6 +693,25 @@ export const anvilRunsRouter = router({
 			return { ...proposal, anvilProposalId: proposal.id };
 		}),
 
+	/** One message to the agent while the run still trains. */
+	alert: localRun
+		.input(runId.extend({ alert: runAlertSchema, ...byAgent }))
+		.mutation(async ({ ctx, input: { id, alert, terminalId } }) => {
+			const { notify } = links({ terminalId }, ctx.terminalAgentStore);
+			if (!notify || !ctx.runtime.runAlerts)
+				throw new TRPCError({
+					code: "PRECONDITION_FAILED",
+					message:
+						"This did not come from an open agent session in Anvil, so no message can be sent. Read the run with: anvil run get <run id>",
+				});
+			await ctx.runtime.runAlerts.set(id, notify, alert);
+			return {
+				id,
+				alert,
+				message:
+					"Anvil sends you one message at the first condition that is met, and another when the run ends. End your turn, and do not poll.",
+			};
+		}),
 	cancel: localRun.input(runId.extend(byAgent)).mutation(({ ctx, input }) => {
 		const run = ctx.anvilRuns.cancel(input.id, input.terminalId);
 		if (!run)

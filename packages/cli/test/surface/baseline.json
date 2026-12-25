@@ -3303,6 +3303,63 @@
 				}
 			]
 		},
+		"run alert": {
+			"runnable": true,
+			"sandbox": false,
+			"options": [
+				{
+					"name": "above",
+					"aliases": [],
+					"type": "number",
+					"required": false
+				},
+				{
+					"name": "below",
+					"aliases": [],
+					"type": "number",
+					"required": false
+				},
+				{
+					"name": "data-dir",
+					"aliases": [],
+					"type": "string",
+					"required": false
+				},
+				{
+					"name": "metric",
+					"aliases": [],
+					"type": "string",
+					"required": false
+				},
+				{
+					"name": "quiet-minutes",
+					"aliases": [],
+					"type": "number",
+					"required": false,
+					"int": true
+				},
+				{
+					"name": "step",
+					"aliases": [],
+					"type": "number",
+					"required": false,
+					"int": true
+				},
+				{
+					"name": "time-percent",
+					"aliases": [],
+					"type": "number",
+					"required": false,
+					"int": true
+				}
+			],
+			"args": [
+				{
+					"name": "id",
+					"required": true
+				}
+			]
+		},
 		"run ask": {
 			"runnable": true,
 			"sandbox": false,

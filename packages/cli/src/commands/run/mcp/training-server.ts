@@ -1,6 +1,7 @@
 import {
 	experimentInputSchema,
 	loraRunSchema,
+	runAlertSchema,
 	runPlaceSchema,
 	runSpecSchema,
 	suggestRunName,
@@ -250,6 +251,29 @@ export function createTrainingServer(
 				...runLinks(links),
 			});
 			return structured({ run: run && summarize(run) });
+		},
+	);
+	server.registerTool(
+		"run_alert",
+		{
+			description:
+				"Ask Anvil for one message while a run still trains, so you can stop a bad run early. It comes at the first condition that is met. A new call replaces the earlier one. The message at the end of the run still comes.",
+			inputSchema: { ...runId, ...runAlertSchema.shape },
+			annotations: writes,
+		},
+		async ({ id, ...conditions }) => {
+			const alert = runAlertSchema.safeParse(conditions);
+			if (!alert.success)
+				throw new CLIError(
+					alert.error.issues[0]?.message ?? "Give at least one condition",
+				);
+			return structured(
+				await host().anvilRuns.alert.mutate({
+					id,
+					alert: alert.data,
+					...callingAgent(),
+				}),
+			);
 		},
 	);
 	server.registerTool(

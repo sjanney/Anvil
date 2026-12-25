@@ -382,11 +382,15 @@ to be running.
 | `anvil run propose spec.json` | Ask for approval first |
 | `anvil run list`, `get <id>`, `logs <id>`, `cancel <id>` | Read and stop runs. `--full` gives everything |
 | `anvil run wait <id>` | Wait until a run ends |
+| `anvil run alert <id> --metric loss --above 5` | Ask for one message during a run. Also `--step`, `--quiet-minutes` and `--time-percent` |
 | `anvil run evaluate`, `anvil run ask <prompt>` | Score or try a model or a checkpoint |
 | `anvil run again <id>`, `resume <id>`, `compare <id> <id>` | Repeat, continue and compare runs |
 | `anvil run setup` | Install the packages for fine-tuning |
 | `anvil run check-data <file or id>` | Find problems in a dataset |
 | `anvil run limits` | Show or change the limits |
+
+An agent hears about the end of its run. With `run_alert`, or `anvil run alert`, it also
+gets one message during the run, for example to stop a bad run early.
 
 A command in a terminal of the app always uses the Anvil that opened the terminal. In
 another terminal, set `ANVIL_LOCAL_DATA_DIR` or pass `--data-dir` to reach an Anvil that

@@ -2,7 +2,7 @@ import type { Meta, StoryObj } from "@storybook/react-vite";
 import type { ComponentType } from "react";
 import { StoryCloudTrpcProvider } from "renderer/lib/storybook/StoryCloudTrpcProvider";
 import { StoryRouter } from "renderer/lib/storybook/StoryRouter";
-import { expect, screen, userEvent, within } from "storybook/test";
+import { expect, screen, userEvent, waitFor, within } from "storybook/test";
 import { OrganizationDropdown } from "./OrganizationDropdown";
 
 function withOrganizations(names: string[]) {
@@ -34,7 +34,8 @@ export const LocalAccount: Story = {
 	decorators: [withOrganizations(["Personal"])],
 	play: async ({ canvasElement }) => {
 		await userEvent.click(await within(canvasElement).findByRole("button"));
-		await expect(await screen.findByText("New window")).toBeVisible();
+		const shown = await screen.findByText("New window");
+		await waitFor(() => expect(shown).toBeVisible());
 		await expect(screen.queryByText("Manage members")).toBeNull();
 		await expect(screen.queryByText("Switch organization")).toBeNull();
 	},
@@ -46,7 +47,8 @@ export const TwoOrganizations: Story = {
 	play: async ({ canvasElement }) => {
 		await userEvent.click(await within(canvasElement).findByRole("button"));
 		await userEvent.click(await screen.findByText("Switch organization"));
-		await expect(await screen.findByText("Northwind Labs")).toBeVisible();
+		const shown = await screen.findByText("Northwind Labs");
+		await waitFor(() => expect(shown).toBeVisible());
 		await expect(screen.queryByText("Create organization")).toBeNull();
 	},
 };

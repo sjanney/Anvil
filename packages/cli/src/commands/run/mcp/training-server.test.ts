@@ -67,6 +67,34 @@ test("an agent launches, reads and cancels a run", async () => {
 	await client.close();
 });
 
+test("run_alert passes its conditions on, and refuses an empty alert", async () => {
+	const calls: unknown[] = [];
+	const host = {
+		anvilRuns: {
+			alert: {
+				mutate: async (input: unknown) => {
+					calls.push(input);
+					return { id };
+				},
+			},
+		},
+	} as unknown as ReturnType<typeof localRunClient>;
+	const [serverTransport, clientTransport] =
+		InMemoryTransport.createLinkedPair();
+	const client = new Client({ name: "test", version: "0" });
+	await createTrainingServer(() => host).connect(serverTransport);
+	await client.connect(clientTransport);
+	const call = (args: Record<string, unknown>) =>
+		client.callTool({ name: "run_alert", arguments: { id, ...args } });
+	await call({ metric: "loss", above: 5 });
+	expect((await call({ metric: "loss" })).isError).toBe(true);
+	expect((await call({})).isError).toBe(true);
+	expect(calls).toEqual([
+		expect.objectContaining({ id, alert: { metric: "loss", above: 5 } }),
+	]);
+	await client.close();
+});
+
 test("every tool has a description and the experiment ID reaches the host", async () => {
 	const calls: unknown[] = [];
 	const host = {
