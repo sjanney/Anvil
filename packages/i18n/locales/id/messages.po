@@ -686,6 +686,10 @@ msgstr "{0} dari {totalCount}"
 msgid "{0} of memory is free."
 msgstr "Memori kosong: {0}."
 
+#. placeholder {0}: formatNumber(hint.share, { style: "percent", maximumFractionDigits: 0, })
+msgid "{0} of the rows were left out. Check the reasons before you trust the result."
+msgstr "{0} baris tidak dipakai. Periksa alasannya sebelum mempercayai hasilnya."
+
 #. placeholder {0}: formatCompactNumber(payers.own)
 #. placeholder {1}: formatCompactNumber(payers.company)
 #. placeholder {2}: formatCompactNumber(payers.paradev)
@@ -4365,6 +4369,9 @@ msgstr "Sebelum menjalankan di cloud pertama kali, pasang Paradev GitHub App dan
 
 msgid "Before the first cloud run, install the Paradev GitHub App."
 msgstr "Sebelum menjalankan di cloud pertama kali, pasang Paradev GitHub App."
+
+msgid "Before the next run"
+msgstr "Sebelum proses berikutnya"
 
 msgid "Behind base"
 msgstr "Tertinggal dari base"
@@ -16124,6 +16131,10 @@ msgstr "Online"
 msgid "Online Now"
 msgstr "Online Sekarang"
 
+#. placeholder {0}: formatNumber(hint.rows)
+msgid "Only {0} rows were held back, so the validation loss can change a lot by chance. More rows give a safer answer."
+msgstr "Hanya {0} baris yang disisihkan, jadi loss validasi bisa banyak berubah karena kebetulan. Lebih banyak baris memberi jawaban yang lebih pasti."
+
 msgid "Only {organizationName} admins can invite new people"
 msgstr "Hanya admin {organizationName} yang dapat mengundang orang baru"
 
@@ -23722,6 +23733,10 @@ msgstr "Pemilik otomatisasi ini tidak bisa lagi menggunakan workspace cloud di o
 msgid "The best agent will change.<0/>Your workflow shouldn't."
 msgstr "Agen terbaik akan berganti.<0/>Alur kerja Anda tidak perlu."
 
+#. placeholder {0}: formatNumber(hint.bestStep)
+msgid "The best point was step {0}. Try to stop near it, or train on more varied data."
+msgstr "Titik terbaik ada di langkah {0}. Coba berhenti di dekatnya, atau latih dengan data yang lebih beragam."
+
 msgid "The box came back at {actual} vCPU instead of {wanted}. Restart it to try again."
 msgstr "Mesin aktif kembali dengan {actual} vCPU, bukan {wanted}. Mulai ulang untuk mencoba lagi."
 
@@ -24739,6 +24754,9 @@ msgstr "Repositori ini tidak mengizinkan merge dari sini."
 
 msgid "This run"
 msgstr "Proses ini"
+
+msgid "This run measured only the training loss. That does not show how the model does on new data. Hold some rows back and measure them too."
+msgstr "Proses ini hanya mengukur loss pelatihan. Itu tidak menunjukkan kinerja model pada data baru. Sisihkan beberapa baris dan ukur juga."
 
 msgid "This schedule has no runs left."
 msgstr "Jadwal ini tidak lagi memiliki eksekusi tersisa."
@@ -26152,6 +26170,9 @@ msgstr "Loss validasi"
 msgid "Validation loss {0}"
 msgstr "Loss validasi {0}"
 
+msgid "Validation loss did not get better than at the start. Check that the data is what you expect, then try another learning rate."
+msgstr "Loss validasi tidak menjadi lebih baik daripada di awal. Pastikan datanya sesuai harapan, lalu coba laju pembelajaran lain."
+
 msgid "Validation loss is at or near its best, so there is no sign of overfitting."
 msgstr "Loss validasi berada di atau dekat nilai terbaiknya, jadi tidak ada tanda overfitting."
 
@@ -26159,6 +26180,9 @@ msgstr "Loss validasi berada di atau dekat nilai terbaiknya, jadi tidak ada tand
 #. placeholder {1}: formatNumber( signal.bestValue, metricFormat("loss", signal.bestValue), )
 msgid "Validation loss was best at step {0} ({1}), while training loss kept falling. That is a sign of overfitting."
 msgstr "Loss validasi terbaik pada langkah {0} ({1}), sementara loss pelatihan terus turun. Itu tanda overfitting."
+
+msgid "Validation loss was still falling at the end. More steps may lower it further."
+msgstr "Loss validasi masih turun di akhir. Lebih banyak langkah mungkin menurunkannya lagi."
 
 msgid "Value"
 msgstr "Nilai"

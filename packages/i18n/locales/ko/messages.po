@@ -686,6 +686,10 @@ msgstr "총 {totalCount}개 중 {0}개"
 msgid "{0} of memory is free."
 msgstr "여유 메모리는 {0}입니다."
 
+#. placeholder {0}: formatNumber(hint.share, { style: "percent", maximumFractionDigits: 0, })
+msgid "{0} of the rows were left out. Check the reasons before you trust the result."
+msgstr "행의 {0}가 제외되었습니다. 결과를 믿기 전에 이유를 확인하세요."
+
 #. placeholder {0}: formatCompactNumber(payers.own)
 #. placeholder {1}: formatCompactNumber(payers.company)
 #. placeholder {2}: formatCompactNumber(payers.paradev)
@@ -4365,6 +4369,9 @@ msgstr "첫 클라우드 실행 전에 Paradev GitHub App을 설치하고 {agent
 
 msgid "Before the first cloud run, install the Paradev GitHub App."
 msgstr "첫 클라우드 실행 전에 Paradev GitHub App을 설치하세요."
+
+msgid "Before the next run"
+msgstr "다음 실행 전에"
 
 msgid "Behind base"
 msgstr "베이스보다 뒤처짐"
@@ -16124,6 +16131,10 @@ msgstr "온라인"
 msgid "Online Now"
 msgstr "현재 접속 중"
 
+#. placeholder {0}: formatNumber(hint.rows)
+msgid "Only {0} rows were held back, so the validation loss can change a lot by chance. More rows give a safer answer."
+msgstr "따로 떼어 둔 행이 {0}개뿐이어서 검증 손실이 우연히 크게 달라질 수 있습니다. 행이 많을수록 더 확실한 답을 얻습니다."
+
 msgid "Only {organizationName} admins can invite new people"
 msgstr "{organizationName} 관리자만 새 사람을 초대할 수 있습니다"
 
@@ -23722,6 +23733,10 @@ msgstr "자동화 소유자가 더 이상 이 조직에서 클라우드 워크�
 msgid "The best agent will change.<0/>Your workflow shouldn't."
 msgstr "최고의 에이전트는 바뀝니다.<0/>워크플로는 그럴 필요 없습니다."
 
+#. placeholder {0}: formatNumber(hint.bestStep)
+msgid "The best point was step {0}. Try to stop near it, or train on more varied data."
+msgstr "가장 좋았던 지점은 {0}단계입니다. 그 근처에서 멈추거나 더 다양한 데이터로 학습해 보세요."
+
 msgid "The box came back at {actual} vCPU instead of {wanted}. Restart it to try again."
 msgstr "머신이 {wanted} vCPU가 아닌 {actual} vCPU로 시작되었습니다. 다시 시작해 보세요."
 
@@ -24739,6 +24754,9 @@ msgstr "이 리포지토리는 여기에서 머지하는 것을 허용하지 않
 
 msgid "This run"
 msgstr "이 실행"
+
+msgid "This run measured only the training loss. That does not show how the model does on new data. Hold some rows back and measure them too."
+msgstr "이 실행은 학습 손실만 측정했습니다. 이것으로는 새 데이터에서의 성능을 알 수 없습니다. 일부 행을 떼어 두고 함께 측정하세요."
 
 msgid "This schedule has no runs left."
 msgstr "이 일정에는 남은 실행이 없습니다."
@@ -26152,6 +26170,9 @@ msgstr "검증 손실"
 msgid "Validation loss {0}"
 msgstr "검증 손실 {0}"
 
+msgid "Validation loss did not get better than at the start. Check that the data is what you expect, then try another learning rate."
+msgstr "검증 손실이 시작할 때보다 나아지지 않았습니다. 데이터가 예상과 맞는지 확인한 다음 다른 학습률을 시도하세요."
+
 msgid "Validation loss is at or near its best, so there is no sign of overfitting."
 msgstr "검증 손실이 최저점이거나 그에 가까워 과적합 징후가 없습니다."
 
@@ -26159,6 +26180,9 @@ msgstr "검증 손실이 최저점이거나 그에 가까워 과적합 징후가
 #. placeholder {1}: formatNumber( signal.bestValue, metricFormat("loss", signal.bestValue), )
 msgid "Validation loss was best at step {0} ({1}), while training loss kept falling. That is a sign of overfitting."
 msgstr "검증 손실은 {0}단계({1})에서 가장 좋았지만 학습 손실은 계속 떨어졌습니다. 과적합의 징후입니다."
+
+msgid "Validation loss was still falling at the end. More steps may lower it further."
+msgstr "검증 손실이 끝까지 계속 줄고 있었습니다. 단계를 늘리면 더 줄어들 수 있습니다."
 
 msgid "Value"
 msgstr "값"

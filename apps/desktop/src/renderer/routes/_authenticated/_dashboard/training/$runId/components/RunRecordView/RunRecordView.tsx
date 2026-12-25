@@ -26,6 +26,7 @@ import { MissingMetrics } from "./components/MissingMetrics";
 import { RunCheckpoints } from "./components/RunCheckpoints";
 import { RunDataRows } from "./components/RunDataRows";
 import { RunFitNote } from "./components/RunFitNote";
+import { RunHints } from "./components/RunHints";
 import { RunMenu } from "./components/RunMenu";
 import { type RunNoteKey, RunNotes } from "./components/RunNotes";
 import { RunOutput } from "./components/RunOutput";
@@ -309,6 +310,7 @@ export function RunRecordView({
 							</div>
 						)}
 						{showsOutputFirst && output}
+						<RunHints run={run} />
 						{metrics && Object.keys(metrics).length > 0 && (
 							<RunResults metrics={metrics} previousBests={previousBests} />
 						)}

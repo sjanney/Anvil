@@ -185,6 +185,7 @@ export const Overfitting: Story = {
 	play: async ({ canvas }) => {
 		await expect(canvas.getByText(/best at step 300/)).toBeVisible();
 		await expect(canvas.getByText(/not proven yet/)).toBeVisible();
+		await expect(canvas.getByText(/Try to stop near it/)).toBeVisible();
 		await userEvent.click(canvas.getByRole("tab", { name: "Checkpoints" }));
 		await expect(canvas.getByText("step-300").closest("li")).toHaveTextContent(
 			"Best",
@@ -264,6 +265,30 @@ export const CloseToTheBest: Story = {
 		await expect(
 			canvas.getByText("About the same as the best earlier run"),
 		).toBeVisible();
+	},
+};
+
+export const HintsForTheNextRun: Story = {
+	args: {
+		run: {
+			...LORA_RANK_16_RECORD,
+			progress: {
+				samples: [
+					check(100, 1.4, 1.62),
+					check(200, 1.1, 1.4),
+					check(300, 0.9, 1.25),
+					check(400, 0.7, 1.12),
+				],
+				checkpoints: [],
+				dataReport: { used: 180, held_out: 20, skipped: { too_long: 60 } },
+			},
+		},
+	},
+	play: async ({ canvas }) => {
+		await expect(canvas.getByText("Before the next run")).toBeVisible();
+		await expect(canvas.getByText(/Only 20 rows/)).toBeVisible();
+		await expect(canvas.getByText(/23% of the rows/)).toBeVisible();
+		await expect(canvas.getByText(/still falling at the end/)).toBeVisible();
 	},
 };
 

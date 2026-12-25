@@ -686,6 +686,10 @@ msgstr "{0} z {totalCount}"
 msgid "{0} of memory is free."
 msgstr "Volná paměť: {0}."
 
+#. placeholder {0}: formatNumber(hint.share, { style: "percent", maximumFractionDigits: 0, })
+msgid "{0} of the rows were left out. Check the reasons before you trust the result."
+msgstr "Vynecháno bylo {0} řádků. Než výsledku uvěříte, podívejte se na důvody."
+
 #. placeholder {0}: formatCompactNumber(payers.own)
 #. placeholder {1}: formatCompactNumber(payers.company)
 #. placeholder {2}: formatCompactNumber(payers.paradev)
@@ -4365,6 +4369,9 @@ msgstr "Před prvním spuštěním v cloudu nainstalujte Paradev GitHub App a p�
 
 msgid "Before the first cloud run, install the Paradev GitHub App."
 msgstr "Před prvním spuštěním v cloudu nainstalujte Paradev GitHub App."
+
+msgid "Before the next run"
+msgstr "Před dalším během"
 
 msgid "Behind base"
 msgstr "Za základní větví"
@@ -16124,6 +16131,10 @@ msgstr "Online"
 msgid "Online Now"
 msgstr "Právě online"
 
+#. placeholder {0}: formatNumber(hint.rows)
+msgid "Only {0} rows were held back, so the validation loss can change a lot by chance. More rows give a safer answer."
+msgstr "Stranou zůstal jen malý počet řádků ({0}), takže se validační ztráta může náhodou hodně měnit. Více řádků dá spolehlivější odpověď."
+
 msgid "Only {organizationName} admins can invite new people"
 msgstr "Nové lidi mohou zvát jen správci {organizationName}"
 
@@ -23722,6 +23733,10 @@ msgstr "Vlastník automatizace už v této organizaci nemůže používat cloudo
 msgid "The best agent will change.<0/>Your workflow shouldn't."
 msgstr "Nejlepší agent se změní.<0/>Vaše workflow ne."
 
+#. placeholder {0}: formatNumber(hint.bestStep)
+msgid "The best point was step {0}. Try to stop near it, or train on more varied data."
+msgstr "Nejlepší byl krok {0}. Zkuste skončit poblíž něj nebo trénovat na rozmanitějších datech."
+
 msgid "The box came back at {actual} vCPU instead of {wanted}. Restart it to try again."
 msgstr "Stroj se spustil s {actual} vCPU místo {wanted}. Restartujte ho a zkuste to znovu."
 
@@ -24739,6 +24754,9 @@ msgstr "Tento repozitář neumožňuje slučovat odsud."
 
 msgid "This run"
 msgstr "Tento běh"
+
+msgid "This run measured only the training loss. That does not show how the model does on new data. Hold some rows back and measure them too."
+msgstr "Tento běh měřil jen trénovací ztrátu. Ta neukazuje, jak si model vede na nových datech. Nechte některé řádky stranou a měřte i na nich."
 
 msgid "This schedule has no runs left."
 msgstr "Tento plán už nemá žádná další spuštění."
@@ -26152,6 +26170,9 @@ msgstr "Validační ztráta"
 msgid "Validation loss {0}"
 msgstr "Validační ztráta {0}"
 
+msgid "Validation loss did not get better than at the start. Check that the data is what you expect, then try another learning rate."
+msgstr "Validační ztráta se oproti začátku nezlepšila. Ověřte, že data odpovídají očekávání, a pak zkuste jinou rychlost učení."
+
 msgid "Validation loss is at or near its best, so there is no sign of overfitting."
 msgstr "Validační ztráta je na svém minimu nebo blízko něj, takže nic nenasvědčuje přeučení."
 
@@ -26159,6 +26180,9 @@ msgstr "Validační ztráta je na svém minimu nebo blízko něj, takže nic nen
 #. placeholder {1}: formatNumber( signal.bestValue, metricFormat("loss", signal.bestValue), )
 msgid "Validation loss was best at step {0} ({1}), while training loss kept falling. That is a sign of overfitting."
 msgstr "Validační ztráta byla nejlepší v kroku {0} ({1}), zatímco trénovací ztráta dál klesala. To je známka přeučení."
+
+msgid "Validation loss was still falling at the end. More steps may lower it further."
+msgstr "Validační ztráta na konci stále klesala. Více kroků ji může ještě snížit."
 
 msgid "Value"
 msgstr "Hodnota"

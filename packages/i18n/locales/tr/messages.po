@@ -686,6 +686,10 @@ msgstr "{totalCount} içinden {0}"
 msgid "{0} of memory is free."
 msgstr "Boş bellek: {0}."
 
+#. placeholder {0}: formatNumber(hint.share, { style: "percent", maximumFractionDigits: 0, })
+msgid "{0} of the rows were left out. Check the reasons before you trust the result."
+msgstr "Satırların {0} kadarı dışarıda bırakıldı. Sonuca güvenmeden önce nedenlerine bakın."
+
 #. placeholder {0}: formatCompactNumber(payers.own)
 #. placeholder {1}: formatCompactNumber(payers.company)
 #. placeholder {2}: formatCompactNumber(payers.paradev)
@@ -4365,6 +4369,9 @@ msgstr "İlk bulut çalıştırmasından önce Paradev GitHub App'i kurun ve bir
 
 msgid "Before the first cloud run, install the Paradev GitHub App."
 msgstr "İlk bulut çalıştırmasından önce Paradev GitHub App'i kurun."
+
+msgid "Before the next run"
+msgstr "Sonraki çalıştırmadan önce"
 
 msgid "Behind base"
 msgstr "Tabanın gerisinde"
@@ -16124,6 +16131,10 @@ msgstr "Çevrimiçi"
 msgid "Online Now"
 msgstr "Şu an çevrimiçi"
 
+#. placeholder {0}: formatNumber(hint.rows)
+msgid "Only {0} rows were held back, so the validation loss can change a lot by chance. More rows give a safer answer."
+msgstr "Yalnızca {0} satır ayrıldı, bu yüzden doğrulama kaybı şans eseri çok değişebilir. Daha fazla satır daha güvenilir bir yanıt verir."
+
 msgid "Only {organizationName} admins can invite new people"
 msgstr "Yeni kişileri yalnızca {organizationName} yöneticileri davet edebilir"
 
@@ -23722,6 +23733,10 @@ msgstr "Otomasyonun sahibi artık bu kuruluşta bulut çalışma alanlarını ku
 msgid "The best agent will change.<0/>Your workflow shouldn't."
 msgstr "En iyi ajan değişecek.<0/>İş akışınız değişmemeli."
 
+#. placeholder {0}: formatNumber(hint.bestStep)
+msgid "The best point was step {0}. Try to stop near it, or train on more varied data."
+msgstr "En iyi nokta {0}. adımdı. Ona yakın bir yerde durmayı deneyin veya daha çeşitli verilerle eğitin."
+
 msgid "The box came back at {actual} vCPU instead of {wanted}. Restart it to try again."
 msgstr "Makine {wanted} yerine {actual} vCPU ile açıldı. Yeniden denemek için yeniden başlatın."
 
@@ -24739,6 +24754,9 @@ msgstr "Bu depo buradan birleştirmeye izin vermiyor."
 
 msgid "This run"
 msgstr "Bu çalıştırma"
+
+msgid "This run measured only the training loss. That does not show how the model does on new data. Hold some rows back and measure them too."
+msgstr "Bu çalıştırma yalnızca eğitim kaybını ölçtü. Bu, modelin yeni verilerde nasıl olduğunu göstermez. Bazı satırları ayırın ve onları da ölçün."
 
 msgid "This schedule has no runs left."
 msgstr "Bu zamanlamanın kalan çalıştırması yok."
@@ -26152,6 +26170,9 @@ msgstr "Doğrulama kaybı"
 msgid "Validation loss {0}"
 msgstr "Doğrulama kaybı {0}"
 
+msgid "Validation loss did not get better than at the start. Check that the data is what you expect, then try another learning rate."
+msgstr "Doğrulama kaybı başlangıçtakinden daha iyi olmadı. Verilerin beklediğiniz gibi olduğunu kontrol edin, sonra başka bir öğrenme oranı deneyin."
+
 msgid "Validation loss is at or near its best, so there is no sign of overfitting."
 msgstr "Doğrulama kaybı en iyi değerinde veya ona yakın, yani aşırı öğrenme belirtisi yok."
 
@@ -26159,6 +26180,9 @@ msgstr "Doğrulama kaybı en iyi değerinde veya ona yakın, yani aşırı öğr
 #. placeholder {1}: formatNumber( signal.bestValue, metricFormat("loss", signal.bestValue), )
 msgid "Validation loss was best at step {0} ({1}), while training loss kept falling. That is a sign of overfitting."
 msgstr "Doğrulama kaybı en iyi değerine {0}. adımda ulaştı ({1}), eğitim kaybı ise düşmeye devam etti. Bu, aşırı öğrenme belirtisidir."
+
+msgid "Validation loss was still falling at the end. More steps may lower it further."
+msgstr "Doğrulama kaybı sonda hâlâ düşüyordu. Daha fazla adım onu daha da düşürebilir."
 
 msgid "Value"
 msgstr "Değer"
