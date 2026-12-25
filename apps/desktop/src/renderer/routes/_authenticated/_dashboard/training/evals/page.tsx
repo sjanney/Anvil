@@ -48,6 +48,9 @@ export const Route = createFileRoute(
 	component: TrainingEvalsPage,
 });
 
+const SCORINGS = ["exact", "contains", "number", "pattern"] as const;
+type Scoring = (typeof SCORINGS)[number];
+
 function TrainingEvalsPage() {
 	const { t } = useLingui();
 	const navigate = useNavigate();
@@ -83,6 +86,7 @@ function TrainingEvalsPage() {
 		[projectId, search.projectId, runs[0]?.projectId].find((id) =>
 			projects.some((project) => project.id === id),
 		) ?? projects[0]?.id;
+	const scoring = SCORINGS.find((option) => option === text.scoring) ?? "exact";
 	/** What a failed attempt did start, so that a retry does not start it again. */
 	const partial = useRef<{
 		sent: string;
@@ -97,7 +101,7 @@ function TrainingEvalsPage() {
 			targets,
 		}: {
 			projectId: string;
-			scoring: "exact" | "contains";
+			scoring: Scoring;
 			maxTokens?: number;
 			examples: EvalExample[];
 			targets: { model: TestModel; name: string }[];
@@ -163,7 +167,7 @@ function TrainingEvalsPage() {
 		const name = String(form.get("name") ?? "").trim();
 		evaluate.mutate({
 			projectId: selectedProject,
-			scoring: form.get("scoring") === "contains" ? "contains" : "exact",
+			scoring,
 			maxTokens: Number(form.get("maxTokens")) || undefined,
 			examples,
 			targets: [
@@ -234,7 +238,7 @@ function TrainingEvalsPage() {
 							</Label>
 							<Select
 								name="scoring"
-								value={text.scoring ?? "exact"}
+								value={scoring}
 								onValueChange={(scoring) =>
 									setText((all) => ({ ...all, scoring }))
 								}
@@ -248,6 +252,12 @@ function TrainingEvalsPage() {
 									</SelectItem>
 									<SelectItem value="contains">
 										<Trans>Contains the expected answer</Trans>
+									</SelectItem>
+									<SelectItem value="number">
+										<Trans>Ends with the expected number</Trans>
+									</SelectItem>
+									<SelectItem value="pattern">
+										<Trans>Matches a regular expression</Trans>
 									</SelectItem>
 								</SelectContent>
 							</Select>
@@ -263,7 +273,11 @@ function TrainingEvalsPage() {
 								min={1}
 								max={2048}
 								defaultValue={text.maxTokens}
-								placeholder={t`From the expected answer`}
+								placeholder={
+									scoring === "number" || scoring === "pattern"
+										? "512"
+										: t`From the expected answer`
+								}
 							/>
 						</div>
 						<div className="space-y-2">
