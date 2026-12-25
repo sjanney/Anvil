@@ -1862,6 +1862,12 @@ msgstr "{toolName} przerwane"
 msgid "{tools} aren't set up yet. You can set them up later in Settings."
 msgstr "{tools} nie są jeszcze skonfigurowane. Możesz je skonfigurować później w Ustawieniach."
 
+msgid "{total, plural, one {# uncommitted file saved with this run} other {# uncommitted files saved with this run}}"
+msgstr "{total, plural, one {# niezatwierdzony plik zapisany z tym przebiegiem} few {# niezatwierdzone pliki zapisane z tym przebiegiem} many {# niezatwierdzonych plików zapisanych z tym przebiegiem} other {# niezatwierdzonego pliku zapisane z tym przebiegiem}}"
+
+msgid "{total, plural, one {Anvil will save # uncommitted file with this run} other {Anvil will save # uncommitted files with this run}}"
+msgstr "{total, plural, one {Anvil zapisze # niezatwierdzony plik z tym przebiegiem} few {Anvil zapisze # niezatwierdzone pliki z tym przebiegiem} many {Anvil zapisze # niezatwierdzonych plików z tym przebiegiem} other {Anvil zapisze # niezatwierdzonego pliku z tym przebiegiem}}"
+
 msgid "{total, plural, one {The check passed} other {All # checks passed}}"
 msgstr "{total, plural, one {Kontrola przeszła} few {Wszystkie # kontrole przeszły} many {Wszystkie # kontroli przeszło} other {Wszystkie # kontroli przeszło}}"
 
@@ -3505,6 +3511,9 @@ msgstr "Anvil odkłada część wierszy, aby zmierzyć stratę walidacyjną."
 msgid "Anvil is not connected to your local account"
 msgstr "Anvil nie jest połączony z Twoim kontem lokalnym"
 
+msgid "Anvil keeps a copy in the Git folder of this project. If a file should not be there, add it to .gitignore before the next run."
+msgstr "Anvil przechowuje kopię w folderze Git tego projektu. Jeśli jakiegoś pliku nie powinno tam być, dodaj go do .gitignore przed następnym przebiegiem."
+
 msgid "Anvil keeps the key in the system keychain and does not show it again."
 msgstr "Anvil przechowuje klucz w pęku kluczy systemu i nie pokazuje go ponownie."
 
@@ -5104,6 +5113,10 @@ msgstr "Zmieniać ustawienia prywatności"
 
 msgid "Change-failure rate at or below the human-era baseline for two consecutive quarters."
 msgstr "Wskaźnik nieudanych zmian na poziomie ery ludzkiej lub niższy przez dwa kolejne kwartały."
+
+msgctxt "file saved with a run"
+msgid "Changed"
+msgstr "Zmieniony"
 
 msgctxt "Paradev tool"
 msgid "Changed environment config"
@@ -14695,6 +14708,10 @@ msgctxt "badge on a page published since the menu was last opened"
 msgid "New"
 msgstr "Nowa"
 
+msgctxt "file saved with a run"
+msgid "New"
+msgstr "Nowy"
+
 msgid "New {providerLabel} agents will use {accountLabel}."
 msgstr "Nowi agenci {providerLabel} będą korzystać z {accountLabel}."
 
@@ -16295,6 +16312,9 @@ msgstr "Tylko autor może edytować komentarz"
 
 msgid "Only the first {MAX_ATTACHMENTS} files were sent"
 msgstr "Wysłano tylko pierwsze {MAX_ATTACHMENTS} plików"
+
+msgid "Only the first {shown} files are shown."
+msgstr "Wyświetlane są tylko pierwsze pliki: {shown}."
 
 msgid "Only the host owner can let cloud workspaces reach it"
 msgstr "Tylko właściciel hosta może zezwolić obszarom roboczym w chmurze na dostęp do niego"

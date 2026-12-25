@@ -1862,6 +1862,12 @@ msgstr "{toolName} dihentikan"
 msgid "{tools} aren't set up yet. You can set them up later in Settings."
 msgstr "{tools} belum diatur. Anda bisa mengaturnya nanti di Pengaturan."
 
+msgid "{total, plural, one {# uncommitted file saved with this run} other {# uncommitted files saved with this run}}"
+msgstr "{total, plural, other {# file yang belum di-commit disimpan bersama proses ini}}"
+
+msgid "{total, plural, one {Anvil will save # uncommitted file with this run} other {Anvil will save # uncommitted files with this run}}"
+msgstr "{total, plural, other {Anvil akan menyimpan # file yang belum di-commit bersama proses ini}}"
+
 msgid "{total, plural, one {The check passed} other {All # checks passed}}"
 msgstr "{total, plural, one {Semua # check lulus} other {Semua # check lulus}}"
 
@@ -3505,6 +3511,9 @@ msgstr "Anvil menyisihkan beberapa baris untuk mengukur loss validasi."
 msgid "Anvil is not connected to your local account"
 msgstr "Anvil tidak terhubung ke akun lokal Anda"
 
+msgid "Anvil keeps a copy in the Git folder of this project. If a file should not be there, add it to .gitignore before the next run."
+msgstr "Anvil menyimpan salinannya di folder Git proyek ini. Jika sebuah file tidak seharusnya ada di sana, tambahkan ke .gitignore sebelum proses berikutnya."
+
 msgid "Anvil keeps the key in the system keychain and does not show it again."
 msgstr "Anvil menyimpan kunci di rantai kunci sistem dan tidak menampilkannya lagi."
 
@@ -5104,6 +5113,10 @@ msgstr "Mengubah setelan terkait privasi"
 
 msgid "Change-failure rate at or below the human-era baseline for two consecutive quarters."
 msgstr "Tingkat kegagalan perubahan sama atau di bawah baseline era manusia selama dua kuartal berturut-turut."
+
+msgctxt "file saved with a run"
+msgid "Changed"
+msgstr "Diubah"
 
 msgctxt "Paradev tool"
 msgid "Changed environment config"
@@ -14695,6 +14708,10 @@ msgctxt "badge on a page published since the menu was last opened"
 msgid "New"
 msgstr "Baru"
 
+msgctxt "file saved with a run"
+msgid "New"
+msgstr "Baru"
+
 msgid "New {providerLabel} agents will use {accountLabel}."
 msgstr "Agen {providerLabel} yang baru akan memakai {accountLabel}."
 
@@ -16295,6 +16312,9 @@ msgstr "Hanya penulis yang bisa mengedit komentar"
 
 msgid "Only the first {MAX_ATTACHMENTS} files were sent"
 msgstr "Hanya {MAX_ATTACHMENTS} file pertama yang dikirim"
+
+msgid "Only the first {shown} files are shown."
+msgstr "Hanya {shown} file pertama yang ditampilkan."
 
 msgid "Only the host owner can let cloud workspaces reach it"
 msgstr "Hanya pemilik host yang bisa mengizinkan workspace cloud menjangkaunya"

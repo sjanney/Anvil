@@ -2,6 +2,7 @@ import type { Meta, StoryObj } from "@storybook/react-vite";
 import { type ComponentProps, useState } from "react";
 import { expect, fn, userEvent, waitFor, within } from "storybook/test";
 import { PROJECTS } from "../../fixtures";
+import { SavedFiles } from "../SavedFiles";
 import { NewRunDialog } from "./NewRunDialog";
 
 const meta = {
@@ -23,6 +24,35 @@ export default meta;
 type Story = StoryObj<typeof meta>;
 
 export const Empty: Story = {};
+
+export const FilesThatWillBeSaved: Story = {
+	args: {
+		filesToSave: () => (
+			<SavedFiles
+				isPreview
+				files={[
+					{
+						path: "data/customer-notes.jsonl",
+						change: "new",
+						sizeBytes: 482_113,
+					},
+				]}
+				total={1}
+				totalBytes={482_113}
+			/>
+		),
+	},
+	play: async ({ args }) => {
+		const dialog = within(document.body);
+		await userEvent.click(
+			await dialog.findByRole("button", { name: /will save 1 uncommitted/ }),
+		);
+		await expect(
+			await dialog.findByText("data/customer-notes.jsonl"),
+		).toBeVisible();
+		await expect(args.onLaunch).not.toHaveBeenCalled();
+	},
+};
 
 export const StaysOpenWhenFocusLeaves: Story = {
 	render: (args) => (

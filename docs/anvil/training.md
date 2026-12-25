@@ -252,6 +252,8 @@ start side by side when their GPUs are free, and wait in order when they are not
 Anvil refuses a run that asks for a GPU that the machine does not have. It
 reserves GPUs for all Anvil hosts of the same user on the machine, but it does
 not see programs that start outside Anvil. GPU runs need Linux and `nvidia-smi`.
+An eval asks for one GPU by itself when the machine has one. The starter model
+runs on the CPU.
 
 When you cancel a run, Anvil sends SIGTERM to its process group. The script has
 30 seconds to save a checkpoint before Anvil sends SIGKILL. A run that exits
@@ -280,6 +282,8 @@ At launch, Anvil saves the code of a Git project, with uncommitted and untracked
 files, as a commit under `refs/anvil/runs/<run id>` in the local repository. It
 does not change your branch, index, or files. A normal `git push` does not send
 these refs. Ignored files and `.env` files that Git does not track stay out.
+The **Code** tab of a run and `anvil run uncommitted <id>` list the uncommitted files it saved.
+The **New run** form and `anvil run uncommitted` show them before the run starts.
 Anvil saves no snapshot if the changed files are more than 100 MB. When the run
 starts, Anvil also records a fingerprint of each path in `data`, and the Python
 packages for `python`, `torchrun`, `accelerate`, `uv` and shell scripts. For a

@@ -1862,6 +1862,12 @@ msgstr "{toolName}が中断されました"
 msgid "{tools} aren't set up yet. You can set them up later in Settings."
 msgstr "{tools} はまだ設定されていません。あとで設定から設定できます。"
 
+msgid "{total, plural, one {# uncommitted file saved with this run} other {# uncommitted files saved with this run}}"
+msgstr "{total, plural, other {コミットされていない # 個のファイルをこの実行と一緒に保存しました}}"
+
+msgid "{total, plural, one {Anvil will save # uncommitted file with this run} other {Anvil will save # uncommitted files with this run}}"
+msgstr "{total, plural, other {Anvil はコミットされていない # 個のファイルをこの実行と一緒に保存します}}"
+
 msgid "{total, plural, one {The check passed} other {All # checks passed}}"
 msgstr "{total, plural, one {#件のチェックにすべて成功しました} other {#件のチェックにすべて成功しました}}"
 
@@ -3505,6 +3511,9 @@ msgstr "Anvil は検証損失を測るために一部の行を取り分けます
 msgid "Anvil is not connected to your local account"
 msgstr "Anvil はローカルアカウントに接続されていません"
 
+msgid "Anvil keeps a copy in the Git folder of this project. If a file should not be there, add it to .gitignore before the next run."
+msgstr "Anvil はこのプロジェクトの Git フォルダーにコピーを保存します。含めたくないファイルは、次の実行の前に .gitignore に追加してください。"
+
 msgid "Anvil keeps the key in the system keychain and does not show it again."
 msgstr "Anvil は鍵をシステムのキーチェーンに保存し、再表示しません。"
 
@@ -5104,6 +5113,10 @@ msgstr "プライバシー関連の設定の変更"
 
 msgid "Change-failure rate at or below the human-era baseline for two consecutive quarters."
 msgstr "変更失敗率が2四半期連続で人間の時代の基準値以下に収まる。"
+
+msgctxt "file saved with a run"
+msgid "Changed"
+msgstr "変更あり"
 
 msgctxt "Paradev tool"
 msgid "Changed environment config"
@@ -14695,6 +14708,10 @@ msgctxt "badge on a page published since the menu was last opened"
 msgid "New"
 msgstr "新着"
 
+msgctxt "file saved with a run"
+msgid "New"
+msgstr "新規"
+
 msgid "New {providerLabel} agents will use {accountLabel}."
 msgstr "新規の{providerLabel}エージェントは{accountLabel}を使用します。"
 
@@ -16295,6 +16312,9 @@ msgstr "コメントを編集できるのは投稿者のみです"
 
 msgid "Only the first {MAX_ATTACHMENTS} files were sent"
 msgstr "最初の {MAX_ATTACHMENTS} 件のファイルのみ送信されました"
+
+msgid "Only the first {shown} files are shown."
+msgstr "最初の {shown} 個のファイルだけを表示しています。"
 
 msgid "Only the host owner can let cloud workspaces reach it"
 msgstr "クラウドワークスペースからのアクセスを許可できるのはホストのオーナーだけです"
