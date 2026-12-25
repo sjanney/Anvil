@@ -1,1 +1,5 @@
-[{ "waitFor": "button=Runs", "timeout": 180000 }]
+[
+	{ "waitFor": "button=Runs", "timeout": 180000 },
+	{ "click": "button=Close tour", "timeout": 5000, "optional": true },
+	{ "waitGone": "button=Close tour" }
+]
