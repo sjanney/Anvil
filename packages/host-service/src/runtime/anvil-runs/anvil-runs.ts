@@ -89,11 +89,8 @@ import {
 } from "./gpu";
 import { GpuMonitor } from "./gpu-monitor";
 import { HubDownloads } from "./hugging-face";
-import {
-	evaluationPayload,
-	LocalPlayground,
-	type ModelSource,
-} from "./local-model";
+import { evaluationPayload, type ModelSource } from "./local-model";
+import { LocalPlayground } from "./local-playground";
 import { ENDED_FILE, STOP_GRACE_MS, startRunProcess } from "./local-process";
 import { LogMetrics } from "./log-metrics";
 import type { AgentNotice, Canceler, FinishedRun } from "./notify-agent";
@@ -1328,6 +1325,7 @@ export class AnvilRuns {
 	// The supervisor outlives the host, so shutdown does not wait for the trainer.
 	async stop() {
 		this.stopped = true;
+		this.playground.stop();
 		this.recovery.resolve();
 		this.modelDownloads.stop();
 		this.gpus.stop();
@@ -1824,6 +1822,8 @@ export class AnvilRuns {
 				this.record(next, cwd);
 				return true;
 			}
+			// Training needs the memory of the models in the playground.
+			this.playground.free();
 			const outputDir = join(this.outputRoot, next.id);
 			const source = next.provenance?.exact ? join(outputDir, "source") : cwd;
 			if (!existsSync(source))

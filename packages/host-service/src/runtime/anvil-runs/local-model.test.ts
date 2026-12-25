@@ -9,7 +9,7 @@ import {
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { readAnswers } from "./artifacts";
-import { containsAnswer, evaluationSpec, LocalPlayground } from "./local-model";
+import { containsAnswer, evaluationSpec } from "./local-model";
 
 const python = Bun.which("python3");
 
@@ -136,49 +136,3 @@ test.skipIf(!python)("an answer that reached the limit is marked", async () => {
 		rmSync(folder, { recursive: true, force: true });
 	}
 });
-
-test.skipIf(!python)(
-	"the playground sends its options to the model",
-	async () => {
-		const folder = mkdtempSync(join(tmpdir(), "anvil-playground-"));
-		try {
-			writeLibrary(
-				folder,
-				`
-from collections import namedtuple
-Part = namedtuple("Part", "text finish_reason")
-
-def load(path, adapter_path=None):
-    return None, None
-
-def stream_generate(model, tokenizer, prompt, max_tokens, sampler):
-    yield Part(f"{prompt}|{max_tokens}|{sampler}", "stop")
-`,
-			);
-			writeFileSync(join(folder, "config.json"), '{"quantization": {}}');
-			const interpreter = join(folder, "python");
-			writeFileSync(
-				interpreter,
-				`#!/bin/sh\nPYTHONPATH='${folder}' exec '${python}' "$@"\n`,
-				{ mode: 0o755 },
-			);
-			const ask = async (options: { system?: string; temperature: number }) =>
-				new LocalPlayground().generate(
-					{ prompt: "Hello", maxTokens: 5, ...options },
-					{ model: folder },
-					undefined,
-					interpreter,
-				);
-			expect(await ask({ system: "Be brief.", temperature: 0.5 })).toEqual({
-				text: "Be brief.\n\nHello|5|0.5",
-				cut: false,
-			});
-			expect(await ask({ temperature: 0 })).toEqual({
-				text: "Hello|5|0",
-				cut: false,
-			});
-		} finally {
-			rmSync(folder, { recursive: true, force: true });
-		}
-	},
-);
