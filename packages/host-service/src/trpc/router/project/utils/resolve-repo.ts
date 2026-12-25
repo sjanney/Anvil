@@ -202,15 +202,28 @@ async function gitInitMainBranch(targetPath: string): Promise<void> {
  * branch/HEAD. Shared by every path that inits or adopts a repo with no
  * commits yet. */
 async function commitInitialEmpty(repoPath: string): Promise<void> {
-	try {
-		await createUserSimpleGit(repoPath).raw([
+	const commit = (...config: string[]) =>
+		createUserSimpleGit(repoPath).raw([
+			...config,
 			...scaffoldCommitArgs,
 			"--allow-empty",
 			"-m",
 			"Initial commit",
 		]);
+	try {
+		await commit();
 	} catch (err) {
-		throw asInitialCommitTrpcError(err);
+		const error = asInitialCommitTrpcError(err);
+		if (error.code !== "PRECONDITION_FAILED") throw error;
+		// ANVIL: a first model must not need a Git name. Nothing is saved in the config.
+		await commit(
+			"-c",
+			"user.name=Anvil",
+			"-c",
+			"user.email=anvil@localhost",
+		).catch((retryError) => {
+			throw asInitialCommitTrpcError(retryError);
+		});
 	}
 }
 
