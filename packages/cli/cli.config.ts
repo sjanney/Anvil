@@ -40,7 +40,7 @@ export default defineConfig({
 		docsUrl: `${CANONICAL_URLS.DOCS}/cli/getting-started`,
 		tip: "`paradev` and `superset` still work as aliases for `anvil`. Agents in Anvil terminals already have it on PATH — tell them to use it.", // ANVIL
 		sections: [
-			{ title: "Training", commands: ["run", "team"] },
+			{ title: "Training", commands: ["run", "team", "audit"] }, // ANVIL: audit
 			{
 				title: "Workspaces & agents",
 				commands: [

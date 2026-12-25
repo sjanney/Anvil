@@ -10,6 +10,7 @@ Anvil runs on one machine, with a local API and database. It has no cloud servic
 | Work on | Look in |
 | --- | --- |
 | Run specs, recipes, limits | `packages/anvil-core` |
+| `anvil audit` of an agent loop's log | `packages/anvil-referee` |
 | Queue, processes, metrics, checkpoints, evals | `packages/host-service/src/runtime/anvil-runs` |
 | SSH machines and rented GPUs, agent teams | `packages/host-service/src/runtime/anvil-places`, `anvil-teams` |
 | Training pages | `apps/desktop/src/renderer/routes/_authenticated/_dashboard/training` |

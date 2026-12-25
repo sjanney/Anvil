@@ -242,6 +242,115 @@
 			],
 			"args": []
 		},
+		"audit": {
+			"runnable": true,
+			"sandbox": false,
+			"options": [
+				{
+					"name": "command",
+					"aliases": [],
+					"type": "string",
+					"required": false
+				},
+				{
+					"name": "dry-run",
+					"aliases": [],
+					"type": "boolean",
+					"required": false
+				},
+				{
+					"name": "format",
+					"aliases": [],
+					"type": "string",
+					"required": false
+				},
+				{
+					"name": "fresh",
+					"aliases": [],
+					"type": "boolean",
+					"required": false
+				},
+				{
+					"name": "higher-is-better",
+					"aliases": [],
+					"type": "boolean",
+					"required": false
+				},
+				{
+					"name": "link",
+					"aliases": [],
+					"type": "string",
+					"required": false,
+					"variadic": true
+				},
+				{
+					"name": "lower-is-better",
+					"aliases": [],
+					"type": "boolean",
+					"required": false
+				},
+				{
+					"name": "max-minutes",
+					"aliases": [],
+					"type": "number",
+					"required": false,
+					"int": true
+				},
+				{
+					"name": "max-runs",
+					"aliases": [],
+					"type": "number",
+					"required": false,
+					"int": true
+				},
+				{
+					"name": "metric",
+					"aliases": [],
+					"type": "string",
+					"required": false
+				},
+				{
+					"name": "repeats",
+					"aliases": [],
+					"type": "number",
+					"required": false,
+					"default": 3,
+					"int": true
+				},
+				{
+					"name": "report",
+					"aliases": [],
+					"type": "string",
+					"required": false
+				},
+				{
+					"name": "steps",
+					"aliases": [],
+					"type": "boolean",
+					"required": false
+				},
+				{
+					"name": "timeout",
+					"aliases": [],
+					"type": "number",
+					"required": false,
+					"default": 30,
+					"int": true
+				},
+				{
+					"name": "yes",
+					"aliases": [],
+					"type": "boolean",
+					"required": false
+				}
+			],
+			"args": [
+				{
+					"name": "log",
+					"required": true
+				}
+			]
+		},
 		"auth": {
 			"runnable": false,
 			"options": [],
