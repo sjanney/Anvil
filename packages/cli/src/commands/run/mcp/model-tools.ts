@@ -57,7 +57,7 @@ export function registerModelTools(
 		"run_evaluate",
 		{
 			description:
-				"Score a model or a checkpoint on up to 1,000 examples with known answers, as a run on this machine. An answer counts if it is exactly the expected answer, or contains it. Score the base model and the trained checkpoint on the same examples, then use runs_compare and run_answers. The model must already be on this machine.",
+				"Score a model or a checkpoint on up to 1,000 examples with known answers, as a run on this machine. An answer counts if it is exactly the expected answer, contains it, ends with the same number, or matches a pattern. Score the base model and the trained checkpoint on the same examples, then use runs_compare and run_answers. The model must already be on this machine.",
 			inputSchema: {
 				...modelChoice,
 				name: z.string().trim().min(1).max(120).describe("Name of the run"),
@@ -73,7 +73,12 @@ export function registerModelTools(
 					.describe(
 						"JSONL file with prompt and expected (or completion) on each line. A relative path starts at your current folder.",
 					),
-				scoring: z.enum(["exact", "contains"]).optional(),
+				scoring: z
+					.enum(["exact", "contains", "number", "pattern"])
+					.optional()
+					.describe(
+						"number compares the last number in the answer with the expected number, for a model that shows its steps. pattern takes expected as a Python regular expression. The default is exact.",
+					),
 				maxTokens: z
 					.number()
 					.int()

@@ -24,9 +24,12 @@ export default command({
 		model: string().desc("Hugging Face model ID that is on this machine"),
 		checkpointRun: string().desc("Run ID that saved a checkpoint"),
 		checkpoint: string().desc("Checkpoint name of that run"),
-		contains: boolean().desc(
-			"Count an answer that contains the expected answer",
-		),
+		contains: boolean().desc("The same as --scoring contains"),
+		scoring: string()
+			.enum("exact", "contains", "number", "pattern")
+			.desc(
+				"An answer is correct when it is exactly the expected answer (default), contains it, ends with the same number, or matches it as a Python regular expression",
+			),
 		maxTokens: number()
 			.int()
 			.min(1)
@@ -47,7 +50,7 @@ export default command({
 			checkpointRunId: options.checkpointRun,
 			checkpoint: options.checkpoint,
 			maxTokens: options.maxTokens,
-			scoring: options.contains ? "contains" : "exact",
+			scoring: options.scoring ?? (options.contains ? "contains" : "exact"),
 			examples: parseExamples(await readFile(options.examples, "utf8")),
 			...runLinks(options),
 		});

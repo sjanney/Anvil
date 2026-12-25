@@ -4,7 +4,7 @@ import {
 	settle,
 	startTestHost,
 } from "renderer/lib/anvil-demo/fixtures/testHost";
-import { clearDrafts } from "../hooks/useDraftState";
+import { clearDrafts, setDraft } from "../hooks/useDraftState";
 
 (
 	globalThis as { IS_REACT_ACT_ENVIRONMENT?: boolean }
@@ -126,4 +126,25 @@ test("the longest answer that you choose goes to the eval", async () => {
 	fireEvent.click(screen.getByRole("button", { name: "Run eval" }));
 	await act(settle);
 	expect(sent).toEqual([500]);
+});
+
+test("the scoring that you choose goes to the eval", async () => {
+	const sent: string[] = [];
+	host = startTestHost({
+		...checkpoints,
+		"anvilRuns.evaluate": ({ scoring }: { scoring: string }) => {
+			sent.push(scoring);
+			return { id: "eval" };
+		},
+	});
+	setDraft("evals.text", { scoring: "number" });
+	await open(linkToA);
+	for (const field of ["prompt-first", "expected-first"])
+		fireEvent.change(
+			document.querySelector(`[name="${field}"]`) as HTMLElement,
+			{ target: { value: "4" } },
+		);
+	fireEvent.click(screen.getByRole("button", { name: "Run eval" }));
+	await act(settle);
+	expect(sent).toEqual(["number"]);
 });

@@ -3591,6 +3591,13 @@
 					"aliases": [],
 					"type": "string",
 					"required": false
+				},
+				{
+					"name": "scoring",
+					"aliases": [],
+					"type": "string",
+					"required": false,
+					"enum": ["exact", "contains", "number", "pattern"]
 				}
 			],
 			"args": []

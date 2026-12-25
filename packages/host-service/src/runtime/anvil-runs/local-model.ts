@@ -32,7 +32,15 @@ export const playgroundInput = z.object({
 		.optional(),
 });
 
-export const evaluationScoring = z.enum(["exact", "contains"]);
+export const evaluationScoring = z.enum([
+	"exact",
+	"contains",
+	"number",
+	"pattern",
+]);
+
+/** An answer that is scored by number or pattern often explains its steps first. */
+const STEPS_TOKENS = 512;
 
 const MAX_EVAL_TOKENS = 2048;
 
@@ -195,6 +203,18 @@ def contains_answer(answer, expected):
     return False
 `.trim();
 
+/** The last number in a text, because a model that shows its steps ends with the answer. */
+export const lastNumber = `
+from decimal import Decimal
+
+NUMBER = re.compile(r"(?:(?<![\\w.)])[-+])?(?:(?:\\d{1,3}(?:,\\d{3})+(?!\\d)|\\d+)(?:\\.\\d+)?|(?<!\\d)\\.\\d+)(?:[eE][-+]?\\d{1,3}(?!\\d))?")
+
+def last_number(text):
+    text = unicodedata.normalize("NFKC", text).replace("\\u2212", "-")
+    found = NUMBER.findall(text)
+    return Decimal(found[-1].replace(",", "")) if found else None
+`.trim();
+
 export const RESULT_MARK = "anvil-result:";
 
 // Two models can stay loaded, so each may take a quarter of the memory.
@@ -235,21 +255,42 @@ import sys
 import zlib
 request = json.loads(zlib.decompress(base64.b64decode("".join(sys.argv[1:]))))
 source = request["source"]
-${source.tiny ? loadTinyTextModel : loadModel}
+scoring = request["scoring"]
 ${containsAnswer}
+${lastNumber}
+# Before the model loads, so a mistake shows at once.
+if scoring == "pattern":
+    patterns = []
+    for number, example in enumerate(request["examples"], start=1):
+        try:
+            patterns.append(re.compile(example["expected"].strip()))
+        except re.error as error:
+            sys.exit(f"The pattern of example {number} is not valid: {error}")
+
+def is_correct(index, answer, expected):
+    if scoring == "contains":
+        return contains_answer(answer, expected)
+    if scoring == "number":
+        number = last_number(answer)
+        return number is not None and number == last_number(expected)
+    if scoring == "pattern":
+        return bool(patterns[index].search(answer))
+    return answer == expected
+
+${source.tiny ? loadTinyTextModel : loadModel}
 import os
 from pathlib import Path
 
 directory = Path(os.environ["ANVIL_RUN_DIR"])
-metric = {"exact": "exact_match", "contains": "contains_match"}[request["scoring"]]
+metric = scoring + "_match"
 matched = 0
 with (directory / "metrics.jsonl").open("w") as history, (directory / "answers.jsonl").open("w") as answers:
     for step, example in enumerate(request["examples"], start=1):
         expected = example["expected"].strip()
-        length = min(64, len(expected)) if "tiny" in source else request.get("maxTokens") or max(64, 2 * len(expected))
+        length = min(64, len(expected)) if "tiny" in source else request.get("maxTokens") or (${STEPS_TOKENS} if scoring in ("number", "pattern") else max(64, 2 * len(expected)))
         answer, cut = complete(example["prompt"], length)
         answer = answer.strip()
-        correct = answer == expected if request["scoring"] == "exact" else contains_answer(answer, expected)
+        correct = is_correct(step - 1, answer, expected)
         matched += int(correct)
         answers.write(json.dumps({**example, "answer": answer, "correct": correct, "cut": cut}) + "\\n")
         answers.flush()
@@ -269,6 +310,15 @@ export function evaluationSpec(
 	interpreter = "python3",
 	gpuCount?: number,
 ) {
+	const withoutNumber =
+		input.scoring === "number"
+			? input.examples.findIndex(({ expected }) => !/\p{Nd}/u.test(expected))
+			: -1;
+	if (withoutNumber >= 0)
+		throw new TrainingError(
+			"PRECONDITION_FAILED",
+			`The expected answer of example ${withoutNumber + 1} has no number.`,
+		);
 	const payload = deflateSync(
 		JSON.stringify({
 			source,

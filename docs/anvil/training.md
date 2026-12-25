@@ -94,13 +94,16 @@ A checkpoint has **Try it** and **Evaluate** on the page of its run.
   after 5 minutes, or when a run starts on this machine.
 - **Evals** scores a model on up to 1,000 prompts with an expected answer. An
   answer is correct if it is exactly the expected answer, or if it contains it as
-  whole words or numbers: 14 does not contain 4.
+  whole words or numbers: 14 does not contain 4. For a model that explains its
+  steps, compare the last number of the answer: 1,250.0 is the same as 1250. Or
+  write a Python regular expression as the expected answer.
   Open a JSONL file, or paste JSON lines into a prompt. Anvil can score the base
   model in the same step. The page of the eval shows each answer. Compare two
   evals to see which examples only one of the models got right. Agents do this
   with `answers_compare`.
 
 In an eval, an answer can have 64 tokens, or more if the expected answer is long.
+When you score by number or by regular expression, it can have 512.
 For a model that explains its steps, set **Longest answer**. Answers that stopped
 at the limit are marked. The starter model never stops by itself, so the setting
 does not change its answers.
