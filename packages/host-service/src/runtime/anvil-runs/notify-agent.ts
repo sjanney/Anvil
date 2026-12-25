@@ -1,5 +1,5 @@
 import type { RunStopReason } from "@anvil/core";
-import { asc, inArray, lt } from "drizzle-orm";
+import { asc, eq, inArray, lt } from "drizzle-orm";
 import { anvilAgentMessages, type HostDb } from "../../db";
 import { agentIsBusy } from "../../page-watch/trigger";
 import { matchesAgentBinding } from "../../terminal-agents/matches-agent-binding";
@@ -8,6 +8,11 @@ import type { TerminalAgentBinding } from "../../terminal-agents/types";
 
 const POLL_MS = 5000;
 const MAX_RETRY_MS = 10 * 60 * 1000;
+/** A usage limit can last for hours, and each try adds a message to the chat. */
+const TURN_RETRY_MS = 60 * 1000;
+const MAX_TURN_RETRY_MS = 60 * 60 * 1000;
+/** Some agents never report the start of a turn. */
+const NO_REPORT_MS = 2 * 60 * 1000;
 const MAX_AGE_MS = 7 * 24 * 60 * 60 * 1000;
 /** An agent reports "Attached" before its input is ready for text. */
 const ATTACH_MS = 10_000;
@@ -45,6 +50,9 @@ const stopReasons: Record<RunStopReason, string> = {
 
 const CONTINUE =
 	"Read it with run_get and run_logs, then continue the task that started it.";
+
+const TRY_AGAIN =
+	"[Anvil] Your last turn ended in an error, for example at a usage limit. Continue the work that it interrupted. The message was:";
 
 /** Holds no log text, so a training script cannot write prompts for the agent. */
 export function noticeText(notice: AgentNotice) {
@@ -110,10 +118,40 @@ function isReady({ lastEventType, lastEventAt }: TerminalAgentBinding) {
 	return !agentIsBusy(lastEventType);
 }
 
+/** Kept in the database with the recipient, so it also survives a restart. */
+export interface Delivery {
+	sentAt: number;
+	/** How many turns with this message ended in an error. */
+	failures: number;
+	/** The last event of the turn that failed. */
+	failedAt?: number;
+}
+
+export type DeliveryState = "working" | "done" | "failed" | "cut off";
+
+/** What became of a message that Anvil sent to this agent. */
+export function deliveryState(
+	{ lastEventAt, lastEventType }: TerminalAgentBinding,
+	{ sentAt, failedAt }: Delivery,
+	now: number,
+): DeliveryState {
+	// Reading the workspace clears a failure without a new event.
+	if (failedAt !== undefined && lastEventAt <= failedAt) return "failed";
+	if (lastEventAt <= sentAt)
+		return now - sentAt >= NO_REPORT_MS ? "done" : "working";
+	if (agentIsBusy(lastEventType)) return "working";
+	if (lastEventType === "Failed") return "failed";
+	// The agent started again before it ended the turn.
+	return lastEventType === "Attached" ? "cut off" : "done";
+}
+
 const recipientKey = ({ terminalId, agentSessionId }: TerminalAgentBinding) =>
 	`${terminalId}:${agentSessionId ?? ""}`;
 
-/** Keeps messages until their agent is between turns, also across restarts. */
+/**
+ * Keeps messages until their agent is between turns, also across restarts. A
+ * message stays until a turn with it ends well, so a usage limit does not lose it.
+ */
 export class AgentOutbox {
 	private timer: NodeJS.Timeout | undefined;
 	private delivering = false;
@@ -128,6 +166,7 @@ export class AgentOutbox {
 			) => TerminalAgentBinding | undefined;
 			send: (agent: TerminalAgentBinding, text: string) => Promise<void>;
 			pollMs?: number;
+			turnRetryMs?: number;
 		},
 	) {
 		this.schedule();
@@ -172,6 +211,64 @@ export class AgentOutbox {
 		if (!isEmpty) this.schedule();
 	}
 
+	private remove(messages: { id: number }[]) {
+		this.db
+			.delete(anvilAgentMessages)
+			.where(
+				inArray(
+					anvilAgentMessages.id,
+					messages.map(({ id }) => id),
+				),
+			)
+			.run();
+	}
+
+	private saveDelivery(
+		messages: ReturnType<typeof this.pending>,
+		delivery: Delivery,
+	) {
+		for (const message of messages) {
+			message.recipient = { ...message.recipient, delivery };
+			this.db
+				.update(anvilAgentMessages)
+				.set({ recipient: message.recipient })
+				.where(eq(anvilAgentMessages.id, message.id))
+				.run();
+		}
+	}
+
+	/** Returns the messages to send now. */
+	private due(
+		agent: TerminalAgentBinding,
+		messages: ReturnType<typeof this.pending>,
+	) {
+		const sent = messages.filter(({ recipient }) => recipient.delivery);
+		const delivery = sent.at(-1)?.recipient.delivery;
+		if (!delivery) return messages;
+		const now = Date.now();
+		const state = deliveryState(agent, delivery, now);
+		if (state === "working") return [];
+		if (state === "done") {
+			this.remove(sent);
+			return messages.filter((message) => !sent.includes(message));
+		}
+		if (state === "cut off") return messages;
+		let failure = delivery;
+		if (failure.failedAt === undefined) {
+			failure = {
+				...delivery,
+				failures: delivery.failures + 1,
+				failedAt: agent.lastEventAt,
+			};
+			this.saveDelivery(sent, failure);
+		}
+		const waitMs = Math.min(
+			(this.options.turnRetryMs ?? TURN_RETRY_MS) * 2 ** (failure.failures - 1),
+			MAX_TURN_RETRY_MS,
+		);
+		return now - (failure.failedAt ?? now) >= waitMs ? messages : [];
+	}
+
 	private pending() {
 		return this.db
 			.select()
@@ -196,10 +293,21 @@ export class AgentOutbox {
 			const retry = this.retries.get(key);
 			if (!agent || !isReady(agent) || (retry && retry.at > Date.now()))
 				continue;
+			const due = this.due(agent, messages);
+			if (due.length === 0) continue;
+			const failures = Math.max(
+				0,
+				...due.map(({ recipient }) => recipient.delivery?.failures ?? 0),
+			);
+			// The turn can start, and even end, before `send` returns.
+			const sentAt = Date.now();
 			try {
 				await this.options.send(
 					agent,
-					messages.map(({ text }) => text).join("\n\n"),
+					[
+						...(failures > 0 ? [TRY_AGAIN] : []),
+						...due.map(({ text }) => text),
+					].join("\n\n"),
 				);
 			} catch (error) {
 				const waitMs = Math.min(
@@ -211,15 +319,7 @@ export class AgentOutbox {
 				continue;
 			}
 			this.retries.delete(key);
-			this.db
-				.delete(anvilAgentMessages)
-				.where(
-					inArray(
-						anvilAgentMessages.id,
-						messages.map(({ id }) => id),
-					),
-				)
-				.run();
+			this.saveDelivery(due, { sentAt, failures });
 			if (this.stopped) break;
 		}
 		return this.pending().length === 0;
