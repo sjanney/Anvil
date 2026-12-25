@@ -358,9 +358,13 @@ export const ExplainsASetting: Story = {
 				name: "What does “Learning rate” mean?",
 			}),
 		);
-		await expect(
-			await dialog.findByText(/How much the model changes at each step/),
-		).toBeVisible();
+		await waitFor(() =>
+			expect(
+				within(document.body).getByText(
+					/How much the model changes at each step/,
+				),
+			).toBeVisible(),
+		);
 		await userEvent.keyboard("{Escape}");
 		await expect(
 			dialog.getByRole("spinbutton", { name: "Learning rate" }),

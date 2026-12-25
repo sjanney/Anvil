@@ -173,9 +173,11 @@ export const ExplainsAWord: Story = {
 				name: "What does “Overfitting” mean?",
 			}),
 		);
-		await expect(
-			await within(document.body).findByText(/memorizes its training rows/),
-		).toBeVisible();
+		await waitFor(() =>
+			expect(
+				within(document.body).getByText(/memorizes its training rows/),
+			).toBeVisible(),
+		);
 	},
 };
 
