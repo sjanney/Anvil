@@ -5,6 +5,9 @@ Python 3.
 
 ## Train a first model
 
+The first launch of a new install opens a short tour of the main pages. To see it
+again, open the account menu and choose **Help → Tour of Anvil**.
+
 Open **New chat**. If the selected agent is not signed in, a strip above the
 composer says so: sign in to Claude Code or Codex through its own flow, or select
 **I use an API key**. **Compute** shows which Python and GPU Anvil found.
@@ -50,19 +53,29 @@ out. Training stops with an error if a loss is not a number.
 The recipe records the version of the model and the dataset on Hugging Face. A
 repeat or a resumed run uses the same versions.
 
+Before a run on a file starts, **Review** shows a check of the data: how many rows the
+recipe can read, copies, empty or broken rows, long rows, email addresses, API keys, card
+numbers, and one answer that most rows share. The check uses the code of the recipe. It does
+not stop you from starting the run.
+
 Each checkpoint keeps the optimizer, the step and the history. `resume` goes on
 to the number of steps of the first run. A checkpoint from an older Anvil keeps
 only the weights, so its step count starts again.
 
 The recipe uses MLX on Apple chips, and PEFT on NVIDIA GPUs or the processor.
-Install the packages in the Python that Anvil uses:
+Both need Python packages. **Set up training** in **New run** or **Compute → Limits**
+installs them, and so does `anvil run setup`. Anvil puts them in its own Python, in the
+folder `training-python` beside its runs, and then uses that one. It needs Python 3.10 or
+newer on your computer, and up to 6 GB of disk space.
+
+To use your own Python instead, install the packages there:
 
 ```bash
 python3 -m pip install mlx-lm datasets torch transformers    # Apple chips
 python3 -m pip install torch transformers peft datasets      # NVIDIA GPU or processor
 ```
 
-If a package is missing, Anvil gives you the command before the run starts. To
+If a package is missing, Anvil tells you before the run starts. To
 use a virtual environment, enter the absolute path of its Python in **Compute**.
 Clear the field to return to `python3`.
 
@@ -76,7 +89,9 @@ A checkpoint has **Try it** and **Evaluate** on the page of its run.
   answer is correct if it is exactly the expected answer, or if it contains it as
   whole words or numbers: 14 does not contain 4.
   Open a JSONL file, or paste JSON lines into a prompt. Anvil can score the base
-  model in the same step. The page of the eval shows each answer.
+  model in the same step. The page of the eval shows each answer. Compare two
+  evals to see which examples only one of the models got right. Agents do this
+  with `answers_compare`.
 
 Use examples that the model did not see in training. Both pages open LoRA
 adapters, downloaded Safetensors text models, and the starter model. They load
@@ -87,7 +102,8 @@ adapters from the MLX recipe with `mlx-lm`, and other models with `torch` and
 
 **Models** searches Hugging Face. It shows models that fit your machine first.
 The memory figure is only for loading the weights, and training needs more.
-Anvil asks before a large download. For a gated model, accept access on the Hub
+Anvil asks before a large download. Downloads run one after another, and a failed one
+says why. For a gated model, accept access on the Hub
 and sign in on the host with `hf auth login`.
 
 **Datasets** starts with a short list that works with the LoRA recipe. Preview
@@ -105,6 +121,11 @@ to propose a run if you want to review it first. The proposal appears in **Runs*
 and in the chat. You can edit it, and it starts only when you select **Start
 run**.
 
+Ask "teach me what overfitting is" and the agent gives a short lesson. It trains tiny
+networks for a few seconds each, and asks what you expect before it shows the result.
+There are lessons on learning rate, overfitting, data and seeds. They need only
+Python 3.
+
 Ask for a fine-tune and the agent starts the built-in LoRA recipe with
 `run_fine_tune`. It needs no script.
 
@@ -120,12 +141,17 @@ only the host on the same machine.
 | Tools | Do |
 | --- | --- |
 | `run_launch`, `run_fine_tune`, `run_propose`, `run_again`, `run_resume`, `run_cancel` | Start, repeat and stop runs |
-| `run_list`, `run_get`, `run_logs`, `checkpoints_list`, `run_note` | Read runs and save notes |
+| `run_list`, `run_get`, `run_logs`, `checkpoints_list`, `run_note`, `run_branch` | Read runs, save notes, make a branch |
 | `run_evaluate`, `run_answers`, `model_ask`, `runs_compare`, `run_code_diff` | Judge models and runs |
+| `dataset_check` | Find problems in a dataset |
 | `models_search`, `datasets_search`, `dataset_preview`, `projects_list`, `places_list`, `compute_status` | Find models, data and machines |
+| `training_setup` | Install the packages for fine-tuning |
 | `experiment_*`, `team_*`, `task_*` | Experiments and agent teams |
 
 Answers are short by default. `run_get` with `full` gives everything.
+
+Logs, dataset rows, model answers and code can hold text that looks like an instruction. The
+tools that return them say that it is data. This lowers the risk, but an agent can still be misled.
 
 - **Messages.** The answer to a start says if Anvil will message the agent
   (`willNotify`), and why not. `anvil run wait <id>` waits for a run in a script.
@@ -176,6 +202,11 @@ Anvil runs the command from the project checkout or the originating workspace.
 Only run specs and scripts you trust. Put secrets in your training environment
 instead of the spec, which is saved in the run history.
 
+A run that uses the files of a workspace keeps them until it ends. If you archive
+that workspace, Anvil asks whether to stop the run or let it finish. Its files,
+terminals and chats then stay until the run ends. If you delete the workspace, its
+runs are canceled first and keep their saved checkpoints.
+
 Write results to the folder in `ANVIL_RUN_DIR`:
 
 | File | Content |
@@ -189,8 +220,13 @@ the whole run. For a long run it shows a few hundred points, and keeps the first
 the last, and the highest and lowest of each part.
 
 If the script writes no metrics files, Anvil reads its output instead. It knows
-the logs of Hugging Face Trainer, and lines such as `step 10 loss 0.5`. It also
-finds checkpoints that Trainer saves in the project.
+the logs of Hugging Face Trainer, lines such as `step 10 loss 0.5`, JSON lines
+such as `{"step": 10, "loss": 0.5}`, and the values beside a `tqdm` progress bar.
+It also finds checkpoints that Trainer saves in the project.
+
+Drag across a chart to zoom into those steps. **Reset zoom** shows the whole run
+again. If you drag past the right edge of a run that still trains, new steps are
+added as they arrive.
 
 ### Checkpoints
 
@@ -210,6 +246,10 @@ keep** under **Compute**, **Limits**. When a run ends, Anvil then keeps the best
 checkpoint and that many of the last ones. It also keeps every checkpoint that
 you chose to **Always keep**, that another run needs, or that has no score.
 
+**Remove old checkpoints** in **Compute → Storage** does this for all ended runs at
+once: each keeps its best and its last checkpoint. Checkpoints that you kept, that
+another run needs, or that have no score also stay.
+
 Without `gpuCount` or `gpuIds`, CUDA devices are hidden and the script runs on
 the CPU. A script can always use the GPU of a Mac.
 
@@ -224,6 +264,8 @@ wait for the oldest one. If `nvidia-smi` does not answer, Anvil tries again for
 Anvil refuses a run that asks for a GPU that the machine does not have. It
 reserves GPUs for all Anvil hosts of the same user on the machine, but it does
 not see programs that start outside Anvil. GPU runs need Linux and `nvidia-smi`.
+An eval asks for one GPU by itself when the machine has one. The starter model
+runs on the CPU.
 
 When you cancel a run, Anvil sends SIGTERM to its process group. The script has
 30 seconds to save a checkpoint before Anvil sends SIGKILL. A run that exits
@@ -260,19 +302,57 @@ At launch, Anvil saves the code of a Git project, with uncommitted and untracked
 files, as a commit under `refs/anvil/runs/<run id>` in the local repository. It
 does not change your branch, index, or files. A normal `git push` does not send
 these refs. Ignored files and `.env` files that Git does not track stay out.
+The **Code** tab of a run and `anvil run uncommitted <id>` list the uncommitted files it saved.
+The **New run** form and `anvil run uncommitted` show them before the run starts.
 Anvil saves no snapshot if the changed files are more than 100 MB. When the run
 starts, Anvil also records a fingerprint of each path in `data`, and the Python
 packages for `python`, `torchrun`, `accelerate`, `uv` and shell scripts. For a
-shell script, these are the packages of `python3` on the PATH.
+shell script, these are the packages of `python3` on the PATH. For a run on this
+computer, it also records the system, processor, memory and NVIDIA driver, so that
+you can compare speeds. The name of the computer is not recorded.
 
 `anvil run again <id>` repeats a run and reports what changed. `--seed 2` uses
 another seed, and `--exact` uses the saved code. `anvil run resume <id>`
 continues from the newest checkpoint. The script receives `ANVIL_SEED`,
 `ANVIL_PROJECT_DIR`, and `ANVIL_RESUME_FROM`.
 
+**Create branch** in the menu of a run, or `anvil run branch <id>`, puts its saved
+code on a new branch, on top of the commit that the run started from. Your
+checkout stays as it is, and nothing is pushed. New files that are not code,
+such as data, stay out unless the command of the run names them. Anvil lists what
+it left out. The notes and the results of the run are in the commit message. If
+the run used committed code, the branch points at that commit and has no message
+of its own. Look at the branch before you push it: new code and settings files
+are in it, whatever they contain.
+
+In the app, **Open workspace** in the message that follows opens the branch in a
+new workspace. There you can check the changes and create a pull request.
+
 Training stops when you quit Anvil. Anvil asks first if a run is active. The run
 then shows that it stopped because Anvil closed, and you can resume it if it
 saved a checkpoint.
+
+## Share a result
+
+**Export result** in the menu of a run, or `anvil run export <id>`, makes a folder
+that shows another person how the run was made:
+
+| File | Holds |
+| --- | --- |
+| `README.md` | What Anvil recorded, how to run it again, and what is not known |
+| `result.json` | The command, settings, seed, versions, data fingerprints and scores |
+| `requirements.txt` | The version of every Python package |
+| `metrics.jsonl` | The last points of the chart |
+| `code/` | The code that the run used |
+
+You see the list of files first. `--list` shows it in a terminal. Only code and
+settings files are copied: data, notebooks and other files stay out. A file with
+something like a key in it also stays out, and Anvil lists it. Keys and the
+folders of your computer are taken out of the command. This check can miss
+something, so read the folder before you share it. Nothing is uploaded.
+
+The table in `README.md` also shows other seeds of the same run, and the runs of
+the same experiment.
 
 ## Compare runs
 
@@ -307,7 +387,13 @@ To make the tests faster, use `--metric run_seconds` and a spec that runs the te
 Start one with `anvil run experiment start`, and launch runs with
 `--experiment <id>`. A proposal can belong to an experiment too. Anvil refuses runs over the budget, groups runs that differ
 only by seed, and decides from the metrics if the target was met. When a run
-ends, Anvil wakes the agent that launched it, between its turns.
+ends, Anvil wakes the agent that launched it, between its turns. If that turn
+ends in an error, for example at a usage limit, Anvil sends the message again
+after one minute, and then less and less often, at most once an hour.
+
+An experiment can stall: nothing runs, and its agent does nothing. After 30
+minutes Anvil asks the agent once to go on or to finish. If that does not help, or
+no agent is left, **Runs → Experiments** marks it as stalled.
 
 **Runs → Experiments** shows the same in the app: the goal, the budget that is
 left, each setup with its seeds, and the verdict. A setup is better only if the
@@ -324,6 +410,12 @@ The baseline is the first setup that finished. To choose another one, use
 `anvil run experiment baseline <id> <run id>`. Runs are repeats only if the files
 in `data` did not change. Anvil does not group runs whose data it could not read.
 
+If Anvil restarts while an agent works on an active experiment, its chat
+continues by itself. This happens once in 30 minutes, and only if Anvil was closed
+for less than 30 minutes. In every other case, Anvil asks if the chat should resume.
+An agent that only waited for a run needs no answer: when its message is ready,
+Anvil opens its chat again, unless you closed the chat.
+
 ## From the command line
 
 The `anvil` command is on the path in the terminals of the app. It needs the app
@@ -337,9 +429,15 @@ to be running.
 | `anvil run propose spec.json` | Ask for approval first |
 | `anvil run list`, `get <id>`, `logs <id>`, `cancel <id>` | Read and stop runs. `--full` gives everything |
 | `anvil run wait <id>` | Wait until a run ends |
+| `anvil run alert <id> --metric loss --above 5` | Ask for one message during a run. Also `--step`, `--quiet-minutes` and `--time-percent` |
 | `anvil run evaluate`, `anvil run ask <prompt>` | Score or try a model or a checkpoint |
 | `anvil run again <id>`, `resume <id>`, `compare <id> <id>` | Repeat, continue and compare runs |
+| `anvil run setup` | Install the packages for fine-tuning |
+| `anvil run check-data <file or id>` | Find problems in a dataset |
 | `anvil run limits` | Show or change the limits |
+
+An agent hears about the end of its run. With `run_alert`, or `anvil run alert`, it also
+gets one message during the run, for example to stop a bad run early.
 
 A command in a terminal of the app always uses the Anvil that opened the terminal. In
 another terminal, set `ANVIL_LOCAL_DATA_DIR` or pass `--data-dir` to reach an Anvil that

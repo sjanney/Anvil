@@ -18,7 +18,8 @@ bun run dev:anvil
 
 You need [Bun](https://bun.sh/) 1.4.3 or later (pinned in `.bun-version`), Git 2.20 or later, and Python 3. macOS is the primary platform.
 
-The API listens on `127.0.0.1:4791`, and the data is in `~/.anvil/local`.
+The API listens on `127.0.0.1:4791`, and the data is in `~/.anvil/local`. If the port is busy, choose
+another with `ANVIL_LOCAL_PORT`. The window uses port 5173, or the next free one.
 
 ### Run a separate copy
 

@@ -20,6 +20,7 @@ import { z } from "zod";
 import { env } from "../../env";
 import { posthog } from "../../lib/analytics";
 import { createTRPCRouter, personProcedure, userError } from "../../trpc";
+import { assertFeedbackAvailable } from "./anvil-feedback";
 
 const resend = new Resend(env.RESEND_API_KEY);
 const SUPPORT_EMAIL = COMPANY.MAIL_TO.replace(/^mailto:/, "");
@@ -115,6 +116,7 @@ export const supportRouter = createTRPCRouter({
 				),
 		)
 		.mutation(async ({ ctx, input }) => {
+			assertFeedbackAvailable(); // ANVIL
 			const organizationId = ctx.activeOrganizationId ?? null;
 			const user = ctx.session.user;
 

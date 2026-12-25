@@ -9,6 +9,7 @@ import {
 import { CANONICAL_URLS } from "@superset/shared/constants";
 import { getHostId, hostIdFromMachineId } from "@superset/shared/host-info";
 import { hostsList } from "@superset/tools/operations/hosts/list";
+import { refuseInAnvil } from "../../../lib/anvil-unavailable";
 import { type ApiClient, createApiClient } from "../../../lib/api-client";
 import { command } from "../../../lib/command";
 import { env } from "../../../lib/env";
@@ -256,8 +257,9 @@ async function waitOnline(
 
 export default command({
 	sandbox: false,
+	// ANVIL
 	description:
-		"Set up a machine you can reach over SSH as a host: install the CLI, sign it in, and keep it running",
+		"Not available in Anvil. To train on an SSH machine, add it under Compute in the app",
 	args: [
 		positional("target")
 			.required()
@@ -274,6 +276,7 @@ export default command({
 		),
 	},
 	run: async ({ ctx, args, options, signal }) => {
+		refuseInAnvil("hosts add"); // ANVIL: this would install Paradev there.
 		const target = args.target as string;
 		const yes = options.yes ?? false;
 		const organization = await resolveOrganizationFromContext(

@@ -1,4 +1,15 @@
 export * from "./checkpoints";
+export {
+	type AnswerComparison,
+	type AnswerPair,
+	compareAnswers,
+	type ScoredAnswer,
+} from "./compare-answers";
+export {
+	type DatasetCheck,
+	datasetCheckSchema,
+	datasetCheckScript,
+} from "./dataset-check";
 export { type DatasetFormat, datasetFormat } from "./dataset-format";
 export * from "./experiment";
 export {
@@ -12,9 +23,11 @@ export {
 	guidedRunSchema,
 	guidedRunSpec,
 	isDatasetFile,
+	LORA_DISK_GIB,
 	loraRunSchema,
 	suggestRunName,
 } from "./recipes";
+export { type RunAlert, runAlertSchema } from "./run-alert";
 export * from "./run-spec";
 export * from "./seed-comparison";
 export * from "./team";

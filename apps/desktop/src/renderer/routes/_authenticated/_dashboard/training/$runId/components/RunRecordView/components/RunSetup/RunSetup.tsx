@@ -9,6 +9,7 @@ import { RunCommand } from "renderer/routes/_authenticated/_dashboard/components
 import { useGpuLabel } from "renderer/routes/_authenticated/_dashboard/hooks/useGpuLabel";
 import type { RunCost } from "../../../../../../utils/runCost";
 import type { RunRecord } from "../../../../../types";
+import { describeMachine } from "../../../../../utils/describeMachine";
 
 const HASH_LENGTH = 8;
 /** The packages that change a result most often. */
@@ -60,6 +61,11 @@ export function RunSetup({
 			key: "compute",
 			label: <Trans>Compute</Trans>,
 			value: placeName ?? gpuLabel(run),
+		},
+		{
+			key: "machine",
+			label: <Trans>Computer</Trans>,
+			value: describeMachine(provenance?.machine),
 		},
 		{
 			key: "startedBy",

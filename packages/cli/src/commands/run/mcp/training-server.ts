@@ -1,6 +1,7 @@
 import {
 	experimentInputSchema,
 	loraRunSchema,
+	runAlertSchema,
 	runPlaceSchema,
 	runSpecSchema,
 	suggestRunName,
@@ -23,6 +24,7 @@ import {
 } from "../local";
 import { resolveRunTarget } from "../target";
 import { registerModelTools } from "./model-tools";
+import { markOutsideText, OUTSIDE_TEXT_RULE } from "./outside-text";
 import { structured, withSuggestions } from "./structured";
 import { registerTeamTools } from "./team-tools";
 
@@ -84,8 +86,13 @@ const reads = {
 export function createTrainingServer(
 	host: () => ReturnType<typeof localRunClient>,
 ) {
-	const server = withSuggestions(
-		new McpServer({ name: "anvil-training", version: "1.0.0" }),
+	const server = markOutsideText(
+		withSuggestions(
+			new McpServer(
+				{ name: "anvil-training", version: "1.0.0" },
+				{ instructions: OUTSIDE_TEXT_RULE },
+			),
+		),
 	);
 
 	server.registerTool(
@@ -244,6 +251,29 @@ export function createTrainingServer(
 				...runLinks(links),
 			});
 			return structured({ run: run && summarize(run) });
+		},
+	);
+	server.registerTool(
+		"run_alert",
+		{
+			description:
+				"Ask Anvil for one message while a run still trains, so you can stop a bad run early. It comes at the first condition that is met. A new call replaces the earlier one. The message at the end of the run still comes.",
+			inputSchema: { ...runId, ...runAlertSchema.shape },
+			annotations: writes,
+		},
+		async ({ id, ...conditions }) => {
+			const alert = runAlertSchema.safeParse(conditions);
+			if (!alert.success)
+				throw new CLIError(
+					alert.error.issues[0]?.message ?? "Give at least one condition",
+				);
+			return structured(
+				await host().anvilRuns.alert.mutate({
+					id,
+					alert: alert.data,
+					...callingAgent(),
+				}),
+			);
 		},
 	);
 	server.registerTool(
@@ -503,6 +533,23 @@ export function createTrainingServer(
 			annotations: reads,
 		},
 		async () => structured({ compute: await host().anvilRuns.compute.query() }),
+	);
+	server.registerTool(
+		"training_setup",
+		{
+			description:
+				"Read if this machine has the Python packages for run_fine_tune, or install them in a Python that belongs to Anvil. The user's own Python does not change. The install downloads several GB, so ask the user before you use action start. It goes on in the background: read the status again later.",
+			inputSchema: {
+				action: z.enum(["status", "start", "cancel"]).default("status"),
+			},
+			annotations: { ...writes, openWorldHint: true },
+		},
+		async ({ action }) => {
+			const { anvilRuns } = host();
+			if (action === "start") await anvilRuns.startTrainingSetup.mutate();
+			if (action === "cancel") await anvilRuns.cancelTrainingSetup.mutate();
+			return structured({ setup: await anvilRuns.trainingSetup.query() });
+		},
 	);
 	registerModelTools(server, host, {
 		project,

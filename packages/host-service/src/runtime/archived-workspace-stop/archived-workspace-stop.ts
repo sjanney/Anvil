@@ -15,6 +15,7 @@ import {
 	isUserArchived,
 	userArchived,
 } from "../../workspaces/archive-state.ts";
+import { findWorkspaceRuns } from "../anvil-runs/workspace-runs.ts";
 
 /**
  * How long an archived workspace's terminals and chats keep running before
@@ -268,6 +269,9 @@ async function stopArchivedWorkspaces(
 			([, archivedAt]) => now - archivedAt >= graceMs,
 		),
 	);
+	// ANVIL: teardown can remove what a run still uses. The sweep tries again.
+	for (const { workspaceId } of findWorkspaceRuns(deps.db, [...due.keys()]))
+		due.delete(workspaceId);
 	if (due.size === 0) return [];
 
 	const terminalStops = await planTerminalStops(deps, due, now);

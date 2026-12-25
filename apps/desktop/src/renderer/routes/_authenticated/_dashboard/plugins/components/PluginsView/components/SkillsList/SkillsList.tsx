@@ -1,5 +1,5 @@
 import { Trans } from "@lingui/react/macro";
-import { SUPERSET_MANAGED_SKILLS } from "@superset/shared/plugins";
+import { ANVIL_SKILLS } from "@superset/shared/plugins";
 import { Badge } from "@superset/ui/badge";
 import { useState } from "react";
 import { SkillIcon } from "renderer/routes/_authenticated/_dashboard/plugins/components/SkillIcon";
@@ -29,7 +29,8 @@ export function SkillsList() {
 				</Trans>
 			</p>
 			<div className="flex flex-col divide-y divide-border/60 rounded-lg border border-border/60">
-				{SUPERSET_MANAGED_SKILLS.map((skill) => {
+				{/* ANVIL: only the skills that agents get */}
+				{ANVIL_SKILLS.map((skill) => {
 					const isDisabled = disabledSkills.has(skill.name);
 					return (
 						<button

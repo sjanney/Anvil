@@ -4,7 +4,13 @@ export interface EvalExample {
 }
 
 export const MAX_EXAMPLES = 1000;
-const MAX_TEXT = 4096;
+export const MAX_TEXT = 4096;
+
+export interface ParsedExamples {
+	examples: EvalExample[];
+	/** Rows that are not used, by reason. */
+	unused: { overLimit: number; tooLong: number; incomplete: number };
+}
 
 const QUESTIONS = ["prompt", "instruction", "question", "query", "input"];
 const ANSWERS = [
@@ -19,7 +25,7 @@ const ANSWERS = [
 type Row = Record<string, unknown>;
 
 const text = (value: unknown) =>
-	typeof value === "string" ? value.trim().slice(0, MAX_TEXT) : "";
+	typeof value === "string" ? value.trim() : "";
 
 function firstText(row: Row, names: string[]) {
 	return names.map((name) => text(row[name])).find(Boolean) ?? "";
@@ -44,7 +50,7 @@ function toExample(row: Row): EvalExample | null {
 }
 
 /** Reads JSON lines, or one JSON list, with the same columns as training data. */
-export function parseExamples(source: string): EvalExample[] {
+export function parseExamples(source: string): ParsedExamples {
 	const trimmed = source.trim();
 	const rows: unknown[] = [];
 	try {
@@ -52,14 +58,30 @@ export function parseExamples(source: string): EvalExample[] {
 		rows.push(...(Array.isArray(whole) ? whole : [whole]));
 	} catch {
 		for (const line of trimmed.split("\n")) {
+			if (!line.trim()) continue;
 			try {
 				rows.push(JSON.parse(line));
-			} catch {}
+			} catch {
+				rows.push(null);
+			}
 		}
 	}
-	return rows
-		.filter((row): row is Row => typeof row === "object" && row !== null)
-		.map(toExample)
-		.filter((example) => example !== null)
-		.slice(0, MAX_EXAMPLES);
+	const complete = rows.flatMap((row) => {
+		const example =
+			typeof row === "object" && row !== null ? toExample(row as Row) : null;
+		return example ? [example] : [];
+	});
+	// A cut question or answer would give a wrong score.
+	const fitting = complete.filter(
+		({ prompt, expected }) =>
+			prompt.length <= MAX_TEXT && expected.length <= MAX_TEXT,
+	);
+	return {
+		examples: fitting.slice(0, MAX_EXAMPLES),
+		unused: {
+			overLimit: Math.max(0, fitting.length - MAX_EXAMPLES),
+			tooLong: complete.length - fitting.length,
+			incomplete: rows.length - complete.length,
+		},
+	};
 }

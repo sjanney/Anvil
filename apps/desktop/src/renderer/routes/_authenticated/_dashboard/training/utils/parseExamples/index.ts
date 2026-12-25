@@ -1,1 +1,6 @@
-export { type EvalExample, MAX_EXAMPLES, parseExamples } from "./parseExamples";
+export {
+	type EvalExample,
+	MAX_EXAMPLES,
+	type ParsedExamples,
+	parseExamples,
+} from "./parseExamples";

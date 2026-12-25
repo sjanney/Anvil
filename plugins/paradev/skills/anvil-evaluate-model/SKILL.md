@@ -38,7 +38,7 @@ For a language model, also test empty input, very long input, and a request outs
 
 ## Tools in Anvil
 
-- `model_ask` sends one prompt to a model or a checkpoint. `run_evaluate` scores up to 1,000 examples, and `run_answers` with `wrongOnly` shows the mistakes. Score the base model and the checkpoint on the same examples.
+- `model_ask` sends one prompt to a model or a checkpoint. `run_evaluate` scores up to 1,000 examples, and `run_answers` with `wrongOnly` shows the mistakes. `answers_compare` shows what one model got right and the other did not. Score the base model and the checkpoint on the same examples.
 - **Playground** compares one or two models on the same prompt. Use it to find problems, not to prove quality.
 - **Evals** scores up to 1,000 examples. An answer counts if it is exactly the expected answer, or if it contains it. It can score the base model in the same step, and the page of the run shows each answer. Use it for short, clear answers, such as labels.
 - For other scores, write a script and launch it as a run. Write its scores to `metrics.json` and its outputs to `$ANVIL_RUN_DIR`.

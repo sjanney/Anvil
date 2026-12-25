@@ -64,3 +64,78 @@ test("keeps the last printed value of each name, and metrics.json still wins", a
 		rmSync(root, { recursive: true, force: true });
 	}
 });
+
+test("reads JSON lines, and leaves out what is not a number", async () => {
+	expect(
+		await samplesOf(
+			'{"step": 10, "train/loss": 2.5, "lr": 0.001, "model": "tiny"}\n',
+			'INFO {"global_step": 20, "loss": 2.0, "done": false, "extra": {"a": 1}}\n',
+			'{"event": "saved", "step": 5}\n',
+			'{"loss": 9.0, "text": "no step here"}\n',
+		),
+	).toEqual([
+		{ step: 10, values: { "train/loss": 2.5, lr: 0.001 } },
+		{ step: 20, values: { loss: 2 } },
+	]);
+});
+
+test("reads the numbers beside a progress bar", async () => {
+	expect(
+		await samplesOf(
+			"Epoch 1:  50%|█████     | 1/2 [00:01<00:01, 1.0it/s, loss=2.5]\r",
+			"Epoch 1:  50%|█████     | 1/2 [00:01<00:01, 1.0it/s, loss=2.5]\r",
+			"Epoch 1: 100%|██████████| 2/2 [00:02<00:00, 1.0it/s, loss=2]\n",
+			"Validating: 100%|██████████| 1/1 [00:00<00:00, loss=9]\n",
+			"Epoch 2:  50%|█████     | 1/2 [00:01<00:01, 1.0it/s, loss=1.5]\n",
+		),
+	).toEqual([
+		{ step: 1, values: { loss: 2.5 } },
+		{ step: 2, values: { loss: 2 } },
+		{ step: 3, values: { loss: 1.5 } },
+	]);
+});
+
+test("a long progress bar adds a limited number of points", async () => {
+	const total = 100_000;
+	const bars = Array.from(
+		{ length: 5000 },
+		(_, at) =>
+			`${Math.floor((at * 100) / 5000)}%|█| ${(at + 1) * 20}/${total} [00:01<00:01, loss=1.5]\r`,
+	);
+	const samples = await samplesOf(...bars, "\n");
+	expect(samples.length).toBeLessThanOrEqual(201);
+	expect(samples.at(-1)?.step).toBe(total);
+});
+
+test("reads a line that is printed after a progress bar", async () => {
+	expect(
+		await samplesOf(
+			" 50%|█████     | 5/10 [00:01<00:01, 1.0it/s]step 5: loss 2.0\n",
+		),
+	).toEqual([{ step: 5, values: { loss: 2 } }]);
+});
+
+test("a line about an epoch does not move the steps", async () => {
+	expect(
+		await samplesOf(
+			"step 100: train loss 2.0\n",
+			"epoch 1 done, val loss 2.5\n",
+			"step 200: train loss 1.0\n",
+		),
+	).toEqual([
+		{ step: 100, values: { train_loss: 2, val_loss: 2.5 } },
+		{ step: 200, values: { train_loss: 1 } },
+	]);
+	expect(await samplesOf("epoch 1: loss 2.0\n", "epoch 2: loss 1.0\n")).toEqual(
+		[
+			{ step: 1, values: { loss: 2 } },
+			{ step: 2, values: { loss: 1 } },
+		],
+	);
+});
+
+test("keeps train/loss and val/loss apart", async () => {
+	expect(await samplesOf("step 1: train/loss 2.0 val/loss 2.5\n")).toEqual([
+		{ step: 1, values: { "train/loss": 2, "val/loss": 2.5 } },
+	]);
+});

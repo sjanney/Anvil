@@ -21,9 +21,12 @@ import { useRunAgent } from "../providers/RunAgentProvider";
 import { hasRepeat, previousBest } from "../utils/runMetrics";
 import { fixRunPrompt, reviewRunPrompt } from "../utils/runPrompts";
 import { EvalAnswers } from "./components/EvalAnswers";
+import { ExportResultDialog } from "./components/ExportResultDialog";
 import { PaidRelaunchDialog } from "./components/PaidRelaunchDialog";
 import { RunCode } from "./components/RunCode";
 import { RunRecordView } from "./components/RunRecordView";
+import { useCreateBranch } from "./hooks/useCreateBranch";
+import { useExportResult } from "./hooks/useExportResult";
 import { useKeepCheckpoint } from "./hooks/useKeepCheckpoint";
 import { usePaidRelaunch } from "./hooks/usePaidRelaunch";
 import { useRelaunchRun } from "./hooks/useRelaunchRun";
@@ -52,9 +55,13 @@ function RunPage() {
 	const waits = useRunWaits(run?.status === "queued");
 	const remove = useDeleteRun();
 	const keepCheckpoint = useKeepCheckpoint(runId);
+	const createBranch = useCreateBranch(runId, run?.projectId);
 	const openFolder = electronTrpc.external.openFolderInFinder.useMutation({
 		onError: (error) => toast.error(errorMessage(error)),
 	});
+	const exportResult = useExportResult(runId, (folder) =>
+		openFolder.mutate(folder),
+	);
 	const notes = useRunNotes(runId);
 	const agent = useRunAgent();
 	const projects = useQuery({
@@ -143,6 +150,8 @@ function RunPage() {
 			waitAction={<DiskLimitButton />}
 			onDelete={confirmDelete}
 			onKeep={(name, keep) => keepCheckpoint.mutate({ name, keep })}
+			onCreateBranch={() => createBranch.mutate()}
+			onExport={exportResult.open}
 			onOpenFolder={(checkpoint) => {
 				const isFolder = run.progress?.checkpoints.some(
 					({ name, format }) =>
@@ -189,6 +198,9 @@ function RunPage() {
 			}
 		>
 			{!!answers.data?.length && <EvalAnswers answers={answers.data} />}
+			{exportResult.dialog && (
+				<ExportResultDialog runName={run.spec.name} {...exportResult.dialog} />
+			)}
 			{paidRelaunch.dialog && <PaidRelaunchDialog {...paidRelaunch.dialog} />}
 		</RunRecordView>
 	);

@@ -7,7 +7,10 @@ moveLegacyAppHome();
 
 /** A host this spawns outlives the hour a borrowed host token lasts. */
 const COMMANDS_NEEDING_OWN_LOGIN = new Set(["start"]);
-const COMMANDS_RUNNING_SIGNED_OUT = new Set(["pages pull"]);
+const COMMANDS_RUNNING_SIGNED_OUT = new Set([
+	"pages pull",
+	"hosts add", // ANVIL: it only says that it is not available.
+]);
 
 export default middleware(async (opts) => {
 	const options = opts.options as { apiKey?: string; local?: boolean };

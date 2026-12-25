@@ -1,0 +1,1 @@
+export { comparisonTable } from "./comparisonTable";

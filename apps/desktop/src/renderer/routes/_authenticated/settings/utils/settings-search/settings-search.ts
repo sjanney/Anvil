@@ -44,6 +44,8 @@ export const SETTING_ITEM_ID = {
 	KEYBOARD_SHORTCUTS: "keyboard-shortcuts",
 	BEHAVIOR_CONFIRM_QUIT: "behavior-confirm-quit",
 	BEHAVIOR_DEMO_MODE: "behavior-demo-mode",
+	// ANVIL: the training pages
+	BEHAVIOR_TRAINING_EXPLANATIONS: "behavior-training-explanations",
 	BEHAVIOR_FILE_AUTO_SAVE: "behavior-file-auto-save",
 	BEHAVIOR_AGENT_SESSION_PLACEMENT: "behavior-agent-session-placement",
 	BEHAVIOR_ACP_CHAT: "behavior-acp-chat",
@@ -654,6 +656,14 @@ const ALL_SETTINGS_ITEMS: SettingsItem[] = [
 		title: "Demo mode",
 		description: "Show sample performance data in Anvil.",
 		keywords: ["demo", "presentation", "sample data", "showcase"],
+	},
+	{
+		id: SETTING_ITEM_ID.BEHAVIOR_TRAINING_EXPLANATIONS,
+		section: "behavior",
+		title: "Explain training words",
+		description:
+			"Show a question mark beside words such as learning rate and overfitting.",
+		keywords: ["training", "explain", "help", "hints", "learn", "glossary"],
 	},
 	{
 		id: SETTING_ITEM_ID.BEHAVIOR_CONFIRM_QUIT,
