@@ -4336,6 +4336,15 @@ msgstr "Právě se staví."
 msgid "Best"
 msgstr "Nejlepší"
 
+#. placeholder {0}: formatNumber(bestCheckpoint.step)
+msgid "best at step {0}"
+msgstr "nejlepší v kroku {0}"
+
+#. placeholder {0}: formatNumber(bestCheckpoint.step)
+#. placeholder {1}: formatNumber( bestCheckpoint.validationLoss, metricFormat("loss", bestCheckpoint.validationLoss), )
+msgid "best at step {0}, validation loss {1}"
+msgstr "nejlepší v kroku {0}, validační ztráta {1}"
+
 msgid "Best before"
 msgstr "Dosud nejlepší"
 

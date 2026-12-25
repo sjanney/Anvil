@@ -4336,6 +4336,15 @@ msgstr "Şu anda geliştiriliyor."
 msgid "Best"
 msgstr "En iyi"
 
+#. placeholder {0}: formatNumber(bestCheckpoint.step)
+msgid "best at step {0}"
+msgstr "en iyisi {0}. adımda"
+
+#. placeholder {0}: formatNumber(bestCheckpoint.step)
+#. placeholder {1}: formatNumber( bestCheckpoint.validationLoss, metricFormat("loss", bestCheckpoint.validationLoss), )
+msgid "best at step {0}, validation loss {1}"
+msgstr "en iyisi {0}. adımda, doğrulama kaybı {1}"
+
 msgid "Best before"
 msgstr "Önceki en iyi"
 

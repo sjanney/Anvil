@@ -4336,6 +4336,15 @@ msgstr "正在構建中。"
 msgid "Best"
 msgstr "最佳"
 
+#. placeholder {0}: formatNumber(bestCheckpoint.step)
+msgid "best at step {0}"
+msgstr "最佳在第 {0} 步"
+
+#. placeholder {0}: formatNumber(bestCheckpoint.step)
+#. placeholder {1}: formatNumber( bestCheckpoint.validationLoss, metricFormat("loss", bestCheckpoint.validationLoss), )
+msgid "best at step {0}, validation loss {1}"
+msgstr "最佳在第 {0} 步，驗證損失 {1}"
+
 msgid "Best before"
 msgstr "先前最佳"
 

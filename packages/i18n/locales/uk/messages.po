@@ -4330,6 +4330,15 @@ msgstr "Зараз у розробці."
 msgid "Best"
 msgstr "Найкращий"
 
+#. placeholder {0}: formatNumber(bestCheckpoint.step)
+msgid "best at step {0}"
+msgstr "найкраща на кроці {0}"
+
+#. placeholder {0}: formatNumber(bestCheckpoint.step)
+#. placeholder {1}: formatNumber( bestCheckpoint.validationLoss, metricFormat("loss", bestCheckpoint.validationLoss), )
+msgid "best at step {0}, validation loss {1}"
+msgstr "найкраща на кроці {0}, втрати під час валідації {1}"
+
 msgid "Best before"
 msgstr "Найкращий попередній"
 
