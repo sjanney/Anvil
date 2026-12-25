@@ -1,13 +1,9 @@
-import { execFile } from "node:child_process";
-import { promisify } from "node:util";
 import { deflateSync, inflateSync } from "node:zlib";
 import { runSpecSchema, SMALL_RUN_DISK_GIB } from "@anvil/core";
 import { z } from "zod";
 import { hubRepoId } from "./hugging-face";
 import type { TinyTextCheckpoint } from "./tiny-text-checkpoint";
 import { TrainingError } from "./training-error";
-
-const execute = promisify(execFile);
 
 const checkpointChoice = {
 	model: hubRepoId.optional(),
@@ -166,17 +162,33 @@ def contains_answer(answer, expected):
     return False
 `.trim();
 
-const RESULT_MARK = "anvil-result:";
+export const RESULT_MARK = "anvil-result:";
 
-function playgroundScript(source: ModelSource) {
+// Two models can stay loaded, so each may take a quarter of the memory.
+const checkSize = `
+if "device" in globals():
+    size = sum(weight.numel() * weight.element_size() for weight in model.parameters())
+else:
+    from mlx.utils import tree_flatten
+    size = sum(weight.nbytes for _, weight in tree_flatten(model.parameters()))
+if globals().get("device") == "cuda":
+    memory = torch.cuda.get_device_properties(0).total_memory
+else:
+    memory = os.sysconf("SC_PHYS_PAGES") * os.sysconf("SC_PAGE_SIZE")
+can_stay = size * 4 <= memory
+`.trim();
+
+/** Loads the model once, then answers each line of its input until that closes. */
+export function playgroundScript(source: ModelSource) {
 	return `
 import json
 import sys
-request = json.loads(sys.argv[1])
-source = request["source"]
-${source.tiny ? loadTinyTextModel : loadModel}
-text, cut = complete(request["prompt"], request["maxTokens"], request.get("system"), request["temperature"])
-print("${RESULT_MARK}" + json.dumps({"text": text, "cut": cut}))
+source = json.loads(sys.argv[1])
+${source.tiny ? `${loadTinyTextModel}\ncan_stay = True` : `${loadModel}\n${checkSize}`}
+for line in sys.stdin:
+    request = json.loads(line)
+    text, cut = complete(request["prompt"], request["maxTokens"], request.get("system"), request["temperature"])
+    print("${RESULT_MARK}" + json.dumps({"text": text, "cut": cut, "canStay": can_stay}), flush=True)
 `.trim();
 }
 
@@ -258,66 +270,5 @@ export function evaluationPayload({ args }: { args: string[] }) {
 		).toString();
 	} catch {
 		return "";
-	}
-}
-
-/** The last line of a traceback says what went wrong. */
-function pythonProblem(error: unknown) {
-	const failure = error as Error & {
-		stderr?: string;
-		code?: string | number;
-		killed?: boolean;
-	};
-	if (failure.code === "ENOENT") return "Python was not found.";
-	if (failure.killed) return "The model took too long to answer.";
-	const lines = (failure.stderr ?? "").trim().split("\n").filter(Boolean);
-	return (lines.at(-1) ?? failure.message).slice(0, 600);
-}
-
-export class LocalPlayground {
-	private active = false;
-
-	async generate(
-		input: Pick<
-			z.output<typeof playgroundInput>,
-			"prompt" | "maxTokens" | "system" | "temperature"
-		>,
-		source: ModelSource,
-		signal?: AbortSignal,
-		interpreter = "python3",
-	) {
-		if (this.active) return null;
-		this.active = true;
-		try {
-			const { stdout } = await execute(
-				interpreter,
-				[
-					"-c",
-					playgroundScript(source),
-					JSON.stringify({
-						prompt: input.prompt,
-						maxTokens: input.maxTokens,
-						system: input.system,
-						temperature: input.temperature,
-						source,
-					}),
-				],
-				{ signal, timeout: 180_000, maxBuffer: 1024 * 1024 },
-			);
-			const result = stdout.slice(
-				stdout.lastIndexOf(RESULT_MARK) + RESULT_MARK.length,
-			);
-			return z
-				.object({ text: z.string(), cut: z.boolean() })
-				.parse(JSON.parse(result.trim()));
-		} catch (error) {
-			if (signal?.aborted) throw error;
-			throw new TrainingError(
-				"PRECONDITION_FAILED",
-				`${interpreter} could not run this model. ${pythonProblem(error)}`,
-			);
-		} finally {
-			this.active = false;
-		}
 	}
 }

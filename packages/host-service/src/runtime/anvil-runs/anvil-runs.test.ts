@@ -790,6 +790,19 @@ test("later runs use a free GPU, but not for as long as they like", async () => 
 	}
 });
 
+test("a run on this machine frees the models of the playground first", async () => {
+	using host = setup();
+	const runs = host.open();
+	const started: number[] = [];
+	spyOn(runs.playground, "free").mockImplementation(() => {
+		started.push(host.children.length);
+	});
+	runs.enqueue("project", spec("run"), "run");
+	expect(started).toEqual([0]);
+	expect(host.children).toHaveLength(1);
+	await runs.stop();
+});
+
 test("a GPU run fails with a clear message when the machine has no such GPU", async () => {
 	using host = setup();
 	const runs = host.open(undefined, { discoverGpus: twoGpus });

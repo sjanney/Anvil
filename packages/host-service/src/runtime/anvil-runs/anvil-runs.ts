@@ -93,11 +93,8 @@ import {
 import { GpuMonitor } from "./gpu-monitor";
 import { HubDownloads } from "./hugging-face";
 import type { KeepAwake } from "./keep-awake";
-import {
-	evaluationPayload,
-	LocalPlayground,
-	type ModelSource,
-} from "./local-model";
+import { evaluationPayload, type ModelSource } from "./local-model";
+import { LocalPlayground } from "./local-playground";
 import { ENDED_FILE, STOP_GRACE_MS, startRunProcess } from "./local-process";
 import { LogMetrics } from "./log-metrics";
 import { readMachine } from "./machine";
@@ -1602,6 +1599,7 @@ export class AnvilRuns {
 	async stop() {
 		this.stopped = true;
 		this.dependencies.keepAwake?.stop();
+		this.playground.stop();
 		this.recovery.resolve();
 		this.modelDownloads.stop();
 		this.trainingSetup.cancel();
@@ -2099,6 +2097,8 @@ export class AnvilRuns {
 				this.record(next, cwd);
 				return true;
 			}
+			// Training needs the memory of the models in the playground.
+			this.playground.free();
 			const outputDir = join(this.outputRoot, next.id);
 			const source = next.provenance?.exact ? join(outputDir, "source") : cwd;
 			if (!existsSync(source))
