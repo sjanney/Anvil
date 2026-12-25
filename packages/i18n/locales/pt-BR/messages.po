@@ -11678,6 +11678,9 @@ msgstr "Como funciona"
 msgid "How many hidden terminals stay fully loaded ({MIN_TERMINAL_PARKED_RUNTIME_CAP}–{MAX_TERMINAL_PARKED_RUNTIME_CAP}); older ones keep running but reload their last 1,000 lines when reopened"
 msgstr "Quantos terminais ocultos ficam totalmente carregados ({MIN_TERMINAL_PARKED_RUNTIME_CAP}–{MAX_TERMINAL_PARKED_RUNTIME_CAP}); os mais antigos continuam rodando, mas recarregam as últimas 1.000 linhas quando reabertos"
 
+msgid "How many times the model is adjusted. Each step uses a few rows. More steps take longer, and with too many the model can start to memorize the rows."
+msgstr "Quantas vezes o modelo é ajustado. Cada passo usa algumas linhas. Mais passos demoram mais e, se forem muitos, o modelo pode começar a memorizar as linhas."
+
 msgid "How many triggers can one automation have?"
 msgstr "Quantos gatilhos uma automação pode ter?"
 
@@ -11686,6 +11689,12 @@ msgstr "Quanto trabalho com agentes os engenheiros executam, no ranking do Parad
 
 msgid "How much does it cost?"
 msgstr "Quanto custa?"
+
+msgid "How much the adapter can learn. A larger one can learn more, but it uses more memory and memorizes a small dataset more easily."
+msgstr "Quanto o adaptador pode aprender. Um maior pode aprender mais, mas usa mais memória e memoriza um conjunto de dados pequeno com mais facilidade."
+
+msgid "How much the model changes at each step. If it is too high, the loss jumps or grows. If it is too low, the model learns very slowly."
+msgstr "Quanto o modelo muda a cada passo. Se for alta demais, a perda salta ou cresce. Se for baixa demais, o modelo aprende muito devagar."
 
 msgid "How should the agent's actions be approved?"
 msgstr "Como as ações do agente devem ser aprovadas?"
@@ -11719,6 +11728,9 @@ msgstr "Como protegemos o código"
 
 msgid "How we work"
 msgstr "Como trabalhamos"
+
+msgid "How wrong the model is on rows that it did not train on. Lower is better. It tells you more about new data than the training loss does."
+msgstr "Quanto o modelo erra em linhas com as quais não treinou. Quanto menor, melhor. Diz mais sobre dados novos do que a perda de treinamento."
 
 msgid "How you run agents"
 msgstr "Como você executa agentes"
@@ -16986,6 +16998,9 @@ msgstr "Saída truncada"
 
 msgid "Overage"
 msgstr "Excedente"
+
+msgid "Overfitting"
+msgstr "Sobreajuste"
 
 msgid "Overflow Fade"
 msgstr "Overflow Fade"
@@ -23912,6 +23927,9 @@ msgstr "O modelo se recusou a continuar"
 msgid "The model gave an empty answer."
 msgstr "O modelo deu uma resposta vazia."
 
+msgid "The model memorizes its training rows and gets worse on new ones. You can try an earlier checkpoint, fewer steps, or more varied data."
+msgstr "O modelo memoriza as linhas de treinamento e piora nas novas. Tente um ponto de verificação anterior, menos passos ou dados mais variados."
+
 msgid "The most it can cost includes {setup} minutes of setup, to start the machine and to copy the results back."
 msgstr "O custo máximo inclui {setup} minutos de preparação, para ligar a máquina e copiar os resultados de volta."
 
@@ -23941,6 +23959,9 @@ msgstr "A conexão de rede mudou"
 
 msgid "The new account becomes the default. Your previous sign-in stays available."
 msgstr "A nova conta será a padrão. Seu login anterior continuará disponível."
+
+msgid "The number that decides what is random in a run, such as the order of the rows. If other seeds give a similar result, it is less likely to be luck."
+msgstr "O número que decide o que é aleatório em uma execução, como a ordem das linhas. Se outras sementes derem um resultado parecido, é menos provável que seja sorte."
 
 msgid "The open-source workspace for Claude Code, Codex, and any agent. Locally or in the cloud."
 msgstr "A área de trabalho de código aberto para Claude Code, Codex e qualquer agente. Localmente ou na nuvem."
@@ -26544,6 +26565,9 @@ msgstr "O que você quer fazer?"
 
 msgid "What do you want to train?"
 msgstr "O que você quer treinar?"
+
+msgid "What does “{name}” mean?"
+msgstr "O que significa “{name}”?"
 
 msgid "What early users say"
 msgstr "O que dizem os primeiros usuários"

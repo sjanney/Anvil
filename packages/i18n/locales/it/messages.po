@@ -11678,6 +11678,9 @@ msgstr "Come funziona"
 msgid "How many hidden terminals stay fully loaded ({MIN_TERMINAL_PARKED_RUNTIME_CAP}–{MAX_TERMINAL_PARKED_RUNTIME_CAP}); older ones keep running but reload their last 1,000 lines when reopened"
 msgstr "Quanti terminali nascosti restano completamente caricati ({MIN_TERMINAL_PARKED_RUNTIME_CAP}–{MAX_TERMINAL_PARKED_RUNTIME_CAP}); quelli più vecchi continuano a girare ma ricaricano le ultime 1.000 righe quando li riapri"
 
+msgid "How many times the model is adjusted. Each step uses a few rows. More steps take longer, and with too many the model can start to memorize the rows."
+msgstr "Quante volte il modello viene modificato. Ogni passo usa alcune righe. Più passi richiedono più tempo e, se sono troppi, il modello può iniziare a memorizzare le righe."
+
 msgid "How many triggers can one automation have?"
 msgstr "Quanti trigger può avere un'automazione?"
 
@@ -11686,6 +11689,12 @@ msgstr "Quanto lavoro con gli agenti eseguono gli ingegneri, nella classifica di
 
 msgid "How much does it cost?"
 msgstr "Quanto costa?"
+
+msgid "How much the adapter can learn. A larger one can learn more, but it uses more memory and memorizes a small dataset more easily."
+msgstr "Quanto può imparare l’adapter. Uno più grande può imparare di più, ma usa più memoria e memorizza più facilmente un set di dati piccolo."
+
+msgid "How much the model changes at each step. If it is too high, the loss jumps or grows. If it is too low, the model learns very slowly."
+msgstr "Quanto cambia il modello a ogni passo. Se è troppo alto, la loss fa salti o cresce. Se è troppo basso, il modello impara molto lentamente."
 
 msgid "How should the agent's actions be approved?"
 msgstr "Come approvare le azioni dell'agente?"
@@ -11719,6 +11728,9 @@ msgstr "Come proteggiamo il codice"
 
 msgid "How we work"
 msgstr "Come lavoriamo"
+
+msgid "How wrong the model is on rows that it did not train on. Lower is better. It tells you more about new data than the training loss does."
+msgstr "Quanto sbaglia il modello su righe con cui non è stato addestrato. Più è bassa, meglio è. Dice di più sui dati nuovi rispetto alla loss di addestramento."
 
 msgid "How you run agents"
 msgstr "Come esegui gli agenti"
@@ -16986,6 +16998,9 @@ msgstr "Output troncato"
 
 msgid "Overage"
 msgstr "Eccedenza"
+
+msgid "Overfitting"
+msgstr "Overfitting"
 
 msgid "Overflow Fade"
 msgstr "Overflow Fade"
@@ -23912,6 +23927,9 @@ msgstr "Il modello si è rifiutato di continuare"
 msgid "The model gave an empty answer."
 msgstr "Il modello ha dato una risposta vuota."
 
+msgid "The model memorizes its training rows and gets worse on new ones. You can try an earlier checkpoint, fewer steps, or more varied data."
+msgstr "Il modello memorizza le righe di addestramento e peggiora su quelle nuove. Prova un checkpoint precedente, meno passi o dati più vari."
+
 msgid "The most it can cost includes {setup} minutes of setup, to start the machine and to copy the results back."
 msgstr "Il costo massimo include {setup} minuti di preparazione, per avviare il computer e copiare indietro i risultati."
 
@@ -23941,6 +23959,9 @@ msgstr "La connessione di rete è cambiata"
 
 msgid "The new account becomes the default. Your previous sign-in stays available."
 msgstr "Il nuovo account diventa quello predefinito. L’accesso precedente resta disponibile."
+
+msgid "The number that decides what is random in a run, such as the order of the rows. If other seeds give a similar result, it is less likely to be luck."
+msgstr "Il numero che decide cosa è casuale in un’esecuzione, come l’ordine delle righe. Se altri seed danno un risultato simile, è meno probabile che sia fortuna."
 
 msgid "The open-source workspace for Claude Code, Codex, and any agent. Locally or in the cloud."
 msgstr "Il workspace open source per Claude Code, Codex e qualsiasi agente. In locale o nel cloud."
@@ -26544,6 +26565,9 @@ msgstr "Cosa vuoi fare?"
 
 msgid "What do you want to train?"
 msgstr "Cosa vuoi addestrare?"
+
+msgid "What does “{name}” mean?"
+msgstr "Che cosa significa “{name}”?"
 
 msgid "What early users say"
 msgstr "Cosa dicono i primi utenti"

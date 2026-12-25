@@ -11678,6 +11678,9 @@ msgstr "Jak to działa"
 msgid "How many hidden terminals stay fully loaded ({MIN_TERMINAL_PARKED_RUNTIME_CAP}–{MAX_TERMINAL_PARKED_RUNTIME_CAP}); older ones keep running but reload their last 1,000 lines when reopened"
 msgstr "Ile ukrytych terminali pozostaje w pełni wczytanych ({MIN_TERMINAL_PARKED_RUNTIME_CAP}–{MAX_TERMINAL_PARKED_RUNTIME_CAP}); starsze działają dalej, ale po ponownym otwarciu wczytują ostatnie 1000 wierszy"
 
+msgid "How many times the model is adjusted. Each step uses a few rows. More steps take longer, and with too many the model can start to memorize the rows."
+msgstr "Ile razy model jest poprawiany. Każdy krok używa kilku wierszy. Więcej kroków trwa dłużej, a przy zbyt wielu model może zacząć zapamiętywać wiersze."
+
 msgid "How many triggers can one automation have?"
 msgstr "Ile wyzwalaczy może mieć jedna automatyzacja?"
 
@@ -11686,6 +11689,12 @@ msgstr "Ile pracy agentów wykonują inżynierowie, w rankingu Paradev: tokeny, 
 
 msgid "How much does it cost?"
 msgstr "Ile to kosztuje?"
+
+msgid "How much the adapter can learn. A larger one can learn more, but it uses more memory and memorizes a small dataset more easily."
+msgstr "Ile adapter może się nauczyć. Większy nauczy się więcej, ale zużywa więcej pamięci i łatwiej zapamiętuje mały zbiór danych."
+
+msgid "How much the model changes at each step. If it is too high, the loss jumps or grows. If it is too low, the model learns very slowly."
+msgstr "Jak bardzo model zmienia się w każdym kroku. Jeśli wartość jest za wysoka, strata skacze lub rośnie. Jeśli jest za niska, model uczy się bardzo wolno."
 
 msgid "How should the agent's actions be approved?"
 msgstr "Jak zatwierdzać działania agenta?"
@@ -11719,6 +11728,9 @@ msgstr "Jak chronimy kod"
 
 msgid "How we work"
 msgstr "Jak pracujemy"
+
+msgid "How wrong the model is on rows that it did not train on. Lower is better. It tells you more about new data than the training loss does."
+msgstr "Jak bardzo model myli się na wierszach, na których się nie uczył. Im niżej, tym lepiej. Mówi więcej o nowych danych niż strata treningowa."
 
 msgid "How you run agents"
 msgstr "Jak uruchamiasz agentów"
@@ -16986,6 +16998,9 @@ msgstr "Wyjście skrócone"
 
 msgid "Overage"
 msgstr "Nadwyżka"
+
+msgid "Overfitting"
+msgstr "Przeuczenie"
 
 msgid "Overflow Fade"
 msgstr "Overflow Fade"
@@ -23912,6 +23927,9 @@ msgstr "Model odmówił kontynuowania"
 msgid "The model gave an empty answer."
 msgstr "Model dał pustą odpowiedź."
 
+msgid "The model memorizes its training rows and gets worse on new ones. You can try an earlier checkpoint, fewer steps, or more varied data."
+msgstr "Model zapamiętuje wiersze treningowe i gorzej radzi sobie z nowymi. Wypróbuj wcześniejszy punkt kontrolny, mniej kroków lub bardziej zróżnicowane dane."
+
 msgid "The most it can cost includes {setup} minutes of setup, to start the machine and to copy the results back."
 msgstr "Maksymalny koszt obejmuje {setup} minut przygotowania na start komputera i skopiowanie wyników."
 
@@ -23941,6 +23959,9 @@ msgstr "Połączenie sieciowe się zmieniło"
 
 msgid "The new account becomes the default. Your previous sign-in stays available."
 msgstr "Nowe konto stanie się domyślne. Poprzednie logowanie pozostanie dostępne."
+
+msgid "The number that decides what is random in a run, such as the order of the rows. If other seeds give a similar result, it is less likely to be luck."
+msgstr "Liczba, która decyduje o tym, co w przebiegu jest losowe, na przykład o kolejności wierszy. Jeśli inne ziarna dają podobny wynik, przypadek jest mniej prawdopodobny."
 
 msgid "The open-source workspace for Claude Code, Codex, and any agent. Locally or in the cloud."
 msgstr "Otwartoźródłowy obszar roboczy dla Claude Code, Codex i dowolnego agenta. Lokalnie lub w chmurze."
@@ -26544,6 +26565,9 @@ msgstr "Co chcesz zrobić?"
 
 msgid "What do you want to train?"
 msgstr "Co chcesz wytrenować?"
+
+msgid "What does “{name}” mean?"
+msgstr "Co oznacza „{name}”?"
 
 msgid "What early users say"
 msgstr "Co mówią pierwsi użytkownicy"

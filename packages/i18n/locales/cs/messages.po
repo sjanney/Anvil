@@ -11678,6 +11678,9 @@ msgstr "Jak to funguje"
 msgid "How many hidden terminals stay fully loaded ({MIN_TERMINAL_PARKED_RUNTIME_CAP}–{MAX_TERMINAL_PARKED_RUNTIME_CAP}); older ones keep running but reload their last 1,000 lines when reopened"
 msgstr "Kolik skrytých terminálů zůstane plně načtených ({MIN_TERMINAL_PARKED_RUNTIME_CAP}–{MAX_TERMINAL_PARKED_RUNTIME_CAP}); starší běží dál, ale při otevření znovu načtou posledních 1 000 řádků"
 
+msgid "How many times the model is adjusted. Each step uses a few rows. More steps take longer, and with too many the model can start to memorize the rows."
+msgstr "Kolikrát se model upraví. Každý krok použije několik řádků. Více kroků trvá déle a při příliš mnoha krocích si model může začít řádky pamatovat."
+
 msgid "How many triggers can one automation have?"
 msgstr "Kolik spouštěčů může mít jedna automatizace?"
 
@@ -11686,6 +11689,12 @@ msgstr "Kolik agentní práce inženýři spouštějí, v žebříčku Paradev: 
 
 msgid "How much does it cost?"
 msgstr "Kolik to stojí?"
+
+msgid "How much the adapter can learn. A larger one can learn more, but it uses more memory and memorizes a small dataset more easily."
+msgstr "Kolik se adaptér dokáže naučit. Větší se naučí více, ale zabere více paměti a malou datovou sadu si snáze zapamatuje."
+
+msgid "How much the model changes at each step. If it is too high, the loss jumps or grows. If it is too low, the model learns very slowly."
+msgstr "Jak moc se model v každém kroku změní. Je-li hodnota příliš vysoká, ztráta skáče nebo roste. Je-li příliš nízká, model se učí velmi pomalu."
 
 msgid "How should the agent's actions be approved?"
 msgstr "Jak schvalovat akce agenta?"
@@ -11719,6 +11728,9 @@ msgstr "Jak chráníme kód"
 
 msgid "How we work"
 msgstr "Jak pracujeme"
+
+msgid "How wrong the model is on rows that it did not train on. Lower is better. It tells you more about new data than the training loss does."
+msgstr "Jak moc se model mýlí na řádcích, na kterých se netrénoval. Nižší je lepší. O nových datech vypovídá více než trénovací ztráta."
 
 msgid "How you run agents"
 msgstr "Jak spouštíte agenty"
@@ -16986,6 +16998,9 @@ msgstr "Výstup zkrácen"
 
 msgid "Overage"
 msgstr "Překročení"
+
+msgid "Overfitting"
+msgstr "Přeučení"
 
 msgid "Overflow Fade"
 msgstr "Overflow Fade"
@@ -23912,6 +23927,9 @@ msgstr "Model odmítl pokračovat"
 msgid "The model gave an empty answer."
 msgstr "Model vrátil prázdnou odpověď."
 
+msgid "The model memorizes its training rows and gets worse on new ones. You can try an earlier checkpoint, fewer steps, or more varied data."
+msgstr "Model si pamatuje trénovací řádky a na nových se zhoršuje. Zkuste dřívější kontrolní bod, méně kroků nebo rozmanitější data."
+
 msgid "The most it can cost includes {setup} minutes of setup, to start the machine and to copy the results back."
 msgstr "Nejvyšší cena zahrnuje {setup} minut přípravy na spuštění počítače a zkopírování výsledků zpět."
 
@@ -23941,6 +23959,9 @@ msgstr "Síťové připojení se změnilo"
 
 msgid "The new account becomes the default. Your previous sign-in stays available."
 msgstr "Nový účet bude výchozí. Předchozí přihlášení zůstane dostupné."
+
+msgid "The number that decides what is random in a run, such as the order of the rows. If other seeds give a similar result, it is less likely to be luck."
+msgstr "Číslo, které určuje, co je v běhu náhodné, například pořadí řádků. Pokud jiné seedy dají podobný výsledek, je méně pravděpodobné, že šlo o náhodu."
 
 msgid "The open-source workspace for Claude Code, Codex, and any agent. Locally or in the cloud."
 msgstr "Open-source pracovní prostor pro Claude Code, Codex a jakéhokoli agenta. Lokálně nebo v cloudu."
@@ -26544,6 +26565,9 @@ msgstr "Co chcete udělat?"
 
 msgid "What do you want to train?"
 msgstr "Co chcete trénovat?"
+
+msgid "What does “{name}” mean?"
+msgstr "Co znamená „{name}“?"
 
 msgid "What early users say"
 msgstr "Co říkají první uživatelé"

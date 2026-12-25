@@ -11678,6 +11678,9 @@ msgstr "Cómo funciona"
 msgid "How many hidden terminals stay fully loaded ({MIN_TERMINAL_PARKED_RUNTIME_CAP}–{MAX_TERMINAL_PARKED_RUNTIME_CAP}); older ones keep running but reload their last 1,000 lines when reopened"
 msgstr "Cuántas terminales ocultas siguen totalmente cargadas ({MIN_TERMINAL_PARKED_RUNTIME_CAP}–{MAX_TERMINAL_PARKED_RUNTIME_CAP}); las más antiguas siguen en marcha, pero recargan sus últimas 1.000 líneas al reabrirlas"
 
+msgid "How many times the model is adjusted. Each step uses a few rows. More steps take longer, and with too many the model can start to memorize the rows."
+msgstr "Cuántas veces se ajusta el modelo. Cada paso usa unas pocas filas. Más pasos tardan más y, si son demasiados, el modelo puede empezar a memorizar las filas."
+
 msgid "How many triggers can one automation have?"
 msgstr "¿Cuántos desencadenantes puede tener una automatización?"
 
@@ -11686,6 +11689,12 @@ msgstr "Cuánto trabajo de agentes ejecutan los ingenieros, en la clasificación
 
 msgid "How much does it cost?"
 msgstr "¿Cuánto cuesta?"
+
+msgid "How much the adapter can learn. A larger one can learn more, but it uses more memory and memorizes a small dataset more easily."
+msgstr "Cuánto puede aprender el adaptador. Uno más grande puede aprender más, pero usa más memoria y memoriza con más facilidad un conjunto de datos pequeño."
+
+msgid "How much the model changes at each step. If it is too high, the loss jumps or grows. If it is too low, the model learns very slowly."
+msgstr "Cuánto cambia el modelo en cada paso. Si es demasiado alta, la pérdida salta o crece. Si es demasiado baja, el modelo aprende muy despacio."
 
 msgid "How should the agent's actions be approved?"
 msgstr "¿Cómo deben aprobarse las acciones del agente?"
@@ -11719,6 +11728,9 @@ msgstr "Cómo protegemos el código"
 
 msgid "How we work"
 msgstr "Cómo trabajamos"
+
+msgid "How wrong the model is on rows that it did not train on. Lower is better. It tells you more about new data than the training loss does."
+msgstr "Cuánto se equivoca el modelo en filas con las que no se entrenó. Cuanto más baja, mejor. Dice más sobre datos nuevos que la pérdida de entrenamiento."
 
 msgid "How you run agents"
 msgstr "Cómo ejecutas los agentes"
@@ -16986,6 +16998,9 @@ msgstr "Salida truncada"
 
 msgid "Overage"
 msgstr "Excedente"
+
+msgid "Overfitting"
+msgstr "Sobreajuste"
 
 msgid "Overflow Fade"
 msgstr "Desvanecido por desbordamiento"
@@ -23912,6 +23927,9 @@ msgstr "El modelo se negó a continuar"
 msgid "The model gave an empty answer."
 msgstr "El modelo dio una respuesta vacía."
 
+msgid "The model memorizes its training rows and gets worse on new ones. You can try an earlier checkpoint, fewer steps, or more varied data."
+msgstr "El modelo memoriza las filas de entrenamiento y empeora con las nuevas. Prueba un punto de control anterior, menos pasos o datos más variados."
+
 msgid "The most it can cost includes {setup} minutes of setup, to start the machine and to copy the results back."
 msgstr "El coste máximo incluye {setup} minutos de preparación, para arrancar el equipo y copiar los resultados de vuelta."
 
@@ -23941,6 +23959,9 @@ msgstr "Cambió la conexión de red"
 
 msgid "The new account becomes the default. Your previous sign-in stays available."
 msgstr "La nueva cuenta será la predeterminada. Tu inicio de sesión anterior seguirá disponible."
+
+msgid "The number that decides what is random in a run, such as the order of the rows. If other seeds give a similar result, it is less likely to be luck."
+msgstr "El número que decide qué es aleatorio en una ejecución, como el orden de las filas. Si otras semillas dan un resultado parecido, es menos probable que sea suerte."
 
 msgid "The open-source workspace for Claude Code, Codex, and any agent. Locally or in the cloud."
 msgstr "El espacio de trabajo de código abierto para Claude Code, Codex y cualquier agente. En local o en la nube."
@@ -26544,6 +26565,9 @@ msgstr "¿Qué quieres hacer?"
 
 msgid "What do you want to train?"
 msgstr "¿Qué quieres entrenar?"
+
+msgid "What does “{name}” mean?"
+msgstr "¿Qué significa «{name}»?"
 
 msgid "What early users say"
 msgstr "Lo que dicen los primeros usuarios"

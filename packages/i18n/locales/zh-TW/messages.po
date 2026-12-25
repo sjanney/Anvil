@@ -11678,6 +11678,9 @@ msgstr "工作方式"
 msgid "How many hidden terminals stay fully loaded ({MIN_TERMINAL_PARKED_RUNTIME_CAP}–{MAX_TERMINAL_PARKED_RUNTIME_CAP}); older ones keep running but reload their last 1,000 lines when reopened"
 msgstr "有多少個隱藏終端保持完整載入（{MIN_TERMINAL_PARKED_RUNTIME_CAP}–{MAX_TERMINAL_PARKED_RUNTIME_CAP}）；更早的終端繼續執行，但重新開啟時只加載最後1,000行"
 
+msgid "How many times the model is adjusted. Each step uses a few rows. More steps take longer, and with too many the model can start to memorize the rows."
+msgstr "模型被調整的次數。每一步使用幾列資料。步數越多耗時越長，步數過多時模型可能開始死記這些列。"
+
 msgid "How many triggers can one automation have?"
 msgstr "一個自動化可以有多少個觸發器？"
 
@@ -11686,6 +11689,12 @@ msgstr "Paradev 排行榜上工程師執行的代理工作量：tokens、成本�
 
 msgid "How much does it cost?"
 msgstr "價格是多少？"
+
+msgid "How much the adapter can learn. A larger one can learn more, but it uses more memory and memorizes a small dataset more easily."
+msgstr "適配器能學到多少。較大的適配器能學得更多，但占用更多記憶體，也更容易死記小型資料集。"
+
+msgid "How much the model changes at each step. If it is too high, the loss jumps or grows. If it is too low, the model learns very slowly."
+msgstr "模型在每一步變化的幅度。過高時，損失會跳動或上升。過低時，模型學得非常慢。"
 
 msgid "How should the agent's actions be approved?"
 msgstr "代理的操作應如何批准？"
@@ -11719,6 +11728,9 @@ msgstr "我們如何保護程式碼"
 
 msgid "How we work"
 msgstr "我們的工作方式"
+
+msgid "How wrong the model is on rows that it did not train on. Lower is better. It tells you more about new data than the training loss does."
+msgstr "模型在未參與訓練的列上錯得有多嚴重。越低越好。對於新資料，它比訓練損失更能說明問題。"
 
 msgid "How you run agents"
 msgstr "執行代理程式的方式"
@@ -16986,6 +16998,9 @@ msgstr "輸出已截斷"
 
 msgid "Overage"
 msgstr "超額"
+
+msgid "Overfitting"
+msgstr "過度擬合"
 
 msgid "Overflow Fade"
 msgstr "溢位漸隱"
@@ -23912,6 +23927,9 @@ msgstr "模型拒絕繼續"
 msgid "The model gave an empty answer."
 msgstr "模型給出了空白回答。"
 
+msgid "The model memorizes its training rows and gets worse on new ones. You can try an earlier checkpoint, fewer steps, or more varied data."
+msgstr "模型死記訓練用的列，在新列上表現變差。可以嘗試更早的檢查點、更少的步數或更多樣的資料。"
+
 msgid "The most it can cost includes {setup} minutes of setup, to start the machine and to copy the results back."
 msgstr "最高費用包含 {setup} 分鐘的準備時間，用於啟動機器並將結果複製回來。"
 
@@ -23941,6 +23959,9 @@ msgstr "網路連線已變更"
 
 msgid "The new account becomes the default. Your previous sign-in stays available."
 msgstr "新帳號將成為預設帳號。先前的登入仍可使用。"
+
+msgid "The number that decides what is random in a run, such as the order of the rows. If other seeds give a similar result, it is less likely to be luck."
+msgstr "決定一次執行中哪些內容是隨機的數字，例如列的順序。如果其他種子得到相近的結果，就不太可能是運氣。"
 
 msgid "The open-source workspace for Claude Code, Codex, and any agent. Locally or in the cloud."
 msgstr "開源工作區，容納Claude Code、Codex和任何代理程式。本機或雲端皆可執行。"
@@ -26544,6 +26565,9 @@ msgstr "你想做什麼？"
 
 msgid "What do you want to train?"
 msgstr "你想訓練什麼？"
+
+msgid "What does “{name}” mean?"
+msgstr "「{name}」是什麼意思？"
 
 msgid "What early users say"
 msgstr "早期使用者怎麼說"

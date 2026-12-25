@@ -11678,6 +11678,9 @@ msgstr "Nasıl çalışır"
 msgid "How many hidden terminals stay fully loaded ({MIN_TERMINAL_PARKED_RUNTIME_CAP}–{MAX_TERMINAL_PARKED_RUNTIME_CAP}); older ones keep running but reload their last 1,000 lines when reopened"
 msgstr "Kaç gizli terminalin tam yüklü kalacağı ({MIN_TERMINAL_PARKED_RUNTIME_CAP}–{MAX_TERMINAL_PARKED_RUNTIME_CAP}); daha eskileri çalışmaya devam eder ancak yeniden açıldığında son 1.000 satırı yükler"
 
+msgid "How many times the model is adjusted. Each step uses a few rows. More steps take longer, and with too many the model can start to memorize the rows."
+msgstr "Modelin kaç kez ayarlandığı. Her adım birkaç satır kullanır. Daha çok adım daha uzun sürer ve adım sayısı fazla olursa model satırları ezberlemeye başlayabilir."
+
 msgid "How many triggers can one automation have?"
 msgstr "Bir otomasyonda kaç tetikleyici olabilir?"
 
@@ -11686,6 +11689,12 @@ msgstr "Paradev liderlik tablosunda mühendislerin ne kadar ajan işi çalışt�
 
 msgid "How much does it cost?"
 msgstr "Ne kadar tutar?"
+
+msgid "How much the adapter can learn. A larger one can learn more, but it uses more memory and memorizes a small dataset more easily."
+msgstr "Adaptörün ne kadar öğrenebileceği. Daha büyüğü daha çok öğrenebilir, ancak daha fazla bellek kullanır ve küçük bir veri kümesini daha kolay ezberler."
+
+msgid "How much the model changes at each step. If it is too high, the loss jumps or grows. If it is too low, the model learns very slowly."
+msgstr "Modelin her adımda ne kadar değiştiği. Çok yüksekse kayıp sıçrar veya artar. Çok düşükse model çok yavaş öğrenir."
 
 msgid "How should the agent's actions be approved?"
 msgstr "Ajanın işlemleri nasıl onaylansın?"
@@ -11719,6 +11728,9 @@ msgstr "Kodu nasıl koruyoruz"
 
 msgid "How we work"
 msgstr "Nasıl çalışıyoruz"
+
+msgid "How wrong the model is on rows that it did not train on. Lower is better. It tells you more about new data than the training loss does."
+msgstr "Modelin, eğitilmediği satırlarda ne kadar yanıldığı. Düşük olması daha iyidir. Yeni veriler hakkında eğitim kaybından daha çok şey söyler."
 
 msgid "How you run agents"
 msgstr "Ajanları nasıl çalıştırdığınız"
@@ -16986,6 +16998,9 @@ msgstr "Çıktı kısaltıldı"
 
 msgid "Overage"
 msgstr "Aşım"
+
+msgid "Overfitting"
+msgstr "Aşırı öğrenme"
 
 msgid "Overflow Fade"
 msgstr "Taşma solması"
@@ -23912,6 +23927,9 @@ msgstr "Model devam etmeyi reddetti"
 msgid "The model gave an empty answer."
 msgstr "Model boş bir yanıt verdi."
 
+msgid "The model memorizes its training rows and gets worse on new ones. You can try an earlier checkpoint, fewer steps, or more varied data."
+msgstr "Model eğitim satırlarını ezberler ve yeni satırlarda kötüleşir. Daha önceki bir kontrol noktasını, daha az adımı veya daha çeşitli verileri deneyin."
+
 msgid "The most it can cost includes {setup} minutes of setup, to start the machine and to copy the results back."
 msgstr "En yüksek maliyete, makineyi başlatmak ve sonuçları geri kopyalamak için {setup} dakikalık hazırlık dahildir."
 
@@ -23941,6 +23959,9 @@ msgstr "Ağ bağlantısı değişti"
 
 msgid "The new account becomes the default. Your previous sign-in stays available."
 msgstr "Yeni hesap varsayılan olur. Önceki oturumunuz kullanılabilir durumda kalır."
+
+msgid "The number that decides what is random in a run, such as the order of the rows. If other seeds give a similar result, it is less likely to be luck."
+msgstr "Satırların sırası gibi, bir çalıştırmada neyin rastgele olacağını belirleyen sayı. Başka tohumlar benzer sonuç verirse bunun şans olma olasılığı azalır."
 
 msgid "The open-source workspace for Claude Code, Codex, and any agent. Locally or in the cloud."
 msgstr "Claude Code, Codex ve her ajan için açık kaynak çalışma alanı. Yerelde veya bulutta."
@@ -26544,6 +26565,9 @@ msgstr "Ne yapmak istiyorsunuz?"
 
 msgid "What do you want to train?"
 msgstr "Ne eğitmek istiyorsunuz?"
+
+msgid "What does “{name}” mean?"
+msgstr "“{name}” ne demek?"
 
 msgid "What early users say"
 msgstr "İlk kullanıcılar ne diyor"

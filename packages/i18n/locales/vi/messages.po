@@ -11678,6 +11678,9 @@ msgstr "Cách hoạt động"
 msgid "How many hidden terminals stay fully loaded ({MIN_TERMINAL_PARKED_RUNTIME_CAP}–{MAX_TERMINAL_PARKED_RUNTIME_CAP}); older ones keep running but reload their last 1,000 lines when reopened"
 msgstr "Số terminal ẩn được giữ tải đầy đủ ({MIN_TERMINAL_PARKED_RUNTIME_CAP}–{MAX_TERMINAL_PARKED_RUNTIME_CAP}); các terminal cũ hơn vẫn chạy nhưng chỉ tải lại 1.000 dòng cuối khi mở lại"
 
+msgid "How many times the model is adjusted. Each step uses a few rows. More steps take longer, and with too many the model can start to memorize the rows."
+msgstr "Số lần mô hình được điều chỉnh. Mỗi bước dùng vài hàng. Nhiều bước hơn thì mất nhiều thời gian hơn, và nếu quá nhiều, mô hình có thể bắt đầu học thuộc các hàng."
+
 msgid "How many triggers can one automation have?"
 msgstr "Một automation có thể có bao nhiêu trigger?"
 
@@ -11686,6 +11689,12 @@ msgstr "Khối lượng công việc agent mà các kỹ sư đang chạy, trên
 
 msgid "How much does it cost?"
 msgstr "Giá bao nhiêu?"
+
+msgid "How much the adapter can learn. A larger one can learn more, but it uses more memory and memorizes a small dataset more easily."
+msgstr "Lượng mà adapter có thể học. Adapter lớn hơn học được nhiều hơn, nhưng dùng nhiều bộ nhớ hơn và dễ học thuộc một tập dữ liệu nhỏ."
+
+msgid "How much the model changes at each step. If it is too high, the loss jumps or grows. If it is too low, the model learns very slowly."
+msgstr "Mức độ mô hình thay đổi ở mỗi bước. Nếu quá cao, loss sẽ nhảy hoặc tăng. Nếu quá thấp, mô hình học rất chậm."
 
 msgid "How should the agent's actions be approved?"
 msgstr "Thao tác của tác tử nên được phê duyệt thế nào?"
@@ -11719,6 +11728,9 @@ msgstr "Cách chúng tôi bảo vệ mã nguồn"
 
 msgid "How we work"
 msgstr "Cách chúng tôi làm việc"
+
+msgid "How wrong the model is on rows that it did not train on. Lower is better. It tells you more about new data than the training loss does."
+msgstr "Mức độ sai của mô hình trên các hàng không dùng để huấn luyện. Càng thấp càng tốt. Chỉ số này cho biết nhiều hơn về dữ liệu mới so với loss huấn luyện."
 
 msgid "How you run agents"
 msgstr "Cách bạn chạy agent"
@@ -16986,6 +16998,9 @@ msgstr "Kết quả đã bị cắt bớt"
 
 msgid "Overage"
 msgstr "Dùng thêm"
+
+msgid "Overfitting"
+msgstr "Quá khớp"
 
 msgid "Overflow Fade"
 msgstr "Overflow Fade"
@@ -23912,6 +23927,9 @@ msgstr "Mô hình đã từ chối tiếp tục"
 msgid "The model gave an empty answer."
 msgstr "Mô hình đưa ra câu trả lời trống."
 
+msgid "The model memorizes its training rows and gets worse on new ones. You can try an earlier checkpoint, fewer steps, or more varied data."
+msgstr "Mô hình học thuộc các hàng huấn luyện và kém đi trên các hàng mới. Hãy thử một điểm kiểm tra sớm hơn, ít bước hơn hoặc dữ liệu đa dạng hơn."
+
 msgid "The most it can cost includes {setup} minutes of setup, to start the machine and to copy the results back."
 msgstr "Chi phí tối đa gồm {setup} phút chuẩn bị, để khởi động máy và chép kết quả về."
 
@@ -23941,6 +23959,9 @@ msgstr "Kết nối mạng đã thay đổi"
 
 msgid "The new account becomes the default. Your previous sign-in stays available."
 msgstr "Tài khoản mới sẽ trở thành mặc định. Bạn vẫn có thể dùng thông tin đăng nhập trước đó."
+
+msgid "The number that decides what is random in a run, such as the order of the rows. If other seeds give a similar result, it is less likely to be luck."
+msgstr "Con số quyết định những gì ngẫu nhiên trong một lượt chạy, chẳng hạn thứ tự các hàng. Nếu các seed khác cho kết quả tương tự, khả năng do may mắn sẽ thấp hơn."
 
 msgid "The open-source workspace for Claude Code, Codex, and any agent. Locally or in the cloud."
 msgstr "Workspace mã nguồn mở cho Claude Code, Codex và mọi agent. Trên máy của bạn hoặc trên đám mây."
@@ -26544,6 +26565,9 @@ msgstr "Bạn muốn làm gì?"
 
 msgid "What do you want to train?"
 msgstr "Bạn muốn huấn luyện gì?"
+
+msgid "What does “{name}” mean?"
+msgstr "“{name}” nghĩa là gì?"
 
 msgid "What early users say"
 msgstr "Người dùng đầu tiên nói gì"
