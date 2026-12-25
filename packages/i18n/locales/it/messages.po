@@ -567,6 +567,12 @@ msgstr "{0} è già usato per le attività in questa organizzazione."
 msgid "{0} is building self-improving software. It starts with giving engineers the best tools that adapt to their needs over time. We're 3 ex-YC CTOs building a tool that we love."
 msgstr "{0} sta costruendo software che si migliora da solo. Si comincia dando agli ingegneri i migliori strumenti, che si adattano nel tempo alle loro esigenze. Siamo 3 ex CTO YC che costruiscono uno strumento che amano usare."
 
+#. placeholder {0}: formatBytes(freeDiskBytes)
+#. placeholder {1}: formatBytes(FINE_TUNE_DISK_BYTES)
+#. placeholder {2}: formatBytes(minFreeDiskBytes)
+msgid "{0} is free now. A fine-tune starts with {1}, and a run of your own script with {2}."
+msgstr "Ora sono liberi {0}. Un fine-tuning parte con {1}, un'esecuzione del tuo script con {2}."
+
 #. placeholder {0}: params?.repoFullName
 msgid "{0} is not a repository the GitHub App is installed on"
 msgstr "{0} non è un repository in cui è installata la GitHub App"
@@ -22144,6 +22150,9 @@ msgstr "Alcuni modelli sono stati valutati con una tariffa di ripiego"
 #. placeholder {0}: error.message
 msgid "Some repositories could not be loaded: {0}"
 msgstr "Non è stato possibile caricare alcuni repository: {0}"
+
+msgid "Some runs wait for disk space"
+msgstr "Alcune esecuzioni attendono spazio su disco"
 
 msgid "Some themes were skipped"
 msgstr "Alcuni temi sono stati saltati"

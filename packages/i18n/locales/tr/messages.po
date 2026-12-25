@@ -567,6 +567,12 @@ msgstr "{0} bu kuruluştaki görevler için zaten kullanılıyor."
 msgid "{0} is building self-improving software. It starts with giving engineers the best tools that adapt to their needs over time. We're 3 ex-YC CTOs building a tool that we love."
 msgstr "{0}, kendini geliştiren yazılım üretiyor. Bu, mühendislere zamanla ihtiyaçlarına uyum sağlayan en iyi araçları vermekle başlıyor. Sevdiğimiz bir araç geliştiren 3 eski YC CTO'suyuz."
 
+#. placeholder {0}: formatBytes(freeDiskBytes)
+#. placeholder {1}: formatBytes(FINE_TUNE_DISK_BYTES)
+#. placeholder {2}: formatBytes(minFreeDiskBytes)
+msgid "{0} is free now. A fine-tune starts with {1}, and a run of your own script with {2}."
+msgstr "Şu anda {0} boş. İnce ayar {1} ile, kendi betiğinizin çalıştırması {2} ile başlar."
+
 #. placeholder {0}: params?.repoFullName
 msgid "{0} is not a repository the GitHub App is installed on"
 msgstr "{0}, GitHub App’in yüklü olduğu bir depo değil"
@@ -22144,6 +22150,9 @@ msgstr "Bazı modeller yedek bir tarifeyle fiyatlandırıldı"
 #. placeholder {0}: error.message
 msgid "Some repositories could not be loaded: {0}"
 msgstr "Bazı depolar yüklenemedi: {0}"
+
+msgid "Some runs wait for disk space"
+msgstr "Bazı çalıştırmalar disk alanı bekliyor"
 
 msgid "Some themes were skipped"
 msgstr "Bazı temalar atlandı"

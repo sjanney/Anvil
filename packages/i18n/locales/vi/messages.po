@@ -567,6 +567,12 @@ msgstr "{0} đã được dùng cho nhiệm vụ trong tổ chức này."
 msgid "{0} is building self-improving software. It starts with giving engineers the best tools that adapt to their needs over time. We're 3 ex-YC CTOs building a tool that we love."
 msgstr "{0} đang xây dựng phần mềm tự cải thiện. Nó bắt đầu bằng việc trao cho kỹ sư những công cụ tốt nhất, biết thích nghi với nhu cầu của họ theo thời gian. Chúng tôi là 3 cựu CTO của YC đang xây một công cụ mà chính mình yêu thích."
 
+#. placeholder {0}: formatBytes(freeDiskBytes)
+#. placeholder {1}: formatBytes(FINE_TUNE_DISK_BYTES)
+#. placeholder {2}: formatBytes(minFreeDiskBytes)
+msgid "{0} is free now. A fine-tune starts with {1}, and a run of your own script with {2}."
+msgstr "Hiện còn trống {0}. Một lượt tinh chỉnh bắt đầu khi có {1}, còn lượt chạy script của bạn cần {2}."
+
 #. placeholder {0}: params?.repoFullName
 msgid "{0} is not a repository the GitHub App is installed on"
 msgstr "{0} không phải là kho lưu trữ đã cài đặt GitHub App"
@@ -22144,6 +22150,9 @@ msgstr "Một số mô hình được tính giá theo mức dự phòng"
 #. placeholder {0}: error.message
 msgid "Some repositories could not be loaded: {0}"
 msgstr "Một số repository không tải được: {0}"
+
+msgid "Some runs wait for disk space"
+msgstr "Một số lượt chạy đang chờ dung lượng đĩa"
 
 msgid "Some themes were skipped"
 msgstr "Một số theme đã bị bỏ qua"

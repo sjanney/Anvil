@@ -567,6 +567,12 @@ msgstr "{0} sudah digunakan untuk tugas di organisasi ini."
 msgid "{0} is building self-improving software. It starts with giving engineers the best tools that adapt to their needs over time. We're 3 ex-YC CTOs building a tool that we love."
 msgstr "{0} sedang membangun perangkat lunak yang memperbaiki dirinya sendiri. Dimulai dengan memberi engineer alat terbaik yang menyesuaikan diri dengan kebutuhan mereka seiring waktu. Kami bertiga mantan CTO YC yang membangun alat yang kami cintai."
 
+#. placeholder {0}: formatBytes(freeDiskBytes)
+#. placeholder {1}: formatBytes(FINE_TUNE_DISK_BYTES)
+#. placeholder {2}: formatBytes(minFreeDiskBytes)
+msgid "{0} is free now. A fine-tune starts with {1}, and a run of your own script with {2}."
+msgstr "{0} kosong sekarang. Fine-tuning dimulai dengan {1}, dan run skrip Anda sendiri dengan {2}."
+
 #. placeholder {0}: params?.repoFullName
 msgid "{0} is not a repository the GitHub App is installed on"
 msgstr "{0} bukan repositori tempat GitHub App terpasang"
@@ -22144,6 +22150,9 @@ msgstr "Sebagian model dihitung dengan tarif cadangan"
 #. placeholder {0}: error.message
 msgid "Some repositories could not be loaded: {0}"
 msgstr "Sebagian repositori tidak bisa dimuat: {0}"
+
+msgid "Some runs wait for disk space"
+msgstr "Beberapa run menunggu ruang disk"
 
 msgid "Some themes were skipped"
 msgstr "Sebagian tema dilewati"

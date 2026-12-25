@@ -567,6 +567,12 @@ msgstr "{0} 已在此組織的任務中使用。"
 msgid "{0} is building self-improving software. It starts with giving engineers the best tools that adapt to their needs over time. We're 3 ex-YC CTOs building a tool that we love."
 msgstr "{0}正在構建能自我改進的軟體。第一步，是給工程師最好的工具，並讓它隨需求一起演進。我們是3位YC出身的前CTO，在做一個自己喜歡的工具。"
 
+#. placeholder {0}: formatBytes(freeDiskBytes)
+#. placeholder {1}: formatBytes(FINE_TUNE_DISK_BYTES)
+#. placeholder {2}: formatBytes(minFreeDiskBytes)
+msgid "{0} is free now. A fine-tune starts with {1}, and a run of your own script with {2}."
+msgstr "目前可用空間為 {0}。微調需要 {1}，執行你自己的指令碼需要 {2}。"
+
 #. placeholder {0}: params?.repoFullName
 msgid "{0} is not a repository the GitHub App is installed on"
 msgstr "{0} 不是已安裝 GitHub App 的存放庫"
@@ -22144,6 +22150,9 @@ msgstr "部分模型按備用費率計價"
 #. placeholder {0}: error.message
 msgid "Some repositories could not be loaded: {0}"
 msgstr "部分儲存庫無法載入：{0}"
+
+msgid "Some runs wait for disk space"
+msgstr "部分執行正在等待磁碟空間"
 
 msgid "Some themes were skipped"
 msgstr "部分主題已被跳過"
