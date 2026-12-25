@@ -83,6 +83,8 @@ jobs:
       # The install skips these two in CI, because no other job opens the app.
       - run: bun run --filter=@superset/desktop install:electron
       - run: bun run --filter=@superset/desktop install:deps
+      # A flow sends a prompt to Claude Code and waits for its sign-in page.
+      - run: npm install -g @anthropic-ai/claude-code@2.1.341 && claude --version
       - name: Open the app
         run: bun run verify:anvil start
       - name: Use it
