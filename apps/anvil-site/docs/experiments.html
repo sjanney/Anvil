@@ -73,8 +73,14 @@ minutes. Start one with <code>anvil run experiment start</code>, and launch runs
 only by seed, and decides from the metrics if the target was met. When a run
 ends, Anvil wakes the agent that launched it, between its turns.</p>
 <p><strong>Runs → Experiments</strong> shows the same in the app: the goal, the budget that is
-left, each setup with its seeds, and the verdict. A setup is better only if it
-and the baseline have two or more seeds and their results do not overlap.</p>
+left, each setup with its seeds, and the verdict. A setup is better only if the
+gap to the baseline is larger than the seeds can explain. Anvil uses Welch's
+t-test, and asks for a larger gap when you try more setups, because the best of
+many is partly luck. So setups that are really the same get a wrong &quot;better&quot; in
+at most 5% of experiments. Use three seeds for each setup: two can prove only a
+very large gain. An unproven result says why, and about how many seeds it needs.</p>
+<p>If two runs finish without the metric of the experiment, Anvil refuses more runs
+and lists the names that the runs did write.</p>
 <p>The baseline is the first setup that finished. To choose another one, use
 <code>anvil run experiment baseline &lt;id&gt; &lt;run id&gt;</code>. Runs are repeats only if the files
 in <code>data</code> did not change. Anvil does not group runs whose data it could not read.</p>

@@ -228,7 +228,7 @@ function toHtml(markdown: string, page: Page): string {
 			(_, href) => `<a class="link" href="${resolveLink(href, page)}"`,
 		)
 		.replace(
-			/<blockquote>\s*<p>\[!NOTE\]\s*([\s\S]*?)<\/blockquote>/g,
+			/<blockquote>\s*<p>\[!(?:NOTE|WARNING)\]\s*([\s\S]*?)<\/blockquote>/g,
 			'<aside class="note"><p>$1</aside>',
 		)
 		.replace(/<code>[^<]*<\/code>/g, (code) =>
