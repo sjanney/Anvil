@@ -9,6 +9,11 @@
 			"name": "superset",
 			"source": "./plugins/paradev",
 			"description": "Use Paradev (formerly Superset) to spawn agents, create workspaces, manage tasks, and schedule automations from Claude Code."
+		},
+		{
+			"name": "anvil-referee",
+			"source": "./packages/anvil-referee/plugin",
+			"description": "Check whether an agent's experiment results are real: rerun the kept results of a loop, compare repeated results, and keep test sets out of training data."
 		}
 	]
 }

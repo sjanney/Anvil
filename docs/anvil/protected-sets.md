@@ -74,8 +74,9 @@ tools. Add them to `.claude/settings.json` of the project:
 
 The `Read` rule stops Claude's file tools. The sandbox stops the commands that
 Claude runs, and the programs that they start, from reading the file. The
-sandbox stops `anvil protect score` too, so run the scorer from your own
-terminal. Claude Code's documentation says that its sandbox is not a security
+sandbox stops `anvil protect score` too. The `protected_score` tool of the
+[referee plugin](referee-plugin.md) still works, because a local MCP server runs
+outside the sandbox. Claude Code's documentation says that its sandbox is not a security
 boundary, and that commands that run outside it, such as hooks and local MCP
 servers, can still read the file. Treat these settings as a guard against
 mistakes and easy shortcuts, not as a lock.
