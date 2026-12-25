@@ -504,6 +504,23 @@ export function createTrainingServer(
 		},
 		async () => structured({ compute: await host().anvilRuns.compute.query() }),
 	);
+	server.registerTool(
+		"training_setup",
+		{
+			description:
+				"Read if this machine has the Python packages for run_fine_tune, or install them in a Python that belongs to Anvil. The user's own Python does not change. The install downloads several GB, so ask the user before you use action start. It goes on in the background: read the status again later.",
+			inputSchema: {
+				action: z.enum(["status", "start", "cancel"]).default("status"),
+			},
+			annotations: { ...writes, openWorldHint: true },
+		},
+		async ({ action }) => {
+			const { anvilRuns } = host();
+			if (action === "start") await anvilRuns.startTrainingSetup.mutate();
+			if (action === "cancel") await anvilRuns.cancelTrainingSetup.mutate();
+			return structured({ setup: await anvilRuns.trainingSetup.query() });
+		},
+	);
 	registerModelTools(server, host, {
 		project,
 		experiment: linkInput.experiment,

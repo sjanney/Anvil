@@ -3420,11 +3420,17 @@ msgstr "A Anthropic recusou este token."
 msgid "Anvil also stops a run when its loss explodes or is not a number."
 msgstr "O Anvil também interrompe uma execução quando a perda explode ou não é um número."
 
+msgid "Anvil can install them in its own Python, so yours does not change. They can take 6 GB of disk space."
+msgstr "O Anvil pode instalá-los em um Python próprio, então o seu não muda. Eles podem ocupar 6 GB de espaço em disco."
+
 msgid "Anvil connects with SSH, using your own keys and SSH settings."
 msgstr "O Anvil se conecta por SSH, usando suas próprias chaves e configurações de SSH."
 
 msgid "Anvil could not load other machines, so this run trains on this machine."
 msgstr "O Anvil não conseguiu carregar as outras máquinas, então esta execução treina nesta máquina."
+
+msgid "Anvil could not reach the Python package server. Check your connection."
+msgstr "O Anvil não conseguiu acessar o servidor de pacotes do Python. Verifique sua conexão."
 
 msgid "Anvil could not reach this machine"
 msgstr "O Anvil não alcançou esta máquina"
@@ -3455,6 +3461,9 @@ msgstr "O Anvil guarda a chave no chaveiro do sistema e não a mostra novamente.
 
 msgid "Anvil marks the run canceled. The training can still run on that machine."
 msgstr "O Anvil marca a execução como cancelada. O treinamento ainda pode rodar nessa máquina."
+
+msgid "Anvil needs Python 3.10 or newer. Install it from python.org."
+msgstr "O Anvil precisa do Python 3.10 ou mais recente. Instale-o em python.org."
 
 msgid "Anvil reads Hugging Face Trainer logs, and lines such as \"step 10 loss 0.5\". For any other script, write one line for each step:"
 msgstr "O Anvil lê os logs do Hugging Face Trainer e linhas como \"step 10 loss 0.5\". Para qualquer outro script, escreva uma linha por passo:"
@@ -10494,6 +10503,9 @@ msgstr "Ajuste um modelo aberto com seus dados ou execute seu próprio script de
 
 msgid "Fine-tune with LoRA"
 msgstr "Ajustar com LoRA"
+
+msgid "Fine-tuning needs more Python packages"
+msgstr "O ajuste fino precisa de mais pacotes do Python"
 
 msgid "Finish review"
 msgstr "Concluir revisão"
@@ -21336,6 +21348,9 @@ msgstr "Configurar projeto…"
 msgid "Set up this project for Paradev"
 msgstr "Configurar este projeto para o Paradev"
 
+msgid "Set up training"
+msgstr "Configurar o treinamento"
+
 msgid "Set up with agent"
 msgstr "Preparar com agente"
 
@@ -21368,6 +21383,9 @@ msgstr "Configurando a nova área de trabalho…"
 
 msgid "Setting up this environment in the background"
 msgstr "Configurando este ambiente em segundo plano"
+
+msgid "Setting up training"
+msgstr "Configurando o treinamento"
 
 msgctxt "Paradev tool"
 msgid "Setting workspace description"
@@ -23677,6 +23695,9 @@ msgstr "O diff continua atualizado. Só os comentários não carregaram."
 msgid "The disk is full. Free some space, then download it again."
 msgstr "O disco está cheio. Libere espaço e baixe de novo."
 
+msgid "The disk is full. Free some space, then try again."
+msgstr "O disco está cheio. Libere espaço e tente novamente."
+
 msgid "The dispatcher appears"
 msgstr "Surge o despachante"
 
@@ -24253,6 +24274,9 @@ msgstr "Este build não tem um snapshot para restaurar"
 msgid "This can take 30 minutes or more. You don't need to stay here: Paradev notifies you if the agent has a question and when it finishes."
 msgstr "Isso pode levar 30 minutos ou mais. Você não precisa ficar aqui: o Paradev avisa se o agente tiver uma pergunta e quando ele terminar."
 
+msgid "This can take several minutes. You can leave this page."
+msgstr "Isso pode levar vários minutos. Você pode sair desta página."
+
 msgid "This cannot be undone."
 msgstr "Não dá para desfazer."
 
@@ -24548,6 +24572,9 @@ msgstr "Este pull request não está mais disponível."
 
 msgid "This pull request link is invalid."
 msgstr "Este link de pull request é inválido."
+
+msgid "This Python has the packages for fine-tuning."
+msgstr "Este Python tem os pacotes para o ajuste fino."
 
 msgid "This recording is too long to transcribe"
 msgstr "Esta gravação é longa demais para ser transcrita"
@@ -25078,6 +25105,9 @@ msgstr "Treinando"
 
 msgid "Training {activeName}"
 msgstr "Treinando {activeName}"
+
+msgid "Training could not be set up"
+msgstr "Não foi possível configurar o treinamento"
 
 msgid "Training has cost {spent} of your {limit} limit for {month}"
 msgstr "O treinamento custou {spent} do seu limite de {limit} para {month}"

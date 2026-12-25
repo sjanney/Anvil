@@ -382,6 +382,18 @@ export const anvilRunsRouter = router({
 			}
 			return { interpreter: ctx.anvilRuns.pythonPath() };
 		}),
+	trainingSetup: localRun.query(({ ctx }) =>
+		ctx.anvilRuns.trainingSetup.status(ctx.anvilRuns.pythonPath() ?? "python3"),
+	),
+	startTrainingSetup: localRun.mutation(({ ctx }) => {
+		// It takes minutes. The caller reads the status.
+		void ctx.anvilRuns.trainingSetup.start();
+		return { started: true };
+	}),
+	cancelTrainingSetup: localRun.mutation(({ ctx }) => {
+		ctx.anvilRuns.trainingSetup.cancel();
+		return { canceled: true };
+	}),
 	compute: localRun.query(async ({ ctx }) => ({
 		interpreter: ctx.anvilRuns.pythonPath(),
 		...(await ctx.anvilRuns.compute()),

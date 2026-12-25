@@ -1,0 +1,1 @@
+export { TrainingSetup } from "./TrainingSetup";
