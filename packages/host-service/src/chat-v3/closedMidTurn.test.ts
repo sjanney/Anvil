@@ -201,4 +201,33 @@ describe("chats a quit cut off", () => {
 		expect(await chats.resume()).toBe(0);
 		expect(resumed).toEqual([]);
 	});
+
+	test("ANVIL: a chat continues once with the given message, and is not offered", async () => {
+		const { runtime, resumed, closed } = fakeRuntime({
+			"chat-1": { closedAt: 0, title: "Beat the baseline" },
+		});
+		const chats = closedChats(runtime);
+
+		const continuing = chats.continueNow("chat-1", "Read the experiment");
+		expect(chats.list()).toEqual([]);
+		expect(await continuing).toBe(true);
+		expect(await chats.continueNow("chat-1", "Read the experiment")).toBe(
+			false,
+		);
+
+		expect(resumed.map(({ prompts }) => prompts)).toEqual([
+			[[{ type: "text", text: "Read the experiment" }]],
+		]);
+		expect(closed).toEqual(["chat-1"]);
+	});
+
+	test("ANVIL: a chat that cannot continue is offered", async () => {
+		const { runtime } = fakeRuntime(
+			{ "chat-1": { closedAt: 0, title: "Beat the baseline" } },
+			{ resumeThrows: true },
+		);
+		const chats = closedChats(runtime);
+		await expect(chats.continueNow("chat-1", "Continue")).rejects.toThrow();
+		expect(chats.list()).toHaveLength(1);
+	});
 });

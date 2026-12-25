@@ -89,9 +89,19 @@ export const NoGpu: Story = {
 	},
 };
 
+export const DiskLow: Story = {
+	args: { freeDiskBytes: 4 * GIB },
+	play: async ({ canvas }) => {
+		await expect(
+			canvas.getByRole("heading", { name: "Some runs wait for disk space" }),
+		).toBeVisible();
+		await expect(canvas.getByText(/A fine-tune starts with/)).toBeVisible();
+	},
+};
+
 export const DiskFull: Story = {
 	args: {
-		freeDiskBytes: 4 * GIB,
+		freeDiskBytes: 1 * GIB,
 		queue: runQueue(onThisMac, waits("disk")),
 	},
 	play: async ({ canvas }) => {

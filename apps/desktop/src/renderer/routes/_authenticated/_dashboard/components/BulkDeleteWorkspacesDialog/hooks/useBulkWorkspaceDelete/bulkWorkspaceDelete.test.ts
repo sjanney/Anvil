@@ -123,6 +123,29 @@ describe("buildBulkWorkspaceInspectionSummary", () => {
 		expect(summary.worktreeCount).toBe(3);
 	});
 
+	it("names the training runs of every target", () => {
+		const ready = (activeRuns?: string[]) => ({
+			status: "ready" as const,
+			preview: {
+				canDelete: true as const,
+				reason: null,
+				hasChanges: false,
+				hasUnpushedCommits: false,
+				activeRuns,
+			},
+		});
+		const summary = buildBulkWorkspaceInspectionSummary(
+			workspaces.slice(0, 2),
+			new Map([
+				["clean", ready()],
+				["dirty", ready(["rank-8", "rank-16"])],
+			]),
+		);
+
+		expect(summary.activeRuns).toEqual(["rank-8", "rank-16"]);
+		expect(summary.canConfirm).toBeTrue();
+	});
+
 	it("enables confirmation when every target has a ready deletable preview", () => {
 		const summary = buildBulkWorkspaceInspectionSummary(
 			workspaces.slice(0, 2),

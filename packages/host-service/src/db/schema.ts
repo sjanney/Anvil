@@ -30,6 +30,7 @@ import {
 	text,
 	uniqueIndex,
 } from "drizzle-orm/sqlite-core";
+import type { Delivery } from "../runtime/anvil-runs/notify-agent";
 import type { TerminalAgentBinding } from "../terminal-agents/types";
 import type { ArchiveReason } from "../workspaces/archive-state";
 
@@ -570,7 +571,9 @@ export const anvilMachines = sqliteTable("anvil_machines", {
 // ANVIL: messages to agents that Anvil could not deliver yet. They survive a restart.
 export const anvilAgentMessages = sqliteTable("anvil_agent_messages", {
 	id: integer().primaryKey({ autoIncrement: true }),
-	recipient: text({ mode: "json" }).$type<TerminalAgentBinding>().notNull(),
+	recipient: text({ mode: "json" })
+		.$type<TerminalAgentBinding & { delivery?: Delivery }>()
+		.notNull(),
 	text: text().notNull(),
 	createdAt: integer("created_at").notNull(),
 });

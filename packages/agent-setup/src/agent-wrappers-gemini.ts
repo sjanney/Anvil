@@ -6,6 +6,10 @@ import {
 	isSupersetManagedHookCommand,
 	writeFileIfChanged,
 } from "./agent-wrappers-common";
+import {
+	getPerTerminalHookCommand,
+	isPerTerminalHookCommand,
+} from "./anvil-hook-command";
 import { getTemplatePath } from "./config";
 import {
 	ensureManagedJsonHooks,
@@ -60,6 +64,7 @@ function geminiHooksSpec(
 ): ManagedJsonHooksSpec<GeminiHookDefinition> {
 	const isManagedCommand = (command: string | undefined) =>
 		command?.includes(hookScriptPath) ||
+		isPerTerminalHookCommand(command, GEMINI_HOOK_SCRIPT_NAME) ||
 		isSupersetManagedHookCommand(
 			command,
 			GEMINI_HOOK_SCRIPT_NAME,
@@ -73,7 +78,19 @@ function geminiHooksSpec(
 		desiredEntriesByEvent: Object.fromEntries(
 			GEMINI_MANAGED_EVENTS.map((eventName) => [
 				eventName,
-				[{ hooks: [{ type: "command", command: hookScriptPath }] }],
+				[
+					{
+						hooks: [
+							{
+								type: "command",
+								// ANVIL: the script of the app that owns the terminal.
+								command: getPerTerminalHookCommand(GEMINI_HOOK_SCRIPT_NAME, {
+									reply: "{}",
+								}),
+							},
+						],
+					},
+				],
 			]),
 		),
 		// A definition is dropped whole when it carries our command either as a

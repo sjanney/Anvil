@@ -1,1 +1,6 @@
-export { fitSignal, lossCurves, validationAt } from "./lossCurves";
+export {
+	fitSignal,
+	isTrainingLoss,
+	lossCurves,
+	validationAt,
+} from "./lossCurves";

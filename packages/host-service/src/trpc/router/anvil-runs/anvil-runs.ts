@@ -229,16 +229,37 @@ export const anvilRunsRouter = router({
 	datasetPreview: localRun
 		.input(z.object({ id: hubRepoId }))
 		.query(({ input }) => previewDataset(input.id)),
+	datasetCheck: localRun
+		.input(
+			z.object({
+				projectId: z.string(),
+				workspaceId: z.string().optional(),
+				dataset: z
+					.string()
+					.trim()
+					.min(1)
+					.max(2048)
+					.refine((value) => !value.startsWith("-") && !value.includes("\0")),
+			}),
+		)
+		.query(({ ctx, input }) =>
+			ctx.anvilRuns.checkDataset(
+				input.projectId,
+				input.workspaceId,
+				input.dataset,
+			),
+		),
 	modelSize: localRun
 		.input(z.object({ id: hubRepoId }))
 		.query(async ({ input }) => ({ bytes: await readDownloadSize(input.id) })),
 	removeModel: localRun
 		.input(z.object({ id: hubRepoId }))
 		.mutation(async ({ ctx, input }) => {
-			if (!(await ctx.anvilRuns.modelDownloads.remove(input.id)))
+			if (!(await ctx.anvilRuns.removeModel(input.id)))
 				throw new TRPCError({
 					code: "CONFLICT",
-					message: "This model is downloading. Cancel the download first.",
+					message:
+						"This model is downloading or waiting. Cancel the download first.",
 				});
 			return ctx.anvilRuns.modelDownloads.list();
 		}),
@@ -248,17 +269,10 @@ export const anvilRunsRouter = router({
 	downloadModel: localRun
 		.input(z.object({ id: hubRepoId }))
 		.mutation(({ ctx, input }) => {
-			if (
-				!ctx.anvilRuns.modelDownloads.start(
-					input.id,
-					ctx.anvilRuns.pythonPath() ?? undefined,
-				)
-			) {
-				throw new TRPCError({
-					code: "CONFLICT",
-					message: "Another model download is active.",
-				});
-			}
+			ctx.anvilRuns.modelDownloads.start(
+				input.id,
+				ctx.anvilRuns.pythonPath() ?? undefined,
+			);
 			return ctx.anvilRuns.modelDownloads.list();
 		}),
 	cancelModelDownload: localRun
@@ -388,6 +402,18 @@ export const anvilRunsRouter = router({
 			}
 			return { interpreter: ctx.anvilRuns.pythonPath() };
 		}),
+	trainingSetup: localRun.query(({ ctx }) =>
+		ctx.anvilRuns.trainingSetup.status(ctx.anvilRuns.pythonPath() ?? "python3"),
+	),
+	startTrainingSetup: localRun.mutation(({ ctx }) => {
+		// It takes minutes. The caller reads the status.
+		void ctx.anvilRuns.trainingSetup.start();
+		return { started: true };
+	}),
+	cancelTrainingSetup: localRun.mutation(({ ctx }) => {
+		ctx.anvilRuns.trainingSetup.cancel();
+		return { canceled: true };
+	}),
 	compute: localRun.query(async ({ ctx }) => ({
 		interpreter: ctx.anvilRuns.pythonPath(),
 		...(await ctx.anvilRuns.compute()),
@@ -420,6 +446,19 @@ export const anvilRunsRouter = router({
 	codeDiff: localRun
 		.input(runId.extend({ from: z.uuid() }))
 		.query(({ ctx, input }) => ctx.anvilRuns.codeDiff(input.id, input.from)),
+	createBranch: localRun
+		.input(runId)
+		.mutation(({ ctx, input }) => ctx.anvilRuns.createBranch(input.id)),
+	resultFiles: localRun
+		.input(runId)
+		.query(({ ctx, input }) =>
+			ctx.anvilRuns.exportResult(input.id, { write: false }),
+		),
+	exportResult: localRun
+		.input(runId)
+		.mutation(({ ctx, input }) =>
+			ctx.anvilRuns.exportResult(input.id, { write: true }),
+		),
 	remove: localRun
 		.input(runId)
 		.mutation(({ ctx, input }) => ctx.anvilRuns.remove(input.id)),
@@ -428,6 +467,12 @@ export const anvilRunsRouter = router({
 		.mutation(({ ctx, input }) =>
 			ctx.anvilRuns.removeCheckpoint(input.id, input.name),
 		),
+	oldCheckpoints: localRun.query(({ ctx }) =>
+		ctx.anvilRuns.removeOldCheckpoints({ onlyList: true }),
+	),
+	removeOldCheckpoints: localRun.mutation(({ ctx }) =>
+		ctx.anvilRuns.removeOldCheckpoints({ onlyList: false }),
+	),
 	keepCheckpoint: localRun
 		.input(
 			runId.extend({ name: z.string().min(1).max(255), keep: z.boolean() }),
@@ -561,7 +606,12 @@ export const anvilRunsRouter = router({
 		list: localRun
 			.input(z.object({ projectId: z.string().min(1).optional() }))
 			.query(({ ctx, input }) =>
-				ctx.anvilRuns.experiments.list(input.projectId),
+				ctx.anvilRuns.experiments.list(input.projectId).map((experiment) => ({
+					...experiment,
+					/** Since when it needs the user: nothing runs and its agent stopped. */
+					stalledAt:
+						ctx.runtime.experimentWatch?.stalledAt(experiment.id) ?? null,
+				})),
 			),
 		get: localRun
 			.input(runId)

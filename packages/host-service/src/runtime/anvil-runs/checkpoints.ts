@@ -294,17 +294,21 @@ export async function pruneCheckpoints(
 		keepLast,
 		marks,
 		isNeeded,
+		onlyList = false,
 	}: {
 		keepLast: number;
 		/** Read before each removal, because a person can keep one at any time. */
 		marks: () => CheckpointMarks;
 		isNeeded: (name: string) => boolean;
+		/** Says what it would remove, and removes nothing. */
+		onlyList?: boolean;
 	},
 ) {
 	const removed: string[] = [];
+	let bytes = 0;
 	const checkpoints = await readCheckpoints(runDir, marks());
 	if (!checkpoints.some(({ best }) => best))
-		return { removed, unscored: checkpoints.length > keepLast };
+		return { removed, bytes, unscored: checkpoints.length > keepLast };
 	// A script can save more than one series, such as two stages. Each keeps its own.
 	const series = new Map<string, SavedCheckpoint[]>();
 	for (const entry of checkpoints) {
@@ -323,9 +327,10 @@ export async function pruneCheckpoints(
 			if (last.has(entry) || isPartial(name)) continue;
 			if (marks().kept?.includes(name) || isNeeded(name)) continue;
 			if (!(await stat(path).catch(() => null))) continue;
-			await rm(path, { recursive: true, force: true });
+			bytes += entry.isFile ? entry.bytes : await folderBytes(path);
+			if (!onlyList) await rm(path, { recursive: true, force: true });
 			removed.push(name);
 		}
 	}
-	return { removed, unscored: false };
+	return { removed, bytes, unscored: false };
 }

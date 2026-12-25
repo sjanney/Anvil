@@ -15,10 +15,13 @@ import { RUN_COLORS } from "../../../constants";
 import { useRunStatusLabel } from "../../../hooks/useRunStatusLabel";
 import type { RunRecord } from "../../../types";
 import { bestRunByMetric } from "../../../utils/bestRunByMetric";
+import { describeMachine } from "../../../utils/describeMachine";
 import { distinctNames } from "../../../utils/distinctNames";
 import { runArguments } from "../../../utils/runArguments";
 import { metricFormat, metricLabel } from "../../../utils/runMetrics";
 import { ComparisonSummary } from "./components/ComparisonSummary";
+import { CopyTableMenu } from "./components/CopyTableMenu";
+import { comparisonTable } from "./utils/comparisonTable";
 
 export interface RunComparisonViewProps {
 	placeNameOf?: (run: RunRecord) => string | null;
@@ -157,6 +160,11 @@ export function RunComparisonView({
 			label: <Trans>Compute</Trans>,
 			value: (run) => placeNameOf?.(run) ?? gpuLabel(run),
 		},
+		{
+			key: "machine",
+			label: <Trans>Computer</Trans>,
+			value: (run) => describeMachine(run.provenance?.machine) ?? none,
+		},
 	];
 	const outcomes: typeof settings = [
 		{
@@ -211,6 +219,7 @@ export function RunComparisonView({
 				}
 				actions={
 					<>
+						<CopyTableMenu rows={comparisonTable(runs, names)} />
 						<Button
 							size="xs"
 							variant="outline"
@@ -310,7 +319,7 @@ export function RunComparisonView({
 															className={cn(
 																"px-3 py-2 align-top tabular-nums",
 																isBest &&
-																	"font-medium text-emerald-700 dark:text-emerald-400",
+																	"font-medium text-[var(--anvil-good)]",
 															)}
 														>
 															<span className="inline-flex items-center gap-1">

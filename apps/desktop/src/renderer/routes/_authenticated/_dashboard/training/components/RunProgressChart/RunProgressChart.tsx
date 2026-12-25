@@ -1,6 +1,7 @@
 import type { RunMetricSample } from "@anvil/core";
 import { Trans } from "@lingui/react/macro";
 import { useFormat } from "@superset/i18n/use-format";
+import { Button } from "@superset/ui/button";
 import {
 	ChartContainer,
 	ChartTooltip,
@@ -13,14 +14,16 @@ import {
 	SelectTrigger,
 	SelectValue,
 } from "@superset/ui/select";
+import { Toggle } from "@superset/ui/toggle";
 import { cn } from "@superset/ui/utils";
 import { useReducedMotion } from "framer-motion";
-import { useState } from "react";
+import { useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import {
 	CartesianGrid,
 	Line,
 	LineChart,
+	ReferenceArea,
 	ReferenceDot,
 	XAxis,
 	YAxis,
@@ -33,6 +36,9 @@ import {
 	metricLabel,
 } from "../../utils/runMetrics";
 import { CurveEndPoint } from "./components/CurveEndPoint";
+import { SavePictureButton } from "./components/SavePictureButton";
+import { useDragZoom } from "./hooks/useDragZoom";
+import { smooth } from "./utils/smooth";
 
 interface RunProgressChartProps {
 	series: { name: string; samples: RunMetricSample[] }[];
@@ -42,6 +48,8 @@ interface RunProgressChartProps {
 }
 
 const REDRAW_MS = 400;
+/** With fewer points there is no noise to hide. */
+const MIN_SMOOTH_POINTS = 10;
 
 export function RunProgressChart({
 	series,
@@ -51,6 +59,10 @@ export function RunProgressChart({
 	const { formatNumber } = useFormat();
 	const reducedMotion = useReducedMotion();
 	const [overlay, setOverlay] = useState<HTMLDivElement | null>(null);
+	const chartRef = useRef<HTMLDivElement>(null);
+	const [wantsSmooth, setSmooth] = useState(false);
+	const [wantsLog, setLog] = useState(false);
+	const zoom = useDragZoom(!compact);
 	const [selectedMetric, setSelectedMetric] = useState<string | undefined>();
 	const metrics = Array.from(
 		new Set(
@@ -77,19 +89,41 @@ export function RunProgressChart({
 		.filter(({ samples }) =>
 			samples.some(({ values }) => typeof values[metric] === "number"),
 		);
-	for (const { index, samples } of shown) {
-		for (const { step, values } of samples) {
+	const curves = shown.map(({ index, samples }) => ({
+		index,
+		points: samples.flatMap(({ step, values }) => {
 			const value = values[metric];
-			if (typeof value !== "number") continue;
+			return typeof value === "number" ? [{ step, value }] : [];
+		}),
+	}));
+	const canSmooth =
+		!compact && curves.some(({ points }) => points.length >= MIN_SMOOTH_POINTS);
+	const isSmooth = canSmooth && wantsSmooth;
+	const canLog = curves.every(({ points }) =>
+		points.every(({ value }) => value > 0),
+	);
+	const isLog = !compact && canLog && wantsLog;
+	for (const { index, points } of curves) {
+		const calm = isSmooth ? smooth(points.map(({ value }) => value)) : null;
+		points.forEach(({ step, value }, position) => {
 			const at = steps.get(step) ?? { step };
 			at[`run${index}`] = value;
+			const average = calm?.[position];
+			if (average !== undefined) at[`smooth${index}`] = average;
 			steps.set(step, at);
-		}
+		});
 	}
 	const points = Array.from(steps.values()).sort(
 		(a, b) => (a.step ?? 0) - (b.step ?? 0),
 	);
 	if (!points.length) return null;
+	const { range } = zoom;
+	const inRange = range
+		? points.filter(({ step = 0 }) => step >= range.from && step <= range.to)
+		: points;
+	// Another metric can have no curve in the chosen steps.
+	const isZoomed = range !== null && inRange.length > 1;
+	const visible = isZoomed ? inRange : points;
 	const last =
 		shown.length === 1 && shown[0]?.index === 0 ? points.at(-1) : undefined;
 	const shortStep = (step: number) =>
@@ -118,6 +152,54 @@ export function RunProgressChart({
 						/>
 					)}
 				</div>
+				{!compact && (
+					<div className="ml-auto flex items-center gap-1">
+						{isZoomed && (
+							<Button
+								type="button"
+								size="sm"
+								variant="ghost"
+								className="text-xs"
+								onClick={zoom.reset}
+							>
+								<Trans>Reset zoom</Trans>
+							</Button>
+						)}
+						{canSmooth && (
+							<Toggle
+								size="sm"
+								className="text-xs"
+								pressed={isSmooth}
+								onPressedChange={setSmooth}
+							>
+								<Trans>Smooth</Trans>
+							</Toggle>
+						)}
+						{canLog && (
+							<Toggle
+								size="sm"
+								className="text-xs"
+								pressed={isLog}
+								onPressedChange={setLog}
+							>
+								<Trans>Log scale</Trans>
+							</Toggle>
+						)}
+						<SavePictureButton
+							title={metricLabel(metric)}
+							legend={shown.map(({ name, index }) => ({
+								name,
+								color: RUN_COLORS[index % RUN_COLORS.length] ?? "",
+								dash: RUN_DASHES[index % RUN_DASHES.length],
+							}))}
+							findChart={() =>
+								chartRef.current?.querySelector<SVGSVGElement>(
+									"svg.recharts-surface",
+								)
+							}
+						/>
+					</div>
+				)}
 				{!compact && metrics.length > 1 ? (
 					<Select value={metric} onValueChange={setSelectedMetric}>
 						<SelectTrigger className="h-8 min-w-32">
@@ -137,15 +219,18 @@ export function RunProgressChart({
 					</span>
 				)}
 			</div>
-			<div className="relative">
+			<div ref={chartRef} className="relative">
 				<ChartContainer
 					config={config}
 					className={
-						compact ? "aspect-auto h-16 w-full" : "aspect-auto h-64 w-full"
+						compact
+							? "aspect-auto h-16 w-full"
+							: "aspect-auto h-64 w-full cursor-crosshair select-none"
 					}
 				>
 					<LineChart
-						data={points}
+						data={visible}
+						{...zoom.handlers}
 						accessibilityLayer
 						margin={
 							compact
@@ -168,7 +253,8 @@ export function RunProgressChart({
 						<YAxis
 							hide={compact}
 							width={52}
-							domain={["auto", "auto"]}
+							scale={isLog ? "log" : "auto"}
+							domain={isLog ? ["dataMin", "dataMax"] : ["auto", "auto"]}
 							tickFormatter={shortValue}
 							tickLine={false}
 							axisLine={false}
@@ -191,8 +277,11 @@ export function RunProgressChart({
 								type="linear"
 								dataKey={`run${index}`}
 								stroke={RUN_COLORS[index % RUN_COLORS.length]}
-								strokeWidth={2}
-								strokeDasharray={RUN_DASHES[index % RUN_DASHES.length]}
+								strokeWidth={isSmooth ? 1 : 2}
+								strokeOpacity={isSmooth ? 0.3 : 1}
+								strokeDasharray={
+									isSmooth ? undefined : RUN_DASHES[index % RUN_DASHES.length]
+								}
 								isAnimationActive={!reducedMotion}
 								animationDuration={REDRAW_MS}
 								animationEasing="ease-out"
@@ -200,7 +289,32 @@ export function RunProgressChart({
 								connectNulls
 							/>
 						))}
-						{last && (
+						{isSmooth &&
+							shown.map(({ index, name }) => (
+								<Line
+									key={`smooth-${name}-${index}`}
+									type="linear"
+									dataKey={`smooth${index}`}
+									stroke={RUN_COLORS[index % RUN_COLORS.length]}
+									strokeWidth={2}
+									strokeDasharray={RUN_DASHES[index % RUN_DASHES.length]}
+									isAnimationActive={false}
+									// The tooltip shows only what the run measured.
+									tooltipType="none"
+									dot={false}
+									activeDot={false}
+									connectNulls
+								/>
+							))}
+						{zoom.selection && (
+							<ReferenceArea
+								x1={Math.max(zoom.selection.from, visible[0]?.step ?? 0)}
+								x2={Math.min(zoom.selection.to, visible.at(-1)?.step ?? 0)}
+								fill="var(--foreground)"
+								fillOpacity={0.1}
+							/>
+						)}
+						{last && visible.includes(last) && (
 							<ReferenceDot
 								x={last.step}
 								y={last.run0}

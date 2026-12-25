@@ -1,12 +1,17 @@
 import { Database } from "bun:sqlite";
 import { describe, expect, it } from "bun:test";
 import { resolve } from "node:path";
+import { runSpecSchema } from "@anvil/core";
 import { eq } from "drizzle-orm";
 import { drizzle } from "drizzle-orm/bun-sqlite";
 import { migrate } from "drizzle-orm/bun-sqlite/migrator";
 import type { HostDb } from "../../db/index.ts";
 import * as schema from "../../db/schema.ts";
-import { terminalSessions, workspaces } from "../../db/schema.ts";
+import {
+	anvilTrainingRuns,
+	terminalSessions,
+	workspaces,
+} from "../../db/schema.ts";
 import type { EventBus } from "../../events/index.ts";
 import {
 	ARCHIVE_STOP_GRACE_MS,
@@ -274,6 +279,35 @@ describe("startArchivedWorkspaceStop", () => {
 			terminalStatus,
 			teardownRanAt,
 			addArchivedWorkspace,
+			addRun: (id: string) =>
+				db
+					.insert(anvilTrainingRuns)
+					.values({
+						id,
+						projectId: "project",
+						spec: runSpecSchema.parse({
+							version: 1,
+							name: id,
+							command: "true",
+						}),
+						provenance: {
+							workspaceId: "ws-1",
+							commit: null,
+							dirty: null,
+							tree: null,
+							code: null,
+							snapshot: null,
+						},
+						status: "running",
+						createdAt: 1,
+					})
+					.run(),
+			finishRun: (id: string) =>
+				db
+					.update(anvilTrainingRuns)
+					.set({ status: "succeeded" })
+					.where(eq(anvilTrainingRuns.id, id))
+					.run(),
 			log,
 			count,
 		};
@@ -297,6 +331,21 @@ describe("startArchivedWorkspaceStop", () => {
 
 		expect(ws.log).toEqual(["teardown:ws-1", "close:ws-1"]);
 		expect(ws.terminalStatus()).toBe("suspended");
+	});
+
+	it("waits for a training run in the workspace to end", async () => {
+		const ws = setup({ archivedAt: Date.now() - 1_000 });
+		ws.addRun("run");
+		const stop = ws.start(10, 20);
+
+		await Bun.sleep(60);
+		expect(ws.log).toEqual([]);
+		expect(ws.terminalStatus()).toBe("active");
+
+		ws.finishRun("run");
+		await waitFor(() => ws.count("close:ws-1") > 0);
+		stop();
+		expect(ws.count("teardown:ws-1")).toBe(1);
 	});
 
 	it("an unarchive inside the grace keeps everything and runs no setup", async () => {

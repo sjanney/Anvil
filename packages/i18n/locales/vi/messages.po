@@ -181,6 +181,14 @@ msgstr "{0, plural, one {# thất bại} other {# thất bại}}"
 msgid "{0, plural, one {# file changed} other {# files changed}}"
 msgstr "{0, plural, one {# tệp thay đổi} other {# tệp thay đổi}}"
 
+#. placeholder {0}: result.files.length
+msgid "{0, plural, one {# file in the folder} other {# files in the folder}}"
+msgstr "{0, plural, other {# tệp trong thư mục}}"
+
+#. placeholder {0}: result.leftOut.length
+msgid "{0, plural, one {# file stays out} other {# files stay out}}"
+msgstr "{0, plural, other {# tệp không được đưa vào}}"
+
 #. placeholder {0}: 4
 msgid "{0, plural, one {# file} other {# files}}"
 msgstr "{0, plural, one {# tệp} other {# tệp}}"
@@ -208,6 +216,10 @@ msgstr "{0, plural, other {# nhãn}}"
 #. placeholder {0}: result.imported
 msgid "{0, plural, one {# login} other {# logins}}"
 msgstr "{0, plural, one {# đăng nhập} other {# đăng nhập}}"
+
+#. placeholder {0}: leftOut.length
+msgid "{0, plural, one {# new file is not code, so it stayed out.} other {# new files are not code, so they stayed out.}}"
+msgstr "{0, plural, other {# tệp mới không phải mã nên không được đưa vào.}}"
 
 #. placeholder {0}: summary.passed
 msgid "{0, plural, one {# passed} other {# passed}}"
@@ -276,6 +288,10 @@ msgstr "{0, plural, one {# agent đang chạy: ẩn chi tiết} other {# agent �
 msgid "{0, plural, one {# running agent: show details} other {# running agents: show details}}"
 msgstr "{0, plural, one {# agent đang chạy: hiện chi tiết} other {# agent đang chạy: hiện chi tiết}}"
 
+#. placeholder {0}: selected.length
+msgid "{0, plural, one {# selected} other {# selected}}"
+msgstr "{0, plural, other {Đã chọn #}}"
+
 #. placeholder {0}: aliveCount ?? 0
 msgid "{0, plural, one {# session running} other {# sessions running}}"
 msgstr "{0, plural, one {# phiên đang chạy} other {# phiên đang chạy}}"
@@ -321,6 +337,10 @@ msgstr "{0, plural, one {# workspace} other {# workspace}}"
 msgid "{0, plural, one {Anvil lost contact with # run. It may still be training.} other {Anvil lost contact with # runs. They may still be training.}}"
 msgstr "{0, plural, other {Anvil mất liên lạc với # lượt chạy. Có thể vẫn đang huấn luyện.}}"
 
+#. placeholder {0}: shown.length
+msgid "{0, plural, one {Archive with # unfinished training run?} other {Archive with # unfinished training runs?}}"
+msgstr "{0, plural, other {Lưu trữ khi còn # lượt chạy huấn luyện chưa xong?}}"
+
 #. placeholder {0}: targets.length
 msgid "{0, plural, one {Archived # automation} other {Archived # automations}}"
 msgstr "{0, plural, one {Đã lưu trữ # tự động hóa} other {Đã lưu trữ # tự động hóa}}"
@@ -350,6 +370,10 @@ msgstr "{0, plural, one {Đang tạo # workspace...} other {Đang tạo # worksp
 #. placeholder {0}: targets.length
 msgid "{0, plural, one {Delete # automation permanently?} other {Delete # automations permanently?}}"
 msgstr "{0, plural, one {Xóa vĩnh viễn # tự động hóa?} other {Xóa vĩnh viễn # tự động hóa?}}"
+
+#. placeholder {0}: items.length
+msgid "{0, plural, one {Delete # item?} other {Delete # items?}}"
+msgstr "{0, plural, other {Xóa # mục?}}"
 
 #. placeholder {0}: workspaces.length
 msgid "{0, plural, one {Delete # workspace?} other {Delete # workspaces?}}"
@@ -432,6 +456,10 @@ msgstr "{0, plural, other {Cả # GPU đều sẵn sàng nhận lượt chạy}}
 #. placeholder {0}: gpus.length
 msgid "{0, plural, one {The GPU is training} other {All # GPUs are training}}"
 msgstr "{0, plural, other {Cả # GPU đều đang huấn luyện}}"
+
+#. placeholder {0}: names.length
+msgid "{0, plural, one {This cancels the training run \"{name}\". Its saved checkpoints stay. To let it finish, delete later.} other {This cancels # training runs. Their saved checkpoints stay. To let them finish, delete later.}}"
+msgstr "{0, plural, =1 {Thao tác này hủy lượt chạy huấn luyện \"{name}\". Các điểm kiểm tra đã lưu vẫn còn. Để lượt chạy hoàn tất, hãy xóa sau.} other {Thao tác này hủy # lượt chạy huấn luyện. Các điểm kiểm tra đã lưu vẫn còn. Để chúng hoàn tất, hãy xóa sau.}}"
 
 #. placeholder {0}: move.chats.total - move.chats.ready
 msgid "{0, plural, one {This workspace moved. Its # chat stayed here.} other {This workspace moved. Its # chats stayed here.}}"
@@ -567,6 +595,12 @@ msgstr "{0} đã được dùng cho nhiệm vụ trong tổ chức này."
 msgid "{0} is building self-improving software. It starts with giving engineers the best tools that adapt to their needs over time. We're 3 ex-YC CTOs building a tool that we love."
 msgstr "{0} đang xây dựng phần mềm tự cải thiện. Nó bắt đầu bằng việc trao cho kỹ sư những công cụ tốt nhất, biết thích nghi với nhu cầu của họ theo thời gian. Chúng tôi là 3 cựu CTO của YC đang xây một công cụ mà chính mình yêu thích."
 
+#. placeholder {0}: formatBytes(freeDiskBytes)
+#. placeholder {1}: formatBytes(FINE_TUNE_DISK_BYTES)
+#. placeholder {2}: formatBytes(minFreeDiskBytes)
+msgid "{0} is free now. A fine-tune starts with {1}, and a run of your own script with {2}."
+msgstr "Hiện còn trống {0}. Một lượt tinh chỉnh bắt đầu khi có {1}, còn lượt chạy script của bạn cần {2}."
+
 #. placeholder {0}: params?.repoFullName
 msgid "{0} is not a repository the GitHub App is installed on"
 msgstr "{0} không phải là kho lưu trữ đã cài đặt GitHub App"
@@ -607,9 +641,11 @@ msgid "{0} more. Refine your search"
 msgstr "còn {0} nữa. Hãy thu hẹp tìm kiếm"
 
 #. placeholder {0}: formatBytes(usedBytes)
+#. placeholder {0}: formatNumber(current + 1)
 #. placeholder {0}: formatNumber(group.runs.length)
 #. placeholder {1}: formatBytes(totalBytes)
 #. placeholder {1}: formatNumber(group.experiment.maxRuns)
+#. placeholder {1}: formatNumber(matchCount)
 msgid "{0} of {1}"
 msgstr "{0} trên {1}"
 
@@ -649,6 +685,10 @@ msgstr "{0} trong {totalCount}"
 #. placeholder {0}: formatBytes(freeBytes)
 msgid "{0} of memory is free."
 msgstr "Bộ nhớ còn trống: {0}."
+
+#. placeholder {0}: formatNumber(hint.share, { style: "percent", maximumFractionDigits: 0, })
+msgid "{0} of the rows were left out. Check the reasons before you trust the result."
+msgstr "{0} số hàng đã bị bỏ qua. Hãy xem lý do trước khi tin vào kết quả."
 
 #. placeholder {0}: formatCompactNumber(payers.own)
 #. placeholder {1}: formatCompactNumber(payers.company)
@@ -1025,6 +1065,9 @@ msgstr "{count, plural, one {# bình luận} other {# bình luận}}"
 msgid "{count, plural, one {# file} other {# files}}"
 msgstr "{count, plural, one {# tệp} other {# tệp}}"
 
+msgid "{count, plural, one {# item was not deleted.} other {# items were not deleted.}}"
+msgstr "{count, plural, other {# mục chưa được xóa.}}"
+
 msgid "{count, plural, one {# more item} other {# more items}}"
 msgstr "{count, plural, other {# mục khác}}"
 
@@ -1153,6 +1196,9 @@ msgstr "{count}/ngày"
 
 msgid "{credit} of credit goes toward your next invoices."
 msgstr "{credit} tín dụng sẽ được trừ vào các hóa đơn tiếp theo."
+
+msgid "{current} of {count}"
+msgstr "{current} trên {count}"
 
 msgid "{current} of {total}"
 msgstr "{current} / {total}"
@@ -3032,9 +3078,6 @@ msgstr "bí danh:"
 msgid "aliases: {0}"
 msgstr "bí danh: {0}"
 
-msgid "Align with preference data"
-msgstr "Căn chỉnh bằng dữ liệu ưu tiên"
-
 msgid "Alive"
 msgstr "Đang chạy"
 
@@ -3423,11 +3466,20 @@ msgstr "Anthropic đã từ chối token này."
 msgid "Anvil also stops a run when its loss explodes or is not a number."
 msgstr "Anvil cũng dừng lượt chạy khi giá trị mất mát tăng vọt hoặc không phải là số."
 
+msgid "Anvil can check the data when Python has the training packages."
+msgstr "Anvil có thể kiểm tra dữ liệu khi Python có các gói huấn luyện."
+
+msgid "Anvil can install them in its own Python, so yours does not change. They can take 6 GB of disk space."
+msgstr "Anvil có thể cài chúng vào Python riêng, nên Python của bạn không thay đổi. Chúng có thể chiếm 6 GB dung lượng đĩa."
+
 msgid "Anvil connects with SSH, using your own keys and SSH settings."
 msgstr "Anvil kết nối bằng SSH, dùng khóa và cài đặt SSH của bạn."
 
 msgid "Anvil could not load other machines, so this run trains on this machine."
 msgstr "Anvil không tải được các máy khác, nên lượt chạy này huấn luyện trên máy này."
+
+msgid "Anvil could not reach the Python package server. Check your connection."
+msgstr "Anvil không thể kết nối với máy chủ gói Python. Hãy kiểm tra kết nối."
 
 msgid "Anvil could not reach this machine"
 msgstr "Anvil không kết nối được tới máy này"
@@ -3444,6 +3496,9 @@ msgstr "Anvil không tìm thấy GPU nên các lượt chạy dùng CPU, lần l
 msgid "Anvil found no GPU. Runs there use the CPU."
 msgstr "Anvil không tìm thấy GPU. Các lượt chạy ở đó dùng CPU."
 
+msgid "Anvil found no problems."
+msgstr "Anvil không tìm thấy vấn đề nào."
+
 msgid "Anvil has no saved code for this run. It saves the code of each run in a Git project."
 msgstr "Anvil không có mã đã lưu cho lượt chạy này. Anvil lưu mã của mỗi lượt chạy trong dự án Git."
 
@@ -3456,8 +3511,14 @@ msgstr "Anvil chưa được kết nối với tài khoản cục bộ của b�
 msgid "Anvil keeps the key in the system keychain and does not show it again."
 msgstr "Anvil giữ khóa trong chuỗi khóa hệ thống và không hiển thị lại."
 
+msgid "Anvil makes a folder that shows how this run was made. Read it before you share it, because the search for keys can miss one. Nothing is uploaded."
+msgstr "Anvil tạo một thư mục cho thấy lượt chạy này được thực hiện thế nào. Hãy đọc trước khi chia sẻ, vì việc tìm khóa có thể bỏ sót. Không có gì được tải lên."
+
 msgid "Anvil marks the run canceled. The training can still run on that machine."
 msgstr "Anvil đánh dấu lượt chạy là đã hủy. Việc huấn luyện vẫn có thể tiếp tục trên máy đó."
+
+msgid "Anvil needs Python 3.10 or newer. Install it from python.org."
+msgstr "Anvil cần Python 3.10 trở lên. Hãy cài đặt từ python.org."
 
 msgid "Anvil reads Hugging Face Trainer logs, and lines such as \"step 10 loss 0.5\". For any other script, write one line for each step:"
 msgstr "Anvil đọc nhật ký Hugging Face Trainer và các dòng như \"step 10 loss 0.5\". Với tập lệnh khác, hãy ghi một dòng cho mỗi bước:"
@@ -3736,6 +3797,9 @@ msgstr "Lưu trữ"
 msgid "Archive {environmentName}?"
 msgstr "Lưu trữ {environmentName}?"
 
+msgid "Archive and keep training"
+msgstr "Lưu trữ và tiếp tục huấn luyện"
+
 msgid "Archive automation"
 msgstr "Lưu trữ tự động hóa"
 
@@ -3905,6 +3969,9 @@ msgstr "Hỏi AI về những dòng này…"
 
 msgid "Ask the AI…"
 msgstr "Hỏi AI…"
+
+msgid "Ask the same question to your model and to the model it started from. Evals ask many questions and count the right answers."
+msgstr "Đặt cùng một câu hỏi cho mô hình của bạn và cho mô hình gốc của nó. Phần đánh giá đặt nhiều câu hỏi và đếm số câu trả lời đúng."
 
 msgid "Ask to make changes"
 msgstr "Yêu cầu thay đổi"
@@ -4326,6 +4393,9 @@ msgstr "Trước lần chạy cloud đầu tiên, hãy cài Paradev GitHub App v
 
 msgid "Before the first cloud run, install the Paradev GitHub App."
 msgstr "Trước lần chạy cloud đầu tiên, hãy cài Paradev GitHub App."
+
+msgid "Before the next run"
+msgstr "Trước lượt chạy tiếp theo"
 
 msgid "Behind base"
 msgstr "Đi sau base"
@@ -4786,6 +4856,9 @@ msgstr "Có thể bình luận"
 msgid "Can edit"
 msgstr "Có thể chỉnh sửa"
 
+msgid "Can hold a key"
+msgstr "Có thể chứa khóa"
+
 msgid "Can I buy more cloud GB-hours?"
 msgstr "Tôi có thể mua thêm GB-giờ đám mây không?"
 
@@ -4938,6 +5011,9 @@ msgstr "Chụp nội dung màn hình của bạn"
 
 msgid "Card"
 msgstr "Thẻ"
+
+msgid "Card numbers"
+msgstr "Số thẻ"
 
 msgid "Careers"
 msgstr "Tuyển dụng"
@@ -5244,6 +5320,9 @@ msgstr "Đang kiểm tra pull request"
 msgid "Checking pull requests in {what}"
 msgstr "Đang kiểm tra pull request trong {what}"
 
+msgid "Checking the data…"
+msgstr "Đang kiểm tra dữ liệu…"
+
 msgid "Checking the download…"
 msgstr "Đang kiểm tra tệp tải về…"
 
@@ -5375,6 +5454,9 @@ msgstr "Chọn khi nào Paradev báo cho bạn."
 
 msgid "Choose where agents started from comments, design mode, and Pages open."
 msgstr "Chọn nơi mở tác nhân được khởi chạy từ bình luận, chế độ thiết kế và Pages."
+
+msgid "Choose where to train"
+msgstr "Chọn nơi huấn luyện"
 
 msgid "CI failed"
 msgstr "CI thất bại"
@@ -5674,6 +5756,9 @@ msgstr "Đóng khung hiện tại"
 
 msgid "Close the current tab"
 msgstr "Đóng tab hiện tại"
+
+msgid "Close tour"
+msgstr "Đóng phần giới thiệu"
 
 msgid "Close Window"
 msgstr "Đóng cửa sổ"
@@ -6125,6 +6210,9 @@ msgstr "Bố cục form ghép được — dùng chung với @superset/ui/form c
 
 msgid "Compute"
 msgstr "Tài nguyên tính toán"
+
+msgid "Computer"
+msgstr "Máy tính"
 
 msgid "Conductor chat history. Export it in Conductor under Settings → Account"
 msgstr "Lịch sử chat Conductor. Xuất trong Conductor tại Settings → Account"
@@ -6584,6 +6672,9 @@ msgstr "Đã sao chép vào clipboard."
 msgid "Copied!"
 msgstr "Đã sao chép!"
 
+msgid "Copies of another row"
+msgstr "Bản sao của một hàng khác"
+
 msgid "Copy"
 msgstr "Sao chép"
 
@@ -6595,6 +6686,9 @@ msgstr "Sao chép tất cả"
 
 msgid "Copy as CSV"
 msgstr "Sao chép dưới dạng CSV"
+
+msgid "Copy as LaTeX"
+msgstr "Sao chép dưới dạng LaTeX"
 
 msgid "Copy as Markdown"
 msgstr "Sao chép dưới dạng Markdown"
@@ -6716,6 +6810,9 @@ msgstr "Sao chép vùng chọn"
 
 msgid "Copy session ID"
 msgstr "Sao chép ID phiên"
+
+msgid "Copy table"
+msgstr "Sao chép bảng"
 
 msgid "Copy task ID"
 msgstr "Sao chép ID tác vụ"
@@ -6979,6 +7076,9 @@ msgstr "Không kết nối được với {deviceName}."
 msgid "Could not reach a mobile simulator."
 msgstr "Không thể kết nối tới trình giả lập di động."
 
+msgid "Could not reach Hugging Face. Check your connection, then download it again."
+msgstr "Không thể kết nối tới Hugging Face. Hãy kiểm tra kết nối rồi tải lại."
+
 msgid "Could not reach the desktop."
 msgstr "Không thể kết nối tới màn hình nền."
 
@@ -7107,6 +7207,9 @@ msgstr "Không thể dừng"
 
 msgid "Could not stop the agent"
 msgstr "Không thể dừng agent"
+
+msgid "Could not stop the training runs"
+msgstr "Không thể dừng các lượt chạy huấn luyện"
 
 msgid "Could not stop watching"
 msgstr "Không thể ngừng theo dõi"
@@ -7621,6 +7724,9 @@ msgstr "Tạo khóa API trên {name}"
 msgid "Create an automation from this prompt"
 msgstr "Tạo tự động hóa từ prompt này"
 
+msgid "Create branch"
+msgstr "Tạo nhánh"
+
 msgid "Create environment"
 msgstr "Tạo môi trường"
 
@@ -7797,6 +7903,9 @@ msgstr "Đã tạo tác vụ"
 
 msgid "Created team \"{trimmedName}\""
 msgstr "Đã tạo nhóm \"{trimmedName}\""
+
+msgid "Created the branch {branch}"
+msgstr "Đã tạo nhánh {branch}"
 
 msgctxt "Paradev tool"
 msgid "Created workspace"
@@ -8022,6 +8131,9 @@ msgstr "Dữ liệu"
 
 msgid "Data & APIs"
 msgstr "Dữ liệu & API"
+
+msgid "Data check"
+msgstr "Kiểm tra dữ liệu"
 
 msgid "Data display"
 msgstr "Hiển thị dữ liệu"
@@ -9286,6 +9398,9 @@ msgstr "Email"
 msgid "Email address"
 msgstr "Địa chỉ email"
 
+msgid "Email addresses"
+msgstr "Địa chỉ email"
+
 msgid "Email hidden"
 msgstr "Đã ẩn email"
 
@@ -9533,6 +9648,9 @@ msgstr "Mọi star trên <0>{repoSlug}</0>, vẽ từ ngày ra mắt."
 msgid "Every surface"
 msgstr "Mọi nền tảng"
 
+msgid "Every training run is on this page. Start one from a template or from your own script, and watch the loss fall while it trains."
+msgstr "Mọi lượt chạy huấn luyện đều ở trang này. Hãy bắt đầu từ một mẫu hoặc từ tập lệnh của bạn, rồi xem loss giảm dần trong lúc huấn luyện."
+
 msgid "Every Wednesday at 9am, review this week's merged PRs and update any docs they made stale."
 msgstr "Mỗi thứ Tư lúc 9h sáng, xem lại các PR đã merge trong tuần và cập nhật tài liệu mà chúng làm lỗi thời."
 
@@ -9713,6 +9831,9 @@ msgstr "Giải thích cách huấn luyện trong kho mã này"
 msgid "Explain to me how this repository works"
 msgstr "Giải thích cho tôi repository này hoạt động thế nào"
 
+msgid "Explain training words"
+msgstr "Giải thích thuật ngữ huấn luyện"
+
 msgctxt "Paradev tool"
 msgid "Explained agent state"
 msgstr "Đã giải thích trạng thái agent"
@@ -9736,6 +9857,12 @@ msgstr "Đang tìm hiểu"
 msgctxt "roadmap"
 msgid "Exploring"
 msgstr "Đang tìm hiểu"
+
+msgid "Export and open folder"
+msgstr "Xuất và mở thư mục"
+
+msgid "Export result"
+msgstr "Xuất kết quả"
 
 msgid "Extended thinking: {activeLabel}"
 msgstr "Suy nghĩ mở rộng: {activeLabel}"
@@ -10479,6 +10606,9 @@ msgstr "Tìm trong cuộc trò chuyện này"
 msgid "Find is not available for this page"
 msgstr "Không thể tìm kiếm trên trang này"
 
+msgid "Find models and data"
+msgstr "Tìm mô hình và dữ liệu"
+
 msgid "Find out why my last run failed"
 msgstr "Tìm lý do lượt chạy gần nhất của tôi thất bại"
 
@@ -10512,6 +10642,9 @@ msgstr "Tinh chỉnh một mô hình mở trên dữ liệu của bạn, hoặc 
 msgid "Fine-tune with LoRA"
 msgstr "Tinh chỉnh bằng LoRA"
 
+msgid "Fine-tuning needs more Python packages"
+msgstr "Tinh chỉnh cần thêm gói Python"
+
 msgid "Finish review"
 msgstr "Hoàn tất review"
 
@@ -10543,6 +10676,10 @@ msgstr "Trang đầu"
 
 msgid "First rows"
 msgstr "Các hàng đầu tiên"
+
+#. placeholder {0}: formatList(examples.map(String))
+msgid "First rows: {0}"
+msgstr "Các hàng đầu tiên: {0}"
 
 msgid "First time? Turn on device code sign-in in <0>ChatGPT settings</0>."
 msgstr "Lần đầu? Bật đăng nhập bằng mã thiết bị trong <0>cài đặt ChatGPT</0>."
@@ -11657,6 +11794,9 @@ msgstr "Cách hoạt động"
 msgid "How many hidden terminals stay fully loaded ({MIN_TERMINAL_PARKED_RUNTIME_CAP}–{MAX_TERMINAL_PARKED_RUNTIME_CAP}); older ones keep running but reload their last 1,000 lines when reopened"
 msgstr "Số terminal ẩn được giữ tải đầy đủ ({MIN_TERMINAL_PARKED_RUNTIME_CAP}–{MAX_TERMINAL_PARKED_RUNTIME_CAP}); các terminal cũ hơn vẫn chạy nhưng chỉ tải lại 1.000 dòng cuối khi mở lại"
 
+msgid "How many times the model is adjusted. Each step uses a few rows. More steps take longer, and with too many the model can start to memorize the rows."
+msgstr "Số lần mô hình được điều chỉnh. Mỗi bước dùng vài hàng. Nhiều bước hơn thì mất nhiều thời gian hơn, và nếu quá nhiều, mô hình có thể bắt đầu học thuộc các hàng."
+
 msgid "How many triggers can one automation have?"
 msgstr "Một automation có thể có bao nhiêu trigger?"
 
@@ -11665,6 +11805,12 @@ msgstr "Khối lượng công việc agent mà các kỹ sư đang chạy, trên
 
 msgid "How much does it cost?"
 msgstr "Giá bao nhiêu?"
+
+msgid "How much the adapter can learn. A larger one can learn more, but it uses more memory and memorizes a small dataset more easily."
+msgstr "Lượng mà adapter có thể học. Adapter lớn hơn học được nhiều hơn, nhưng dùng nhiều bộ nhớ hơn và dễ học thuộc một tập dữ liệu nhỏ."
+
+msgid "How much the model changes at each step. If it is too high, the loss jumps or grows. If it is too low, the model learns very slowly."
+msgstr "Mức độ mô hình thay đổi ở mỗi bước. Nếu quá cao, loss sẽ nhảy hoặc tăng. Nếu quá thấp, mô hình học rất chậm."
 
 msgid "How should the agent's actions be approved?"
 msgstr "Thao tác của tác tử nên được phê duyệt thế nào?"
@@ -11698,6 +11844,9 @@ msgstr "Cách chúng tôi bảo vệ mã nguồn"
 
 msgid "How we work"
 msgstr "Cách chúng tôi làm việc"
+
+msgid "How wrong the model is on rows that it did not train on. Lower is better. It tells you more about new data than the training loss does."
+msgstr "Mức độ sai của mô hình trên các hàng không dùng để huấn luyện. Càng thấp càng tốt. Chỉ số này cho biết nhiều hơn về dữ liệu mới so với loss huấn luyện."
 
 msgid "How you run agents"
 msgstr "Cách bạn chạy agent"
@@ -11799,6 +11948,9 @@ msgstr "Nếu mọi lượt chạy trả phí đang chờ hoặc đang huấn lu
 
 msgid "If this computer never connected to it, first run <0>ssh {shownTarget}</0> once in a terminal and accept its host key."
 msgstr "Nếu máy tính này chưa từng kết nối tới đó, trước hết hãy chạy <0>ssh {shownTarget}</0> một lần trong terminal và chấp nhận khóa máy chủ."
+
+msgid "If training goes on, the files stay until it ends. If you stop it, the saved checkpoints stay."
+msgstr "Nếu tiếp tục huấn luyện, các tệp vẫn còn cho đến khi xong. Nếu bạn dừng, các điểm kiểm tra đã lưu vẫn còn."
 
 msgid "If you choose to move, save your branches and export the data you want to keep. Exports do not import Conductor chats into {companyName}."
 msgstr "Nếu quyết định chuyển, hãy lưu các nhánh và xuất dữ liệu bạn muốn giữ. Tệp xuất không nhập các cuộc trò chuyện Conductor vào {companyName}."
@@ -12503,6 +12655,9 @@ msgstr "Chỉ mất vài phút, và bạn có thể giữ T3 Code đã cài tron
 msgid "It takes a few minutes. On Conductor Cloud? Start with the <0>cloud guide</0>."
 msgstr "Chỉ mất vài phút. Đang dùng Conductor Cloud? Hãy bắt đầu với <0>hướng dẫn cho cloud</0>."
 
+msgid "It waits for another download."
+msgstr "Đang chờ một lượt tải khác."
+
 #. placeholder {0}: formatNumber(first.step)
 msgid "It was {from} at step {0}."
 msgstr "Ở bước {0}, giá trị là {from}."
@@ -12974,6 +13129,9 @@ msgstr "Ít"
 
 msgid "less than a minute ago"
 msgstr "chưa đầy một phút trước"
+
+msgid "Let agents work together"
+msgstr "Để các tác nhân cùng làm việc"
 
 msgid "Let an agent use your {browserName} logins?"
 msgstr "Cho phép agent dùng thông tin đăng nhập {browserName} của bạn?"
@@ -13541,6 +13699,9 @@ msgstr "Đăng xuất"
 msgid "Log out?"
 msgstr "Đăng xuất?"
 
+msgid "Log scale"
+msgstr "Thang logarit"
+
 msgid "Login unverified"
 msgstr "Đăng nhập chưa được xác minh"
 
@@ -13564,6 +13725,9 @@ msgstr "Logo"
 
 msgid "Logs"
 msgstr "Nhật ký"
+
+msgid "Long rows, which can be cut off"
+msgstr "Hàng dài, có thể bị cắt bớt"
 
 msgid "Long-horizon reliability crosses a threshold. Work assigned at 6pm is mergeable at 9am often enough that not scheduling the overnight shift feels like leaving a factory idle."
 msgstr "Độ tin cậy dài hạn vượt một ngưỡng. Việc giao lúc 6 giờ tối đủ thường xuyên là có thể merge lúc 9 giờ sáng, đến mức không xếp ca đêm giống như để nhà máy nằm không."
@@ -14241,6 +14405,10 @@ msgstr "Có nhiều hơn một tài khoản Linear được kết nối. Hãy ng
 
 msgid "More ways to create"
 msgstr "Cách tạo khác"
+
+#. placeholder {0}: uneven.label
+msgid "Most answers are “{0}”"
+msgstr "Hầu hết câu trả lời là “{0}”"
 
 msgid "most developers"
 msgstr "phần lớn lập trình viên"
@@ -15628,6 +15796,9 @@ msgstr "Chưa gán · cấu hình trong Cài đặt → Liên kết"
 msgid "Not checked yet"
 msgstr "Chưa kiểm tra"
 
+msgid "Not code"
+msgstr "Không phải mã"
+
 msgid "Not configured"
 msgstr "Chưa cấu hình"
 
@@ -15745,6 +15916,15 @@ msgctxt "agent status"
 msgid "Not updating"
 msgstr "Không cập nhật"
 
+msgid "Not used, because an eval takes {limit} examples: {over}"
+msgstr "Không dùng, vì một lần đánh giá nhận {limit} ví dụ: {over}"
+
+msgid "Not used, because the prompt or the answer is missing: {missing}"
+msgstr "Không dùng, vì thiếu prompt hoặc câu trả lời: {missing}"
+
+msgid "Not used, because the text is too long: {long}"
+msgstr "Không dùng, vì văn bản quá dài: {long}"
+
 msgid "Not yet. It runs on macOS and Linux. Windows users can join the waitlist from the download button."
 msgstr "Chưa. Hiện chạy trên macOS và Linux. Người dùng Windows có thể tham gia danh sách chờ từ nút tải xuống."
 
@@ -15768,6 +15948,9 @@ msgstr "Không có gì ở đây."
 
 msgid "Nothing installed yet. Start the agent later or write the install script."
 msgstr "Chưa cài đặt gì. Hãy bắt đầu agent sau hoặc viết script cài đặt."
+
+msgid "Nothing is running, and its agent has stopped. Open it to continue."
+msgstr "Không có gì đang chạy và tác nhân đã dừng. Mở để tiếp tục."
 
 msgid "Nothing is running. Archive it and create a new one."
 msgstr "Không có gì đang chạy. Hãy lưu trữ nó và tạo cái mới."
@@ -15907,6 +16090,10 @@ msgstr "ngoại tuyến, thấy lần cuối {0}"
 msgid "OK"
 msgstr "OK"
 
+#. placeholder {0}: formatBytes(oldCheckpointBytes)
+msgid "Old checkpoints use {0}. You can keep only the best and the last one of each run."
+msgstr "Các điểm kiểm tra cũ dùng {0}. Bạn có thể chỉ giữ điểm tốt nhất và điểm cuối của mỗi lượt chạy."
+
 msgid "On"
 msgstr "Bật"
 
@@ -16028,6 +16215,10 @@ msgstr "Trực tuyến"
 
 msgid "Online Now"
 msgstr "Đang trực tuyến"
+
+#. placeholder {0}: formatNumber(hint.rows)
+msgid "Only {0} rows were held back, so the validation loss can change a lot by chance. More rows give a safer answer."
+msgstr "Chỉ có {0} hàng được giữ lại, nên loss kiểm định có thể thay đổi nhiều do ngẫu nhiên. Nhiều hàng hơn cho câu trả lời chắc chắn hơn."
 
 msgid "Only {organizationName} admins can invite new people"
 msgstr "Chỉ quản trị viên của {organizationName} mới có thể mời người mới"
@@ -16689,6 +16880,9 @@ msgstr "Mở liên kết này?"
 msgid "Open this run's workspace"
 msgstr "Mở workspace của lần chạy này"
 
+msgid "Open tiny text model"
+msgstr "Mở mô hình văn bản nhỏ"
+
 msgid "Open workspace"
 msgstr "Mở workspace"
 
@@ -16950,6 +17144,9 @@ msgstr "Kết quả đã bị cắt bớt"
 
 msgid "Overage"
 msgstr "Dùng thêm"
+
+msgid "Overfitting"
+msgstr "Quá khớp"
 
 msgid "Overflow Fade"
 msgstr "Overflow Fade"
@@ -17583,8 +17780,8 @@ msgstr "Chọn một repository có tệp marketplace plugin. Paradev đồng b�
 msgid "Pick a sound or add your own. Custom audio supports .mp3, .wav, and .ogg."
 msgstr "Chọn một âm thanh hoặc thêm âm thanh riêng. Âm thanh riêng hỗ trợ .mp3, .wav và .ogg."
 
-msgid "Pick a theme or follow your system appearance. Browse the <0>marketplace<1/></0> or <2>docs<3/></2>."
-msgstr "Chọn một theme hoặc theo giao diện hệ thống. Xem <0>marketplace<1/></0> hoặc <2>tài liệu<3/></2>."
+msgid "Pick a theme or follow your system appearance. See <0>more themes and how to make one<1/></0>."
+msgstr "Chọn một theme hoặc theo giao diện hệ thống. Xem <0>thêm theme và cách tạo theme<1/></0>."
 
 msgid "Pick an environment"
 msgstr "Chọn một môi trường"
@@ -19162,6 +19359,12 @@ msgstr "Xóa nhắc đến"
 msgid "Remove mention {path}"
 msgstr "Xóa nhắc đến {path}"
 
+msgid "Remove old checkpoints"
+msgstr "Xóa các điểm kiểm tra cũ"
+
+msgid "Remove old checkpoints?"
+msgstr "Xóa các điểm kiểm tra cũ?"
+
 msgid "Remove pasted text"
 msgstr "Xóa văn bản đã dán"
 
@@ -20057,6 +20260,10 @@ msgstr "Hàng thay đổi"
 msgid "Rows per page"
 msgstr "Số hàng mỗi trang"
 
+#. placeholder {0}: formatList(examples.map(String))
+msgid "Rows: {0}"
+msgstr "Hàng: {0}"
+
 msgid "Run"
 msgstr "Chạy"
 
@@ -20387,6 +20594,9 @@ msgstr "Lưu thành environment"
 msgid "Save as view"
 msgstr "Lưu thành chế độ xem"
 
+msgid "Save chart as picture"
+msgstr "Lưu biểu đồ thành ảnh"
+
 msgid "Save checkpoint"
 msgstr "Lưu checkpoint"
 
@@ -20658,6 +20868,9 @@ msgstr "Tìm tệp…"
 msgid "Search fonts..."
 msgstr "Tìm font..."
 
+msgid "Search for a better result"
+msgstr "Tìm kết quả tốt hơn"
+
 msgid "Search for a command to run..."
 msgstr "Tìm lệnh để chạy..."
 
@@ -20669,6 +20882,9 @@ msgstr "Tìm issue GitHub…"
 
 msgid "Search history"
 msgstr "Tìm trong lịch sử"
+
+msgid "Search Hugging Face for a model or a dataset. Anvil says which models fit on this computer."
+msgstr "Tìm mô hình hoặc bộ dữ liệu trên Hugging Face. Anvil cho biết mô hình nào vừa với máy tính này."
 
 msgid "Search in {frameTitle}…"
 msgstr "Tìm trong {frameTitle}…"
@@ -20759,6 +20975,9 @@ msgstr "Tìm văn bản trong khung xem tệp"
 
 msgid "Search the leaderboard for a fighter"
 msgstr "Tìm đối thủ trên bảng xếp hạng"
+
+msgid "Search the output"
+msgstr "Tìm trong đầu ra"
 
 msgid "Search the web"
 msgstr "Tìm kiếm trên web"
@@ -20929,6 +21148,7 @@ msgid "Select"
 msgstr "Select"
 
 #. placeholder {0}: automation.name
+#. placeholder {0}: row.name
 msgid "Select {0}"
 msgstr "Chọn {0}"
 
@@ -21285,6 +21505,9 @@ msgstr "Phiên"
 msgid "Sessions · top {0} by cost"
 msgstr "Phiên · {0} phiên tốn nhiều nhất"
 
+msgid "Set a goal and a budget. An agent tries ideas and repeats the good ones with other seeds, so a lucky result does not count as better."
+msgstr "Đặt mục tiêu và ngân sách. Tác nhân thử các ý tưởng và lặp lại ý tưởng tốt với seed khác, nên kết quả may mắn không được tính là tốt hơn."
+
 msgid "Set a goal such as a lower validation loss. An agent runs the trials and reports what worked."
 msgstr "Đặt một mục tiêu, chẳng hạn mất mát kiểm định thấp hơn. Tác nhân chạy các phép thử và báo cáo điều gì hiệu quả."
 
@@ -21350,6 +21573,9 @@ msgstr "Thiết lập dự án…"
 msgid "Set up this project for Paradev"
 msgstr "Thiết lập dự án này cho Paradev"
 
+msgid "Set up training"
+msgstr "Thiết lập huấn luyện"
+
 msgid "Set up with agent"
 msgstr "Thiết lập bằng agent"
 
@@ -21382,6 +21608,9 @@ msgstr "Đang thiết lập không gian làm việc mới…"
 
 msgid "Setting up this environment in the background"
 msgstr "Đang thiết lập môi trường này trong nền"
+
+msgid "Setting up training"
+msgstr "Đang thiết lập huấn luyện"
 
 msgctxt "Paradev tool"
 msgid "Setting workspace description"
@@ -21559,6 +21788,9 @@ msgstr "Hiện hộp thoại xác nhận khi thoát ứng dụng"
 msgid "Show a microphone in the chat composer. Speech is transcribed by ChatGPT when Codex is signed in to it, otherwise on your Mac when possible, and otherwise by Paradev's servers."
 msgstr "Hiển thị micrô trong ô soạn chat. Giọng nói được ChatGPT chuyển thành văn bản khi Codex đã đăng nhập vào đó, nếu không thì trên máy Mac của bạn khi có thể, và nếu không nữa thì trên máy chủ của Paradev."
 
+msgid "Show a question mark beside words such as learning rate and overfitting."
+msgstr "Hiển thị dấu hỏi bên cạnh các thuật ngữ như tốc độ học và quá khớp."
+
 msgid "Show all"
 msgstr "Hiện tất cả"
 
@@ -21612,6 +21844,9 @@ msgstr "Hiện khung diff"
 
 msgid "Show emails"
 msgstr "Hiện email"
+
+msgid "Show error"
+msgstr "Hiện lỗi"
 
 msgid "Show everyone who opened this page"
 msgstr "Hiển thị tất cả những người đã mở trang này"
@@ -22104,6 +22339,9 @@ msgstr "Nhỏ, Vừa hoặc Lớn, tối đa 8 vCPU và 16 GB. Mức sử dụng
 msgid "Smash your backlog."
 msgstr "Xử gọn backlog của bạn."
 
+msgid "Smooth"
+msgstr "Làm mượt"
+
 msgid "Smoother onboarding"
 msgstr "Onboarding mượt hơn"
 
@@ -22149,6 +22387,9 @@ msgstr "Một số mô hình được tính giá theo mức dự phòng"
 #. placeholder {0}: error.message
 msgid "Some repositories could not be loaded: {0}"
 msgstr "Một số repository không tải được: {0}"
+
+msgid "Some runs wait for disk space"
+msgstr "Một số lượt chạy đang chờ dung lượng đĩa"
 
 msgid "Some themes were skipped"
 msgstr "Một số theme đã bị bỏ qua"
@@ -22224,6 +22465,9 @@ msgstr "Sắp xếp theo"
 msgid "Sort by {label}, currently {sortLabel}"
 msgstr "Sắp xếp theo {label}, hiện tại {sortLabel}"
 
+msgid "Sort runs"
+msgstr "Sắp xếp lượt chạy"
+
 msgid "Sort workspaces"
 msgstr "Sắp xếp workspace"
 
@@ -22271,6 +22515,9 @@ msgstr "Chi tiêu tháng này, mọi nhà cung cấp"
 
 msgid "Split"
 msgstr "Chia đôi"
+
+msgid "Split a large job between agents. Each worker gets its own workspace, and you can follow all of them on one page."
+msgstr "Chia một việc lớn cho nhiều tác nhân. Mỗi tác nhân có workspace riêng và bạn có thể theo dõi tất cả trên một trang."
 
 msgid "Split Along Longer Side"
 msgstr "Chia theo cạnh dài hơn"
@@ -22398,6 +22645,10 @@ msgstr "Stage tệp"
 
 msgid "Staged"
 msgstr "Đã stage"
+
+msgctxt "experiment status"
+msgid "Stalled"
+msgstr "Đình trệ"
 
 msgid "Standard action strip for pane headers"
 msgstr "Dải hành động chuẩn cho tiêu đề khung"
@@ -22550,6 +22801,9 @@ msgstr "Bắt đầu workspace ngay từ issue Linear hoặc GitHub trong chế 
 
 msgid "Start your first cloud workspace."
 msgstr "Khởi tạo không gian làm việc đám mây đầu tiên của bạn."
+
+msgid "Start your first run"
+msgstr "Bắt đầu lượt chạy đầu tiên"
 
 msgid "Start, up to {cost}"
 msgstr "Bắt đầu, tối đa {cost}"
@@ -22753,6 +23007,12 @@ msgstr "Hãy dừng tác tử trước khi chỉnh sửa tin nhắn"
 
 msgid "Stop this team?"
 msgstr "Dừng nhóm này?"
+
+msgid "Stop training and archive"
+msgstr "Dừng huấn luyện và lưu trữ"
+
+msgid "Stop training and delete"
+msgstr "Dừng huấn luyện và xóa"
 
 msgid "Stop waiting"
 msgstr "Ngừng chờ"
@@ -23332,6 +23592,9 @@ msgstr "Phỏng vấn kỹ thuật"
 msgid "Tell any agent to use the <0>superset</0> CLI to spin up workspaces, run tasks, or manage automations."
 msgstr "Bảo bất kỳ agent nào dùng CLI <0>superset</0> để tạo workspace, chạy tác vụ hoặc quản lý tự động hóa."
 
+msgid "Tell Claude Code or Codex what you want to improve. It can start runs, read the results and suggest what to try next."
+msgstr "Cho Claude Code hoặc Codex biết bạn muốn cải thiện điều gì. Tác nhân có thể bắt đầu lượt chạy, đọc kết quả và gợi ý bước thử tiếp theo."
+
 msgid "Tell us what is wrong with it. Reporting does not remove the page on its own."
 msgstr "Hãy cho chúng tôi biết vấn đề là gì. Việc báo cáo không tự động gỡ trang này."
 
@@ -23416,6 +23679,9 @@ msgstr "Điều khoản dịch vụ"
 msgctxt "training section"
 msgid "Test"
 msgstr "Kiểm thử"
+
+msgid "Test a model"
+msgstr "Thử một mô hình"
 
 msgid "test the signup flow on my dev server"
 msgstr "kiểm tra luồng đăng ký trên dev server của tôi"
@@ -23586,6 +23852,10 @@ msgstr "Chủ sở hữu của tự động hóa không còn dùng được work
 msgid "The best agent will change.<0/>Your workflow shouldn't."
 msgstr "Agent tốt nhất sẽ thay đổi.<0/>Quy trình của bạn thì không."
 
+#. placeholder {0}: formatNumber(hint.bestStep)
+msgid "The best point was step {0}. Try to stop near it, or train on more varied data."
+msgstr "Điểm tốt nhất là bước {0}. Hãy thử dừng gần đó, hoặc huấn luyện trên dữ liệu đa dạng hơn."
+
 msgid "The box came back at {actual} vCPU instead of {wanted}. Restart it to try again."
 msgstr "Máy khởi động lại với {actual} vCPU thay vì {wanted}. Hãy khởi động lại để thử lần nữa."
 
@@ -23688,6 +23958,12 @@ msgstr "Thiết bị đang ngoại tuyến khi lần chạy này bắt đầu. T
 msgid "The diff is still up to date. Only comments failed to load."
 msgstr "Diff vẫn là mới nhất. Chỉ có bình luận không tải được."
 
+msgid "The disk is full. Free some space, then download it again."
+msgstr "Ổ đĩa đã đầy. Hãy giải phóng dung lượng rồi tải lại."
+
+msgid "The disk is full. Free some space, then try again."
+msgstr "Ổ đĩa đã đầy. Hãy giải phóng dung lượng rồi thử lại."
+
 msgid "The dispatcher appears"
 msgstr "Người điều phối xuất hiện"
 
@@ -23744,6 +24020,9 @@ msgstr "Lần chạy đầu tạo ra, các lần sau dùng lại"
 
 msgid "The first teams, small ones, ship majority-agent code without reading every line, and their defect rates hold. Nothing mystical behind it: review layers, canaries, fast rollback, and a habit of writing specifications instead of code."
 msgstr "Những đội đầu tiên, quy mô nhỏ, ship code phần lớn do agent viết mà không đọc từng dòng, và tỷ lệ lỗi vẫn ổn. Không có gì huyền bí đằng sau: các lớp review, canary, rollback nhanh, và thói quen viết đặc tả thay vì viết code."
+
+msgid "The folder has no code, because Anvil saved none for this run."
+msgstr "Anvil không có mã đã lưu cho lượt chạy này, nên thư mục không có mã."
 
 msgid "The folder that holds the marketplace file, if it is not at the root."
 msgstr "Thư mục chứa tệp marketplace, nếu tệp không nằm ở thư mục gốc."
@@ -23857,6 +24136,9 @@ msgstr "Mô hình đã từ chối tiếp tục"
 msgid "The model gave an empty answer."
 msgstr "Mô hình đưa ra câu trả lời trống."
 
+msgid "The model memorizes its training rows and gets worse on new ones. You can try an earlier checkpoint, fewer steps, or more varied data."
+msgstr "Mô hình học thuộc các hàng huấn luyện và kém đi trên các hàng mới. Hãy thử một điểm kiểm tra sớm hơn, ít bước hơn hoặc dữ liệu đa dạng hơn."
+
 msgid "The most it can cost includes {setup} minutes of setup, to start the machine and to copy the results back."
 msgstr "Chi phí tối đa gồm {setup} phút chuẩn bị, để khởi động máy và chép kết quả về."
 
@@ -23886,6 +24168,9 @@ msgstr "Kết nối mạng đã thay đổi"
 
 msgid "The new account becomes the default. Your previous sign-in stays available."
 msgstr "Tài khoản mới sẽ trở thành mặc định. Bạn vẫn có thể dùng thông tin đăng nhập trước đó."
+
+msgid "The number that decides what is random in a run, such as the order of the rows. If other seeds give a similar result, it is less likely to be luck."
+msgstr "Con số quyết định những gì ngẫu nhiên trong một lượt chạy, chẳng hạn thứ tự các hàng. Nếu các seed khác cho kết quả tương tự, khả năng do may mắn sẽ thấp hơn."
 
 msgid "The open-source workspace for Claude Code, Codex, and any agent. Locally or in the cloud."
 msgstr "Workspace mã nguồn mở cho Claude Code, Codex và mọi agent. Trên máy của bạn hoặc trên đám mây."
@@ -24074,6 +24359,9 @@ msgstr "Lời mời vào nhóm đã hết hạn hoặc không tồn tại. Hãy 
 msgid "The template for new workspaces could not be made; the current build was kept"
 msgstr "Không thể tạo mẫu cho không gian làm việc mới; bản build hiện tại được giữ nguyên"
 
+msgid "The tiny text model trains on this computer and needs no GPU. Open it, check the settings and start."
+msgstr "Mô hình văn bản nhỏ được huấn luyện trên máy tính này và không cần GPU. Hãy mở nó, kiểm tra cài đặt rồi bắt đầu."
+
 msgid "The title shows everywhere this page is listed and in its link preview."
 msgstr "Tiêu đề hiển thị ở mọi nơi trang này được liệt kê và trong bản xem trước liên kết."
 
@@ -24093,6 +24381,11 @@ msgstr "Người dùng muốn chú giải chỉ hiển thị phím tắt.\n"
 "1. Tìm các chỗ gọi chú giải.\n"
 "2. Bỏ nhãn, giữ các phím `HotkeyLabel`.\n"
 "3. Kiểm tra kiểu Kbd vẫn hiện rõ trên nền chip."
+
+#. placeholder {0}: formatBytes(progress.savedBytes)
+#. placeholder {1}: formatBytes(progress.totalBytes)
+msgid "The weights are downloading to this machine: {0} of {1}."
+msgstr "Trọng số đang được tải về máy này: {0} trên {1}."
 
 msgid "The weights are downloading to this machine."
 msgstr "Trọng số đang được tải về máy này."
@@ -24259,6 +24552,9 @@ msgstr "Bản build này không có snapshot để khôi phục"
 msgid "This can take 30 minutes or more. You don't need to stay here: Paradev notifies you if the agent has a question and when it finishes."
 msgstr "Việc này có thể mất 30 phút hoặc lâu hơn. Bạn không cần ở lại đây: Paradev sẽ báo cho bạn nếu agent có câu hỏi và khi agent hoàn tất."
 
+msgid "This can take several minutes. You can leave this page."
+msgstr "Việc này có thể mất vài phút. Bạn có thể rời trang này."
+
 msgid "This cannot be undone."
 msgstr "Không thể hoàn tác."
 
@@ -24371,6 +24667,14 @@ msgstr "tệp này"
 
 msgid "This file is empty or was deleted."
 msgstr "Tệp này rỗng hoặc đã bị xóa."
+
+#. placeholder {0}: formatBytes(data?.bytes ?? 0)
+msgid "This frees about {0}. Each run keeps its best and its last checkpoint, the ones that you chose to keep, and all that have no score. You cannot undo this."
+msgstr "Việc này giải phóng khoảng {0}. Mỗi lượt chạy giữ lại điểm kiểm tra tốt nhất và cuối cùng, những điểm bạn đã chọn giữ và mọi điểm không có điểm số. Bạn không thể hoàn tác."
+
+#. placeholder {0}: formatBytes(bytes)
+msgid "This frees about {0}. Runs lose their metrics, logs and checkpoints. Other tools that use a deleted model must download it again. You cannot undo this."
+msgstr "Việc này giải phóng khoảng {0}. Các lượt chạy sẽ mất số liệu, nhật ký và điểm kiểm tra. Các công cụ khác dùng mô hình đã xóa phải tải lại. Bạn không thể hoàn tác."
 
 msgid "This GitHub installation is already connected to another Paradev organization. Disconnect it there, or uninstall the Paradev GitHub App, then try again."
 msgstr "Bản cài đặt GitHub này đã kết nối với một tổ chức Paradev khác. Hãy ngắt kết nối ở đó, hoặc gỡ Paradev GitHub App, rồi thử lại."
@@ -24555,6 +24859,9 @@ msgstr "Pull request này không còn khả dụng."
 msgid "This pull request link is invalid."
 msgstr "Liên kết pull request này không hợp lệ."
 
+msgid "This Python has the packages for fine-tuning."
+msgstr "Python này có các gói để tinh chỉnh."
+
 msgid "This recording is too long to transcribe"
 msgstr "Bản ghi âm này quá dài để chuyển thành văn bản"
 
@@ -24578,6 +24885,9 @@ msgstr "Repository này không cho phép merge từ đây."
 
 msgid "This run"
 msgstr "Lượt chạy này"
+
+msgid "This run measured only the training loss. That does not show how the model does on new data. Hold some rows back and measure them too."
+msgstr "Lượt chạy này chỉ đo loss huấn luyện. Điều đó không cho thấy mô hình hoạt động ra sao trên dữ liệu mới. Hãy giữ lại một số hàng và đo cả chúng."
 
 msgid "This schedule has no runs left."
 msgstr "Lịch này không còn lần chạy nào."
@@ -24940,6 +25250,9 @@ msgstr "Quá sát để kết luận: kết quả của {name} và mốc so sán
 msgid "Too close to call. <0>{0}</0> is slightly ahead ({metric} {1}), but the difference can come from the seed."
 msgstr "Quá sát để kết luận. <0>{0}</0> nhỉnh hơn một chút ({metric} {1}), nhưng chênh lệch có thể do seed."
 
+msgid "Too large"
+msgstr "Quá lớn"
+
 msgctxt "the model does not fit in memory"
 msgid "Too large"
 msgstr "Quá lớn"
@@ -25046,6 +25359,9 @@ msgstr "Tổng chi tiêu"
 msgid "Total tokens published"
 msgstr "Tổng số token đã công bố"
 
+msgid "Tour of Anvil"
+msgstr "Giới thiệu Anvil"
+
 msgid "Trace charges and subscriptions"
 msgstr "Theo dõi khoản thu và gói đăng ký"
 
@@ -25070,6 +25386,9 @@ msgstr "Theo dõi"
 msgid "Train a character model on sample text using Python 3."
 msgstr "Huấn luyện mô hình ký tự trên văn bản mẫu bằng Python 3."
 
+msgid "Train a model"
+msgstr "Huấn luyện một mô hình"
+
 msgid "Train a tiny model from scratch"
 msgstr "Huấn luyện mô hình rất nhỏ từ đầu"
 
@@ -25079,11 +25398,22 @@ msgstr "Huấn luyện toàn bộ trọng số"
 msgid "Train from scratch on sample text for 60 steps. Saves validation loss and a checkpoint."
 msgstr "Huấn luyện từ đầu trên văn bản mẫu trong 60 bước. Lưu độ mất mát kiểm định và một điểm kiểm tra."
 
+msgid "Train on this computer, on your own machines over SSH, or on a rented GPU with a spending limit. Nothing that costs money starts before you approve it."
+msgstr "Huấn luyện trên máy tính này, trên máy của bạn qua SSH, hoặc trên GPU thuê có giới hạn chi tiêu. Không việc tốn tiền nào bắt đầu trước khi bạn phê duyệt."
+
 msgid "Training"
 msgstr "Đang huấn luyện"
 
 msgid "Training {activeName}"
 msgstr "Đang huấn luyện {activeName}"
+
+#. placeholder {0}: formatNumber(usable)
+#. placeholder {1}: formatNumber(rows)
+msgid "Training can use {0} of {1} rows."
+msgstr "Có thể dùng {0} trong số {1} hàng để huấn luyện."
+
+msgid "Training could not be set up"
+msgstr "Không thể thiết lập huấn luyện"
 
 msgid "Training has cost {spent} of your {limit} limit for {month}"
 msgstr "Huấn luyện đã tốn {spent} trong giới hạn {limit} của bạn cho {month}"
@@ -25871,9 +26201,6 @@ msgstr "Dùng chữ thường, số, dấu gạch ngang và gạch dưới"
 msgid "Use more browser features: {features}"
 msgstr "Dùng thêm tính năng trình duyệt: {features}"
 
-msgid "Use pairs of better and worse answers."
-msgstr "Dùng các cặp câu trả lời tốt hơn và kém hơn."
-
 msgid "Use Paradev anywhere"
 msgstr "Dùng Paradev ở mọi nơi"
 
@@ -25991,6 +26318,9 @@ msgstr "Loss kiểm định"
 msgid "Validation loss {0}"
 msgstr "Loss kiểm định {0}"
 
+msgid "Validation loss did not get better than at the start. Check that the data is what you expect, then try another learning rate."
+msgstr "Loss kiểm định không tốt hơn so với lúc đầu. Hãy kiểm tra dữ liệu có đúng như bạn mong đợi, rồi thử tốc độ học khác."
+
 msgid "Validation loss is at or near its best, so there is no sign of overfitting."
 msgstr "Loss kiểm định đang ở mức tốt nhất hoặc gần đó, nên không có dấu hiệu quá khớp."
 
@@ -25998,6 +26328,9 @@ msgstr "Loss kiểm định đang ở mức tốt nhất hoặc gần đó, nên
 #. placeholder {1}: formatNumber( signal.bestValue, metricFormat("loss", signal.bestValue), )
 msgid "Validation loss was best at step {0} ({1}), while training loss kept falling. That is a sign of overfitting."
 msgstr "Loss kiểm định tốt nhất ở bước {0} ({1}), trong khi loss huấn luyện vẫn tiếp tục giảm. Đó là dấu hiệu quá khớp."
+
+msgid "Validation loss was still falling at the end. More steps may lower it further."
+msgstr "Loss kiểm định vẫn đang giảm ở cuối. Thêm bước có thể giảm thêm."
 
 msgid "Value"
 msgstr "Giá trị"
@@ -26198,6 +26531,10 @@ msgctxt "Paradev tool"
 msgid "Waited for terminal output"
 msgstr "Đã chờ đầu ra terminal"
 
+msgid "Waiting"
+msgstr "Đang chờ"
+
+msgctxt "model download"
 msgid "Waiting"
 msgstr "Đang chờ"
 
@@ -26476,6 +26813,9 @@ msgstr "Bạn muốn làm gì?"
 
 msgid "What do you want to train?"
 msgstr "Bạn muốn huấn luyện gì?"
+
+msgid "What does “{name}” mean?"
+msgstr "“{name}” nghĩa là gì?"
 
 msgid "What early users say"
 msgstr "Người dùng đầu tiên nói gì"

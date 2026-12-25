@@ -128,7 +128,35 @@ test("the wrong answers of an evaluation can be read alone", async () => {
 	const call = await connect({ answers: { query: async () => answers } });
 	const result = await call("run_answers", { id, wrongOnly: true, limit: 1 });
 	expect(result.structuredContent).toEqual({
+		notice: expect.any(String),
 		answers: [{ correct: false }],
 		total: 2,
 	});
+});
+
+test("the setup starts only when the agent asks for it", async () => {
+	let starts = 0;
+	const call = await connect({
+		startTrainingSetup: { mutate: async () => starts++ },
+		trainingSetup: { query: async () => ({ state: "running" }) },
+	});
+	await call("training_setup", {});
+	expect(starts).toBe(0);
+	const result = await call("training_setup", { action: "start" });
+	expect(starts).toBe(1);
+	expect(result.structuredContent).toEqual({ setup: { state: "running" } });
+});
+
+test("a dataset check reads the file of the named project", async () => {
+	const calls: unknown[] = [];
+	const call = await connect({
+		datasetCheck: {
+			query: async (input: unknown) => {
+				calls.push(input);
+				return { state: "no-packages" };
+			},
+		},
+	});
+	await call("dataset_check", { dataset: "rows.jsonl", project: "Demo" });
+	expect(calls).toMatchObject([{ projectId: "Demo", dataset: "rows.jsonl" }]);
 });
