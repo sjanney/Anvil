@@ -1467,8 +1467,8 @@ msgstr "{name}, {total} içinde {position}. sırada."
 
 #. placeholder {0}: number(best.mean)
 #. placeholder {1}: number(baseline.mean)
-msgid "{name} is better than the baseline with every seed: {metric} {0} instead of {1}"
-msgstr "{name} her tohumda referanstan daha iyi: {metric} {1} yerine {0}"
+msgid "{name} is better than the baseline: {metric} {0} instead of {1}"
+msgstr "{name} referanstan daha iyi: {metric} {1} yerine {0}"
 
 #. js-lingui-explicit-id
 msgid "serverError.plugins.marketplaceBuiltinRemove"
@@ -3272,6 +3272,9 @@ msgstr "Yerel dalı da sil"
 
 msgid "Also delete local branches"
 msgstr "Yerel dalları da sil"
+
+msgid "Also for 10 minutes after a run, so that an agent can start the next one. A Mac with a closed lid still sleeps."
+msgstr "Bir ajanın sonrakini başlatabilmesi için çalıştırmadan sonraki 10 dakika boyunca da geçerlidir. Kapağı kapalı bir Mac yine de uyur."
 
 #. placeholder {0}: base.name
 msgid "Also score {0}"
@@ -9516,6 +9519,9 @@ msgstr "Her ücretli plan Paradev Mobile, otomasyonlar ve bulut çalışma alanl
 msgid "Every publish is a version"
 msgstr "Her yayın bir sürümdür"
 
+msgid "Every seed gave the same result. Check that the script uses ANVIL_SEED."
+msgstr "Her tohum aynı sonucu verdi. Betiğin ANVIL_SEED kullandığını kontrol et."
+
 msgid "Every star on <0>{repoSlug}</0>, plotted since launch."
 msgstr "<0>{repoSlug}</0> üzerindeki her yıldız, lansmandan bu yana grafikte."
 
@@ -12622,6 +12628,9 @@ msgstr "{planLabel} planını koru"
 msgid "Keep {planName}"
 msgstr "{planName} planını koru"
 
+msgid "Keep a Mac awake during runs"
+msgstr "Çalıştırmalar sırasında Mac’i uyanık tut"
+
 msgid "Keep current version"
 msgstr "Mevcut sürümü koru"
 
@@ -15041,6 +15050,9 @@ msgstr "Hiçbir dosya kabul edilen türlerle eşleşmiyor."
 
 msgid "No files match your search"
 msgstr "Aramanızla eşleşen dosya yok"
+
+msgid "No finished run has the metric {metricKey}."
+msgstr "Tamamlanan hiçbir çalıştırmada {metricKey} metriği yok."
 
 msgid "No fonts found."
 msgstr "Yazı tipi bulunamadı."
@@ -20908,6 +20920,10 @@ msgstr "tohum {0}"
 msgid "Seeds"
 msgstr "Tohumlar"
 
+#. placeholder {0}: formatNumber(seedsNeeded)
+msgid "Seeds that each setup needs to settle this: about {0}"
+msgstr "Sonuca varmak için her kurulumun ihtiyaç duyduğu tohum sayısı: yaklaşık {0}"
+
 msgid "Select"
 msgstr "Seçim"
 
@@ -23746,6 +23762,9 @@ msgstr "Eksiksiz çalışma alanı. Ajanları paralel çalıştırın, her birin
 msgid "The funds and angels who back our team."
 msgstr "Ekibimizi destekleyen fonlar ve melek yatırımcılar."
 
+msgid "The gap is too small to prove with a few more seeds."
+msgstr "Fark, birkaç tohum daha çalıştırarak kanıtlanamayacak kadar küçük."
+
 msgid "The GPU ran out of memory."
 msgstr "GPU belleği tükendi."
 
@@ -23953,6 +23972,11 @@ msgstr "Sağlayıcı {0} yanıtı verdi."
 msgid "The Python that has your training packages there."
 msgstr "Orada eğitim paketlerinizin bulunduğu Python."
 
+#. placeholder {0}: range.low
+#. placeholder {1}: range.high
+msgid "The real gain is likely between {0} and {1}."
+msgstr "Gerçek kazanç büyük olasılıkla {0} ile {1} arasında."
+
 msgid "The recorded settings are the same. The difference may be in the code."
 msgstr "Kaydedilen ayarlar aynı. Fark kodda olabilir."
 
@@ -23992,6 +24016,10 @@ msgstr "<0>{0}</0> Paradev rölesine bağlı olmadığı için çalıştırma at
 
 msgid "The run was skipped because this device isn't connected to the Paradev relay. Automations go through the relay even when they run on this device. Enable relay access, then run it again."
 msgstr "Bu cihaz Paradev rölesine bağlı olmadığı için çalıştırma atlandı. Otomasyonlar bu cihazda çalışsa bile röle üzerinden gider. Röle erişimini etkinleştirip yeniden çalıştırın."
+
+#. placeholder {0}: formatList(otherMetrics)
+msgid "The runs have: {0}"
+msgstr "Çalıştırmalarda olanlar: {0}"
 
 msgid "The same app runs natively on iPad, in portrait and landscape."
 msgstr "Aynı uygulama iPad'de yerel olarak, dikey ve yatay modda çalışır."
@@ -24915,8 +24943,8 @@ msgstr "Token/sn"
 msgid "Tomorrow"
 msgstr "Yarın"
 
-msgid "Too close to call: the results of {name} and the baseline overlap between seeds."
-msgstr "Karar vermek için çok yakın: {name} ve referansın sonuçları tohumlar arasında örtüşüyor."
+msgid "Too close to call: the gap between {name} and the baseline can come from the seed."
+msgstr "Karar vermek için çok yakın: {name} ile referans arasındaki fark tohumdan kaynaklanabilir."
 
 #. placeholder {0}: best.name
 #. placeholder {1}: number(best.mean)

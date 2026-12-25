@@ -33,14 +33,35 @@ test("one lucky run is not proof of an improvement", () => {
 	expect(results.verdict).toBe("unproven");
 });
 
-test("repeated seeds with no overlap prove an improvement", () => {
+test("repeated seeds with a clear gap prove an improvement", () => {
 	const base = [run("a", 1, 1), run("a", 2, 1.1)];
 	expect(
-		experimentResults([...base, run("b", 1, 0.7), run("b", 2, 0.79)], goal),
-	).toMatchObject({ verdict: "better", targetMet: true });
+		experimentResults([...base, run("b", 1, 0.5), run("b", 2, 0.55)], goal),
+	).toMatchObject({ verdict: "better", reason: null, targetMet: true });
 	expect(
 		experimentResults([...base, run("b", 1, 0.7), run("b", 2, 1.05)], goal),
-	).toMatchObject({ verdict: "unproven", targetMet: false });
+	).toMatchObject({ verdict: "unproven", reason: "close", targetMet: false });
+});
+
+test("repeating one seed does not make a result more certain", () => {
+	const results = experimentResults(
+		[run("a", 1, 1), run("a", 1, 1), run("b", 1, 0.5), run("b", 1, 0.5)],
+		goal,
+	);
+	expect(results).toMatchObject({ verdict: "unproven", reason: "seeds" });
+});
+
+test("a metric that no run writes shows the names that exist", () => {
+	const wrong = { ...goal, metric: "val_loss" };
+	expect(experimentResults([run("a", 1, 1)], wrong)).toMatchObject({
+		best: null,
+		otherMetrics: ["loss"],
+	});
+	expect(experimentResults([run("a", 1, 1)], goal).otherMetrics).toBeNull();
+	expect(
+		experimentResults([run("a", 1, 1, { status: "running" })], wrong)
+			.otherMetrics,
+	).toBeNull();
 });
 
 test("the same seed twice and changed code do not count as repeats", () => {

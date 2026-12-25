@@ -74,6 +74,7 @@ import { pythonVersion, readTrainingCompute } from "./compute";
 import {
 	AnvilExperiments,
 	assertExperimentAccepts,
+	assertMetricIsWritten,
 	experimentBudget,
 } from "./experiments";
 import {
@@ -89,6 +90,7 @@ import {
 } from "./gpu";
 import { GpuMonitor } from "./gpu-monitor";
 import { HubDownloads } from "./hugging-face";
+import type { KeepAwake } from "./keep-awake";
 import {
 	evaluationPayload,
 	LocalPlayground,
@@ -183,6 +185,8 @@ export interface AnvilRunsDependencies {
 	gpuOvertakeMs?: number;
 	notifyAgent?: (agent: TerminalAgentBinding, notice: AgentNotice) => void;
 	places?: PlacesDependencies;
+	/** Without it, the computer can go to sleep during a run. */
+	keepAwake?: KeepAwake;
 }
 interface ActiveRun {
 	id: string;
@@ -473,6 +477,8 @@ export class AnvilRuns {
 	) {
 		if (this.find(id)) return this.find(id);
 		this.assertAccepts(projectId, options.experimentId);
+		if (options.configuration?.recipe !== "evaluation")
+			await this.assertMetricIsWritten(options.experimentId);
 		if (spec.resume) await this.assertResumable(spec.resume);
 		await this.assertPlaceCanRun(spec, options);
 		const provenance = await this.provenance(projectId, workspaceId, spec, id);
@@ -578,6 +584,7 @@ export class AnvilRuns {
 		const started = this.find(newId);
 		if (started) return { run: started, differences };
 		this.assertAccepts(original.projectId, options.experimentId);
+		await this.assertMetricIsWritten(options.experimentId);
 		if (spec.resume) await this.assertResumable(spec.resume);
 		await this.assertPlaceCanRun(spec, options);
 		if (!exact) {
@@ -726,8 +733,18 @@ export class AnvilRuns {
 				set: { trainingLimits },
 			})
 			.run();
+		this.updateKeepAwake();
 		this.advance();
 		return this.limits();
+	}
+
+	/** A run on the user's own machine goes on without this computer. */
+	private updateKeepAwake() {
+		const { keepAwake } = this.dependencies;
+		if (!this.limits().keepAwake) return keepAwake?.stop();
+		keepAwake?.set(
+			[...this.active.values()].some(({ place }) => place?.kind !== "ssh"),
+		);
 	}
 
 	private require(id: string): Run {
@@ -744,6 +761,12 @@ export class AnvilRuns {
 				`The queue already holds ${maxQueuedRuns} runs, the limit on this host. Wait for a run to finish.`,
 			);
 		if (experimentId) assertExperimentAccepts(this.db, experimentId, projectId);
+	}
+
+	/** A proposal must pass this too, before a person sees it. */
+	async assertMetricIsWritten(experimentId: string | undefined) {
+		if (experimentId)
+			await assertMetricIsWritten(this.db, this.outputRoot, experimentId);
 	}
 
 	private async assertHasGpus(spec: RunSpec) {
@@ -1328,6 +1351,7 @@ export class AnvilRuns {
 	// The supervisor outlives the host, so shutdown does not wait for the trainer.
 	async stop() {
 		this.stopped = true;
+		this.dependencies.keepAwake?.stop();
 		this.recovery.resolve();
 		this.modelDownloads.stop();
 		this.gpus.stop();
@@ -2036,6 +2060,7 @@ export class AnvilRuns {
 			setTimeout(() => this.end(active, exitCode), OUTPUT_DRAIN_MS).unref();
 		});
 		this.active.set(id, active);
+		this.updateKeepAwake();
 		lease?.compromised.addEventListener(
 			"abort",
 			() => {
@@ -2241,6 +2266,7 @@ export class AnvilRuns {
 			return;
 		}
 		this.active.delete(active.id);
+		if (!this.stopped) this.updateKeepAwake();
 		void active.lease?.release();
 		this.notify(active.id, status, active.canceledBy);
 		this.advance();

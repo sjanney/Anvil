@@ -1467,8 +1467,8 @@ msgstr "{name} は {total} 件中 {position} 番目です。"
 
 #. placeholder {0}: number(best.mean)
 #. placeholder {1}: number(baseline.mean)
-msgid "{name} is better than the baseline with every seed: {metric} {0} instead of {1}"
-msgstr "{name} はすべてのシードでベースラインを上回りました: {metric} は {1} に対して {0}"
+msgid "{name} is better than the baseline: {metric} {0} instead of {1}"
+msgstr "{name} はベースラインより優れています：{metric} は {1} に対して {0}"
 
 #. js-lingui-explicit-id
 msgid "serverError.plugins.marketplaceBuiltinRemove"
@@ -3272,6 +3272,9 @@ msgstr "ローカルブランチも削除"
 
 msgid "Also delete local branches"
 msgstr "ローカルブランチも削除"
+
+msgid "Also for 10 minutes after a run, so that an agent can start the next one. A Mac with a closed lid still sleeps."
+msgstr "実行後 10 分間も対象です。その間にエージェントが次の実行を開始できます。ふたを閉じた Mac はスリープします。"
 
 #. placeholder {0}: base.name
 msgid "Also score {0}"
@@ -9516,6 +9519,9 @@ msgstr "すべての有料プランに Paradev Mobile、オートメーション
 msgid "Every publish is a version"
 msgstr "公開するたびにバージョンが残る"
 
+msgid "Every seed gave the same result. Check that the script uses ANVIL_SEED."
+msgstr "どのシードでも同じ結果になりました。スクリプトが ANVIL_SEED を使っているか確認してください。"
+
 msgid "Every star on <0>{repoSlug}</0>, plotted since launch."
 msgstr "<0>{repoSlug}</0>のすべてのスターを、公開時からプロットしています。"
 
@@ -12622,6 +12628,9 @@ msgstr "{planLabel} を維持"
 msgid "Keep {planName}"
 msgstr "{planName} を維持"
 
+msgid "Keep a Mac awake during runs"
+msgstr "実行中は Mac をスリープさせない"
+
 msgid "Keep current version"
 msgstr "現在のバージョンを維持"
 
@@ -15041,6 +15050,9 @@ msgstr "対応している形式のファイルがありません。"
 
 msgid "No files match your search"
 msgstr "検索に一致するファイルがありません"
+
+msgid "No finished run has the metric {metricKey}."
+msgstr "完了した実行に指標 {metricKey} がありません。"
 
 msgid "No fonts found."
 msgstr "フォントが見つかりません。"
@@ -20908,6 +20920,10 @@ msgstr "シード {0}"
 msgid "Seeds"
 msgstr "シード"
 
+#. placeholder {0}: formatNumber(seedsNeeded)
+msgid "Seeds that each setup needs to settle this: about {0}"
+msgstr "判定するために各設定に必要なシード数：約 {0}"
+
 msgid "Select"
 msgstr "Select"
 
@@ -23746,6 +23762,9 @@ msgstr "フル機能のワークスペース。エージェントを並列実行
 msgid "The funds and angels who back our team."
 msgstr "私たちのチームを支援するファンドとエンジェル投資家。"
 
+msgid "The gap is too small to prove with a few more seeds."
+msgstr "差が小さすぎるため、シードを少し追加しても証明できません。"
+
 msgid "The GPU ran out of memory."
 msgstr "GPU のメモリが不足しました。"
 
@@ -23953,6 +23972,11 @@ msgstr "プロバイダーが{0}を返しました。"
 msgid "The Python that has your training packages there."
 msgstr "そのマシンでトレーニング用パッケージがある Python です。"
 
+#. placeholder {0}: range.low
+#. placeholder {1}: range.high
+msgid "The real gain is likely between {0} and {1}."
+msgstr "実際の改善幅はおそらく {0} から {1} の間です。"
+
 msgid "The recorded settings are the same. The difference may be in the code."
 msgstr "記録された設定は同じです。違いはコードにあるかもしれません。"
 
@@ -23992,6 +24016,10 @@ msgstr "<0>{0}</0> がParadevリレーに接続されていないため、実行
 
 msgid "The run was skipped because this device isn't connected to the Paradev relay. Automations go through the relay even when they run on this device. Enable relay access, then run it again."
 msgstr "このデバイスがParadevリレーに接続されていないため、実行はスキップされました。オートメーションはこのデバイスで実行される場合もリレーを経由します。リレーアクセスを有効にしてから、もう一度実行してください。"
+
+#. placeholder {0}: formatList(otherMetrics)
+msgid "The runs have: {0}"
+msgstr "実行にある指標：{0}"
 
 msgid "The same app runs natively on iPad, in portrait and landscape."
 msgstr "同じアプリが iPad でネイティブに動作し、縦向きにも横向きにも対応します。"
@@ -24915,8 +24943,8 @@ msgstr "トークン/秒"
 msgid "Tomorrow"
 msgstr "明日"
 
-msgid "Too close to call: the results of {name} and the baseline overlap between seeds."
-msgstr "僅差で判定できません: {name} とベースラインの結果がシード間で重なっています。"
+msgid "Too close to call: the gap between {name} and the baseline can come from the seed."
+msgstr "僅差で判定できません：{name} とベースラインの差はシードによる可能性があります。"
 
 #. placeholder {0}: best.name
 #. placeholder {1}: number(best.mean)

@@ -21,6 +21,7 @@ import type { HostDb } from "../../db";
 import * as schema from "../../db/schema";
 import { AnvilRuns, type AnvilRunsDependencies } from "./anvil-runs";
 import { reserveGpus } from "./gpu";
+import { KeepAwake } from "./keep-awake";
 import type { AgentNotice } from "./notify-agent";
 
 const roomyDisk = { freeDiskBytes: () => null };
@@ -423,6 +424,64 @@ test("an experiment enforces its budget and decides itself if the goal is met", 
 	expect(() => runs.enqueue("project", spec("late"), "late", options)).toThrow(
 		"has ended",
 	);
+});
+
+test("an experiment stops new runs when no run writes its metric", async () => {
+	using host = setup();
+	const runs = host.open();
+	const { id: experimentId } = runs.experiments.start("project", undefined, {
+		goal: "Lower the loss",
+		metric: "val_loss",
+		direction: "min",
+		maxRuns: 10,
+		maxMinutes: 60,
+	});
+	const train = async (name: string, metrics: string) => {
+		await runs.launch("project", undefined, spec(name), {
+			id: name,
+			experimentId,
+		});
+		writeFileSync(join(host.root, name, "metrics.json"), metrics);
+		host.children.at(-1)?.emit("close", 0);
+	};
+	await train("first", '{"validation_loss":0.9}');
+	await train("second", '{"validation_loss":0.8}');
+	await expect(train("third", "{}")).rejects.toThrow(
+		"They wrote: validation_loss.",
+	);
+	expect((await runs.experiments.get(experimentId)).results).toMatchObject({
+		best: null,
+		otherMetrics: ["validation_loss"],
+	});
+	writeFileSync(join(host.root, "second", "metrics.json"), '{"val_loss":0.8}');
+	await train("third", '{"val_loss":0.7}');
+	expect(runs.find("third")?.status).toBe("succeeded");
+});
+
+test("the computer stays awake for a run, unless the user turned that off", async () => {
+	using host = setup();
+	let held = 0;
+	const keepAwake = new KeepAwake(() => {
+		held++;
+		return () => {
+			held--;
+		};
+	});
+	const runs = host.open(undefined, { keepAwake });
+	runs.enqueue("project", spec("one"), "one");
+	expect(held).toBe(1);
+	await runs.stop();
+	expect(held).toBe(0);
+
+	const again = host.open(undefined, { keepAwake });
+	again.setLimits({ keepAwake: false });
+	again.enqueue("project", spec("two"), "two");
+	expect(held).toBe(0);
+	again.setLimits({ keepAwake: true });
+	expect(held).toBe(1);
+	again.setLimits({ keepAwake: false });
+	expect(held).toBe(0);
+	await again.stop();
 });
 
 test("the list marks the runs whose saved code can be compared", async () => {

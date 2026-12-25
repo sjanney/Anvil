@@ -433,6 +433,7 @@ export function ComputeWorkbench({ view }: { view: string | undefined }) {
 									stallMinutes: data.limits.stallMinutes,
 									minFreeDiskGiB: data.limits.minFreeDiskGiB,
 									keepLastCheckpoints: data.limits.keepLastCheckpoints,
+									keepAwake: data.limits.keepAwake,
 								}}
 								spending={places.costs?.limits}
 								isSaving={save.isPending}

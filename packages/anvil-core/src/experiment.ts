@@ -1,5 +1,11 @@
 import { z } from "zod";
 import type { DataFingerprint, RunSpec, RunStatus } from "./run-spec";
+import {
+	compareSeeds,
+	type SeedComparison,
+	type SeedVerdict,
+	type UnprovenReason,
+} from "./seed-comparison";
 
 export const experimentInputSchema = z.object({
 	goal: z.string().trim().min(1).max(2000),
@@ -45,17 +51,21 @@ export interface ExperimentCandidate {
 	worst: number;
 }
 
-/**
- * `better` and `worse` need two or more seeds on each side, with no overlap
- * between their results. Anything less is `unproven`.
- */
-export type CandidateVerdict = "better" | "worse" | "unproven";
+export type CandidateVerdict = SeedVerdict;
 
 export interface ExperimentResults {
 	candidates: ExperimentCandidate[];
 	baseline: ExperimentCandidate | null;
 	best: ExperimentCandidate | null;
 	verdict: CandidateVerdict | null;
+	/** Why the verdict is `unproven`. The fields below are absent from an older host. */
+	reason?: UnprovenReason | null;
+	/** Seeds that both setups need in total to settle it. Null when too many. */
+	seedsNeeded?: number | null;
+	/** The best setup minus the baseline. */
+	difference?: SeedComparison["difference"];
+	/** Set when runs finished but none has the metric: the names that they do have. */
+	otherMetrics?: string[] | null;
 	targetMet: boolean;
 }
 
@@ -83,42 +93,74 @@ export function experimentResults(
 		groups.set(key, [...(groups.get(key) ?? []), { run, value }]);
 	}
 	const summaries = [...groups].map(([key, group]) => {
+		const bySeed = new Map<number, number[]>();
+		for (const { run, value } of group)
+			if (run.spec.seed !== undefined)
+				bySeed.set(run.spec.seed, [
+					...(bySeed.get(run.spec.seed) ?? []),
+					value,
+				]);
 		const values = group
 			.map(({ value }) => value)
 			.sort((a, b) => sign * (a - b));
 		const candidate: ExperimentCandidate = {
 			runIds: group.map(({ run }) => run.id),
-			seeds: new Set(
-				group.flatMap(({ run }) => (run.spec.seed ?? []) as number | []),
-			).size,
-			mean: values.reduce((sum, value) => sum + value, 0) / values.length,
+			seeds: bySeed.size,
+			mean: average(values),
 			best: values[0] as number,
 			worst: values.at(-1) as number,
 		};
-		return { key, candidate };
+		// The same seed again shows no more luck than once.
+		return { key, candidate, seedValues: [...bySeed.values()].map(average) };
 	});
 	const candidates = summaries.map(({ candidate }) => candidate);
 	const chosen = runs.find(({ id }) => id === baselineRunId);
-	const baseline =
-		(baselineRunId === null
-			? candidates[0]
-			: chosen &&
-				summaries.find(({ key }) => key === setupKey(chosen))?.candidate) ??
-		null;
+	const baselineSetup =
+		baselineRunId === null
+			? summaries[0]
+			: chosen && summaries.find(({ key }) => key === setupKey(chosen));
+	const bestSetup = [...summaries].sort(
+		(a, b) => sign * (a.candidate.mean - b.candidate.mean),
+	)[0];
 	candidates.sort((a, b) => sign * (a.mean - b.mean));
-	const best = candidates[0] ?? null;
+	const comparison =
+		bestSetup && baselineSetup && bestSetup !== baselineSetup
+			? compareSeeds(bestSetup.seedValues, baselineSetup.seedValues, {
+					direction,
+					tries: summaries.length - 1,
+				})
+			: null;
 	return {
 		candidates,
-		baseline,
-		best,
-		verdict:
-			best && baseline && best !== baseline
-				? compareCandidates(best, baseline, direction)
-				: null,
+		baseline: baselineSetup?.candidate ?? null,
+		best: bestSetup?.candidate ?? null,
+		verdict: comparison?.verdict ?? null,
+		reason: comparison?.reason ?? null,
+		seedsNeeded: comparison?.seedsNeeded ?? null,
+		difference: comparison?.difference ?? null,
+		otherMetrics: otherMetrics(runs, metric),
 		targetMet:
 			target !== null &&
 			candidates.some(({ worst }) => sign * (worst - target) <= 0),
 	};
+}
+
+const average = (values: number[]) =>
+	values.reduce((sum, value) => sum + value, 0) / values.length;
+
+/** Finds a metric name that no run writes, before it uses up the budget. */
+function otherMetrics(runs: readonly ExperimentRun[], metric: string) {
+	const finished = runs.filter(
+		({ status, metrics }) => status === "succeeded" && metrics,
+	);
+	if (
+		finished.length === 0 ||
+		finished.some(({ metrics }) => metrics && metric in metrics)
+	)
+		return null;
+	return [
+		...new Set(finished.flatMap(({ metrics }) => Object.keys(metrics ?? {}))),
+	].sort();
 }
 
 function setupKey({ id, spec, code, data }: ExperimentRun) {
@@ -132,16 +174,4 @@ function setupKey({ id, spec, code, data }: ExperimentRun) {
 		hashes.every(Boolean) ? hashes : id,
 		setup,
 	]);
-}
-
-export function compareCandidates(
-	candidate: ExperimentCandidate,
-	reference: ExperimentCandidate,
-	direction: "min" | "max",
-): CandidateVerdict {
-	if (candidate.seeds < 2 || reference.seeds < 2) return "unproven";
-	const sign = direction === "min" ? 1 : -1;
-	if (sign * (candidate.worst - reference.best) < 0) return "better";
-	if (sign * (candidate.best - reference.worst) > 0) return "worse";
-	return "unproven";
 }

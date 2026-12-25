@@ -104,7 +104,7 @@ export function ExperimentRecordView({
 	const needsSeeds =
 		isActive &&
 		results.verdict === "unproven" &&
-		setups.some(({ seeds }) => seeds < 2);
+		(setups.some(({ seeds }) => seeds < 2) || !!results.seedsNeeded);
 	const bars = [
 		{
 			key: "runs",

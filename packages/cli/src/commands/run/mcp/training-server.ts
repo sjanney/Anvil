@@ -302,7 +302,7 @@ export function createTrainingServer(
 		"experiment_get",
 		{
 			description:
-				"Get the runs, the remaining budget and the results of an experiment. Results group runs that differ only by seed. Runs whose data changed or is unknown are not repeats. The verdict compares the best candidate with the baseline, and is unproven unless both have two or more seeds and their results do not overlap.",
+				"Get the runs, the remaining budget and the results of an experiment. Results group runs that differ only by seed. Runs whose data changed or is unknown are not repeats. The verdict compares the best candidate with the baseline. It is unproven until the gap is larger than the seeds can explain, and more setups need a larger gap. Then reason says why, and seedsNeeded is about how many seeds each of the two needs in total. If otherMetrics is set, no finished run has the metric: these are the names that exist.",
 			inputSchema: { id: z.uuid().describe("Experiment ID") },
 			annotations: reads,
 		},
