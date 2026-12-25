@@ -8,6 +8,7 @@ import { clearDrafts, patchDraft } from "../../../../hooks/useDraftState";
 import { useTestModels } from "../../../../hooks/useTestModels";
 import { useTrainingRuns } from "../../../../hooks/useTrainingRuns";
 import { NewRunDialog } from "../../../NewRunDialog";
+import { DataCheck } from "../../../NewRunDialog/components/DataCheck";
 import {
 	FINE_TUNE_DEFAULTS,
 	type FineTuneDraft,
@@ -70,6 +71,7 @@ function OpenNewRun({
 			compute={compute}
 			places={places}
 			setup={<TrainingSetup />}
+			dataCheck={(input) => <DataCheck {...input} />}
 			guidedAvailable={!computeUnavailable}
 			isLaunching={launch.isPending}
 			launchError={launch.error ? errorMessage(launch.error) : null}

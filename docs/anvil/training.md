@@ -53,6 +53,11 @@ out. Training stops with an error if a loss is not a number.
 The recipe records the version of the model and the dataset on Hugging Face. A
 repeat or a resumed run uses the same versions.
 
+Before a run on a file starts, **Review** shows a check of the data: how many rows the
+recipe can read, copies, empty or broken rows, long rows, email addresses, API keys, card
+numbers, and one answer that most rows share. The check uses the code of the recipe. It does
+not stop you from starting the run.
+
 Each checkpoint keeps the optimizer, the step and the history. `resume` goes on
 to the number of steps of the first run. A checkpoint from an older Anvil keeps
 only the weights, so its step count starts again.
@@ -135,6 +140,7 @@ only the host on the same machine.
 | `run_launch`, `run_fine_tune`, `run_propose`, `run_again`, `run_resume`, `run_cancel` | Start, repeat and stop runs |
 | `run_list`, `run_get`, `run_logs`, `checkpoints_list`, `run_note`, `run_branch` | Read runs, save notes, make a branch |
 | `run_evaluate`, `run_answers`, `model_ask`, `runs_compare`, `run_code_diff` | Judge models and runs |
+| `dataset_check` | Find problems in a dataset |
 | `models_search`, `datasets_search`, `dataset_preview`, `projects_list`, `places_list`, `compute_status` | Find models, data and machines |
 | `training_setup` | Install the packages for fine-tuning |
 | `experiment_*`, `team_*`, `task_*` | Experiments and agent teams |
@@ -375,6 +381,7 @@ to be running.
 | `anvil run evaluate`, `anvil run ask <prompt>` | Score or try a model or a checkpoint |
 | `anvil run again <id>`, `resume <id>`, `compare <id> <id>` | Repeat, continue and compare runs |
 | `anvil run setup` | Install the packages for fine-tuning |
+| `anvil run check-data <file or id>` | Find problems in a dataset |
 | `anvil run limits` | Show or change the limits |
 
 A command in a terminal of the app always uses the Anvil that opened the terminal. In

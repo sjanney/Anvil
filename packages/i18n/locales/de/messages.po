@@ -3463,6 +3463,9 @@ msgstr "Anthropic hat diesen Token abgelehnt."
 msgid "Anvil also stops a run when its loss explodes or is not a number."
 msgstr "Anvil stoppt einen Lauf auch, wenn sein Loss explodiert oder keine Zahl ist."
 
+msgid "Anvil can check the data when Python has the training packages."
+msgstr "Anvil kann die Daten prüfen, wenn Python die Trainingspakete hat."
+
 msgid "Anvil can install them in its own Python, so yours does not change. They can take 6 GB of disk space."
 msgstr "Anvil kann sie in einem eigenen Python installieren, sodass sich deines nicht ändert. Sie können 6 GB Speicherplatz belegen."
 
@@ -3489,6 +3492,9 @@ msgstr "Anvil hat keine GPU gefunden. Läufe nutzen daher die CPU, einer nach de
 
 msgid "Anvil found no GPU. Runs there use the CPU."
 msgstr "Anvil hat keine GPU gefunden. Läufe dort nutzen die CPU."
+
+msgid "Anvil found no problems."
+msgstr "Anvil hat keine Probleme gefunden."
 
 msgid "Anvil has no saved code for this run. It saves the code of each run in a Git project."
 msgstr "Anvil hat für diesen Lauf keinen gespeicherten Code. In einem Git-Projekt speichert es den Code jedes Laufs."
@@ -4992,6 +4998,9 @@ msgstr "Bildschirminhalte aufnehmen"
 msgid "Card"
 msgstr "Karte"
 
+msgid "Card numbers"
+msgstr "Kartennummern"
+
 msgid "Careers"
 msgstr "Karriere"
 
@@ -5296,6 +5305,9 @@ msgstr "Pull Requests werden geprüft"
 
 msgid "Checking pull requests in {what}"
 msgstr "Pull Requests in {what} werden geprüft"
+
+msgid "Checking the data…"
+msgstr "Daten werden geprüft…"
 
 msgid "Checking the download…"
 msgstr "Download wird geprüft…"
@@ -6645,6 +6657,9 @@ msgstr "In die Zwischenablage kopiert."
 
 msgid "Copied!"
 msgstr "Kopiert!"
+
+msgid "Copies of another row"
+msgstr "Kopien einer anderen Zeile"
 
 msgid "Copy"
 msgstr "Kopieren"
@@ -8103,6 +8118,9 @@ msgstr "Daten"
 msgid "Data & APIs"
 msgstr "Daten und APIs"
 
+msgid "Data check"
+msgstr "Datenprüfung"
+
 msgid "Data display"
 msgstr "Datenanzeige"
 
@@ -9365,6 +9383,9 @@ msgstr "E-Mail"
 
 msgid "Email address"
 msgstr "E-Mail-Adresse"
+
+msgid "Email addresses"
+msgstr "E-Mail-Adressen"
 
 msgid "Email hidden"
 msgstr "E-Mail ausgeblendet"
@@ -10635,6 +10656,10 @@ msgstr "Erste Seite"
 
 msgid "First rows"
 msgstr "Erste Zeilen"
+
+#. placeholder {0}: formatList(examples.map(String))
+msgid "First rows: {0}"
+msgstr "Erste Zeilen: {0}"
 
 msgid "First time? Turn on device code sign-in in <0>ChatGPT settings</0>."
 msgstr "Zum ersten Mal? Aktiviere die Anmeldung per Gerätecode in den <0>ChatGPT-Einstellungen</0>."
@@ -13681,6 +13706,9 @@ msgstr "Logos"
 msgid "Logs"
 msgstr "Logs"
 
+msgid "Long rows, which can be cut off"
+msgstr "Lange Zeilen, die abgeschnitten werden können"
+
 msgid "Long-horizon reliability crosses a threshold. Work assigned at 6pm is mergeable at 9am often enough that not scheduling the overnight shift feels like leaving a factory idle."
 msgstr "Die Zuverlässigkeit über lange Zeiträume überschreitet eine Schwelle. Arbeit, die um 18 Uhr vergeben wird, ist um 9 Uhr so oft mergebar, dass es sich wie eine stillstehende Fabrik anfühlt, die Nachtschicht nicht einzuplanen."
 
@@ -14357,6 +14385,10 @@ msgstr "Mehr als ein Linear-Konto ist verbunden. Trenne Linear und verbinde dann
 
 msgid "More ways to create"
 msgstr "Weitere Erstellungsoptionen"
+
+#. placeholder {0}: uneven.label
+msgid "Most answers are “{0}”"
+msgstr "Die meisten Antworten sind „{0}“"
 
 msgid "most developers"
 msgstr "die meisten Entwickler"
@@ -20208,6 +20240,10 @@ msgstr "Zeilen geändert"
 msgid "Rows per page"
 msgstr "Zeilen pro Seite"
 
+#. placeholder {0}: formatList(examples.map(String))
+msgid "Rows: {0}"
+msgstr "Zeilen: {0}"
+
 msgid "Run"
 msgstr "Ausführen"
 
@@ -25350,6 +25386,11 @@ msgstr "Trainiert"
 
 msgid "Training {activeName}"
 msgstr "Trainiert {activeName}"
+
+#. placeholder {0}: formatNumber(usable)
+#. placeholder {1}: formatNumber(rows)
+msgid "Training can use {0} of {1} rows."
+msgstr "Das Training kann {0} von {1} Zeilen verwenden."
 
 msgid "Training could not be set up"
 msgstr "Das Training konnte nicht eingerichtet werden"

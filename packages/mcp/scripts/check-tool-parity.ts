@@ -93,6 +93,7 @@ const CLI_ONLY = new Set([
 	"run ask",
 	"run branch",
 	"run cancel",
+	"run check-data",
 	"run compare",
 	"run evaluate",
 	"run export",

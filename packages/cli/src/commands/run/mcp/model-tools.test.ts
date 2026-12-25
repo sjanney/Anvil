@@ -116,3 +116,17 @@ test("the setup starts only when the agent asks for it", async () => {
 	expect(starts).toBe(1);
 	expect(result.structuredContent).toEqual({ setup: { state: "running" } });
 });
+
+test("a dataset check reads the file of the named project", async () => {
+	const calls: unknown[] = [];
+	const call = await connect({
+		datasetCheck: {
+			query: async (input: unknown) => {
+				calls.push(input);
+				return { state: "no-packages" };
+			},
+		},
+	});
+	await call("dataset_check", { dataset: "rows.jsonl", project: "Demo" });
+	expect(calls).toMatchObject([{ projectId: "Demo", dataset: "rows.jsonl" }]);
+});

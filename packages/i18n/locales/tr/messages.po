@@ -3463,6 +3463,9 @@ msgstr "Anthropic bu token'ı reddetti."
 msgid "Anvil also stops a run when its loss explodes or is not a number."
 msgstr "Anvil, kaybı aşırı büyüyen veya sayı olmayan bir çalıştırmayı da durdurur."
 
+msgid "Anvil can check the data when Python has the training packages."
+msgstr "Python'da eğitim paketleri olduğunda Anvil verileri denetleyebilir."
+
 msgid "Anvil can install them in its own Python, so yours does not change. They can take 6 GB of disk space."
 msgstr "Anvil bunları kendi Python'una kurabilir, böylece sizinki değişmez. 6 GB disk alanı kaplayabilirler."
 
@@ -3489,6 +3492,9 @@ msgstr "Anvil GPU bulamadı, bu yüzden çalıştırmalar sırayla CPU’yu kull
 
 msgid "Anvil found no GPU. Runs there use the CPU."
 msgstr "Anvil GPU bulamadı. Oradaki çalıştırmalar CPU kullanır."
+
+msgid "Anvil found no problems."
+msgstr "Anvil hiçbir sorun bulmadı."
 
 msgid "Anvil has no saved code for this run. It saves the code of each run in a Git project."
 msgstr "Anvil’de bu çalıştırmanın kayıtlı kodu yok. Anvil, Git projelerinde her çalıştırmanın kodunu kaydeder."
@@ -4992,6 +4998,9 @@ msgstr "Ekranınızın içeriğini yakalama"
 msgid "Card"
 msgstr "Kart"
 
+msgid "Card numbers"
+msgstr "Kart numaraları"
+
 msgid "Careers"
 msgstr "Kariyer"
 
@@ -5296,6 +5305,9 @@ msgstr "Pull request'ler kontrol ediliyor"
 
 msgid "Checking pull requests in {what}"
 msgstr "{what} içindeki pull request'ler kontrol ediliyor"
+
+msgid "Checking the data…"
+msgstr "Veriler denetleniyor…"
 
 msgid "Checking the download…"
 msgstr "İndirme doğrulanıyor…"
@@ -6645,6 +6657,9 @@ msgstr "Panoya kopyalandı."
 
 msgid "Copied!"
 msgstr "Kopyalandı!"
+
+msgid "Copies of another row"
+msgstr "Başka bir satırın kopyaları"
 
 msgid "Copy"
 msgstr "Kopyala"
@@ -8103,6 +8118,9 @@ msgstr "Veri"
 msgid "Data & APIs"
 msgstr "Veri ve API'ler"
 
+msgid "Data check"
+msgstr "Veri denetimi"
+
 msgid "Data display"
 msgstr "Veri gösterimi"
 
@@ -9365,6 +9383,9 @@ msgstr "E-posta"
 
 msgid "Email address"
 msgstr "E-posta adresi"
+
+msgid "Email addresses"
+msgstr "E-posta adresleri"
 
 msgid "Email hidden"
 msgstr "E-posta gizli"
@@ -10635,6 +10656,10 @@ msgstr "İlk sayfa"
 
 msgid "First rows"
 msgstr "İlk satırlar"
+
+#. placeholder {0}: formatList(examples.map(String))
+msgid "First rows: {0}"
+msgstr "İlk satırlar: {0}"
 
 msgid "First time? Turn on device code sign-in in <0>ChatGPT settings</0>."
 msgstr "İlk kez mi? <0>ChatGPT ayarlarında</0> cihaz koduyla oturum açmayı etkinleştirin."
@@ -13681,6 +13706,9 @@ msgstr "Logolar"
 msgid "Logs"
 msgstr "Günlükler"
 
+msgid "Long rows, which can be cut off"
+msgstr "Kesilebilecek uzun satırlar"
+
 msgid "Long-horizon reliability crosses a threshold. Work assigned at 6pm is mergeable at 9am often enough that not scheduling the overnight shift feels like leaving a factory idle."
 msgstr "Uzun vadeli güvenilirlik bir eşiği aşar. Akşam 18.00'de verilen iş, sabah 09.00'da yeterince sık birleştirilebilir hâle gelir; gece vardiyasını planlamamak, fabrikayı boş bırakmak gibi hissettirir."
 
@@ -14357,6 +14385,10 @@ msgstr "Birden fazla Linear hesabı bağlı. Linear bağlantısını kesin, ard�
 
 msgid "More ways to create"
 msgstr "Diğer oluşturma yolları"
+
+#. placeholder {0}: uneven.label
+msgid "Most answers are “{0}”"
+msgstr "Yanıtların çoğu “{0}”"
 
 msgid "most developers"
 msgstr "çoğu geliştirici"
@@ -20208,6 +20240,10 @@ msgstr "Satırlar değişti"
 msgid "Rows per page"
 msgstr "Sayfa başına satır"
 
+#. placeholder {0}: formatList(examples.map(String))
+msgid "Rows: {0}"
+msgstr "Satırlar: {0}"
+
 msgid "Run"
 msgstr "Çalıştır"
 
@@ -25350,6 +25386,11 @@ msgstr "Eğitiliyor"
 
 msgid "Training {activeName}"
 msgstr "{activeName} eğitiliyor"
+
+#. placeholder {0}: formatNumber(usable)
+#. placeholder {1}: formatNumber(rows)
+msgid "Training can use {0} of {1} rows."
+msgstr "Eğitim, {1} satırdan {0} tanesini kullanabilir."
 
 msgid "Training could not be set up"
 msgstr "Eğitim kurulamadı"

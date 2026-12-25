@@ -3463,6 +3463,9 @@ msgstr "Anthropic a rejeté ce jeton."
 msgid "Anvil also stops a run when its loss explodes or is not a number."
 msgstr "Anvil arrête aussi une exécution quand sa perte explose ou n’est pas un nombre."
 
+msgid "Anvil can check the data when Python has the training packages."
+msgstr "Anvil peut vérifier les données lorsque Python contient les paquets d’entraînement."
+
 msgid "Anvil can install them in its own Python, so yours does not change. They can take 6 GB of disk space."
 msgstr "Anvil peut les installer dans son propre Python, donc le vôtre ne change pas. Ils peuvent occuper 6 Go d’espace disque."
 
@@ -3489,6 +3492,9 @@ msgstr "Anvil n’a trouvé aucun GPU : les exécutions utilisent le CPU, une à
 
 msgid "Anvil found no GPU. Runs there use the CPU."
 msgstr "Anvil n'a trouvé aucun GPU. Les exécutions y utilisent le CPU."
+
+msgid "Anvil found no problems."
+msgstr "Anvil n’a trouvé aucun problème."
 
 msgid "Anvil has no saved code for this run. It saves the code of each run in a Git project."
 msgstr "Anvil n’a pas de code enregistré pour cette exécution. Il enregistre le code de chaque exécution dans un projet Git."
@@ -4992,6 +4998,9 @@ msgstr "Capturer le contenu de votre écran"
 msgid "Card"
 msgstr "Carte"
 
+msgid "Card numbers"
+msgstr "Numéros de carte"
+
 msgid "Careers"
 msgstr "Carrières"
 
@@ -5296,6 +5305,9 @@ msgstr "Vérification des pull requests"
 
 msgid "Checking pull requests in {what}"
 msgstr "Vérification des pull requests de {what}"
+
+msgid "Checking the data…"
+msgstr "Vérification des données…"
 
 msgid "Checking the download…"
 msgstr "Vérification du téléchargement…"
@@ -6645,6 +6657,9 @@ msgstr "Copié dans le presse-papiers."
 
 msgid "Copied!"
 msgstr "Copié !"
+
+msgid "Copies of another row"
+msgstr "Copies d’une autre ligne"
 
 msgid "Copy"
 msgstr "Copier"
@@ -8103,6 +8118,9 @@ msgstr "Données"
 msgid "Data & APIs"
 msgstr "Données et API"
 
+msgid "Data check"
+msgstr "Vérification des données"
+
 msgid "Data display"
 msgstr "Affichage des données"
 
@@ -9365,6 +9383,9 @@ msgstr "E-mail"
 
 msgid "Email address"
 msgstr "Adresse e-mail"
+
+msgid "Email addresses"
+msgstr "Adresses e-mail"
 
 msgid "Email hidden"
 msgstr "E-mail masqué"
@@ -10635,6 +10656,10 @@ msgstr "Première page"
 
 msgid "First rows"
 msgstr "Premières lignes"
+
+#. placeholder {0}: formatList(examples.map(String))
+msgid "First rows: {0}"
+msgstr "Premières lignes : {0}"
 
 msgid "First time? Turn on device code sign-in in <0>ChatGPT settings</0>."
 msgstr "Première fois ? Activez la connexion par code d'appareil dans les <0>paramètres de ChatGPT</0>."
@@ -13681,6 +13706,9 @@ msgstr "Logos"
 msgid "Logs"
 msgstr "Journaux"
 
+msgid "Long rows, which can be cut off"
+msgstr "Lignes longues, qui peuvent être coupées"
+
 msgid "Long-horizon reliability crosses a threshold. Work assigned at 6pm is mergeable at 9am often enough that not scheduling the overnight shift feels like leaving a factory idle."
 msgstr "La fiabilité sur longue durée franchit un seuil. Le travail confié à 18 h est fusionnable à 9 h assez souvent pour que ne pas programmer l'équipe de nuit revienne à laisser une usine à l'arrêt."
 
@@ -14357,6 +14385,10 @@ msgstr "Plusieurs comptes Linear sont connectés. Déconnectez Linear, puis conn
 
 msgid "More ways to create"
 msgstr "Autres façons de créer"
+
+#. placeholder {0}: uneven.label
+msgid "Most answers are “{0}”"
+msgstr "La plupart des réponses sont « {0} »"
 
 msgid "most developers"
 msgstr "la plupart des développeurs"
@@ -20208,6 +20240,10 @@ msgstr "Lignes modifiées"
 msgid "Rows per page"
 msgstr "Lignes par page"
 
+#. placeholder {0}: formatList(examples.map(String))
+msgid "Rows: {0}"
+msgstr "Lignes : {0}"
+
 msgid "Run"
 msgstr "Exécuter"
 
@@ -25350,6 +25386,11 @@ msgstr "En entraînement"
 
 msgid "Training {activeName}"
 msgstr "Entraînement de {activeName}"
+
+#. placeholder {0}: formatNumber(usable)
+#. placeholder {1}: formatNumber(rows)
+msgid "Training can use {0} of {1} rows."
+msgstr "L’entraînement peut utiliser {0} lignes sur {1}."
 
 msgid "Training could not be set up"
 msgstr "L’entraînement n’a pas pu être configuré"

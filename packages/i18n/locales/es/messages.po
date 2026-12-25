@@ -3463,6 +3463,9 @@ msgstr "Anthropic rechazó este token."
 msgid "Anvil also stops a run when its loss explodes or is not a number."
 msgstr "Anvil también detiene una ejecución si su pérdida se dispara o no es un número."
 
+msgid "Anvil can check the data when Python has the training packages."
+msgstr "Anvil puede comprobar los datos cuando Python tiene los paquetes de entrenamiento."
+
 msgid "Anvil can install them in its own Python, so yours does not change. They can take 6 GB of disk space."
 msgstr "Anvil puede instalarlos en su propio Python, así que el tuyo no cambia. Pueden ocupar 6 GB de espacio en disco."
 
@@ -3489,6 +3492,9 @@ msgstr "Anvil no encontró ninguna GPU, así que las ejecuciones usan la CPU, de
 
 msgid "Anvil found no GPU. Runs there use the CPU."
 msgstr "Anvil no encontró ninguna GPU. Las ejecuciones allí usan la CPU."
+
+msgid "Anvil found no problems."
+msgstr "Anvil no encontró problemas."
 
 msgid "Anvil has no saved code for this run. It saves the code of each run in a Git project."
 msgstr "Anvil no tiene código guardado de esta ejecución. Guarda el código de cada ejecución en un proyecto de Git."
@@ -4992,6 +4998,9 @@ msgstr "Capturar el contenido de tu pantalla"
 msgid "Card"
 msgstr "Tarjeta"
 
+msgid "Card numbers"
+msgstr "Números de tarjeta"
+
 msgid "Careers"
 msgstr "Empleo"
 
@@ -5296,6 +5305,9 @@ msgstr "Comprobando los pull requests"
 
 msgid "Checking pull requests in {what}"
 msgstr "Comprobando los pull requests de {what}"
+
+msgid "Checking the data…"
+msgstr "Comprobando los datos…"
 
 msgid "Checking the download…"
 msgstr "Comprobando la descarga…"
@@ -6645,6 +6657,9 @@ msgstr "Copiado al portapapeles."
 
 msgid "Copied!"
 msgstr "¡Copiado!"
+
+msgid "Copies of another row"
+msgstr "Copias de otra fila"
 
 msgid "Copy"
 msgstr "Copiar"
@@ -8103,6 +8118,9 @@ msgstr "Datos"
 msgid "Data & APIs"
 msgstr "Datos y APIs"
 
+msgid "Data check"
+msgstr "Comprobación de datos"
+
 msgid "Data display"
 msgstr "Visualización de datos"
 
@@ -9365,6 +9383,9 @@ msgstr "Correo electrónico"
 
 msgid "Email address"
 msgstr "Dirección de correo electrónico"
+
+msgid "Email addresses"
+msgstr "Direcciones de correo"
 
 msgid "Email hidden"
 msgstr "Correo oculto"
@@ -10635,6 +10656,10 @@ msgstr "Primera página"
 
 msgid "First rows"
 msgstr "Primeras filas"
+
+#. placeholder {0}: formatList(examples.map(String))
+msgid "First rows: {0}"
+msgstr "Primeras filas: {0}"
 
 msgid "First time? Turn on device code sign-in in <0>ChatGPT settings</0>."
 msgstr "¿Primera vez? Activa el inicio de sesión con código de dispositivo en la <0>configuración de ChatGPT</0>."
@@ -13681,6 +13706,9 @@ msgstr "Logotipos"
 msgid "Logs"
 msgstr "Registros"
 
+msgid "Long rows, which can be cut off"
+msgstr "Filas largas, que pueden cortarse"
+
 msgid "Long-horizon reliability crosses a threshold. Work assigned at 6pm is mergeable at 9am often enough that not scheduling the overnight shift feels like leaving a factory idle."
 msgstr "La fiabilidad a largo plazo cruza un umbral. El trabajo asignado a las 18:00 se puede fusionar a las 9:00 con la frecuencia suficiente como para que no programar el turno de noche se sienta como dejar una fábrica parada."
 
@@ -14357,6 +14385,10 @@ msgstr "Hay más de una cuenta de Linear conectada. Desconecta Linear y luego co
 
 msgid "More ways to create"
 msgstr "Más formas de crear"
+
+#. placeholder {0}: uneven.label
+msgid "Most answers are “{0}”"
+msgstr "La mayoría de las respuestas son «{0}»"
 
 msgid "most developers"
 msgstr "la mayoría de los desarrolladores"
@@ -20208,6 +20240,10 @@ msgstr "Filas modificadas"
 msgid "Rows per page"
 msgstr "Filas por página"
 
+#. placeholder {0}: formatList(examples.map(String))
+msgid "Rows: {0}"
+msgstr "Filas: {0}"
+
 msgid "Run"
 msgstr "Ejecutar"
 
@@ -25350,6 +25386,11 @@ msgstr "Entrenando"
 
 msgid "Training {activeName}"
 msgstr "Entrenando {activeName}"
+
+#. placeholder {0}: formatNumber(usable)
+#. placeholder {1}: formatNumber(rows)
+msgid "Training can use {0} of {1} rows."
+msgstr "El entrenamiento puede usar {0} de {1} filas."
 
 msgid "Training could not be set up"
 msgstr "No se pudo configurar el entrenamiento"

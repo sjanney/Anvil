@@ -11,6 +11,7 @@ import { rm } from "node:fs/promises";
 import { dirname, join, resolve, sep } from "node:path";
 import {
 	DEFAULT_TRAINING_LIMITS,
+	isDatasetFile,
 	isPaidPlace,
 	minFreeDiskGiB,
 	newestFirst,
@@ -71,6 +72,7 @@ import {
 	readCheckpoints,
 } from "./checkpoints";
 import { pythonVersion, readTrainingCompute } from "./compute";
+import { checkDataset } from "./dataset-check";
 import {
 	AnvilExperiments,
 	assertExperimentAccepts,
@@ -669,6 +671,33 @@ export class AnvilRuns {
 		if (own && existsSync(resolve(own, path))) return path;
 		if (main && existsSync(resolve(main, path))) return resolve(main, path);
 		return null;
+	}
+
+	checkDataset(
+		projectId: string,
+		workspaceId: string | undefined,
+		dataset: string,
+	) {
+		const cwd =
+			(workspaceId && this.workspacePath(projectId, workspaceId)) ||
+			this.projectPath(projectId);
+		if (!cwd)
+			throw new TrainingError(
+				"NOT_FOUND",
+				"The project is unavailable on this host.",
+			);
+		const found = isDatasetFile(dataset)
+			? this.findData(projectId, workspaceId, dataset)
+			: dataset;
+		if (!found)
+			throw new TrainingError(
+				"PRECONDITION_FAILED",
+				`The dataset file does not exist: ${dataset}. Give a path relative to the project, or a full path.`,
+			);
+		return checkDataset(found, {
+			interpreter: this.pythonPath() ?? undefined,
+			cwd,
+		});
 	}
 
 	note(id: string, notes: { hypothesis?: string; conclusion?: string }) {

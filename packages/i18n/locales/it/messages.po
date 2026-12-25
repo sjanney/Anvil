@@ -3463,6 +3463,9 @@ msgstr "Anthropic ha rifiutato questo token."
 msgid "Anvil also stops a run when its loss explodes or is not a number."
 msgstr "Anvil interrompe un’esecuzione anche quando la sua loss esplode o non è un numero."
 
+msgid "Anvil can check the data when Python has the training packages."
+msgstr "Anvil può controllare i dati quando Python ha i pacchetti di addestramento."
+
 msgid "Anvil can install them in its own Python, so yours does not change. They can take 6 GB of disk space."
 msgstr "Anvil può installarli in un proprio Python, quindi il tuo non cambia. Possono occupare 6 GB di spazio su disco."
 
@@ -3489,6 +3492,9 @@ msgstr "Anvil non ha trovato GPU, quindi le esecuzioni usano la CPU, una alla vo
 
 msgid "Anvil found no GPU. Runs there use the CPU."
 msgstr "Anvil non ha trovato GPU. Le esecuzioni lì usano la CPU."
+
+msgid "Anvil found no problems."
+msgstr "Anvil non ha trovato problemi."
 
 msgid "Anvil has no saved code for this run. It saves the code of each run in a Git project."
 msgstr "Anvil non ha codice salvato per questa esecuzione. Salva il codice di ogni esecuzione in un progetto Git."
@@ -4992,6 +4998,9 @@ msgstr "Acquisire i contenuti dello schermo"
 msgid "Card"
 msgstr "Scheda"
 
+msgid "Card numbers"
+msgstr "Numeri di carta"
+
 msgid "Careers"
 msgstr "Lavora con noi"
 
@@ -5296,6 +5305,9 @@ msgstr "Controllo delle pull request"
 
 msgid "Checking pull requests in {what}"
 msgstr "Controllo delle pull request di {what}"
+
+msgid "Checking the data…"
+msgstr "Controllo dei dati…"
 
 msgid "Checking the download…"
 msgstr "Verifica del download…"
@@ -6645,6 +6657,9 @@ msgstr "Copiato negli appunti."
 
 msgid "Copied!"
 msgstr "Copiato!"
+
+msgid "Copies of another row"
+msgstr "Copie di un'altra riga"
 
 msgid "Copy"
 msgstr "Copia"
@@ -8103,6 +8118,9 @@ msgstr "Dati"
 msgid "Data & APIs"
 msgstr "Dati e API"
 
+msgid "Data check"
+msgstr "Controllo dei dati"
+
 msgid "Data display"
 msgstr "Visualizzazione dei dati"
 
@@ -9365,6 +9383,9 @@ msgstr "Email"
 
 msgid "Email address"
 msgstr "Indirizzo email"
+
+msgid "Email addresses"
+msgstr "Indirizzi email"
 
 msgid "Email hidden"
 msgstr "Email nascosta"
@@ -10635,6 +10656,10 @@ msgstr "Prima pagina"
 
 msgid "First rows"
 msgstr "Prime righe"
+
+#. placeholder {0}: formatList(examples.map(String))
+msgid "First rows: {0}"
+msgstr "Prime righe: {0}"
 
 msgid "First time? Turn on device code sign-in in <0>ChatGPT settings</0>."
 msgstr "Prima volta? Attiva l'accesso con codice dispositivo nelle <0>impostazioni di ChatGPT</0>."
@@ -13681,6 +13706,9 @@ msgstr "Loghi"
 msgid "Logs"
 msgstr "Log"
 
+msgid "Long rows, which can be cut off"
+msgstr "Righe lunghe, che possono essere tagliate"
+
 msgid "Long-horizon reliability crosses a threshold. Work assigned at 6pm is mergeable at 9am often enough that not scheduling the overnight shift feels like leaving a factory idle."
 msgstr "L'affidabilità sul lungo periodo supera una soglia. Il lavoro assegnato alle 18 è pronto per il merge alle 9 abbastanza spesso che non programmare il turno di notte sembra lasciare una fabbrica ferma."
 
@@ -14357,6 +14385,10 @@ msgstr "È collegato più di un account Linear. Scollega Linear, poi collega l'a
 
 msgid "More ways to create"
 msgstr "Altri modi per creare"
+
+#. placeholder {0}: uneven.label
+msgid "Most answers are “{0}”"
+msgstr "La maggior parte delle risposte è “{0}”"
 
 msgid "most developers"
 msgstr "la maggior parte degli sviluppatori"
@@ -20208,6 +20240,10 @@ msgstr "Righe modificate"
 msgid "Rows per page"
 msgstr "Righe per pagina"
 
+#. placeholder {0}: formatList(examples.map(String))
+msgid "Rows: {0}"
+msgstr "Righe: {0}"
+
 msgid "Run"
 msgstr "Esegui"
 
@@ -25350,6 +25386,11 @@ msgstr "In addestramento"
 
 msgid "Training {activeName}"
 msgstr "Addestramento di {activeName}"
+
+#. placeholder {0}: formatNumber(usable)
+#. placeholder {1}: formatNumber(rows)
+msgid "Training can use {0} of {1} rows."
+msgstr "L'addestramento può usare {0} righe su {1}."
 
 msgid "Training could not be set up"
 msgstr "Impossibile configurare l'addestramento"

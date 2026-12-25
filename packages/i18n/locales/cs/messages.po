@@ -3463,6 +3463,9 @@ msgstr "Anthropic tento token odmítl."
 msgid "Anvil also stops a run when its loss explodes or is not a number."
 msgstr "Anvil také zastaví běh, když jeho ztráta prudce vzroste nebo není číslo."
 
+msgid "Anvil can check the data when Python has the training packages."
+msgstr "Anvil může data zkontrolovat, když má Python trénovací balíčky."
+
 msgid "Anvil can install them in its own Python, so yours does not change. They can take 6 GB of disk space."
 msgstr "Anvil je může nainstalovat do vlastního Pythonu, takže ten váš se nezmění. Mohou zabrat 6 GB místa na disku."
 
@@ -3489,6 +3492,9 @@ msgstr "Anvil nenašel žádnou GPU, takže běhy používají CPU, jeden po dru
 
 msgid "Anvil found no GPU. Runs there use the CPU."
 msgstr "Anvil nenašel žádné GPU. Běhy tam používají CPU."
+
+msgid "Anvil found no problems."
+msgstr "Anvil nenašel žádné problémy."
 
 msgid "Anvil has no saved code for this run. It saves the code of each run in a Git project."
 msgstr "Anvil nemá pro tento běh uložený kód. Kód každého běhu ukládá v projektu Git."
@@ -4992,6 +4998,9 @@ msgstr "Zaznamenávat obsah obrazovky"
 msgid "Card"
 msgstr "Karta"
 
+msgid "Card numbers"
+msgstr "Čísla karet"
+
 msgid "Careers"
 msgstr "Kariéra"
 
@@ -5296,6 +5305,9 @@ msgstr "Kontroluji pull requesty"
 
 msgid "Checking pull requests in {what}"
 msgstr "Kontroluji pull requesty v {what}"
+
+msgid "Checking the data…"
+msgstr "Kontrolují se data…"
 
 msgid "Checking the download…"
 msgstr "Kontroluji stažený soubor…"
@@ -6645,6 +6657,9 @@ msgstr "Zkopírováno do schránky."
 
 msgid "Copied!"
 msgstr "Zkopírováno!"
+
+msgid "Copies of another row"
+msgstr "Kopie jiného řádku"
 
 msgid "Copy"
 msgstr "Kopírovat"
@@ -8103,6 +8118,9 @@ msgstr "Data"
 msgid "Data & APIs"
 msgstr "Data a API"
 
+msgid "Data check"
+msgstr "Kontrola dat"
+
 msgid "Data display"
 msgstr "Zobrazení dat"
 
@@ -9365,6 +9383,9 @@ msgstr "E-mail"
 
 msgid "Email address"
 msgstr "E-mailová adresa"
+
+msgid "Email addresses"
+msgstr "E-mailové adresy"
 
 msgid "Email hidden"
 msgstr "E-mail skrytý"
@@ -10635,6 +10656,10 @@ msgstr "První stránka"
 
 msgid "First rows"
 msgstr "První řádky"
+
+#. placeholder {0}: formatList(examples.map(String))
+msgid "First rows: {0}"
+msgstr "První řádky: {0}"
 
 msgid "First time? Turn on device code sign-in in <0>ChatGPT settings</0>."
 msgstr "Poprvé? Zapněte přihlášení kódem zařízení v <0>nastavení ChatGPT</0>."
@@ -13681,6 +13706,9 @@ msgstr "Loga"
 msgid "Logs"
 msgstr "Protokoly"
 
+msgid "Long rows, which can be cut off"
+msgstr "Dlouhé řádky, které mohou být oříznuty"
+
 msgid "Long-horizon reliability crosses a threshold. Work assigned at 6pm is mergeable at 9am often enough that not scheduling the overnight shift feels like leaving a factory idle."
 msgstr "Spolehlivost na dlouhém horizontu překročí práh. Práce zadaná v 18:00 je v 9:00 připravená ke sloučení tak často, že neplánovat noční směnu působí jako nechat továrnu stát."
 
@@ -14357,6 +14385,10 @@ msgstr "Je připojeno více účtů Linear. Odpojte Linear a pak připojte úče
 
 msgid "More ways to create"
 msgstr "Další způsoby vytvoření"
+
+#. placeholder {0}: uneven.label
+msgid "Most answers are “{0}”"
+msgstr "Většina odpovědí je „{0}“"
 
 msgid "most developers"
 msgstr "většina vývojářů"
@@ -20208,6 +20240,10 @@ msgstr "Změněny řádky"
 msgid "Rows per page"
 msgstr "Řádků na stránku"
 
+#. placeholder {0}: formatList(examples.map(String))
+msgid "Rows: {0}"
+msgstr "Řádky: {0}"
+
 msgid "Run"
 msgstr "Spustit"
 
@@ -25350,6 +25386,11 @@ msgstr "Trénuje"
 
 msgid "Training {activeName}"
 msgstr "Trénuje se {activeName}"
+
+#. placeholder {0}: formatNumber(usable)
+#. placeholder {1}: formatNumber(rows)
+msgid "Training can use {0} of {1} rows."
+msgstr "Trénování může použít {0} z {1} řádků."
 
 msgid "Training could not be set up"
 msgstr "Trénování se nepodařilo nastavit"

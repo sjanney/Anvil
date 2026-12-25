@@ -118,7 +118,11 @@ async function chooseRecipe(name: string) {
 }
 
 export const FineTune: Story = {
-	args: { guidedAvailable: true, compute: COMPUTE },
+	args: {
+		guidedAvailable: true,
+		compute: COMPUTE,
+		dataCheck: ({ dataset }) => <p>Checked {dataset}</p>,
+	},
 	play: async ({ args }) => {
 		const dialog = within(document.body);
 		await userEvent.type(
@@ -131,6 +135,7 @@ export const FineTune: Story = {
 		);
 		await userEvent.click(dialog.getByRole("button", { name: "Review" }));
 		await expect(await dialog.findByText("Apple M4 Pro")).toBeVisible();
+		await expect(dialog.getByText("Checked data/tickets.jsonl")).toBeVisible();
 		await userEvent.click(dialog.getByRole("button", { name: "Start run" }));
 		await expect(args.onLaunch).toHaveBeenCalledWith({
 			projectId: "proj-support",

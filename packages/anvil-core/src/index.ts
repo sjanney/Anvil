@@ -1,4 +1,9 @@
 export * from "./checkpoints";
+export {
+	type DatasetCheck,
+	datasetCheckSchema,
+	datasetCheckScript,
+} from "./dataset-check";
 export { type DatasetFormat, datasetFormat } from "./dataset-format";
 export * from "./experiment";
 export * from "./place";
