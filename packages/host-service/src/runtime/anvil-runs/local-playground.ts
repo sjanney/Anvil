@@ -19,12 +19,14 @@ const MAX_PROBLEM = 8192;
 
 type PlaygroundRequest = Pick<
 	z.output<typeof playgroundInput>,
-	"prompt" | "maxTokens" | "system" | "temperature"
+	"prompt" | "maxTokens" | "system" | "temperature" | "history"
 >;
 
 const answerSchema = z.object({
 	text: z.string(),
 	cut: z.boolean(),
+	/** Earlier questions that did not fit in the context of the model. */
+	leftOut: z.number(),
 	canStay: z.boolean(),
 });
 
@@ -152,14 +154,18 @@ export class LocalPlayground {
 			]);
 			model = this.take(key) ?? new LoadedModel(interpreter, source);
 			this.current = model;
-			const { prompt, maxTokens, system, temperature } = input;
+			const { prompt, maxTokens, system, temperature, history } = input;
 			const answer = await model.answer(
-				{ prompt, maxTokens, system, temperature },
+				{ prompt, maxTokens, system, temperature, history },
 				signal,
 			);
 			canStay = answer.canStay && !this.mustFree;
 			if (canStay) this.loaded.set(key, model);
-			return { text: answer.text, cut: answer.cut };
+			return {
+				text: answer.text,
+				cut: answer.cut,
+				leftOut: answer.leftOut,
+			};
 		} catch (error) {
 			if (signal?.aborted) throw error;
 			throw new TrainingError(

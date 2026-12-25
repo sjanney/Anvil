@@ -20,6 +20,16 @@ export const playgroundInput = z.object({
 	system: z.string().trim().max(4096).optional(),
 	/** At 0, a model gives the same answer each time. */
 	temperature: z.number().min(0).max(2).default(0),
+	/** Earlier questions to this model with its answers, oldest first. */
+	history: z
+		.array(
+			z.object({
+				prompt: z.string().trim().min(1).max(4096),
+				answer: z.string().max(100_000),
+			}),
+		)
+		.max(50)
+		.optional(),
 });
 
 export const evaluationScoring = z.enum(["exact", "contains"]);
@@ -65,19 +75,39 @@ def read_config(source):
         path = hf_hub_download(source, "config.json", local_files_only=True)
     return json.loads(Path(path).read_text())
 
-def with_template(tokenizer, prompt, system):
-    joined = system + "\\n\\n" + prompt if system else prompt
+def with_template(tokenizer, prompt, system, history=()):
+    turns = [(turn["prompt"], turn["answer"]) for turn in history]
     if not getattr(tokenizer, "chat_template", None):
-        return joined
+        return "\\n\\n".join([system] * bool(system) + [text for turn in turns for text in turn] + [prompt])
+    messages = [
+        {"role": role, "content": text}
+        for turn in turns
+        for role, text in zip(("user", "assistant"), turn)
+    ] + [{"role": "user", "content": prompt}]
     def apply(messages):
         return tokenizer.apply_chat_template(messages, add_generation_prompt=True, enable_thinking=False, return_dict=False)
     if system:
         from jinja2 import TemplateError
         try:
-            return apply([{"role": "system", "content": system}, {"role": "user", "content": prompt}])
+            return apply([{"role": "system", "content": system}, *messages])
         except TemplateError:
-            pass  # Some templates, such as Gemma's, refuse a system prompt.
-    return apply([{"role": "user", "content": joined}])
+            # Some templates, such as Gemma's, refuse a system prompt.
+            messages[0]["content"] = system + "\\n\\n" + messages[0]["content"]
+    return apply(messages)
+
+def fit_history(history, prompt, max_tokens, system):
+    """Leaves out the oldest questions that do not fit in the context of the model."""
+    config = read_config(source["model"])
+    context = config.get("max_position_embeddings") or (config.get("text_config") or {}).get("max_position_embeddings") or 4096
+    if not getattr(tokenizer, "chat_template", None):
+        context = min(context, 4096)
+    while history:
+        tokens = with_template(tokenizer, prompt, system, history)
+        length = len(tokenizer.encode(tokens) if isinstance(tokens, str) else tokens)
+        if length + max_tokens <= context:
+            break
+        history = history[1:]
+    return history
 
 adapter = source.get("adapter")
 if (adapter and (Path(adapter) / "adapters.safetensors").exists()) or "quantization" in read_config(source["model"]):
@@ -85,9 +115,9 @@ if (adapter and (Path(adapter) / "adapters.safetensors").exists()) or "quantizat
     from mlx_lm.sample_utils import make_sampler
     model, tokenizer = load(source["model"], adapter_path=adapter)
 
-    def complete(prompt, max_tokens, system=None, temperature=0):
+    def complete(prompt, max_tokens, system=None, temperature=0, history=()):
         text = ""
-        for part in stream_generate(model, tokenizer, with_template(tokenizer, prompt, system), max_tokens=max_tokens, sampler=make_sampler(temperature)):
+        for part in stream_generate(model, tokenizer, with_template(tokenizer, prompt, system, history), max_tokens=max_tokens, sampler=make_sampler(temperature)):
             text += part.text
         return text, part.finish_reason == "length"
 else:
@@ -104,8 +134,8 @@ else:
     stops = model.generation_config.eos_token_id
     stops = stops if isinstance(stops, list) else [stops]
 
-    def complete(prompt, max_tokens, system=None, temperature=0):
-        tokens = with_template(tokenizer, prompt, system)
+    def complete(prompt, max_tokens, system=None, temperature=0, history=()):
+        tokens = with_template(tokenizer, prompt, system, history)
         if isinstance(tokens, str):
             tokens = tokenizer(tokens, truncation=True, max_length=4096).input_ids
         sampling = {"do_sample": True, "temperature": float(temperature)} if temperature else {"do_sample": False}
@@ -122,7 +152,10 @@ weights = source["tiny"]["weights"]
 tokens = {character: index for index, character in enumerate(alphabet)}
 next_tokens = [max(range(len(row)), key=row.__getitem__) for row in weights]
 
-def complete(prompt, max_tokens, system=None, temperature=0):
+def fit_history(history, prompt, max_tokens, system):
+    return history
+
+def complete(prompt, max_tokens, system=None, temperature=0, history=()):
     last = tokens.get(prompt[-1], tokens.get(" ", 0)) if prompt else tokens.get(" ", 0)
     result = []
     for _ in range(max_tokens):
@@ -187,8 +220,10 @@ source = json.loads(sys.argv[1])
 ${source.tiny ? `${loadTinyTextModel}\ncan_stay = True` : `${loadModel}\n${checkSize}`}
 for line in sys.stdin:
     request = json.loads(line)
-    text, cut = complete(request["prompt"], request["maxTokens"], request.get("system"), request["temperature"])
-    print("${RESULT_MARK}" + json.dumps({"text": text, "cut": cut, "canStay": can_stay}), flush=True)
+    asked = request.get("history") or []
+    history = fit_history(asked, request["prompt"], request["maxTokens"], request.get("system"))
+    text, cut = complete(request["prompt"], request["maxTokens"], request.get("system"), request["temperature"], history)
+    print("${RESULT_MARK}" + json.dumps({"text": text, "cut": cut, "leftOut": len(asked) - len(history), "canStay": can_stay}), flush=True)
 `.trim();
 }
 

@@ -55,6 +55,15 @@ export const Answering: Story = {
 	},
 };
 
+export const TooLong: Story = {
+	args: {
+		results: [
+			{ model: CHECKPOINT, text: "team: billing", leftOut: 2 },
+			{ model: BASE, text: "Billing.", leftOut: 0 },
+		],
+	},
+};
+
 export const Failed: Story = {
 	args: {
 		results: [

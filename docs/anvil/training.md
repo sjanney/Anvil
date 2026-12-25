@@ -86,6 +86,10 @@ A checkpoint has **Try it** and **Evaluate** on the page of its run.
 - **Playground** asks one or two models the same question. It selects the base
   model of your checkpoint for you. **Options** sets a system prompt, the
   temperature and the longest answer.
+  The next question continues the conversation, and each model sees its own earlier
+  answers. **Start over** clears them, and so does another choice of models. When
+  a conversation is too long for a model, Anvil leaves out the oldest questions and
+  says so.
   A small model stays loaded, so the next answer starts sooner. Anvil closes it
   after 5 minutes, or when a run starts on this machine.
 - **Evals** scores a model on up to 1,000 prompts with an expected answer. An
