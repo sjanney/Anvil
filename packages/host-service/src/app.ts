@@ -45,7 +45,6 @@ import {
 	findRecipient,
 	noticeText,
 } from "./runtime/anvil-runs/notify-agent";
-import { createExperimentContinuer } from "./runtime/anvil-runs/restarted-experiment";
 import { AnvilTeams } from "./runtime/anvil-teams";
 import {
 	ARCHIVED_WORKSPACE_CLEANUP_TICK_MS,
@@ -438,12 +437,6 @@ export function createApp(options: CreateAppOptions): CreateAppResult {
 				occurredAt,
 			}),
 		onAppend: (envelope) => chatSync.noteAppend(envelope),
-		continueAfterRestart:
-			agentOutbox &&
-			createExperimentContinuer({
-				db,
-				statePath: join(dirname(config.dbPath), "anvil-continued.json"),
-			}),
 	});
 	runtime.anvilTeams =
 		agentOutbox &&

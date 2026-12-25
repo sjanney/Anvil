@@ -27,6 +27,7 @@ import { HOST_CHAT_RESUME_MARKER_FILE } from "@superset/shared/host-version";
 import type { Hono, MiddlewareHandler } from "hono";
 import { trackChatAgentLaunched } from "../agent-launch-analytics";
 import type { HostDb } from "../db";
+import { createExperimentContinuer } from "../runtime/anvil-runs/restarted-experiment";
 import { reportAttachmentResolveFailure } from "../sentry";
 import { storedChatConfig } from "../trpc/router/agents/agents";
 import { importCloudAttachments } from "../trpc/router/attachments/attachments";
@@ -158,8 +159,6 @@ export function createChatV3Mount(options: {
 	agents?: ChatAgentBridge;
 	onSessionChanged?: (change: ChatSessionChange) => void;
 	onAppend?: (envelope: DurableEnvelope) => void;
-	/** ANVIL: the message that continues a cut-off chat without asking, or null to ask. */
-	continueAfterRestart?: (chat: ClosedChat) => string | null;
 }): ChatV3Mount {
 	let built: ChatRuntime | null = null;
 	const markerPath = join(
@@ -237,6 +236,11 @@ export function createChatV3Mount(options: {
 		return built;
 	};
 
+	// ANVIL: a chat at work on an experiment goes on without the prompt.
+	const continueExperiment = createExperimentContinuer({
+		db: options.db,
+		statePath: join(dirname(options.dbPath), "anvil-continued.json"),
+	});
 	const keepsAccount = (sessionId: string) => {
 		const row = runtime().sessions.get(sessionId);
 		return !row?.agentConfigId || storedChatConfig(options.db, row).keeps;
@@ -284,7 +288,7 @@ export function createChatV3Mount(options: {
 			recordClosed();
 			for (const chat of restored) {
 				if (!keepsAccount(chat.sessionId)) continue;
-				const text = options.continueAfterRestart?.(chat);
+				const text = continueExperiment(chat);
 				if (!text) continue;
 				closedChats.continueNow(chat.sessionId, text).catch((error) => {
 					console.warn("[chat-v3] could not continue an experiment", error);
