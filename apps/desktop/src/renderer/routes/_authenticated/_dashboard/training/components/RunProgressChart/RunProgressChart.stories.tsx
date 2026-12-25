@@ -1,5 +1,5 @@
 import type { Meta, StoryObj } from "@storybook/react-vite";
-import { expect, within } from "storybook/test";
+import { expect, userEvent, within } from "storybook/test";
 import { RunProgressChart } from "./RunProgressChart";
 
 const baseline = {
@@ -41,6 +41,52 @@ export const Compare: Story = {
 				],
 			},
 		],
+	},
+};
+
+export const SmoothOnALogScale: Story = {
+	args: {
+		series: [
+			{
+				name: "Noisy",
+				samples: Array.from({ length: 200 }, (_, at) => ({
+					step: at + 1,
+					values: {
+						loss: 4 * Math.exp(-at / 40) + 0.05 + 0.04 * Math.sin(at * 2.4),
+					},
+				})),
+			},
+		],
+	},
+	play: async ({ canvas, canvasElement }) => {
+		const curves = () =>
+			canvasElement.querySelectorAll(".recharts-line-curve").length;
+		await canvas.findByRole("button", { name: "Smooth" });
+		await expect(curves()).toBe(1);
+		await userEvent.click(canvas.getByRole("button", { name: "Smooth" }));
+		await expect(curves()).toBe(2);
+		await userEvent.click(canvas.getByRole("button", { name: "Log scale" }));
+		await expect(
+			canvas.getByRole("button", { name: "Log scale" }),
+		).toHaveAttribute("aria-pressed", "true");
+	},
+};
+
+export const NoLogScaleForZero: Story = {
+	args: {
+		series: [
+			{
+				name: "Accuracy",
+				samples: [0, 0.4, 0.7].map((accuracy, step) => ({
+					step,
+					values: { accuracy },
+				})),
+			},
+		],
+	},
+	play: async ({ canvas }) => {
+		await canvas.findByRole("heading", { name: "Progress" });
+		await expect(canvas.queryByRole("button")).not.toBeInTheDocument();
 	},
 };
 
