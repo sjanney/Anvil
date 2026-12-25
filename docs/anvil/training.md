@@ -279,6 +279,10 @@ The baseline is the first setup that finished. To choose another one, use
 `anvil run experiment baseline <id> <run id>`. Runs are repeats only if the files
 in `data` did not change. Anvil does not group runs whose data it could not read.
 
+If Anvil restarts while an agent works on an active experiment, its chat
+continues by itself. This happens once in 30 minutes, and only if Anvil was closed
+for less than 30 minutes. In every other case, Anvil asks if the chat should resume.
+
 ## From the command line
 
 The `anvil` command is on the path in the terminals of the app. It needs the app

@@ -40,6 +40,7 @@ import type { ApiAuthProvider } from "./providers/auth";
 import type { HostAuthProvider } from "./providers/host-auth";
 import { AgentJobRunner } from "./runtime/agent-jobs";
 import { AnvilRuns } from "./runtime/anvil-runs";
+import { createExperimentContinuer } from "./runtime/anvil-runs/continue-experiment";
 import {
 	AgentOutbox,
 	findRecipient,
@@ -437,6 +438,12 @@ export function createApp(options: CreateAppOptions): CreateAppResult {
 				occurredAt,
 			}),
 		onAppend: (envelope) => chatSync.noteAppend(envelope),
+		continueAfterRestart:
+			agentOutbox &&
+			createExperimentContinuer({
+				db,
+				statePath: join(dirname(config.dbPath), "anvil-continued.json"),
+			}),
 	});
 	runtime.anvilTeams =
 		agentOutbox &&
