@@ -269,7 +269,9 @@ An experiment has a goal, a metric from `metrics.json`, and a budget of runs and
 minutes. Start one with `anvil run experiment start`, and launch runs with
 `--experiment <id>`. A proposal can belong to an experiment too. Anvil refuses runs over the budget, groups runs that differ
 only by seed, and decides from the metrics if the target was met. When a run
-ends, Anvil wakes the agent that launched it, between its turns.
+ends, Anvil wakes the agent that launched it, between its turns. If that turn
+ends in an error, for example at a usage limit, Anvil sends the message again
+after one minute, and then less and less often, at most once an hour.
 
 **Runs → Experiments** shows the same in the app: the goal, the budget that is
 left, each setup with its seeds, and the verdict. A setup is better only if it
