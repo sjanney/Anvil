@@ -3,29 +3,32 @@ import { copyFile, mkdir, rm } from "node:fs/promises";
 import os from "node:os";
 import path from "node:path";
 import { writeFileIfChanged } from "./agent-wrappers-common";
+import {
+	ANVIL_NAMESPACE,
+	ANVIL_SENTINEL_NAME,
+	ANVIL_SKILL_MARKER,
+	anvilSkillDirName,
+	type OwnedMarks,
+	ownedMarks,
+	withAnvilNames,
+} from "./anvil-skill-names";
 import { getBundledPluginDir } from "./config";
 import { readInstalledPluginSources } from "./installed-plugins";
 
-export const MANAGED_SKILL_MARKER = "<!-- superset-managed-skill v1 -->";
-
-/**
- * Marks the `paradev-<skill>` dirs under ~/.agents/skills. Builds from before
- * that name know only MANAGED_SKILL_MARKER, so they leave these dirs alone
- * instead of reaping them as stale.
- */
-export const PARADEV_MANAGED_SKILL_MARKER = "<!-- paradev-managed-skill v1 -->";
+// ANVIL: own marks and folders, so Anvil and Paradev do not delete each other's skills.
+export const MANAGED_SKILL_MARKER = ANVIL_SKILL_MARKER;
 
 /**
  * Sentinel file marking a directory as Superset-managed (used for the Claude
  * plugin dir, whose manifest is JSON and can't carry the markdown marker).
  */
-export const MANAGED_SENTINEL_NAME = ".superset-managed";
+export const MANAGED_SENTINEL_NAME = ANVIL_SENTINEL_NAME;
 
 /** Namespace subdirectories for managed commands under ~/.agents/commands. */
-export const MANAGED_COMMAND_NAMESPACE = "paradev";
+export const MANAGED_COMMAND_NAMESPACE = ANVIL_NAMESPACE;
 
 /** Reaped, never written. */
-export const LEGACY_MANAGED_COMMAND_NAMESPACE = "superset";
+export const LEGACY_MANAGED_COMMAND_NAMESPACES = ["paradev", "superset"];
 
 /**
  * Claude Code loads any ~/.claude/skills/<name> directory containing a
@@ -34,12 +37,12 @@ export const LEGACY_MANAGED_COMMAND_NAMESPACE = "superset";
  * plugin skills are grafted into it rather than each claiming a directory of
  * their own, so Claude sees one Paradev plugin however many are installed.
  */
-const BUNDLED_SOURCE_NAME = "paradev";
+export const BUNDLED_SOURCE_NAME = "paradev";
 
 /** Still honoured in disabled-skill ids and refused as a plugin name. */
 const LEGACY_BUNDLED_SOURCE_NAME = "superset";
 
-export const CLAUDE_PLUGIN_NAME = "paradev";
+export const CLAUDE_PLUGIN_NAME = ANVIL_NAMESPACE;
 
 /**
  * Skills exposed as slash commands to the in-app chat. Deliberately a curated
@@ -124,7 +127,11 @@ function isSkillDisabled(
 function resolvePluginSources(
 	pluginSources: readonly PluginSkillSource[] = [],
 ): ResolvedSource[] {
-	const seen = new Set([BUNDLED_SOURCE_NAME, LEGACY_BUNDLED_SOURCE_NAME]);
+	const seen = new Set([
+		ANVIL_NAMESPACE,
+		BUNDLED_SOURCE_NAME,
+		LEGACY_BUNDLED_SOURCE_NAME,
+	]);
 	const resolved: ResolvedSource[] = [];
 	for (const source of pluginSources) {
 		if (seen.has(source.name)) {
@@ -145,19 +152,19 @@ function resolvePluginSources(
 	return resolved;
 }
 
-function isUserOwnedFile(filePath: string): boolean {
+/** ANVIL: also true for a file of an installed Paradev. */
+function isUserOwnedFile(filePath: string, owned: OwnedMarks): boolean {
 	if (!fs.existsSync(filePath)) return false;
 	const contents = fs.readFileSync(filePath, "utf-8");
-	return (
-		!contents.includes(MANAGED_SKILL_MARKER) &&
-		!contents.includes(PARADEV_MANAGED_SKILL_MARKER)
-	);
+	return !owned.markers.some((marker) => contents.includes(marker));
 }
 
-function isManagedDir(dirPath: string): boolean {
-	if (fs.existsSync(path.join(dirPath, MANAGED_SENTINEL_NAME))) return true;
+function isManagedDir(dirPath: string, owned: OwnedMarks): boolean {
+	if (owned.sentinels.some((name) => fs.existsSync(path.join(dirPath, name)))) {
+		return true;
+	}
 	const skillMd = path.join(dirPath, "SKILL.md");
-	return fs.existsSync(skillMd) && !isUserOwnedFile(skillMd);
+	return fs.existsSync(skillMd) && !isUserOwnedFile(skillMd, owned);
 }
 
 function listFilesRecursive(root: string, relative = ""): string[] {
@@ -192,6 +199,7 @@ async function syncDir(
 	isExcluded?: (relativePath: string) => boolean,
 	extraTrees: readonly ExtraTree[] = [],
 	isPreserved?: (relativePath: string) => boolean,
+	transform?: ExtraTree["transform"], // ANVIL
 ): Promise<void> {
 	const copies: {
 		source: string;
@@ -199,7 +207,14 @@ async function syncDir(
 		contents?: string;
 	}[] = listFilesRecursive(src)
 		.filter((file) => !isExcluded?.(file))
-		.map((file) => ({ source: path.join(src, file), relative: file }));
+		.map((file) => {
+			const source = path.join(src, file);
+			return {
+				source,
+				relative: file,
+				contents: transform?.(file, fs.readFileSync(source, "utf-8")),
+			};
+		});
 
 	for (const tree of extraTrees) {
 		for (const file of listFilesRecursive(tree.src)) {
@@ -247,7 +262,7 @@ async function syncDir(
 /**
  * Marketplace plugin skills as directories to graft under the Paradev plugin
  * dir's own `skills/`. Claude namespaces by plugin directory, so these answer
- * to `paradev:<plugin>-<skill>`; the prefix is what keeps two plugins
+ * to `anvil:<plugin>-<skill>`; the prefix is what keeps two plugins
  * shipping the same skill name apart, and it matches the directory names used
  * under ~/.agents/skills so a skill is called the same thing everywhere.
  */
@@ -275,7 +290,7 @@ function claudeSkillTrees(
 
 /**
  * Provisions the bundled plugin, plus every installed plugin's skills, as the
- * `paradev` Claude Code skills-directory plugin inside one Claude config dir —
+ * `anvil` Claude Code skills-directory plugin inside one Claude config dir —
  * `~/.claude` for the default account, or a profile dir whose own `skills/`
  * the user owns (a shared profile links `skills/` at the default account
  * instead, and gets it that way). Writes nothing when the directory exists
@@ -299,6 +314,7 @@ async function provisionClaudePlugin(
 				name: entry.source.name,
 				prefix: `skills${path.sep}${entry.source.name}-`,
 			}));
+		const bundledSkills = listSourceSkills(bundledPluginDir) ?? [];
 		await syncDir(
 			bundledPluginDir,
 			target,
@@ -321,15 +337,11 @@ async function provisionClaudePlugin(
 							relativePath.slice(entry.prefix.length).split(path.sep)[0] ?? "",
 						),
 				),
+			(relativePath, contents) =>
+				withAnvilNames(relativePath, contents, bundledSkills),
 		);
 		writeFileIfChanged(sentinel, `${MANAGED_SKILL_MARKER}\n`, 0o644);
 	}
-}
-
-function agentsSkillMarker(sourceName: string): string {
-	return sourceName === BUNDLED_SOURCE_NAME
-		? PARADEV_MANAGED_SKILL_MARKER
-		: MANAGED_SKILL_MARKER;
 }
 
 function readPluginSkill(
@@ -375,12 +387,17 @@ function listSourceSkills(sourceDir: string): string[] | null {
 async function copyBundledExtras(
 	sourceDir: string,
 	targetDir: string,
+	transform?: ExtraTree["transform"], // ANVIL
 ): Promise<void> {
 	for (const file of listFilesRecursive(sourceDir)) {
 		if (file === "SKILL.md") continue;
 		const target = path.join(targetDir, file);
 		await mkdir(path.dirname(target), { recursive: true });
-		await copyFile(path.join(sourceDir, file), target);
+		const source = path.join(sourceDir, file);
+		await copyFile(source, target);
+		const contents = fs.readFileSync(source, "utf-8");
+		const renamed = transform?.(file, contents) ?? contents;
+		if (renamed !== contents) fs.writeFileSync(target, renamed);
 	}
 }
 
@@ -410,12 +427,13 @@ function provisionedDirsFor(root: string, sourceName: string): string[] {
 async function reapStaleSkillDirs(
 	root: string,
 	desiredNames: Set<string>,
+	owned: OwnedMarks,
 ): Promise<void> {
 	if (!fs.existsSync(root)) return;
 	for (const entry of fs.readdirSync(root, { withFileTypes: true })) {
 		if (!entry.isDirectory() || desiredNames.has(entry.name)) continue;
 		const dirPath = path.join(root, entry.name);
-		if (!isManagedDir(dirPath)) continue;
+		if (!isManagedDir(dirPath, owned)) continue;
 		await rm(dirPath, { recursive: true });
 		console.log(`[agent-setup] Reaped stale managed skill ${entry.name}`);
 	}
@@ -424,13 +442,14 @@ async function reapStaleSkillDirs(
 async function reapStaleCommands(
 	namespaceDir: string,
 	desiredFiles: Set<string>,
+	owned: OwnedMarks,
 ): Promise<void> {
 	if (!fs.existsSync(namespaceDir)) return;
 	for (const entry of fs.readdirSync(namespaceDir, { withFileTypes: true })) {
 		if (!entry.isFile() || !entry.name.endsWith(".md")) continue;
 		if (desiredFiles.has(entry.name)) continue;
 		const filePath = path.join(namespaceDir, entry.name);
-		if (isUserOwnedFile(filePath)) continue;
+		if (isUserOwnedFile(filePath, owned)) continue;
 		await rm(filePath);
 		console.log(`[agent-setup] Reaped stale managed command ${entry.name}`);
 	}
@@ -455,6 +474,7 @@ async function provisionManagedSkills(
 	options: ManagedSkillsOptions,
 ): Promise<void> {
 	const homeDir = options.homeDir ?? os.homedir();
+	const owned = ownedMarks(homeDir);
 	const bundledPluginDir = options.templatesDir
 		? path.join(options.templatesDir, "plugin")
 		: getBundledPluginDir();
@@ -473,10 +493,6 @@ async function provisionManagedSkills(
 	const sharedSkillsRoot = isSameDir(claudeSkillsRoot, agentsSkillsRoot);
 	const commandsRoot = path.join(homeDir, ".agents", "commands");
 	const commandsDir = path.join(commandsRoot, MANAGED_COMMAND_NAMESPACE);
-	const legacyCommandsDir = path.join(
-		commandsRoot,
-		LEGACY_MANAGED_COMMAND_NAMESPACE,
-	);
 
 	const installed =
 		options.pluginSources ??
@@ -498,7 +514,11 @@ async function provisionManagedSkills(
 		);
 		// skills/ holds only the plugin dir; anything else marker-bearing there is stale.
 		if (!sharedSkillsRoot) {
-			await reapStaleSkillDirs(claudeSkillsRoot, new Set([CLAUDE_PLUGIN_NAME]));
+			await reapStaleSkillDirs(
+				claudeSkillsRoot,
+				new Set([CLAUDE_PLUGIN_NAME]),
+				owned,
+			);
 		}
 	} catch (error) {
 		console.warn("[agent-setup] Failed to provision Claude plugin:", error);
@@ -536,14 +556,19 @@ async function provisionManagedSkills(
 
 		for (const pluginSkill of skills) {
 			if (isSkillDisabled(disabledSkills, source.name, pluginSkill)) continue;
-			const dirName = `${source.name}-${pluginSkill}`;
+			const bundled = source.name === BUNDLED_SOURCE_NAME;
+			const dirName = bundled
+				? anvilSkillDirName(pluginSkill)
+				: `${source.name}-${pluginSkill}`;
+			const rename = (file: string, contents: string) =>
+				bundled ? withAnvilNames(file, contents, bundledSkills) : contents;
 			try {
 				const raw = readPluginSkill(source.dir, pluginSkill);
 				if (raw === null) continue;
 				desiredAgentsDirs.add(dirName);
 				const targetDir = path.join(agentsSkillsRoot, dirName);
 				const skillMdPath = path.join(targetDir, "SKILL.md");
-				if (isUserOwnedFile(skillMdPath)) {
+				if (isUserOwnedFile(skillMdPath, owned)) {
 					console.log(
 						`[agent-setup] Skipping user-owned skill at ${skillMdPath}`,
 					);
@@ -553,14 +578,14 @@ async function provisionManagedSkills(
 				writeFileIfChanged(
 					skillMdPath,
 					withManagedMarker(
-						setFrontmatterName(raw, dirName),
-						agentsSkillMarker(source.name),
+						setFrontmatterName(rename("SKILL.md", raw), dirName),
 					),
 					0o644,
 				);
 				await copyBundledExtras(
 					path.join(source.dir, "skills", pluginSkill),
 					targetDir,
+					rename,
 				);
 			} catch (error) {
 				desiredAgentsDirs.add(dirName);
@@ -583,12 +608,16 @@ async function provisionManagedSkills(
 			if (raw === null) continue;
 			desiredCommandFiles.add(fileName);
 			const filePath = path.join(commandsDir, fileName);
-			if (isUserOwnedFile(filePath)) {
+			if (isUserOwnedFile(filePath, owned)) {
 				console.log(`[agent-setup] Skipping user-owned command at ${filePath}`);
 				continue;
 			}
 			fs.mkdirSync(commandsDir, { recursive: true });
-			writeFileIfChanged(filePath, withManagedMarker(raw), 0o644);
+			writeFileIfChanged(
+				filePath,
+				withManagedMarker(withAnvilNames(fileName, raw, bundledSkills)),
+				0o644,
+			);
 		} catch (error) {
 			desiredCommandFiles.add(fileName);
 			console.warn(
@@ -604,9 +633,13 @@ async function provisionManagedSkills(
 			sharedSkillsRoot
 				? new Set([...desiredAgentsDirs, CLAUDE_PLUGIN_NAME])
 				: desiredAgentsDirs,
+			owned,
 		);
-		await reapStaleCommands(commandsDir, desiredCommandFiles);
-		await reapStaleCommands(legacyCommandsDir, new Set());
+		await reapStaleCommands(commandsDir, desiredCommandFiles, owned);
+		for (const namespace of LEGACY_MANAGED_COMMAND_NAMESPACES) {
+			const dir = path.join(commandsRoot, namespace);
+			await reapStaleCommands(dir, new Set(), owned);
+		}
 	} catch (error) {
 		console.warn("[agent-setup] Failed to reap stale managed skills:", error);
 	}
@@ -651,5 +684,6 @@ export async function provisionManagedClaudePluginAt(
 	await reapStaleSkillDirs(
 		path.join(claudeDir, "skills"),
 		new Set([CLAUDE_PLUGIN_NAME]),
+		ownedMarks(options.homeDir ?? os.homedir()),
 	);
 }
