@@ -7,10 +7,18 @@ import { join, resolve } from "node:path";
 import { PassThrough } from "node:stream";
 import { runSpecSchema } from "@anvil/core";
 import { runMigrations } from "@superset/shared/sqlite-migrations";
+import {
+	createTRPCClient,
+	httpBatchStreamLink,
+	TRPCClientError,
+} from "@trpc/client";
+import { fetchRequestHandler } from "@trpc/server/adapters/fetch";
 import { drizzle } from "drizzle-orm/bun-sqlite";
+import SuperJSON from "superjson";
 import type { HostDb } from "../../../db";
 import * as schema from "../../../db/schema";
 import { AnvilRuns } from "../../../runtime/anvil-runs";
+import { TrainingError } from "../../../runtime/anvil-runs/training-error";
 import type { HostServiceContext } from "../../../types";
 import { anvilRunsRouter } from "./anvil-runs";
 
@@ -174,4 +182,57 @@ test("a remote run is refused when its data cannot go with it", async () => {
 	).rejects.toThrow("does not exist");
 	expect(runs.list()).toHaveLength(0);
 	expect(runs.proposals()).toHaveLength(0);
+});
+
+test("an answer reaches the app while the model writes it", async () => {
+	const context = {
+		isAuthenticated: true,
+		isLocalCaller: true,
+		runtime: { anvilRuns: runs },
+	} as unknown as HostServiceContext;
+	const client = createTRPCClient<typeof anvilRunsRouter>({
+		links: [
+			httpBatchStreamLink({
+				url: "http://host.test/trpc",
+				transformer: SuperJSON,
+				fetch: (async (url: string, init: RequestInit) =>
+					await fetchRequestHandler({
+						endpoint: "/trpc",
+						req: new Request(url, init),
+						router: anvilRunsRouter,
+						createContext: () => context,
+					})) as never,
+			}),
+		],
+	});
+	spyOn(runs, "modelSource").mockResolvedValue({ model: "a" });
+	const end = Promise.withResolvers<void>();
+	const answer = { text: "Hello", cut: false, leftOut: 0 };
+	spyOn(runs.playground, "generate").mockImplementation(
+		async (...[, , , , onText]) => {
+			onText?.("Hel");
+			await end.promise;
+			return answer;
+		},
+	);
+	const question = { prompt: "Hi", model: "org/a" };
+	const parts = [];
+	for await (const part of await client.playgroundStream.mutate(question)) {
+		parts.push(part);
+		// The answer ends only after its first text arrived.
+		end.resolve();
+	}
+	expect(parts).toEqual([
+		{ type: "text", text: "Hel" },
+		{ type: "answer", answer },
+	]);
+
+	spyOn(runs.playground, "generate").mockRejectedValue(
+		new TrainingError("PRECONDITION_FAILED", "No memory left"),
+	);
+	const failure = await Array.fromAsync(
+		await client.playgroundStream.mutate(question),
+	).catch((error) => error);
+	expect(failure).toBeInstanceOf(TRPCClientError);
+	expect(failure.message).toBe("No memory left");
 });

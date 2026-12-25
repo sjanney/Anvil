@@ -27,6 +27,7 @@ import {
 	makeDemoExperiment,
 } from "./fixtures";
 import { DEMO_BASETEN_GPUS, DEMO_GPUS, respondToPlaces } from "./places";
+import { writeDemoAnswer } from "./playground";
 import { type DemoData, useAnvilDemoStore } from "./store";
 import { respondToTeams } from "./teams";
 
@@ -506,12 +507,8 @@ function respond(path: string, input: Record<string, unknown>) {
 			}));
 			return run;
 		}
-		case "anvilRuns.playground":
-			return {
-				text: input.checkpointRunId
-					? "The benchmark holds prompts, output length, and concurrency fixed. After a warm-up, record p50 and p95 latency alongside tokens per second and peak VRAM."
-					: "Warm up the model, use an identical prompt set, and record median and 95th-percentile latency. Check output quality before interpreting a speedup.",
-			};
+		case "anvilRuns.playgroundStream":
+			return writeDemoAnswer(input.checkpointRunId !== undefined);
 		case "anvilTeams.list":
 		case "anvilTeams.get":
 		case "anvilTeams.stop":

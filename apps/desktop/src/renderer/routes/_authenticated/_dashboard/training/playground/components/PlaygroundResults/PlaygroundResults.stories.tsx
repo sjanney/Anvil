@@ -55,6 +55,14 @@ export const Answering: Story = {
 	},
 };
 
+export const Writing: Story = {
+	args: {
+		results: [{ model: CHECKPOINT, text: "team: billing" }],
+		pending: BASE,
+		live: "This message is about a payment that",
+	},
+};
+
 export const TooLong: Story = {
 	args: {
 		results: [

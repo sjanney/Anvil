@@ -27,9 +27,11 @@ import {
 import {
 	evaluationInput,
 	evaluationSpec,
+	type ModelSource,
 	playgroundInput,
 } from "../../../runtime/anvil-runs/local-model";
 import { assertLoraPackages } from "../../../runtime/anvil-runs/lora-packages";
+import { streamAnswer } from "../../../runtime/anvil-runs/stream-answer";
 import { TrainingError } from "../../../runtime/anvil-runs/training-error";
 import type { TerminalAgentStore } from "../../../terminal-agents/store";
 import { machineOnlyProcedure, router } from "../../index";
@@ -46,12 +48,14 @@ export const localRun = machineOnlyProcedure.use(async ({ ctx, next }) => {
 		});
 	}
 	const result = await next({ ctx: { anvilRuns: ctx.runtime.anvilRuns } });
-	if (!result.ok && result.error.cause instanceof TrainingError) {
-		const { code, message } = result.error.cause;
-		throw new TRPCError({ code, message });
-	}
+	if (!result.ok) throwTrainingError(result.error.cause);
 	return result;
 });
+
+function throwTrainingError(error: unknown) {
+	if (error instanceof TrainingError)
+		throw new TRPCError({ code: error.code, message: error.message });
+}
 
 const runId = z.object({ id: z.uuid() });
 /** Terminal of the agent that asks, so Anvil does not report its own action to it. */
@@ -238,6 +242,40 @@ async function guidedSpec(
 	return withTimeLimit(spec, maxMinutes);
 }
 
+type PlaygroundInput = z.output<typeof playgroundInput>;
+
+async function readySource(runs: AnvilRuns, input: PlaygroundInput) {
+	if (runs.hasLocalActive())
+		throw new TRPCError({
+			code: "CONFLICT",
+			message:
+				"A training run is active on this host. Wait for it to finish before generating text.",
+		});
+	return await runs.modelSource(input);
+}
+
+async function ask(
+	runs: AnvilRuns,
+	input: PlaygroundInput,
+	source: ModelSource,
+	signal?: AbortSignal,
+	onText?: (text: string) => void,
+) {
+	const answer = await runs.playground.generate(
+		input,
+		source,
+		signal,
+		runs.pythonPath() ?? undefined,
+		onText,
+	);
+	if (!answer)
+		throw new TRPCError({
+			code: "CONFLICT",
+			message: "Another generation is active.",
+		});
+	return answer;
+}
+
 export const anvilRunsRouter = router({
 	models: localRun
 		.input(hubSearchInput)
@@ -347,26 +385,28 @@ export const anvilRunsRouter = router({
 		),
 	playground: localRun
 		.input(playgroundInput)
-		.mutation(async ({ ctx, input, signal }) => {
-			if (ctx.anvilRuns.hasLocalActive()) {
-				throw new TRPCError({
-					code: "CONFLICT",
-					message:
-						"A training run is active on this host. Wait for it to finish before generating text.",
-				});
-			}
-			const result = await ctx.anvilRuns.playground.generate(
+		.mutation(async ({ ctx, input, signal }) =>
+			ask(
+				ctx.anvilRuns,
 				input,
-				await ctx.anvilRuns.modelSource(input),
+				await readySource(ctx.anvilRuns, input),
 				signal,
-				ctx.anvilRuns.pythonPath() ?? undefined,
-			);
-			if (!result)
-				throw new TRPCError({
-					code: "CONFLICT",
-					message: "Another generation is active.",
-				});
-			return result;
+			),
+		),
+	/** The same as `playground`, and gives the text while the model writes it. */
+	playgroundStream: localRun
+		.input(playgroundInput)
+		.mutation(async ({ ctx, input }) => {
+			const source = await readySource(ctx.anvilRuns, input);
+			return streamAnswer(async (onText, signal) => {
+				try {
+					return await ask(ctx.anvilRuns, input, source, signal, onText);
+				} catch (error) {
+					// The stream runs after the middleware that does this for the others.
+					throwTrainingError(error);
+					throw error;
+				}
+			});
 		}),
 	evaluate: localRun
 		.input(

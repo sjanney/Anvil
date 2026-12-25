@@ -8,6 +8,7 @@ import {
 	type playgroundInput,
 	playgroundScript,
 	RESULT_MARK,
+	TEXT_MARK,
 } from "./local-model";
 import { TrainingError } from "./training-error";
 
@@ -57,6 +58,7 @@ class LoadedModel {
 	private waiting: {
 		resolve(line: string): void;
 		reject(error: Error): void;
+		onText?(text: string): void;
 	} | null = null;
 
 	constructor(interpreter: string, source: ModelSource) {
@@ -72,6 +74,8 @@ class LoadedModel {
 		createInterface({ input: this.child.stdout }).on("line", (line) => {
 			if (line.startsWith(RESULT_MARK))
 				this.waiting?.resolve(line.slice(RESULT_MARK.length));
+			else if (line.startsWith(TEXT_MARK))
+				this.waiting?.onText?.(JSON.parse(line.slice(TEXT_MARK.length)));
 		});
 		// A write to a process that just ended also ends it here, in "close".
 		this.child.stdin.on("error", () => {});
@@ -83,14 +87,18 @@ class LoadedModel {
 		return this.ended === null;
 	}
 
-	async answer(request: PlaygroundRequest, signal?: AbortSignal) {
+	async answer(
+		request: PlaygroundRequest,
+		signal?: AbortSignal,
+		onText?: (text: string) => void,
+	) {
 		let timer: NodeJS.Timeout | undefined;
 		const onAbort = () => this.end(signal?.reason as Error);
 		try {
 			const line = await new Promise<string>((resolve, reject) => {
 				if (this.ended) return reject(this.ended);
 				if (signal?.aborted) return reject(signal.reason);
-				this.waiting = { resolve, reject };
+				this.waiting = { resolve, reject, onText };
 				signal?.addEventListener("abort", onAbort, { once: true });
 				timer = setTimeout(
 					() => this.end(new Error("The model took too long to answer.")),
@@ -138,6 +146,8 @@ export class LocalPlayground {
 		source: ModelSource,
 		signal?: AbortSignal,
 		interpreter = "python3",
+		/** Gets each new part of the answer. The answer that returns has the whole text. */
+		onText?: (text: string) => void,
 	) {
 		if (this.active) return null;
 		this.active = true;
@@ -158,6 +168,7 @@ export class LocalPlayground {
 			const answer = await model.answer(
 				{ prompt, maxTokens, system, temperature, history },
 				signal,
+				onText,
 			);
 			canStay = answer.canStay && !this.mustFree;
 			if (canStay) this.loaded.set(key, model);

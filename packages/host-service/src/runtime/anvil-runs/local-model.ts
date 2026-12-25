@@ -123,14 +123,15 @@ if (adapter and (Path(adapter) / "adapters.safetensors").exists()) or "quantizat
     from mlx_lm.sample_utils import make_sampler
     model, tokenizer = load(source["model"], adapter_path=adapter)
 
-    def complete(prompt, max_tokens, system=None, temperature=0, history=()):
+    def complete(prompt, max_tokens, system=None, temperature=0, history=(), show=lambda text: None):
         text = ""
         for part in stream_generate(model, tokenizer, with_template(tokenizer, prompt, system, history), max_tokens=max_tokens, sampler=make_sampler(temperature)):
             text += part.text
+            show(part.text)
         return text, part.finish_reason == "length"
 else:
     import torch
-    from transformers import AutoModelForCausalLM, AutoTokenizer
+    from transformers import AutoModelForCausalLM, AutoTokenizer, TextStreamer
     device = "cuda" if torch.cuda.is_available() else "mps" if torch.backends.mps.is_available() else "cpu"
     has_tokenizer = not Path(source["model"]).is_dir() or (Path(source["model"]) / "tokenizer_config.json").exists()
     tokenizer = AutoTokenizer.from_pretrained(source["model"] if has_tokenizer else source.get("tokenizer") or source["model"], local_files_only=True, trust_remote_code=False)
@@ -142,14 +143,23 @@ else:
     stops = model.generation_config.eos_token_id
     stops = stops if isinstance(stops, list) else [stops]
 
-    def complete(prompt, max_tokens, system=None, temperature=0, history=()):
+    class Shower(TextStreamer):
+        def __init__(self, show):
+            super().__init__(tokenizer, skip_prompt=True, skip_special_tokens=True)
+            self.show = show
+        def on_finalized_text(self, text, stream_end=False):
+            self.show(text)
+
+    def complete(prompt, max_tokens, system=None, temperature=0, history=(), show=lambda text: None):
         tokens = with_template(tokenizer, prompt, system, history)
         if isinstance(tokens, str):
             tokens = tokenizer(tokens, truncation=True, max_length=4096).input_ids
         sampling = {"do_sample": True, "temperature": float(temperature)} if temperature else {"do_sample": False}
         inputs = torch.tensor([tokens], device=device)
+        # A beam search does not know its text before the end.
+        streamer = Shower(show) if (model.generation_config.num_beams or 1) == 1 else None
         with torch.inference_mode():
-            output = model.generate(inputs, attention_mask=torch.ones_like(inputs), max_new_tokens=max_tokens, **sampling, pad_token_id=tokenizer.eos_token_id)
+            output = model.generate(inputs, attention_mask=torch.ones_like(inputs), max_new_tokens=max_tokens, streamer=streamer, **sampling, pad_token_id=tokenizer.eos_token_id)
         written = output[0][len(tokens):].tolist()
         return tokenizer.decode(written, skip_special_tokens=True), len(written) >= max_tokens and written[-1] not in stops
 `.trim();
@@ -163,7 +173,7 @@ next_tokens = [max(range(len(row)), key=row.__getitem__) for row in weights]
 def fit_history(history, prompt, max_tokens, system):
     return history
 
-def complete(prompt, max_tokens, system=None, temperature=0, history=()):
+def complete(prompt, max_tokens, system=None, temperature=0, history=(), show=lambda text: None):
     last = tokens.get(prompt[-1], tokens.get(" ", 0)) if prompt else tokens.get(" ", 0)
     result = []
     for _ in range(max_tokens):
@@ -216,6 +226,7 @@ def last_number(text):
 `.trim();
 
 export const RESULT_MARK = "anvil-result:";
+export const TEXT_MARK = "anvil-text:";
 
 // Two models can stay loaded, so each may take a quarter of the memory.
 const checkSize = `
@@ -236,13 +247,26 @@ export function playgroundScript(source: ModelSource) {
 	return `
 import json
 import sys
+import time
 source = json.loads(sys.argv[1])
 ${source.tiny ? `${loadTinyTextModel}\ncan_stay = True` : `${loadModel}\n${checkSize}`}
+
+def live():
+    """Sends the text while the model writes it, at most 20 times a second."""
+    unsent, sent_at = "", 0
+    def show(text):
+        nonlocal unsent, sent_at
+        unsent += text
+        if unsent and time.monotonic() - sent_at > 0.05:
+            print("${TEXT_MARK}" + json.dumps(unsent), flush=True)
+            unsent, sent_at = "", time.monotonic()
+    return show
+
 for line in sys.stdin:
     request = json.loads(line)
     asked = request.get("history") or []
     history = fit_history(asked, request["prompt"], request["maxTokens"], request.get("system"))
-    text, cut = complete(request["prompt"], request["maxTokens"], request.get("system"), request["temperature"], history)
+    text, cut = complete(request["prompt"], request["maxTokens"], request.get("system"), request["temperature"], history, live())
     print("${RESULT_MARK}" + json.dumps({"text": text, "cut": cut, "leftOut": len(asked) - len(history), "canStay": can_stay}), flush=True)
 `.trim();
 }
