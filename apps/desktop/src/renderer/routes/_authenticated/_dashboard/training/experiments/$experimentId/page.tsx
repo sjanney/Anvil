@@ -1,5 +1,8 @@
 import { Trans } from "@lingui/react/macro";
+import { errorMessage } from "@superset/i18n/errors";
+import { toast } from "@superset/ui/sonner";
 import { createFileRoute, useNavigate } from "@tanstack/react-router";
+import { electronTrpc } from "renderer/lib/electron-trpc";
 import { StateScreenShell } from "renderer/routes/_authenticated/_dashboard/components/StateScreenShell";
 import { RetryNote } from "../../components/RetryNote";
 import { RunAgentToggle } from "../../components/RunAgentToggle";
@@ -18,8 +21,11 @@ export const Route = createFileRoute(
 function ExperimentPage() {
 	const { experimentId } = Route.useParams();
 	const navigate = useNavigate();
-	const { experiment, stop, isMissing, loadError, isRetrying } =
+	const { experiment, stop, saveReport, isMissing, loadError, isRetrying } =
 		useExperiment(experimentId);
+	const openFolder = electronTrpc.external.openFolderInFinder.useMutation({
+		onError: (error) => toast.error(errorMessage(error)),
+	});
 	const agent = useRunAgent();
 	const curves = useRunCurves(
 		experiment.data?.results.candidates.flatMap(({ runIds }) =>
@@ -57,6 +63,15 @@ function ExperimentPage() {
 				agentToggle={<RunAgentToggle />}
 				onBack={() => navigate({ to: "/training/experiments" })}
 				onStop={() => stop.mutate()}
+				isSavingReport={saveReport.isPending}
+				onSaveReport={() =>
+					saveReport.mutate(undefined, {
+						onSuccess: (saved) => {
+							const path = saved?.path;
+							if (path) openFolder.mutate(path.slice(0, path.lastIndexOf("/")));
+						},
+					})
+				}
 				onAskAgent={() => agent.ask(runExperimentPrompt(data))}
 				onRepeatSeeds={() => agent.ask(repeatSeedsPrompt(data))}
 				onOpenRun={(runId) =>

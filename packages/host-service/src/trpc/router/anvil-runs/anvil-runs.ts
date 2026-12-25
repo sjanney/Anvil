@@ -653,6 +653,20 @@ export const anvilRunsRouter = router({
 		get: localRun
 			.input(runId)
 			.query(({ ctx, input }) => ctx.anvilRuns.experiments.get(input.id)),
+		/** One page about the experiment, in Markdown. */
+		report: localRun.input(runId).query(({ ctx, input }) =>
+			ctx.anvilRuns.experimentReport(input.id, {
+				stalledAt: ctx.runtime.experimentWatch?.stalledAt(input.id) ?? null,
+				write: false,
+			}),
+		),
+		/** Saves the report as report.md, and returns its path. */
+		saveReport: localRun.input(runId).mutation(({ ctx, input }) =>
+			ctx.anvilRuns.experimentReport(input.id, {
+				stalledAt: ctx.runtime.experimentWatch?.stalledAt(input.id) ?? null,
+				write: true,
+			}),
+		),
 		setBaseline: localRun
 			.input(runId.extend({ runId: z.uuid() }))
 			.mutation(({ ctx, input }) =>
