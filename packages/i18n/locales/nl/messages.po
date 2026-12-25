@@ -276,6 +276,10 @@ msgstr "{0, plural, one {# actieve agent: details verbergen} other {# actieve ag
 msgid "{0, plural, one {# running agent: show details} other {# running agents: show details}}"
 msgstr "{0, plural, one {# actieve agent: details tonen} other {# actieve agents: details tonen}}"
 
+#. placeholder {0}: selected.length
+msgid "{0, plural, one {# selected} other {# selected}}"
+msgstr "{0, plural, one {# geselecteerd} other {# geselecteerd}}"
+
 #. placeholder {0}: aliveCount ?? 0
 msgid "{0, plural, one {# session running} other {# sessions running}}"
 msgstr "{0, plural, one {# sessie actief} other {# sessies actief}}"
@@ -350,6 +354,10 @@ msgstr "{0, plural, one {# werkruimte aanmaken...} other {# werkruimtes aanmaken
 #. placeholder {0}: targets.length
 msgid "{0, plural, one {Delete # automation permanently?} other {Delete # automations permanently?}}"
 msgstr "{0, plural, one {# automatisering definitief verwijderen?} other {# automatiseringen definitief verwijderen?}}"
+
+#. placeholder {0}: items.length
+msgid "{0, plural, one {Delete # item?} other {Delete # items?}}"
+msgstr "{0, plural, one {# item verwijderen?} other {# items verwijderen?}}"
 
 #. placeholder {0}: workspaces.length
 msgid "{0, plural, one {Delete # workspace?} other {Delete # workspaces?}}"
@@ -1024,6 +1032,9 @@ msgstr "{count, plural, one {# opmerking} other {# opmerkingen}}"
 
 msgid "{count, plural, one {# file} other {# files}}"
 msgstr "{count, plural, one {# bestand} other {# bestanden}}"
+
+msgid "{count, plural, one {# item was not deleted.} other {# items were not deleted.}}"
+msgstr "{count, plural, one {# item is niet verwijderd.} other {# items zijn niet verwijderd.}}"
 
 msgid "{count, plural, one {# more item} other {# more items}}"
 msgstr "{count, plural, one {nog # item} other {nog # items}}"
@@ -20909,6 +20920,7 @@ msgid "Select"
 msgstr "Select"
 
 #. placeholder {0}: automation.name
+#. placeholder {0}: row.name
 msgid "Select {0}"
 msgstr "{0} selecteren"
 
@@ -24351,6 +24363,10 @@ msgstr "dit bestand"
 
 msgid "This file is empty or was deleted."
 msgstr "Dit bestand is leeg of is verwijderd."
+
+#. placeholder {0}: formatBytes(bytes)
+msgid "This frees about {0}. Runs lose their metrics, logs and checkpoints. Other tools that use a deleted model must download it again. You cannot undo this."
+msgstr "Dit maakt ongeveer {0} vrij. Runs verliezen hun statistieken, logs en checkpoints. Andere tools die een verwijderd model gebruiken, moeten het opnieuw downloaden. Je kunt dit niet ongedaan maken."
 
 msgid "This GitHub installation is already connected to another Paradev organization. Disconnect it there, or uninstall the Paradev GitHub App, then try again."
 msgstr "Deze GitHub-installatie is al gekoppeld aan een andere Paradev-organisatie. Verbreek de verbinding daar of verwijder de Paradev GitHub App, en probeer het opnieuw."

@@ -276,6 +276,10 @@ msgstr "{0, plural, one {# běžící agent: skrýt podrobnosti} few {# běžíc
 msgid "{0, plural, one {# running agent: show details} other {# running agents: show details}}"
 msgstr "{0, plural, one {# běžící agent: zobrazit podrobnosti} few {# běžící agenti: zobrazit podrobnosti} many {# běžícího agenta: zobrazit podrobnosti} other {# běžících agentů: zobrazit podrobnosti}}"
 
+#. placeholder {0}: selected.length
+msgid "{0, plural, one {# selected} other {# selected}}"
+msgstr "{0, plural, one {Vybrána # položka} few {Vybrány # položky} many {Vybráno # položky} other {Vybráno # položek}}"
+
 #. placeholder {0}: aliveCount ?? 0
 msgid "{0, plural, one {# session running} other {# sessions running}}"
 msgstr "{0, plural, one {běží # relace} few {běží # relace} many {běží # relace} other {běží # relací}}"
@@ -350,6 +354,10 @@ msgstr "{0, plural, one {Vytvářím # pracovní prostor...} few {Vytvářím # 
 #. placeholder {0}: targets.length
 msgid "{0, plural, one {Delete # automation permanently?} other {Delete # automations permanently?}}"
 msgstr "{0, plural, one {Trvale smazat # automatizaci?} few {Trvale smazat # automatizace?} many {Trvale smazat # automatizace?} other {Trvale smazat # automatizací?}}"
+
+#. placeholder {0}: items.length
+msgid "{0, plural, one {Delete # item?} other {Delete # items?}}"
+msgstr "{0, plural, one {Smazat # položku?} few {Smazat # položky?} many {Smazat # položky?} other {Smazat # položek?}}"
 
 #. placeholder {0}: workspaces.length
 msgid "{0, plural, one {Delete # workspace?} other {Delete # workspaces?}}"
@@ -1024,6 +1032,9 @@ msgstr "{count, plural, one {# komentář} few {# komentáře} many {# komentá�
 
 msgid "{count, plural, one {# file} other {# files}}"
 msgstr "{count, plural, one {# soubor} few {# soubory} many {# souboru} other {# souborů}}"
+
+msgid "{count, plural, one {# item was not deleted.} other {# items were not deleted.}}"
+msgstr "{count, plural, one {# položka nebyla smazána.} few {# položky nebyly smazány.} many {# položky nebylo smazáno.} other {# položek nebylo smazáno.}}"
 
 msgid "{count, plural, one {# more item} other {# more items}}"
 msgstr "{count, plural, one {# další položka} few {# další položky} many {# další položky} other {# dalších položek}}"
@@ -20909,6 +20920,7 @@ msgid "Select"
 msgstr "Výběr"
 
 #. placeholder {0}: automation.name
+#. placeholder {0}: row.name
 msgid "Select {0}"
 msgstr "Vybrat {0}"
 
@@ -24351,6 +24363,10 @@ msgstr "tento soubor"
 
 msgid "This file is empty or was deleted."
 msgstr "Tento soubor je prázdný nebo byl smazán."
+
+#. placeholder {0}: formatBytes(bytes)
+msgid "This frees about {0}. Runs lose their metrics, logs and checkpoints. Other tools that use a deleted model must download it again. You cannot undo this."
+msgstr "Tím se uvolní asi {0}. Běhy přijdou o metriky, logy a checkpointy. Ostatní nástroje, které používají smazaný model, ho musí stáhnout znovu. Tuto akci nelze vrátit zpět."
 
 msgid "This GitHub installation is already connected to another Paradev organization. Disconnect it there, or uninstall the Paradev GitHub App, then try again."
 msgstr "Tato instalace GitHubu je už připojená k jiné organizaci Paradev. Odpojte ji tam, nebo odinstalujte Paradev GitHub App, a zkuste to znovu."
