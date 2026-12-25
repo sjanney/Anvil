@@ -7,7 +7,7 @@ import { LuCheck } from "react-icons/lu";
  * The frame of an interactive card in a chat. A choice goes to the composer,
  * and the person sends it. The card then folds to one line.
  */
-export function AnvilChatCard({
+export function ChoiceCard({
 	title,
 	subject,
 	choice,

@@ -3,7 +3,7 @@ import { Trans, useLingui } from "@lingui/react/macro";
 import { useFormat } from "@superset/i18n/use-format";
 import { ToggleGroup, ToggleGroupItem } from "@superset/ui/toggle-group";
 import { type ReactNode, useState } from "react";
-import { AnvilChatCard } from "renderer/routes/_authenticated/_dashboard/components/AnvilChatCard";
+import { ChoiceCard } from "renderer/routes/_authenticated/_dashboard/components/ChoiceCard";
 import { useFormatBytes } from "renderer/routes/_authenticated/_dashboard/hooks/useFormatBytes";
 
 export function LoraRankCardView({
@@ -51,7 +51,7 @@ export function LoraRankCardView({
 		},
 	];
 	return (
-		<AnvilChatCard
+		<ChoiceCard
 			title={<Trans>What LoRA rank changes</Trans>}
 			subject={model}
 			choice={<Trans>Use rank {rank}</Trans>}
@@ -110,6 +110,6 @@ export function LoraRankCardView({
 					</div>
 				))}
 			</dl>
-		</AnvilChatCard>
+		</ChoiceCard>
 	);
 }
