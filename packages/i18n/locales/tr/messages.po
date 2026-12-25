@@ -1394,6 +1394,9 @@ msgstr "{label} kullanıldı"
 msgid "{left} is left for new runs."
 msgstr "Yeni çalıştırmalar için {left} kaldı."
 
+msgid "{leftOut, plural, one {The model did not see the oldest question. The conversation is too long for it.} other {The model did not see the # oldest questions. The conversation is too long for it.}}"
+msgstr "{leftOut, plural, one {Model en eski soruyu görmedi. Konuşma model için çok uzun.} other {Model en eski # soruyu görmedi. Konuşma model için çok uzun.}}"
+
 msgid "{level} · {gate} · {statusLabel}"
 msgstr "{level} · {gate} · {statusLabel}"
 
@@ -2115,6 +2118,9 @@ msgstr "Union Square Ventures liderliğinde 11,5 milyon $ tohum yatırım"
 
 msgid "0 keeps all. Otherwise, when a run ends, Anvil deletes older checkpoints. It keeps the best one, those you keep and those another run needs."
 msgstr "0 hepsini saklar. Aksi halde bir çalıştırma bittiğinde Anvil eski kontrol noktalarını siler. En iyisini, sizin sakladıklarınızı ve başka bir çalıştırmanın ihtiyaç duyduklarını saklar."
+
+msgid "0: the same answer each time"
+msgstr "0: her seferinde aynı yanıt"
 
 msgid "1 checkpoint saved"
 msgstr "1 kontrol noktası kaydedildi"
@@ -3933,6 +3939,9 @@ msgstr "artan"
 #. placeholder {0}: dev.name
 msgid "Ask {0} to restart"
 msgstr "{0} için yeniden başlatma iste"
+
+msgid "Ask a follow-up question"
+msgstr "Devam sorusu sorun"
 
 msgid "Ask a member to add you to this channel"
 msgstr "Bir üyeden sizi bu kanala eklemesini isteyin"
@@ -8100,6 +8109,10 @@ msgstr "Paradev'in cihazınızda nasıl göründüğünü özelleştirin"
 msgid "Customize keyboard shortcuts for your workflow. Press <0>{0}</0> to open this page anytime."
 msgstr "Klavye kısayollarını iş akışınıza göre özelleştirin. Bu sayfayı istediğiniz zaman açmak için <0>{0}</0> tuşlarına basın."
 
+#. placeholder {0}: formatNumber(cut.length)
+msgid "Cut off ({0})"
+msgstr "Kesilen ({0})"
+
 msgid "Cyan"
 msgstr "Camgöbeği"
 
@@ -9473,6 +9486,9 @@ msgstr "Bitti"
 
 msgid "Ending the call"
 msgstr "Arama sonlandırılıyor"
+
+msgid "Ends with the expected number"
+msgstr "Beklenen sayıyla biter"
 
 msgid "Ensure no regression"
 msgstr "Regresyon olmadığından emin ol"
@@ -11078,6 +11094,9 @@ msgstr "Bu turdan önceki ve sonraki worktree anlık görüntülerinden alındı
 msgid "From snapshots of the worktree before and after this turn. Another chat worked here at the same time, so this list has only the files this chat edited with its file tools. Other changes are listed apart."
 msgstr "Bu turdan önceki ve sonraki worktree anlık görüntülerinden alındı. Aynı anda burada başka bir sohbet çalıştı, bu yüzden bu liste yalnızca bu sohbetin dosya araçlarıyla düzenlediği dosyaları içerir. Diğer değişiklikler ayrı listelenir."
 
+msgid "From the expected answer"
+msgstr "Beklenen yanıta göre"
+
 msgid "From your runs"
 msgstr "Çalıştırmalarından"
 
@@ -12430,6 +12449,9 @@ msgstr "ssh ile erişebildiğin bir makineye Paradev'i kurar, Paradev'de hesabı
 msgid "Instructions"
 msgstr "Yönergeler"
 
+msgid "Instructions that the models get before each prompt"
+msgstr "Modellerin her istemden önce aldığı talimatlar"
+
 msgid "Integrations"
 msgstr "Entegrasyonlar"
 
@@ -13769,6 +13791,9 @@ msgstr "İzin verilen en uzun"
 msgid "Longest allowed ({longest})"
 msgstr "İzin verilen en uzun ({longest})"
 
+msgid "Longest answer, in tokens"
+msgstr "En uzun yanıt (token)"
+
 msgid "Longest run (hours)"
 msgstr "En uzun çalıştırma (saat)"
 
@@ -13994,6 +14019,9 @@ msgstr "Mevcut desenlere uy"
 
 msgid "Match shortcuts to the labels on your keyboard (e.g. ⌘Z always fires on the key labeled \"Z\" — physical KeyY on QWERTZ). When off, shortcuts are anchored to physical key positions and ignore the current input source."
 msgstr "Kısayolları klavyenizdeki etiketlerle eşleştirin (örn. ⌘Z her zaman \"Z\" etiketli tuşta çalışır — QWERTZ'de fiziksel KeyY). Kapalıyken kısayollar fiziksel tuş konumlarına sabitlenir ve geçerli giriş kaynağını yok sayar."
+
+msgid "Matches a regular expression"
+msgstr "Bir düzenli ifadeyle eşleşir"
 
 msgid "Max"
 msgstr "En yüksek"
@@ -22817,6 +22845,9 @@ msgstr "Yeni oturum başlat"
 msgid "Start or stop the workspace run command"
 msgstr "Çalışma alanı çalıştırma komutunu başlat veya durdur"
 
+msgid "Start over"
+msgstr "Baştan başla"
+
 msgid "Start run"
 msgstr "Çalıştırmayı başlat"
 
@@ -23427,6 +23458,9 @@ msgstr "Sistem tasarımı"
 msgid "System memory"
 msgstr "Sistem belleği"
 
+msgid "System prompt"
+msgstr "Sistem istemi"
+
 msgid "System RAM share"
 msgstr "Sistem RAM payı"
 
@@ -23640,6 +23674,10 @@ msgstr "Claude Code’a veya Codex’e neyi iyileştirmek istediğinizi söyleyi
 msgid "Tell us what is wrong with it. Reporting does not remove the page on its own."
 msgstr "Neyin yanlış olduğunu anlatın. Bildirim tek başına sayfayı kaldırmaz."
 
+msgid "Temperature"
+msgstr "Sıcaklık"
+
+msgctxt "how random the answers of a model are"
 msgid "Temperature"
 msgstr "Sıcaklık"
 
@@ -23878,6 +23916,9 @@ msgstr "Ajan becerilerini ve araçlarını kullanır. Kayıt Linear'a düşer."
 
 msgid "The agent watching the page reads each comment. It updates the page and replies in the thread."
 msgstr "Sayfayı izleyen ajan her yorumu okur. Sayfayı günceller ve konuda yanıt verir."
+
+msgid "The answer stopped at the length limit."
+msgstr "Yanıt uzunluk sınırında durdu."
 
 msgid "The API key is in the system keychain."
 msgstr "API anahtarı sistem anahtar zincirinde."

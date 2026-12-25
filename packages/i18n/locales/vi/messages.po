@@ -1394,6 +1394,9 @@ msgstr "Đã dùng {label}"
 msgid "{left} is left for new runs."
 msgstr "Còn {left} cho các lượt chạy mới."
 
+msgid "{leftOut, plural, one {The model did not see the oldest question. The conversation is too long for it.} other {The model did not see the # oldest questions. The conversation is too long for it.}}"
+msgstr "{leftOut, plural, other {Mô hình không thấy # câu hỏi cũ nhất. Cuộc trò chuyện quá dài đối với mô hình.}}"
+
 msgid "{level} · {gate} · {statusLabel}"
 msgstr "{level} · {gate} · {statusLabel}"
 
@@ -2115,6 +2118,9 @@ msgstr "Vòng hạt giống 11,5 triệu USD do Union Square Ventures dẫn dắ
 
 msgid "0 keeps all. Otherwise, when a run ends, Anvil deletes older checkpoints. It keeps the best one, those you keep and those another run needs."
 msgstr "0 giữ lại tất cả. Nếu không, khi một lần chạy kết thúc, Anvil xóa các điểm kiểm tra cũ hơn. Anvil giữ điểm tốt nhất, những điểm bạn giữ và những điểm mà lần chạy khác cần."
+
+msgid "0: the same answer each time"
+msgstr "0: câu trả lời giống nhau mỗi lần"
 
 msgid "1 checkpoint saved"
 msgstr "Đã lưu 1 điểm kiểm tra"
@@ -3933,6 +3939,9 @@ msgstr "tăng dần"
 #. placeholder {0}: dev.name
 msgid "Ask {0} to restart"
 msgstr "Yêu cầu {0} bắt đầu lại"
+
+msgid "Ask a follow-up question"
+msgstr "Đặt câu hỏi tiếp theo"
 
 msgid "Ask a member to add you to this channel"
 msgstr "Hãy nhờ một thành viên thêm bạn vào kênh này"
@@ -8100,6 +8109,10 @@ msgstr "Tùy chỉnh giao diện Paradev trên thiết bị của bạn"
 msgid "Customize keyboard shortcuts for your workflow. Press <0>{0}</0> to open this page anytime."
 msgstr "Tùy chỉnh phím tắt cho quy trình của bạn. Nhấn <0>{0}</0> để mở trang này bất cứ lúc nào."
 
+#. placeholder {0}: formatNumber(cut.length)
+msgid "Cut off ({0})"
+msgstr "Bị cắt ({0})"
+
 msgid "Cyan"
 msgstr "Xanh lơ"
 
@@ -9473,6 +9486,9 @@ msgstr "Đã kết thúc"
 
 msgid "Ending the call"
 msgstr "Đang kết thúc cuộc gọi"
+
+msgid "Ends with the expected number"
+msgstr "Kết thúc bằng số mong đợi"
 
 msgid "Ensure no regression"
 msgstr "Đảm bảo không có hồi quy"
@@ -11078,6 +11094,9 @@ msgstr "Lấy từ ảnh chụp worktree trước và sau lượt này. Một ch
 msgid "From snapshots of the worktree before and after this turn. Another chat worked here at the same time, so this list has only the files this chat edited with its file tools. Other changes are listed apart."
 msgstr "Lấy từ ảnh chụp worktree trước và sau lượt này. Một chat khác đã làm việc ở đây cùng lúc, nên danh sách này chỉ có các tệp mà chat này đã sửa bằng công cụ tệp của nó. Các thay đổi khác được liệt kê riêng."
 
+msgid "From the expected answer"
+msgstr "Theo câu trả lời mong đợi"
+
 msgid "From your runs"
 msgstr "Từ các lần chạy của bạn"
 
@@ -12430,6 +12449,9 @@ msgstr "Cài Paradev lên một máy bạn truy cập được bằng ssh, đăn
 msgid "Instructions"
 msgstr "Hướng dẫn"
 
+msgid "Instructions that the models get before each prompt"
+msgstr "Hướng dẫn mà các mô hình nhận trước mỗi prompt"
+
 msgid "Integrations"
 msgstr "Tích hợp"
 
@@ -13769,6 +13791,9 @@ msgstr "Dài nhất được phép"
 msgid "Longest allowed ({longest})"
 msgstr "Dài nhất được phép ({longest})"
 
+msgid "Longest answer, in tokens"
+msgstr "Câu trả lời dài nhất, tính bằng token"
+
 msgid "Longest run (hours)"
 msgstr "Lượt chạy dài nhất (giờ)"
 
@@ -13994,6 +14019,9 @@ msgstr "Bám theo mẫu hiện có"
 
 msgid "Match shortcuts to the labels on your keyboard (e.g. ⌘Z always fires on the key labeled \"Z\" — physical KeyY on QWERTZ). When off, shortcuts are anchored to physical key positions and ignore the current input source."
 msgstr "Khớp phím tắt với ký tự in trên bàn phím của bạn (ví dụ ⌘Z luôn kích hoạt ở phím có nhãn \"Z\" — tức phím vật lý KeyY trên QWERTZ). Khi tắt, phím tắt gắn với vị trí phím vật lý và bỏ qua nguồn nhập hiện tại."
+
+msgid "Matches a regular expression"
+msgstr "Khớp với một biểu thức chính quy"
 
 msgid "Max"
 msgstr "Tối đa"
@@ -22817,6 +22845,9 @@ msgstr "Bắt đầu phiên mới"
 msgid "Start or stop the workspace run command"
 msgstr "Bắt đầu hoặc dừng lệnh chạy của workspace"
 
+msgid "Start over"
+msgstr "Bắt đầu lại"
+
 msgid "Start run"
 msgstr "Bắt đầu lượt chạy"
 
@@ -23427,6 +23458,9 @@ msgstr "Thiết kế hệ thống"
 msgid "System memory"
 msgstr "Bộ nhớ hệ thống"
 
+msgid "System prompt"
+msgstr "Prompt hệ thống"
+
 msgid "System RAM share"
 msgstr "Tỷ lệ RAM hệ thống"
 
@@ -23640,6 +23674,10 @@ msgstr "Cho Claude Code hoặc Codex biết bạn muốn cải thiện điều g
 msgid "Tell us what is wrong with it. Reporting does not remove the page on its own."
 msgstr "Hãy cho chúng tôi biết vấn đề là gì. Việc báo cáo không tự động gỡ trang này."
 
+msgid "Temperature"
+msgstr "Nhiệt độ"
+
+msgctxt "how random the answers of a model are"
 msgid "Temperature"
 msgstr "Nhiệt độ"
 
@@ -23878,6 +23916,9 @@ msgstr "Agent dùng skill và công cụ của nó. Issue xuất hiện trong Li
 
 msgid "The agent watching the page reads each comment. It updates the page and replies in the thread."
 msgstr "Agent theo dõi trang sẽ đọc từng bình luận. Agent cập nhật trang và trả lời trong luồng."
+
+msgid "The answer stopped at the length limit."
+msgstr "Câu trả lời dừng ở giới hạn độ dài."
 
 msgid "The API key is in the system keychain."
 msgstr "Khóa API nằm trong chuỗi khóa hệ thống."

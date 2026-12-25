@@ -1394,6 +1394,9 @@ msgstr "{label} 사용됨"
 msgid "{left} is left for new runs."
 msgstr "새 실행에 {left}이(가) 남아 있습니다."
 
+msgid "{leftOut, plural, one {The model did not see the oldest question. The conversation is too long for it.} other {The model did not see the # oldest questions. The conversation is too long for it.}}"
+msgstr "{leftOut, plural, other {모델이 가장 오래된 질문 #개를 보지 못했습니다. 대화가 모델에 비해 너무 깁니다.}}"
+
 msgid "{level} · {gate} · {statusLabel}"
 msgstr "{level} · {gate} · {statusLabel}"
 
@@ -2115,6 +2118,9 @@ msgstr "Union Square Ventures가 주도한 1,150만 달러 시드 투자"
 
 msgid "0 keeps all. Otherwise, when a run ends, Anvil deletes older checkpoints. It keeps the best one, those you keep and those another run needs."
 msgstr "0이면 모두 보관합니다. 그 외에는 실행이 끝나면 Anvil이 오래된 체크포인트를 삭제합니다. 가장 좋은 것, 직접 보관한 것, 다른 실행에 필요한 것은 남깁니다."
+
+msgid "0: the same answer each time"
+msgstr "0: 매번 같은 답변"
 
 msgid "1 checkpoint saved"
 msgstr "체크포인트 1개 저장됨"
@@ -3933,6 +3939,9 @@ msgstr "오름차순"
 #. placeholder {0}: dev.name
 msgid "Ask {0} to restart"
 msgstr "{0}에게 다시 시작 요청"
+
+msgid "Ask a follow-up question"
+msgstr "이어서 질문하기"
 
 msgid "Ask a member to add you to this channel"
 msgstr "멤버에게 이 채널에 추가해 달라고 요청하세요"
@@ -8100,6 +8109,10 @@ msgstr "기기에서 Paradev가 보이는 방식을 설정합니다"
 msgid "Customize keyboard shortcuts for your workflow. Press <0>{0}</0> to open this page anytime."
 msgstr "작업 방식에 맞게 키보드 단축키를 설정합니다. 언제든 <0>{0}</0>을(를) 눌러 이 페이지를 열 수 있습니다."
 
+#. placeholder {0}: formatNumber(cut.length)
+msgid "Cut off ({0})"
+msgstr "잘림({0})"
+
 msgid "Cyan"
 msgstr "청록"
 
@@ -9473,6 +9486,9 @@ msgstr "종료됨"
 
 msgid "Ending the call"
 msgstr "통화 종료 중"
+
+msgid "Ends with the expected number"
+msgstr "예상 숫자로 끝남"
 
 msgid "Ensure no regression"
 msgstr "회귀가 없는지 확인해 주세요"
@@ -11078,6 +11094,9 @@ msgstr "이 턴 전후의 worktree 스냅샷을 기준으로 합니다. 같은 �
 msgid "From snapshots of the worktree before and after this turn. Another chat worked here at the same time, so this list has only the files this chat edited with its file tools. Other changes are listed apart."
 msgstr "이 턴 전후의 worktree 스냅샷을 기준으로 합니다. 같은 시간에 다른 채팅이 여기서 작업했으므로, 이 목록에는 이 채팅이 파일 도구로 편집한 파일만 표시됩니다. 다른 변경은 따로 표시됩니다."
 
+msgid "From the expected answer"
+msgstr "예상 답변 기준"
+
 msgid "From your runs"
 msgstr "내 실행에서"
 
@@ -12430,6 +12449,9 @@ msgstr "ssh로 접속할 수 있는 머신에 Paradev를 설치하고, Paradev�
 msgid "Instructions"
 msgstr "지침"
 
+msgid "Instructions that the models get before each prompt"
+msgstr "각 프롬프트 전에 모델이 받는 지침"
+
 msgid "Integrations"
 msgstr "연동"
 
@@ -13769,6 +13791,9 @@ msgstr "허용되는 최대"
 msgid "Longest allowed ({longest})"
 msgstr "허용되는 최대({longest})"
 
+msgid "Longest answer, in tokens"
+msgstr "답변의 최대 길이(토큰)"
+
 msgid "Longest run (hours)"
 msgstr "최대 실행 시간(시간)"
 
@@ -13994,6 +14019,9 @@ msgstr "기존 패턴을 따라 주세요"
 
 msgid "Match shortcuts to the labels on your keyboard (e.g. ⌘Z always fires on the key labeled \"Z\" — physical KeyY on QWERTZ). When off, shortcuts are anchored to physical key positions and ignore the current input source."
 msgstr "키보드에 인쇄된 문자에 맞춰 단축키를 매핑합니다(예: ⌘Z는 항상 \"Z\"라고 적힌 키에서 동작하며, QWERTZ에서는 물리 키 KeyY입니다). 끄면 단축키가 물리적 키 위치에 고정되며 현재 입력 소스를 무시합니다."
+
+msgid "Matches a regular expression"
+msgstr "정규식과 일치함"
 
 msgid "Max"
 msgstr "최대"
@@ -22817,6 +22845,9 @@ msgstr "새 세션 시작"
 msgid "Start or stop the workspace run command"
 msgstr "워크스페이스 실행 명령을 시작하거나 중지합니다"
 
+msgid "Start over"
+msgstr "처음부터 다시 시작"
+
 msgid "Start run"
 msgstr "실행 시작"
 
@@ -23427,6 +23458,9 @@ msgstr "시스템 설계"
 msgid "System memory"
 msgstr "시스템 메모리"
 
+msgid "System prompt"
+msgstr "시스템 프롬프트"
+
 msgid "System RAM share"
 msgstr "시스템 RAM 점유율"
 
@@ -23640,6 +23674,10 @@ msgstr "개선하고 싶은 것을 Claude Code나 Codex에 말하세요. 실행�
 msgid "Tell us what is wrong with it. Reporting does not remove the page on its own."
 msgstr "무엇이 문제인지 알려주세요. 신고만으로 페이지가 삭제되지는 않습니다."
 
+msgid "Temperature"
+msgstr "온도"
+
+msgctxt "how random the answers of a model are"
 msgid "Temperature"
 msgstr "온도"
 
@@ -23878,6 +23916,9 @@ msgstr "에이전트가 스킬과 도구를 사용하고, 이슈가 Linear에 �
 
 msgid "The agent watching the page reads each comment. It updates the page and replies in the thread."
 msgstr "페이지를 지켜보는 에이전트가 각 댓글을 읽고 페이지를 업데이트한 뒤 스레드에 답합니다."
+
+msgid "The answer stopped at the length limit."
+msgstr "답변이 길이 제한에서 멈췄습니다."
 
 msgid "The API key is in the system keychain."
 msgstr "API 키는 시스템 키체인에 있습니다."

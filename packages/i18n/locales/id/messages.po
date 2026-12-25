@@ -1394,6 +1394,9 @@ msgstr "{label} terpakai"
 msgid "{left} is left for new runs."
 msgstr "Tersisa {left} untuk proses baru."
 
+msgid "{leftOut, plural, one {The model did not see the oldest question. The conversation is too long for it.} other {The model did not see the # oldest questions. The conversation is too long for it.}}"
+msgstr "{leftOut, plural, other {Model tidak melihat # pertanyaan terlama. Percakapan ini terlalu panjang untuknya.}}"
+
 msgid "{level} · {gate} · {statusLabel}"
 msgstr "{level} · {gate} · {statusLabel}"
 
@@ -2115,6 +2118,9 @@ msgstr "Pendanaan awal $11,5 juta yang dipimpin Union Square Ventures"
 
 msgid "0 keeps all. Otherwise, when a run ends, Anvil deletes older checkpoints. It keeps the best one, those you keep and those another run needs."
 msgstr "0 menyimpan semuanya. Jika tidak, saat sebuah proses selesai, Anvil menghapus titik pemeriksaan yang lebih lama. Anvil menyimpan yang terbaik, yang Anda simpan, dan yang dibutuhkan proses lain."
+
+msgid "0: the same answer each time"
+msgstr "0: jawaban yang sama setiap kali"
 
 msgid "1 checkpoint saved"
 msgstr "1 checkpoint tersimpan"
@@ -3933,6 +3939,9 @@ msgstr "menaik"
 #. placeholder {0}: dev.name
 msgid "Ask {0} to restart"
 msgstr "Minta {0} memulai ulang"
+
+msgid "Ask a follow-up question"
+msgstr "Ajukan pertanyaan lanjutan"
 
 msgid "Ask a member to add you to this channel"
 msgstr "Minta anggota untuk menambahkan Anda ke kanal ini"
@@ -8100,6 +8109,10 @@ msgstr "Sesuaikan tampilan Paradev di perangkat Anda"
 msgid "Customize keyboard shortcuts for your workflow. Press <0>{0}</0> to open this page anytime."
 msgstr "Sesuaikan pintasan keyboard untuk alur kerja Anda. Tekan <0>{0}</0> untuk membuka halaman ini kapan saja."
 
+#. placeholder {0}: formatNumber(cut.length)
+msgid "Cut off ({0})"
+msgstr "Terpotong ({0})"
+
 msgid "Cyan"
 msgstr "Sian"
 
@@ -9473,6 +9486,9 @@ msgstr "Berakhir"
 
 msgid "Ending the call"
 msgstr "Mengakhiri panggilan"
+
+msgid "Ends with the expected number"
+msgstr "Diakhiri dengan angka yang diharapkan"
 
 msgid "Ensure no regression"
 msgstr "Pastikan tidak ada regresi"
@@ -11078,6 +11094,9 @@ msgstr "Dari snapshot worktree sebelum dan sesudah giliran ini. Chat lain bekerj
 msgid "From snapshots of the worktree before and after this turn. Another chat worked here at the same time, so this list has only the files this chat edited with its file tools. Other changes are listed apart."
 msgstr "Dari snapshot worktree sebelum dan sesudah giliran ini. Chat lain bekerja di sini pada saat yang sama, jadi daftar ini hanya berisi file yang diedit chat ini dengan alat filenya. Perubahan lain dicantumkan terpisah."
 
+msgid "From the expected answer"
+msgstr "Dari jawaban yang diharapkan"
+
 msgid "From your runs"
 msgstr "Dari run Anda"
 
@@ -12430,6 +12449,9 @@ msgstr "Memasang Paradev di mesin yang bisa Anda jangkau dengan ssh, menghubungk
 msgid "Instructions"
 msgstr "Instruksi"
 
+msgid "Instructions that the models get before each prompt"
+msgstr "Instruksi yang diterima model sebelum setiap prompt"
+
 msgid "Integrations"
 msgstr "Integrasi"
 
@@ -13769,6 +13791,9 @@ msgstr "Selama yang diizinkan"
 msgid "Longest allowed ({longest})"
 msgstr "Selama yang diizinkan ({longest})"
 
+msgid "Longest answer, in tokens"
+msgstr "Jawaban terpanjang, dalam token"
+
 msgid "Longest run (hours)"
 msgstr "Proses terlama (jam)"
 
@@ -13994,6 +14019,9 @@ msgstr "Ikuti pola yang ada"
 
 msgid "Match shortcuts to the labels on your keyboard (e.g. ⌘Z always fires on the key labeled \"Z\" — physical KeyY on QWERTZ). When off, shortcuts are anchored to physical key positions and ignore the current input source."
 msgstr "Cocokkan pintasan dengan label pada keyboard Anda (mis. ⌘Z selalu aktif pada tombol berlabel \"Z\" — KeyY fisik di QWERTZ). Saat mati, pintasan terikat pada posisi tombol fisik dan mengabaikan sumber input saat ini."
+
+msgid "Matches a regular expression"
+msgstr "Cocok dengan ekspresi reguler"
 
 msgid "Max"
 msgstr "Maks"
@@ -22817,6 +22845,9 @@ msgstr "Mulai sesi baru"
 msgid "Start or stop the workspace run command"
 msgstr "Mulai atau hentikan perintah run workspace"
 
+msgid "Start over"
+msgstr "Mulai dari awal"
+
 msgid "Start run"
 msgstr "Mulai proses"
 
@@ -23427,6 +23458,9 @@ msgstr "Desain sistem"
 msgid "System memory"
 msgstr "Memori sistem"
 
+msgid "System prompt"
+msgstr "Prompt sistem"
+
 msgid "System RAM share"
 msgstr "Porsi RAM sistem"
 
@@ -23642,6 +23676,10 @@ msgstr "Beri tahu kami apa yang salah. Melaporkan saja tidak menghapus halaman i
 
 msgid "Temperature"
 msgstr "Suhu"
+
+msgctxt "how random the answers of a model are"
+msgid "Temperature"
+msgstr "Temperatur"
 
 msgid "Ten parallel workstreams running, each landing merged work"
 msgstr "Sepuluh alur kerja paralel berjalan, masing-masing menghasilkan pekerjaan yang digabungkan"
@@ -23878,6 +23916,9 @@ msgstr "Agen memakai skill dan tool-nya. Issue-nya masuk ke Linear."
 
 msgid "The agent watching the page reads each comment. It updates the page and replies in the thread."
 msgstr "Agen yang memantau halaman membaca setiap komentar. Agen memperbarui halaman dan membalas di utas."
+
+msgid "The answer stopped at the length limit."
+msgstr "Jawaban berhenti di batas panjang."
 
 msgid "The API key is in the system keychain."
 msgstr "Kunci API ada di rantai kunci sistem."

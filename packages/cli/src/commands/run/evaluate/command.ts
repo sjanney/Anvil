@@ -1,6 +1,6 @@
 import { randomUUID } from "node:crypto";
 import { readFile } from "node:fs/promises";
-import { boolean, string } from "@superset/cli-framework";
+import { boolean, number, string } from "@superset/cli-framework";
 import { command } from "../../../lib/command";
 import { parseExamples } from "../brief";
 import {
@@ -24,9 +24,17 @@ export default command({
 		model: string().desc("Hugging Face model ID that is on this machine"),
 		checkpointRun: string().desc("Run ID that saved a checkpoint"),
 		checkpoint: string().desc("Checkpoint name of that run"),
-		contains: boolean().desc(
-			"Count an answer that contains the expected answer",
-		),
+		contains: boolean().desc("The same as --scoring contains"),
+		scoring: string()
+			.enum("exact", "contains", "number", "pattern")
+			.desc(
+				"An answer is correct when it is exactly the expected answer (default), contains it, ends with the same number, or matches it as a Python regular expression",
+			),
+		maxTokens: number()
+			.int()
+			.min(1)
+			.max(2048)
+			.desc("Most tokens in one answer (default from the expected answer)"),
 		project: string().desc("Project name, path, or ID on this host"),
 	},
 	skipMiddleware: true,
@@ -41,7 +49,8 @@ export default command({
 			model: options.model,
 			checkpointRunId: options.checkpointRun,
 			checkpoint: options.checkpoint,
-			scoring: options.contains ? "contains" : "exact",
+			maxTokens: options.maxTokens,
+			scoring: options.scoring ?? (options.contains ? "contains" : "exact"),
 			examples: parseExamples(await readFile(options.examples, "utf8")),
 			...runLinks(options),
 		});

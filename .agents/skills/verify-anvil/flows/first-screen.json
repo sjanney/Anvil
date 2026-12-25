@@ -1,1 +1,13 @@
-[{ "waitFor": "button=Runs", "timeout": 180000 }]
+[
+	{ "waitFor": "button=Runs", "timeout": 180000 },
+	{
+		"expect": "(localStorage.getItem('desktop-notice-dismissals-v1') ?? '').includes('anvil-tour')",
+		"timeout": 60000,
+		"optional": true
+	},
+	{
+		"eval": "document.querySelector('button[aria-label=\"Close tour\"]')?.click()",
+		"timeout": 30000
+	},
+	{ "waitGone": "button=Close tour", "timeout": 30000 }
+]

@@ -1,6 +1,6 @@
 const LOWER_IS_BETTER = /loss|perplexity|ppl|error|wer|cer|mse|mae|rmse/i;
 const HIGHER_IS_BETTER =
-	/acc|f1|bleu|rouge|score|reward|precision|recall|auc|win_rate|exact_match|contains_match/i;
+	/acc|f1|bleu|rouge|score|reward|precision|recall|auc|win_rate|(exact|contains|number|pattern)_match/i;
 
 export function metricDirection(key: string): "lower" | "higher" | null {
 	if (LOWER_IS_BETTER.test(key)) return "lower";

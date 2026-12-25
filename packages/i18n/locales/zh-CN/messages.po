@@ -1394,6 +1394,9 @@ msgstr "已使用 {label}"
 msgid "{left} is left for new runs."
 msgstr "新运行还可使用 {left}。"
 
+msgid "{leftOut, plural, one {The model did not see the oldest question. The conversation is too long for it.} other {The model did not see the # oldest questions. The conversation is too long for it.}}"
+msgstr "{leftOut, plural, other {模型没有看到最早的 # 个问题。对话对该模型来说太长了。}}"
+
 msgid "{level} · {gate} · {statusLabel}"
 msgstr "{level} · {gate} · {statusLabel}"
 
@@ -2115,6 +2118,9 @@ msgstr "由 Union Square Ventures 领投的 1150 万美元种子轮"
 
 msgid "0 keeps all. Otherwise, when a run ends, Anvil deletes older checkpoints. It keeps the best one, those you keep and those another run needs."
 msgstr "0 表示全部保留。否则，运行结束时 Anvil 会删除较旧的检查点，但保留最佳的、你指定保留的以及其他运行需要的检查点。"
+
+msgid "0: the same answer each time"
+msgstr "0：每次回答相同"
 
 msgid "1 checkpoint saved"
 msgstr "已保存 1 个检查点"
@@ -3933,6 +3939,9 @@ msgstr "升序"
 #. placeholder {0}: dev.name
 msgid "Ask {0} to restart"
 msgstr "让 {0} 重新开始"
+
+msgid "Ask a follow-up question"
+msgstr "继续提问"
 
 msgid "Ask a member to add you to this channel"
 msgstr "请让成员将你加入此频道"
@@ -8100,6 +8109,10 @@ msgstr "自定义Paradev在你设备上的外观"
 msgid "Customize keyboard shortcuts for your workflow. Press <0>{0}</0> to open this page anytime."
 msgstr "为你的工作流自定义键盘快捷键。随时按<0>{0}</0>打开此页面。"
 
+#. placeholder {0}: formatNumber(cut.length)
+msgid "Cut off ({0})"
+msgstr "被截断（{0}）"
+
 msgid "Cyan"
 msgstr "青色"
 
@@ -9473,6 +9486,9 @@ msgstr "已结束"
 
 msgid "Ending the call"
 msgstr "正在结束通话"
+
+msgid "Ends with the expected number"
+msgstr "以预期数字结尾"
 
 msgid "Ensure no regression"
 msgstr "确保没有回归"
@@ -11078,6 +11094,9 @@ msgstr "根据本轮前后的 worktree 快照统计。另一个聊天同时在�
 msgid "From snapshots of the worktree before and after this turn. Another chat worked here at the same time, so this list has only the files this chat edited with its file tools. Other changes are listed apart."
 msgstr "根据本轮前后的 worktree 快照统计。另一个聊天同时在此工作，因此此列表只包含本聊天用文件工具编辑过的文件，其他更改单独列出。"
 
+msgid "From the expected answer"
+msgstr "根据预期答案"
+
 msgid "From your runs"
 msgstr "来自你的运行"
 
@@ -12430,6 +12449,9 @@ msgstr "在可通过 ssh 访问的机器上安装 Paradev，将 Paradev 登录�
 msgid "Instructions"
 msgstr "说明"
 
+msgid "Instructions that the models get before each prompt"
+msgstr "模型在每个提示词之前收到的指令"
+
 msgid "Integrations"
 msgstr "集成"
 
@@ -13769,6 +13791,9 @@ msgstr "允许的最长时间"
 msgid "Longest allowed ({longest})"
 msgstr "允许的最长时间（{longest}）"
 
+msgid "Longest answer, in tokens"
+msgstr "最长回答（token 数）"
+
 msgid "Longest run (hours)"
 msgstr "最长运行时间（小时）"
 
@@ -13994,6 +14019,9 @@ msgstr "沿用现有模式"
 
 msgid "Match shortcuts to the labels on your keyboard (e.g. ⌘Z always fires on the key labeled \"Z\" — physical KeyY on QWERTZ). When off, shortcuts are anchored to physical key positions and ignore the current input source."
 msgstr "让快捷键匹配键盘上的标签（例如⌘Z始终触发标有“Z”的按键——在QWERTZ上是物理KeyY）。关闭后，快捷键锚定在物理按键位置，忽略当前输入源。"
+
+msgid "Matches a regular expression"
+msgstr "匹配正则表达式"
 
 msgid "Max"
 msgstr "最大"
@@ -22817,6 +22845,9 @@ msgstr "开始新会话"
 msgid "Start or stop the workspace run command"
 msgstr "启动或停止工作区运行命令"
 
+msgid "Start over"
+msgstr "重新开始"
+
 msgid "Start run"
 msgstr "开始运行"
 
@@ -23427,6 +23458,9 @@ msgstr "系统设计"
 msgid "System memory"
 msgstr "系统内存"
 
+msgid "System prompt"
+msgstr "系统提示词"
+
 msgid "System RAM share"
 msgstr "系统RAM占比"
 
@@ -23640,6 +23674,10 @@ msgstr "告诉 Claude Code 或 Codex 你想改进什么。它可以启动运行�
 msgid "Tell us what is wrong with it. Reporting does not remove the page on its own."
 msgstr "请告诉我们问题所在。举报本身不会移除该页面。"
 
+msgid "Temperature"
+msgstr "温度"
+
+msgctxt "how random the answers of a model are"
 msgid "Temperature"
 msgstr "温度"
 
@@ -23878,6 +23916,9 @@ msgstr "智能体使用其技能和工具，问题会出现在 Linear 中。"
 
 msgid "The agent watching the page reads each comment. It updates the page and replies in the thread."
 msgstr "关注该页面的智能体会读取每条评论，更新页面并在讨论串中回复。"
+
+msgid "The answer stopped at the length limit."
+msgstr "回答在长度上限处停止。"
 
 msgid "The API key is in the system keychain."
 msgstr "API 密钥保存在系统钥匙串中。"

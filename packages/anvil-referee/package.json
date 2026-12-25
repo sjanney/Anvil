@@ -8,10 +8,14 @@
 	},
 	"scripts": {
 		"typecheck": "tsc --noEmit --emitDeclarationOnly false",
-		"test": "bun test"
+		"test": "bun test",
+		"build:plugin": "bun scripts/build-plugin.ts",
+		"pack:npm": "bun scripts/build-plugin.ts --npm"
 	},
 	"dependencies": {
-		"@anvil/core": "workspace:*"
+		"@anvil/core": "workspace:*",
+		"@modelcontextprotocol/sdk": "1.32.0",
+		"zod": "4.6.6"
 	},
 	"devDependencies": {
 		"@superset/typescript": "workspace:*",

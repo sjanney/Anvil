@@ -1394,6 +1394,9 @@ msgstr "已使用 {label}"
 msgid "{left} is left for new runs."
 msgstr "新執行還可使用 {left}。"
 
+msgid "{leftOut, plural, one {The model did not see the oldest question. The conversation is too long for it.} other {The model did not see the # oldest questions. The conversation is too long for it.}}"
+msgstr "{leftOut, plural, other {模型沒有看到最早的 # 個問題。對話對該模型來說太長了。}}"
+
 msgid "{level} · {gate} · {statusLabel}"
 msgstr "{level} · {gate} · {statusLabel}"
 
@@ -2115,6 +2118,9 @@ msgstr "由 Union Square Ventures 領投的 1,150 萬美元種子輪"
 
 msgid "0 keeps all. Otherwise, when a run ends, Anvil deletes older checkpoints. It keeps the best one, those you keep and those another run needs."
 msgstr "0 表示全部保留。否則，執行結束時 Anvil 會刪除較舊的檢查點，但保留最佳的、你指定保留的以及其他執行需要的檢查點。"
+
+msgid "0: the same answer each time"
+msgstr "0：每次回答相同"
 
 msgid "1 checkpoint saved"
 msgstr "已儲存 1 個檢查點"
@@ -3933,6 +3939,9 @@ msgstr "升序"
 #. placeholder {0}: dev.name
 msgid "Ask {0} to restart"
 msgstr "請 {0} 重新開始"
+
+msgid "Ask a follow-up question"
+msgstr "繼續提問"
 
 msgid "Ask a member to add you to this channel"
 msgstr "請讓成員將你加入此頻道"
@@ -8100,6 +8109,10 @@ msgstr "自訂Paradev在你裝置上的外觀"
 msgid "Customize keyboard shortcuts for your workflow. Press <0>{0}</0> to open this page anytime."
 msgstr "為你的工作流自訂鍵盤快速鍵。隨時按<0>{0}</0>開啟此頁面。"
 
+#. placeholder {0}: formatNumber(cut.length)
+msgid "Cut off ({0})"
+msgstr "被截斷（{0}）"
+
 msgid "Cyan"
 msgstr "青色"
 
@@ -9473,6 +9486,9 @@ msgstr "已結束"
 
 msgid "Ending the call"
 msgstr "正在結束通話"
+
+msgid "Ends with the expected number"
+msgstr "以預期數字結尾"
 
 msgid "Ensure no regression"
 msgstr "確保沒有回歸"
@@ -11078,6 +11094,9 @@ msgstr "根據本輪前後的 worktree 快照統計。另一個聊天同時在�
 msgid "From snapshots of the worktree before and after this turn. Another chat worked here at the same time, so this list has only the files this chat edited with its file tools. Other changes are listed apart."
 msgstr "根據本輪前後的 worktree 快照統計。另一個聊天同時在此工作，因此此列表只包含本聊天用檔案工具編輯過的檔案，其他更改另外列出。"
 
+msgid "From the expected answer"
+msgstr "根據預期答案"
+
 msgid "From your runs"
 msgstr "來自你的執行"
 
@@ -12430,6 +12449,9 @@ msgstr "在可透過 ssh 連線的機器上安裝 Paradev，將 Paradev 登入�
 msgid "Instructions"
 msgstr "說明"
 
+msgid "Instructions that the models get before each prompt"
+msgstr "模型在每個提示詞之前收到的指示"
+
 msgid "Integrations"
 msgstr "整合"
 
@@ -13769,6 +13791,9 @@ msgstr "允許的最長時間"
 msgid "Longest allowed ({longest})"
 msgstr "允許的最長時間（{longest}）"
 
+msgid "Longest answer, in tokens"
+msgstr "最長回答（token 數）"
+
 msgid "Longest run (hours)"
 msgstr "最長執行時間（小時）"
 
@@ -13994,6 +14019,9 @@ msgstr "沿用現有模式"
 
 msgid "Match shortcuts to the labels on your keyboard (e.g. ⌘Z always fires on the key labeled \"Z\" — physical KeyY on QWERTZ). When off, shortcuts are anchored to physical key positions and ignore the current input source."
 msgstr "讓快速鍵匹配鍵盤上的標籤（例如⌘Z始終觸發標有「Z」的按鍵——在QWERTZ上是物理KeyY）。關閉後，快速鍵錨定在物理按鍵位置，忽略目前輸入源。"
+
+msgid "Matches a regular expression"
+msgstr "符合正規表示式"
 
 msgid "Max"
 msgstr "最大"
@@ -22817,6 +22845,9 @@ msgstr "開始新會話"
 msgid "Start or stop the workspace run command"
 msgstr "啟動或停止工作區執行命令"
 
+msgid "Start over"
+msgstr "重新開始"
+
 msgid "Start run"
 msgstr "開始執行"
 
@@ -23427,6 +23458,9 @@ msgstr "系統設計"
 msgid "System memory"
 msgstr "系統記憶體"
 
+msgid "System prompt"
+msgstr "系統提示詞"
+
 msgid "System RAM share"
 msgstr "系統RAM佔比"
 
@@ -23640,6 +23674,10 @@ msgstr "告訴 Claude Code 或 Codex 你想改進什麼。它可以啟動執行�
 msgid "Tell us what is wrong with it. Reporting does not remove the page on its own."
 msgstr "請告訴我們問題所在。檢舉本身不會移除該頁面。"
 
+msgid "Temperature"
+msgstr "溫度"
+
+msgctxt "how random the answers of a model are"
 msgid "Temperature"
 msgstr "溫度"
 
@@ -23878,6 +23916,9 @@ msgstr "代理程式使用其技能和工具，問題會出現在 Linear 中。"
 
 msgid "The agent watching the page reads each comment. It updates the page and replies in the thread."
 msgstr "關注該頁面的代理程式會讀取每則留言，更新頁面並在討論串中回覆。"
+
+msgid "The answer stopped at the length limit."
+msgstr "回答在長度上限處停止。"
 
 msgid "The API key is in the system keychain."
 msgstr "API 金鑰保存在系統鑰匙圈中。"

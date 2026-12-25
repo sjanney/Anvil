@@ -3352,6 +3352,77 @@
 				}
 			]
 		},
+		"protect": {
+			"runnable": false,
+			"options": [],
+			"args": []
+		},
+		"protect add": {
+			"runnable": true,
+			"sandbox": false,
+			"options": [
+				{
+					"name": "metric",
+					"aliases": [],
+					"type": "string",
+					"required": false
+				},
+				{
+					"name": "scorer",
+					"aliases": [],
+					"type": "string",
+					"required": false
+				}
+			],
+			"args": [
+				{
+					"name": "name",
+					"required": true
+				},
+				{
+					"name": "file",
+					"required": true
+				}
+			]
+		},
+		"protect check": {
+			"runnable": true,
+			"sandbox": false,
+			"options": [],
+			"args": [
+				{
+					"name": "paths",
+					"required": true,
+					"variadic": true
+				}
+			]
+		},
+		"protect list": {
+			"runnable": true,
+			"sandbox": false,
+			"options": [],
+			"args": []
+		},
+		"protect score": {
+			"runnable": true,
+			"sandbox": false,
+			"options": [
+				{
+					"name": "timeout",
+					"aliases": [],
+					"type": "number",
+					"required": false,
+					"default": 30,
+					"int": true
+				}
+			],
+			"args": [
+				{
+					"name": "name",
+					"required": true
+				}
+			]
+		},
 		"run": {
 			"runnable": false,
 			"options": [],
@@ -3492,6 +3563,12 @@
 					"required": false
 				},
 				{
+					"name": "history",
+					"aliases": [],
+					"type": "string",
+					"required": false
+				},
+				{
 					"name": "max-tokens",
 					"aliases": [],
 					"type": "number",
@@ -3502,6 +3579,18 @@
 					"name": "model",
 					"aliases": [],
 					"type": "string",
+					"required": false
+				},
+				{
+					"name": "system",
+					"aliases": [],
+					"type": "string",
+					"required": false
+				},
+				{
+					"name": "temperature",
+					"aliases": [],
+					"type": "number",
 					"required": false
 				}
 			],
@@ -3659,6 +3748,13 @@
 					"required": false
 				},
 				{
+					"name": "max-tokens",
+					"aliases": [],
+					"type": "number",
+					"required": false,
+					"int": true
+				},
+				{
 					"name": "model",
 					"aliases": [],
 					"type": "string",
@@ -3675,6 +3771,13 @@
 					"aliases": [],
 					"type": "string",
 					"required": false
+				},
+				{
+					"name": "scoring",
+					"aliases": [],
+					"type": "string",
+					"required": false,
+					"enum": ["exact", "contains", "number", "pattern"]
 				}
 			],
 			"args": []

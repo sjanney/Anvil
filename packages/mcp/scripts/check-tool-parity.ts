@@ -18,6 +18,11 @@ const OPERATIONS_DIR = join(ROOT, "packages/tools/src/operations");
 const CLI_ONLY = new Set([
 	// ANVIL: an audit runs code on this machine, and asks before it does.
 	"audit",
+	// ANVIL: protected test sets are files of this machine's repository.
+	"protect add",
+	"protect check",
+	"protect list",
+	"protect score",
 	"auth login",
 	"auth logout",
 	"auth mcp-headers",

@@ -93,15 +93,13 @@ import {
 import { GpuMonitor } from "./gpu-monitor";
 import { HubDownloads } from "./hugging-face";
 import type { KeepAwake } from "./keep-awake";
-import {
-	evaluationPayload,
-	LocalPlayground,
-	type ModelSource,
-} from "./local-model";
+import { evaluationPayload, type ModelSource } from "./local-model";
+import { LocalPlayground } from "./local-playground";
 import { ENDED_FILE, STOP_GRACE_MS, startRunProcess } from "./local-process";
 import { LogMetrics } from "./log-metrics";
 import { readMachine } from "./machine";
 import type { AgentNotice, Canceler, FinishedRun } from "./notify-agent";
+import { checkProtectedRows } from "./protected-data";
 import {
 	deleteSnapshot,
 	diffSnapshots,
@@ -466,7 +464,8 @@ export class AnvilRuns {
 		projectId: string,
 		spec: RunSpec,
 		id: string = randomUUID(),
-		options: RunOptions = {},
+		// A notice is the first line of the log of the run.
+		{ notice, ...options }: RunOptions & { notice?: string | null } = {},
 	) {
 		if (this.find(id)) return this.find(id);
 		this.assertAccepts(projectId, options.experimentId);
@@ -479,6 +478,7 @@ export class AnvilRuns {
 				projectId,
 				spec,
 				...options,
+				...(notice && { logTail: notice }),
 				place: remotePlace(options.place),
 				status: "queued",
 				createdAt: Date.now(),
@@ -500,11 +500,13 @@ export class AnvilRuns {
 			await this.assertMetricIsWritten(options.experimentId);
 		if (spec.resume) await this.assertResumable(spec.resume);
 		await this.assertPlaceCanRun(spec, options);
+		const notice = await this.checkProtectedData(projectId, workspaceId, spec);
 		const provenance = await this.provenance(projectId, workspaceId, spec, id);
 		this.assertCopyable(options.place, provenance);
 		const paid = await this.price(spec, options);
 		return this.enqueue(projectId, paid.spec, id, {
 			...options,
+			notice,
 			usdPerHour: paid.usdPerHour,
 			provenance,
 		});
@@ -1473,6 +1475,11 @@ export class AnvilRuns {
 			startedBy: "user",
 			configuration: proposal.configuration ?? undefined,
 		});
+		const notice = await this.checkProtectedData(
+			proposal.projectId,
+			proposal.workspaceId ?? undefined,
+			spec,
+		);
 		const now = paid
 			? await this.price(proposal.spec, { place })
 			: { spec, usdPerHour: undefined };
@@ -1530,6 +1537,7 @@ export class AnvilRuns {
 						configuration: updated.configuration,
 						startedBy: "agent",
 						status: "queued",
+						...(notice && { logTail: notice }),
 						createdAt: Date.now(),
 					})
 					.run();
@@ -1628,6 +1636,7 @@ export class AnvilRuns {
 	async stop() {
 		this.stopped = true;
 		this.dependencies.keepAwake?.stop();
+		this.playground.stop();
 		this.recovery.resolve();
 		this.modelDownloads.stop();
 		this.trainingSetup.cancel();
@@ -1926,6 +1935,18 @@ export class AnvilRuns {
 			.get()?.path;
 	}
 
+	/** Refuses data that holds rows of a protected test set. */
+	private checkProtectedData(
+		projectId: string,
+		workspaceId: string | undefined,
+		spec: RunSpec,
+	) {
+		const cwd = workspaceId
+			? this.workspacePath(projectId, workspaceId)
+			: this.projectPath(projectId);
+		return cwd ? checkProtectedRows(cwd, spec.data) : null;
+	}
+
 	async provenance(
 		projectId: string,
 		workspaceId: string | undefined,
@@ -2125,6 +2146,8 @@ export class AnvilRuns {
 				this.record(next, cwd);
 				return true;
 			}
+			// Training needs the memory of the models in the playground.
+			this.playground.free();
 			const outputDir = join(this.outputRoot, next.id);
 			const source = next.provenance?.exact ? join(outputDir, "source") : cwd;
 			if (!existsSync(source))

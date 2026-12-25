@@ -14,5 +14,16 @@
 	},
 	{ "waitFor": "button=Generate" },
 	{ "read": "form section" },
-	{ "screenshot": "answer" }
+	{ "screenshot": "answer" },
+	{ "click": "textbox=Prompt" },
+	{ "type": "and then" },
+	{ "click": "button=Generate" },
+	{
+		"expect": "document.querySelectorAll('form section h3').length === 2",
+		"timeout": 30000
+	},
+	{ "waitFor": "button=Generate", "timeout": 30000 },
+	{ "screenshot": "follow-up" },
+	{ "click": "button=Start over" },
+	{ "waitGone": "heading=Seed run A" }
 ]

@@ -1394,6 +1394,9 @@ msgstr "{label} 使用済み"
 msgid "{left} is left for new runs."
 msgstr "新しい実行に使える残りは {left} です。"
 
+msgid "{leftOut, plural, one {The model did not see the oldest question. The conversation is too long for it.} other {The model did not see the # oldest questions. The conversation is too long for it.}}"
+msgstr "{leftOut, plural, other {モデルは最も古い # 件の質問を見ていません。会話が長すぎます。}}"
+
 msgid "{level} · {gate} · {statusLabel}"
 msgstr "{level} · {gate} · {statusLabel}"
 
@@ -2115,6 +2118,9 @@ msgstr "Union Square Ventures がリードしたシードラウンドで 1,150 �
 
 msgid "0 keeps all. Otherwise, when a run ends, Anvil deletes older checkpoints. It keeps the best one, those you keep and those another run needs."
 msgstr "0 はすべて残します。それ以外の場合、実行の終了時に Anvil は古いチェックポイントを削除します。最良のもの、保持を指定したもの、他の実行が必要とするものは残ります。"
+
+msgid "0: the same answer each time"
+msgstr "0: 毎回同じ回答"
 
 msgid "1 checkpoint saved"
 msgstr "チェックポイントを 1 件保存しました"
@@ -3933,6 +3939,9 @@ msgstr "昇順"
 #. placeholder {0}: dev.name
 msgid "Ask {0} to restart"
 msgstr "{0} にやり直しを依頼"
+
+msgid "Ask a follow-up question"
+msgstr "続けて質問する"
 
 msgid "Ask a member to add you to this channel"
 msgstr "メンバーにこのチャンネルへの追加を依頼してください"
@@ -8100,6 +8109,10 @@ msgstr "デバイスでのParadevの見た目をカスタマイズ"
 msgid "Customize keyboard shortcuts for your workflow. Press <0>{0}</0> to open this page anytime."
 msgstr "ワークフローに合わせてキーボードショートカットをカスタマイズ。<0>{0}</0>でいつでもこのページを開けます。"
 
+#. placeholder {0}: formatNumber(cut.length)
+msgid "Cut off ({0})"
+msgstr "途中で終了（{0}）"
+
 msgid "Cyan"
 msgstr "シアン"
 
@@ -9473,6 +9486,9 @@ msgstr "終了しました"
 
 msgid "Ending the call"
 msgstr "通話を終了中"
+
+msgid "Ends with the expected number"
+msgstr "期待する数値で終わる"
 
 msgid "Ensure no regression"
 msgstr "デグレがないことを確認して"
@@ -11078,6 +11094,9 @@ msgstr "このターンの前後のワークツリーのスナップショット
 msgid "From snapshots of the worktree before and after this turn. Another chat worked here at the same time, so this list has only the files this chat edited with its file tools. Other changes are listed apart."
 msgstr "このターンの前後のワークツリーのスナップショットから集計しています。同時に別のチャットがここで作業していたため、この一覧にはこのチャットがファイルツールで編集したファイルだけを表示します。その他の変更は別に表示されます。"
 
+msgid "From the expected answer"
+msgstr "期待する回答に合わせる"
+
 msgid "From your runs"
 msgstr "自分の実行から"
 
@@ -12430,6 +12449,9 @@ msgstr "ssh で接続できるマシンに Paradev をインストールし、Pa
 msgid "Instructions"
 msgstr "指示"
 
+msgid "Instructions that the models get before each prompt"
+msgstr "各プロンプトの前にモデルへ渡す指示"
+
 msgid "Integrations"
 msgstr "連携"
 
@@ -13769,6 +13791,9 @@ msgstr "許可される最長"
 msgid "Longest allowed ({longest})"
 msgstr "許可される最長（{longest}）"
 
+msgid "Longest answer, in tokens"
+msgstr "回答の最大の長さ（トークン）"
+
 msgid "Longest run (hours)"
 msgstr "最長の実行時間 (時間)"
 
@@ -13994,6 +14019,9 @@ msgstr "既存のパターンに合わせて"
 
 msgid "Match shortcuts to the labels on your keyboard (e.g. ⌘Z always fires on the key labeled \"Z\" — physical KeyY on QWERTZ). When off, shortcuts are anchored to physical key positions and ignore the current input source."
 msgstr "ショートカットをキーボードの刻印に合わせます(例: ⌘Zは常に「Z」と刻印されたキーで発火 — QWERTZでは物理KeyY)。オフの場合、ショートカットは物理キー位置に固定され、現在の入力ソースを無視します。"
+
+msgid "Matches a regular expression"
+msgstr "正規表現に一致する"
 
 msgid "Max"
 msgstr "最大"
@@ -22817,6 +22845,9 @@ msgstr "新しいセッションを開始"
 msgid "Start or stop the workspace run command"
 msgstr "ワークスペースの実行コマンドを開始または停止する"
 
+msgid "Start over"
+msgstr "最初からやり直す"
+
 msgid "Start run"
 msgstr "実行を開始"
 
@@ -23427,6 +23458,9 @@ msgstr "システム設計"
 msgid "System memory"
 msgstr "システムメモリ"
 
+msgid "System prompt"
+msgstr "システムプロンプト"
+
 msgid "System RAM share"
 msgstr "システムRAMシェア"
 
@@ -23640,6 +23674,10 @@ msgstr "改善したいことを Claude Code や Codex に伝えます。実行�
 msgid "Tell us what is wrong with it. Reporting does not remove the page on its own."
 msgstr "どこに問題があるか教えてください。報告しただけでページが削除されることはありません。"
 
+msgid "Temperature"
+msgstr "温度"
+
+msgctxt "how random the answers of a model are"
 msgid "Temperature"
 msgstr "温度"
 
@@ -23878,6 +23916,9 @@ msgstr "エージェントがスキルとツールを使い、IssueがLinearに�
 
 msgid "The agent watching the page reads each comment. It updates the page and replies in the thread."
 msgstr "ページを見ているエージェントが各コメントを読み、ページを更新してスレッドで返信します。"
+
+msgid "The answer stopped at the length limit."
+msgstr "回答は長さの上限で止まりました。"
 
 msgid "The API key is in the system keychain."
 msgstr "API キーはシステムのキーチェーンにあります。"
