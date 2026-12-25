@@ -3414,6 +3414,9 @@ msgstr "Anthropic відхилив цей токен."
 msgid "Anvil also stops a run when its loss explodes or is not a number."
 msgstr "Anvil також зупиняє запуск, якщо його функція втрат різко зростає або не є числом."
 
+msgid "Anvil can check the data when Python has the training packages."
+msgstr "Anvil може перевірити дані, коли Python має пакети для навчання."
+
 msgid "Anvil can install them in its own Python, so yours does not change. They can take 6 GB of disk space."
 msgstr "Anvil може встановити їх у власний Python, тож ваш не зміниться. Вони можуть зайняти 6 ГБ на диску."
 
@@ -3440,6 +3443,9 @@ msgstr "Anvil не знайшов GPU, тому запуски йдуть на C
 
 msgid "Anvil found no GPU. Runs there use the CPU."
 msgstr "Anvil не знайшов GPU. Запуски там використовують CPU."
+
+msgid "Anvil found no problems."
+msgstr "Anvil не знайшов проблем."
 
 msgid "Anvil has no saved code for this run. It saves the code of each run in a Git project."
 msgstr "Anvil не має збереженого коду цього запуску. Код кожного запуску зберігається в проєкті Git."
@@ -4928,6 +4934,9 @@ msgstr "Записувати вміст екрана"
 msgid "Card"
 msgstr "Картка"
 
+msgid "Card numbers"
+msgstr "Номери карток"
+
 msgid "Careers"
 msgstr "Кар'єра"
 
@@ -5232,6 +5241,9 @@ msgstr "Перевірка пул-реквестів"
 
 msgid "Checking pull requests in {what}"
 msgstr "Перевірка пул-реквестів у {what}"
+
+msgid "Checking the data…"
+msgstr "Перевірка даних…"
 
 msgid "Checking the download…"
 msgstr "Перевірка завантаження…"
@@ -6572,6 +6584,9 @@ msgstr "Скопійовано в буфер обміну."
 
 msgid "Copied!"
 msgstr "Скопійовано!"
+
+msgid "Copies of another row"
+msgstr "Копії іншого рядка"
 
 msgid "Copy"
 msgstr "Копіювати"
@@ -8015,6 +8030,9 @@ msgstr "Дані"
 msgid "Data & APIs"
 msgstr "Дані та API"
 
+msgid "Data check"
+msgstr "Перевірка даних"
+
 msgid "Data display"
 msgstr "Відображення даних"
 
@@ -9278,6 +9296,9 @@ msgstr "Електронна пошта"
 msgid "Email address"
 msgstr "Адреса електронної пошти"
 
+msgid "Email addresses"
+msgstr "Адреси ел. пошти"
+
 msgid "Email hidden"
 msgstr "Електронну пошту приховано"
 
@@ -10532,6 +10553,10 @@ msgstr "Перша сторінка"
 
 msgid "First rows"
 msgstr "Перші рядки"
+
+#. placeholder {0}: formatList(examples.map(String))
+msgid "First rows: {0}"
+msgstr "Перші рядки: {0}"
 
 msgid "First time? Turn on device code sign-in in <0>ChatGPT settings</0>."
 msgstr "Уперше? Увімкніть вхід за кодом пристрою в <0>налаштуваннях ChatGPT</0>."
@@ -13557,6 +13582,9 @@ msgstr "Логотипи"
 msgid "Logs"
 msgstr "Логи"
 
+msgid "Long rows, which can be cut off"
+msgstr "Довгі рядки, які можуть бути обрізані"
+
 msgid "Long-horizon reliability crosses a threshold. Work assigned at 6pm is mergeable at 9am often enough that not scheduling the overnight shift feels like leaving a factory idle."
 msgstr "Надійність на довготривалих завданнях долає поріг. Робота, призначена о 18:00, досить часто готова до злиття о 9:00, тож якщо не планувати нічну зміну, це схоже на простій заводу."
 
@@ -14233,6 +14261,10 @@ msgstr "Підключено кілька облікових записів Line
 
 msgid "More ways to create"
 msgstr "Інші способи створення"
+
+#. placeholder {0}: uneven.label
+msgid "Most answers are “{0}”"
+msgstr "Більшість відповідей — «{0}»"
 
 msgid "most developers"
 msgstr "більшість розробників"
@@ -20049,6 +20081,10 @@ msgstr "Змінені рядки"
 msgid "Rows per page"
 msgstr "Рядків на сторінці"
 
+#. placeholder {0}: formatList(examples.map(String))
+msgid "Rows: {0}"
+msgstr "Рядки: {0}"
+
 msgid "Run"
 msgstr "Запустити"
 
@@ -25099,6 +25135,11 @@ msgstr "Навчання"
 
 msgid "Training {activeName}"
 msgstr "Навчається {activeName}"
+
+#. placeholder {0}: formatNumber(usable)
+#. placeholder {1}: formatNumber(rows)
+msgid "Training can use {0} of {1} rows."
+msgstr "Для навчання підходить рядків: {0} з {1}."
 
 msgid "Training could not be set up"
 msgstr "Не вдалося налаштувати навчання"

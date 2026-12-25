@@ -3420,6 +3420,9 @@ msgstr "Anthropicがこのトークンを拒否しました。"
 msgid "Anvil also stops a run when its loss explodes or is not a number."
 msgstr "損失が発散した場合や数値でない場合も、Anvil は実行を停止します。"
 
+msgid "Anvil can check the data when Python has the training packages."
+msgstr "Python にトレーニング用パッケージが入っていれば、Anvil はデータを確認できます。"
+
 msgid "Anvil can install them in its own Python, so yours does not change. They can take 6 GB of disk space."
 msgstr "Anvil 専用の Python にインストールできるので、お使いの Python は変わりません。最大 6 GB のディスク容量を使うことがあります。"
 
@@ -3446,6 +3449,9 @@ msgstr "GPU が見つからないため、実行は CPU で 1 件ずつ行われ
 
 msgid "Anvil found no GPU. Runs there use the CPU."
 msgstr "GPU が見つかりませんでした。そこでの実行は CPU を使います。"
+
+msgid "Anvil found no problems."
+msgstr "問題は見つかりませんでした。"
 
 msgid "Anvil has no saved code for this run. It saves the code of each run in a Git project."
 msgstr "この実行の保存済みコードはありません。Anvil は Git プロジェクトで各実行のコードを保存します。"
@@ -4934,6 +4940,9 @@ msgstr "画面のコンテンツをキャプチャする"
 msgid "Card"
 msgstr "カード"
 
+msgid "Card numbers"
+msgstr "カード番号"
+
 msgid "Careers"
 msgstr "採用"
 
@@ -5238,6 +5247,9 @@ msgstr "プルリクエストを確認中"
 
 msgid "Checking pull requests in {what}"
 msgstr "{what} のプルリクエストを確認中"
+
+msgid "Checking the data…"
+msgstr "データを確認しています…"
 
 msgid "Checking the download…"
 msgstr "ダウンロードを確認中…"
@@ -6578,6 +6590,9 @@ msgstr "クリップボードにコピーしました。"
 
 msgid "Copied!"
 msgstr "コピーしました!"
+
+msgid "Copies of another row"
+msgstr "別の行のコピー"
 
 msgid "Copy"
 msgstr "コピー"
@@ -8021,6 +8036,9 @@ msgstr "データ"
 msgid "Data & APIs"
 msgstr "データとAPI"
 
+msgid "Data check"
+msgstr "データの確認"
+
 msgid "Data display"
 msgstr "データ表示"
 
@@ -9284,6 +9302,9 @@ msgstr "メール"
 msgid "Email address"
 msgstr "メールアドレス"
 
+msgid "Email addresses"
+msgstr "メールアドレス"
+
 msgid "Email hidden"
 msgstr "メール非表示"
 
@@ -10538,6 +10559,10 @@ msgstr "最初のページ"
 
 msgid "First rows"
 msgstr "最初の行"
+
+#. placeholder {0}: formatList(examples.map(String))
+msgid "First rows: {0}"
+msgstr "最初の行: {0}"
 
 msgid "First time? Turn on device code sign-in in <0>ChatGPT settings</0>."
 msgstr "初めてですか？<0>ChatGPTの設定</0>でデバイスコードによるサインインを有効にしてください。"
@@ -13563,6 +13588,9 @@ msgstr "ロゴ"
 msgid "Logs"
 msgstr "ログ"
 
+msgid "Long rows, which can be cut off"
+msgstr "途中で切れる可能性がある長い行"
+
 msgid "Long-horizon reliability crosses a threshold. Work assigned at 6pm is mergeable at 9am often enough that not scheduling the overnight shift feels like leaving a factory idle."
 msgstr "長時間にわたる信頼性がしきい値を超えます。18時に割り当てた作業が9時にはマージできる。それが十分な頻度で起きるようになり、夜間シフトを組まないことが工場を遊ばせているように感じられます。"
 
@@ -14239,6 +14267,10 @@ msgstr "複数のLinearアカウントが接続されています。Linearの接
 
 msgid "More ways to create"
 msgstr "その他の作成方法"
+
+#. placeholder {0}: uneven.label
+msgid "Most answers are “{0}”"
+msgstr "ほとんどの回答が「{0}」です"
 
 msgid "most developers"
 msgstr "大半の開発者"
@@ -20055,6 +20087,10 @@ msgstr "行の変更"
 msgid "Rows per page"
 msgstr "1 ページの行数"
 
+#. placeholder {0}: formatList(examples.map(String))
+msgid "Rows: {0}"
+msgstr "行: {0}"
+
 msgid "Run"
 msgstr "実行"
 
@@ -25105,6 +25141,11 @@ msgstr "学習中"
 
 msgid "Training {activeName}"
 msgstr "{activeName} を学習中"
+
+#. placeholder {0}: formatNumber(usable)
+#. placeholder {1}: formatNumber(rows)
+msgid "Training can use {0} of {1} rows."
+msgstr "{1} 行のうち {0} 行をトレーニングに使えます。"
 
 msgid "Training could not be set up"
 msgstr "トレーニングを準備できませんでした"

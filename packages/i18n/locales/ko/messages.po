@@ -3420,6 +3420,9 @@ msgstr "Anthropic이 이 토큰을 거부했습니다."
 msgid "Anvil also stops a run when its loss explodes or is not a number."
 msgstr "손실이 급증하거나 숫자가 아닐 때도 Anvil이 실행을 중지합니다."
 
+msgid "Anvil can check the data when Python has the training packages."
+msgstr "Python에 학습 패키지가 있으면 Anvil이 데이터를 확인할 수 있습니다."
+
 msgid "Anvil can install them in its own Python, so yours does not change. They can take 6 GB of disk space."
 msgstr "Anvil 전용 Python에 설치할 수 있으므로 사용 중인 Python은 바뀌지 않습니다. 디스크 공간을 6 GB까지 차지할 수 있습니다."
 
@@ -3446,6 +3449,9 @@ msgstr "GPU를 찾지 못해 실행이 CPU에서 하나씩 진행됩니다."
 
 msgid "Anvil found no GPU. Runs there use the CPU."
 msgstr "GPU를 찾지 못했습니다. 그곳의 실행은 CPU를 사용합니다."
+
+msgid "Anvil found no problems."
+msgstr "문제가 발견되지 않았습니다."
 
 msgid "Anvil has no saved code for this run. It saves the code of each run in a Git project."
 msgstr "이 실행에 저장된 코드가 없습니다. Anvil은 Git 프로젝트에서 각 실행의 코드를 저장합니다."
@@ -4934,6 +4940,9 @@ msgstr "화면 콘텐츠 캡처"
 msgid "Card"
 msgstr "카드"
 
+msgid "Card numbers"
+msgstr "카드 번호"
+
 msgid "Careers"
 msgstr "채용"
 
@@ -5238,6 +5247,9 @@ msgstr "풀 리퀘스트 확인 중"
 
 msgid "Checking pull requests in {what}"
 msgstr "{what}의 풀 리퀘스트 확인 중"
+
+msgid "Checking the data…"
+msgstr "데이터 확인 중…"
 
 msgid "Checking the download…"
 msgstr "다운로드 확인 중…"
@@ -6578,6 +6590,9 @@ msgstr "클립보드에 복사했습니다."
 
 msgid "Copied!"
 msgstr "복사됨!"
+
+msgid "Copies of another row"
+msgstr "다른 행의 사본"
 
 msgid "Copy"
 msgstr "복사"
@@ -8021,6 +8036,9 @@ msgstr "데이터"
 msgid "Data & APIs"
 msgstr "데이터 및 API"
 
+msgid "Data check"
+msgstr "데이터 확인"
+
 msgid "Data display"
 msgstr "데이터 표시"
 
@@ -9284,6 +9302,9 @@ msgstr "이메일"
 msgid "Email address"
 msgstr "이메일 주소"
 
+msgid "Email addresses"
+msgstr "이메일 주소"
+
 msgid "Email hidden"
 msgstr "이메일 숨김"
 
@@ -10538,6 +10559,10 @@ msgstr "첫 페이지"
 
 msgid "First rows"
 msgstr "첫 행"
+
+#. placeholder {0}: formatList(examples.map(String))
+msgid "First rows: {0}"
+msgstr "처음 행: {0}"
 
 msgid "First time? Turn on device code sign-in in <0>ChatGPT settings</0>."
 msgstr "처음이신가요? <0>ChatGPT 설정</0>에서 기기 코드 로그인을 켜세요."
@@ -13563,6 +13588,9 @@ msgstr "로고"
 msgid "Logs"
 msgstr "로그"
 
+msgid "Long rows, which can be cut off"
+msgstr "잘릴 수 있는 긴 행"
+
 msgid "Long-horizon reliability crosses a threshold. Work assigned at 6pm is mergeable at 9am often enough that not scheduling the overnight shift feels like leaving a factory idle."
 msgstr "장시간 작업의 신뢰성이 임계점을 넘습니다. 오후 6시에 맡긴 일이 오전 9시에 머지할 수 있는 상태로 나오는 경우가 충분히 잦아져서, 야간 근무를 잡지 않는 것이 공장을 놀리는 일처럼 느껴집니다."
 
@@ -14239,6 +14267,10 @@ msgstr "Linear 계정이 두 개 이상 연결되어 있습니다. Linear 연결
 
 msgid "More ways to create"
 msgstr "다른 생성 방법"
+
+#. placeholder {0}: uneven.label
+msgid "Most answers are “{0}”"
+msgstr "대부분의 답변이 “{0}”입니다"
 
 msgid "most developers"
 msgstr "대부분의 개발자"
@@ -20055,6 +20087,10 @@ msgstr "행 변경됨"
 msgid "Rows per page"
 msgstr "페이지당 행 수"
 
+#. placeholder {0}: formatList(examples.map(String))
+msgid "Rows: {0}"
+msgstr "행: {0}"
+
 msgid "Run"
 msgstr "실행"
 
@@ -25105,6 +25141,11 @@ msgstr "학습 중"
 
 msgid "Training {activeName}"
 msgstr "{activeName} 학습 중"
+
+#. placeholder {0}: formatNumber(usable)
+#. placeholder {1}: formatNumber(rows)
+msgid "Training can use {0} of {1} rows."
+msgstr "{1}개 행 중 {0}개를 학습에 사용할 수 있습니다."
 
 msgid "Training could not be set up"
 msgstr "학습을 설정할 수 없습니다"

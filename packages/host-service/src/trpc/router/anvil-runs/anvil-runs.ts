@@ -229,6 +229,26 @@ export const anvilRunsRouter = router({
 	datasetPreview: localRun
 		.input(z.object({ id: hubRepoId }))
 		.query(({ input }) => previewDataset(input.id)),
+	datasetCheck: localRun
+		.input(
+			z.object({
+				projectId: z.string(),
+				workspaceId: z.string().optional(),
+				dataset: z
+					.string()
+					.trim()
+					.min(1)
+					.max(2048)
+					.refine((value) => !value.startsWith("-") && !value.includes("\0")),
+			}),
+		)
+		.query(({ ctx, input }) =>
+			ctx.anvilRuns.checkDataset(
+				input.projectId,
+				input.workspaceId,
+				input.dataset,
+			),
+		),
 	modelSize: localRun
 		.input(z.object({ id: hubRepoId }))
 		.query(async ({ input }) => ({ bytes: await readDownloadSize(input.id) })),

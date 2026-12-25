@@ -3420,6 +3420,9 @@ msgstr "Anthropic odrzucił ten token."
 msgid "Anvil also stops a run when its loss explodes or is not a number."
 msgstr "Anvil zatrzymuje też uruchomienie, gdy jego strata gwałtownie rośnie lub nie jest liczbą."
 
+msgid "Anvil can check the data when Python has the training packages."
+msgstr "Anvil może sprawdzić dane, gdy Python ma pakiety treningowe."
+
 msgid "Anvil can install them in its own Python, so yours does not change. They can take 6 GB of disk space."
 msgstr "Anvil może zainstalować je we własnym Pythonie, więc Twój się nie zmieni. Mogą zająć 6 GB miejsca na dysku."
 
@@ -3446,6 +3449,9 @@ msgstr "Anvil nie znalazł GPU, więc uruchomienia używają CPU, jedno po drugi
 
 msgid "Anvil found no GPU. Runs there use the CPU."
 msgstr "Anvil nie znalazł GPU. Uruchomienia tam używają CPU."
+
+msgid "Anvil found no problems."
+msgstr "Anvil nie znalazł problemów."
 
 msgid "Anvil has no saved code for this run. It saves the code of each run in a Git project."
 msgstr "Anvil nie ma zapisanego kodu tego przebiegu. Zapisuje kod każdego przebiegu w projekcie Git."
@@ -4934,6 +4940,9 @@ msgstr "Przechwytywać zawartość ekranu"
 msgid "Card"
 msgstr "Karta"
 
+msgid "Card numbers"
+msgstr "Numery kart"
+
 msgid "Careers"
 msgstr "Kariera"
 
@@ -5238,6 +5247,9 @@ msgstr "Sprawdzam pull requesty"
 
 msgid "Checking pull requests in {what}"
 msgstr "Sprawdzam pull requesty w {what}"
+
+msgid "Checking the data…"
+msgstr "Sprawdzanie danych…"
 
 msgid "Checking the download…"
 msgstr "Sprawdzam pobrany plik…"
@@ -6578,6 +6590,9 @@ msgstr "Skopiowano do schowka."
 
 msgid "Copied!"
 msgstr "Skopiowano!"
+
+msgid "Copies of another row"
+msgstr "Kopie innego wiersza"
 
 msgid "Copy"
 msgstr "Kopiuj"
@@ -8021,6 +8036,9 @@ msgstr "Dane"
 msgid "Data & APIs"
 msgstr "Dane i API"
 
+msgid "Data check"
+msgstr "Kontrola danych"
+
 msgid "Data display"
 msgstr "Prezentacja danych"
 
@@ -9284,6 +9302,9 @@ msgstr "E-mail"
 msgid "Email address"
 msgstr "Adres e-mail"
 
+msgid "Email addresses"
+msgstr "Adresy e-mail"
+
 msgid "Email hidden"
 msgstr "E-mail ukryty"
 
@@ -10538,6 +10559,10 @@ msgstr "Pierwsza strona"
 
 msgid "First rows"
 msgstr "Pierwsze wiersze"
+
+#. placeholder {0}: formatList(examples.map(String))
+msgid "First rows: {0}"
+msgstr "Pierwsze wiersze: {0}"
 
 msgid "First time? Turn on device code sign-in in <0>ChatGPT settings</0>."
 msgstr "Pierwszy raz? Włącz logowanie kodem urządzenia w <0>ustawieniach ChatGPT</0>."
@@ -13563,6 +13588,9 @@ msgstr "Logo"
 msgid "Logs"
 msgstr "Logi"
 
+msgid "Long rows, which can be cut off"
+msgstr "Długie wiersze, które mogą zostać ucięte"
+
 msgid "Long-horizon reliability crosses a threshold. Work assigned at 6pm is mergeable at 9am often enough that not scheduling the overnight shift feels like leaving a factory idle."
 msgstr "Niezawodność na długim horyzoncie przekracza próg. Praca zlecona o 18:00 jest gotowa do scalenia o 9:00 na tyle często, że rezygnacja z nocnej zmiany zaczyna przypominać zostawienie fabryki na biegu jałowym."
 
@@ -14239,6 +14267,10 @@ msgstr "Połączono więcej niż jedno konto Linear. Rozłącz Linear, a potem p
 
 msgid "More ways to create"
 msgstr "Więcej sposobów tworzenia"
+
+#. placeholder {0}: uneven.label
+msgid "Most answers are “{0}”"
+msgstr "Większość odpowiedzi to „{0}”"
 
 msgid "most developers"
 msgstr "większość programistów"
@@ -20055,6 +20087,10 @@ msgstr "Zmieniono wiersze"
 msgid "Rows per page"
 msgstr "Wierszy na stronę"
 
+#. placeholder {0}: formatList(examples.map(String))
+msgid "Rows: {0}"
+msgstr "Wiersze: {0}"
+
 msgid "Run"
 msgstr "Uruchom"
 
@@ -25105,6 +25141,11 @@ msgstr "Trenuje"
 
 msgid "Training {activeName}"
 msgstr "Trenowanie: {activeName}"
+
+#. placeholder {0}: formatNumber(usable)
+#. placeholder {1}: formatNumber(rows)
+msgid "Training can use {0} of {1} rows."
+msgstr "Trenowanie może użyć {0} z {1} wierszy."
 
 msgid "Training could not be set up"
 msgstr "Nie udało się skonfigurować trenowania"
