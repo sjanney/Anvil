@@ -607,9 +607,11 @@ msgid "{0} more. Refine your search"
 msgstr "他{0}件。検索条件を絞ってください"
 
 #. placeholder {0}: formatBytes(usedBytes)
+#. placeholder {0}: formatNumber(current + 1)
 #. placeholder {0}: formatNumber(group.runs.length)
 #. placeholder {1}: formatBytes(totalBytes)
 #. placeholder {1}: formatNumber(group.experiment.maxRuns)
+#. placeholder {1}: formatNumber(matchCount)
 msgid "{0} of {1}"
 msgstr "{0} / {1}"
 
@@ -20740,6 +20742,9 @@ msgstr "レンダリングされたファイルビューア内でテキストを
 msgid "Search the leaderboard for a fighter"
 msgstr "ランキングで対戦相手を検索"
 
+msgid "Search the output"
+msgstr "出力を検索"
+
 msgid "Search the web"
 msgstr "Webを検索"
 
@@ -21592,6 +21597,9 @@ msgstr "差分パネルを表示"
 
 msgid "Show emails"
 msgstr "メールを表示"
+
+msgid "Show error"
+msgstr "エラーを表示"
 
 msgid "Show everyone who opened this page"
 msgstr "このページを開いた全員を表示"
