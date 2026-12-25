@@ -2,6 +2,7 @@ import fs from "node:fs";
 import { copyFile, mkdir, rm } from "node:fs/promises";
 import os from "node:os";
 import path from "node:path";
+import { ANVIL_HIDDEN_SKILLS } from "@superset/shared/plugins";
 import { writeFileIfChanged } from "./agent-wrappers-common";
 import {
 	ANVIL_NAMESPACE,
@@ -53,10 +54,12 @@ const COMMAND_SKILLS = ["feedback", "10x", "setup", "doctor"] as const;
 
 /** ANVIL: these need Paradev's cloud. Anvil gives agents its own tools at launch. */
 const ANVIL_HIDDEN_FILES = new Set([".mcp.json", "mcp.json"]);
-const ANVIL_HIDDEN_SKILLS = ["paradev/page"];
 
 function withAnvilHiddenSkills(disabled: readonly string[] = []) {
-	return new Set([...disabled, ...ANVIL_HIDDEN_SKILLS]);
+	return new Set([
+		...disabled,
+		...ANVIL_HIDDEN_SKILLS.map((name) => `${BUNDLED_SOURCE_NAME}/${name}`),
+	]);
 }
 
 export interface PluginSkillSource {
