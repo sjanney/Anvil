@@ -5,6 +5,7 @@
 	"type": "module",
 	"description": "Anvil's local backend: the Paradev API on an embedded PGlite, with no accounts",
 	"scripts": {
+		"check:requests": "bun scripts/check-outside-requests.ts",
 		"start": "bun src/main.ts",
 		"test": "bun test src",
 		"typecheck": "tsc --noEmit --emitDeclarationOnly false"
