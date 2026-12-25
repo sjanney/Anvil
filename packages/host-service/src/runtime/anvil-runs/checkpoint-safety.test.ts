@@ -256,6 +256,43 @@ test("removes old checkpoints only when asked, and never one that is needed", as
 	await runs.stop();
 });
 
+test("a cleanup keeps the best, the last, the kept and the needed checkpoint of ended runs", async () => {
+	using host = setup();
+	const runs = host.open();
+	const id = "0b8a6c9e-9d5e-4f55-9a54-0d4b3c1a2f11";
+	runs.enqueue("project", spec("ended"), id);
+	const saved = join(host.root, id, "checkpoints");
+	for (const [index, loss] of [0.5, 0.4, 0.1, 0.3, 0.6, 0.7].entries())
+		checkpoint(join(saved, `step-${index + 1}`), index + 1, loss);
+	host.children[0]?.emit("close", 0);
+	await until(() => runs.find(id)?.status === "succeeded");
+	await runs.keepCheckpoint(id, "step-1", true);
+	runs.propose(
+		"project",
+		undefined,
+		spec("later", { resume: { runId: id, checkpoint: "step-2" } }),
+	);
+	runs.enqueue("project", spec("training"), "training");
+	const busy = join(host.root, "training", "checkpoints");
+	for (const step of [1, 2, 3])
+		checkpoint(join(busy, `step-${step}`), step, step);
+
+	const listed = await runs.removeOldCheckpoints({ onlyList: true });
+	expect(listed).toMatchObject({ runs: 1, checkpoints: 2 });
+	expect(listed.bytes).toBeGreaterThan(0);
+	expect(readdirSync(saved)).toHaveLength(6);
+
+	expect(await runs.removeOldCheckpoints({ onlyList: false })).toEqual(listed);
+	expect(readdirSync(saved).sort()).toEqual([
+		"step-1",
+		"step-2",
+		"step-3",
+		"step-6",
+	]);
+	expect(readdirSync(busy)).toHaveLength(3);
+	await runs.stop();
+});
+
 test("removes nothing when no checkpoint has a score", async () => {
 	using host = setup();
 	const runs = host.open();

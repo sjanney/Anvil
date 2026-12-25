@@ -15898,6 +15898,10 @@ msgstr "오프라인, 마지막 확인 {0}"
 msgid "OK"
 msgstr "확인"
 
+#. placeholder {0}: formatBytes(oldCheckpointBytes)
+msgid "Old checkpoints use {0}. You can keep only the best and the last one of each run."
+msgstr "오래된 체크포인트가 {0}를 사용합니다. 각 실행에서 가장 좋은 것과 마지막 것만 남길 수 있습니다."
+
 msgid "On"
 msgstr "켬"
 
@@ -19152,6 +19156,12 @@ msgstr "멘션 제거"
 
 msgid "Remove mention {path}"
 msgstr "{path} 멘션 제거"
+
+msgid "Remove old checkpoints"
+msgstr "오래된 체크포인트 제거"
+
+msgid "Remove old checkpoints?"
+msgstr "오래된 체크포인트를 제거할까요?"
 
 msgid "Remove pasted text"
 msgstr "붙여넣은 텍스트 제거"
@@ -24363,6 +24373,10 @@ msgstr "이 파일"
 
 msgid "This file is empty or was deleted."
 msgstr "이 파일은 비어 있거나 삭제되었습니다."
+
+#. placeholder {0}: formatBytes(data?.bytes ?? 0)
+msgid "This frees about {0}. Each run keeps its best and its last checkpoint, the ones that you chose to keep, and all that have no score. You cannot undo this."
+msgstr "약 {0}가 확보됩니다. 각 실행의 가장 좋은 체크포인트와 마지막 체크포인트, 보관하기로 선택한 것, 점수가 없는 것은 모두 남습니다. 되돌릴 수 없습니다."
 
 #. placeholder {0}: formatBytes(bytes)
 msgid "This frees about {0}. Runs lose their metrics, logs and checkpoints. Other tools that use a deleted model must download it again. You cannot undo this."

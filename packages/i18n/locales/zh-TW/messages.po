@@ -15898,6 +15898,10 @@ msgstr "離線，上次上線 {0}"
 msgid "OK"
 msgstr "確定"
 
+#. placeholder {0}: formatBytes(oldCheckpointBytes)
+msgid "Old checkpoints use {0}. You can keep only the best and the last one of each run."
+msgstr "舊檢查點占用 {0}。你可以只保留每次執行的最佳和最後一個。"
+
 msgid "On"
 msgstr "開啟"
 
@@ -19152,6 +19156,12 @@ msgstr "移除提及"
 
 msgid "Remove mention {path}"
 msgstr "移除提及{path}"
+
+msgid "Remove old checkpoints"
+msgstr "移除舊檢查點"
+
+msgid "Remove old checkpoints?"
+msgstr "移除舊檢查點？"
 
 msgid "Remove pasted text"
 msgstr "移除貼上的文字"
@@ -24363,6 +24373,10 @@ msgstr "該檔案"
 
 msgid "This file is empty or was deleted."
 msgstr "這個檔案為空或已被刪除。"
+
+#. placeholder {0}: formatBytes(data?.bytes ?? 0)
+msgid "This frees about {0}. Each run keeps its best and its last checkpoint, the ones that you chose to keep, and all that have no score. You cannot undo this."
+msgstr "這會釋出約 {0}。每次執行會保留最佳和最後一個檢查點、你選擇保留的檢查點，以及所有沒有分數的檢查點。此操作無法復原。"
 
 #. placeholder {0}: formatBytes(bytes)
 msgid "This frees about {0}. Runs lose their metrics, logs and checkpoints. Other tools that use a deleted model must download it again. You cannot undo this."

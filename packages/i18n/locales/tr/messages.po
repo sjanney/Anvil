@@ -15898,6 +15898,10 @@ msgstr "çevrimdışı, son görülme {0}"
 msgid "OK"
 msgstr "Tamam"
 
+#. placeholder {0}: formatBytes(oldCheckpointBytes)
+msgid "Old checkpoints use {0}. You can keep only the best and the last one of each run."
+msgstr "Eski kontrol noktaları {0} kullanıyor. Her çalıştırmanın yalnızca en iyisini ve sonuncusunu tutabilirsiniz."
+
 msgid "On"
 msgstr "Açık"
 
@@ -19152,6 +19156,12 @@ msgstr "Bahsi kaldır"
 
 msgid "Remove mention {path}"
 msgstr "{path} bahsini kaldır"
+
+msgid "Remove old checkpoints"
+msgstr "Eski kontrol noktalarını kaldır"
+
+msgid "Remove old checkpoints?"
+msgstr "Eski kontrol noktaları kaldırılsın mı?"
 
 msgid "Remove pasted text"
 msgstr "Yapıştırılan metni kaldır"
@@ -24363,6 +24373,10 @@ msgstr "bu dosya"
 
 msgid "This file is empty or was deleted."
 msgstr "Bu dosya boş veya silinmiş."
+
+#. placeholder {0}: formatBytes(data?.bytes ?? 0)
+msgid "This frees about {0}. Each run keeps its best and its last checkpoint, the ones that you chose to keep, and all that have no score. You cannot undo this."
+msgstr "Bu, yaklaşık {0} yer açar. Her çalıştırma en iyi ve son kontrol noktasını, tutmayı seçtiklerinizi ve puanı olmayanların tümünü korur. Bu işlem geri alınamaz."
 
 #. placeholder {0}: formatBytes(bytes)
 msgid "This frees about {0}. Runs lose their metrics, logs and checkpoints. Other tools that use a deleted model must download it again. You cannot undo this."

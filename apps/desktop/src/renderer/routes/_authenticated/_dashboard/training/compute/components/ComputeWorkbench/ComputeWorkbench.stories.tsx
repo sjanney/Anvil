@@ -149,6 +149,18 @@ export const Storage: Story = {
 	},
 };
 
+export const StorageOldCheckpoints: Story = {
+	args: { path: "/training/compute?view=storage" },
+	play: async ({ canvas }) => {
+		await expect(
+			await canvas.findByText(/^Old checkpoints use 396 MB/),
+		).toBeVisible();
+		await expect(
+			canvas.getByRole("button", { name: "Remove old checkpoints" }),
+		).toBeEnabled();
+	},
+};
+
 export const StoragePicksSeveral: Story = {
 	args: { path: "/training/compute?view=storage" },
 	play: async ({ canvas }) => {

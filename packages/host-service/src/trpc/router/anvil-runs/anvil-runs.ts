@@ -428,6 +428,12 @@ export const anvilRunsRouter = router({
 		.mutation(({ ctx, input }) =>
 			ctx.anvilRuns.removeCheckpoint(input.id, input.name),
 		),
+	oldCheckpoints: localRun.query(({ ctx }) =>
+		ctx.anvilRuns.removeOldCheckpoints({ onlyList: true }),
+	),
+	removeOldCheckpoints: localRun.mutation(({ ctx }) =>
+		ctx.anvilRuns.removeOldCheckpoints({ onlyList: false }),
+	),
 	keepCheckpoint: localRun
 		.input(
 			runId.extend({ name: z.string().min(1).max(255), keep: z.boolean() }),
