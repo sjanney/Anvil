@@ -325,6 +325,10 @@ ends, Anvil wakes the agent that launched it, between its turns. If that turn
 ends in an error, for example at a usage limit, Anvil sends the message again
 after one minute, and then less and less often, at most once an hour.
 
+An experiment can stall: nothing runs, and its agent does nothing. After 30
+minutes Anvil asks the agent once to go on or to finish. If that does not help, or
+no agent is left, **Runs → Experiments** marks it as stalled.
+
 **Runs → Experiments** shows the same in the app: the goal, the budget that is
 left, each setup with its seeds, and the verdict. A setup is better only if it
 and the baseline have two or more seeds and their results do not overlap.

@@ -45,6 +45,7 @@ import {
 	findRecipient,
 	noticeText,
 } from "./runtime/anvil-runs/notify-agent";
+import { ExperimentWatch } from "./runtime/anvil-runs/stalled-experiments";
 import { AnvilTeams } from "./runtime/anvil-teams";
 import {
 	ARCHIVED_WORKSPACE_CLEANUP_TICK_MS,
@@ -390,9 +391,16 @@ export function createApp(options: CreateAppOptions): CreateAppResult {
 					agentOutbox.add(agent, noticeText(notice)),
 			},
 		);
+	const experimentWatch =
+		agentOutbox &&
+		new ExperimentWatch(db, {
+			getAgent: (recipient) => findRecipient(terminalAgentStore, recipient),
+			send: (recipient, text) => agentOutbox.add(recipient, text),
+		});
 	const runtime = {
 		agentJobs,
 		anvilRuns,
+		experimentWatch,
 		anvilTeams: undefined as AnvilTeams | undefined,
 		filesystem,
 		pullRequests: pullRequestRuntime,
@@ -723,6 +731,7 @@ export function createApp(options: CreateAppOptions): CreateAppResult {
 	const ownsDb = options.db === undefined;
 	const dispose = async (): Promise<void> => {
 		runtime.anvilTeams?.stop();
+		experimentWatch?.stop();
 		agentOutbox?.stop();
 		await anvilRuns?.stop();
 		stopChatSync?.();

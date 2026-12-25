@@ -574,7 +574,12 @@ export const anvilRunsRouter = router({
 		list: localRun
 			.input(z.object({ projectId: z.string().min(1).optional() }))
 			.query(({ ctx, input }) =>
-				ctx.anvilRuns.experiments.list(input.projectId),
+				ctx.anvilRuns.experiments.list(input.projectId).map((experiment) => ({
+					...experiment,
+					/** Since when it needs the user: nothing runs and its agent stopped. */
+					stalledAt:
+						ctx.runtime.experimentWatch?.stalledAt(experiment.id) ?? null,
+				})),
 			),
 		get: localRun
 			.input(runId)
