@@ -24,10 +24,14 @@ export const playgroundInput = z.object({
 
 export const evaluationScoring = z.enum(["exact", "contains"]);
 
+const MAX_EVAL_TOKENS = 2048;
+
 export const evaluationInput = z.object({
 	...checkpointChoice,
 	name: runSpecSchema.shape.name,
 	scoring: evaluationScoring.default("exact"),
+	/** The most tokens in one answer. Without it, the expected answer sets it. */
+	maxTokens: z.number().int().min(1).max(MAX_EVAL_TOKENS).optional(),
 	examples: z
 		.array(
 			z.object({
@@ -69,11 +73,14 @@ def with_template(tokenizer, prompt):
 
 adapter = source.get("adapter")
 if (adapter and (Path(adapter) / "adapters.safetensors").exists()) or "quantization" in read_config(source["model"]):
-    from mlx_lm import generate, load
+    from mlx_lm import load, stream_generate
     model, tokenizer = load(source["model"], adapter_path=adapter)
 
     def complete(prompt, max_tokens):
-        return generate(model, tokenizer, with_template(tokenizer, prompt) or prompt, max_tokens=max_tokens)
+        text = ""
+        for part in stream_generate(model, tokenizer, with_template(tokenizer, prompt) or prompt, max_tokens=max_tokens):
+            text += part.text
+        return text, part.finish_reason == "length"
 else:
     import torch
     from transformers import AutoModelForCausalLM, AutoTokenizer
@@ -85,13 +92,16 @@ else:
         from peft import PeftModel
         model = PeftModel.from_pretrained(model, adapter)
     model.to(device).eval()
+    stops = model.generation_config.eos_token_id
+    stops = stops if isinstance(stops, list) else [stops]
 
     def complete(prompt, max_tokens):
         tokens = with_template(tokenizer, prompt) or tokenizer(prompt, truncation=True, max_length=4096).input_ids
         inputs = torch.tensor([tokens], device=device)
         with torch.inference_mode():
             output = model.generate(inputs, attention_mask=torch.ones_like(inputs), max_new_tokens=max_tokens, do_sample=False, pad_token_id=tokenizer.eos_token_id)
-        return tokenizer.decode(output[0][len(tokens):], skip_special_tokens=True)
+        written = output[0][len(tokens):].tolist()
+        return tokenizer.decode(written, skip_special_tokens=True), len(written) >= max_tokens and written[-1] not in stops
 `.trim();
 
 const loadTinyTextModel = `
@@ -106,7 +116,8 @@ def complete(prompt, max_tokens):
     for _ in range(max_tokens):
         last = next_tokens[last]
         result.append(alphabet[last])
-    return "".join(result)
+    # It never stops by itself, so the limit is not a cut.
+    return "".join(result), False
 `.trim();
 
 /** Finds the expected answer in a longer one, but not a part of a word or a number. */
@@ -148,7 +159,8 @@ import sys
 request = json.loads(sys.argv[1])
 source = request["source"]
 ${source.tiny ? loadTinyTextModel : loadModel}
-print("${RESULT_MARK}" + json.dumps({"text": complete(request["prompt"], request["maxTokens"])}))
+text, cut = complete(request["prompt"], request["maxTokens"])
+print("${RESULT_MARK}" + json.dumps({"text": text, "cut": cut}))
 `.trim();
 }
 
@@ -171,11 +183,12 @@ matched = 0
 with (directory / "metrics.jsonl").open("w") as history, (directory / "answers.jsonl").open("w") as answers:
     for step, example in enumerate(request["examples"], start=1):
         expected = example["expected"].strip()
-        length = min(64, len(expected)) if "tiny" in source else max(64, 2 * len(expected))
-        answer = complete(example["prompt"], length).strip()
+        length = min(64, len(expected)) if "tiny" in source else request.get("maxTokens") or max(64, 2 * len(expected))
+        answer, cut = complete(example["prompt"], length)
+        answer = answer.strip()
         correct = answer == expected if request["scoring"] == "exact" else contains_answer(answer, expected)
         matched += int(correct)
-        answers.write(json.dumps({**example, "answer": answer, "correct": correct}) + "\\n")
+        answers.write(json.dumps({**example, "answer": answer, "correct": correct, "cut": cut}) + "\\n")
         answers.flush()
         history.write(json.dumps({"step": step, metric: matched / step}) + "\\n")
         history.flush()
@@ -197,6 +210,7 @@ export function evaluationSpec(
 			source,
 			examples: input.examples,
 			scoring: input.scoring,
+			maxTokens: input.maxTokens,
 		}),
 	).toString("base64");
 	if (payload.length > MAX_PAYLOAD)
@@ -270,7 +284,9 @@ export class LocalPlayground {
 			const result = stdout.slice(
 				stdout.lastIndexOf(RESULT_MARK) + RESULT_MARK.length,
 			);
-			return z.object({ text: z.string() }).parse(JSON.parse(result.trim()));
+			return z
+				.object({ text: z.string(), cut: z.boolean() })
+				.parse(JSON.parse(result.trim()));
 		} catch (error) {
 			if (signal?.aborted) throw error;
 			throw new TrainingError(

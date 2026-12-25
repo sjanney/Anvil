@@ -24,6 +24,11 @@ export default command({
 			checkpoint: options.checkpoint,
 			maxTokens: options.maxTokens,
 		});
-		return { data, message: data.text };
+		return {
+			data,
+			message: data.cut
+				? `${data.text}\n\n(Stopped at the length limit. Use --max-tokens for a longer answer.)`
+				: data.text,
+		};
 	},
 });

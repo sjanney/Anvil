@@ -103,3 +103,27 @@ test("a retry does not start the part that did start", async () => {
 	await act(settle);
 	expect(started).toEqual(["Eval of Run a", "Eval of Run a (base model)"]);
 });
+
+test("the longest answer that you choose goes to the eval", async () => {
+	const sent: (number | undefined)[] = [];
+	host = startTestHost({
+		...checkpoints,
+		"anvilRuns.evaluate": ({ maxTokens }: { maxTokens?: number }) => {
+			sent.push(maxTokens);
+			return { id: "eval" };
+		},
+	});
+	await open(linkToA);
+	for (const [field, value] of [
+		["prompt-first", "2 + 2"],
+		["expected-first", "4"],
+		["maxTokens", "500"],
+	])
+		fireEvent.change(
+			document.querySelector(`[name="${field}"]`) as HTMLElement,
+			{ target: { value } },
+		);
+	fireEvent.click(screen.getByRole("button", { name: "Run eval" }));
+	await act(settle);
+	expect(sent).toEqual([500]);
+});

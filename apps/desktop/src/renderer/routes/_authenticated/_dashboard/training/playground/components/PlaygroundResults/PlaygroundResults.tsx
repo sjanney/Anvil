@@ -6,6 +6,8 @@ import type { TestModel } from "../../../hooks/useTestModels";
 export interface PlaygroundResult {
 	model: TestModel;
 	text?: string;
+	/** The answer reached the length limit. */
+	cut?: boolean;
 	error?: string;
 }
 
@@ -26,7 +28,7 @@ export function PlaygroundResults({
 				{prompt}
 			</p>
 			<div className="grid gap-3 @min-[620px]:grid-cols-[repeat(auto-fit,minmax(min(100%,16rem),1fr))]">
-				{cards.map(({ model, text, error }: PlaygroundResult) => (
+				{cards.map(({ model, text, cut, error }: PlaygroundResult) => (
 					<section
 						key={model.key}
 						className="min-w-0 rounded-lg border border-border bg-background"
@@ -61,6 +63,11 @@ export function PlaygroundResults({
 								{text || (
 									<span className="text-muted-foreground">
 										<Trans>The model gave an empty answer.</Trans>
+									</span>
+								)}
+								{cut && (
+									<span className="mt-2 block text-muted-foreground text-xs">
+										<Trans>The answer stopped at the length limit.</Trans>
 									</span>
 								)}
 							</p>

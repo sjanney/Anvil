@@ -174,6 +174,8 @@ const answerSchema = z.object({
 	expected: z.string(),
 	answer: z.string(),
 	correct: z.boolean(),
+	/** The answer reached the length limit. Older evaluations do not say it. */
+	cut: z.boolean().optional(),
 });
 const MAX_ANSWERS_BYTES = 8 * 1024 * 1024;
 

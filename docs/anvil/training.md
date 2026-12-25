@@ -78,6 +78,11 @@ A checkpoint has **Try it** and **Evaluate** on the page of its run.
   Open a JSONL file, or paste JSON lines into a prompt. Anvil can score the base
   model in the same step. The page of the eval shows each answer.
 
+In an eval, an answer can have 64 tokens, or more if the expected answer is long.
+For a model that explains its steps, set **Longest answer**. Answers that stopped
+at the limit are marked. The starter model never stops by itself, so the setting
+does not change its answers.
+
 Use examples that the model did not see in training. Both pages open LoRA
 adapters, downloaded Safetensors text models, and the starter model. They load
 adapters from the MLX recipe with `mlx-lm`, and other models with `torch` and
