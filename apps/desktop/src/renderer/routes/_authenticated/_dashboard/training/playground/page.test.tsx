@@ -70,3 +70,38 @@ test("a new click on a link to a model wins over an older choice", async () => {
 	await open(linkToA);
 	expect(picker().textContent).toContain("Run a");
 });
+
+test("the options go to the model with the prompt", async () => {
+	const sent: object[] = [];
+	host = startTestHost({
+		...checkpoints,
+		"anvilRuns.playground": (input: object) => {
+			sent.push(input);
+			return { text: "Hi", cut: false };
+		},
+	});
+	await open(linkToA);
+	const write = (label: string, value: string) =>
+		fireEvent.change(screen.getByLabelText(label), { target: { value } });
+	const ask = async () => {
+		// The test DOM takes 0.7 for a wrong step of 0.1, so a click does not submit.
+		fireEvent.submit(document.querySelector("form") as HTMLElement);
+		await act(settle);
+	};
+	write("Prompt", "Hello");
+	await ask();
+	fireEvent.click(screen.getByRole("button", { name: "Options" }));
+	write("System prompt", "Be brief.");
+	write("Temperature", "0.7");
+	write("Longest answer, in tokens", "20");
+	await ask();
+	expect(sent).toEqual([
+		expect.objectContaining({ prompt: "Hello", maxTokens: 256 }),
+		expect.objectContaining({
+			prompt: "Hello",
+			system: "Be brief.",
+			temperature: 0.7,
+			maxTokens: 20,
+		}),
+	]);
+});
