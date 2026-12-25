@@ -91,6 +91,7 @@ import {
 } from "./local-model";
 import { ENDED_FILE, STOP_GRACE_MS, startRunProcess } from "./local-process";
 import { LogMetrics } from "./log-metrics";
+import { readMachine } from "./machine";
 import type { AgentNotice, Canceler, FinishedRun } from "./notify-agent";
 import {
 	deleteSnapshot,
@@ -1846,7 +1847,7 @@ export class AnvilRuns {
 		// Code can change while the run waits. Record the code that the run used.
 		const waited = Date.now() - run.createdAt > QUEUE_WAIT_MS;
 		// Another machine gets the code from the launch and reports its own Python.
-		const [environment, data, code] = await Promise.all([
+		const [environment, data, code, machine] = await Promise.all([
 			run.place ? undefined : readEnvironment(run.spec.command, cwd),
 			// ANVIL: the script of an exact local run reads the saved copy.
 			fingerprintData(
@@ -1856,6 +1857,7 @@ export class AnvilRuns {
 			waited && !exact && !run.place
 				? readCode(cwd, run.spec.args, run.id)
 				: null,
+			run.place ? undefined : readMachine(),
 		]);
 		if (this.stopped) return;
 		this.update(run.id, {
@@ -1868,6 +1870,7 @@ export class AnvilRuns {
 						: code.tree !== tree,
 				}),
 				...(environment !== undefined && { environment }),
+				...(machine && { machine }),
 				data,
 			},
 		});

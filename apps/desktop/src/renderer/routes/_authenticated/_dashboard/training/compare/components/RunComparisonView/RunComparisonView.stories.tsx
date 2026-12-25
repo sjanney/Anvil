@@ -41,6 +41,35 @@ export default meta;
 
 type Story = StoryObj<typeof meta>;
 
+const onComputer = (processor: string, system: string) => ({
+	workspaceId: null,
+	commit: null,
+	dirty: null,
+	machine: { system, processor, cores: 12, memoryGiB: 36, gpuDriver: null },
+});
+
+export const OnTwoComputers: Story = {
+	args: {
+		runs: [
+			{
+				...LORA_RANK_16_RECORD,
+				provenance: onComputer("Apple M3 Pro", "macOS 15.1"),
+			},
+			{
+				...LORA_RANK_32_RECORD,
+				provenance: onComputer("Apple M3 Pro", "macOS 15.2"),
+			},
+		],
+	},
+	play: async ({ canvas }) => {
+		const row = canvas.getByRole("rowheader", { name: "Computer" })
+			.parentElement as HTMLElement;
+		await expect(
+			within(row).getByText("Apple M3 Pro, 36 GB, macOS 15.2"),
+		).toBeVisible();
+	},
+};
+
 export const TwoFinishedRuns: Story = {
 	play: async ({ canvasElement }) => {
 		const canvas = within(canvasElement);

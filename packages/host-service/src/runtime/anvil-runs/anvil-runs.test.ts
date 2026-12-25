@@ -493,6 +493,7 @@ test("an exact rerun uses the saved code, and a normal rerun reports the change"
 		const first = await runs.launch("project", undefined, shell);
 		if (!first) throw new Error("Could not launch the run");
 		await until(() => runs.find(first.id)?.provenance?.data !== undefined);
+		expect(runs.find(first.id)?.provenance?.machine?.cores).toBeGreaterThan(0);
 		host.children[0]?.emit("close", 0);
 		writeFileSync(join(repo, "train.py"), "new\n");
 		writeFileSync(join(repo, "data.txt"), "new\n");

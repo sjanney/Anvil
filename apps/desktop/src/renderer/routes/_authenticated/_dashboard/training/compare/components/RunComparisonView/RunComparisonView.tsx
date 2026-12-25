@@ -15,6 +15,7 @@ import { RUN_COLORS } from "../../../constants";
 import { useRunStatusLabel } from "../../../hooks/useRunStatusLabel";
 import type { RunRecord } from "../../../types";
 import { bestRunByMetric } from "../../../utils/bestRunByMetric";
+import { describeMachine } from "../../../utils/describeMachine";
 import { distinctNames } from "../../../utils/distinctNames";
 import { runArguments } from "../../../utils/runArguments";
 import { metricFormat, metricLabel } from "../../../utils/runMetrics";
@@ -155,6 +156,11 @@ export function RunComparisonView({
 			key: "gpus",
 			label: <Trans>Compute</Trans>,
 			value: (run) => placeNameOf?.(run) ?? gpuLabel(run),
+		},
+		{
+			key: "machine",
+			label: <Trans>Computer</Trans>,
+			value: (run) => describeMachine(run.provenance?.machine) ?? none,
 		},
 	];
 	const outcomes: typeof settings = [

@@ -250,7 +250,9 @@ these refs. Ignored files and `.env` files that Git does not track stay out.
 Anvil saves no snapshot if the changed files are more than 100 MB. When the run
 starts, Anvil also records a fingerprint of each path in `data`, and the Python
 packages for `python`, `torchrun`, `accelerate`, `uv` and shell scripts. For a
-shell script, these are the packages of `python3` on the PATH.
+shell script, these are the packages of `python3` on the PATH. For a run on this
+computer, it also records the system, processor, memory and NVIDIA driver, so that
+you can compare speeds. The name of the computer is not recorded.
 
 `anvil run again <id>` repeats a run and reports what changed. `--seed 2` uses
 another seed, and `--exact` uses the saved code. `anvil run resume <id>`
