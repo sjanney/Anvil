@@ -102,6 +102,12 @@ import {
 	readCode,
 	readEnvironment,
 } from "./reproducibility";
+import {
+	collectResult,
+	RESULT_FOLDER,
+	type ResultPlan,
+	writeResult,
+} from "./result-export";
 import { createRunBranch } from "./run-branch";
 import type { RemoteRunProcess, RunProcess } from "./run-process";
 import { folderBytes } from "./storage";
@@ -812,6 +818,82 @@ export class AnvilRuns {
 					: "Git could not make the branch. The saved code may not be in this repository.",
 			);
 		});
+	}
+
+	/** The files of a folder that shows how a run was made. Without `write`, only their names. */
+	async exportResult(
+		id: string,
+		{ write }: { write: boolean },
+	): Promise<ResultPlan & { path: string }> {
+		const run = this.require(id);
+		if (["queued", "running", "canceling"].includes(run.status))
+			throw new TrainingError(
+				"PRECONDITION_FAILED",
+				"Wait for the run to end before you export it.",
+			);
+		// Its arguments hold the test rows.
+		if (run.configuration?.recipe === "evaluation")
+			throw new TrainingError(
+				"PRECONDITION_FAILED",
+				"Export the run that trained the model, not its evaluation.",
+			);
+		const { samples, dataReport } = await this.progress(id);
+		const { metrics } = await this.artifacts(id);
+		const snapshot = run.provenance?.snapshot;
+		const checkout = snapshot ? this.checkout(run).cwd : undefined;
+		const { contents, plan } = await collectResult(
+			{
+				...run,
+				samples,
+				dataReport,
+				metrics,
+				others: await this.relatedResults(run),
+			},
+			snapshot && checkout ? { cwd: checkout, snapshot } : null,
+			[checkout, this.projectPath(run.projectId)].filter(
+				(path) => !!path,
+			) as string[],
+		);
+		const path = join(this.outputRoot, id, RESULT_FOLDER);
+		if (write) await writeResult(path, contents);
+		return { ...plan, path };
+	}
+
+	/** The finished runs to judge a run against: other seeds, and its experiment. */
+	private async relatedResults(run: Run) {
+		const setup = (other: Pick<Run, "spec" | "provenance">) =>
+			JSON.stringify([
+				other.spec.command,
+				other.spec.args,
+				other.provenance?.code,
+			]);
+		const others = this.db
+			.select()
+			.from(anvilTrainingRuns)
+			.where(
+				and(
+					eq(anvilTrainingRuns.projectId, run.projectId),
+					eq(anvilTrainingRuns.status, "succeeded"),
+					ne(anvilTrainingRuns.id, run.id),
+				),
+			)
+			.orderBy(desc(anvilTrainingRuns.createdAt))
+			.limit(1000)
+			.all()
+			.filter(
+				(other) =>
+					other.configuration?.recipe !== "evaluation" &&
+					((run.experimentId && other.experimentId === run.experimentId) ||
+						setup(other) === setup(run)),
+			)
+			.slice(0, 50);
+		return Promise.all(
+			others.map(async ({ id, spec }) => ({
+				name: spec.name,
+				seed: spec.seed ?? null,
+				metrics: (await this.artifacts(id)).metrics,
+			})),
+		);
 	}
 
 	/** Repeats and resumed runs stay in the experiment while it is active. */

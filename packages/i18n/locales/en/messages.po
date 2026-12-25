@@ -181,6 +181,14 @@ msgstr "{0, plural, one {# failing} other {# failing}}"
 msgid "{0, plural, one {# file changed} other {# files changed}}"
 msgstr "{0, plural, one {# file changed} other {# files changed}}"
 
+#. placeholder {0}: result.files.length
+msgid "{0, plural, one {# file in the folder} other {# files in the folder}}"
+msgstr "{0, plural, one {# file in the folder} other {# files in the folder}}"
+
+#. placeholder {0}: result.leftOut.length
+msgid "{0, plural, one {# file stays out} other {# files stay out}}"
+msgstr "{0, plural, one {# file stays out} other {# files stay out}}"
+
 #. placeholder {0}: 4
 msgid "{0, plural, one {# file} other {# files}}"
 msgstr "{0, plural, one {# file} other {# files}}"
@@ -3457,6 +3465,9 @@ msgstr "Anvil is not connected to your local account"
 msgid "Anvil keeps the key in the system keychain and does not show it again."
 msgstr "Anvil keeps the key in the system keychain and does not show it again."
 
+msgid "Anvil makes a folder that shows how this run was made. Read it before you share it, because the search for keys can miss one. Nothing is uploaded."
+msgstr "Anvil makes a folder that shows how this run was made. Read it before you share it, because the search for keys can miss one. Nothing is uploaded."
+
 msgid "Anvil marks the run canceled. The training can still run on that machine."
 msgstr "Anvil marks the run canceled. The training can still run on that machine."
 
@@ -4775,6 +4786,9 @@ msgstr "Can comment"
 
 msgid "Can edit"
 msgstr "Can edit"
+
+msgid "Can hold a key"
+msgstr "Can hold a key"
 
 msgid "Can I buy more cloud GB-hours?"
 msgstr "Can I buy more cloud GB-hours?"
@@ -9726,6 +9740,12 @@ msgstr "Exploring"
 msgctxt "roadmap"
 msgid "Exploring"
 msgstr "Exploring"
+
+msgid "Export and open folder"
+msgstr "Export and open folder"
+
+msgid "Export result"
+msgstr "Export result"
 
 msgid "Extended thinking: {activeLabel}"
 msgstr "Extended thinking: {activeLabel}"
@@ -15617,6 +15637,9 @@ msgstr "Not bound · configure in Settings → Links"
 
 msgid "Not checked yet"
 msgstr "Not checked yet"
+
+msgid "Not code"
+msgstr "Not code"
 
 msgid "Not configured"
 msgstr "Not configured"
@@ -23735,6 +23758,9 @@ msgstr "The first run makes one, later runs reuse it"
 msgid "The first teams, small ones, ship majority-agent code without reading every line, and their defect rates hold. Nothing mystical behind it: review layers, canaries, fast rollback, and a habit of writing specifications instead of code."
 msgstr "The first teams, small ones, ship majority-agent code without reading every line, and their defect rates hold. Nothing mystical behind it: review layers, canaries, fast rollback, and a habit of writing specifications instead of code."
 
+msgid "The folder has no code, because Anvil saved none for this run."
+msgstr "The folder has no code, because Anvil saved none for this run."
+
 msgid "The folder that holds the marketplace file, if it is not at the root."
 msgstr "The folder that holds the marketplace file, if it is not at the root."
 
@@ -24929,6 +24955,9 @@ msgstr "Too close to call: the results of {name} and the baseline overlap betwee
 #. placeholder {1}: number(best.mean)
 msgid "Too close to call. <0>{0}</0> is slightly ahead ({metric} {1}), but the difference can come from the seed."
 msgstr "Too close to call. <0>{0}</0> is slightly ahead ({metric} {1}), but the difference can come from the seed."
+
+msgid "Too large"
+msgstr "Too large"
 
 msgctxt "the model does not fit in memory"
 msgid "Too large"

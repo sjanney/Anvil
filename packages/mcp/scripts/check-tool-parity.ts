@@ -95,6 +95,7 @@ const CLI_ONLY = new Set([
 	"run cancel",
 	"run compare",
 	"run evaluate",
+	"run export",
 	"run experiment baseline",
 	"run experiment finish",
 	"run experiment get",

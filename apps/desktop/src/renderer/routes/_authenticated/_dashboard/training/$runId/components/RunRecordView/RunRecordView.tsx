@@ -63,6 +63,8 @@ export interface RunRecordViewProps {
 	onOpenFolder: (checkpoint?: string) => void;
 	/** Makes a branch with the code of the run. */
 	onCreateBranch?: () => void;
+	/** Makes a folder that shows how the run was made. */
+	onExport?: () => void;
 	onDelete: (checkpoint?: string) => void;
 	onKeep?: (checkpoint: string, keep: boolean) => void;
 	/** What changed since an earlier run. Without it, there is no Code tab. */
@@ -95,6 +97,7 @@ export function RunRecordView({
 	onSaveNote,
 	onOpenFolder,
 	onCreateBranch,
+	onExport,
 	onDelete,
 	onKeep,
 	code,
@@ -213,6 +216,11 @@ export function RunRecordView({
 							onOpenFolder={() => onOpenFolder()}
 							onCreateBranch={
 								run.provenance?.snapshot ? onCreateBranch : undefined
+							}
+							onExport={
+								isActive || run.configuration?.recipe === "evaluation"
+									? undefined
+									: onExport
 							}
 							onDelete={() => onDelete()}
 						/>

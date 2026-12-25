@@ -181,6 +181,14 @@ msgstr "{0, plural, one {# nieudana} few {# nieudane} many {# nieudanych} other 
 msgid "{0, plural, one {# file changed} other {# files changed}}"
 msgstr "{0, plural, one {# zmieniony plik} few {# zmienione pliki} many {# zmienionych plików} other {# zmienionego pliku}}"
 
+#. placeholder {0}: result.files.length
+msgid "{0, plural, one {# file in the folder} other {# files in the folder}}"
+msgstr "{0, plural, one {# plik w folderze} few {# pliki w folderze} many {# plików w folderze} other {# pliku w folderze}}"
+
+#. placeholder {0}: result.leftOut.length
+msgid "{0, plural, one {# file stays out} other {# files stay out}}"
+msgstr "{0, plural, one {# plik zostaje poza folderem} few {# pliki zostają poza folderem} many {# plików zostaje poza folderem} other {# pliku zostaje poza folderem}}"
+
 #. placeholder {0}: 4
 msgid "{0, plural, one {# file} other {# files}}"
 msgstr "{0, plural, one {# plik} few {# pliki} many {# plików} other {# pliku}}"
@@ -3457,6 +3465,9 @@ msgstr "Anvil nie jest połączony z Twoim kontem lokalnym"
 msgid "Anvil keeps the key in the system keychain and does not show it again."
 msgstr "Anvil przechowuje klucz w pęku kluczy systemu i nie pokazuje go ponownie."
 
+msgid "Anvil makes a folder that shows how this run was made. Read it before you share it, because the search for keys can miss one. Nothing is uploaded."
+msgstr "Anvil tworzy folder, który pokazuje, jak powstał ten przebieg. Przeczytaj go przed udostępnieniem, bo wyszukiwanie kluczy może któryś pominąć. Nic nie jest wysyłane."
+
 msgid "Anvil marks the run canceled. The training can still run on that machine."
 msgstr "Anvil oznaczy uruchomienie jako anulowane. Trening na tym komputerze może nadal trwać."
 
@@ -4775,6 +4786,9 @@ msgstr "Może komentować"
 
 msgid "Can edit"
 msgstr "Może edytować"
+
+msgid "Can hold a key"
+msgstr "Może zawierać klucz"
 
 msgid "Can I buy more cloud GB-hours?"
 msgstr "Czy mogę kupić więcej GB-godzin w chmurze?"
@@ -9726,6 +9740,12 @@ msgstr "Przeglądanie"
 msgctxt "roadmap"
 msgid "Exploring"
 msgstr "Rozważamy"
+
+msgid "Export and open folder"
+msgstr "Eksportuj i otwórz folder"
+
+msgid "Export result"
+msgstr "Eksportuj wynik"
 
 msgid "Extended thinking: {activeLabel}"
 msgstr "Rozszerzone myślenie: {activeLabel}"
@@ -15617,6 +15637,9 @@ msgstr "Nieprzypisane · skonfiguruj w Ustawienia → Linki"
 
 msgid "Not checked yet"
 msgstr "Jeszcze niesprawdzony"
+
+msgid "Not code"
+msgstr "To nie kod"
 
 msgid "Not configured"
 msgstr "Nieskonfigurowane"
@@ -23735,6 +23758,9 @@ msgstr "Pierwsze uruchomienie go tworzy, kolejne używają go ponownie"
 msgid "The first teams, small ones, ship majority-agent code without reading every line, and their defect rates hold. Nothing mystical behind it: review layers, canaries, fast rollback, and a habit of writing specifications instead of code."
 msgstr "Pierwsze zespoły, te małe, wydają kod pisany głównie przez agentów bez czytania każdej linii, a ich wskaźniki defektów się trzymają. Nic mistycznego: warstwy przeglądu, kanarki, szybki rollback i nawyk pisania specyfikacji zamiast kodu."
 
+msgid "The folder has no code, because Anvil saved none for this run."
+msgstr "Anvil nie ma zapisanego kodu tego przebiegu, więc folder go nie zawiera."
+
 msgid "The folder that holds the marketplace file, if it is not at the root."
 msgstr "Folder z plikiem marketplace, jeśli nie znajduje się w katalogu głównym."
 
@@ -24929,6 +24955,9 @@ msgstr "Zbyt mała różnica: wyniki {name} i punktu odniesienia nakładają si�
 #. placeholder {1}: number(best.mean)
 msgid "Too close to call. <0>{0}</0> is slightly ahead ({metric} {1}), but the difference can come from the seed."
 msgstr "Zbyt mała różnica. <0>{0}</0> ma lekką przewagę ({metric} {1}), ale może ona wynikać z ziarna."
+
+msgid "Too large"
+msgstr "Za duży"
 
 msgctxt "the model does not fit in memory"
 msgid "Too large"

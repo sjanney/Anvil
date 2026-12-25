@@ -181,6 +181,14 @@ msgstr "{0, plural, one {#개 실패} other {#개 실패}}"
 msgid "{0, plural, one {# file changed} other {# files changed}}"
 msgstr "{0, plural, one {파일 #개 변경됨} other {파일 #개 변경됨}}"
 
+#. placeholder {0}: result.files.length
+msgid "{0, plural, one {# file in the folder} other {# files in the folder}}"
+msgstr "{0, plural, other {폴더에 있는 파일 #개}}"
+
+#. placeholder {0}: result.leftOut.length
+msgid "{0, plural, one {# file stays out} other {# files stay out}}"
+msgstr "{0, plural, other {제외되는 파일 #개}}"
+
 #. placeholder {0}: 4
 msgid "{0, plural, one {# file} other {# files}}"
 msgstr "{0, plural, one {파일 #개} other {파일 #개}}"
@@ -3457,6 +3465,9 @@ msgstr "Anvil이 로컬 계정에 연결되어 있지 않습니다"
 msgid "Anvil keeps the key in the system keychain and does not show it again."
 msgstr "Anvil은 키를 시스템 키체인에 보관하며 다시 표시하지 않습니다."
 
+msgid "Anvil makes a folder that shows how this run was made. Read it before you share it, because the search for keys can miss one. Nothing is uploaded."
+msgstr "이 실행이 어떻게 만들어졌는지 보여 주는 폴더를 만듭니다. 키 검색이 일부를 놓칠 수 있으니 공유하기 전에 내용을 확인하세요. 아무것도 업로드되지 않습니다."
+
 msgid "Anvil marks the run canceled. The training can still run on that machine."
 msgstr "Anvil이 실행을 취소됨으로 표시합니다. 그 컴퓨터에서는 학습이 계속될 수 있습니다."
 
@@ -4775,6 +4786,9 @@ msgstr "댓글 가능"
 
 msgid "Can edit"
 msgstr "편집 가능"
+
+msgid "Can hold a key"
+msgstr "키가 들어 있을 수 있음"
 
 msgid "Can I buy more cloud GB-hours?"
 msgstr "클라우드 GB 시간을 더 구매할 수 있나요?"
@@ -9726,6 +9740,12 @@ msgstr "탐색 중"
 msgctxt "roadmap"
 msgid "Exploring"
 msgstr "검토 중"
+
+msgid "Export and open folder"
+msgstr "내보내고 폴더 열기"
+
+msgid "Export result"
+msgstr "결과 내보내기"
 
 msgid "Extended thinking: {activeLabel}"
 msgstr "확장 사고: {activeLabel}"
@@ -15617,6 +15637,9 @@ msgstr "지정되지 않음 · 설정 → 링크에서 구성하세요"
 
 msgid "Not checked yet"
 msgstr "아직 확인 안 됨"
+
+msgid "Not code"
+msgstr "코드 아님"
 
 msgid "Not configured"
 msgstr "구성되지 않음"
@@ -23735,6 +23758,9 @@ msgstr "첫 실행에서 만들고 이후 실행에서 재사용합니다"
 msgid "The first teams, small ones, ship majority-agent code without reading every line, and their defect rates hold. Nothing mystical behind it: review layers, canaries, fast rollback, and a habit of writing specifications instead of code."
 msgstr "규모가 작은 선발 팀들이 모든 줄을 읽지 않고도 대부분 에이전트가 쓴 코드를 출시하고, 결함률은 그대로 유지됩니다. 신비로운 비결은 없습니다. 리뷰 계층, 카나리, 빠른 롤백, 그리고 코드 대신 명세를 쓰는 습관입니다."
 
+msgid "The folder has no code, because Anvil saved none for this run."
+msgstr "이 실행에는 저장된 코드가 없어서 폴더에도 코드가 없습니다."
+
 msgid "The folder that holds the marketplace file, if it is not at the root."
 msgstr "마켓플레이스 파일이 루트에 없는 경우 해당 파일이 있는 폴더입니다."
 
@@ -24929,6 +24955,9 @@ msgstr "차이가 작아 판단할 수 없습니다: {name}와(과) 기준선의
 #. placeholder {1}: number(best.mean)
 msgid "Too close to call. <0>{0}</0> is slightly ahead ({metric} {1}), but the difference can come from the seed."
 msgstr "차이가 작아 판단할 수 없습니다. <0>{0}</0>이(가) 조금 앞서지만({metric} {1}) 시드에 따른 차이일 수 있습니다."
+
+msgid "Too large"
+msgstr "너무 큼"
 
 msgctxt "the model does not fit in memory"
 msgid "Too large"

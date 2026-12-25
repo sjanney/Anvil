@@ -181,6 +181,14 @@ msgstr "{0, plural, one {# mislukt} other {# mislukt}}"
 msgid "{0, plural, one {# file changed} other {# files changed}}"
 msgstr "{0, plural, one {# bestand gewijzigd} other {# bestanden gewijzigd}}"
 
+#. placeholder {0}: result.files.length
+msgid "{0, plural, one {# file in the folder} other {# files in the folder}}"
+msgstr "{0, plural, one {# bestand in de map} other {# bestanden in de map}}"
+
+#. placeholder {0}: result.leftOut.length
+msgid "{0, plural, one {# file stays out} other {# files stay out}}"
+msgstr "{0, plural, one {# bestand blijft erbuiten} other {# bestanden blijven erbuiten}}"
+
 #. placeholder {0}: 4
 msgid "{0, plural, one {# file} other {# files}}"
 msgstr "{0, plural, one {# bestand} other {# bestanden}}"
@@ -3457,6 +3465,9 @@ msgstr "Anvil is niet verbonden met je lokale account"
 msgid "Anvil keeps the key in the system keychain and does not show it again."
 msgstr "Anvil bewaart de sleutel in de sleutelhanger van het systeem en toont hem niet meer."
 
+msgid "Anvil makes a folder that shows how this run was made. Read it before you share it, because the search for keys can miss one. Nothing is uploaded."
+msgstr "Anvil maakt een map die laat zien hoe deze run is gemaakt. Lees de map voordat je die deelt, want de zoekactie naar sleutels kan er een missen. Er wordt niets geüpload."
+
 msgid "Anvil marks the run canceled. The training can still run on that machine."
 msgstr "Anvil markeert de run als geannuleerd. De training kan op die computer nog doorlopen."
 
@@ -4775,6 +4786,9 @@ msgstr "Kan reageren"
 
 msgid "Can edit"
 msgstr "Kan bewerken"
+
+msgid "Can hold a key"
+msgstr "Kan een sleutel bevatten"
 
 msgid "Can I buy more cloud GB-hours?"
 msgstr "Kan ik meer cloud-GB-uren kopen?"
@@ -9726,6 +9740,12 @@ msgstr "Verkennen"
 msgctxt "roadmap"
 msgid "Exploring"
 msgstr "Verkennen"
+
+msgid "Export and open folder"
+msgstr "Exporteren en map openen"
+
+msgid "Export result"
+msgstr "Resultaat exporteren"
 
 msgid "Extended thinking: {activeLabel}"
 msgstr "Uitgebreid nadenken: {activeLabel}"
@@ -15617,6 +15637,9 @@ msgstr "Niet gekoppeld · in te stellen bij Instellingen → Links"
 
 msgid "Not checked yet"
 msgstr "Nog niet gecontroleerd"
+
+msgid "Not code"
+msgstr "Geen code"
 
 msgid "Not configured"
 msgstr "Niet geconfigureerd"
@@ -23735,6 +23758,9 @@ msgstr "De eerste run maakt er een, latere runs hergebruiken die"
 msgid "The first teams, small ones, ship majority-agent code without reading every line, and their defect rates hold. Nothing mystical behind it: review layers, canaries, fast rollback, and a habit of writing specifications instead of code."
 msgstr "De eerste teams, kleine, leveren code die grotendeels door agents is geschreven zonder elke regel te lezen, en hun defectpercentages houden stand. Niets mystieks erachter: reviewlagen, canaries, snelle rollback en de gewoonte om specificaties te schrijven in plaats van code."
 
+msgid "The folder has no code, because Anvil saved none for this run."
+msgstr "Anvil heeft geen opgeslagen code voor deze run, dus de map bevat er geen."
+
 msgid "The folder that holds the marketplace file, if it is not at the root."
 msgstr "De map met het marketplacebestand, als dat niet in de hoofdmap staat."
 
@@ -24929,6 +24955,9 @@ msgstr "Te dicht bij elkaar: de resultaten van {name} en de baseline overlappen 
 #. placeholder {1}: number(best.mean)
 msgid "Too close to call. <0>{0}</0> is slightly ahead ({metric} {1}), but the difference can come from the seed."
 msgstr "Te dicht bij elkaar. <0>{0}</0> ligt iets voor ({metric} {1}), maar het verschil kan door de seed komen."
+
+msgid "Too large"
+msgstr "Te groot"
 
 msgctxt "the model does not fit in memory"
 msgid "Too large"

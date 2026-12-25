@@ -2,6 +2,7 @@ import { Database } from "bun:sqlite";
 import { expect, mock, spyOn, test } from "bun:test";
 import { EventEmitter } from "node:events";
 import {
+	existsSync,
 	mkdirSync,
 	mkdtempSync,
 	readFileSync,
@@ -471,6 +472,60 @@ test("the branch of a run says what the run showed, and is made once", async () 
 		);
 		runs.enqueue("project", spec("no code"), "bare");
 		await expect(runs.createBranch("bare")).rejects.toThrow("no saved code");
+		await runs.stop();
+	} finally {
+		rmSync(repo, { recursive: true, force: true });
+	}
+});
+
+test("an exported result holds the code and the scores, and no data", async () => {
+	const repo = mkdtempSync(join(tmpdir(), "anvil-repo-"));
+	try {
+		using host = setup(repo);
+		await Bun.$`git init -q && echo code > train.py && echo row > rows.csv`
+			.cwd(repo)
+			.quiet();
+		const runs = host.open();
+		const ids: string[] = [];
+		for (const seed of [1, 2]) {
+			const run = await runs.launch("project", undefined, {
+				...spec("Winner"),
+				args: ["train.py", `--data=${repo}/rows.csv`],
+				seed,
+			});
+			if (!run) throw new Error("Could not launch the run");
+			ids.push(run.id);
+			await expect(runs.exportResult(run.id, { write: false })).rejects.toThrow(
+				"Wait for the run to end",
+			);
+			mkdirSync(join(host.root, run.id), { recursive: true });
+			writeFileSync(
+				join(host.root, run.id, "metrics.json"),
+				JSON.stringify({ accuracy: seed / 10 }),
+			);
+			await until(() => host.children.length === seed);
+			host.children.at(-1)?.emit("close", 0);
+			await until(() => runs.find(run.id)?.status === "succeeded");
+		}
+		const id = ids[1] ?? "";
+		const plan = await runs.exportResult(id, { write: false });
+		expect(existsSync(plan.path)).toBe(false);
+		expect(plan.leftOut).toEqual([{ path: "rows.csv", reason: "not-code" }]);
+
+		const { path, files } = await runs.exportResult(id, { write: true });
+		expect(files).toEqual(plan.files);
+		expect(readFileSync(join(path, "code/train.py"), "utf8")).toBe("code\n");
+		const card = readFileSync(join(path, "README.md"), "utf8");
+		expect(card).toContain("| Winner (this run) | 2 | 0.2 |");
+		expect(card).toContain("| Winner | 1 | 0.1 |");
+		expect(card).toContain("train.py --data=rows.csv");
+		expect(card).toContain(
+			"not in this folder. Ask for them, or use your own: `rows.csv`.",
+		);
+		expect(card).not.toContain("If another seed");
+		expect(
+			card + readFileSync(join(path, "result.json"), "utf8"),
+		).not.toContain(repo);
 		await runs.stop();
 	} finally {
 		rmSync(repo, { recursive: true, force: true });

@@ -181,6 +181,14 @@ msgstr "{0, plural, one {# thất bại} other {# thất bại}}"
 msgid "{0, plural, one {# file changed} other {# files changed}}"
 msgstr "{0, plural, one {# tệp thay đổi} other {# tệp thay đổi}}"
 
+#. placeholder {0}: result.files.length
+msgid "{0, plural, one {# file in the folder} other {# files in the folder}}"
+msgstr "{0, plural, other {# tệp trong thư mục}}"
+
+#. placeholder {0}: result.leftOut.length
+msgid "{0, plural, one {# file stays out} other {# files stay out}}"
+msgstr "{0, plural, other {# tệp không được đưa vào}}"
+
 #. placeholder {0}: 4
 msgid "{0, plural, one {# file} other {# files}}"
 msgstr "{0, plural, one {# tệp} other {# tệp}}"
@@ -3457,6 +3465,9 @@ msgstr "Anvil chưa được kết nối với tài khoản cục bộ của b�
 msgid "Anvil keeps the key in the system keychain and does not show it again."
 msgstr "Anvil giữ khóa trong chuỗi khóa hệ thống và không hiển thị lại."
 
+msgid "Anvil makes a folder that shows how this run was made. Read it before you share it, because the search for keys can miss one. Nothing is uploaded."
+msgstr "Anvil tạo một thư mục cho thấy lượt chạy này được thực hiện thế nào. Hãy đọc trước khi chia sẻ, vì việc tìm khóa có thể bỏ sót. Không có gì được tải lên."
+
 msgid "Anvil marks the run canceled. The training can still run on that machine."
 msgstr "Anvil đánh dấu lượt chạy là đã hủy. Việc huấn luyện vẫn có thể tiếp tục trên máy đó."
 
@@ -4775,6 +4786,9 @@ msgstr "Có thể bình luận"
 
 msgid "Can edit"
 msgstr "Có thể chỉnh sửa"
+
+msgid "Can hold a key"
+msgstr "Có thể chứa khóa"
 
 msgid "Can I buy more cloud GB-hours?"
 msgstr "Tôi có thể mua thêm GB-giờ đám mây không?"
@@ -9726,6 +9740,12 @@ msgstr "Đang tìm hiểu"
 msgctxt "roadmap"
 msgid "Exploring"
 msgstr "Đang tìm hiểu"
+
+msgid "Export and open folder"
+msgstr "Xuất và mở thư mục"
+
+msgid "Export result"
+msgstr "Xuất kết quả"
 
 msgid "Extended thinking: {activeLabel}"
 msgstr "Suy nghĩ mở rộng: {activeLabel}"
@@ -15617,6 +15637,9 @@ msgstr "Chưa gán · cấu hình trong Cài đặt → Liên kết"
 
 msgid "Not checked yet"
 msgstr "Chưa kiểm tra"
+
+msgid "Not code"
+msgstr "Không phải mã"
 
 msgid "Not configured"
 msgstr "Chưa cấu hình"
@@ -23735,6 +23758,9 @@ msgstr "Lần chạy đầu tạo ra, các lần sau dùng lại"
 msgid "The first teams, small ones, ship majority-agent code without reading every line, and their defect rates hold. Nothing mystical behind it: review layers, canaries, fast rollback, and a habit of writing specifications instead of code."
 msgstr "Những đội đầu tiên, quy mô nhỏ, ship code phần lớn do agent viết mà không đọc từng dòng, và tỷ lệ lỗi vẫn ổn. Không có gì huyền bí đằng sau: các lớp review, canary, rollback nhanh, và thói quen viết đặc tả thay vì viết code."
 
+msgid "The folder has no code, because Anvil saved none for this run."
+msgstr "Anvil không có mã đã lưu cho lượt chạy này, nên thư mục không có mã."
+
 msgid "The folder that holds the marketplace file, if it is not at the root."
 msgstr "Thư mục chứa tệp marketplace, nếu tệp không nằm ở thư mục gốc."
 
@@ -24929,6 +24955,9 @@ msgstr "Quá sát để kết luận: kết quả của {name} và mốc so sán
 #. placeholder {1}: number(best.mean)
 msgid "Too close to call. <0>{0}</0> is slightly ahead ({metric} {1}), but the difference can come from the seed."
 msgstr "Quá sát để kết luận. <0>{0}</0> nhỉnh hơn một chút ({metric} {1}), nhưng chênh lệch có thể do seed."
+
+msgid "Too large"
+msgstr "Quá lớn"
 
 msgctxt "the model does not fit in memory"
 msgid "Too large"

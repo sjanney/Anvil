@@ -181,6 +181,14 @@ msgstr "{0, plural, one {#件失敗} other {#件失敗}}"
 msgid "{0, plural, one {# file changed} other {# files changed}}"
 msgstr "{0, plural, one {#件のファイルを変更} other {#件のファイルを変更}}"
 
+#. placeholder {0}: result.files.length
+msgid "{0, plural, one {# file in the folder} other {# files in the folder}}"
+msgstr "{0, plural, other {フォルダー内のファイル: #件}}"
+
+#. placeholder {0}: result.leftOut.length
+msgid "{0, plural, one {# file stays out} other {# files stay out}}"
+msgstr "{0, plural, other {含めないファイル: #件}}"
+
 #. placeholder {0}: 4
 msgid "{0, plural, one {# file} other {# files}}"
 msgstr "{0, plural, one {#ファイル} other {#ファイル}}"
@@ -3457,6 +3465,9 @@ msgstr "Anvil はローカルアカウントに接続されていません"
 msgid "Anvil keeps the key in the system keychain and does not show it again."
 msgstr "Anvil は鍵をシステムのキーチェーンに保存し、再表示しません。"
 
+msgid "Anvil makes a folder that shows how this run was made. Read it before you share it, because the search for keys can miss one. Nothing is uploaded."
+msgstr "この実行がどのように作られたかを示すフォルダーを作成します。キーの検索は見落とすことがあるため、共有する前に内容を確認してください。何もアップロードされません。"
+
 msgid "Anvil marks the run canceled. The training can still run on that machine."
 msgstr "Anvil はこの実行をキャンセル済みにします。そのマシンではトレーニングが続く可能性があります。"
 
@@ -4775,6 +4786,9 @@ msgstr "コメント可"
 
 msgid "Can edit"
 msgstr "編集可"
+
+msgid "Can hold a key"
+msgstr "キーを含む可能性あり"
 
 msgid "Can I buy more cloud GB-hours?"
 msgstr "クラウド GB 時間を追加購入できますか?"
@@ -9726,6 +9740,12 @@ msgstr "探索中"
 msgctxt "roadmap"
 msgid "Exploring"
 msgstr "検討中"
+
+msgid "Export and open folder"
+msgstr "エクスポートしてフォルダーを開く"
+
+msgid "Export result"
+msgstr "結果をエクスポート"
 
 msgid "Extended thinking: {activeLabel}"
 msgstr "拡張思考: {activeLabel}"
@@ -15617,6 +15637,9 @@ msgstr "未割り当て · 設定 → リンクで設定"
 
 msgid "Not checked yet"
 msgstr "未確認"
+
+msgid "Not code"
+msgstr "コードではない"
 
 msgid "Not configured"
 msgstr "未設定"
@@ -23735,6 +23758,9 @@ msgstr "最初の実行で作成し、以降の実行で再利用します"
 msgid "The first teams, small ones, ship majority-agent code without reading every line, and their defect rates hold. Nothing mystical behind it: review layers, canaries, fast rollback, and a habit of writing specifications instead of code."
 msgstr "最初のチーム、それも小規模なチームが、全行を読まずにエージェント中心のコードを出荷し、それでも不具合率を維持します。特別なことは何もありません。レビューの多層化、カナリア、素早いロールバック、そしてコードではなく仕様を書く習慣です。"
 
+msgid "The folder has no code, because Anvil saved none for this run."
+msgstr "この実行の保存済みコードがないため、フォルダーにもコードは入りません。"
+
 msgid "The folder that holds the marketplace file, if it is not at the root."
 msgstr "マーケットプレイスファイルがルートにない場合、それを含むフォルダー。"
 
@@ -24929,6 +24955,9 @@ msgstr "僅差で判定できません: {name} とベースラインの結果が
 #. placeholder {1}: number(best.mean)
 msgid "Too close to call. <0>{0}</0> is slightly ahead ({metric} {1}), but the difference can come from the seed."
 msgstr "僅差で判定できません。<0>{0}</0> がわずかに上回っていますが ({metric} {1})、差はシードによる可能性があります。"
+
+msgid "Too large"
+msgstr "大きすぎる"
 
 msgctxt "the model does not fit in memory"
 msgid "Too large"

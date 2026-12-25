@@ -181,6 +181,14 @@ msgstr "{0, plural, one {#项失败} other {#项失败}}"
 msgid "{0, plural, one {# file changed} other {# files changed}}"
 msgstr "{0, plural, one {#个文件已更改} other {#个文件已更改}}"
 
+#. placeholder {0}: result.files.length
+msgid "{0, plural, one {# file in the folder} other {# files in the folder}}"
+msgstr "{0, plural, other {文件夹中有 # 个文件}}"
+
+#. placeholder {0}: result.leftOut.length
+msgid "{0, plural, one {# file stays out} other {# files stay out}}"
+msgstr "{0, plural, other {# 个文件未包含}}"
+
 #. placeholder {0}: 4
 msgid "{0, plural, one {# file} other {# files}}"
 msgstr "{0, plural, one {#个文件} other {#个文件}}"
@@ -3457,6 +3465,9 @@ msgstr "Anvil 未连接到你的本地账户"
 msgid "Anvil keeps the key in the system keychain and does not show it again."
 msgstr "Anvil 将密钥保存在系统钥匙串中，且不再显示。"
 
+msgid "Anvil makes a folder that shows how this run was made. Read it before you share it, because the search for keys can miss one. Nothing is uploaded."
+msgstr "Anvil 会创建一个文件夹，展示此运行是如何完成的。分享前请先阅读，因为密钥搜索可能会有遗漏。不会上传任何内容。"
+
 msgid "Anvil marks the run canceled. The training can still run on that machine."
 msgstr "Anvil 会将该运行标记为已取消。那台机器上的训练可能仍在继续。"
 
@@ -4775,6 +4786,9 @@ msgstr "可评论"
 
 msgid "Can edit"
 msgstr "可编辑"
+
+msgid "Can hold a key"
+msgstr "可能包含密钥"
 
 msgid "Can I buy more cloud GB-hours?"
 msgstr "可以购买更多云端 GB 小时吗？"
@@ -9726,6 +9740,12 @@ msgstr "正在探索"
 msgctxt "roadmap"
 msgid "Exploring"
 msgstr "探索中"
+
+msgid "Export and open folder"
+msgstr "导出并打开文件夹"
+
+msgid "Export result"
+msgstr "导出结果"
 
 msgid "Extended thinking: {activeLabel}"
 msgstr "扩展思考：{activeLabel}"
@@ -15617,6 +15637,9 @@ msgstr "未绑定 · 在设置→链接中配置"
 
 msgid "Not checked yet"
 msgstr "尚未检查"
+
+msgid "Not code"
+msgstr "不是代码"
 
 msgid "Not configured"
 msgstr "未配置"
@@ -23735,6 +23758,9 @@ msgstr "首次运行时创建，之后的运行复用它"
 msgid "The first teams, small ones, ship majority-agent code without reading every line, and their defect rates hold. Nothing mystical behind it: review layers, canaries, fast rollback, and a habit of writing specifications instead of code."
 msgstr "第一批团队，规模都不大，在不逐行阅读的情况下交付了以智能体为主的代码，缺陷率并没有恶化。背后没什么玄学：分层审查、灰度发布、快速回滚，以及写规格而不是写代码的习惯。"
 
+msgid "The folder has no code, because Anvil saved none for this run."
+msgstr "Anvil 没有此运行的已保存代码，因此文件夹中也没有代码。"
+
 msgid "The folder that holds the marketplace file, if it is not at the root."
 msgstr "如果市场文件不在根目录，填写包含它的文件夹。"
 
@@ -24929,6 +24955,9 @@ msgstr "差距太小，无法判定：{name} 与基线的结果在不同种子�
 #. placeholder {1}: number(best.mean)
 msgid "Too close to call. <0>{0}</0> is slightly ahead ({metric} {1}), but the difference can come from the seed."
 msgstr "差距太小，无法判定。<0>{0}</0> 略微领先（{metric} {1}），但差异可能来自种子。"
+
+msgid "Too large"
+msgstr "太大"
 
 msgctxt "the model does not fit in memory"
 msgid "Too large"
