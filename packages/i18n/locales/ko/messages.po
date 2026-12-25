@@ -276,6 +276,10 @@ msgstr "{0, plural, one {실행 중인 에이전트 #개: 세부 정보 숨기�
 msgid "{0, plural, one {# running agent: show details} other {# running agents: show details}}"
 msgstr "{0, plural, one {실행 중인 에이전트 #개: 세부 정보 표시} other {실행 중인 에이전트 #개: 세부 정보 표시}}"
 
+#. placeholder {0}: selected.length
+msgid "{0, plural, one {# selected} other {# selected}}"
+msgstr "{0, plural, other {#개 선택됨}}"
+
 #. placeholder {0}: aliveCount ?? 0
 msgid "{0, plural, one {# session running} other {# sessions running}}"
 msgstr "{0, plural, one {세션 #개 실행 중} other {세션 #개 실행 중}}"
@@ -350,6 +354,10 @@ msgstr "{0, plural, one {워크스페이스 #개 만드는 중...} other {워크
 #. placeholder {0}: targets.length
 msgid "{0, plural, one {Delete # automation permanently?} other {Delete # automations permanently?}}"
 msgstr "{0, plural, one {자동화 #개를 영구적으로 삭제할까요?} other {자동화 #개를 영구적으로 삭제할까요?}}"
+
+#. placeholder {0}: items.length
+msgid "{0, plural, one {Delete # item?} other {Delete # items?}}"
+msgstr "{0, plural, other {항목 #개를 삭제할까요?}}"
 
 #. placeholder {0}: workspaces.length
 msgid "{0, plural, one {Delete # workspace?} other {Delete # workspaces?}}"
@@ -1032,6 +1040,9 @@ msgstr "{count, plural, one {댓글 #개} other {댓글 #개}}"
 
 msgid "{count, plural, one {# file} other {# files}}"
 msgstr "{count, plural, one {파일 #개} other {파일 #개}}"
+
+msgid "{count, plural, one {# item was not deleted.} other {# items were not deleted.}}"
+msgstr "{count, plural, other {항목 #개를 삭제하지 못했습니다.}}"
 
 msgid "{count, plural, one {# more item} other {# more items}}"
 msgstr "{count, plural, other {외 #개}}"
@@ -20947,6 +20958,7 @@ msgid "Select"
 msgstr "선택"
 
 #. placeholder {0}: automation.name
+#. placeholder {0}: row.name
 msgid "Select {0}"
 msgstr "{0} 선택"
 
@@ -24409,6 +24421,10 @@ msgstr "이 파일"
 
 msgid "This file is empty or was deleted."
 msgstr "이 파일은 비어 있거나 삭제되었습니다."
+
+#. placeholder {0}: formatBytes(bytes)
+msgid "This frees about {0}. Runs lose their metrics, logs and checkpoints. Other tools that use a deleted model must download it again. You cannot undo this."
+msgstr "약 {0}가 확보됩니다. 실행의 메트릭, 로그, 체크포인트가 사라집니다. 삭제한 모델을 쓰는 다른 도구는 다시 다운로드해야 합니다. 되돌릴 수 없습니다."
 
 msgid "This GitHub installation is already connected to another Paradev organization. Disconnect it there, or uninstall the Paradev GitHub App, then try again."
 msgstr "이 GitHub 설치는 이미 다른 Paradev 조직에 연결되어 있습니다. 해당 조직에서 연결을 해제하거나 Paradev GitHub App을 제거한 뒤 다시 시도해 주세요."

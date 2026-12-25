@@ -276,6 +276,10 @@ msgstr "{0, plural, one {# çalışan ajan: ayrıntıları gizle} other {# çal�
 msgid "{0, plural, one {# running agent: show details} other {# running agents: show details}}"
 msgstr "{0, plural, one {# çalışan ajan: ayrıntıları göster} other {# çalışan ajan: ayrıntıları göster}}"
 
+#. placeholder {0}: selected.length
+msgid "{0, plural, one {# selected} other {# selected}}"
+msgstr "{0, plural, one {# seçildi} other {# seçildi}}"
+
 #. placeholder {0}: aliveCount ?? 0
 msgid "{0, plural, one {# session running} other {# sessions running}}"
 msgstr "{0, plural, one {# oturum çalışıyor} other {# oturum çalışıyor}}"
@@ -350,6 +354,10 @@ msgstr "{0, plural, one {# çalışma alanı oluşturuluyor...} other {# çalı�
 #. placeholder {0}: targets.length
 msgid "{0, plural, one {Delete # automation permanently?} other {Delete # automations permanently?}}"
 msgstr "{0, plural, one {# otomasyon kalıcı olarak silinsin mi?} other {# otomasyon kalıcı olarak silinsin mi?}}"
+
+#. placeholder {0}: items.length
+msgid "{0, plural, one {Delete # item?} other {Delete # items?}}"
+msgstr "{0, plural, one {# öğe silinsin mi?} other {# öğe silinsin mi?}}"
 
 #. placeholder {0}: workspaces.length
 msgid "{0, plural, one {Delete # workspace?} other {Delete # workspaces?}}"
@@ -1032,6 +1040,9 @@ msgstr "{count, plural, one {# yorum} other {# yorum}}"
 
 msgid "{count, plural, one {# file} other {# files}}"
 msgstr "{count, plural, one {# dosya} other {# dosya}}"
+
+msgid "{count, plural, one {# item was not deleted.} other {# items were not deleted.}}"
+msgstr "{count, plural, one {# öğe silinmedi.} other {# öğe silinmedi.}}"
 
 msgid "{count, plural, one {# more item} other {# more items}}"
 msgstr "{count, plural, one {# öğe daha} other {# öğe daha}}"
@@ -20947,6 +20958,7 @@ msgid "Select"
 msgstr "Seçim"
 
 #. placeholder {0}: automation.name
+#. placeholder {0}: row.name
 msgid "Select {0}"
 msgstr "{0} öğesini seç"
 
@@ -24409,6 +24421,10 @@ msgstr "bu dosya"
 
 msgid "This file is empty or was deleted."
 msgstr "Bu dosya boş veya silinmiş."
+
+#. placeholder {0}: formatBytes(bytes)
+msgid "This frees about {0}. Runs lose their metrics, logs and checkpoints. Other tools that use a deleted model must download it again. You cannot undo this."
+msgstr "Bu, yaklaşık {0} yer açar. Çalıştırmalar metriklerini, günlüklerini ve kontrol noktalarını kaybeder. Silinen bir modeli kullanan diğer araçlar onu yeniden indirmelidir. Bu işlem geri alınamaz."
 
 msgid "This GitHub installation is already connected to another Paradev organization. Disconnect it there, or uninstall the Paradev GitHub App, then try again."
 msgstr "Bu GitHub kurulumu zaten başka bir Paradev kuruluşuna bağlı. Oradaki bağlantıyı kesin veya Paradev GitHub App'i kaldırın, sonra yeniden deneyin."

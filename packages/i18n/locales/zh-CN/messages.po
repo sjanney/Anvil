@@ -276,6 +276,10 @@ msgstr "{0, plural, one {#个运行中的智能体，隐藏详情} other {#个�
 msgid "{0, plural, one {# running agent: show details} other {# running agents: show details}}"
 msgstr "{0, plural, one {#个运行中的智能体，显示详情} other {#个运行中的智能体，显示详情}}"
 
+#. placeholder {0}: selected.length
+msgid "{0, plural, one {# selected} other {# selected}}"
+msgstr "{0, plural, other {已选择 # 项}}"
+
 #. placeholder {0}: aliveCount ?? 0
 msgid "{0, plural, one {# session running} other {# sessions running}}"
 msgstr "{0, plural, one {#个会话运行中} other {#个会话运行中}}"
@@ -350,6 +354,10 @@ msgstr "{0, plural, one {正在创建#个工作区...} other {正在创建#个�
 #. placeholder {0}: targets.length
 msgid "{0, plural, one {Delete # automation permanently?} other {Delete # automations permanently?}}"
 msgstr "{0, plural, one {永久删除 # 个自动化？} other {永久删除 # 个自动化？}}"
+
+#. placeholder {0}: items.length
+msgid "{0, plural, one {Delete # item?} other {Delete # items?}}"
+msgstr "{0, plural, other {删除 # 项？}}"
 
 #. placeholder {0}: workspaces.length
 msgid "{0, plural, one {Delete # workspace?} other {Delete # workspaces?}}"
@@ -1032,6 +1040,9 @@ msgstr "{count, plural, one {#条评论} other {#条评论}}"
 
 msgid "{count, plural, one {# file} other {# files}}"
 msgstr "{count, plural, one {#个文件} other {#个文件}}"
+
+msgid "{count, plural, one {# item was not deleted.} other {# items were not deleted.}}"
+msgstr "{count, plural, other {# 项未删除。}}"
 
 msgid "{count, plural, one {# more item} other {# more items}}"
 msgstr "{count, plural, other {另外 # 项}}"
@@ -20947,6 +20958,7 @@ msgid "Select"
 msgstr "选择框"
 
 #. placeholder {0}: automation.name
+#. placeholder {0}: row.name
 msgid "Select {0}"
 msgstr "选择 {0}"
 
@@ -24409,6 +24421,10 @@ msgstr "该文件"
 
 msgid "This file is empty or was deleted."
 msgstr "这个文件为空或已被删除。"
+
+#. placeholder {0}: formatBytes(bytes)
+msgid "This frees about {0}. Runs lose their metrics, logs and checkpoints. Other tools that use a deleted model must download it again. You cannot undo this."
+msgstr "这将释放约 {0}。运行会失去其指标、日志和检查点。使用已删除模型的其他工具需要重新下载。此操作无法撤销。"
 
 msgid "This GitHub installation is already connected to another Paradev organization. Disconnect it there, or uninstall the Paradev GitHub App, then try again."
 msgstr "这个GitHub安装已连接到另一个Paradev组织。请先在那里断开连接，或卸载Paradev GitHub App，然后重试。"

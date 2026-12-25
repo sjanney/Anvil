@@ -8,6 +8,7 @@ import { useAnvilHost } from "renderer/lib/anvil-demo/useAnvilHost";
 import { useDeleteRun } from "../../../hooks/useDeleteRun";
 import { useModelDownloads } from "../../../hooks/useModelDownloads";
 import { StorageView } from "./components/StorageView";
+import { useDeleteItems } from "./hooks/useDeleteItems";
 
 export function StoragePane({
 	activeRunIds,
@@ -20,6 +21,7 @@ export function StoragePane({
 	const { activeHostUrl, client } = useAnvilHost();
 	const models = useModelDownloads();
 	const remove = useDeleteRun();
+	const removeItems = useDeleteItems();
 	const storage = useQuery({
 		queryKey: ["anvil-training", activeHostUrl, "storage"],
 		queryFn: () => client?.anvilRuns.storage.query() ?? Promise.resolve(null),
@@ -46,7 +48,9 @@ export function StoragePane({
 			storage={storage.data ?? null}
 			models={models.downloads.filter(({ status }) => status === "downloaded")}
 			activeRunIds={activeRunIds}
-			isDeleting={remove.isPending || models.remove.isPending}
+			isDeleting={
+				remove.isPending || models.remove.isPending || removeItems.isPending
+			}
 			status={
 				problem ? (
 					<p role="alert" className="text-[13px] text-destructive">
@@ -58,6 +62,7 @@ export function StoragePane({
 			}
 			onDeleteRun={confirmDeleteRun}
 			onDeleteModel={(id) => models.confirmRemove(id)}
+			onDeleteItems={removeItems.confirm}
 		/>
 	);
 }

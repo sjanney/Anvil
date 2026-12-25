@@ -276,6 +276,10 @@ msgstr "{0, plural, one {# agent đang chạy: ẩn chi tiết} other {# agent �
 msgid "{0, plural, one {# running agent: show details} other {# running agents: show details}}"
 msgstr "{0, plural, one {# agent đang chạy: hiện chi tiết} other {# agent đang chạy: hiện chi tiết}}"
 
+#. placeholder {0}: selected.length
+msgid "{0, plural, one {# selected} other {# selected}}"
+msgstr "{0, plural, other {Đã chọn #}}"
+
 #. placeholder {0}: aliveCount ?? 0
 msgid "{0, plural, one {# session running} other {# sessions running}}"
 msgstr "{0, plural, one {# phiên đang chạy} other {# phiên đang chạy}}"
@@ -350,6 +354,10 @@ msgstr "{0, plural, one {Đang tạo # workspace...} other {Đang tạo # worksp
 #. placeholder {0}: targets.length
 msgid "{0, plural, one {Delete # automation permanently?} other {Delete # automations permanently?}}"
 msgstr "{0, plural, one {Xóa vĩnh viễn # tự động hóa?} other {Xóa vĩnh viễn # tự động hóa?}}"
+
+#. placeholder {0}: items.length
+msgid "{0, plural, one {Delete # item?} other {Delete # items?}}"
+msgstr "{0, plural, other {Xóa # mục?}}"
 
 #. placeholder {0}: workspaces.length
 msgid "{0, plural, one {Delete # workspace?} other {Delete # workspaces?}}"
@@ -1032,6 +1040,9 @@ msgstr "{count, plural, one {# bình luận} other {# bình luận}}"
 
 msgid "{count, plural, one {# file} other {# files}}"
 msgstr "{count, plural, one {# tệp} other {# tệp}}"
+
+msgid "{count, plural, one {# item was not deleted.} other {# items were not deleted.}}"
+msgstr "{count, plural, other {# mục chưa được xóa.}}"
 
 msgid "{count, plural, one {# more item} other {# more items}}"
 msgstr "{count, plural, other {# mục khác}}"
@@ -20947,6 +20958,7 @@ msgid "Select"
 msgstr "Select"
 
 #. placeholder {0}: automation.name
+#. placeholder {0}: row.name
 msgid "Select {0}"
 msgstr "Chọn {0}"
 
@@ -24409,6 +24421,10 @@ msgstr "tệp này"
 
 msgid "This file is empty or was deleted."
 msgstr "Tệp này rỗng hoặc đã bị xóa."
+
+#. placeholder {0}: formatBytes(bytes)
+msgid "This frees about {0}. Runs lose their metrics, logs and checkpoints. Other tools that use a deleted model must download it again. You cannot undo this."
+msgstr "Việc này giải phóng khoảng {0}. Các lượt chạy sẽ mất số liệu, nhật ký và điểm kiểm tra. Các công cụ khác dùng mô hình đã xóa phải tải lại. Bạn không thể hoàn tác."
 
 msgid "This GitHub installation is already connected to another Paradev organization. Disconnect it there, or uninstall the Paradev GitHub App, then try again."
 msgstr "Bản cài đặt GitHub này đã kết nối với một tổ chức Paradev khác. Hãy ngắt kết nối ở đó, hoặc gỡ Paradev GitHub App, rồi thử lại."

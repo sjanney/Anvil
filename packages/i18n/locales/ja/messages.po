@@ -276,6 +276,10 @@ msgstr "{0, plural, one {実行中のエージェント#件：詳細を隠す} o
 msgid "{0, plural, one {# running agent: show details} other {# running agents: show details}}"
 msgstr "{0, plural, one {実行中のエージェント#件：詳細を表示} other {実行中のエージェント#件：詳細を表示}}"
 
+#. placeholder {0}: selected.length
+msgid "{0, plural, one {# selected} other {# selected}}"
+msgstr "{0, plural, other {#件を選択中}}"
+
 #. placeholder {0}: aliveCount ?? 0
 msgid "{0, plural, one {# session running} other {# sessions running}}"
 msgstr "{0, plural, one {#件のセッションが実行中} other {#件のセッションが実行中}}"
@@ -350,6 +354,10 @@ msgstr "{0, plural, one {#件のワークスペースを作成中...} other {#�
 #. placeholder {0}: targets.length
 msgid "{0, plural, one {Delete # automation permanently?} other {Delete # automations permanently?}}"
 msgstr "{0, plural, one {#件のオートメーションを完全に削除しますか？} other {#件のオートメーションを完全に削除しますか？}}"
+
+#. placeholder {0}: items.length
+msgid "{0, plural, one {Delete # item?} other {Delete # items?}}"
+msgstr "{0, plural, other {#件を削除しますか？}}"
 
 #. placeholder {0}: workspaces.length
 msgid "{0, plural, one {Delete # workspace?} other {Delete # workspaces?}}"
@@ -1032,6 +1040,9 @@ msgstr "{count, plural, one {#件のコメント} other {#件のコメント}}"
 
 msgid "{count, plural, one {# file} other {# files}}"
 msgstr "{count, plural, one {#件のファイル} other {#件のファイル}}"
+
+msgid "{count, plural, one {# item was not deleted.} other {# items were not deleted.}}"
+msgstr "{count, plural, other {#件を削除できませんでした。}}"
 
 msgid "{count, plural, one {# more item} other {# more items}}"
 msgstr "{count, plural, other {ほか#件}}"
@@ -20947,6 +20958,7 @@ msgid "Select"
 msgstr "Select"
 
 #. placeholder {0}: automation.name
+#. placeholder {0}: row.name
 msgid "Select {0}"
 msgstr "{0} を選択"
 
@@ -24409,6 +24421,10 @@ msgstr "このファイル"
 
 msgid "This file is empty or was deleted."
 msgstr "このファイルは空か、削除されています。"
+
+#. placeholder {0}: formatBytes(bytes)
+msgid "This frees about {0}. Runs lose their metrics, logs and checkpoints. Other tools that use a deleted model must download it again. You cannot undo this."
+msgstr "約{0}が空きます。実行のメトリクス、ログ、チェックポイントは失われます。削除したモデルを使う他のツールは、再ダウンロードが必要です。この操作は元に戻せません。"
 
 msgid "This GitHub installation is already connected to another Paradev organization. Disconnect it there, or uninstall the Paradev GitHub App, then try again."
 msgstr "このGitHubインストールは別のParadev組織にすでに接続されています。そちらで接続を解除するか、Paradev GitHub Appをアンインストールしてから、もう一度お試しください。"

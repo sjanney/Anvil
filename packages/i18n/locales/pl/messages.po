@@ -276,6 +276,10 @@ msgstr "{0, plural, one {# działający agent: ukryj szczegóły} few {# działa
 msgid "{0, plural, one {# running agent: show details} other {# running agents: show details}}"
 msgstr "{0, plural, one {# działający agent: pokaż szczegóły} few {# działający agenci: pokaż szczegóły} many {# działających agentów: pokaż szczegóły} other {# działającego agenta: pokaż szczegóły}}"
 
+#. placeholder {0}: selected.length
+msgid "{0, plural, one {# selected} other {# selected}}"
+msgstr "{0, plural, one {Wybrano #} few {Wybrano #} many {Wybrano #} other {Wybrano #}}"
+
 #. placeholder {0}: aliveCount ?? 0
 msgid "{0, plural, one {# session running} other {# sessions running}}"
 msgstr "{0, plural, one {# sesja działa} few {# sesje działają} many {# sesji działa} other {# sesji działa}}"
@@ -350,6 +354,10 @@ msgstr "{0, plural, one {Tworzenie # obszaru roboczego...} few {Tworzenie # obsz
 #. placeholder {0}: targets.length
 msgid "{0, plural, one {Delete # automation permanently?} other {Delete # automations permanently?}}"
 msgstr "{0, plural, one {Trwale usunąć # automatyzację?} few {Trwale usunąć # automatyzacje?} many {Trwale usunąć # automatyzacji?} other {Trwale usunąć # automatyzacji?}}"
+
+#. placeholder {0}: items.length
+msgid "{0, plural, one {Delete # item?} other {Delete # items?}}"
+msgstr "{0, plural, one {Usunąć # element?} few {Usunąć # elementy?} many {Usunąć # elementów?} other {Usunąć # elementu?}}"
 
 #. placeholder {0}: workspaces.length
 msgid "{0, plural, one {Delete # workspace?} other {Delete # workspaces?}}"
@@ -1032,6 +1040,9 @@ msgstr "{count, plural, one {# komentarz} few {# komentarze} many {# komentarzy}
 
 msgid "{count, plural, one {# file} other {# files}}"
 msgstr "{count, plural, one {# plik} few {# pliki} many {# plików} other {# pliku}}"
+
+msgid "{count, plural, one {# item was not deleted.} other {# items were not deleted.}}"
+msgstr "{count, plural, one {# element nie został usunięty.} few {# elementy nie zostały usunięte.} many {# elementów nie zostało usuniętych.} other {# elementu nie usunięto.}}"
 
 msgid "{count, plural, one {# more item} other {# more items}}"
 msgstr "{count, plural, one {# kolejny element} few {# kolejne elementy} many {# kolejnych elementów} other {# kolejnego elementu}}"
@@ -20947,6 +20958,7 @@ msgid "Select"
 msgstr "Select"
 
 #. placeholder {0}: automation.name
+#. placeholder {0}: row.name
 msgid "Select {0}"
 msgstr "Wybierz {0}"
 
@@ -24409,6 +24421,10 @@ msgstr "ten plik"
 
 msgid "This file is empty or was deleted."
 msgstr "Ten plik jest pusty lub został usunięty."
+
+#. placeholder {0}: formatBytes(bytes)
+msgid "This frees about {0}. Runs lose their metrics, logs and checkpoints. Other tools that use a deleted model must download it again. You cannot undo this."
+msgstr "Zwolni to około {0}. Przebiegi stracą metryki, dzienniki i punkty kontrolne. Inne narzędzia, które używają usuniętego modelu, muszą pobrać go ponownie. Tej operacji nie można cofnąć."
 
 msgid "This GitHub installation is already connected to another Paradev organization. Disconnect it there, or uninstall the Paradev GitHub App, then try again."
 msgstr "Ta instalacja GitHub jest już połączona z inną organizacją Paradev. Rozłącz ją tam albo odinstaluj aplikację GitHub Paradev, a potem spróbuj ponownie."
