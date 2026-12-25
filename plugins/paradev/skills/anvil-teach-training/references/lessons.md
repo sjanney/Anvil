@@ -89,7 +89,7 @@ Compare `--examples 60 --width 16` with `--examples 60 --width 32`.
 
 - **Expect:** the means are close, 0.24 and 0.26. One setting goes from 0.13 to 0.96 between seeds, so the seed matters far more than the size of the network.
 - **Idea:** the seed chooses the random start, the order of the examples, and here also the examples. A small difference between two single runs says almost nothing.
-- **Then:** show what Anvil does with this. An experiment calls a setup `better` only when both sides have two or more seeds and the results do not overlap.
+- **Then:** show what Anvil does with this. In an experiment, one seed is never enough to call a setup `better`. Read the `verdict` and its reason in `experiment_get`, and do not decide yourself.
 - **Check:** "A blog post says that a setting improved the loss from 0.24 to 0.23. What do you ask first?"
 
 ## First fine-tune
