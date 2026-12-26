@@ -495,6 +495,11 @@ for less than 30 minutes. In every other case, Anvil asks if the chat should res
 An agent that only waited for a run needs no answer: when its message is ready,
 Anvil opens its chat again, unless you closed the chat.
 
+An agent in a terminal does the same if the terminal was lost, for example when the
+computer restarted. Anvil starts the agent again in a new terminal, with the same
+conversation. This can take some minutes, because Anvil first makes sure that the
+terminal is gone. An agent that you closed stays closed.
+
 ## From the command line
 
 The `anvil` command is on the path in the terminals of the app. It needs the app
