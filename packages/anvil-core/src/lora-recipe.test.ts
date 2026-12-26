@@ -195,6 +195,49 @@ test.skipIf(!python)("a stop during validation saves at once", () => {
 	expect(stopAt("step")).toEqual([[...steps, "save"], saved]);
 });
 
+test.skipIf(!python)(
+	"counts the tokens it trained, also after a resume",
+	() => {
+		const run = recipe(`
+class Backend:
+    def step(self, ids, learned):
+        return 1.0, 1.0
+    def evaluate(self, ids, learned):
+        return 1.0, 1
+    def save(self, folder):
+        pass
+    def restore(self, folder):
+        pass
+    def usage(self):
+        return {}
+
+rows = [(list(range(length)), {1}) for length in (3, 4, 5, 9)]
+def train(steps, resume=None):
+    recipe["history"].clear()
+    recipe["fit"].__globals__["resume"] = resume
+    recipe["args"].batch_size, recipe["args"].steps = 2, steps
+    result = recipe["fit"](Backend(), rows, rows)
+    return [json.loads(line).get("trained_tokens") for line in recipe["history"]][-1], result["trained_tokens_per_second"] > 0
+
+recipe["eval_every"] = 2
+whole = train(4)
+half = str(recipe["checkpoints"] / "step-2")
+resumed = train(4, half)
+state = recipe["checkpoints"].joinpath("step-2") / "training_state.json"
+old = json.loads(state.read_text())
+del old["tokens"]
+state.write_text(json.dumps(old))
+print(json.dumps([whole, resumed, train(4, half)]))
+`).result();
+		// Two passes over 21 tokens, without the padding.
+		expect(run).toEqual([
+			[42, true],
+			[42, true],
+			[null, true],
+		]);
+	},
+);
+
 const canTrain =
 	python !== null &&
 	process.platform === "darwin" &&

@@ -32,6 +32,7 @@ import { AnvilMetricNumber } from "../../../components/AnvilMetricNumber";
 import { CHOICE, CHOICE_GROUP, RUN_COLORS, RUN_DASHES } from "../../constants";
 import {
 	defaultMetric,
+	isTrainedTokens,
 	metricFormat,
 	metricLabel,
 } from "../../utils/runMetrics";
@@ -42,6 +43,8 @@ import { SavePictureButton } from "./components/SavePictureButton";
 import { useDragZoom } from "./hooks/useDragZoom";
 import { chartTimeUnit } from "./utils/chartTimeUnit";
 import { smooth } from "./utils/smooth";
+
+type Axis = "step" | "time" | "tokens";
 
 interface RunProgressChartProps {
 	series: { name: string; samples: RunMetricSample[] }[];
@@ -74,7 +77,7 @@ export function RunProgressChart({
 	const chartRef = useRef<HTMLDivElement>(null);
 	const [wantsSmooth, setSmooth] = useState(false);
 	const [wantsLog, setLog] = useState(false);
-	const [wantsTime, setTime] = useState(false);
+	const [wantedAxis, setAxis] = useState<Axis>("step");
 	const zoom = useDragZoom(!compact);
 	const [selectedMetric, setSelectedMetric] = useState<string | undefined>();
 	const metrics = Array.from(
@@ -84,6 +87,7 @@ export function RunProgressChart({
 			),
 		),
 	).sort();
+	const tokensKey = metrics.find(isTrainedTokens);
 	const metric =
 		selectedMetric && metrics.includes(selectedMetric)
 			? selectedMetric
@@ -106,8 +110,9 @@ export function RunProgressChart({
 		index,
 		points: samples.flatMap(({ step, seconds, values }) => {
 			const value = values[metric];
+			const tokens = tokensKey === undefined ? undefined : values[tokensKey];
 			return typeof value === "number"
-				? [{ step, seconds, value, x: step }]
+				? [{ step, seconds, tokens, value, x: step }]
 				: [];
 		}),
 	}));
@@ -118,12 +123,26 @@ export function RunProgressChart({
 			point.seconds === undefined ? [] : [{ ...point, x: point.seconds }],
 		),
 	}));
-	const canTime =
+	const byTokens = byStep.map(({ index, points }) => ({
+		index,
+		points: points.flatMap((point) =>
+			point.tokens === undefined ? [] : [{ ...point, x: point.tokens }],
+		),
+	}));
+	const canDraw = (curves: typeof byStep) =>
 		!compact &&
-		byTime.length > 0 &&
-		byTime.every(({ points }) => points.length > 1);
-	const isTime = canTime && wantsTime;
-	const curves = isTime ? byTime : byStep;
+		curves.length > 0 &&
+		curves.every(({ points }) => points.length > 1);
+	const canTime = canDraw(byTime);
+	const canTokens = canDraw(byTokens) && metric !== tokensKey;
+	const isTime = canTime && wantedAxis === "time";
+	const isTokens = canTokens && wantedAxis === "tokens";
+	const curves = isTime ? byTime : isTokens ? byTokens : byStep;
+	const chooseAxis = (axis: Axis) => (pressed: boolean) => {
+		// The chosen range has the other unit.
+		zoom.reset();
+		setAxis(pressed ? axis : "step");
+	};
 	const canSmooth =
 		!compact && curves.some(({ points }) => points.length >= MIN_SMOOTH_POINTS);
 	const isSmooth = canSmooth && wantsSmooth;
@@ -156,6 +175,8 @@ export function RunProgressChart({
 		shown.length === 1 && shown[0]?.index === 0 ? points.at(-1) : undefined;
 	const shortStep = (step: number) =>
 		formatNumber(step, { maximumSignificantDigits: 4 });
+	const shortCount = (count: number) =>
+		formatNumber(count, { notation: "compact", maximumSignificantDigits: 3 });
 	const timeUnit = chartTimeUnit(points.at(-1)?.x ?? 0);
 	const shortTime = (seconds: number) =>
 		formatNumber(seconds / timeUnit.seconds, {
@@ -205,7 +226,9 @@ export function RunProgressChart({
 							allowDecimals={isTime}
 							domain={["dataMin", "dataMax"]}
 							hide={compact}
-							tickFormatter={isTime ? shortTime : shortStep}
+							tickFormatter={
+								isTime ? shortTime : isTokens ? shortCount : shortStep
+							}
 							tickLine={false}
 							axisLine={false}
 							tickMargin={8}
@@ -228,10 +251,15 @@ export function RunProgressChart({
 										// Two runs are at different steps at the same time.
 										if (isTime && payload.length > 1)
 											return shortTime(Number(x));
+										const tokens = isTokens && (
+											<Trans>{shortCount(Number(x))} tokens</Trans>
+										);
+										if (tokens && payload.length > 1) return tokens;
 										return (
 											<>
 												<Trans>Step {formatNumber(Number(step))}</Trans>
 												{isTime && ` · ${shortTime(Number(x))}`}
+												{tokens && <> · {tokens}</>}
 											</>
 										);
 									}}
@@ -400,19 +428,24 @@ export function RunProgressChart({
 							<Trans>Reset zoom</Trans>
 						</Button>
 					)}
-					{(canTime || canSmooth || canLog) && (
+					{(canTime || canTokens || canSmooth || canLog) && (
 						<div className={CHOICE_GROUP}>
 							{canTime && (
 								<Toggle
 									className={CHOICE}
 									pressed={isTime}
-									onPressedChange={(pressed) => {
-										// The chosen range has the other unit.
-										zoom.reset();
-										setTime(pressed);
-									}}
+									onPressedChange={chooseAxis("time")}
 								>
 									<Trans>By time</Trans>
+								</Toggle>
+							)}
+							{canTokens && (
+								<Toggle
+									className={CHOICE}
+									pressed={isTokens}
+									onPressedChange={chooseAxis("tokens")}
+								>
+									<Trans>By tokens</Trans>
 								</Toggle>
 							)}
 							{canSmooth && (

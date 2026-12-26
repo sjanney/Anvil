@@ -269,6 +269,14 @@ which of two runs learns faster. Anvil notes the step of a run every 15 seconds
 and shares out the time between, so no script has to write it. Older runs have no
 times.
 
+**By tokens** draws it over the tokens that the run trained on. It is fair when two
+runs have rows of different length or another batch size. The built-in fine-tune
+counts them, without padding. Your own script can write `trained_tokens` in each
+line, as a total. Hugging Face's `num_input_tokens_seen` works too.
+
+The result of a fine-tune has `trained_tokens_per_second`. It counts only the time
+of the training steps, not of validation or saving.
+
 Drag across a chart to zoom into those steps. **Reset zoom** shows the whole run
 again. If you drag past the right edge of a run that still trains, new steps are
 added as they arrive.
