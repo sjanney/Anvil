@@ -79,8 +79,16 @@ export function metricFormat(
 	};
 }
 
+/** How far a run is, as its script counts it. Hugging Face's Trainer writes the second name. */
+const TRAINED_TOKENS =
+	/^(train\/)?(trained_tokens|num_input_tokens_seen|total_tokens)$/;
+
+export const isTrainedTokens = (key: string) => TRAINED_TOKENS.test(key);
+
 export function defaultMetric(keys: readonly string[]): string | undefined {
-	return keys.includes("loss") ? "loss" : [...keys].sort()[0];
+	if (keys.includes("loss")) return "loss";
+	const sorted = [...keys].sort();
+	return sorted.find((key) => !isTrainedTokens(key)) ?? sorted[0];
 }
 
 export function latestSample(

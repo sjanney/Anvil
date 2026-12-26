@@ -5,6 +5,7 @@ export {
 	hasRepeat,
 	headlineMetric,
 	isShare,
+	isTrainedTokens,
 	latestSample,
 	metricFormat,
 	metricLabel,
