@@ -72,6 +72,8 @@ export interface RunRecordViewProps {
 	onCreateBranch?: () => void;
 	/** Makes a folder that shows how the run was made. */
 	onExport?: () => void;
+	/** Sends the same folder, with a model, to the person's own account. */
+	onUpload?: () => void;
 	onDelete: (checkpoint?: string) => void;
 	onKeep?: (checkpoint: string, keep: boolean) => void;
 	/** What changed since an earlier run. Without it, there is no Code tab. */
@@ -107,6 +109,7 @@ export function RunRecordView({
 	onOpenFolder,
 	onCreateBranch,
 	onExport,
+	onUpload,
 	onDelete,
 	onKeep,
 	code,
@@ -128,6 +131,7 @@ export function RunRecordView({
 		!isActive &&
 		run.status !== "succeeded" &&
 		run.stopReason !== "diverged" &&
+		!run.provenance?.shared &&
 		checkpoints.length > 0;
 	const deployUrl =
 		run.status === "succeeded" && checkpoints.length > 0
@@ -225,12 +229,19 @@ export function RunRecordView({
 							labels={labels}
 							onOpenFolder={() => onOpenFolder()}
 							onCreateBranch={
-								run.provenance?.snapshot ? onCreateBranch : undefined
+								run.provenance?.snapshot && !run.provenance.shared
+									? onCreateBranch
+									: undefined
 							}
 							onExport={
 								isActive || run.configuration?.recipe === "evaluation"
 									? undefined
 									: onExport
+							}
+							onUpload={
+								isActive || run.configuration?.recipe === "evaluation"
+									? undefined
+									: onUpload
 							}
 							onDelete={() => onDelete()}
 						/>
@@ -365,7 +376,11 @@ export function RunRecordView({
 						)}
 						{showsOutputFirst && output}
 						{metrics && Object.keys(metrics).length > 0 && (
-							<RunResults metrics={metrics} previousBests={previousBests} />
+							<RunResults
+								metrics={metrics}
+								previousBests={previousBests}
+								shared={run.provenance?.shared?.metrics}
+							/>
 						)}
 						{run.status === "succeeded" &&
 							!Object.keys(metrics ?? {}).length &&

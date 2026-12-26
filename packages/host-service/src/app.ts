@@ -47,6 +47,11 @@ import {
 	findRecipient,
 	noticeText,
 } from "./runtime/anvil-runs/notify-agent";
+import { createExperimentContinuer } from "./runtime/anvil-runs/restarted-experiment";
+import {
+	CutTerminalAgents,
+	createTerminalAgentReopener,
+} from "./runtime/anvil-runs/restarted-terminals";
 import { RunAlerts } from "./runtime/anvil-runs/run-alerts";
 import { ExperimentWatch } from "./runtime/anvil-runs/stalled-experiments";
 import { AnvilTeams } from "./runtime/anvil-teams";
@@ -101,6 +106,7 @@ import { restartStoppedChat } from "./trpc/router/sessions/session-service";
 import {
 	resumeCrashedAgentSessions,
 	resumeSessionDepsFor,
+	resumeTerminalAgentSession,
 } from "./trpc/router/terminal-agents/terminal-agents";
 import { provisionSelectedAccounts } from "./trpc/router/usage/account-provisioning";
 import { startSetupTerminalIfPresent } from "./trpc/router/workspace-creation/shared/setup-terminal";
@@ -367,6 +373,14 @@ export function createApp(options: CreateAppOptions): CreateAppResult {
 		restart: (chat, terminalId) =>
 			restartStoppedChat(chatAgentContext, chat, terminalId),
 	});
+	const reopenTerminalAgent = createTerminalAgentReopener({
+		db,
+		resume: (terminal) =>
+			resumeTerminalAgentSession(
+				resumeSessionDepsFor(chatAgentContext),
+				terminal,
+			),
+	});
 	const agentOutbox =
 		process.env.SUPERSET_HOST_RUN_MODE === "sandbox" ||
 		process.platform === "win32"
@@ -375,7 +389,10 @@ export function createApp(options: CreateAppOptions): CreateAppResult {
 					getAgent: (recipient) => {
 						const agent = findRecipient(terminalAgentStore, recipient);
 						// The next check finds the agent that this starts.
-						if (!agent) reopenChat(recipient);
+						if (!agent) {
+							reopenChat(recipient);
+							reopenTerminalAgent(recipient);
+						}
 						return agent;
 					},
 					send: async (agent, text) => {
@@ -408,6 +425,18 @@ export function createApp(options: CreateAppOptions): CreateAppResult {
 				keepAwake: new KeepAwake(),
 			},
 		);
+	// ANVIL: a terminal agent at work on an experiment goes on after a restart.
+	const cutTerminalAgents =
+		agentOutbox &&
+		new CutTerminalAgents({
+			db,
+			findLive: (agent) => findRecipient(terminalAgentStore, agent),
+			textFor: createExperimentContinuer({
+				db,
+				statePath: join(dirname(config.dbPath), "anvil-continued.json"),
+			}),
+			send: (agent, text) => agentOutbox.add(agent, text),
+		});
 	const experimentWatch =
 		agentOutbox &&
 		new ExperimentWatch(db, {
@@ -758,6 +787,7 @@ export function createApp(options: CreateAppOptions): CreateAppResult {
 		runtime.runAlerts?.stop();
 		runtime.anvilTeams?.stop();
 		experimentWatch?.stop();
+		cutTerminalAgents?.stop();
 		agentOutbox?.stop();
 		await anvilRuns?.stop();
 		stopChatSync?.();

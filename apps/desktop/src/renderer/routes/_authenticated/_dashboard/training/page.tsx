@@ -14,6 +14,7 @@ import { AnvilRunProposalCard } from "../components/AnvilRunProposalCard";
 import { PageHeader } from "../components/PageHeader";
 import { useWindowChromeEnabled } from "../components/WindowChromeScope";
 import { TrainingEmptyState } from "./components/TrainingEmptyState";
+import { useOpenResult } from "./hooks/useOpenResult";
 import { useStartTrainingChat } from "./hooks/useStartTrainingChat";
 import { useTrainingRuns } from "./hooks/useTrainingRuns";
 
@@ -27,7 +28,9 @@ export const Route = createFileRoute("/_authenticated/_dashboard/training/")({
 		projectId?: string;
 		proposal?: string;
 		model?: string;
+		result?: string;
 	} => ({
+		result: typeof search.result === "string" ? search.result : undefined,
 		dataset: typeof search.dataset === "string" ? search.dataset : undefined,
 		model: typeof search.model === "string" ? search.model : undefined,
 		proposal: typeof search.proposal === "string" ? search.proposal : undefined,
@@ -56,6 +59,7 @@ function TrainingPage() {
 			]
 		: proposals;
 	const startChat = useStartTrainingChat();
+	const openResult = useOpenResult();
 	const projectNames = new Map(projects.map(({ id, name }) => [id, name]));
 	return (
 		<div className="@container flex min-h-0 flex-1 flex-col">
@@ -105,7 +109,10 @@ function TrainingPage() {
 					) : (
 						!isLoading &&
 						runs.length === 0 && (
-							<TrainingEmptyState onAskAgent={(prompt) => startChat(prompt)} />
+							<TrainingEmptyState
+								onAskAgent={(prompt) => startChat(prompt)}
+								onOpenResult={openResult}
+							/>
 						)
 					)}
 				</div>

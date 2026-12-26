@@ -7,9 +7,10 @@ import {
 	statSync,
 	writeFileSync,
 } from "node:fs";
-import { mkdir, rm, writeFile } from "node:fs/promises";
+import { mkdir, readFile, rm, writeFile } from "node:fs/promises";
 import { dirname, join, resolve, sep } from "node:path";
 import {
+	type CheckpointFormat,
 	DEFAULT_TRAINING_LIMITS,
 	isDatasetFile,
 	isPaidPlace,
@@ -74,6 +75,7 @@ import {
 	pruneCheckpoints,
 	readCheckpoints,
 } from "./checkpoints";
+import { readCodeSpace } from "./code-space";
 import { pythonVersion, readTrainingCompute } from "./compute";
 import { checkDataset } from "./dataset-check";
 import {
@@ -121,10 +123,24 @@ import {
 	type ResultPlan,
 	writeResult,
 } from "./result-export";
+import {
+	HUB_NAME,
+	hubHeader,
+	modelFiles,
+	ResultUploads,
+	withoutLocalPaths,
+} from "./result-upload";
 import { createRunBranch } from "./run-branch";
 import type { RemoteRunProcess, RunProcess } from "./run-process";
 import { listSavedFiles, previewSavedFiles } from "./saved-files";
 import { shareableText } from "./share-safe";
+import {
+	localSpec,
+	readSharedResult,
+	type SharedRecord,
+	saveSharedCode,
+	shownCode,
+} from "./shared-result";
 import { StepTimes, stepTimesFile } from "./step-times";
 import { folderBytes } from "./storage";
 import { AnvilTestSets } from "./test-sets";
@@ -238,6 +254,7 @@ interface ActiveRun {
 
 export class AnvilRuns {
 	readonly modelDownloads = new HubDownloads();
+	readonly uploads = new ResultUploads();
 	readonly playground = new LocalPlayground();
 	readonly trainingSetup: TrainingSetup;
 	readonly experiments: AnvilExperiments;
@@ -648,7 +665,8 @@ export class AnvilRuns {
 		await this.assertMetricIsWritten(options.experimentId);
 		if (spec.resume) await this.assertResumable(spec.resume);
 		await this.assertPlaceCanRun(spec, options);
-		if (!exact) {
+		// The code of a shared result is not in the project.
+		if (!exact && !recorded?.shared) {
 			const run = await this.launch(original.projectId, workspaceId, spec, {
 				...options,
 				id: newId,
@@ -681,6 +699,7 @@ export class AnvilRuns {
 					code: recorded.code,
 					snapshot: recorded.snapshot,
 					exact: true,
+					shared: recorded.shared,
 				},
 			});
 		} catch (error) {
@@ -729,6 +748,11 @@ export class AnvilRuns {
 		} = {},
 	) {
 		const original = this.require(id);
+		if (original.provenance?.shared)
+			throw new TrainingError(
+				"PRECONDITION_FAILED",
+				"Anvil cannot resume a run of a shared result. Run it again from the start.",
+			);
 		await this.recovered(id);
 		const saved = (await this.checkpoints(id)).filter(
 			({ name }) => !isPartial(name),
@@ -994,6 +1018,12 @@ export class AnvilRuns {
 				"PRECONDITION_FAILED",
 				"Anvil has no saved code for this run.",
 			);
+		// A branch with only the shared code would delete the project's own files.
+		if (run.provenance?.shared)
+			throw new TrainingError(
+				"PRECONDITION_FAILED",
+				"The code of this run came from a shared result, not from this project.",
+			);
 		const { metrics } = await this.artifacts(id);
 		const results = Object.entries(metrics ?? {}).map(
 			([name, value]) => `- ${name}: ${value}`,
@@ -1081,6 +1111,238 @@ export class AnvilRuns {
 		const path = join(this.outputRoot, id, RESULT_FOLDER);
 		if (write) await writeResult(path, contents);
 		return { ...plan, path };
+	}
+
+	/** What an upload of the run would send, and to which account. Sends nothing. */
+	async uploadPlan(id: string) {
+		const [{ files, leftOut }, account, checkpoints] = await Promise.all([
+			this.exportResult(id, { write: false }),
+			this.uploads.account(this.pythonPath() ?? "python3"),
+			this.progress(id).then(({ checkpoints }) => checkpoints),
+		]);
+		const models = await Promise.all(
+			checkpoints.map(async ({ name, format }) => ({
+				name,
+				files: (await this.modelFiles(id, name, format)).map(
+					({ path, bytes }) => ({ path, bytes }),
+				),
+			})),
+		);
+		return {
+			account,
+			files,
+			leftOut,
+			checkpoints: models.filter((model) => model.files.length > 0),
+		};
+	}
+
+	/** Sends the result to a private repository. Ends before the upload does. */
+	async uploadResult(
+		id: string,
+		{
+			account,
+			name,
+			checkpoint,
+		}: { account: string; name: string; checkpoint?: string },
+	) {
+		if (!HUB_NAME.test(name))
+			throw new TrainingError(
+				"PRECONDITION_FAILED",
+				"Use letters, numbers, dots, hyphens and underscores in the name.",
+			);
+		const run = this.require(id);
+		const assertIdle = () => {
+			if (this.uploads.isActive(id))
+				throw new TrainingError("CONFLICT", "This run is already uploading.");
+		};
+		// The files of an upload must not change under it.
+		assertIdle();
+		const { checkpoints, dataReport } = await this.progress(id);
+		const saved = checkpoints.find((entry) => entry.name === checkpoint);
+		if (checkpoint && !saved)
+			throw new TrainingError("NOT_FOUND", "The checkpoint does not exist.");
+		const { path: folder, files } = await this.exportResult(id, {
+			write: true,
+		});
+		const model = saved
+			? await this.modelFiles(id, saved.name, saved.format)
+			: [];
+		assertIdle();
+		// Beside the exported folder, which stays as it is.
+		const scratch = join(this.outputRoot, id, "anvil-upload");
+		await rm(scratch, { recursive: true, force: true });
+		await mkdir(scratch, { recursive: true });
+		const card = join(scratch, "README.md");
+		await writeFile(
+			card,
+			hubHeader(dataReport, model) +
+				(await readFile(join(folder, "README.md"), "utf8")),
+		);
+		assertIdle();
+		this.uploads.start(id, this.pythonPath() ?? "python3", { account, name }, [
+			{ path: "README.md", source: card },
+			...files
+				.filter(({ path }) => path !== "README.md")
+				.map(({ path }) => ({ path, source: join(folder, path) })),
+			...(await withoutLocalPaths(
+				model,
+				scratch,
+				[this.projectPath(run.projectId), this.outputRoot].filter(
+					(path) => !!path,
+				) as string[],
+			)),
+		]);
+	}
+
+	private modelFiles(
+		id: string,
+		name: string,
+		format: CheckpointFormat | null,
+	) {
+		return modelFiles(join(this.outputRoot, id), name, format);
+	}
+
+	/** What a shared folder holds, and what this computer needs to run it. Runs nothing. */
+	async openResult(folder: string, projectId: string) {
+		const { record, files, ignored, digest } = await readSharedResult(folder);
+		const shown = {
+			name: record.name,
+			digest,
+			recordedStatus: record.status,
+			metrics: record.metrics,
+			gpus: record.gpus,
+			system: record.environment?.platform ?? null,
+			files: shownCode(files),
+			ignored,
+		};
+		const { cwd, spec, found, missing, hasRemovedKey } = await this.localShared(
+			record,
+			projectId,
+		);
+		const [{ packages }, data] = await Promise.all([
+			findDifferences(spec, { environment: record.environment }, cwd),
+			fingerprintData([...found.values()], cwd),
+		]);
+		const changedData = [...found.keys()].filter((name, index) => {
+			const was = record.data.find(({ path }) => path === name);
+			const now = data[index];
+			// Other fingerprints hold times, which differ on every computer.
+			return (
+				was?.kind === "content" &&
+				now?.kind === "content" &&
+				was.hash !== now.hash
+			);
+		});
+		return {
+			...shown,
+			command: spec.command,
+			args: spec.args,
+			localGpus: spec.gpuCount ?? 0,
+			missing,
+			hasRemovedKey,
+			changedData,
+			/** Null when Anvil does not know the packages of one side. */
+			packages,
+		};
+	}
+
+	/** Runs the shared code. `digest` proves that it is what the person saw. */
+	async rerunResult(
+		folder: string,
+		projectId: string,
+		digest: string,
+		{ newId = randomUUID(), ...options }: RunLinks & { newId?: string } = {},
+	) {
+		const started = this.find(newId);
+		if (started) return started;
+		if (options.startedBy !== "user")
+			throw new TrainingError(
+				"PRECONDITION_FAILED",
+				"A shared result holds the code of another person. Only a person can start it: open it in the app, or use a terminal outside Anvil.",
+			);
+		const result = await readSharedResult(folder);
+		const { record } = result;
+		if (result.digest !== digest)
+			throw new TrainingError(
+				"CONFLICT",
+				"The folder changed after you opened it. Open it again and read the code.",
+			);
+		const { cwd, spec, missing, hasRemovedKey } = await this.localShared(
+			record,
+			projectId,
+		);
+		if (missing.length > 0)
+			throw new TrainingError(
+				"PRECONDITION_FAILED",
+				`These files are not in the project: ${missing.join(", ")}. Put them there first.`,
+			);
+		if (hasRemovedKey)
+			throw new TrainingError(
+				"PRECONDITION_FAILED",
+				"The command had a key, which Anvil took out. Run it yourself with your own key.",
+			);
+		this.assertAccepts(projectId, options.experimentId);
+		const versioned = (item: typeof record.model) =>
+			typeof item === "object" && item ? item : undefined;
+		const idOf = (item: typeof record.model) =>
+			(typeof item === "object" ? item?.id : item) ?? undefined;
+		const { tree, snapshot } = await saveSharedCode(cwd, result.files, newId);
+		try {
+			await extractSnapshot(cwd, snapshot, join(this.outputRoot, newId));
+			return this.enqueue(projectId, spec, newId, {
+				...options,
+				configuration: {
+					recipe: record.recipe ?? "project-script",
+					model: idOf(record.model),
+					dataset: idOf(record.dataset),
+				},
+				provenance: {
+					workspaceId: null,
+					commit: null,
+					dirty: null,
+					tree,
+					code: tree,
+					snapshot,
+					exact: true,
+					shared: {
+						id: record.id,
+						name: record.name,
+						metrics: record.metrics,
+						model: versioned(record.model),
+						dataset: versioned(record.dataset),
+					},
+				},
+			});
+		} catch (error) {
+			if (!this.find(newId)) {
+				await rm(join(this.outputRoot, newId), {
+					recursive: true,
+					force: true,
+				});
+				await deleteSnapshot(cwd, newId);
+			}
+			throw error;
+		}
+	}
+
+	private async localShared(record: SharedRecord, projectId: string) {
+		const cwd = this.projectPath(projectId);
+		if (!cwd)
+			throw new TrainingError(
+				"NOT_FOUND",
+				"The project is unavailable on this host.",
+			);
+		const gpus = record.gpus
+			? await (this.dependencies.discoverGpus ?? discoverGpus)().catch(() => [])
+			: [];
+		return {
+			cwd,
+			...localSpec(record, {
+				projectPath: cwd,
+				python: this.pythonPath() ?? "python3",
+				gpus: gpus.length,
+			}),
+		};
 	}
 
 	/** The finished runs to judge a run against: other seeds, and its experiment. */
@@ -1282,6 +1544,11 @@ export class AnvilRuns {
 				"PRECONDITION_FAILED",
 				"Wait for the run to end before you delete it.",
 			);
+		if (this.uploads.isActive(id))
+			throw new TrainingError(
+				"PRECONDITION_FAILED",
+				"Wait for the upload to end before you delete this run.",
+			);
 		if (run.experimentId && experimentBudget(this.db, run.experimentId).active)
 			throw new TrainingError(
 				"PRECONDITION_FAILED",
@@ -1427,7 +1694,8 @@ export class AnvilRuns {
 	}
 
 	/** The disk space of each run, largest first. */
-	async storage() {
+	/** The bytes that each run uses on this machine, the largest first. */
+	async runSizes() {
 		const runs = this.db
 			.select({ id: anvilTrainingRuns.id, spec: anvilTrainingRuns.spec })
 			.from(anvilTrainingRuns)
@@ -1441,7 +1709,38 @@ export class AnvilRuns {
 				bytes: await folderBytes(join(this.outputRoot, id)),
 			});
 		}
-		sizes.sort((a, b) => b.bytes - a.bytes);
+		return sizes.sort((a, b) => b.bytes - a.bytes);
+	}
+
+	/** The disk space of code. Not a part of `storage`, because it can take a minute. */
+	codeSpace() {
+		const folders = this.db
+			.select({
+				id: workspaces.id,
+				name: workspaces.name,
+				branch: workspaces.branch,
+				path: workspaces.worktreePath,
+			})
+			.from(workspaces)
+			// A local workspace is the user's own checkout.
+			.where(ne(workspaces.type, "local"))
+			.all();
+		const repos = this.db
+			.select({ path: projects.repoPath })
+			.from(projects)
+			.all();
+		return readCodeSpace(
+			folders.map(({ id, name, branch, path }) => ({
+				id,
+				name: name || branch,
+				path,
+			})),
+			repos.map(({ path }) => path),
+		);
+	}
+
+	async storage() {
+		const sizes = await this.runSizes();
 		return {
 			freeBytes: this.freeDiskBytes(),
 			runsBytes: sizes.reduce((sum, { bytes }) => sum + bytes, 0),
@@ -1705,6 +2004,7 @@ export class AnvilRuns {
 		this.playground.stop();
 		this.recovery.resolve();
 		this.modelDownloads.stop();
+		this.uploads.stop();
 		this.trainingSetup.cancel();
 		this.gpus.stop();
 		this.places.stop();
@@ -2239,6 +2539,7 @@ export class AnvilRuns {
 					...pinnedRevisions(
 						this.outputRoot,
 						next.spec.resume?.runId ?? next.parentRunId,
+						next.provenance?.shared,
 					),
 					CUDA_VISIBLE_DEVICES:
 						lease?.devices.map(({ uuid }) => uuid).join(",") ?? "",

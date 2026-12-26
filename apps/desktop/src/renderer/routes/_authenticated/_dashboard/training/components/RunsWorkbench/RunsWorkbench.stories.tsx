@@ -212,6 +212,32 @@ export const RenamesPinsAndArchives: Story = {
 	},
 };
 
+export const KeepsAFilter: Story = {
+	args: { path: `/training/${demoRunId("rank-16")}` },
+	play: async ({ canvas }) => {
+		const body = within(document.body);
+		const pick = async (menu: string, role: string, item: string) => {
+			await userEvent.click(await canvas.findByRole("button", { name: menu }));
+			await userEvent.click(await body.findByRole(role, { name: item }));
+			// An item of a menu that still fades out does nothing.
+			await waitFor(() => expect(body.queryByRole("menu")).toBeNull());
+		};
+		await pick("Sort runs", "menuitemradio", "Size");
+		await pick("Filter runs", "menuitemradio", "Completed");
+		await pick("Filter runs", "menuitem", "Save this filter");
+		await pick("Filter runs", "menuitemradio", "All");
+		await pick("Sort runs", "menuitemradio", "Date");
+		await expect(canvas.queryByRole("region", { name: "Size" })).toBeNull();
+
+		await pick("Filter runs", "menuitemcheckbox", "Completed · Size");
+		const list = await canvas.findByRole("region", { name: "Size" });
+		await waitFor(() =>
+			expect(within(list).getAllByRole("listitem")[0]).toHaveTextContent(/MB/),
+		);
+		await pick("Filter runs", "menuitem", "Remove this filter");
+	},
+};
+
 export const SortedByAResult: Story = {
 	args: { path: `/training/${demoRunId("rank-16")}` },
 	play: async ({ canvas, canvasElement }) => {

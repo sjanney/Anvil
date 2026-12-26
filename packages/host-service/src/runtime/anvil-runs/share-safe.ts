@@ -11,7 +11,7 @@ const ASSIGNED_KEY =
 const PRIVATE_SETTINGS =
 	/(^|[._-])(secret|credential|password|token)s?[._-].*(toml|ya?ml|cfg|ini)$/i;
 const SECRET_FLAG = /(key|token|secret|password)$/i;
-const REMOVED = "[removed]";
+export const REMOVED = "[removed]";
 
 export type LeftOutReason = "not-code" | "maybe-secret" | "large";
 

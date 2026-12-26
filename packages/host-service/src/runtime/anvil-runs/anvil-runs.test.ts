@@ -685,6 +685,26 @@ test("the branch of a run says what the run showed, and is made once", async () 
 	}
 });
 
+test("lists every run with its disk space, the largest first", async () => {
+	using host = setup();
+	const runs = host.open();
+	for (const [id, size] of [
+		["small", 10],
+		["large", 90_000],
+	] as const) {
+		runs.enqueue("project", spec(id), id);
+		mkdirSync(join(host.root, id, "checkpoints"), { recursive: true });
+		writeFileSync(
+			join(host.root, id, "checkpoints", "model.bin"),
+			"x".repeat(size),
+		);
+	}
+	const sizes = await runs.runSizes();
+	expect(sizes.map(({ id }) => id)).toEqual(["large", "small"]);
+	expect(sizes[0]?.bytes).toBeGreaterThanOrEqual(90_000);
+	await runs.stop();
+});
+
 test("a run can be renamed, tagged and pinned, and archived when it ended", async () => {
 	using host = setup();
 	const runs = host.open();
@@ -809,6 +829,94 @@ test("an exported result holds the code and the scores, and no data", async () =
 		await runs.stop();
 	} finally {
 		rmSync(repo, { recursive: true, force: true });
+	}
+});
+
+test("a shared result runs on another computer with its own data", async () => {
+	const theirs = mkdtempSync(join(tmpdir(), "anvil-theirs-"));
+	const mine = mkdtempSync(join(tmpdir(), "anvil-mine-"));
+	try {
+		using sender = setup(theirs);
+		await Bun.$`git init -q && echo code > train.py && echo row > rows.csv`
+			.cwd(theirs)
+			.quiet();
+		const sending = sender.open();
+		const original = await sending.launch("project", undefined, {
+			...spec("Winner"),
+			args: ["train.py", "--data=rows.csv"],
+			data: ["rows.csv"],
+			seed: 3,
+			gpuCount: undefined,
+		});
+		if (!original) throw new Error("Could not launch the run");
+		mkdirSync(join(sender.root, original.id), { recursive: true });
+		writeFileSync(
+			join(sender.root, original.id, "metrics.json"),
+			JSON.stringify({ accuracy: 0.8 }),
+		);
+		await until(() => !!sending.find(original.id)?.provenance?.data);
+		sender.children[0]?.emit("close", 0);
+		await until(() => sending.find(original.id)?.status === "succeeded");
+		const { path: folder } = await sending.exportResult(original.id, {
+			write: true,
+		});
+		await sending.stop();
+
+		using receiver = setup(mine);
+		await Bun.$`git init -q && echo own > own.py`.cwd(mine).quiet();
+		const runs = receiver.open();
+		const opened = await runs.openResult(folder, "project");
+		expect(opened).toMatchObject({
+			name: "Winner",
+			metrics: { accuracy: 0.8 },
+			files: [{ path: "train.py", text: "code\n" }],
+			missing: ["rows.csv"],
+		});
+		const start = (
+			digest: string,
+			startedBy: "user" | "agent" = "user",
+			newId?: string,
+		) => runs.rerunResult(folder, "project", digest, { startedBy, newId });
+		await expect(start(opened.digest)).rejects.toThrow("rows.csv");
+
+		writeFileSync(join(mine, "rows.csv"), "other\n");
+		expect(await runs.openResult(folder, "project")).toMatchObject({
+			missing: [],
+			changedData: ["rows.csv"],
+		});
+		await expect(start(opened.digest, "agent")).rejects.toThrow(
+			"Only a person",
+		);
+		writeFileSync(join(folder, "code/train.py"), "changed\n");
+		await expect(start(opened.digest)).rejects.toThrow("The folder changed");
+		const { digest } = await runs.openResult(folder, "project");
+		expect(receiver.children).toHaveLength(0);
+
+		const id = crypto.randomUUID();
+		const run = await start(digest, "user", id);
+		expect(await start(digest, "user", id)).toMatchObject({ id });
+		expect(run).toMatchObject({
+			spec: { args: ["train.py", `--data=${mine}/rows.csv`], seed: 3 },
+			provenance: { exact: true, shared: { metrics: { accuracy: 0.8 } } },
+		});
+		await until(() => receiver.starts.length === 1);
+		const cwd = receiver.starts[0]?.cwd ?? "";
+		expect(readFileSync(join(cwd, "train.py"), "utf8")).toBe("changed\n");
+		expect(existsSync(join(cwd, "own.py"))).toBe(false);
+		expect(existsSync(join(mine, "train.py"))).toBe(false);
+
+		receiver.children[0]?.emit("close", 0);
+		await until(() => runs.find(id)?.status === "succeeded");
+		await expect(runs.createBranch(id)).rejects.toThrow("shared result");
+		const { run: again } = await runs.rerun(id, { seed: 4 });
+		expect(again?.provenance).toMatchObject({
+			exact: true,
+			shared: { name: "Winner" },
+		});
+		await runs.stop();
+	} finally {
+		rmSync(theirs, { recursive: true, force: true });
+		rmSync(mine, { recursive: true, force: true });
 	}
 });
 

@@ -27,6 +27,7 @@ import { PaidRelaunchDialog } from "./components/PaidRelaunchDialog";
 import { RunCode } from "./components/RunCode";
 import { RunLabelsDialog } from "./components/RunLabelsDialog";
 import { RunRecordView } from "./components/RunRecordView";
+import { UploadResultDialog } from "./components/UploadResultDialog";
 import { useCreateBranch } from "./hooks/useCreateBranch";
 import { useExportResult } from "./hooks/useExportResult";
 import { useKeepCheckpoint } from "./hooks/useKeepCheckpoint";
@@ -34,6 +35,7 @@ import { usePaidRelaunch } from "./hooks/usePaidRelaunch";
 import { useRelaunchRun } from "./hooks/useRelaunchRun";
 import { useRunLabels } from "./hooks/useRunLabels";
 import { useRunNotes } from "./hooks/useRunNotes";
+import { useUploadResult } from "./hooks/useUploadResult";
 
 const CLOCK_TICK_MS = 1000;
 
@@ -68,6 +70,7 @@ function RunPage() {
 	const exportResult = useExportResult(runId, (folder) =>
 		openFolder.mutate(folder),
 	);
+	const upload = useUploadResult(runId);
 	const notes = useRunNotes(runId);
 	const labels = useRunLabels(runId);
 	const [isEditingLabels, setEditingLabels] = useState(false);
@@ -167,6 +170,7 @@ function RunPage() {
 			onKeep={(name, keep) => keepCheckpoint.mutate({ name, keep })}
 			onCreateBranch={() => createBranch.mutate()}
 			onExport={exportResult.open}
+			onUpload={upload.open}
 			onOpenFolder={(checkpoint) => {
 				const isFolder = run.progress?.checkpoints.some(
 					({ name, format }) =>
@@ -232,6 +236,9 @@ function RunPage() {
 						})
 					}
 				/>
+			)}
+			{upload.dialog && (
+				<UploadResultDialog runName={run.spec.name} {...upload.dialog} />
 			)}
 			{exportResult.dialog && (
 				<ExportResultDialog runName={run.spec.name} {...exportResult.dialog} />

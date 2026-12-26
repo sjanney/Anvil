@@ -16,16 +16,20 @@ const CELL = cn(TABLE_CELL, "text-right tabular-nums");
 export function RunResults({
 	metrics,
 	previousBests,
+	shared,
 }: {
 	metrics: Record<string, number>;
 	previousBests: Readonly<Record<string, number | null>>;
+	/** The scores of the shared result that this run repeats. */
+	shared?: Readonly<Record<string, number>> | null;
 }) {
 	const { formatNumber } = useFormat();
 	const headline = headlineMetric(metrics)?.key;
 	const rows = Object.entries(metrics).toSorted(
 		([a], [b]) => Number(b === headline) - Number(a === headline),
 	);
-	const hasPrevious = rows.some(([key]) => previousBests[key] != null);
+	const compared = shared ?? previousBests;
+	const hasPrevious = rows.some(([key]) => compared[key] != null);
 	const number = (key: string, value: number) =>
 		formatNumber(value, metricFormat(key, value));
 	return (
@@ -42,7 +46,11 @@ export function RunResults({
 						{hasPrevious && (
 							<>
 								<th scope="col" className={cn(TABLE_HEAD, "text-right")}>
-									<Trans>Best before</Trans>
+									{shared ? (
+										<Trans>Shared result</Trans>
+									) : (
+										<Trans>Best before</Trans>
+									)}
 								</th>
 								<th scope="col" className={cn(TABLE_HEAD, "text-right")}>
 									<Trans>Change</Trans>
@@ -53,7 +61,7 @@ export function RunResults({
 				</thead>
 				<tbody>
 					{rows.map(([key, value]) => {
-						const before = previousBests[key] ?? null;
+						const before = compared[key] ?? null;
 						const change =
 							before === null ? null : metricChange(key, value, before);
 						return (

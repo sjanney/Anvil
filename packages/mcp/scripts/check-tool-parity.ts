@@ -115,6 +115,8 @@ const CLI_ONLY = new Set([
 	"run get",
 	"run label",
 	"run launch",
+	// ANVIL: it can start the code of another person, so agents do not get it.
+	"run open",
 	"run limits",
 	"run list",
 	"run logs",

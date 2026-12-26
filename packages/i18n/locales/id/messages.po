@@ -185,9 +185,13 @@ msgstr "{0, plural, one {# file berubah} other {# file berubah}}"
 msgid "{0, plural, one {# file in the folder} other {# files in the folder}}"
 msgstr "{0, plural, other {# file di folder}}"
 
-#. placeholder {0}: result.leftOut.length
+#. placeholder {0}: leftOut.length
 msgid "{0, plural, one {# file stays out} other {# files stay out}}"
 msgstr "{0, plural, other {# file tidak disertakan}}"
+
+#. placeholder {0}: files.length
+msgid "{0, plural, one {# file to upload} other {# files to upload}}"
+msgstr "{0, plural, other {# file untuk diunggah}}"
 
 #. placeholder {0}: 4
 msgid "{0, plural, one {# file} other {# files}}"
@@ -246,6 +250,10 @@ msgstr "{0, plural, one {# proyek} other {# proyek}}"
 #. placeholder {0}: stack.layers.length
 msgid "{0, plural, one {# pull request} other {# pull requests}}"
 msgstr "{0, plural, other {# pull request}}"
+
+#. placeholder {0}: packages.length
+msgid "{0, plural, one {# Python package is different here} other {# Python packages are different here}}"
+msgstr "{0, plural, other {# paket Python berbeda di sini}}"
 
 #. placeholder {0}: repositories.length
 #. placeholder {0}: selectedProjects.length
@@ -2598,6 +2606,9 @@ msgstr "Tambah filter"
 msgid "Add a lifecycle run script in Project Settings or mark a terminal script as the workspace run."
 msgstr "Tambahkan skrip run lifecycle di Pengaturan Proyek atau tandai sebuah skrip terminal sebagai run workspace."
 
+msgid "Add a project first. Anvil uses its data and its Python."
+msgstr "Tambahkan proyek terlebih dahulu. Anvil memakai data dan Python proyek itu."
+
 msgid "Add a project to see GitHub issues."
 msgstr "Tambahkan proyek untuk melihat issue GitHub."
 
@@ -3499,6 +3510,9 @@ msgstr "Anvil dapat memeriksa data jika Python memiliki paket pelatihan."
 msgid "Anvil can install them in its own Python, so yours does not change. They can take 6 GB of disk space."
 msgstr "Anvil dapat memasangnya di Python miliknya sendiri, jadi Python Anda tidak berubah. Paket ini dapat memakai 6 GB ruang disk."
 
+msgid "Anvil cannot reach Hugging Face."
+msgstr "Anvil tidak dapat menghubungi Hugging Face."
+
 msgid "Anvil connects with SSH, using your own keys and SSH settings."
 msgstr "Anvil terhubung lewat SSH dengan kunci dan pengaturan SSH Anda sendiri."
 
@@ -3513,6 +3527,9 @@ msgstr "Anvil tidak dapat menjangkau mesin ini"
 
 msgid "Anvil could not start"
 msgstr "Anvil tidak dapat dimulai"
+
+msgid "Anvil does not use these files of the folder: {ignored}"
+msgstr "Anvil tidak memakai file ini dari folder: {ignored}"
 
 msgid "Anvil forgets {name}. Files on that machine stay there."
 msgstr "Anvil melupakan {name}. Berkas di mesin itu tetap di sana."
@@ -5009,6 +5026,9 @@ msgstr "Batalkan proses"
 
 msgid "Cancel the automatic resume"
 msgstr "Batalkan lanjutan otomatis"
+
+msgid "Cancel upload"
+msgstr "Batalkan unggahan"
 
 msgid "Canceled"
 msgstr "Dibatalkan"
@@ -11495,6 +11515,9 @@ msgstr "GPU dan harga"
 msgid "GPUs at the last check"
 msgstr "GPU pada pemeriksaan terakhir"
 
+msgid "GPUs in the shared run: {gpus}. On this computer: {localGpus}."
+msgstr "GPU di proses yang dibagikan: {gpus}. Di komputer ini: {localGpus}."
+
 msgid "Grant the OS permissions Paradev needs."
 msgstr "Berikan izin OS yang dibutuhkan Paradev."
 
@@ -11970,6 +11993,9 @@ msgstr "Saya juga senang bisa menjalankan lingkungan pohon kerja lokal di Mac la
 
 msgid "I can be in a café with my coffee while the work keeps moving forward."
 msgstr "Saya bisa duduk di kafe sambil minum kopi sementara pekerjaan terus berjalan."
+
+msgid "I read the command and the code"
+msgstr "Saya sudah membaca perintah dan kodenya"
 
 msgid "I start my morning walks with an idea, and end with a pull request."
 msgstr "Saya memulai jalan pagi dengan sebuah ide dan mengakhirinya dengan sebuah pull request."
@@ -15492,6 +15518,9 @@ msgstr "Tidak ada metrik yang ditemukan"
 msgid "No mobile simulator available here. This needs either an EAS simulator on a cloud sandbox or a local iOS/Android toolchain."
 msgstr "Tidak ada simulator seluler yang tersedia di sini. Diperlukan simulator EAS di sandbox cloud atau toolchain iOS/Android lokal."
 
+msgid "No model, only the result"
+msgstr "Tanpa model, hanya hasil"
+
 msgid "No models on this machine yet."
 msgstr "Belum ada model di komputer ini."
 
@@ -16562,6 +16591,9 @@ msgstr "Buka pull request yang menambahkannya ke repositori Paradev. Kami meninj
 msgid "Open a pull request to view review status, checks, and comments."
 msgstr "Buka sebuah pull request untuk melihat status review, check, dan komentar."
 
+msgid "Open a result that Anvil exported"
+msgstr "Buka hasil yang diekspor Anvil"
+
 msgid "Open actions menu"
 msgstr "Buka menu aksi"
 
@@ -16862,6 +16894,9 @@ msgstr "Buka opsi pull request"
 
 msgid "Open recent"
 msgstr "Buka yang terbaru"
+
+msgid "Open result"
+msgstr "Buka hasil"
 
 msgid "Open roles"
 msgstr "Lowongan terbuka"
@@ -18662,6 +18697,9 @@ msgstr "Melakukan push…"
 msgid "Put recurring work on a schedule or an event. Agents run on their own and land in a workspace for you to review."
 msgstr "Jadwalkan pekerjaan berulang berdasarkan waktu atau picu lewat event. Agen berjalan sendiri dan hasilnya mendarat di sebuah workspace untuk Anda tinjau."
 
+msgid "Put these files in the project first: {missing}"
+msgstr "Masukkan dulu file ini ke proyek: {missing}"
+
 msgctxt "Paradev tool"
 msgid "Put workspace to sleep"
 msgstr "Workspace ditidurkan"
@@ -19528,6 +19566,9 @@ msgstr "menghapus tautan PR"
 
 msgid "Remove the unknown setting {names}."
 msgstr "Hapus pengaturan tak dikenal {names}."
+
+msgid "Remove this filter"
+msgstr "Hapus filter ini"
 
 msgid "Remove this machine?"
 msgstr "Hapus mesin ini?"
@@ -20743,6 +20784,9 @@ msgstr "menyimpan agen"
 msgid "save the agent command"
 msgstr "menyimpan perintah agen"
 
+msgid "Save this filter"
+msgstr "Simpan filter ini"
+
 msgid "Save to get URL"
 msgstr "Simpan untuk dapat URL"
 
@@ -20771,6 +20815,9 @@ msgstr "{name} disimpan, tetapi workspace penyiapannya tidak dapat dimulai: {rea
 msgctxt "Paradev tool"
 msgid "Saved environment"
 msgstr "Environment disimpan"
+
+msgid "Saved filters"
+msgstr "Filter tersimpan"
 
 msgid "Saved from a workspace"
 msgstr "Disimpan dari workspace"
@@ -21711,6 +21758,9 @@ msgstr "Siapkan proyek ini untuk Paradev"
 msgid "Set up training"
 msgstr "Siapkan pelatihan"
 
+msgid "Set up training in Compute first. It installs what the upload needs."
+msgstr "Siapkan pelatihan di Komputasi terlebih dahulu. Itu memasang yang dibutuhkan unggahan."
+
 msgid "Set up with agent"
 msgstr "Siapkan dengan agen"
 
@@ -21853,6 +21903,9 @@ msgstr "Komponen aplikasi bersama"
 
 msgid "Shared component library."
 msgstr "Pustaka komponen bersama."
+
+msgid "Shared result"
+msgstr "Hasil yang dibagikan"
 
 msgid "Shared settings and simpler membership for teams that work in Paradev together."
 msgstr "Pengaturan bersama dan pengelolaan anggota yang lebih sederhana untuk tim yang bekerja bersama di Paradev."
@@ -22151,6 +22204,9 @@ msgstr "Masuk lagi untuk menggunakan dikte"
 
 msgid "Sign in as Local Admin (dev)"
 msgstr "Masuk sebagai Local Admin (dev)"
+
+msgid "Sign in first: run \"hf auth login\" in a terminal, with a token that can write."
+msgstr "Masuk dulu: jalankan \"hf auth login\" di terminal, dengan token yang dapat menulis."
 
 msgid "Sign in once. Paradev keeps the connection."
 msgstr "Masuk sekali. Paradev menjaga koneksinya."
@@ -24071,6 +24127,12 @@ msgstr "Kode tidak dapat dibandingkan"
 msgid "The code changed too much to show here"
 msgstr "Kode berubah terlalu banyak untuk ditampilkan di sini"
 
+msgid "The command and the code come from another person. They can do everything on this computer that you can do. Read them first."
+msgstr "Perintah dan kode ini berasal dari orang lain. Keduanya dapat melakukan semua yang dapat Anda lakukan di komputer ini. Baca dulu."
+
+msgid "The command had a key, which Anvil took out. Run it yourself with your own key."
+msgstr "Perintah ini berisi kunci yang dihapus Anvil. Jalankan sendiri dengan kunci Anda."
+
 msgid "The commands Paradev runs to set up, run and archive this project's workspaces, from the repository's config.toml."
 msgstr "Perintah yang dijalankan Paradev untuk menyiapkan, menjalankan, dan mengarsipkan workspace proyek ini, dari config.toml repositori."
 
@@ -24190,6 +24252,9 @@ msgstr "Tim-tim pertama, yang berukuran kecil, merilis kode yang mayoritas ditul
 
 msgid "The folder has no code, because Anvil saved none for this run."
 msgstr "Anvil tidak punya kode tersimpan untuk proses ini, jadi folder tidak memuatnya."
+
+msgid "The folder has no code."
+msgstr "Folder ini tidak berisi kode."
 
 msgid "The folder that holds the marketplace file, if it is not at the root."
 msgstr "Folder yang berisi file marketplace, jika tidak berada di root."
@@ -24439,6 +24504,9 @@ msgstr "Masa pemulihan sudah berakhir. Hubungi support@paradev.com."
 msgid "The remote branch has diverged. Pull before continuing."
 msgstr "Branch remote sudah menyimpang. Lakukan pull sebelum melanjutkan."
 
+msgid "The repository is private. Read the files before you make it public: a model can repeat its training data, and the search for keys can miss one."
+msgstr "Repositori ini privat. Baca file sebelum Anda menjadikannya publik: model dapat mengulang data pelatihannya, dan pencarian kunci dapat melewatkan sesuatu."
+
 msgid "The request failed."
 msgstr "Permintaan gagal."
 
@@ -24494,6 +24562,9 @@ msgstr "Pabrik perangkat lunak yang menyetir sendiri"
 
 msgid "The server could not be found"
 msgstr "Servernya tidak ditemukan"
+
+msgid "The shared run did not finish normally."
+msgstr "Proses yang dibagikan tidak selesai secara normal."
 
 msgid "The sign-in link was incomplete. Please try again."
 msgstr "Tautan masuk tidak lengkap. Silakan coba lagi."
@@ -24552,6 +24623,9 @@ msgstr "Giliran gagal"
 
 msgid "The update can also:"
 msgstr "Pembaruan ini juga dapat:"
+
+msgid "The upload failed. Try again."
+msgstr "Unggahan gagal. Coba lagi."
 
 msgid "The user wants the tooltip to show only the shortcut.\n"
 "\n"
@@ -24791,6 +24865,9 @@ msgstr "Konfigurasi ini tidak valid: {0}"
 
 msgid "This conversation is too long for the model"
 msgstr "Percakapan ini terlalu panjang untuk model"
+
+msgid "This data is different from the shared run: {changed}"
+msgstr "Data ini berbeda dari proses yang dibagikan: {changed}"
 
 msgid "This data is not on Hugging Face, so Anvil cannot show its rows here. Open a run to see the project that has it."
 msgstr "Data ini tidak ada di Hugging Face, jadi Anvil tidak dapat menampilkan barisnya di sini. Buka run untuk melihat proyek yang memilikinya."
@@ -25065,8 +25142,14 @@ msgstr "Ini menghapus worktree dari disk dan menutup workspace."
 msgid "This replaces its label, command, arguments, prompt and resume settings, environment variables, and icon with the current bundled configuration."
 msgstr "Ini mengganti label, perintah, argumen, pengaturan prompt dan resume, variabel environment, serta ikonnya dengan konfigurasi bawaan yang berlaku sekarang."
 
+msgid "This repository already has files. Choose another name."
+msgstr "Repositori ini sudah berisi file. Pilih nama lain."
+
 msgid "This repository does not allow merging from here."
 msgstr "Repositori ini tidak mengizinkan merge dari sini."
+
+msgid "This repository is public. Choose another name."
+msgstr "Repositori ini publik. Pilih nama lain."
 
 msgid "This run"
 msgstr "Proses ini"
@@ -25450,6 +25533,9 @@ msgstr "Terlalu besar untuk mesin ini"
 
 msgid "Too large to expand"
 msgstr "Terlalu besar untuk diperluas"
+
+msgid "Too large to show. Read this file in the folder."
+msgstr "Terlalu besar untuk ditampilkan. Baca file ini di folder."
 
 msgid "Too many dictations. Try again later."
 msgstr "Terlalu banyak dikte. Coba lagi nanti."
@@ -26278,11 +26364,23 @@ msgstr "Upgrade organisasi Anda, hubungkan GitHub, dan pilih Cloud di layar work
 msgid "Upgrade your plan"
 msgstr "Tingkatkan paket Anda"
 
+msgid "Upload"
+msgstr "Unggah"
+
 msgid "Upload files"
 msgstr "Unggah file"
 
 msgid "Upload image…"
 msgstr "Unggah gambar…"
+
+msgid "Upload to Hugging Face"
+msgstr "Unggah ke Hugging Face"
+
+msgid "Uploaded to {repo}"
+msgstr "Diunggah ke {repo}"
+
+msgid "Uploading to {repo}"
+msgstr "Mengunggah ke {repo}"
 
 msgid "Uploading…"
 msgstr "Mengunggah…"
@@ -27396,6 +27494,9 @@ msgstr "Worktree workspace tidak tersedia"
 msgid "Workspaces"
 msgstr "Workspace"
 
+msgid "Workspaces also use {workspacesSize}, and the saved code of runs {codeSize}. Delete a workspace or a run to free its space."
+msgstr "Workspace juga memakai {workspacesSize}, dan kode tersimpan dari proses memakai {codeSize}. Hapus workspace atau proses untuk mengosongkan ruangnya."
+
 msgid "Workspaces on your devices are deleted a minute after archiving"
 msgstr "Ruang kerja di perangkat Anda dihapus satu menit setelah diarsipkan"
 
@@ -27631,6 +27732,9 @@ msgstr "Anda dapat mengubahnya nanti di Pengaturan."
 msgid "You can close this tab."
 msgstr "Anda dapat menutup tab ini."
 
+msgid "You can close this window. The upload stops if you quit Anvil."
+msgstr "Anda dapat menutup jendela ini. Unggahan berhenti jika Anda keluar dari Anvil."
+
 msgid "You can only delete your own messages"
 msgstr "Anda hanya dapat menghapus pesan Anda sendiri"
 
@@ -27839,6 +27943,9 @@ msgstr "Akun GitHub Anda tidak dapat membaca {repo}"
 
 msgid "Your GitHub link comes from the account you signed in with, so it shows as verified and cannot be edited here."
 msgstr "Tautan GitHub Anda berasal dari akun yang Anda gunakan untuk masuk, jadi ditampilkan sebagai terverifikasi dan tidak bisa diubah di sini."
+
+msgid "Your Hugging Face token cannot write. Sign in again with one that can."
+msgstr "Token Hugging Face Anda tidak dapat menulis. Masuk lagi dengan token yang dapat menulis."
 
 msgid "Your last payment failed."
 msgstr "Pembayaran terakhir Anda gagal."

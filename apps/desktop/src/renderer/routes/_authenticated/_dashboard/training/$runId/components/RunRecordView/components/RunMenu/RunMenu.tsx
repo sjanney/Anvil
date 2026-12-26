@@ -10,6 +10,7 @@ import {
 import {
 	LuArchive,
 	LuArchiveRestore,
+	LuCloudUpload,
 	LuEllipsis,
 	LuFolderOpen,
 	LuFolderOutput,
@@ -34,6 +35,7 @@ export function RunMenu({
 	onOpenFolder,
 	onCreateBranch,
 	onExport,
+	onUpload,
 	onDelete,
 }: {
 	canDelete: boolean;
@@ -42,6 +44,7 @@ export function RunMenu({
 	/** Without it, Anvil has no saved code for the run. */
 	onCreateBranch?: () => void;
 	onExport?: () => void;
+	onUpload?: () => void;
 	onDelete: () => void;
 }) {
 	const { t } = useLingui();
@@ -105,6 +108,12 @@ export function RunMenu({
 					<DropdownMenuItem onSelect={onExport}>
 						<LuFolderOutput aria-hidden />
 						<Trans>Export result</Trans>
+					</DropdownMenuItem>
+				)}
+				{onUpload && (
+					<DropdownMenuItem onSelect={onUpload}>
+						<LuCloudUpload aria-hidden />
+						<Trans>Upload to Hugging Face</Trans>
 					</DropdownMenuItem>
 				)}
 				{canDelete && (

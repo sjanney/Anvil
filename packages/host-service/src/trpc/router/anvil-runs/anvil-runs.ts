@@ -177,6 +177,11 @@ function startedBy({ terminalId }: { terminalId?: string }, freeOnly = false) {
 	return terminalId || freeOnly ? ("agent" as const) : ("user" as const);
 }
 
+const sharedFolder = z.object({
+	folder: z.string().min(1).max(4096),
+	projectId: z.string().min(1),
+});
+
 /** The ID of the new run. A repeated request with the same ID starts nothing. */
 const newRunId = z.uuid().optional();
 
@@ -548,6 +553,10 @@ export const anvilRunsRouter = router({
 	gpuHistory: localRun
 		.input(z.object({ minutes: z.number().int().min(1).max(120) }))
 		.query(({ ctx, input }) => ctx.anvilRuns.gpuHistory(input.minutes)),
+	codeSpace: localRun.query(({ ctx }) => ctx.anvilRuns.codeSpace()),
+	runSizes: localRun.query(async ({ ctx }) =>
+		(await ctx.anvilRuns.runSizes()).map(({ id, bytes }) => ({ id, bytes })),
+	),
 	storage: localRun.query(async ({ ctx }) => {
 		const [runs, models] = await Promise.all([
 			ctx.anvilRuns.storage(),
@@ -607,6 +616,49 @@ export const anvilRunsRouter = router({
 		.mutation(({ ctx, input }) =>
 			ctx.anvilRuns.exportResult(input.id, { write: true }),
 		),
+	uploadPlan: localRun
+		.input(runId)
+		.query(({ ctx, input }) => ctx.anvilRuns.uploadPlan(input.id)),
+	uploadState: localRun
+		.input(runId)
+		.query(({ ctx, input }) => ctx.anvilRuns.uploads.state(input.id)),
+	/** Always private, and only for a person: no agent tool or command calls it. */
+	uploadResult: localRun
+		.input(
+			runId.extend({
+				account: z.string().min(1).max(100),
+				name: z.string().min(1).max(96),
+				checkpoint: z.string().min(1).max(255).optional(),
+			}),
+		)
+		.mutation(({ ctx, input: { id, ...target } }) =>
+			ctx.anvilRuns.uploadResult(id, target),
+		),
+	cancelUpload: localRun
+		.input(runId)
+		.mutation(({ ctx, input }) => ctx.anvilRuns.uploads.cancel(input.id)),
+	/** Reads a folder that another person exported. Runs nothing. */
+	openResult: localRun
+		.input(sharedFolder)
+		.query(({ ctx, input }) =>
+			ctx.anvilRuns.openResult(input.folder, input.projectId),
+		),
+	rerunResult: localRun
+		.input(
+			runLinks.extend({
+				...sharedFolder.shape,
+				digest: z.string().length(64),
+				newId: newRunId,
+			}),
+		)
+		.mutation(({ ctx, input }) => {
+			const { folder, projectId, digest, newId, ...rest } = input;
+			return ctx.anvilRuns.rerunResult(folder, projectId, digest, {
+				...links(rest, ctx.terminalAgentStore),
+				startedBy: startedBy(rest),
+				newId,
+			});
+		}),
 	remove: localRun
 		.input(runId)
 		.mutation(({ ctx, input }) => ctx.anvilRuns.remove(input.id)),

@@ -135,7 +135,8 @@ and sign in on the host with `hf auth login`.
 the first rows, or choose **Use this dataset** to open a new run with it.
 **On this machine** lists the models in your Hugging Face cache and removes them.
 
-**Compute → Storage** shows the disk space that each run uses. You can delete a run
+**Compute → Storage** shows the disk space that each run uses. It also counts your
+workspaces, and the code that Anvil saved for runs. You can delete a run
 there, or one checkpoint on the page of its run.
 
 ## Let an agent run it
@@ -398,6 +399,34 @@ something, so read the folder before you share it. Nothing is uploaded.
 The table in `README.md` also shows other seeds of the same run, and the runs of
 the same experiment.
 
+### Upload to Hugging Face
+
+**Upload to Hugging Face** in the menu of a run sends the same files, and a model
+that you choose, to your own account. You see every file first. Anvil always makes a
+new private repository. You can make it public on Hugging Face later. It does not write
+to a repository that already has files.
+
+Sign in on this computer with `hf auth login`, with a token that can write. Anvil does
+not read the token. The optimizer and other training files stay here. A trained model
+can repeat parts of its training data, so think about that before you make it public.
+Only a person can start an upload: the CLI and the tools for agents do not have it.
+
+### Open a result from another person
+
+**Open result** in the menu of the runs list, or `anvil run open <folder>`, shows
+such a folder. Choose the project that has the data. Nothing runs yet. You see the
+command, the code, the shared scores, and what is different on this computer: files
+that are missing, data that changed, GPUs, and Python packages. Anvil does not install
+packages.
+
+The code comes from another person and can do everything that you can do. Read it, then
+start the run, or add `--start` to the command. An agent cannot start it. If the folder
+changed after you opened it, you must open it again.
+
+The run gets its own copy of the shared code, so the files of your project do not
+change. It uses the same seed, and the same model and dataset versions if the folder
+has them. Afterwards the results show the shared score beside yours.
+
 ## Compare runs
 
 Select two or more runs in **Runs** and choose **Compare**. The page shows the
@@ -493,6 +522,11 @@ continues by itself. This happens once in 30 minutes, and only if Anvil was clos
 for less than 30 minutes. In every other case, Anvil asks if the chat should resume.
 An agent that only waited for a run needs no answer: when its message is ready,
 Anvil opens its chat again, unless you closed the chat.
+
+An agent in a terminal does the same if the terminal was lost, for example when the
+computer restarted. Anvil starts the agent again in a new terminal, with the same
+conversation. This can take some minutes, because Anvil first makes sure that the
+terminal is gone. An agent that you closed stays closed.
 
 ## From the command line
 

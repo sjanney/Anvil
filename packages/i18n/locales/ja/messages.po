@@ -185,9 +185,13 @@ msgstr "{0, plural, one {#件のファイルを変更} other {#件のファイ�
 msgid "{0, plural, one {# file in the folder} other {# files in the folder}}"
 msgstr "{0, plural, other {フォルダー内のファイル: #件}}"
 
-#. placeholder {0}: result.leftOut.length
+#. placeholder {0}: leftOut.length
 msgid "{0, plural, one {# file stays out} other {# files stay out}}"
 msgstr "{0, plural, other {含めないファイル: #件}}"
+
+#. placeholder {0}: files.length
+msgid "{0, plural, one {# file to upload} other {# files to upload}}"
+msgstr "{0, plural, other {アップロードするファイル#個}}"
 
 #. placeholder {0}: 4
 msgid "{0, plural, one {# file} other {# files}}"
@@ -246,6 +250,10 @@ msgstr "{0, plural, one {# 件のプロジェクト} other {# 件のプロジェ
 #. placeholder {0}: stack.layers.length
 msgid "{0, plural, one {# pull request} other {# pull requests}}"
 msgstr "{0, plural, other {# 件のプルリクエスト}}"
+
+#. placeholder {0}: packages.length
+msgid "{0, plural, one {# Python package is different here} other {# Python packages are different here}}"
+msgstr "{0, plural, other {#個のPythonパッケージがこのコンピューターでは異なります}}"
 
 #. placeholder {0}: repositories.length
 #. placeholder {0}: selectedProjects.length
@@ -2598,6 +2606,9 @@ msgstr "フィルターを追加"
 msgid "Add a lifecycle run script in Project Settings or mark a terminal script as the workspace run."
 msgstr "プロジェクト設定でライフサイクルの実行スクリプトを追加するか、ターミナルスクリプトをワークスペース実行に指定してください。"
 
+msgid "Add a project first. Anvil uses its data and its Python."
+msgstr "先にプロジェクトを追加してください。AnvilはそのデータとPythonを使います。"
+
 msgid "Add a project to see GitHub issues."
 msgstr "プロジェクトを追加するとGitHub issueが表示されます。"
 
@@ -3499,6 +3510,9 @@ msgstr "Python にトレーニング用パッケージが入っていれば、An
 msgid "Anvil can install them in its own Python, so yours does not change. They can take 6 GB of disk space."
 msgstr "Anvil 専用の Python にインストールできるので、お使いの Python は変わりません。最大 6 GB のディスク容量を使うことがあります。"
 
+msgid "Anvil cannot reach Hugging Face."
+msgstr "AnvilはHugging Faceに接続できません。"
+
 msgid "Anvil connects with SSH, using your own keys and SSH settings."
 msgstr "Anvil はご自身の鍵と SSH 設定を使って SSH で接続します。"
 
@@ -3513,6 +3527,9 @@ msgstr "Anvil はこのマシンに接続できませんでした"
 
 msgid "Anvil could not start"
 msgstr "Anvil を起動できませんでした"
+
+msgid "Anvil does not use these files of the folder: {ignored}"
+msgstr "Anvilはフォルダー内の次のファイルを使いません: {ignored}"
 
 msgid "Anvil forgets {name}. Files on that machine stay there."
 msgstr "Anvil は {name} を削除します。そのマシンのファイルは残ります。"
@@ -5009,6 +5026,9 @@ msgstr "実行をキャンセル"
 
 msgid "Cancel the automatic resume"
 msgstr "自動再開をキャンセル"
+
+msgid "Cancel upload"
+msgstr "アップロードをキャンセル"
 
 msgid "Canceled"
 msgstr "キャンセル済み"
@@ -11495,6 +11515,9 @@ msgstr "GPU と料金"
 msgid "GPUs at the last check"
 msgstr "前回確認時の GPU"
 
+msgid "GPUs in the shared run: {gpus}. On this computer: {localGpus}."
+msgstr "共有された実行のGPU: {gpus}。このコンピューター: {localGpus}。"
+
 msgid "Grant the OS permissions Paradev needs."
 msgstr "Paradevに必要なOS権限を許可します。"
 
@@ -11970,6 +11993,9 @@ msgstr "スマートフォンから直接、自分のMacにローカルのワー
 
 msgid "I can be in a café with my coffee while the work keeps moving forward."
 msgstr "カフェでコーヒーを飲んでいる間も、作業は進み続けます。"
+
+msgid "I read the command and the code"
+msgstr "コマンドとコードを読みました"
 
 msgid "I start my morning walks with an idea, and end with a pull request."
 msgstr "朝の散歩をアイデアとともに始め、プルリクエストとともに終えます。"
@@ -15492,6 +15518,9 @@ msgstr "指標が見つかりません"
 msgid "No mobile simulator available here. This needs either an EAS simulator on a cloud sandbox or a local iOS/Android toolchain."
 msgstr "ここで利用できるモバイルシミュレーターがありません。クラウドサンドボックス上のEASシミュレーターか、ローカルのiOS/Androidツールチェーンのいずれかが必要です。"
 
+msgid "No model, only the result"
+msgstr "モデルなし、結果のみ"
+
 msgid "No models on this machine yet."
 msgstr "このマシンにはまだモデルがありません。"
 
@@ -16562,6 +16591,9 @@ msgstr "Paradevリポジトリにプラグインを追加するプルリクエ�
 msgid "Open a pull request to view review status, checks, and comments."
 msgstr "プルリクエストを開くと、レビュー状態、チェック、コメントを確認できます。"
 
+msgid "Open a result that Anvil exported"
+msgstr "Anvilがエクスポートした結果を開く"
+
 msgid "Open actions menu"
 msgstr "アクションメニューを開く"
 
@@ -16862,6 +16894,9 @@ msgstr "プルリクエストのオプションを開く"
 
 msgid "Open recent"
 msgstr "最近使った項目を開く"
+
+msgid "Open result"
+msgstr "結果を開く"
 
 msgid "Open roles"
 msgstr "募集中のポジション"
@@ -18662,6 +18697,9 @@ msgstr "プッシュ中…"
 msgid "Put recurring work on a schedule or an event. Agents run on their own and land in a workspace for you to review."
 msgstr "繰り返しの作業をスケジュールやイベントで実行しましょう。エージェントは自動で動き、結果はレビュー用のワークスペースに入ります。"
 
+msgid "Put these files in the project first: {missing}"
+msgstr "先に次のファイルをプロジェクトに入れてください: {missing}"
+
 msgctxt "Paradev tool"
 msgid "Put workspace to sleep"
 msgstr "ワークスペースをスリープさせました"
@@ -19528,6 +19566,9 @@ msgstr "PRリンクを削除する"
 
 msgid "Remove the unknown setting {names}."
 msgstr "不明な設定 {names} を削除してください。"
+
+msgid "Remove this filter"
+msgstr "このフィルターを削除"
 
 msgid "Remove this machine?"
 msgstr "このマシンを削除しますか？"
@@ -20743,6 +20784,9 @@ msgstr "エージェントを保存する"
 msgid "save the agent command"
 msgstr "エージェントコマンドを保存する"
 
+msgid "Save this filter"
+msgstr "このフィルターを保存"
+
 msgid "Save to get URL"
 msgstr "保存するとURLが表示されます"
 
@@ -20771,6 +20815,9 @@ msgstr "{name} を保存しましたが、セットアップ用ワークスペ�
 msgctxt "Paradev tool"
 msgid "Saved environment"
 msgstr "環境を保存しました"
+
+msgid "Saved filters"
+msgstr "保存したフィルター"
 
 msgid "Saved from a workspace"
 msgstr "ワークスペースから保存"
@@ -21711,6 +21758,9 @@ msgstr "このプロジェクトをParadev向けにセットアップ"
 msgid "Set up training"
 msgstr "トレーニングを準備"
 
+msgid "Set up training in Compute first. It installs what the upload needs."
+msgstr "先にコンピューティングで学習をセットアップしてください。アップロードに必要なものがインストールされます。"
+
 msgid "Set up with agent"
 msgstr "エージェントでセットアップ"
 
@@ -21853,6 +21903,9 @@ msgstr "共有アプリコンポーネント"
 
 msgid "Shared component library."
 msgstr "共有コンポーネントライブラリ。"
+
+msgid "Shared result"
+msgstr "共有された結果"
 
 msgid "Shared settings and simpler membership for teams that work in Paradev together."
 msgstr "Paradev で一緒に作業するチームのための共有設定と、よりシンプルなメンバー管理。"
@@ -22151,6 +22204,9 @@ msgstr "音声入力を使うには再度サインインしてください"
 
 msgid "Sign in as Local Admin (dev)"
 msgstr "ローカル管理者としてサインイン(開発用)"
+
+msgid "Sign in first: run \"hf auth login\" in a terminal, with a token that can write."
+msgstr "先にサインインしてください。書き込みできるトークンを使って、ターミナルで \"hf auth login\" を実行します。"
 
 msgid "Sign in once. Paradev keeps the connection."
 msgstr "サインインは一度だけ。接続はParadevが保ちます。"
@@ -24071,6 +24127,12 @@ msgstr "コードを比較できません"
 msgid "The code changed too much to show here"
 msgstr "コードの変更が多すぎるため、ここには表示できません"
 
+msgid "The command and the code come from another person. They can do everything on this computer that you can do. Read them first."
+msgstr "コマンドとコードは他の人が作ったものです。このコンピューターで、あなたにできることをすべて実行できます。先に読んでください。"
+
+msgid "The command had a key, which Anvil took out. Run it yourself with your own key."
+msgstr "コマンドにキーが含まれていたため、Anvilが取り除きました。自分のキーを使って自分で実行してください。"
+
 msgid "The commands Paradev runs to set up, run and archive this project's workspaces, from the repository's config.toml."
 msgstr "このプロジェクトのワークスペースをセットアップ、実行、アーカイブするときに Paradev が実行するコマンド（リポジトリの config.toml）。"
 
@@ -24190,6 +24252,9 @@ msgstr "最初のチーム、それも小規模なチームが、全行を読ま
 
 msgid "The folder has no code, because Anvil saved none for this run."
 msgstr "この実行の保存済みコードがないため、フォルダーにもコードは入りません。"
+
+msgid "The folder has no code."
+msgstr "フォルダーにコードがありません。"
 
 msgid "The folder that holds the marketplace file, if it is not at the root."
 msgstr "マーケットプレイスファイルがルートにない場合、それを含むフォルダー。"
@@ -24439,6 +24504,9 @@ msgstr "復元期間は終了しました。support@paradev.comまでご連絡�
 msgid "The remote branch has diverged. Pull before continuing."
 msgstr "リモートブランチが分岐しています。続ける前にpullしてください。"
 
+msgid "The repository is private. Read the files before you make it public: a model can repeat its training data, and the search for keys can miss one."
+msgstr "リポジトリは非公開です。公開する前にファイルを読んでください。モデルは学習データを繰り返すことがあり、キーの検索には見落としの可能性があります。"
+
 msgid "The request failed."
 msgstr "リクエストに失敗しました。"
 
@@ -24494,6 +24562,9 @@ msgstr "自動運転するソフトウェア工場"
 
 msgid "The server could not be found"
 msgstr "サーバーが見つかりませんでした"
+
+msgid "The shared run did not finish normally."
+msgstr "共有された実行は正常に終了していません。"
 
 msgid "The sign-in link was incomplete. Please try again."
 msgstr "サインインリンクが不完全でした。もう一度お試しください。"
@@ -24552,6 +24623,9 @@ msgstr "ターンが失敗しました"
 
 msgid "The update can also:"
 msgstr "この更新では次の操作も可能になります:"
+
+msgid "The upload failed. Try again."
+msgstr "アップロードに失敗しました。もう一度お試しください。"
 
 msgid "The user wants the tooltip to show only the shortcut.\n"
 "\n"
@@ -24791,6 +24865,9 @@ msgstr "この設定は無効です: {0}"
 
 msgid "This conversation is too long for the model"
 msgstr "この会話はモデルには長すぎます"
+
+msgid "This data is different from the shared run: {changed}"
+msgstr "次のデータは共有された実行と異なります: {changed}"
 
 msgid "This data is not on Hugging Face, so Anvil cannot show its rows here. Open a run to see the project that has it."
 msgstr "このデータは Hugging Face にないため、Anvil はここに行を表示できません。実行を開くと、データのあるプロジェクトを確認できます。"
@@ -25065,8 +25142,14 @@ msgstr "ワークツリーをディスクから削除し、ワークスペース
 msgid "This replaces its label, command, arguments, prompt and resume settings, environment variables, and icon with the current bundled configuration."
 msgstr "ラベル、コマンド、引数、プロンプトと再開設定、環境変数、アイコンが現在のバンドル構成に置き換えられます。"
 
+msgid "This repository already has files. Choose another name."
+msgstr "このリポジトリにはすでにファイルがあります。別の名前を選んでください。"
+
 msgid "This repository does not allow merging from here."
 msgstr "このリポジトリはここからのマージを許可していません。"
+
+msgid "This repository is public. Choose another name."
+msgstr "このリポジトリは公開されています。別の名前を選んでください。"
 
 msgid "This run"
 msgstr "この実行"
@@ -25450,6 +25533,9 @@ msgstr "このマシンには大きすぎます"
 
 msgid "Too large to expand"
 msgstr "大きすぎて展開できません"
+
+msgid "Too large to show. Read this file in the folder."
+msgstr "大きすぎて表示できません。フォルダーでこのファイルを読んでください。"
 
 msgid "Too many dictations. Try again later."
 msgstr "音声入力の回数が多すぎます。しばらくしてからもう一度お試しください。"
@@ -26278,11 +26364,23 @@ msgstr "組織のプランをアップグレードし、GitHub を接続して�
 msgid "Upgrade your plan"
 msgstr "プランをアップグレード"
 
+msgid "Upload"
+msgstr "アップロード"
+
 msgid "Upload files"
 msgstr "ファイルをアップロード"
 
 msgid "Upload image…"
 msgstr "画像をアップロード…"
+
+msgid "Upload to Hugging Face"
+msgstr "Hugging Faceにアップロード"
+
+msgid "Uploaded to {repo}"
+msgstr "{repo}にアップロードしました"
+
+msgid "Uploading to {repo}"
+msgstr "{repo}にアップロード中"
 
 msgid "Uploading…"
 msgstr "アップロード中…"
@@ -27396,6 +27494,9 @@ msgstr "ワークスペースのworktreeを利用できません"
 msgid "Workspaces"
 msgstr "ワークスペース"
 
+msgid "Workspaces also use {workspacesSize}, and the saved code of runs {codeSize}. Delete a workspace or a run to free its space."
+msgstr "ワークスペースはさらに {workspacesSize}、実行の保存済みコードは {codeSize} を使用しています。ワークスペースまたは実行を削除すると、その容量が空きます。"
+
 msgid "Workspaces on your devices are deleted a minute after archiving"
 msgstr "お使いのデバイス上のワークスペースはアーカイブから1分後に削除されます"
 
@@ -27631,6 +27732,9 @@ msgstr "あとで設定から変更できます。"
 msgid "You can close this tab."
 msgstr "このタブは閉じてかまいません。"
 
+msgid "You can close this window. The upload stops if you quit Anvil."
+msgstr "このウィンドウは閉じてもかまいません。Anvilを終了するとアップロードは停止します。"
+
 msgid "You can only delete your own messages"
 msgstr "自分のメッセージのみ削除できます"
 
@@ -27839,6 +27943,9 @@ msgstr "あなたの GitHub アカウントは {repo} を読み取れません"
 
 msgid "Your GitHub link comes from the account you signed in with, so it shows as verified and cannot be edited here."
 msgstr "GitHub のリンクはサインインしたアカウントから取得されるため、確認済みと表示され、ここでは編集できません。"
+
+msgid "Your Hugging Face token cannot write. Sign in again with one that can."
+msgstr "Hugging Faceのトークンに書き込み権限がありません。書き込みできるトークンでサインインし直してください。"
 
 msgid "Your last payment failed."
 msgstr "前回の支払いに失敗しました。"

@@ -6,8 +6,11 @@ import { TrainingTemplates } from "../../../components/TrainingTemplates";
 
 export function TrainingEmptyState({
 	onAskAgent,
+	onOpenResult,
 }: {
 	onAskAgent: (prompt?: string) => void;
+	/** Opens a folder that another person exported. */
+	onOpenResult: () => void;
 }) {
 	return (
 		<div className="grid items-start gap-4 @min-[820px]:grid-cols-[minmax(0,1fr)_minmax(18rem,1fr)]">
@@ -29,6 +32,9 @@ export function TrainingEmptyState({
 							<LuPlus aria-hidden />
 							<Trans>New run</Trans>
 						</Link>
+					</Button>
+					<Button size="xs" variant="ghost" onClick={onOpenResult}>
+						<Trans>Open result</Trans>
 					</Button>
 					<Button asChild size="xs" variant="ghost">
 						<Link to="/training/compute">

@@ -185,9 +185,13 @@ msgstr "{0, plural, one {# arquivo alterado} other {# arquivos alterados}}"
 msgid "{0, plural, one {# file in the folder} other {# files in the folder}}"
 msgstr "{0, plural, one {# arquivo na pasta} many {# arquivos na pasta} other {# arquivos na pasta}}"
 
-#. placeholder {0}: result.leftOut.length
+#. placeholder {0}: leftOut.length
 msgid "{0, plural, one {# file stays out} other {# files stay out}}"
 msgstr "{0, plural, one {# arquivo fica de fora} many {# arquivos ficam de fora} other {# arquivos ficam de fora}}"
+
+#. placeholder {0}: files.length
+msgid "{0, plural, one {# file to upload} other {# files to upload}}"
+msgstr "{0, plural, one {# arquivo para enviar} many {# arquivos para enviar} other {# arquivos para enviar}}"
 
 #. placeholder {0}: 4
 msgid "{0, plural, one {# file} other {# files}}"
@@ -246,6 +250,10 @@ msgstr "{0, plural, one {# projeto} other {# projetos}}"
 #. placeholder {0}: stack.layers.length
 msgid "{0, plural, one {# pull request} other {# pull requests}}"
 msgstr "{0, plural, one {# pull request} other {# pull requests}}"
+
+#. placeholder {0}: packages.length
+msgid "{0, plural, one {# Python package is different here} other {# Python packages are different here}}"
+msgstr "{0, plural, one {# pacote Python é diferente aqui} many {# pacotes Python são diferentes aqui} other {# pacotes Python são diferentes aqui}}"
 
 #. placeholder {0}: repositories.length
 #. placeholder {0}: selectedProjects.length
@@ -2598,6 +2606,9 @@ msgstr "Adicionar filtro"
 msgid "Add a lifecycle run script in Project Settings or mark a terminal script as the workspace run."
 msgstr "Adicione um script de execução de ciclo de vida nas Configurações do projeto ou marque um script de terminal como a execução da área de trabalho."
 
+msgid "Add a project first. Anvil uses its data and its Python."
+msgstr "Adicione um projeto primeiro. O Anvil usa os dados e o Python dele."
+
 msgid "Add a project to see GitHub issues."
 msgstr "Adicione um projeto para ver as issues do GitHub."
 
@@ -3499,6 +3510,9 @@ msgstr "O Anvil pode verificar os dados quando o Python tem os pacotes de treina
 msgid "Anvil can install them in its own Python, so yours does not change. They can take 6 GB of disk space."
 msgstr "O Anvil pode instalá-los em um Python próprio, então o seu não muda. Eles podem ocupar 6 GB de espaço em disco."
 
+msgid "Anvil cannot reach Hugging Face."
+msgstr "O Anvil não consegue acessar o Hugging Face."
+
 msgid "Anvil connects with SSH, using your own keys and SSH settings."
 msgstr "O Anvil se conecta por SSH, usando suas próprias chaves e configurações de SSH."
 
@@ -3513,6 +3527,9 @@ msgstr "O Anvil não alcançou esta máquina"
 
 msgid "Anvil could not start"
 msgstr "Não foi possível iniciar o Anvil"
+
+msgid "Anvil does not use these files of the folder: {ignored}"
+msgstr "O Anvil não usa estes arquivos da pasta: {ignored}"
 
 msgid "Anvil forgets {name}. Files on that machine stay there."
 msgstr "O Anvil esquece {name}. Os arquivos nessa máquina permanecem lá."
@@ -5009,6 +5026,9 @@ msgstr "Cancelar execução"
 
 msgid "Cancel the automatic resume"
 msgstr "Cancelar a retomada automática"
+
+msgid "Cancel upload"
+msgstr "Cancelar envio"
 
 msgid "Canceled"
 msgstr "Canceladas"
@@ -11495,6 +11515,9 @@ msgstr "GPUs e preços"
 msgid "GPUs at the last check"
 msgstr "GPUs na última verificação"
 
+msgid "GPUs in the shared run: {gpus}. On this computer: {localGpus}."
+msgstr "GPUs na execução compartilhada: {gpus}. Neste computador: {localGpus}."
+
 msgid "Grant the OS permissions Paradev needs."
 msgstr "Conceda as permissões do sistema de que o Paradev precisa."
 
@@ -11970,6 +11993,9 @@ msgstr "Também adoro poder iniciar um ambiente local com uma árvore de trabalh
 
 msgid "I can be in a café with my coffee while the work keeps moving forward."
 msgstr "Posso estar em uma cafeteria tomando meu café enquanto o trabalho continua avançando."
+
+msgid "I read the command and the code"
+msgstr "Li o comando e o código"
 
 msgid "I start my morning walks with an idea, and end with a pull request."
 msgstr "Começo minhas caminhadas matinais com uma ideia e termino com um pull request."
@@ -15492,6 +15518,9 @@ msgstr "Nenhuma métrica encontrada"
 msgid "No mobile simulator available here. This needs either an EAS simulator on a cloud sandbox or a local iOS/Android toolchain."
 msgstr "Nenhum simulador móvel disponível aqui. É necessário um simulador do EAS em um sandbox na nuvem ou um toolchain local de iOS/Android."
 
+msgid "No model, only the result"
+msgstr "Sem modelo, só o resultado"
+
 msgid "No models on this machine yet."
 msgstr "Nenhum modelo neste computador ainda."
 
@@ -16562,6 +16591,9 @@ msgstr "Abra um pull request que o adicione ao repositório do Paradev. Nós o r
 msgid "Open a pull request to view review status, checks, and comments."
 msgstr "Abra um pull request para ver o status da revisão, as verificações e os comentários."
 
+msgid "Open a result that Anvil exported"
+msgstr "Abrir um resultado exportado pelo Anvil"
+
 msgid "Open actions menu"
 msgstr "Abrir o menu de ações"
 
@@ -16862,6 +16894,9 @@ msgstr "Abrir opções do pull request"
 
 msgid "Open recent"
 msgstr "Abrir recente"
+
+msgid "Open result"
+msgstr "Abrir resultado"
 
 msgid "Open roles"
 msgstr "Vagas abertas"
@@ -18662,6 +18697,9 @@ msgstr "Fazendo push…"
 msgid "Put recurring work on a schedule or an event. Agents run on their own and land in a workspace for you to review."
 msgstr "Coloque o trabalho recorrente em um agendamento ou evento. Os agentes rodam sozinhos e o resultado chega em uma área de trabalho para você revisar."
 
+msgid "Put these files in the project first: {missing}"
+msgstr "Coloque primeiro estes arquivos no projeto: {missing}"
+
 msgctxt "Paradev tool"
 msgid "Put workspace to sleep"
 msgstr "Área de trabalho suspensa"
@@ -19528,6 +19566,9 @@ msgstr "remover o vínculo do PR"
 
 msgid "Remove the unknown setting {names}."
 msgstr "Remova a configuração desconhecida {names}."
+
+msgid "Remove this filter"
+msgstr "Remover este filtro"
 
 msgid "Remove this machine?"
 msgstr "Remover esta máquina?"
@@ -20743,6 +20784,9 @@ msgstr "salvar o agente"
 msgid "save the agent command"
 msgstr "salvar o comando do agente"
 
+msgid "Save this filter"
+msgstr "Salvar este filtro"
+
 msgid "Save to get URL"
 msgstr "Salve para obter a URL"
 
@@ -20771,6 +20815,9 @@ msgstr "{name} salvo, mas não foi possível iniciar o workspace de configuraç�
 msgctxt "Paradev tool"
 msgid "Saved environment"
 msgstr "Ambiente salvo"
+
+msgid "Saved filters"
+msgstr "Filtros salvos"
 
 msgid "Saved from a workspace"
 msgstr "Salvo a partir de uma área de trabalho"
@@ -21711,6 +21758,9 @@ msgstr "Configurar este projeto para o Paradev"
 msgid "Set up training"
 msgstr "Configurar o treinamento"
 
+msgid "Set up training in Compute first. It installs what the upload needs."
+msgstr "Configure primeiro o treinamento em Computação. Isso instala o que o envio precisa."
+
 msgid "Set up with agent"
 msgstr "Preparar com agente"
 
@@ -21853,6 +21903,9 @@ msgstr "Componentes compartilhados do app"
 
 msgid "Shared component library."
 msgstr "Biblioteca de componentes compartilhada."
+
+msgid "Shared result"
+msgstr "Resultado compartilhado"
 
 msgid "Shared settings and simpler membership for teams that work in Paradev together."
 msgstr "Configurações compartilhadas e gestão de membros mais simples para equipes que trabalham juntas no Paradev."
@@ -22151,6 +22204,9 @@ msgstr "Entre novamente para usar o ditado"
 
 msgid "Sign in as Local Admin (dev)"
 msgstr "Entrar como Local Admin (dev)"
+
+msgid "Sign in first: run \"hf auth login\" in a terminal, with a token that can write."
+msgstr "Entre primeiro: execute \"hf auth login\" em um terminal, com um token que possa gravar."
 
 msgid "Sign in once. Paradev keeps the connection."
 msgstr "Entre uma vez. O Paradev mantém a conexão."
@@ -24071,6 +24127,12 @@ msgstr "Não é possível comparar o código"
 msgid "The code changed too much to show here"
 msgstr "O código mudou demais para ser mostrado aqui"
 
+msgid "The command and the code come from another person. They can do everything on this computer that you can do. Read them first."
+msgstr "O comando e o código são de outra pessoa. Eles podem fazer neste computador tudo o que você pode fazer. Leia-os primeiro."
+
+msgid "The command had a key, which Anvil took out. Run it yourself with your own key."
+msgstr "O comando tinha uma chave, que o Anvil removeu. Execute-o por conta própria com a sua chave."
+
 msgid "The commands Paradev runs to set up, run and archive this project's workspaces, from the repository's config.toml."
 msgstr "Os comandos que o Paradev executa para preparar, rodar e arquivar as áreas de trabalho deste projeto, a partir do config.toml do repositório."
 
@@ -24190,6 +24252,9 @@ msgstr "Os primeiros times, pequenos, entregam código majoritariamente feito po
 
 msgid "The folder has no code, because Anvil saved none for this run."
 msgstr "O Anvil não tem código salvo desta execução, então a pasta não o inclui."
+
+msgid "The folder has no code."
+msgstr "A pasta não tem código."
 
 msgid "The folder that holds the marketplace file, if it is not at the root."
 msgstr "A pasta que contém o arquivo de marketplace, se ele não estiver na raiz."
@@ -24439,6 +24504,9 @@ msgstr "O período de recuperação terminou. Escreva para support@paradev.com."
 msgid "The remote branch has diverged. Pull before continuing."
 msgstr "A branch remota divergiu. Faça pull antes de continuar."
 
+msgid "The repository is private. Read the files before you make it public: a model can repeat its training data, and the search for keys can miss one."
+msgstr "O repositório é privado. Leia os arquivos antes de torná-lo público: um modelo pode repetir seus dados de treinamento, e a busca por chaves pode deixar passar alguma."
+
 msgid "The request failed."
 msgstr "A requisição falhou."
 
@@ -24494,6 +24562,9 @@ msgstr "A fábrica de software autônoma"
 
 msgid "The server could not be found"
 msgstr "Não foi possível encontrar o servidor"
+
+msgid "The shared run did not finish normally."
+msgstr "A execução compartilhada não terminou normalmente."
 
 msgid "The sign-in link was incomplete. Please try again."
 msgstr "O link de login estava incompleto. Tente novamente."
@@ -24552,6 +24623,9 @@ msgstr "O turno falhou"
 
 msgid "The update can also:"
 msgstr "A atualização também pode:"
+
+msgid "The upload failed. Try again."
+msgstr "O envio falhou. Tente novamente."
 
 msgid "The user wants the tooltip to show only the shortcut.\n"
 "\n"
@@ -24791,6 +24865,9 @@ msgstr "Esta configuração é inválida: {0}"
 
 msgid "This conversation is too long for the model"
 msgstr "Esta conversa é longa demais para o modelo"
+
+msgid "This data is different from the shared run: {changed}"
+msgstr "Estes dados são diferentes dos da execução compartilhada: {changed}"
 
 msgid "This data is not on Hugging Face, so Anvil cannot show its rows here. Open a run to see the project that has it."
 msgstr "Estes dados não estão no Hugging Face, então o Anvil não pode mostrar as linhas aqui. Abra uma execução para ver o projeto que os contém."
@@ -25065,8 +25142,14 @@ msgstr "Isso remove o worktree do disco e fecha a área de trabalho."
 msgid "This replaces its label, command, arguments, prompt and resume settings, environment variables, and icon with the current bundled configuration."
 msgstr "Isso substitui o rótulo, comando, argumentos, configurações de prompt e retomada, variáveis de ambiente e ícone pela configuração incluída na versão atual."
 
+msgid "This repository already has files. Choose another name."
+msgstr "Este repositório já tem arquivos. Escolha outro nome."
+
 msgid "This repository does not allow merging from here."
 msgstr "Este repositório não permite fazer merge por aqui."
+
+msgid "This repository is public. Choose another name."
+msgstr "Este repositório é público. Escolha outro nome."
 
 msgid "This run"
 msgstr "Esta execução"
@@ -25450,6 +25533,9 @@ msgstr "Grande demais para esta máquina"
 
 msgid "Too large to expand"
 msgstr "Grande demais para expandir"
+
+msgid "Too large to show. Read this file in the folder."
+msgstr "Grande demais para mostrar. Leia este arquivo na pasta."
 
 msgid "Too many dictations. Try again later."
 msgstr "Ditados demais. Tente novamente mais tarde."
@@ -26278,11 +26364,23 @@ msgstr "Faça upgrade da sua organização, conecte o GitHub e escolha Nuvem na 
 msgid "Upgrade your plan"
 msgstr "Faça upgrade do seu plano"
 
+msgid "Upload"
+msgstr "Enviar"
+
 msgid "Upload files"
 msgstr "Enviar arquivos"
 
 msgid "Upload image…"
 msgstr "Enviar imagem…"
+
+msgid "Upload to Hugging Face"
+msgstr "Enviar para o Hugging Face"
+
+msgid "Uploaded to {repo}"
+msgstr "Enviado para {repo}"
+
+msgid "Uploading to {repo}"
+msgstr "Enviando para {repo}"
 
 msgid "Uploading…"
 msgstr "Enviando…"
@@ -27396,6 +27494,9 @@ msgstr "A worktree da área de trabalho não está disponível"
 msgid "Workspaces"
 msgstr "Áreas de trabalho"
 
+msgid "Workspaces also use {workspacesSize}, and the saved code of runs {codeSize}. Delete a workspace or a run to free its space."
+msgstr "As áreas de trabalho também usam {workspacesSize}, e o código salvo das execuções, {codeSize}. Exclua uma área de trabalho ou uma execução para liberar o espaço."
+
 msgid "Workspaces on your devices are deleted a minute after archiving"
 msgstr "Áreas de trabalho nos seus dispositivos são excluídas um minuto após o arquivamento"
 
@@ -27631,6 +27732,9 @@ msgstr "Você pode mudar isso depois em Configurações."
 msgid "You can close this tab."
 msgstr "Você pode fechar esta aba."
 
+msgid "You can close this window. The upload stops if you quit Anvil."
+msgstr "Você pode fechar esta janela. O envio para se você encerrar o Anvil."
+
 msgid "You can only delete your own messages"
 msgstr "Você só pode excluir suas próprias mensagens"
 
@@ -27839,6 +27943,9 @@ msgstr "Sua conta do GitHub não consegue ler {repo}"
 
 msgid "Your GitHub link comes from the account you signed in with, so it shows as verified and cannot be edited here."
 msgstr "Seu link do GitHub vem da conta com que você entrou, por isso aparece como verificado e não pode ser editado aqui."
+
+msgid "Your Hugging Face token cannot write. Sign in again with one that can."
+msgstr "Seu token do Hugging Face não pode gravar. Entre novamente com um que possa."
 
 msgid "Your last payment failed."
 msgstr "Seu último pagamento falhou."

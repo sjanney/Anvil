@@ -11,6 +11,9 @@ import { StorageView } from "./components/StorageView";
 import { useDeleteItems } from "./hooks/useDeleteItems";
 import { useOldCheckpoints } from "./hooks/useOldCheckpoints";
 
+/** Counting reads every file of every workspace. */
+const CODE_SPACE_STALE_MS = 5 * 60_000;
+
 export function StoragePane({
 	activeRunIds,
 	back,
@@ -29,6 +32,13 @@ export function StoragePane({
 		queryFn: () => client?.anvilRuns.storage.query() ?? Promise.resolve(null),
 		enabled: !!client,
 		retry: false,
+	});
+	const code = useQuery({
+		queryKey: ["anvil-training", activeHostUrl, "code-space"],
+		queryFn: () => client?.anvilRuns.codeSpace.query() ?? Promise.resolve(null),
+		enabled: !!client,
+		retry: false,
+		staleTime: CODE_SPACE_STALE_MS,
 	});
 	const confirmDeleteRun = (id: string, name: string) =>
 		alert({
@@ -70,6 +80,7 @@ export function StoragePane({
 			onDeleteItems={removeItems.confirm}
 			oldCheckpointBytes={oldCheckpoints.bytes}
 			onRemoveOldCheckpoints={oldCheckpoints.confirmRemove}
+			code={code.data}
 		/>
 	);
 }

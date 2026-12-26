@@ -149,6 +149,16 @@ export const Storage: Story = {
 	},
 };
 
+export const StorageOfCode: Story = {
+	args: { path: "/training/compute?view=storage" },
+	play: async ({ canvas }) => {
+		await expect(
+			await canvas.findByRole("link", { name: "lora-rank-sweep" }),
+		).toHaveAttribute("href", expect.stringContaining("/workspace/demo-rank"));
+		await expect(canvas.getByText(/saved code of runs/)).toBeVisible();
+	},
+};
+
 export const StorageOldCheckpoints: Story = {
 	args: { path: "/training/compute?view=storage" },
 	play: async ({ canvas }) => {

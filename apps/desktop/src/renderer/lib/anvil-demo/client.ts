@@ -323,6 +323,20 @@ function respond(path: string, input: Record<string, unknown>) {
 			update((state) => ({ ...state, limits }));
 			return limits;
 		}
+		case "anvilRuns.codeSpace":
+			return {
+				workspacesBytes: 3_140_000_000,
+				workspaces: [
+					{ id: "demo-rank", name: "lora-rank-sweep", bytes: 2_210_000_000 },
+					{ id: "demo-eval", name: "eval-harness", bytes: 930_000_000 },
+				],
+				savedCodeBytes: 4_300_000,
+			};
+		case "anvilRuns.runSizes":
+			return demo.runs.map(({ id, artifacts }) => ({
+				id,
+				bytes: artifacts.checkpoints.length * 132_000_000,
+			}));
 		case "anvilRuns.storage": {
 			const runs = demo.runs
 				.filter(({ artifacts }) => artifacts.checkpoints.length > 0)
@@ -375,6 +389,18 @@ function respond(path: string, input: Record<string, unknown>) {
 				leftOut: [],
 				hasCode: false,
 			};
+		case "anvilRuns.uploadState":
+			return null;
+		case "anvilRuns.uploadPlan":
+			return {
+				account: { problem: "signed-out" },
+				files: [],
+				leftOut: [],
+				checkpoints: [],
+			};
+		case "anvilRuns.openResult":
+		case "anvilRuns.rerunResult":
+			throw new Error("The demo cannot open a folder.");
 		case "anvilRuns.experiments.report":
 		case "anvilRuns.experiments.saveReport":
 			return { markdown: "", path: null };

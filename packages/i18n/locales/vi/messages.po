@@ -185,9 +185,13 @@ msgstr "{0, plural, one {# tệp thay đổi} other {# tệp thay đổi}}"
 msgid "{0, plural, one {# file in the folder} other {# files in the folder}}"
 msgstr "{0, plural, other {# tệp trong thư mục}}"
 
-#. placeholder {0}: result.leftOut.length
+#. placeholder {0}: leftOut.length
 msgid "{0, plural, one {# file stays out} other {# files stay out}}"
 msgstr "{0, plural, other {# tệp không được đưa vào}}"
+
+#. placeholder {0}: files.length
+msgid "{0, plural, one {# file to upload} other {# files to upload}}"
+msgstr "{0, plural, other {# tệp để tải lên}}"
 
 #. placeholder {0}: 4
 msgid "{0, plural, one {# file} other {# files}}"
@@ -246,6 +250,10 @@ msgstr "{0, plural, one {# dự án} other {# dự án}}"
 #. placeholder {0}: stack.layers.length
 msgid "{0, plural, one {# pull request} other {# pull requests}}"
 msgstr "{0, plural, other {# pull request}}"
+
+#. placeholder {0}: packages.length
+msgid "{0, plural, one {# Python package is different here} other {# Python packages are different here}}"
+msgstr "{0, plural, other {# gói Python khác ở đây}}"
 
 #. placeholder {0}: repositories.length
 #. placeholder {0}: selectedProjects.length
@@ -2598,6 +2606,9 @@ msgstr "Thêm bộ lọc"
 msgid "Add a lifecycle run script in Project Settings or mark a terminal script as the workspace run."
 msgstr "Hãy thêm một script chạy vòng đời trong Cài đặt dự án hoặc đánh dấu một script terminal làm lệnh chạy của workspace."
 
+msgid "Add a project first. Anvil uses its data and its Python."
+msgstr "Hãy thêm một dự án trước. Anvil dùng dữ liệu và Python của dự án đó."
+
 msgid "Add a project to see GitHub issues."
 msgstr "Thêm một dự án để xem issue GitHub."
 
@@ -3499,6 +3510,9 @@ msgstr "Anvil có thể kiểm tra dữ liệu khi Python có các gói huấn l
 msgid "Anvil can install them in its own Python, so yours does not change. They can take 6 GB of disk space."
 msgstr "Anvil có thể cài chúng vào Python riêng, nên Python của bạn không thay đổi. Chúng có thể chiếm 6 GB dung lượng đĩa."
 
+msgid "Anvil cannot reach Hugging Face."
+msgstr "Anvil không thể kết nối với Hugging Face."
+
 msgid "Anvil connects with SSH, using your own keys and SSH settings."
 msgstr "Anvil kết nối bằng SSH, dùng khóa và cài đặt SSH của bạn."
 
@@ -3513,6 +3527,9 @@ msgstr "Anvil không kết nối được tới máy này"
 
 msgid "Anvil could not start"
 msgstr "Không thể khởi động Anvil"
+
+msgid "Anvil does not use these files of the folder: {ignored}"
+msgstr "Anvil không dùng các tệp này trong thư mục: {ignored}"
 
 msgid "Anvil forgets {name}. Files on that machine stay there."
 msgstr "Anvil sẽ quên {name}. Tệp trên máy đó vẫn ở đó."
@@ -5009,6 +5026,9 @@ msgstr "Hủy lượt chạy"
 
 msgid "Cancel the automatic resume"
 msgstr "Hủy tự động tiếp tục"
+
+msgid "Cancel upload"
+msgstr "Hủy tải lên"
 
 msgid "Canceled"
 msgstr "Đã hủy"
@@ -11495,6 +11515,9 @@ msgstr "GPU và giá"
 msgid "GPUs at the last check"
 msgstr "GPU ở lần kiểm tra cuối"
 
+msgid "GPUs in the shared run: {gpus}. On this computer: {localGpus}."
+msgstr "GPU trong lượt chạy được chia sẻ: {gpus}. Trên máy tính này: {localGpus}."
+
 msgid "Grant the OS permissions Paradev needs."
 msgstr "Cấp các quyền hệ điều hành mà Paradev cần."
 
@@ -11970,6 +11993,9 @@ msgstr "Tôi cũng rất thích việc có thể khởi tạo môi trường câ
 
 msgid "I can be in a café with my coffee while the work keeps moving forward."
 msgstr "Tôi có thể ngồi trong quán cà phê thưởng thức cà phê trong khi công việc vẫn tiếp tục tiến triển."
+
+msgid "I read the command and the code"
+msgstr "Tôi đã đọc lệnh và mã"
 
 msgid "I start my morning walks with an idea, and end with a pull request."
 msgstr "Tôi bắt đầu buổi đi bộ sáng với một ý tưởng và kết thúc với một pull request."
@@ -15492,6 +15518,9 @@ msgstr "Không tìm thấy chỉ số nào"
 msgid "No mobile simulator available here. This needs either an EAS simulator on a cloud sandbox or a local iOS/Android toolchain."
 msgstr "Không có trình giả lập di động nào khả dụng ở đây. Cần có trình mô phỏng EAS trên hộp cát đám mây hoặc bộ công cụ iOS/Android cục bộ."
 
+msgid "No model, only the result"
+msgstr "Không có mô hình, chỉ kết quả"
+
 msgid "No models on this machine yet."
 msgstr "Chưa có mô hình nào trên máy này."
 
@@ -16562,6 +16591,9 @@ msgstr "Mở một pull request thêm plugin vào repository của Paradev. Chú
 msgid "Open a pull request to view review status, checks, and comments."
 msgstr "Hãy mở một pull request để xem trạng thái review, check và bình luận."
 
+msgid "Open a result that Anvil exported"
+msgstr "Mở kết quả do Anvil xuất"
+
 msgid "Open actions menu"
 msgstr "Mở menu hành động"
 
@@ -16862,6 +16894,9 @@ msgstr "Mở tùy chọn pull request"
 
 msgid "Open recent"
 msgstr "Mở gần đây"
+
+msgid "Open result"
+msgstr "Mở kết quả"
 
 msgid "Open roles"
 msgstr "Vị trí đang tuyển"
@@ -18662,6 +18697,9 @@ msgstr "Đang push…"
 msgid "Put recurring work on a schedule or an event. Agents run on their own and land in a workspace for you to review."
 msgstr "Đặt công việc lặp lại theo lịch hoặc sự kiện. Agent tự chạy và kết quả nằm trong một workspace để bạn xem lại."
 
+msgid "Put these files in the project first: {missing}"
+msgstr "Trước tiên hãy đặt các tệp này vào dự án: {missing}"
+
 msgctxt "Paradev tool"
 msgid "Put workspace to sleep"
 msgstr "Đã cho workspace ngủ"
@@ -19528,6 +19566,9 @@ msgstr "gỡ liên kết PR"
 
 msgid "Remove the unknown setting {names}."
 msgstr "Xóa cài đặt không xác định {names}."
+
+msgid "Remove this filter"
+msgstr "Xóa bộ lọc này"
 
 msgid "Remove this machine?"
 msgstr "Gỡ máy này?"
@@ -20743,6 +20784,9 @@ msgstr "lưu agent"
 msgid "save the agent command"
 msgstr "lưu lệnh của agent"
 
+msgid "Save this filter"
+msgstr "Lưu bộ lọc này"
+
 msgid "Save to get URL"
 msgstr "Lưu để lấy URL"
 
@@ -20771,6 +20815,9 @@ msgstr "Đã lưu {name}, nhưng không thể khởi động workspace thiết l
 msgctxt "Paradev tool"
 msgid "Saved environment"
 msgstr "Đã lưu môi trường"
+
+msgid "Saved filters"
+msgstr "Bộ lọc đã lưu"
 
 msgid "Saved from a workspace"
 msgstr "Được lưu từ một workspace"
@@ -21711,6 +21758,9 @@ msgstr "Thiết lập dự án này cho Paradev"
 msgid "Set up training"
 msgstr "Thiết lập huấn luyện"
 
+msgid "Set up training in Compute first. It installs what the upload needs."
+msgstr "Trước tiên hãy thiết lập huấn luyện trong phần Tài nguyên tính toán. Việc đó cài đặt những gì cần cho việc tải lên."
+
 msgid "Set up with agent"
 msgstr "Thiết lập bằng agent"
 
@@ -21853,6 +21903,9 @@ msgstr "Component dùng chung của ứng dụng"
 
 msgid "Shared component library."
 msgstr "Thư viện component dùng chung."
+
+msgid "Shared result"
+msgstr "Kết quả được chia sẻ"
 
 msgid "Shared settings and simpler membership for teams that work in Paradev together."
 msgstr "Cài đặt dùng chung và quản lý thành viên đơn giản hơn cho các nhóm cùng làm việc trong Paradev."
@@ -22151,6 +22204,9 @@ msgstr "Đăng nhập lại để dùng đọc chính tả"
 
 msgid "Sign in as Local Admin (dev)"
 msgstr "Đăng nhập với quyền Local Admin (dev)"
+
+msgid "Sign in first: run \"hf auth login\" in a terminal, with a token that can write."
+msgstr "Trước tiên hãy đăng nhập: chạy \"hf auth login\" trong terminal, với token có quyền ghi."
 
 msgid "Sign in once. Paradev keeps the connection."
 msgstr "Đăng nhập một lần. Paradev giữ kết nối."
@@ -24071,6 +24127,12 @@ msgstr "Không thể so sánh mã"
 msgid "The code changed too much to show here"
 msgstr "Mã thay đổi quá nhiều nên không thể hiển thị ở đây"
 
+msgid "The command and the code come from another person. They can do everything on this computer that you can do. Read them first."
+msgstr "Lệnh và mã này đến từ người khác. Chúng có thể làm mọi việc bạn có thể làm trên máy tính này. Hãy đọc trước."
+
+msgid "The command had a key, which Anvil took out. Run it yourself with your own key."
+msgstr "Lệnh có một khóa mà Anvil đã xóa. Hãy tự chạy lệnh bằng khóa của bạn."
+
 msgid "The commands Paradev runs to set up, run and archive this project's workspaces, from the repository's config.toml."
 msgstr "Các lệnh Paradev chạy để thiết lập, chạy và lưu trữ các workspace của dự án này, từ config.toml của repository."
 
@@ -24190,6 +24252,9 @@ msgstr "Những đội đầu tiên, quy mô nhỏ, ship code phần lớn do ag
 
 msgid "The folder has no code, because Anvil saved none for this run."
 msgstr "Anvil không có mã đã lưu cho lượt chạy này, nên thư mục không có mã."
+
+msgid "The folder has no code."
+msgstr "Thư mục không có mã."
 
 msgid "The folder that holds the marketplace file, if it is not at the root."
 msgstr "Thư mục chứa tệp marketplace, nếu tệp không nằm ở thư mục gốc."
@@ -24439,6 +24504,9 @@ msgstr "Thời hạn khôi phục đã kết thúc. Hãy liên hệ support@para
 msgid "The remote branch has diverged. Pull before continuing."
 msgstr "Nhánh remote đã rẽ nhánh khác. Hãy pull trước khi tiếp tục."
 
+msgid "The repository is private. Read the files before you make it public: a model can repeat its training data, and the search for keys can miss one."
+msgstr "Kho lưu trữ này là riêng tư. Hãy đọc các tệp trước khi công khai: mô hình có thể lặp lại dữ liệu huấn luyện, và việc tìm khóa có thể bỏ sót."
+
 msgid "The request failed."
 msgstr "Yêu cầu thất bại."
 
@@ -24494,6 +24562,9 @@ msgstr "Nhà máy phần mềm tự vận hành"
 
 msgid "The server could not be found"
 msgstr "Không tìm thấy server"
+
+msgid "The shared run did not finish normally."
+msgstr "Lượt chạy được chia sẻ không kết thúc bình thường."
 
 msgid "The sign-in link was incomplete. Please try again."
 msgstr "Liên kết đăng nhập không đầy đủ. Vui lòng thử lại."
@@ -24552,6 +24623,9 @@ msgstr "Lượt thất bại"
 
 msgid "The update can also:"
 msgstr "Bản cập nhật cũng có thể:"
+
+msgid "The upload failed. Try again."
+msgstr "Tải lên không thành công. Hãy thử lại."
 
 msgid "The user wants the tooltip to show only the shortcut.\n"
 "\n"
@@ -24791,6 +24865,9 @@ msgstr "Cấu hình này không hợp lệ: {0}"
 
 msgid "This conversation is too long for the model"
 msgstr "Cuộc trò chuyện này quá dài đối với mô hình"
+
+msgid "This data is different from the shared run: {changed}"
+msgstr "Dữ liệu này khác với lượt chạy được chia sẻ: {changed}"
 
 msgid "This data is not on Hugging Face, so Anvil cannot show its rows here. Open a run to see the project that has it."
 msgstr "Dữ liệu này không có trên Hugging Face, nên Anvil không thể hiển thị các hàng ở đây. Hãy mở một lần chạy để xem dự án chứa dữ liệu."
@@ -25065,8 +25142,14 @@ msgstr "Thao tác này xóa worktree khỏi ổ đĩa và đóng workspace."
 msgid "This replaces its label, command, arguments, prompt and resume settings, environment variables, and icon with the current bundled configuration."
 msgstr "Thao tác này thay nhãn, lệnh, tham số, cài đặt prompt và resume, biến môi trường cùng biểu tượng bằng cấu hình đi kèm hiện tại."
 
+msgid "This repository already has files. Choose another name."
+msgstr "Kho lưu trữ này đã có tệp. Hãy chọn tên khác."
+
 msgid "This repository does not allow merging from here."
 msgstr "Repository này không cho phép merge từ đây."
+
+msgid "This repository is public. Choose another name."
+msgstr "Kho lưu trữ này là công khai. Hãy chọn tên khác."
 
 msgid "This run"
 msgstr "Lượt chạy này"
@@ -25450,6 +25533,9 @@ msgstr "Quá lớn với máy này"
 
 msgid "Too large to expand"
 msgstr "Quá lớn để mở rộng"
+
+msgid "Too large to show. Read this file in the folder."
+msgstr "Quá lớn để hiển thị. Hãy đọc tệp này trong thư mục."
 
 msgid "Too many dictations. Try again later."
 msgstr "Quá nhiều lượt đọc chính tả. Hãy thử lại sau."
@@ -26278,11 +26364,23 @@ msgstr "Nâng cấp tổ chức của bạn, kết nối GitHub và chọn Cloud
 msgid "Upgrade your plan"
 msgstr "Nâng cấp gói của bạn"
 
+msgid "Upload"
+msgstr "Tải lên"
+
 msgid "Upload files"
 msgstr "Tải tệp lên"
 
 msgid "Upload image…"
 msgstr "Tải ảnh lên…"
+
+msgid "Upload to Hugging Face"
+msgstr "Tải lên Hugging Face"
+
+msgid "Uploaded to {repo}"
+msgstr "Đã tải lên {repo}"
+
+msgid "Uploading to {repo}"
+msgstr "Đang tải lên {repo}"
 
 msgid "Uploading…"
 msgstr "Đang tải lên…"
@@ -27396,6 +27494,9 @@ msgstr "Worktree của workspace không khả dụng"
 msgid "Workspaces"
 msgstr "Workspace"
 
+msgid "Workspaces also use {workspacesSize}, and the saved code of runs {codeSize}. Delete a workspace or a run to free its space."
+msgstr "Workspace cũng dùng {workspacesSize}, và mã đã lưu của các lượt chạy dùng {codeSize}. Xóa một workspace hoặc lượt chạy để giải phóng dung lượng."
+
 msgid "Workspaces on your devices are deleted a minute after archiving"
 msgstr "Không gian làm việc trên thiết bị của bạn bị xóa sau một phút kể từ khi lưu trữ"
 
@@ -27631,6 +27732,9 @@ msgstr "Bạn có thể đổi lại sau trong Cài đặt."
 msgid "You can close this tab."
 msgstr "Bạn có thể đóng tab này."
 
+msgid "You can close this window. The upload stops if you quit Anvil."
+msgstr "Bạn có thể đóng cửa sổ này. Việc tải lên sẽ dừng nếu bạn thoát Anvil."
+
 msgid "You can only delete your own messages"
 msgstr "Bạn chỉ có thể xóa tin nhắn của chính mình"
 
@@ -27839,6 +27943,9 @@ msgstr "Tài khoản GitHub của bạn không thể đọc {repo}"
 
 msgid "Your GitHub link comes from the account you signed in with, so it shows as verified and cannot be edited here."
 msgstr "Liên kết GitHub của bạn lấy từ tài khoản bạn đã đăng nhập, nên nó hiển thị là đã xác minh và không sửa được ở đây."
+
+msgid "Your Hugging Face token cannot write. Sign in again with one that can."
+msgstr "Token Hugging Face của bạn không có quyền ghi. Hãy đăng nhập lại bằng token có quyền ghi."
 
 msgid "Your last payment failed."
 msgstr "Lần thanh toán gần nhất không thành công."
