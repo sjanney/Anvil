@@ -48,3 +48,82 @@ const menu = document.querySelector(".site-menu");
 menu?.addEventListener("click", (event) => {
 	if (event.target.closest("a")) menu.open = false;
 });
+
+const MOVING = [
+	".agent-list li",
+	".feature-copy",
+	".stage .window",
+	".example > *",
+	".section h2",
+	".card",
+	".platform-tile",
+	".closing h2",
+	".post-section > *",
+	".post-part",
+	".made-shot",
+	".post-card",
+].join(",");
+const DRAWN = ".chart, .report";
+const DRAWN_MARKS = ".plot i:not(.rule), .bar, .report li";
+const STEP_MS = 70;
+
+/** Hides what is below the window, then shows each part as it scrolls in. */
+function setUpReveal() {
+	const observer = new IntersectionObserver(
+		(entries) => {
+			let step = 0;
+			for (const { isIntersecting, target } of entries) {
+				if (!isIntersecting) continue;
+				target.style.setProperty("--delay", `${step * STEP_MS}ms`);
+				target.classList.replace("will-show", "is-shown");
+				observer.unobserve(target);
+				step += 1;
+			}
+		},
+		// Parts above the window count as seen, for a link into the page.
+		{ rootMargin: "100000px 0px -12% 0px" },
+	);
+	for (const item of document.querySelectorAll(`${MOVING}, ${DRAWN}`)) {
+		if (item.getBoundingClientRect().top < innerHeight) continue;
+		if (item.matches(DRAWN)) {
+			const marks = item.querySelectorAll(DRAWN_MARKS);
+			const gap = Math.min(STEP_MS, 900 / marks.length);
+			for (const [index, mark] of marks.entries()) {
+				mark.style.setProperty("--delay", `${Math.round(index * gap)}ms`);
+			}
+		}
+		item.classList.add("will-show");
+		observer.observe(item);
+	}
+}
+
+/** Sparks from the furnace in the painting. CSS moves them while the clip plays. */
+function addSparks(workbench) {
+	const sparks = document.createElement("div");
+	sparks.className = "sparks";
+	sparks.setAttribute("aria-hidden", "true");
+	for (let index = 0; index < 22; index += 1) {
+		const spark = document.createElement("i");
+		const between = (from, to) => from + Math.random() * (to - from);
+		const values = {
+			"--x": `${between(2, 15)}%`,
+			"--y": `${between(48, 70)}%`,
+			"--size": `${between(2, 4.5)}px`,
+			"--drift": `${between(-50, 90)}px`,
+			"--rise": `${between(-420, -180)}px`,
+			"--time": `${between(3, 7)}s`,
+			"--start": `${between(-7, 0)}s`,
+		};
+		for (const [name, value] of Object.entries(values)) {
+			spark.style.setProperty(name, value);
+		}
+		sparks.append(spark);
+	}
+	workbench.prepend(sparks);
+}
+
+if (!matchMedia("(prefers-reduced-motion: reduce)").matches) {
+	setUpReveal();
+	const workbench = document.querySelector(".workbench");
+	if (workbench) addSparks(workbench);
+}

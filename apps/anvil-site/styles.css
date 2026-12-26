@@ -28,6 +28,7 @@
 		0 28px 70px rgba(0, 0, 0, 0.14), 0 14px 32px rgba(0, 0, 0, 0.1),
 		0 0 0 1px rgba(31, 27, 22, 0.1);
 	--ease: 0.15s cubic-bezier(0.4, 0, 0.2, 1);
+	--ease-out: cubic-bezier(0.2, 0.7, 0.2, 1);
 }
 
 * {
@@ -1824,6 +1825,163 @@ video {
 	.events,
 	.goals {
 		grid-area: 1 / 1;
+	}
+}
+
+/* Motion. Only transform and opacity move, so scrolling stays smooth. */
+
+@keyframes rise {
+	from {
+		opacity: 0;
+		transform: translateY(24px);
+	}
+}
+
+@keyframes rise-window {
+	from {
+		opacity: 0;
+		transform: translateY(64px) scale(0.95);
+	}
+}
+
+@keyframes appear {
+	from {
+		opacity: 0;
+	}
+}
+
+@keyframes spark {
+	0% {
+		opacity: 0;
+		transform: none;
+	}
+	12% {
+		opacity: 1;
+	}
+	70% {
+		opacity: 0.8;
+	}
+	100% {
+		opacity: 0;
+		transform: translate(var(--drift), var(--rise)) scale(0.3);
+	}
+}
+
+@keyframes drift {
+	from {
+		transform: translateY(-7%);
+	}
+	to {
+		transform: translateY(7%);
+	}
+}
+
+.sparks i {
+	position: absolute;
+	top: var(--y);
+	left: var(--x);
+	width: var(--size);
+	height: var(--size);
+	border-radius: 50%;
+	background: #ffc46b;
+	opacity: 0;
+	animation: spark var(--time) var(--start) ease-out infinite paused;
+}
+
+.workbench:has(.is-playing) .sparks i {
+	animation-play-state: running;
+}
+
+.card-media .window,
+.card-link img,
+.post-card img,
+.button .icon {
+	transition: transform 0.35s var(--ease-out);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+	.opening-copy > * {
+		animation: rise 700ms var(--ease-out) backwards;
+	}
+
+	.opening-copy > :nth-child(2) {
+		animation-delay: 100ms;
+	}
+
+	.workbench {
+		animation: appear 900ms 150ms ease-out backwards;
+	}
+
+	.workbench-window {
+		animation: rise-window 1000ms 250ms var(--ease-out) backwards;
+	}
+
+	.will-show:not(.chart, .report),
+	.will-show :is(.plot i:not(.rule), .bar, li) {
+		opacity: 0;
+	}
+
+	.is-shown:not(.chart, .report) {
+		animation: rise 700ms var(--delay, 0ms) var(--ease-out) backwards;
+	}
+
+	.stage .window.is-shown {
+		animation-name: rise-window;
+		animation-duration: 900ms;
+	}
+
+	.is-shown :is(.dot, .fresh, .logged) {
+		animation: pop 450ms var(--delay, 0ms) var(--ease-out) backwards;
+	}
+
+	.is-shown .reach {
+		animation: draw-across 700ms var(--delay, 0ms) var(--ease-out) backwards;
+	}
+
+	.is-shown .bar {
+		transform-origin: left;
+		animation: draw-across 900ms var(--delay, 0ms) var(--ease-out) backwards;
+	}
+
+	.is-shown .middle {
+		animation: draw-down 450ms var(--delay, 0ms) var(--ease-out) backwards;
+	}
+
+	.report.is-shown li {
+		animation: rise 500ms var(--delay, 0ms) var(--ease-out) backwards;
+	}
+
+	.card:hover .card-media .window {
+		transform: translateY(-6px);
+	}
+
+	:is(.card-link, .post-card):hover img {
+		transform: scale(1.015);
+	}
+
+	.button-primary:hover .icon {
+		transform: translateY(2px);
+	}
+
+	/* The engraving behind a window moves slower than the page. */
+	@supports (animation-timeline: view()) {
+		.stage {
+			background: var(--color-warm-stage);
+			view-timeline: --stage;
+		}
+
+		.stage::before {
+			content: "";
+			position: absolute;
+			inset: -9% 0;
+			background: var(--backdrop, none) center / cover;
+			animation: drift linear both;
+			animation-timeline: --stage;
+		}
+
+		.stage > * {
+			z-index: 1;
+		}
 	}
 }
 
