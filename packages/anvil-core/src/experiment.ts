@@ -191,7 +191,13 @@ function otherMetrics(runs: readonly ExperimentRun[], metric: string) {
 	return [...new Set(written)].sort();
 }
 
-function setupKey({ id, spec, code, data }: ExperimentRun) {
+type Setup = Pick<ExperimentRun, "id" | "spec" | "code" | "data">;
+
+/** True if both runs do the same work: the same setup, code, data and seed. */
+export const isSameWork = (a: Setup, b: Setup) =>
+	a.spec.seed === b.spec.seed && setupKey(a) === setupKey(b);
+
+function setupKey({ id, spec, code, data }: Setup) {
 	const { name: _, seed: __, limits: ___, ...setup } = spec;
 	const paths = spec.data ?? [];
 	const hashes = paths.map(

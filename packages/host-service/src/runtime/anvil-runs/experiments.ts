@@ -1,8 +1,10 @@
 import { randomUUID } from "node:crypto";
 import { join } from "node:path";
+import { isDeepStrictEqual } from "node:util";
 import {
 	type ExperimentStart,
 	experimentResults,
+	isSameWork,
 	RUN_SECONDS,
 	type RunConfiguration,
 } from "@anvil/core";
@@ -131,6 +133,47 @@ export function assertExperimentAccepts(
 		throw new TrainingError(
 			"TOO_MANY_REQUESTS",
 			`The experiment has used all of its ${msLeft > 0 ? "runs" : "time"}. Finish it with a conclusion.`,
+		);
+}
+
+/**
+ * After a restart, an agent can forget that it started a run and start it again.
+ * Both would give the same number, and the second one uses the budget.
+ */
+export function assertNoTwin(
+	db: HostDb,
+	experimentId: string,
+	run: Pick<
+		typeof anvilTrainingRuns.$inferSelect,
+		"id" | "spec" | "provenance" | "place"
+	>,
+) {
+	const setup = ({ id, spec, provenance }: typeof run) => ({
+		id,
+		spec,
+		code: provenance?.code ?? provenance?.tree ?? null,
+		// A run that waits, or that just began, reads the same files as this one.
+		data: provenance?.data ?? run.provenance?.data ?? null,
+	});
+	const twin = db
+		.select()
+		.from(anvilTrainingRuns)
+		.where(
+			and(
+				eq(anvilTrainingRuns.experimentId, experimentId),
+				inArray(anvilTrainingRuns.status, ["queued", "running"]),
+			),
+		)
+		.all()
+		.find(
+			(other) =>
+				isSameWork(setup(other), setup(run)) &&
+				isDeepStrictEqual(other.place ?? null, run.place ?? null),
+		);
+	if (twin)
+		throw new TrainingError(
+			"CONFLICT",
+			`The run ${JSON.stringify(twin.spec.name)} (${twin.id}) of this experiment is ${twin.status} with the same setup, code, data and seed. Wait for it. To measure the noise, start one with another seed.`,
 		);
 }
 

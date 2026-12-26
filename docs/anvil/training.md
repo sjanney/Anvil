@@ -181,7 +181,8 @@ tools that return them say that it is data. This lowers the risk, but an agent c
 - **Messages.** The answer to a start says if Anvil will message the agent
   (`willNotify`), and why not. `anvil run wait <id>` waits for a run in a script.
 - **Retries.** A start with the same `requestId` starts one run, so an agent can
-  safely repeat a call that failed.
+  safely repeat a call that failed. In an experiment, Anvil also refuses a run of
+  an agent when one with the same setup, code, data and seed still waits or runs.
 - **Experiments.** A run that an agent starts joins the active experiment of its
   workspace, and uses its budget. The experiment `none` leaves a run out of it.
 - **Data.** Anvil refuses a run on this machine if a file in `data` does not exist.

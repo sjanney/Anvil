@@ -685,6 +685,55 @@ test("the branch of a run says what the run showed, and is made once", async () 
 	}
 });
 
+test("an agent cannot start the same trial a second time while the first one is open", async () => {
+	const repo = mkdtempSync(join(tmpdir(), "anvil-repo-"));
+	try {
+		using host = setup(repo);
+		await Bun.$`git init -q && echo code > train.py && echo rows > a.csv`
+			.cwd(repo)
+			.quiet();
+		const runs = host.open();
+		const { id: experimentId } = runs.experiments.start("project", undefined, {
+			goal: "Lower the loss",
+			metric: "loss",
+			direction: "min",
+			maxRuns: 10,
+			maxMinutes: 60,
+		});
+		const trial = (name: string, change: object = {}, notify = true) =>
+			runs.launch(
+				"project",
+				undefined,
+				{ ...spec(name), args: ["train.py"], data: ["a.csv"], ...change },
+				{ experimentId, ...(notify && { notify: agent }) },
+			);
+		const first = await trial("first", { seed: 1 });
+		await expect(trial("again", { seed: 1 })).rejects.toThrow(first?.id);
+		// Two calls at one time.
+		const both = await Promise.allSettled([
+			trial("b", { seed: 2 }),
+			trial("c", { seed: 2 }),
+		]);
+		expect(both.map(({ status }) => status).sort()).toEqual([
+			"fulfilled",
+			"rejected",
+		]);
+		await trial("other setup", { seed: 1, args: ["train.py", "--lr=1"] });
+		// A person can do it on purpose.
+		await trial("by hand", { seed: 1 }, false);
+
+		await until(() => !!runs.find(first?.id ?? "")?.provenance?.data);
+		writeFileSync(join(repo, "a.csv"), "more rows\n");
+		// Seed 2 still waits, so it will read the new rows too.
+		await expect(trial("waits", { seed: 2 })).rejects.toThrow("queued");
+		writeFileSync(join(repo, "train.py"), "new code\n");
+		await trial("new code", { seed: 2 });
+		await runs.stop();
+	} finally {
+		rmSync(repo, { recursive: true, force: true });
+	}
+});
+
 test("an exported result holds the code and the scores, and no data", async () => {
 	const repo = mkdtempSync(join(tmpdir(), "anvil-repo-"));
 	try {
