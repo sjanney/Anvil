@@ -35,6 +35,15 @@ export default command({
 			.desc("Most examples to read (default 1000)"),
 		rank: number().int().min(1).desc("LoRA rank (default 16)"),
 		learningRate: number().desc("Learning rate (default 0.0002)"),
+		batchSize: number().int().min(1).desc("Rows in one batch (default 4)"),
+		accumulate: number()
+			.int()
+			.min(1)
+			.desc("Batches in each step, for a larger batch in the same memory"),
+		maxLength: number()
+			.int()
+			.min(16)
+			.desc("Tokens at which a row is cut (default 512)"),
 		seed: number().int().min(0).desc("Random seed (default 0)"),
 		maxMinutes: number().int().min(1).desc("Time limit for the run"),
 		propose: boolean().desc("Show the run for approval in Anvil first"),
@@ -54,7 +63,7 @@ export default command({
 			...input
 		} = options;
 		if (ssh) {
-			const { learningRate, ...rest } = input;
+			const { learningRate, batchSize, maxLength, ...rest } = input;
 			return runOverSsh(
 				ssh,
 				[
@@ -62,6 +71,8 @@ export default command({
 					...toFlags({
 						...rest,
 						"learning-rate": learningRate,
+						"batch-size": batchSize,
+						"max-length": maxLength,
 						project,
 						experiment,
 						hypothesis,

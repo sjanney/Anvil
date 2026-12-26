@@ -9,9 +9,18 @@ import { FieldIssue, type Issue } from "../../../FieldIssue";
 import { type Term, TermHint } from "../../../TermHint";
 import { HubDialog } from "../HubDialog";
 
+type NumberField =
+	| "steps"
+	| "examples"
+	| "rank"
+	| "learningRate"
+	| "batchSize"
+	| "accumulate"
+	| "maxLength";
+
 export type FineTuneDraft = Pick<
 	Extract<GuidedRun, { recipe: "lora" }>,
-	"model" | "dataset" | "steps" | "examples" | "rank" | "learningRate"
+	"model" | "dataset" | NumberField
 >;
 
 export const FINE_TUNE_DEFAULTS: FineTuneDraft = {
@@ -21,6 +30,9 @@ export const FINE_TUNE_DEFAULTS: FineTuneDraft = {
 	examples: 1000,
 	rank: 16,
 	learningRate: 0.0002,
+	batchSize: 4,
+	accumulate: 1,
+	maxLength: 512,
 };
 
 export function FineTuneFields({
@@ -37,7 +49,7 @@ export function FineTuneFields({
 	const { t } = useLingui();
 	const [catalog, setCatalog] = useState<"models" | "datasets" | null>(null);
 	const numbers: {
-		key: "steps" | "examples" | "rank" | "learningRate";
+		key: NumberField;
 		label: string;
 		term?: Term;
 		min: number;
@@ -74,6 +86,30 @@ export function FineTuneFields({
 			min: 0,
 			max: 1,
 			step: "any",
+		},
+		{
+			key: "batchSize",
+			term: "batchSize",
+			label: t`Batch size`,
+			min: 1,
+			max: 1024,
+			step: 1,
+		},
+		{
+			key: "accumulate",
+			term: "accumulate",
+			label: t`Batches in each step`,
+			min: 1,
+			max: 1024,
+			step: 1,
+		},
+		{
+			key: "maxLength",
+			term: "maxLength",
+			label: t`Longest row (tokens)`,
+			min: 16,
+			max: 131_072,
+			step: 1,
 		},
 	];
 

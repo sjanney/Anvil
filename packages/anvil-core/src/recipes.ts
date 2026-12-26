@@ -3,6 +3,8 @@ import { loraRecipe } from "./lora-recipe";
 import { type RunSpec, runSpecSchema, SMALL_RUN_DISK_GIB } from "./run-spec";
 import { isTinyTextModelSpec } from "./tiny-text-model";
 
+export const DEFAULT_MAX_LENGTH = 512;
+
 export const loraRunSchema = z.object({
 	recipe: z.literal("lora"),
 	name: runSpecSchema.shape.name,
@@ -12,6 +14,11 @@ export const loraRunSchema = z.object({
 	examples: z.number().int().min(4).max(1_000_000).default(1000),
 	rank: z.number().int().min(1).max(256).default(16),
 	learningRate: z.number().positive().max(1).default(0.0002),
+	batchSize: z.number().int().min(1).max(1024).default(4),
+	/** Batches whose gradients make one step, for a larger batch in the same memory. */
+	accumulate: z.number().int().min(1).max(1024).default(1),
+	/** Tokens of one row that count. The rest is cut. */
+	maxLength: z.number().int().min(16).max(131_072).default(DEFAULT_MAX_LENGTH),
 	seed: runSpecSchema.shape.seed,
 	gpuCount: z.literal(1).optional(),
 });
@@ -109,6 +116,9 @@ export function guidedRunSpec(
 				`--examples=${input.examples}`,
 				`--rank=${input.rank}`,
 				`--learning-rate=${input.learningRate}`,
+				`--batch-size=${input.batchSize}`,
+				`--accumulate=${input.accumulate}`,
+				`--max-length=${input.maxLength}`,
 			],
 			seed: input.seed ?? 0,
 			gpuCount: input.gpuCount,

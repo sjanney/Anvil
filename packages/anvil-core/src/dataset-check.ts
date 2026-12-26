@@ -13,7 +13,7 @@ function recipeReader() {
 	return loraRecipe.slice(from, to);
 }
 
-/** Prints a JSON report about a dataset. Arguments: the dataset. */
+/** Prints a JSON report about a dataset. Arguments: the dataset, and the tokens at which a run cuts a row. */
 export const datasetCheckScript = `
 import hashlib
 import importlib.util
@@ -32,8 +32,8 @@ if importlib.util.find_spec("datasets") is None:
 ${recipeReader()}
 ${String.raw`
 EXAMPLES = 5
-# The recipe cuts a row at 512 tokens. A token is often about 4 letters.
-LONG = 2048
+# A token is often about 4 letters.
+LONG = 4 * int(sys.argv[2])
 PRIVATE = {
     "email": re.compile(r"[\w.+-]+@[\w-]+\.[a-zA-Z]{2,}"),
     "api_key": re.compile(r"\b(?:sk-[\w-]{20,}|gh[pousr]_\w{30,}|github_pat_\w{30,}|hf_\w{30,}|AKIA[A-Z0-9]{16}|xox[abprs]-[\w-]{20,})|-----BEGIN [A-Z ]*PRIVATE KEY-----"),

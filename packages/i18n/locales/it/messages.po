@@ -3532,6 +3532,9 @@ msgstr "Anvil non ha raggiunto questo computer"
 msgid "Anvil could not start"
 msgstr "Impossibile avviare Anvil"
 
+msgid "Anvil cuts a row after this many tokens. A token is often about four letters. Longer rows need more memory."
+msgstr "Anvil taglia una riga dopo questo numero di token. Un token è spesso di circa quattro lettere. Le righe più lunghe richiedono più memoria."
+
 msgid "Anvil does not use these files of the folder: {ignored}"
 msgstr "Anvil non usa questi file della cartella: {ignored}"
 
@@ -4450,6 +4453,12 @@ msgstr "riferimento"
 
 msgid "Baseten must turn on Training Jobs and SSH access for your organization first. Ask support@baseten.co."
 msgstr "Baseten deve prima attivare Training Jobs e l'accesso SSH per la tua organizzazione. Scrivi a support@baseten.co."
+
+msgid "Batch size"
+msgstr "Dimensione del batch"
+
+msgid "Batches in each step"
+msgstr "Batch per ogni passo"
 
 msgid "Before"
 msgstr "Prima"
@@ -11895,8 +11904,14 @@ msgstr "In cosa Paradev è diverso dal semplice eseguire Claude Code in un termi
 msgid "How it works"
 msgstr "Come funziona"
 
+msgid "How many batches the model reads before it changes. This works like a larger batch in the same memory, but each step takes longer."
+msgstr "Quanti batch legge il modello prima di cambiare. Funziona come un batch più grande con la stessa memoria, ma ogni passo dura di più."
+
 msgid "How many hidden terminals stay fully loaded ({MIN_TERMINAL_PARKED_RUNTIME_CAP}–{MAX_TERMINAL_PARKED_RUNTIME_CAP}); older ones keep running but reload their last 1,000 lines when reopened"
 msgstr "Quanti terminali nascosti restano completamente caricati ({MIN_TERMINAL_PARKED_RUNTIME_CAP}–{MAX_TERMINAL_PARKED_RUNTIME_CAP}); quelli più vecchi continuano a girare ma ricaricano le ultime 1.000 righe quando li riapri"
+
+msgid "How many rows the model reads at a time. More rows give a steadier result but need more memory. If the memory runs out, use fewer."
+msgstr "Quante righe legge il modello alla volta. Più righe danno un risultato più stabile, ma richiedono più memoria. Se la memoria si esaurisce, usane meno."
 
 msgid "How many times the model is adjusted. Each step uses a few rows. More steps take longer, and with too many the model can start to memorize the rows."
 msgstr "Quante volte il modello viene modificato. Ogni passo usa alcune righe. Più passi richiedono più tempo e, se sono troppi, il modello può iniziare a memorizzare le righe."
@@ -13859,6 +13874,9 @@ msgstr "Il massimo consentito ({longest})"
 
 msgid "Longest answer, in tokens"
 msgstr "Risposta più lunga, in token"
+
+msgid "Longest row (tokens)"
+msgstr "Riga più lunga (token)"
 
 msgid "Longest run (hours)"
 msgstr "Esecuzione più lunga (ore)"

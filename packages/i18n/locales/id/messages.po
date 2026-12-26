@@ -3532,6 +3532,9 @@ msgstr "Anvil tidak dapat menjangkau mesin ini"
 msgid "Anvil could not start"
 msgstr "Anvil tidak dapat dimulai"
 
+msgid "Anvil cuts a row after this many tokens. A token is often about four letters. Longer rows need more memory."
+msgstr "Anvil memotong baris setelah jumlah token ini. Satu token sering kali sekitar empat huruf. Baris yang lebih panjang membutuhkan lebih banyak memori."
+
 msgid "Anvil does not use these files of the folder: {ignored}"
 msgstr "Anvil tidak memakai file ini dari folder: {ignored}"
 
@@ -4450,6 +4453,12 @@ msgstr "acuan"
 
 msgid "Baseten must turn on Training Jobs and SSH access for your organization first. Ask support@baseten.co."
 msgstr "Baseten harus mengaktifkan Training Jobs dan akses SSH untuk organisasi Anda terlebih dahulu. Hubungi support@baseten.co."
+
+msgid "Batch size"
+msgstr "Ukuran batch"
+
+msgid "Batches in each step"
+msgstr "Batch di setiap langkah"
 
 msgid "Before"
 msgstr "Sebelum"
@@ -11895,8 +11904,14 @@ msgstr "Apa bedanya Paradev dengan sekadar menjalankan Claude Code di terminal?"
 msgid "How it works"
 msgstr "Cara kerjanya"
 
+msgid "How many batches the model reads before it changes. This works like a larger batch in the same memory, but each step takes longer."
+msgstr "Berapa banyak batch yang dibaca model sebelum berubah. Ini bekerja seperti batch yang lebih besar dengan memori yang sama, tetapi setiap langkah lebih lama."
+
 msgid "How many hidden terminals stay fully loaded ({MIN_TERMINAL_PARKED_RUNTIME_CAP}–{MAX_TERMINAL_PARKED_RUNTIME_CAP}); older ones keep running but reload their last 1,000 lines when reopened"
 msgstr "Berapa banyak terminal tersembunyi yang tetap dimuat penuh ({MIN_TERMINAL_PARKED_RUNTIME_CAP}–{MAX_TERMINAL_PARKED_RUNTIME_CAP}); yang lebih lama tetap berjalan tapi memuat ulang 1.000 baris terakhirnya saat dibuka lagi"
+
+msgid "How many rows the model reads at a time. More rows give a steadier result but need more memory. If the memory runs out, use fewer."
+msgstr "Berapa banyak baris yang dibaca model sekaligus. Lebih banyak baris memberi hasil yang lebih stabil, tetapi membutuhkan lebih banyak memori. Jika memori habis, gunakan lebih sedikit."
 
 msgid "How many times the model is adjusted. Each step uses a few rows. More steps take longer, and with too many the model can start to memorize the rows."
 msgstr "Berapa kali model disesuaikan. Setiap langkah memakai beberapa baris. Lebih banyak langkah butuh waktu lebih lama, dan jika terlalu banyak model bisa mulai menghafal barisnya."
@@ -13859,6 +13874,9 @@ msgstr "Selama yang diizinkan ({longest})"
 
 msgid "Longest answer, in tokens"
 msgstr "Jawaban terpanjang, dalam token"
+
+msgid "Longest row (tokens)"
+msgstr "Baris terpanjang (token)"
 
 msgid "Longest run (hours)"
 msgstr "Proses terlama (jam)"

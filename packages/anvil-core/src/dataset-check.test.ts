@@ -28,7 +28,7 @@ function check(rows: unknown[]) {
 		rows.map((row) => JSON.stringify(row)).join("\n"),
 	);
 	const { stdout, stderr } = Bun.spawnSync(
-		[python ?? "python3", "-c", datasetCheckScript, "rows.jsonl"],
+		[python ?? "python3", "-c", datasetCheckScript, "rows.jsonl", "512"],
 		{
 			cwd: folder,
 			env: { ...process.env, PYTHONPATH: join(folder, "modules") },

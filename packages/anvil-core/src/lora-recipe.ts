@@ -33,6 +33,7 @@ parser.add_argument("--dataset", required=True)
 parser.add_argument("--steps", type=int, default=200)
 parser.add_argument("--examples", type=int, default=1000)
 parser.add_argument("--batch-size", type=int, default=4)
+parser.add_argument("--accumulate", type=int, default=1)
 parser.add_argument("--rank", type=int, default=16)
 parser.add_argument("--learning-rate", type=float, default=2e-4)
 parser.add_argument("--max-length", type=int, default=512)
@@ -251,6 +252,16 @@ def train_batches(train):
         batches.append(order[-size:])
     return batches
 
+def batches_of(train, batches, step):
+    """The batches of one step. Their gradients count as one large batch."""
+    first = (step - 1) * args.accumulate + 1
+    return [batch_of(train, batches, first + at) for at in range(args.accumulate)]
+
+def shares_of(step_batches):
+    """The share of the learned tokens that each batch of a step has, so the loss is the mean over all of them."""
+    learned = [sum(sum(row[1:]) for row in rows) for _, rows in step_batches]
+    return [count / sum(learned) for count in learned]
+
 def batch_of(train, batches, step):
     # Depends on the seed and the step alone, so a resumed run reads what comes next.
     epoch, at = divmod(step - 1, len(batches))
@@ -321,10 +332,10 @@ def fit(backend, train, validation):
     read, training = 0, 0.0
     for step in range(start + 1, args.steps + 1):
         before = time.monotonic()
-        batch = batch_of(train, batches, step)
-        loss, norm = backend.step(*collate(batch))
+        step_batches = batches_of(train, batches, step)
+        loss, norm = backend.step([collate(batch) for batch in step_batches])
         training += time.monotonic() - before
-        size = sum(len(sequence) for sequence, _ in batch)
+        size = sum(len(sequence) for batch in step_batches for sequence, _ in batch)
         read += size
         if tokens is not None:
             tokens += size
@@ -365,7 +376,7 @@ def mlx_backend():
     import mlx.core as mx
     import mlx.optimizers as optim
     from mlx import nn
-    from mlx.utils import tree_flatten, tree_unflatten
+    from mlx.utils import tree_flatten, tree_map, tree_unflatten
     from mlx_lm import load
     from mlx_lm.tuner.utils import linear_to_lora_layers
 
@@ -397,10 +408,20 @@ def mlx_backend():
     grad = nn.value_and_grad(model, loss_of)
 
     class Backend:
-        def step(self, ids, learned):
-            (loss, _), gradients = grad(model, mx.array(ids), mx.array(learned))
+        def step(self, batches):
+            loss, gradients = 0.0, None
+            for batch, share in zip(batches, shares_of(batches)):
+                (value, _), new = grad(model, *map(mx.array, batch))
+                if len(batches) > 1:
+                    value, new = value * share, tree_map(lambda each: each * share, new)
+                    gradients = new if gradients is None else tree_map(mx.add, gradients, new)
+                    # Evaluated now, so that only one batch at a time is in memory.
+                    mx.eval(value, gradients)
+                else:
+                    gradients = new
+                loss += value.item()
             gradients, norm = optim.clip_grad_norm(gradients, 1.0)
-            loss, norm = loss.item(), norm.item()
+            norm = norm.item()
             if math.isfinite(loss) and math.isfinite(norm):
                 optimizer.update(model, gradients)
                 mx.eval(model.parameters(), optimizer.state)
@@ -461,14 +482,18 @@ def peft_backend():
         return loss, int((labels != -100).sum())
 
     class Backend:
-        def step(self, ids, learned):
-            loss, _ = loss_of(ids, learned)
-            loss.backward()
+        def step(self, batches):
+            total = 0.0
+            for batch, share in zip(batches, shares_of(batches)):
+                loss, _ = loss_of(*batch)
+                loss = loss * share
+                loss.backward()
+                total += loss.item()
             norm = torch.nn.utils.clip_grad_norm_(trained, 1.0).item()
-            if math.isfinite(loss.item()) and math.isfinite(norm):
+            if math.isfinite(total) and math.isfinite(norm):
                 optimizer.step()
             optimizer.zero_grad()
-            return loss.item(), norm
+            return total, norm
 
         def evaluate(self, ids, learned):
             model.eval()

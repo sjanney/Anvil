@@ -100,7 +100,11 @@ interface NewRunDialogProps {
 	/** Offers the packages that a fine-tune on this machine needs. */
 	setup?: ReactNode;
 	/** Shows the problems of the dataset before the run starts. */
-	dataCheck?: (input: { projectId: string; dataset: string }) => ReactNode;
+	dataCheck?: (input: {
+		projectId: string;
+		dataset: string;
+		maxLength: number;
+	}) => ReactNode;
 	/** Set to keep what was typed after the dialog closes. */
 	draftKey?: string;
 }
@@ -444,7 +448,11 @@ export function NewRunDialog({
 								maxMinutes={minutes}
 							/>
 							{draft.recipe === "lora" &&
-								dataCheck?.({ projectId, dataset: draft.dataset })}
+								dataCheck?.({
+									projectId,
+									dataset: draft.dataset,
+									maxLength: draft.maxLength,
+								})}
 						</>
 					) : (
 						<GuidedRunFields

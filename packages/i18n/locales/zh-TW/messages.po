@@ -3532,6 +3532,9 @@ msgstr "Anvil 無法連線到這台機器"
 msgid "Anvil could not start"
 msgstr "無法啟動 Anvil"
 
+msgid "Anvil cuts a row after this many tokens. A token is often about four letters. Longer rows need more memory."
+msgstr "Anvil 會在達到此 token 數後截斷一列。一個 token 通常約為四個字母。列越長，需要的記憶體越多。"
+
 msgid "Anvil does not use these files of the folder: {ignored}"
 msgstr "Anvil 不使用資料夾中的這些檔案：{ignored}"
 
@@ -4450,6 +4453,12 @@ msgstr "基準"
 
 msgid "Baseten must turn on Training Jobs and SSH access for your organization first. Ask support@baseten.co."
 msgstr "Baseten 必須先為你的組織開啟 Training Jobs 和 SSH 存取。請聯絡 support@baseten.co。"
+
+msgid "Batch size"
+msgstr "批次大小"
+
+msgid "Batches in each step"
+msgstr "每步的批次數"
 
 msgid "Before"
 msgstr "變更前"
@@ -11895,8 +11904,14 @@ msgstr "Paradev和直接在終端裡跑Claude Code有什麼不同？"
 msgid "How it works"
 msgstr "工作方式"
 
+msgid "How many batches the model reads before it changes. This works like a larger batch in the same memory, but each step takes longer."
+msgstr "模型在改變之前讀取多少個批次。效果類似於在相同記憶體下使用更大的批次，但每一步耗時更長。"
+
 msgid "How many hidden terminals stay fully loaded ({MIN_TERMINAL_PARKED_RUNTIME_CAP}–{MAX_TERMINAL_PARKED_RUNTIME_CAP}); older ones keep running but reload their last 1,000 lines when reopened"
 msgstr "有多少個隱藏終端保持完整載入（{MIN_TERMINAL_PARKED_RUNTIME_CAP}–{MAX_TERMINAL_PARKED_RUNTIME_CAP}）；更早的終端繼續執行，但重新開啟時只加載最後1,000行"
+
+msgid "How many rows the model reads at a time. More rows give a steadier result but need more memory. If the memory runs out, use fewer."
+msgstr "模型一次讀取多少列。列數越多，結果越穩定，但需要更多記憶體。如果記憶體不足，請減少列數。"
 
 msgid "How many times the model is adjusted. Each step uses a few rows. More steps take longer, and with too many the model can start to memorize the rows."
 msgstr "模型被調整的次數。每一步使用幾列資料。步數越多耗時越長，步數過多時模型可能開始死記這些列。"
@@ -13859,6 +13874,9 @@ msgstr "允許的最長時間（{longest}）"
 
 msgid "Longest answer, in tokens"
 msgstr "最長回答（token 數）"
+
+msgid "Longest row (tokens)"
+msgstr "最長的列（token）"
 
 msgid "Longest run (hours)"
 msgstr "最長執行時間（小時）"

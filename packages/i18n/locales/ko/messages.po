@@ -3532,6 +3532,9 @@ msgstr "Anvil이 이 컴퓨터에 연결하지 못했습니다"
 msgid "Anvil could not start"
 msgstr "Anvil을 시작할 수 없습니다"
 
+msgid "Anvil cuts a row after this many tokens. A token is often about four letters. Longer rows need more memory."
+msgstr "Anvil은 이 토큰 수를 넘는 행을 자릅니다. 토큰 하나는 보통 네 글자 정도입니다. 행이 길수록 메모리가 더 필요합니다."
+
 msgid "Anvil does not use these files of the folder: {ignored}"
 msgstr "Anvil은 폴더의 다음 파일을 사용하지 않습니다: {ignored}"
 
@@ -4450,6 +4453,12 @@ msgstr "기준선"
 
 msgid "Baseten must turn on Training Jobs and SSH access for your organization first. Ask support@baseten.co."
 msgstr "먼저 Baseten에서 조직의 Training Jobs와 SSH 접근을 켜야 합니다. support@baseten.co에 요청하세요."
+
+msgid "Batch size"
+msgstr "배치 크기"
+
+msgid "Batches in each step"
+msgstr "단계별 배치 수"
 
 msgid "Before"
 msgstr "변경 전"
@@ -11895,8 +11904,14 @@ msgstr "터미널에서 그냥 Claude Code를 실행하는 것과 Paradev는 어
 msgid "How it works"
 msgstr "작동 방식"
 
+msgid "How many batches the model reads before it changes. This works like a larger batch in the same memory, but each step takes longer."
+msgstr "모델이 바뀌기 전에 읽는 배치 수입니다. 같은 메모리로 더 큰 배치처럼 작동하지만 각 단계가 더 오래 걸립니다."
+
 msgid "How many hidden terminals stay fully loaded ({MIN_TERMINAL_PARKED_RUNTIME_CAP}–{MAX_TERMINAL_PARKED_RUNTIME_CAP}); older ones keep running but reload their last 1,000 lines when reopened"
 msgstr "숨겨진 터미널을 몇 개까지 완전히 불러온 상태로 둘지 정합니다({MIN_TERMINAL_PARKED_RUNTIME_CAP}–{MAX_TERMINAL_PARKED_RUNTIME_CAP}). 나머지는 계속 실행되지만 다시 열 때 마지막 1,000줄만 불러옵니다"
+
+msgid "How many rows the model reads at a time. More rows give a steadier result but need more memory. If the memory runs out, use fewer."
+msgstr "모델이 한 번에 읽는 행 수입니다. 행이 많을수록 결과가 안정적이지만 메모리가 더 필요합니다. 메모리가 부족하면 줄이세요."
 
 msgid "How many times the model is adjusted. Each step uses a few rows. More steps take longer, and with too many the model can start to memorize the rows."
 msgstr "모델을 조정하는 횟수입니다. 각 단계에서 몇 개의 행을 사용합니다. 단계가 많을수록 오래 걸리고, 너무 많으면 모델이 행을 외우기 시작할 수 있습니다."
@@ -13859,6 +13874,9 @@ msgstr "허용되는 최대({longest})"
 
 msgid "Longest answer, in tokens"
 msgstr "답변의 최대 길이(토큰)"
+
+msgid "Longest row (tokens)"
+msgstr "가장 긴 행(토큰)"
 
 msgid "Longest run (hours)"
 msgstr "최대 실행 시간(시간)"

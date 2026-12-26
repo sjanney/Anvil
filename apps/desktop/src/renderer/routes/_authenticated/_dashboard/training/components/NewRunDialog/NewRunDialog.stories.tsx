@@ -180,6 +180,9 @@ export const FineTune: Story = {
 				examples: 1000,
 				rank: 16,
 				learningRate: 0.0002,
+				batchSize: 4,
+				accumulate: 1,
+				maxLength: 512,
 			},
 		});
 	},

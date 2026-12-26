@@ -3532,6 +3532,9 @@ msgstr "Anvil bu makineye ulaşamadı"
 msgid "Anvil could not start"
 msgstr "Anvil başlatılamadı"
 
+msgid "Anvil cuts a row after this many tokens. A token is often about four letters. Longer rows need more memory."
+msgstr "Anvil bir satırı bu kadar token'dan sonra keser. Bir token çoğu zaman yaklaşık dört harftir. Uzun satırlar daha çok bellek ister."
+
 msgid "Anvil does not use these files of the folder: {ignored}"
 msgstr "Anvil klasördeki şu dosyaları kullanmaz: {ignored}"
 
@@ -4450,6 +4453,12 @@ msgstr "referans"
 
 msgid "Baseten must turn on Training Jobs and SSH access for your organization first. Ask support@baseten.co."
 msgstr "Önce Baseten'in kuruluşunuz için Training Jobs'u ve SSH erişimini açması gerekir. support@baseten.co adresine yazın."
+
+msgid "Batch size"
+msgstr "Yığın boyutu"
+
+msgid "Batches in each step"
+msgstr "Her adımdaki yığın sayısı"
 
 msgid "Before"
 msgstr "Önce"
@@ -11895,8 +11904,14 @@ msgstr "Paradev'in Claude Code'u terminalde çalıştırmaktan farkı ne?"
 msgid "How it works"
 msgstr "Nasıl çalışır"
 
+msgid "How many batches the model reads before it changes. This works like a larger batch in the same memory, but each step takes longer."
+msgstr "Modelin değişmeden önce kaç yığın okuduğu. Aynı bellekle daha büyük bir yığın gibi çalışır, ama her adım daha uzun sürer."
+
 msgid "How many hidden terminals stay fully loaded ({MIN_TERMINAL_PARKED_RUNTIME_CAP}–{MAX_TERMINAL_PARKED_RUNTIME_CAP}); older ones keep running but reload their last 1,000 lines when reopened"
 msgstr "Kaç gizli terminalin tam yüklü kalacağı ({MIN_TERMINAL_PARKED_RUNTIME_CAP}–{MAX_TERMINAL_PARKED_RUNTIME_CAP}); daha eskileri çalışmaya devam eder ancak yeniden açıldığında son 1.000 satırı yükler"
+
+msgid "How many rows the model reads at a time. More rows give a steadier result but need more memory. If the memory runs out, use fewer."
+msgstr "Modelin bir seferde kaç satır okuduğu. Daha çok satır daha kararlı bir sonuç verir ama daha çok bellek ister. Bellek yetmezse daha az kullan."
 
 msgid "How many times the model is adjusted. Each step uses a few rows. More steps take longer, and with too many the model can start to memorize the rows."
 msgstr "Modelin kaç kez ayarlandığı. Her adım birkaç satır kullanır. Daha çok adım daha uzun sürer ve adım sayısı fazla olursa model satırları ezberlemeye başlayabilir."
@@ -13859,6 +13874,9 @@ msgstr "İzin verilen en uzun ({longest})"
 
 msgid "Longest answer, in tokens"
 msgstr "En uzun yanıt (token)"
+
+msgid "Longest row (tokens)"
+msgstr "En uzun satır (token)"
 
 msgid "Longest run (hours)"
 msgstr "En uzun çalıştırma (saat)"

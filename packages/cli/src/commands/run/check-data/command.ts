@@ -1,4 +1,4 @@
-import { positional, string } from "@superset/cli-framework";
+import { number, positional, string } from "@superset/cli-framework";
 import { command } from "../../../lib/command";
 import { localRunClient, runOptions } from "../local";
 import { resolveRunTarget } from "../target";
@@ -13,6 +13,10 @@ export default command({
 	],
 	options: {
 		dataDir: runOptions.dataDir,
+		maxLength: number()
+			.int()
+			.min(16)
+			.desc("Tokens at which the run cuts a row (default 512)"),
 		project: string().desc("Project name, ID, or path"),
 	},
 	skipMiddleware: true,
@@ -23,6 +27,7 @@ export default command({
 			data: await client.anvilRuns.datasetCheck.query({
 				...(await resolveRunTarget(client, options.project)),
 				dataset: args.dataset as string,
+				maxLength: options.maxLength,
 			}),
 		};
 	},

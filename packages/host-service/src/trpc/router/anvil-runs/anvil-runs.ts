@@ -4,6 +4,7 @@ import {
 	guidedRunSchema,
 	guidedRunSpec,
 	isDatasetFile,
+	loraRunSchema,
 	type RunConfiguration,
 	type RunPlace,
 	type RunSpec,
@@ -311,6 +312,7 @@ export const anvilRunsRouter = router({
 					.min(1)
 					.max(2048)
 					.refine((value) => !value.startsWith("-") && !value.includes("\0")),
+				maxLength: loraRunSchema.shape.maxLength,
 			}),
 		)
 		.query(({ ctx, input }) =>
@@ -318,6 +320,7 @@ export const anvilRunsRouter = router({
 				input.projectId,
 				input.workspaceId,
 				input.dataset,
+				input.maxLength,
 			),
 		),
 	modelSize: localRun

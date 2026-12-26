@@ -157,12 +157,33 @@ print(json.dumps([most, report["used"], report["held_out"], same]))
 	expect([used, heldOut, same]).toEqual([10, 50, true]);
 });
 
+test.skipIf(!python)(
+	"a step takes the next batches, as one large batch",
+	() => {
+		const run = recipe(`
+recipe["args"].batch_size = 2
+rows = [([0] * length, set(range(1, length))) for length in (2, 3, 4, 5, 6, 7, 8, 9)]
+batches = recipe["train_batches"](rows)
+lengths = lambda batch: sorted(len(tokens) for tokens, _ in batch)
+plain = [lengths(recipe["batch_of"](rows, batches, step)) for step in range(1, 5)]
+recipe["args"].accumulate = 2
+joined = [[lengths(batch) for batch in recipe["batches_of"](rows, batches, step)] for step in (1, 2)]
+two = [recipe["collate"](rows[:2]), recipe["collate"](rows[6:])]
+print(json.dumps([plain, joined, recipe["shares_of"](two)]))
+`);
+		const [plain, joined, shares] = run.result();
+		expect(joined).toEqual([plain.slice(0, 2), plain.slice(2)]);
+		// 1 + 2 learned tokens in the first batch, and 7 + 8 in the second.
+		expect(shares).toEqual([3 / 18, 15 / 18]);
+	},
+);
+
 /** Trains on a backend that does nothing, and asks to stop at the chosen moment. */
 const stopAt = (when: string) =>
 	recipe(`
 calls = []
 class Backend:
-    def step(self, ids, learned):
+    def step(self, batches):
         calls.append("step")
         return 1.0, 1.0
     def evaluate(self, ids, learned):
@@ -200,7 +221,7 @@ test.skipIf(!python)(
 	() => {
 		const run = recipe(`
 class Backend:
-    def step(self, ids, learned):
+    def step(self, batches):
         return 1.0, 1.0
     def evaluate(self, ids, learned):
         return 1.0, 1

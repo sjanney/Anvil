@@ -3660,6 +3660,13 @@
 					"required": false
 				},
 				{
+					"name": "max-length",
+					"aliases": [],
+					"type": "number",
+					"required": false,
+					"int": true
+				},
+				{
 					"name": "project",
 					"aliases": [],
 					"type": "string",
@@ -4013,6 +4020,20 @@
 			"sandbox": false,
 			"options": [
 				{
+					"name": "accumulate",
+					"aliases": [],
+					"type": "number",
+					"required": false,
+					"int": true
+				},
+				{
+					"name": "batch-size",
+					"aliases": [],
+					"type": "number",
+					"required": false,
+					"int": true
+				},
+				{
 					"name": "data-dir",
 					"aliases": [],
 					"type": "string",
@@ -4054,6 +4075,13 @@
 					"aliases": [],
 					"type": "string",
 					"required": false
+				},
+				{
+					"name": "max-length",
+					"aliases": [],
+					"type": "number",
+					"required": false,
+					"int": true
 				},
 				{
 					"name": "max-minutes",

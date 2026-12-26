@@ -9,6 +9,9 @@ export type Term =
 	| "steps"
 	| "learningRate"
 	| "rank"
+	| "batchSize"
+	| "accumulate"
+	| "maxLength"
 	| "seed"
 	| "validationLoss"
 	| "overfitting";
@@ -50,6 +53,33 @@ export function TermHint({
 				<Trans>
 					How much the adapter can learn. A larger one can learn more, but it
 					uses more memory and memorizes a small dataset more easily.
+				</Trans>
+			),
+		},
+		batchSize: {
+			name: t`Batch size`,
+			text: (
+				<Trans>
+					How many rows the model reads at a time. More rows give a steadier
+					result but need more memory. If the memory runs out, use fewer.
+				</Trans>
+			),
+		},
+		accumulate: {
+			name: t`Batches in each step`,
+			text: (
+				<Trans>
+					How many batches the model reads before it changes. This works like a
+					larger batch in the same memory, but each step takes longer.
+				</Trans>
+			),
+		},
+		maxLength: {
+			name: t`Longest row (tokens)`,
+			text: (
+				<Trans>
+					Anvil cuts a row after this many tokens. A token is often about four
+					letters. Longer rows need more memory.
 				</Trans>
 			),
 		},

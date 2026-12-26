@@ -3532,6 +3532,9 @@ msgstr "Anvil se k tomuto počítači nedostal"
 msgid "Anvil could not start"
 msgstr "Aplikaci Anvil se nepodařilo spustit"
 
+msgid "Anvil cuts a row after this many tokens. A token is often about four letters. Longer rows need more memory."
+msgstr "Anvil řádek po tomto počtu tokenů ořízne. Token má často asi čtyři písmena. Delší řádky potřebují víc paměti."
+
 msgid "Anvil does not use these files of the folder: {ignored}"
 msgstr "Anvil tyto soubory ze složky nepoužije: {ignored}"
 
@@ -4450,6 +4453,12 @@ msgstr "výchozí varianta"
 
 msgid "Baseten must turn on Training Jobs and SSH access for your organization first. Ask support@baseten.co."
 msgstr "Baseten musí pro vaši organizaci nejprve zapnout Training Jobs a přístup SSH. Napište na support@baseten.co."
+
+msgid "Batch size"
+msgstr "Velikost dávky"
+
+msgid "Batches in each step"
+msgstr "Dávky v každém kroku"
 
 msgid "Before"
 msgstr "Před"
@@ -11895,8 +11904,14 @@ msgstr "Čím se Paradev liší od prostého spuštění Claude Code v terminál
 msgid "How it works"
 msgstr "Jak to funguje"
 
+msgid "How many batches the model reads before it changes. This works like a larger batch in the same memory, but each step takes longer."
+msgstr "Kolik dávek model přečte, než se změní. Funguje to jako větší dávka ve stejné paměti, ale každý krok trvá déle."
+
 msgid "How many hidden terminals stay fully loaded ({MIN_TERMINAL_PARKED_RUNTIME_CAP}–{MAX_TERMINAL_PARKED_RUNTIME_CAP}); older ones keep running but reload their last 1,000 lines when reopened"
 msgstr "Kolik skrytých terminálů zůstane plně načtených ({MIN_TERMINAL_PARKED_RUNTIME_CAP}–{MAX_TERMINAL_PARKED_RUNTIME_CAP}); starší běží dál, ale při otevření znovu načtou posledních 1 000 řádků"
+
+msgid "How many rows the model reads at a time. More rows give a steadier result but need more memory. If the memory runs out, use fewer."
+msgstr "Kolik řádků model čte najednou. Víc řádků dá stabilnější výsledek, ale potřebuje víc paměti. Když paměť dojde, použij jich méně."
 
 msgid "How many times the model is adjusted. Each step uses a few rows. More steps take longer, and with too many the model can start to memorize the rows."
 msgstr "Kolikrát se model upraví. Každý krok použije několik řádků. Více kroků trvá déle a při příliš mnoha krocích si model může začít řádky pamatovat."
@@ -13859,6 +13874,9 @@ msgstr "Nejdéle povolená ({longest})"
 
 msgid "Longest answer, in tokens"
 msgstr "Nejdelší odpověď v tokenech"
+
+msgid "Longest row (tokens)"
+msgstr "Nejdelší řádek (tokeny)"
 
 msgid "Longest run (hours)"
 msgstr "Nejdelší běh (hodiny)"

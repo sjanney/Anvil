@@ -3532,6 +3532,9 @@ msgstr "Anvil không kết nối được tới máy này"
 msgid "Anvil could not start"
 msgstr "Không thể khởi động Anvil"
 
+msgid "Anvil cuts a row after this many tokens. A token is often about four letters. Longer rows need more memory."
+msgstr "Anvil cắt một hàng sau số token này. Một token thường dài khoảng bốn chữ cái. Hàng dài hơn cần nhiều bộ nhớ hơn."
+
 msgid "Anvil does not use these files of the folder: {ignored}"
 msgstr "Anvil không dùng các tệp này trong thư mục: {ignored}"
 
@@ -4450,6 +4453,12 @@ msgstr "mốc so sánh"
 
 msgid "Baseten must turn on Training Jobs and SSH access for your organization first. Ask support@baseten.co."
 msgstr "Trước tiên, Baseten phải bật Training Jobs và quyền truy cập SSH cho tổ chức của bạn. Hãy liên hệ support@baseten.co."
+
+msgid "Batch size"
+msgstr "Kích thước lô"
+
+msgid "Batches in each step"
+msgstr "Số lô trong mỗi bước"
 
 msgid "Before"
 msgstr "Trước"
@@ -11895,8 +11904,14 @@ msgstr "Paradev khác gì so với chỉ chạy Claude Code trong terminal?"
 msgid "How it works"
 msgstr "Cách hoạt động"
 
+msgid "How many batches the model reads before it changes. This works like a larger batch in the same memory, but each step takes longer."
+msgstr "Số lô mà mô hình đọc trước khi thay đổi. Cách này giống như một lô lớn hơn với cùng bộ nhớ, nhưng mỗi bước lâu hơn."
+
 msgid "How many hidden terminals stay fully loaded ({MIN_TERMINAL_PARKED_RUNTIME_CAP}–{MAX_TERMINAL_PARKED_RUNTIME_CAP}); older ones keep running but reload their last 1,000 lines when reopened"
 msgstr "Số terminal ẩn được giữ tải đầy đủ ({MIN_TERMINAL_PARKED_RUNTIME_CAP}–{MAX_TERMINAL_PARKED_RUNTIME_CAP}); các terminal cũ hơn vẫn chạy nhưng chỉ tải lại 1.000 dòng cuối khi mở lại"
+
+msgid "How many rows the model reads at a time. More rows give a steadier result but need more memory. If the memory runs out, use fewer."
+msgstr "Số hàng mà mô hình đọc cùng lúc. Nhiều hàng hơn cho kết quả ổn định hơn nhưng cần nhiều bộ nhớ hơn. Nếu hết bộ nhớ, hãy dùng ít hơn."
 
 msgid "How many times the model is adjusted. Each step uses a few rows. More steps take longer, and with too many the model can start to memorize the rows."
 msgstr "Số lần mô hình được điều chỉnh. Mỗi bước dùng vài hàng. Nhiều bước hơn thì mất nhiều thời gian hơn, và nếu quá nhiều, mô hình có thể bắt đầu học thuộc các hàng."
@@ -13859,6 +13874,9 @@ msgstr "Dài nhất được phép ({longest})"
 
 msgid "Longest answer, in tokens"
 msgstr "Câu trả lời dài nhất, tính bằng token"
+
+msgid "Longest row (tokens)"
+msgstr "Hàng dài nhất (token)"
 
 msgid "Longest run (hours)"
 msgstr "Lượt chạy dài nhất (giờ)"

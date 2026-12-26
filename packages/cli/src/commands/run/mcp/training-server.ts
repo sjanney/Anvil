@@ -136,6 +136,13 @@ export function createTrainingServer(
 					"A JSONL, JSON, CSV or Parquet file, relative to the project, or a Hugging Face dataset ID",
 				),
 				examples: loraInput.examples.describe("Most examples to read"),
+				batchSize: loraInput.batchSize.describe(
+					"Rows in one batch. Halve it if the memory runs out",
+				),
+				accumulate: loraInput.accumulate.describe(
+					"Batches in each step. Works like a larger batch in the same memory",
+				),
+				maxLength: loraInput.maxLength.describe("Tokens at which a row is cut"),
 				name: loraInput.name.optional(),
 				maxMinutes: z.number().int().min(1).optional().describe("Time limit"),
 				propose: z
