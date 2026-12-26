@@ -73,8 +73,11 @@ export function useModelList(
 				<div className="flex h-10 shrink-0 items-center gap-1 overflow-x-auto border-border border-b px-2 hide-scrollbar">
 					<HubFilters filters={filters} triggerClassName={FILTER_TRIGGER} />
 				</div>
+				<p className="px-3.5 pt-2 text-right text-muted-foreground text-xs">
+					<Trans>Memory to load the weights</Trans>
+				</p>
 			</>
 		),
-		footer: <Trans>Memory to load the weights</Trans>,
+		footer: null,
 	};
 }

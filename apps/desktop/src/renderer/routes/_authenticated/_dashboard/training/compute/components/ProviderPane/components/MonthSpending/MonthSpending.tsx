@@ -3,6 +3,7 @@ import { Trans, useLingui } from "@lingui/react/macro";
 import { useFormat } from "@superset/i18n/use-format";
 import { Button } from "@superset/ui/button";
 import { Progress } from "@superset/ui/progress";
+import { PaneSection } from "../../../../../components/PaneSection";
 
 /** The money of this month against its limit, for all providers together. */
 export function MonthSpending({
@@ -21,19 +22,16 @@ export function MonthSpending({
 	const run = formatCurrency(limits.maxUsdPerRun);
 	const isOff = limits.maxUsdPerMonth <= 0 || limits.maxUsdPerRun <= 0;
 	return (
-		<section className="min-w-0 space-y-1.5">
-			<h3 className="text-muted-foreground text-xs">
-				<Trans>Spending this month, all providers</Trans>
-			</h3>
+		<PaneSection title={<Trans>Spending this month, all providers</Trans>}>
 			{!isOff && (
 				<Progress
 					aria-label={t`Share of the monthly limit that is spent`}
 					value={Math.min(100, (spentUsd / limits.maxUsdPerMonth) * 100)}
-					className="h-1.5"
+					className="my-1.5 h-1"
 				/>
 			)}
 			<div className="flex flex-wrap items-center gap-x-3 text-[13px]">
-				<p className="min-w-0 flex-1 tabular-nums">
+				<p className="w-full tabular-nums">
 					{isOff ? (
 						<Trans>Paid runs are off until both limits are above 0.</Trans>
 					) : (
@@ -59,6 +57,6 @@ export function MonthSpending({
 					<Trans>Change limits</Trans>
 				</Button>
 			</div>
-		</section>
+		</PaneSection>
 	);
 }

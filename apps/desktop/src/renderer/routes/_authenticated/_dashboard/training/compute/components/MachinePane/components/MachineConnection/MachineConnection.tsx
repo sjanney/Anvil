@@ -2,6 +2,7 @@ import type { Machine } from "@anvil/core";
 import { Trans } from "@lingui/react/macro";
 import { useFormat } from "@superset/i18n/use-format";
 import { useFormatBytes } from "../../../../../../hooks/useFormatBytes";
+import { PaneSection } from "../../../../../components/PaneSection";
 
 /** How Anvil reaches the machine, and what the machine has. */
 export function MachineConnection({
@@ -49,11 +50,8 @@ export function MachineConnection({
 		},
 	].filter(({ value }) => value);
 	return (
-		<section className="min-w-0">
-			<h3 className="text-muted-foreground text-xs">
-				<Trans>Connection</Trans>
-			</h3>
-			<dl className="grid grid-cols-[6.5rem_minmax(0,1fr)] gap-x-3 pt-1 text-[13px] leading-7">
+		<PaneSection title={<Trans>Connection</Trans>}>
+			<dl className="grid grid-cols-[5.5rem_minmax(0,1fr)] gap-x-3 pt-1 text-[13px] leading-7">
 				{facts.map(({ key, label, value }) => (
 					<div key={key} className="contents">
 						<dt className="text-muted-foreground">{label}</dt>
@@ -61,6 +59,6 @@ export function MachineConnection({
 					</div>
 				))}
 			</dl>
-		</section>
+		</PaneSection>
 	);
 }

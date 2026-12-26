@@ -79,6 +79,9 @@ export const TwoFinishedRuns: Story = {
 			within(lossRow).getByRole("img", { name: "Best" }),
 		).toBeVisible();
 		await expect(within(lossRow).getByText("1.121")).toBeVisible();
+		// The first run is the baseline, so only the second shows a change.
+		await expect(within(lossRow).getAllByText(/^[-−]0\.06/)).toHaveLength(1);
+		await expect(canvas.getAllByText(/baseline/)).toHaveLength(1);
 		await expect(canvas.getByText(/has the best result/)).toBeVisible();
 		await expect(
 			canvas.getByRole("rowheader", { name: "--rank" }),

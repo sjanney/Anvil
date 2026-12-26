@@ -4,6 +4,7 @@ import { AnvilRunFailure } from "../../../../../../components/AnvilRunFailure";
 import { AnvilRunWait } from "../../../../../../components/AnvilRunWait";
 import type { RunWait } from "../../../../../../hooks/useRunWaits";
 import { isContactLost } from "../../../../../../utils/runPlace";
+import { PaneCallout } from "../../../../../components/PaneCallout";
 import type { RunRecord } from "../../../../../types";
 
 /** Says why a run is not running or did not finish. */
@@ -20,7 +21,7 @@ export function RunStatusNote({
 }) {
 	if (run.status === "failed")
 		return (
-			<div className="mt-4 rounded-xl border border-destructive/30 px-4 py-3.5">
+			<div className="rounded-lg border border-destructive/30 px-3 py-2.5">
 				<AnvilRunFailure
 					logTail={run.logTail}
 					exitCode={run.exitCode}
@@ -54,9 +55,5 @@ export function RunStatusNote({
 				</Trans>
 			)
 		) : null;
-	return note ? (
-		<div className="mt-4 rounded-xl border border-border bg-card px-4 py-3.5 text-muted-foreground text-sm">
-			{note}
-		</div>
-	) : null;
+	return note ? <PaneCallout>{note}</PaneCallout> : null;
 }

@@ -293,7 +293,12 @@ export function RunsWorkbench({ children }: { children: ReactNode }) {
 				)}
 			</div>
 			<NewRunHost
-				isOpen={isNewRunOpen || location.newRun}
+				isOpen={
+					isNewRunOpen ||
+					// The settings of the run fill the form, so it waits for them.
+					(location.newRun && (location.runId === null || !!run))
+				}
+				from={location.newRun ? run : null}
 				dataset={location.dataset}
 				model={location.model}
 				defaultProjectId={
@@ -301,8 +306,15 @@ export function RunsWorkbench({ children }: { children: ReactNode }) {
 				}
 				onOpenChange={(isOpen) => {
 					setNewRunOpen(isOpen);
-					if (!isOpen && location.newRun)
+					if (isOpen || !location.newRun) return;
+					if (location.runId === null)
 						void navigate({ to: "/training", replace: true });
+					else
+						void navigate({
+							to: "/training/$runId",
+							params: { runId: location.runId },
+							replace: true,
+						});
 				}}
 				onStarted={openRun}
 				onAskAgent={agent.startTraining}

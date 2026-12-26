@@ -1,6 +1,6 @@
 import { Trans } from "@lingui/react/macro";
 import { useFormat } from "@superset/i18n/use-format";
-import type { ReactNode } from "react";
+import { PaneSummary } from "../../../../../components/PaneSummary";
 import { TermHint } from "../../../../../components/TermHint";
 import type { RunRecord } from "../../../../../types";
 import { metricDirection } from "../../../../../utils/bestRunByMetric";
@@ -40,12 +40,14 @@ export function RunVerdict({
 		const first = reported[0];
 		const last = reported.at(-1);
 		if (!key || !first || !last)
-			return <Verdict title={<Trans>Waiting for the first metrics</Trans>} />;
+			return (
+				<PaneSummary title={<Trans>Waiting for the first metrics</Trans>} />
+			);
 		const metric = metricLabel(key);
 		const from = number(key, first.values[key] ?? 0);
 		const to = number(key, last.values[key] ?? 0);
 		return (
-			<Verdict
+			<PaneSummary
 				title={
 					<Trans>
 						{metric} is {to} at step {formatNumber(last.step)}
@@ -55,7 +57,7 @@ export function RunVerdict({
 				<Trans>
 					It was {from} at step {formatNumber(first.step)}.
 				</Trans>
-			</Verdict>
+			</PaneSummary>
 		);
 	}
 
@@ -65,7 +67,7 @@ export function RunVerdict({
 	const direction = metricDirection(headline.key);
 	if (previousBest === null || !direction)
 		return (
-			<Verdict
+			<PaneSummary
 				title={
 					<Trans>
 						{metric}: {value}
@@ -77,7 +79,7 @@ export function RunVerdict({
 						This is the first result with this script, model and data.
 					</Trans>
 				)}
-			</Verdict>
+			</PaneSummary>
 		);
 	const before = number(headline.key, previousBest);
 	const gain =
@@ -97,13 +99,15 @@ export function RunVerdict({
 		)
 	)
 		return (
-			<Verdict title={<Trans>About the same as the best earlier run</Trans>}>
+			<PaneSummary
+				title={<Trans>About the same as the best earlier run</Trans>}
+			>
 				{comparison} <Trans>A gap this small can be luck.</Trans>
-			</Verdict>
+			</PaneSummary>
 		);
 	if (gain > 0)
 		return (
-			<Verdict
+			<PaneSummary
 				title={
 					isRepeated ? (
 						<Trans>Better than every earlier run</Trans>
@@ -121,10 +125,10 @@ export function RunVerdict({
 						<TermHint term="seed" />
 					</>
 				)}
-			</Verdict>
+			</PaneSummary>
 		);
 	return (
-		<Verdict
+		<PaneSummary
 			title={
 				gain === 0 ? (
 					<Trans>Same as the best earlier run</Trans>
@@ -134,25 +138,6 @@ export function RunVerdict({
 			}
 		>
 			{comparison}
-		</Verdict>
-	);
-}
-
-function Verdict({
-	title,
-	children,
-}: {
-	title: ReactNode;
-	children?: ReactNode;
-}) {
-	return (
-		<section className="space-y-0.5">
-			<h2 className="font-semibold text-[15px] leading-snug">{title}</h2>
-			{children && (
-				<p className="max-w-prose text-[13px] text-muted-foreground">
-					{children}
-				</p>
-			)}
-		</section>
+		</PaneSummary>
 	);
 }

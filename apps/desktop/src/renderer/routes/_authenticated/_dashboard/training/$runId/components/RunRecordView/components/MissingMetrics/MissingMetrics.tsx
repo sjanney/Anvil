@@ -8,7 +8,7 @@ with open(os.environ["ANVIL_RUN_DIR"] + "/metrics.jsonl", "a") as file:
 /** Shows how a script reports metrics when Anvil found none. */
 export function MissingMetrics() {
 	return (
-		<section className="mt-6 space-y-3 rounded-xl border border-border bg-card px-4 py-4 text-sm">
+		<section className="space-y-2.5 rounded-lg border border-border/70 bg-[var(--anvil-surface)] p-3 text-[13px]">
 			<div className="space-y-1">
 				<h2 className="font-medium">
 					<Trans>No metrics found</Trans>

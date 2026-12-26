@@ -356,6 +356,12 @@ export const PaidRunsOff: Story = {
 			},
 		},
 	},
+	play: async ({ canvasElement }) => {
+		const dialog = within(canvasElement.ownerDocument.body);
+		await waitFor(() =>
+			expect(dialog.getByRole("combobox", { name: "Project" })).toHaveFocus(),
+		);
+	},
 };
 
 export const OlderHost: Story = {

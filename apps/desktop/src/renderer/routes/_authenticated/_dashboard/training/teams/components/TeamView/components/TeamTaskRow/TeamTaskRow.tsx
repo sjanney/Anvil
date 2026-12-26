@@ -1,9 +1,10 @@
 import { Trans, useLingui } from "@lingui/react/macro";
 import { useFormat } from "@superset/i18n/use-format";
 import { Button } from "@superset/ui/button";
-import { cn } from "@superset/ui/utils";
 import { type ReactNode, useId, useState } from "react";
 import { LuExternalLink, LuSquare } from "react-icons/lu";
+import { StatusTag } from "../../../../../components/StatusTag";
+import { ROW_RULE } from "../../../../../constants";
 import { useTaskStatusLabel } from "../../../../hooks/useTaskStatusLabel";
 import type { TeamTask } from "../../../../types";
 import { TeamTaskGlyph } from "../../../TeamTaskGlyph";
@@ -96,8 +97,8 @@ export function TeamTaskRow({
 	];
 
 	return (
-		<li className="border-border border-t">
-			<div className="group/row relative flex h-[30px] items-center gap-2 px-2 hover:bg-fill-hover">
+		<li className={ROW_RULE}>
+			<div className="group/row relative flex h-8 items-center gap-2 px-3 hover:bg-fill-hover">
 				<TeamTaskGlyph status={task.status} workerState={task.workerState} />
 				<button
 					type="button"
@@ -105,19 +106,19 @@ export function TeamTaskRow({
 					aria-controls={isExpanded ? detailsId : undefined}
 					title={title}
 					onClick={() => setExpanded(!isExpanded)}
-					className="min-w-0 flex-1 truncate text-left outline-none after:absolute after:inset-0 focus-visible:after:ring-2 focus-visible:after:ring-ring/60 focus-visible:after:ring-inset"
+					className="min-w-0 flex-1 truncate text-left outline-none after:absolute after:inset-0 after:rounded-md focus-visible:after:ring-2 focus-visible:after:ring-ring/60 focus-visible:after:ring-inset"
 				>
 					{title}
 				</button>
-				<span
-					className={cn(
-						"shrink-0 truncate text-muted-foreground",
-						task.status === "failed" && "text-destructive",
-						(task.status === "blocked" || needsYou) && "text-foreground",
-					)}
-				>
-					{statusLabel}
-				</span>
+				{task.status === "failed" ? (
+					<StatusTag tone="problem">{statusLabel}</StatusTag>
+				) : task.status === "blocked" || needsYou ? (
+					<StatusTag tone="warning">{statusLabel}</StatusTag>
+				) : (
+					<span className="shrink-0 truncate text-muted-foreground">
+						{statusLabel}
+					</span>
+				)}
 				<span className="hidden w-16 shrink-0 truncate text-right text-muted-foreground text-xs @min-[560px]:inline">
 					{task.agent}
 				</span>
@@ -134,7 +135,7 @@ export function TeamTaskRow({
 							className="col-start-1 text-muted-foreground"
 							onClick={onStop}
 						>
-							<LuSquare aria-hidden className="size-3" />
+							<LuSquare aria-hidden className="size-2.5 fill-current" />
 						</Button>
 					)}
 					{onOpen && (
@@ -154,7 +155,7 @@ export function TeamTaskRow({
 			{isExpanded && (
 				<dl
 					id={detailsId}
-					className="grid select-text grid-cols-[6rem_minmax(0,1fr)] gap-x-3 gap-y-1.5 pt-1 pr-2 pb-3 pl-[30px]"
+					className="grid select-text grid-cols-[6rem_minmax(0,1fr)] gap-x-3 gap-y-1.5 pt-1 pr-3 pb-3 pl-[34px]"
 				>
 					{details
 						.filter(({ value }) => value)

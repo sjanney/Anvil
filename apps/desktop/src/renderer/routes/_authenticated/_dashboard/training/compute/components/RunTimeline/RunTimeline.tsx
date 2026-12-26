@@ -4,6 +4,8 @@ import { useFormat } from "@superset/i18n/use-format";
 import { cn } from "@superset/ui/utils";
 import { Link } from "@tanstack/react-router";
 import { isContactLost } from "../../../../utils/runPlace";
+import { PaneSection } from "../../../components/PaneSection";
+import { StatusTag } from "../../../components/StatusTag";
 import { useRunStatusLabel } from "../../../hooks/useRunStatusLabel";
 import type { TrainingRunRow } from "../../../types";
 import { useProcessorName } from "../../hooks/useProcessorName";
@@ -35,10 +37,7 @@ export function RunTimeline({
 	const statusLabel = useRunStatusLabel();
 	const from = now - WINDOW_MS;
 	return (
-		<section className="min-w-0 space-y-2">
-			<h3 className="text-muted-foreground text-xs">
-				<Trans>Who used what, last 2 hours</Trans>
-			</h3>
+		<PaneSection framed title={<Trans>Who used what, last 2 hours</Trans>}>
 			<div className="grid grid-cols-[minmax(3rem,auto)_minmax(0,1fr)_auto] items-center gap-x-3 gap-y-1.5 text-[13px]">
 				{processors.map((processor) => {
 					const { spans, busy } = runSpans(
@@ -96,13 +95,12 @@ export function RunTimeline({
 									);
 								})}
 							</div>
-							<span
-								className={cn(
-									"text-right text-muted-foreground tabular-nums",
-									isLost && "text-warning",
+							<span className="text-right text-muted-foreground tabular-nums">
+								{isLost ? (
+									<StatusTag tone="warning">{t`No answer`}</StatusTag>
+								) : (
+									t`${share} busy`
 								)}
-							>
-								{isLost ? t`No answer` : t`${share} busy`}
 							</span>
 						</div>
 					);
@@ -113,6 +111,6 @@ export function RunTimeline({
 					))}
 				</div>
 			</div>
-		</section>
+		</PaneSection>
 	);
 }

@@ -4,9 +4,14 @@ import { toast } from "@superset/ui/sonner";
 import { useState } from "react";
 import { useFolderFirstImport } from "renderer/routes/_authenticated/_dashboard/components/AddRepositoryModals/hooks/useFolderFirstImport";
 import { useAnvilPlaces } from "../../../../../hooks/useAnvilPlaces";
-import { clearDrafts, patchDraft } from "../../../../hooks/useDraftState";
+import {
+	clearDrafts,
+	patchDraft,
+	setDraft,
+} from "../../../../hooks/useDraftState";
 import { useTestModels } from "../../../../hooks/useTestModels";
 import { useTrainingRuns } from "../../../../hooks/useTrainingRuns";
+import type { RunRecord } from "../../../../types";
 import { NewRunDialog } from "../../../NewRunDialog";
 import { DataCheck } from "../../../NewRunDialog/components/DataCheck";
 import { FilesToSave } from "../../../NewRunDialog/components/FilesToSave";
@@ -15,13 +20,18 @@ import {
 	type FineTuneDraft,
 } from "../../../NewRunDialog/components/FineTuneFields";
 import { TrainingSetup } from "../../../TrainingSetup";
+import { changeRunDrafts } from "./utils/changeRunDrafts";
 
 const DRAFT = "newRun";
+/** Apart from the form above, so that what was typed there stays. */
+const CHANGE_DRAFT = "changeRun";
 
 interface NewRunHostProps {
 	isOpen: boolean;
 	dataset: string | undefined;
 	model: string | undefined;
+	/** The run whose settings fill the form. */
+	from?: RunRecord | null;
 	defaultProjectId: string | undefined;
 	onOpenChange: (isOpen: boolean) => void;
 	onStarted: (runId: string) => void;
@@ -36,14 +46,22 @@ export function NewRunHost(props: NewRunHostProps) {
 function OpenNewRun({
 	dataset,
 	model,
+	from,
 	defaultProjectId,
 	onOpenChange,
 	onStarted,
 	onAskAgent,
 }: NewRunHostProps) {
 	const { t } = useLingui();
-	// A model or dataset page chose what to train, over what the form held.
+	const draftKey = from ? CHANGE_DRAFT : DRAFT;
+	// Another page chose what to train, over what the form held.
 	useState(() => {
+		if (from) {
+			clearDrafts(`${CHANGE_DRAFT}.`);
+			for (const [field, value] of Object.entries(changeRunDrafts(from)))
+				setDraft(`${CHANGE_DRAFT}.${field}`, value);
+			return;
+		}
 		if (!dataset && !model) return;
 		clearDrafts(`${DRAFT}.recipe`);
 		clearDrafts(`${DRAFT}.advanced`);
@@ -67,7 +85,7 @@ function OpenNewRun({
 			projects={projects}
 			defaultProjectId={defaultProjectId}
 			filesToSave={(projectId) => <FilesToSave projectId={projectId} />}
-			draftKey={DRAFT}
+			draftKey={draftKey}
 			downloadedModels={tested
 				.filter(({ kind }) => kind === "model")
 				.map(({ name }) => name)}
@@ -81,6 +99,7 @@ function OpenNewRun({
 			onLaunch={(input) =>
 				launch.mutate(input, {
 					onSuccess: (run) => {
+						clearDrafts(`${draftKey}.`);
 						onOpenChange(false);
 						if (run) onStarted(run.id);
 					},

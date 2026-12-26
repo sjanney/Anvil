@@ -1,5 +1,5 @@
 import type { RunMetricSample } from "@anvil/core";
-import { Trans } from "@lingui/react/macro";
+import { Trans, useLingui } from "@lingui/react/macro";
 import { useFormat } from "@superset/i18n/use-format";
 import { Button } from "@superset/ui/button";
 import {
@@ -15,9 +15,8 @@ import {
 	SelectValue,
 } from "@superset/ui/select";
 import { Toggle } from "@superset/ui/toggle";
-import { cn } from "@superset/ui/utils";
 import { useReducedMotion } from "framer-motion";
-import { useRef, useState } from "react";
+import { type ReactNode, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import {
 	CartesianGrid,
@@ -25,17 +24,20 @@ import {
 	LineChart,
 	ReferenceArea,
 	ReferenceDot,
+	ReferenceLine,
 	XAxis,
 	YAxis,
 } from "recharts";
 import { AnvilMetricNumber } from "../../../components/AnvilMetricNumber";
-import { RUN_COLORS, RUN_DASHES } from "../../constants";
+import { CHOICE, CHOICE_GROUP, RUN_COLORS, RUN_DASHES } from "../../constants";
 import {
 	defaultMetric,
 	isTrainedTokens,
 	metricFormat,
 	metricLabel,
 } from "../../utils/runMetrics";
+import { PaneSection } from "../PaneSection";
+import { BestPointLabel } from "./components/BestPointLabel";
 import { CurveEndPoint } from "./components/CurveEndPoint";
 import { SavePictureButton } from "./components/SavePictureButton";
 import { useDragZoom } from "./hooks/useDragZoom";
@@ -49,9 +51,15 @@ interface RunProgressChartProps {
 	compact?: boolean;
 	/** The run still trains, so its last point is not its result. */
 	live?: boolean;
+	/** The point to mark: after it, the curve only got worse. */
+	best?: { series: number; metric: string; step: number };
+	/** What the curve means. Follows the legend. */
+	children?: ReactNode;
 }
 
 const REDRAW_MS = 400;
+/** Before this share of the width, the label goes after the line. */
+const EARLY = 0.3;
 /** With fewer points there is no noise to hide. */
 const MIN_SMOOTH_POINTS = 10;
 
@@ -59,7 +67,10 @@ export function RunProgressChart({
 	series,
 	compact = false,
 	live = false,
+	best,
+	children,
 }: RunProgressChartProps) {
+	const { t } = useLingui();
 	const { formatNumber } = useFormat();
 	const reducedMotion = useReducedMotion();
 	const [overlay, setOverlay] = useState<HTMLDivElement | null>(null);
@@ -176,114 +187,19 @@ export function RunProgressChart({
 	const shortValue = (value: number) =>
 		formatNumber(value, metricFormat(metric, value));
 
-	return (
-		<section className={cn("min-w-0", !compact && "space-y-2")}>
-			<div
-				className={cn(
-					"flex flex-wrap items-center justify-between gap-2",
-					compact && "sr-only",
-				)}
-			>
-				<div className="flex items-baseline gap-2">
-					<h3 className="font-medium text-sm">
-						<Trans>Progress</Trans>
-					</h3>
-					{!compact && last?.run0 !== undefined && (
-						<AnvilMetricNumber
-							key={metric}
-							metric={metric}
-							value={last.run0}
-							className="text-muted-foreground text-sm tabular-nums"
-						/>
-					)}
-				</div>
-				{!compact && (
-					<div className="ml-auto flex items-center gap-1">
-						{isZoomed && (
-							<Button
-								type="button"
-								size="sm"
-								variant="ghost"
-								className="text-xs"
-								onClick={zoom.reset}
-							>
-								<Trans>Reset zoom</Trans>
-							</Button>
-						)}
-						{canTime && (
-							<Toggle
-								size="sm"
-								className="text-xs"
-								pressed={isTime}
-								onPressedChange={chooseAxis("time")}
-							>
-								<Trans>By time</Trans>
-							</Toggle>
-						)}
-						{canTokens && (
-							<Toggle
-								size="sm"
-								className="text-xs"
-								pressed={isTokens}
-								onPressedChange={chooseAxis("tokens")}
-							>
-								<Trans>By tokens</Trans>
-							</Toggle>
-						)}
-						{canSmooth && (
-							<Toggle
-								size="sm"
-								className="text-xs"
-								pressed={isSmooth}
-								onPressedChange={setSmooth}
-							>
-								<Trans>Smooth</Trans>
-							</Toggle>
-						)}
-						{canLog && (
-							<Toggle
-								size="sm"
-								className="text-xs"
-								pressed={isLog}
-								onPressedChange={setLog}
-							>
-								<Trans>Log scale</Trans>
-							</Toggle>
-						)}
-						<SavePictureButton
-							title={metricLabel(metric)}
-							legend={shown.map(({ name, index }) => ({
-								name,
-								color: RUN_COLORS[index % RUN_COLORS.length] ?? "",
-								dash: RUN_DASHES[index % RUN_DASHES.length],
-							}))}
-							findChart={() =>
-								chartRef.current?.querySelector<SVGSVGElement>(
-									"svg.recharts-surface",
-								)
-							}
-						/>
-					</div>
-				)}
-				{!compact && metrics.length > 1 ? (
-					<Select value={metric} onValueChange={setSelectedMetric}>
-						<SelectTrigger className="h-8 min-w-32">
-							<SelectValue />
-						</SelectTrigger>
-						<SelectContent>
-							{metrics.map((key) => (
-								<SelectItem key={key} value={key}>
-									{metricLabel(key)}
-								</SelectItem>
-							))}
-						</SelectContent>
-					</Select>
-				) : (
-					<span className="text-muted-foreground text-xs">
-						{metricLabel(metric)}
-					</span>
-				)}
-			</div>
+	const first = visible[0]?.x ?? 0;
+	const end = visible.at(-1)?.x ?? 0;
+	const marked =
+		!compact && best?.metric === metric
+			? curves
+					.find(({ index }) => index === best.series)
+					?.points.find(
+						({ step, x }) => step === best.step && x >= first && x <= end,
+					)
+			: undefined;
+
+	const chart = (
+		<>
 			<div ref={chartRef} className="relative">
 				<ChartContainer
 					config={config}
@@ -350,6 +266,28 @@ export function RunProgressChart({
 								/>
 							}
 						/>
+						{marked && (
+							<ReferenceArea
+								x1={marked.x}
+								x2={end}
+								fill="var(--warning)"
+								fillOpacity={0.09}
+							/>
+						)}
+						{marked && (
+							<ReferenceLine
+								x={marked.x}
+								stroke="var(--muted-foreground)"
+								strokeDasharray="3 3"
+								label={
+									<BestPointLabel
+										isEarly={marked.x - first < (end - first) * EARLY}
+										value={t`Best: ${shortValue(marked.value)}`}
+										step={t`Step ${formatNumber(marked.step)}`}
+									/>
+								}
+							/>
+						)}
 						{shown.map(({ index, ...entry }) => (
 							<Line
 								key={`${entry.name}-${index}`}
@@ -391,6 +329,16 @@ export function RunProgressChart({
 								x2={Math.min(zoom.selection.to, visible.at(-1)?.x ?? 0)}
 								fill="var(--foreground)"
 								fillOpacity={0.1}
+							/>
+						)}
+						{marked && (
+							<ReferenceDot
+								x={marked.x}
+								y={marked.value}
+								r={5}
+								fill="var(--highlight)"
+								stroke="var(--background)"
+								strokeWidth={2}
 							/>
 						)}
 						{last && visible.includes(last) && (
@@ -443,6 +391,124 @@ export function RunProgressChart({
 					))}
 				</ul>
 			)}
-		</section>
+		</>
+	);
+	if (compact)
+		return (
+			<section className="min-w-0">
+				<h3 className="sr-only">
+					<Trans>Progress</Trans>
+				</h3>
+				{chart}
+			</section>
+		);
+	return (
+		<PaneSection
+			framed
+			title={<Trans>Progress</Trans>}
+			note={
+				last?.run0 !== undefined && (
+					<AnvilMetricNumber
+						key={metric}
+						metric={metric}
+						value={last.run0}
+						className="text-[13px] text-muted-foreground tabular-nums"
+					/>
+				)
+			}
+			actions={
+				<>
+					{isZoomed && (
+						<Button
+							type="button"
+							size="xs"
+							variant="ghost"
+							onClick={zoom.reset}
+						>
+							<Trans>Reset zoom</Trans>
+						</Button>
+					)}
+					{(canTime || canTokens || canSmooth || canLog) && (
+						<div className={CHOICE_GROUP}>
+							{canTime && (
+								<Toggle
+									className={CHOICE}
+									pressed={isTime}
+									onPressedChange={chooseAxis("time")}
+								>
+									<Trans>By time</Trans>
+								</Toggle>
+							)}
+							{canTokens && (
+								<Toggle
+									className={CHOICE}
+									pressed={isTokens}
+									onPressedChange={chooseAxis("tokens")}
+								>
+									<Trans>By tokens</Trans>
+								</Toggle>
+							)}
+							{canSmooth && (
+								<Toggle
+									className={CHOICE}
+									pressed={isSmooth}
+									onPressedChange={setSmooth}
+								>
+									<Trans>Smooth</Trans>
+								</Toggle>
+							)}
+							{canLog && (
+								<Toggle
+									className={CHOICE}
+									pressed={isLog}
+									onPressedChange={setLog}
+								>
+									<Trans>Log scale</Trans>
+								</Toggle>
+							)}
+						</div>
+					)}
+					{metrics.length > 1 ? (
+						<Select value={metric} onValueChange={setSelectedMetric}>
+							<SelectTrigger
+								size="sm"
+								className="min-w-28 text-xs data-[size=sm]:h-6"
+							>
+								<SelectValue />
+							</SelectTrigger>
+							<SelectContent>
+								{metrics.map((key) => (
+									<SelectItem key={key} value={key}>
+										{metricLabel(key)}
+									</SelectItem>
+								))}
+							</SelectContent>
+						</Select>
+					) : (
+						<span className="text-muted-foreground text-xs">
+							{metricLabel(metric)}
+						</span>
+					)}
+					<SavePictureButton
+						title={metricLabel(metric)}
+						legend={shown.map(({ name, index }) => ({
+							name,
+							color: RUN_COLORS[index % RUN_COLORS.length] ?? "",
+							dash: RUN_DASHES[index % RUN_DASHES.length],
+						}))}
+						findChart={() =>
+							chartRef.current?.querySelector<SVGSVGElement>(
+								"svg.recharts-surface",
+							)
+						}
+					/>
+				</>
+			}
+		>
+			<div className="space-y-2">
+				{chart}
+				{children}
+			</div>
+		</PaneSection>
 	);
 }

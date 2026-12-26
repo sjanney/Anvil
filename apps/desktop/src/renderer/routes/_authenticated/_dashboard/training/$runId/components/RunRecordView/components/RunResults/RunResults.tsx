@@ -1,11 +1,11 @@
 import { Trans } from "@lingui/react/macro";
 import { useFormat } from "@superset/i18n/use-format";
 import { cn } from "@superset/ui/utils";
+import { PaneSection } from "../../../../../components/PaneSection";
 import { TABLE_CELL, TABLE_HEAD } from "../../../../../constants";
-import { metricDirection } from "../../../../../utils/bestRunByMetric";
+import { metricChange } from "../../../../../utils/metricChange";
 import {
 	headlineMetric,
-	isShare,
 	metricFormat,
 	metricLabel,
 } from "../../../../../utils/runMetrics";
@@ -33,81 +33,76 @@ export function RunResults({
 	const number = (key: string, value: number) =>
 		formatNumber(value, metricFormat(key, value));
 	return (
-		<table className="w-full table-fixed text-[13px]">
-			<thead>
-				<tr>
-					<th scope="col" className={cn(TABLE_HEAD, "w-2/5 text-left")}>
-						<Trans>Result</Trans>
-					</th>
-					<th scope="col" className={cn(TABLE_HEAD, "text-right")}>
-						<Trans>This run</Trans>
-					</th>
-					{hasPrevious && (
-						<>
-							<th scope="col" className={cn(TABLE_HEAD, "text-right")}>
-								{shared ? (
-									<Trans>Shared result</Trans>
-								) : (
-									<Trans>Best before</Trans>
+		<PaneSection title={<Trans>Results</Trans>}>
+			<table className="w-full table-fixed text-[13px]">
+				<thead>
+					<tr>
+						<th scope="col" className={cn(TABLE_HEAD, "w-2/5 text-left")}>
+							<Trans>Result</Trans>
+						</th>
+						<th scope="col" className={cn(TABLE_HEAD, "text-right")}>
+							<Trans>This run</Trans>
+						</th>
+						{hasPrevious && (
+							<>
+								<th scope="col" className={cn(TABLE_HEAD, "text-right")}>
+									{shared ? (
+										<Trans>Shared result</Trans>
+									) : (
+										<Trans>Best before</Trans>
+									)}
+								</th>
+								<th scope="col" className={cn(TABLE_HEAD, "text-right")}>
+									<Trans>Change</Trans>
+								</th>
+							</>
+						)}
+					</tr>
+				</thead>
+				<tbody>
+					{rows.map(([key, value]) => {
+						const before = compared[key] ?? null;
+						const change =
+							before === null ? null : metricChange(key, value, before);
+						return (
+							<tr key={key}>
+								<th
+									scope="row"
+									title={key}
+									className="h-8 truncate border-border border-t text-left font-normal"
+								>
+									{metricLabel(key)}
+								</th>
+								<td
+									title={formatNumber(value)}
+									className={cn(CELL, key === headline && "font-medium")}
+								>
+									{number(key, value)}
+								</td>
+								{hasPrevious && (
+									<>
+										<td className={cn(CELL, "text-muted-foreground")}>
+											{before === null ? "—" : number(key, before)}
+										</td>
+										<td
+											className={cn(
+												CELL,
+												change?.isBetter
+													? "text-[var(--anvil-good)]"
+													: "text-muted-foreground",
+											)}
+										>
+											{change === null
+												? "—"
+												: formatNumber(change.change, change.format)}
+										</td>
+									</>
 								)}
-							</th>
-							<th scope="col" className={cn(TABLE_HEAD, "text-right")}>
-								<Trans>Change</Trans>
-							</th>
-						</>
-					)}
-				</tr>
-			</thead>
-			<tbody>
-				{rows.map(([key, value]) => {
-					const before = compared[key] ?? null;
-					const change = before === null ? null : value - before;
-					const isBetter =
-						change !== null &&
-						change !== 0 &&
-						metricDirection(key) === (change < 0 ? "lower" : "higher");
-					return (
-						<tr key={key}>
-							<th
-								scope="row"
-								title={key}
-								className="h-8 truncate border-border border-t text-left font-normal"
-							>
-								{metricLabel(key)}
-							</th>
-							<td
-								title={formatNumber(value)}
-								className={cn(CELL, key === headline && "font-medium")}
-							>
-								{number(key, value)}
-							</td>
-							{hasPrevious && (
-								<>
-									<td className={cn(CELL, "text-muted-foreground")}>
-										{before === null ? "—" : number(key, before)}
-									</td>
-									<td
-										className={cn(
-											CELL,
-											isBetter
-												? "text-[var(--anvil-good)]"
-												: "text-muted-foreground",
-										)}
-									>
-										{change === null
-											? "—"
-											: formatNumber(change, {
-													...(isShare(key) && { style: "percent" }),
-													signDisplay: "exceptZero",
-													maximumSignificantDigits: 2,
-												})}
-									</td>
-								</>
-							)}
-						</tr>
-					);
-				})}
-			</tbody>
-		</table>
+							</tr>
+						);
+					})}
+				</tbody>
+			</table>
+		</PaneSection>
 	);
 }

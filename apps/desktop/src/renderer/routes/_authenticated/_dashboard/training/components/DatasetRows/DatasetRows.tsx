@@ -21,7 +21,7 @@ export function DatasetRows({
 					{columns.map((column) => (
 						<TableHead
 							key={column}
-							className="h-7 font-normal text-muted-foreground text-xs"
+							className="h-7 font-normal first:pl-0 last:pr-0 text-muted-foreground text-xs"
 						>
 							{column}
 						</TableHead>
@@ -34,7 +34,7 @@ export function DatasetRows({
 						{columns.map((column, index) => (
 							<TableCell
 								key={column}
-								className="min-w-40 max-w-80 whitespace-normal align-top text-xs"
+								className="min-w-40 max-w-80 whitespace-normal align-top text-xs first:pl-0 last:pr-0"
 							>
 								<span className="line-clamp-5 select-text whitespace-pre-wrap break-words">
 									{row[index]}

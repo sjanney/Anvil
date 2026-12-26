@@ -42,6 +42,9 @@ const CLOCK_TICK_MS = 1000;
 export const Route = createFileRoute(
 	"/_authenticated/_dashboard/training/$runId/",
 )({
+	validateSearch: (search: Record<string, unknown>): { newRun?: true } => ({
+		newRun: search.newRun === true ? true : undefined,
+	}),
 	component: RunPage,
 });
 
@@ -206,6 +209,13 @@ function RunPage() {
 			onBack={() => navigate({ to: "/training" })}
 			onCancel={() => cancel.mutate()}
 			onRelaunch={paidRelaunch.relaunch}
+			onChange={() =>
+				void navigate({
+					to: "/training/$runId",
+					params: { runId },
+					search: { newRun: true },
+				})
+			}
 			onGiveUp={confirmGiveUp}
 			onAskAgent={() =>
 				agent.ask(

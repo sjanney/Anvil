@@ -2,6 +2,7 @@ import { Trans } from "@lingui/react/macro";
 import type { ReactNode } from "react";
 import { useFormatBytes } from "../../../../../../hooks/useFormatBytes";
 import type { HubDownloadStatus } from "../../../../../components/HubBrowser";
+import { PaneSummary } from "../../../../../components/PaneSummary";
 import type { TrainingMemory } from "../../../../../utils/trainingMemory";
 import type { modelFit } from "../../../../utils/modelFit";
 
@@ -12,6 +13,7 @@ export interface DownloadProgress {
 
 /** Whether this machine can train the model, then what is missing before it can be used. */
 export function ModelVerdict({
+	icon,
 	weightBytes,
 	fit,
 	memory,
@@ -21,6 +23,7 @@ export function ModelVerdict({
 	progress,
 	freeDiskBytes,
 }: {
+	icon?: ReactNode;
 	weightBytes: number | null;
 	fit: ReturnType<typeof modelFit> | null;
 	memory: TrainingMemory | null;
@@ -82,9 +85,8 @@ export function ModelVerdict({
 		);
 
 	return (
-		<section className="min-w-0 space-y-0.5">
-			<h2 className="font-semibold text-[15px] leading-snug">{title}</h2>
-			<p className="max-w-[80ch] text-[13px] text-muted-foreground">
+		<PaneSummary icon={icon} title={title}>
+			<p>
 				{reason}{" "}
 				{status === "downloading" && progress ? (
 					<Trans>
@@ -135,6 +137,6 @@ export function ModelVerdict({
 					</Trans>
 				)}
 			</p>
-		</section>
+		</PaneSummary>
 	);
 }

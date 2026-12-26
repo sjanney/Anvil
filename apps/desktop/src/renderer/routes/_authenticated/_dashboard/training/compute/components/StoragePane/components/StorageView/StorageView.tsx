@@ -7,9 +7,14 @@ import { Link } from "@tanstack/react-router";
 import { type ReactNode, useState } from "react";
 import { LuTrash2 } from "react-icons/lu";
 import { useFormatBytes } from "../../../../../../hooks/useFormatBytes";
-import { RUN_COLORS, TABLE_CELL, TABLE_HEAD } from "../../../../../constants";
+import { PaneSummary } from "../../../../../components/PaneSummary";
+import {
+	PANE_SURFACE,
+	RUN_COLORS,
+	TABLE_CELL,
+	TABLE_HEAD,
+} from "../../../../../constants";
 import { ComputePane } from "../../../ComputePane";
-import { ComputeVerdict } from "../../../ComputeVerdict";
 import type { StoredItem } from "../../utils/deleteItems";
 import { CodeSpace, type CodeSpaceProps } from "../CodeSpace";
 
@@ -100,7 +105,7 @@ export function StorageView({
 		<ComputePane back={back} title={<Trans>Storage</Trans>}>
 			{storage && parts && (
 				<>
-					<ComputeVerdict
+					<PaneSummary
 						title={
 							storage.freeBytes === null ? (
 								<Trans>Models and runs use {used}</Trans>
@@ -122,9 +127,9 @@ export function StorageView({
 								of it.
 							</Trans>
 						)}
-					</ComputeVerdict>
+					</PaneSummary>
 					{usedBytes > 0 && (
-						<figure className="space-y-2.5">
+						<figure className={cn(PANE_SURFACE, "space-y-2.5 p-3")}>
 							<div
 								aria-hidden
 								className="flex h-3.5 gap-0.5 overflow-hidden rounded-sm"
@@ -209,106 +214,113 @@ export function StorageView({
 				</div>
 			)}
 			{rows.length > 0 && (
-				<table className="w-full table-fixed text-[13px]">
-					<thead>
-						<tr>
-							<th scope="col" className={cn(TABLE_HEAD, "w-7")}>
-								<span className="sr-only">
-									<Trans>Select</Trans>
-								</span>
-							</th>
-							<th scope="col" className={cn(TABLE_HEAD, "text-left")}>
-								<Trans>Name</Trans>
-							</th>
-							<th scope="col" className={cn(TABLE_HEAD, "w-24 pl-4 text-left")}>
-								<Trans context="model or run">Kind</Trans>
-							</th>
-							<th
-								scope="col"
-								className={cn(TABLE_HEAD, "w-24 pl-4 text-right")}
-							>
-								<Trans>Size</Trans>
-							</th>
-							<th scope="col" className={cn(TABLE_HEAD, "w-10")}>
-								<span className="sr-only">
-									<Trans>Delete</Trans>
-								</span>
-							</th>
-						</tr>
-					</thead>
-					<tbody>
-						{rows.map((row) => (
-							<tr key={keyOf(row)}>
-								<td className={cn(TABLE_CELL, "text-left")}>
-									<Checkbox
-										aria-label={t`Select ${row.name}`}
-										className="block"
-										checked={picked.has(keyOf(row))}
-										disabled={isDeleting || activeRunIds.has(row.id)}
-										onCheckedChange={(checked) =>
-											pick(keyOf(row), checked === true)
-										}
-									/>
-								</td>
-								<th
-									scope="row"
-									className={cn(TABLE_CELL, "truncate text-left font-normal")}
-								>
-									{row.kind === "model" ? (
-										<Link
-											to="/training/models"
-											search={{ tab: "downloaded", id: row.id }}
-											title={row.name}
-											className="hover:underline"
-										>
-											{row.name}
-										</Link>
-									) : (
-										<Link
-											to="/training/$runId"
-											params={{ runId: row.id }}
-											title={row.name}
-											className="hover:underline"
-										>
-											{row.name}
-										</Link>
-									)}
-									{row.seed !== null && (
-										<span className="ml-1.5 text-muted-foreground tabular-nums">
-											{t`seed ${formatNumber(row.seed)}`}
-										</span>
-									)}
+				<div className="border-border border-t pt-1">
+					<table className="w-full table-fixed text-[13px]">
+						<thead>
+							<tr>
+								<th scope="col" className={cn(TABLE_HEAD, "w-7")}>
+									<span className="sr-only">
+										<Trans>Select</Trans>
+									</span>
 								</th>
-								<td className={cn(TABLE_CELL, "pl-4 text-muted-foreground")}>
-									{row.kind === "model" ? (
-										<Trans>Model</Trans>
-									) : (
-										<Trans context="a training run">Run</Trans>
-									)}
-								</td>
-								<td className={cn(TABLE_CELL, "pl-4 text-right tabular-nums")}>
-									{formatBytes(row.bytes)}
-								</td>
-								<td className={cn(TABLE_CELL, "text-right")}>
-									<Button
-										size="icon-xs"
-										variant="ghost"
-										className="text-muted-foreground"
-										aria-label={t`Delete ${row.name}`}
-										disabled={isDeleting || activeRunIds.has(row.id)}
-										onClick={() =>
-											row.kind === "model"
-												? onDeleteModel(row.id)
-												: onDeleteRun(row.id, row.name)
-										}
-									>
-										<LuTrash2 aria-hidden className="size-3.5" />
-									</Button>
-								</td>
+								<th scope="col" className={cn(TABLE_HEAD, "text-left")}>
+									<Trans>Name</Trans>
+								</th>
+								<th
+									scope="col"
+									className={cn(TABLE_HEAD, "w-24 pl-4 text-left")}
+								>
+									<Trans context="model or run">Kind</Trans>
+								</th>
+								<th
+									scope="col"
+									className={cn(TABLE_HEAD, "w-24 pl-4 text-right")}
+								>
+									<Trans>Size</Trans>
+								</th>
+								<th scope="col" className={cn(TABLE_HEAD, "w-10")}>
+									<span className="sr-only">
+										<Trans>Delete</Trans>
+									</span>
+								</th>
 							</tr>
-						))}
-					</tbody>
-				</table>
+						</thead>
+						<tbody>
+							{rows.map((row) => (
+								<tr key={keyOf(row)}>
+									<td className={cn(TABLE_CELL, "text-left")}>
+										<Checkbox
+											aria-label={t`Select ${row.name}`}
+											className="block"
+											checked={picked.has(keyOf(row))}
+											disabled={isDeleting || activeRunIds.has(row.id)}
+											onCheckedChange={(checked) =>
+												pick(keyOf(row), checked === true)
+											}
+										/>
+									</td>
+									<th
+										scope="row"
+										className={cn(TABLE_CELL, "truncate text-left font-normal")}
+									>
+										{row.kind === "model" ? (
+											<Link
+												to="/training/models"
+												search={{ tab: "downloaded", id: row.id }}
+												title={row.name}
+												className="hover:underline"
+											>
+												{row.name}
+											</Link>
+										) : (
+											<Link
+												to="/training/$runId"
+												params={{ runId: row.id }}
+												title={row.name}
+												className="hover:underline"
+											>
+												{row.name}
+											</Link>
+										)}
+										{row.seed !== null && (
+											<span className="ml-1.5 text-muted-foreground tabular-nums">
+												{t`seed ${formatNumber(row.seed)}`}
+											</span>
+										)}
+									</th>
+									<td className={cn(TABLE_CELL, "pl-4 text-muted-foreground")}>
+										{row.kind === "model" ? (
+											<Trans>Model</Trans>
+										) : (
+											<Trans context="a training run">Run</Trans>
+										)}
+									</td>
+									<td
+										className={cn(TABLE_CELL, "pl-4 text-right tabular-nums")}
+									>
+										{formatBytes(row.bytes)}
+									</td>
+									<td className={cn(TABLE_CELL, "text-right")}>
+										<Button
+											size="icon-xs"
+											variant="ghost"
+											className="text-muted-foreground"
+											aria-label={t`Delete ${row.name}`}
+											disabled={isDeleting || activeRunIds.has(row.id)}
+											onClick={() =>
+												row.kind === "model"
+													? onDeleteModel(row.id)
+													: onDeleteRun(row.id, row.name)
+											}
+										>
+											<LuTrash2 aria-hidden className="size-3.5" />
+										</Button>
+									</td>
+								</tr>
+							))}
+						</tbody>
+					</table>
+				</div>
 			)}
 			{code && <CodeSpace {...code} />}
 		</ComputePane>

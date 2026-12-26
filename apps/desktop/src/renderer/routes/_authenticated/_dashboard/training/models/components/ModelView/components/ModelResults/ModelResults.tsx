@@ -4,6 +4,7 @@ import { cn } from "@superset/ui/utils";
 import { Link } from "@tanstack/react-router";
 import type { ReactNode } from "react";
 import { useFormatBytes } from "../../../../../../hooks/useFormatBytes";
+import { PaneSection } from "../../../../../components/PaneSection";
 import { TABLE_CELL, TABLE_HEAD } from "../../../../../constants";
 import { distinctNames } from "../../../../../utils/distinctNames";
 import { metricFormat, metricLabel } from "../../../../../utils/runMetrics";
@@ -55,10 +56,7 @@ export function ModelResults({ results }: { results: ModelResult[] }) {
 	].filter(({ read }) => results.some((result) => read(result) !== null));
 
 	return (
-		<section className="@container">
-			<h3 className="text-muted-foreground text-xs">
-				<Trans>Your results with this model</Trans>
-			</h3>
+		<PaneSection title={<Trans>Your results with this model</Trans>}>
 			<div className="overflow-x-auto">
 				<table className="w-full text-[13px]">
 					<thead>
@@ -139,6 +137,6 @@ export function ModelResults({ results }: { results: ModelResult[] }) {
 					</tbody>
 				</table>
 			</div>
-		</section>
+		</PaneSection>
 	);
 }

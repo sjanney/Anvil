@@ -2,9 +2,11 @@ import { Trans } from "@lingui/react/macro";
 import { useFormat } from "@superset/i18n/use-format";
 import { Button } from "@superset/ui/button";
 import { ToggleGroup, ToggleGroupItem } from "@superset/ui/toggle-group";
+import { cn } from "@superset/ui/utils";
 import { useState } from "react";
 import { LuCheck, LuX } from "react-icons/lu";
-import { RecordSection } from "renderer/routes/_authenticated/_dashboard/components/RecordSection";
+import { PaneSection } from "../../../components/PaneSection";
+import { CHOICE, CHOICE_GROUP, ROW_RULE } from "../../../constants";
 
 const PAGE = 20;
 
@@ -25,53 +27,54 @@ export function EvalAnswers({ answers }: { answers: EvalAnswer[] }) {
 	const cut = answers.filter((entry) => entry.cut);
 	const shown = { all: answers, wrong, cut }[filter];
 	return (
-		<RecordSection
+		<PaneSection
+			flush
 			title={<Trans>Answers</Trans>}
-			className="mt-6 max-w-none space-y-3"
-		>
-			<ToggleGroup
-				type="single"
-				size="sm"
-				variant="outline"
-				value={filter}
-				onValueChange={(value) => {
-					if (value === "all" || value === "wrong" || value === "cut")
-						setFilter(value);
-				}}
-			>
-				<ToggleGroupItem value="all" className="px-3">
-					<Trans>All ({formatNumber(answers.length)})</Trans>
-				</ToggleGroupItem>
-				<ToggleGroupItem value="wrong" className="px-3">
-					<Trans>Wrong ({formatNumber(wrong.length)})</Trans>
-				</ToggleGroupItem>
-				{cut.length > 0 && (
-					<ToggleGroupItem value="cut" className="px-3">
-						<Trans>Cut off ({formatNumber(cut.length)})</Trans>
+			actions={
+				<ToggleGroup
+					type="single"
+					className={CHOICE_GROUP}
+					value={filter}
+					onValueChange={(value) => {
+						if (value === "all" || value === "wrong" || value === "cut")
+							setFilter(value);
+					}}
+				>
+					<ToggleGroupItem value="all" className={CHOICE}>
+						<Trans>All ({formatNumber(answers.length)})</Trans>
 					</ToggleGroupItem>
-				)}
-			</ToggleGroup>
-			<ul className="divide-y divide-border rounded-lg border border-border bg-card">
+					<ToggleGroupItem value="wrong" className={CHOICE}>
+						<Trans>Wrong ({formatNumber(wrong.length)})</Trans>
+					</ToggleGroupItem>
+					{cut.length > 0 && (
+						<ToggleGroupItem value="cut" className={CHOICE}>
+							<Trans>Cut off ({formatNumber(cut.length)})</Trans>
+						</ToggleGroupItem>
+					)}
+				</ToggleGroup>
+			}
+		>
+			<ul>
 				{shown.slice(0, limit).map((entry, index) => (
 					<li
 						// biome-ignore lint/suspicious/noArrayIndexKey: an eval can repeat an example
 						key={index}
-						className="flex gap-3 px-4 py-3 text-sm"
+						className={cn(ROW_RULE, "flex gap-2.5 px-3 py-2.5 text-[13px]")}
 					>
 						{entry.correct ? (
 							<LuCheck
 								role="img"
 								aria-label="✓"
-								className="mt-0.5 size-4 shrink-0 text-[var(--anvil-good)]"
+								className="mt-0.5 size-3.5 shrink-0 text-[var(--anvil-good)]"
 							/>
 						) : (
 							<LuX
 								role="img"
 								aria-label="✗"
-								className="mt-0.5 size-4 shrink-0 text-destructive"
+								className="mt-0.5 size-3.5 shrink-0 text-destructive"
 							/>
 						)}
-						<div className="min-w-0 flex-1 select-text space-y-1.5 whitespace-pre-wrap break-words">
+						<div className="min-w-0 flex-1 select-text space-y-1 whitespace-pre-wrap break-words">
 							<p className="line-clamp-4 text-muted-foreground">
 								{entry.prompt}
 							</p>
@@ -93,13 +96,14 @@ export function EvalAnswers({ answers }: { answers: EvalAnswer[] }) {
 			{shown.length > limit && (
 				<Button
 					type="button"
-					size="sm"
+					size="xs"
 					variant="outline"
+					className="m-3"
 					onClick={() => setLimit(limit + PAGE)}
 				>
 					<Trans>Show more</Trans>
 				</Button>
 			)}
-		</RecordSection>
+		</PaneSection>
 	);
 }

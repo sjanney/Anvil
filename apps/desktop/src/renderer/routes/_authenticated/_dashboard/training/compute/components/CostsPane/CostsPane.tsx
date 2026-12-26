@@ -5,8 +5,8 @@ import { useFormat } from "@superset/i18n/use-format";
 import { Button } from "@superset/ui/button";
 import { Skeleton } from "@superset/ui/skeleton";
 import type { ReactNode } from "react";
+import { PaneSummary } from "../../../components/PaneSummary";
 import { ComputePane } from "../ComputePane";
-import { ComputeVerdict } from "../ComputeVerdict";
 import { ChargeTable } from "./components/ChargeTable";
 import { CostByDay } from "./components/CostByDay";
 
@@ -55,7 +55,7 @@ export function CostsPane({
 	const isOff = limits.maxUsdPerMonth <= 0 || limits.maxUsdPerRun <= 0;
 	return (
 		<ComputePane back={back} title={<Trans>Costs</Trans>} actions={actions}>
-			<ComputeVerdict
+			<PaneSummary
 				title={
 					isOff ? (
 						<Trans>
@@ -84,7 +84,7 @@ export function CostsPane({
 				<Trans>
 					A cost is an estimate until the bill of the provider confirms it.
 				</Trans>
-			</ComputeVerdict>
+			</PaneSummary>
 			{charges.length > 0 && (
 				<CostByDay
 					charges={charges}

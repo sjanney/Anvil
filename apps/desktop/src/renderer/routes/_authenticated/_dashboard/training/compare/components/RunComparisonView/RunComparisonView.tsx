@@ -8,6 +8,7 @@ import { LuBot, LuCheck } from "react-icons/lu";
 import { AnvilDisclosure } from "renderer/routes/_authenticated/_dashboard/components/AnvilDisclosure";
 import { useWindowChromeEnabled } from "renderer/routes/_authenticated/_dashboard/components/WindowChromeScope";
 import { useGpuLabel } from "renderer/routes/_authenticated/_dashboard/hooks/useGpuLabel";
+import { PaneBody } from "../../../components/PaneBody";
 import { RunProgressChart } from "../../../components/RunProgressChart";
 import { RunStatusGlyph } from "../../../components/RunStatusGlyph";
 import { TrainingPaneHeader } from "../../../components/TrainingPaneHeader";
@@ -17,6 +18,7 @@ import type { RunRecord } from "../../../types";
 import { bestRunByMetric } from "../../../utils/bestRunByMetric";
 import { describeMachine } from "../../../utils/describeMachine";
 import { distinctNames } from "../../../utils/distinctNames";
+import { metricChange } from "../../../utils/metricChange";
 import { runArguments } from "../../../utils/runArguments";
 import { metricFormat, metricLabel } from "../../../utils/runMetrics";
 import { ComparisonSummary } from "./components/ComparisonSummary";
@@ -38,8 +40,9 @@ export interface RunComparisonViewProps {
 	children?: ReactNode;
 }
 
+const NONE = "—";
 const LABEL_CELL =
-	"sticky left-0 w-40 bg-background py-2 pr-4 text-left align-top font-normal text-muted-foreground";
+	"sticky left-0 w-40 bg-background py-2 pr-4 text-left align-baseline font-normal text-muted-foreground";
 
 function SectionRow({ span, children }: { span: number; children: ReactNode }) {
 	return (
@@ -47,7 +50,7 @@ function SectionRow({ span, children }: { span: number; children: ReactNode }) {
 			<th
 				colSpan={span}
 				scope="colgroup"
-				className="pt-5 pb-1.5 text-left font-normal text-muted-foreground text-xs"
+				className="pt-5 pb-1.5 text-left font-medium text-[13px]"
 			>
 				{children}
 			</th>
@@ -67,14 +70,16 @@ function ValueRow({
 	return (
 		<tr className="border-border border-t">
 			<th scope="row" className={LABEL_CELL}>
-				<span className={cn("break-words", mono && "font-mono")}>{label}</span>
+				<span className={cn("break-words", mono && "font-mono text-xs")}>
+					{label}
+				</span>
 			</th>
 			{values.map((value) => (
 				<td
 					key={value.key}
 					className={cn(
-						"break-words px-3 py-2 align-top",
-						mono && "font-mono text-xs",
+						"break-words px-3 py-2 align-baseline",
+						mono && value.text !== NONE && "font-mono text-xs leading-5",
 					)}
 				>
 					{value.text}
@@ -106,7 +111,6 @@ export function RunComparisonView({
 	const metricKeys = [
 		...new Set(runs.flatMap((run) => Object.keys(run.artifacts.metrics ?? {}))),
 	].sort();
-	const none = "—";
 	const argumentsOf = new Map(
 		runs.map((run) => [run.id, runArguments(run.spec.args)]),
 	);
@@ -122,24 +126,24 @@ export function RunComparisonView({
 		{
 			key: "model",
 			label: <Trans>Model</Trans>,
-			value: (run) => run.configuration?.model ?? none,
+			value: (run) => run.configuration?.model ?? NONE,
 		},
 		{
 			key: "dataset",
 			label: <Trans>Dataset</Trans>,
-			value: (run) => run.configuration?.dataset ?? none,
+			value: (run) => run.configuration?.dataset ?? NONE,
 		},
 		{
 			key: "testSet",
 			label: <Trans>Test set</Trans>,
-			value: (run) => run.configuration?.testSet ?? none,
+			value: (run) => run.configuration?.testSet ?? NONE,
 		},
 		...argumentKeys.map((name) => ({
 			key: `argument:${name}`,
 			label: name ?? <Trans>Arguments</Trans>,
 			value: (run: RunRecord) => {
 				const value = argumentsOf.get(run.id)?.get(name);
-				return value === undefined ? none : value || t`On`;
+				return value === undefined ? NONE : value || t`On`;
 			},
 			mono: name !== null,
 		})),
@@ -147,7 +151,7 @@ export function RunComparisonView({
 			key: "seed",
 			label: <Trans>Seed</Trans>,
 			value: ({ spec }) =>
-				spec.seed === undefined ? none : formatNumber(spec.seed),
+				spec.seed === undefined ? NONE : formatNumber(spec.seed),
 		},
 		{
 			key: "command",
@@ -158,7 +162,7 @@ export function RunComparisonView({
 		{
 			key: "project",
 			label: <Trans>Project</Trans>,
-			value: (run) => projectNames.get(run.projectId) ?? none,
+			value: (run) => projectNames.get(run.projectId) ?? NONE,
 		},
 		{
 			key: "gpus",
@@ -168,7 +172,7 @@ export function RunComparisonView({
 		{
 			key: "machine",
 			label: <Trans>Computer</Trans>,
-			value: (run) => describeMachine(run.provenance?.machine) ?? none,
+			value: (run) => describeMachine(run.provenance?.machine) ?? NONE,
 		},
 	];
 	const outcomes: typeof settings = [
@@ -178,7 +182,7 @@ export function RunComparisonView({
 			value: (run) =>
 				run.startedAt
 					? formatElapsed(run.startedAt, run.finishedAt ?? now)
-					: none,
+					: NONE,
 		},
 		{
 			key: "checkpoints",
@@ -190,7 +194,7 @@ export function RunComparisonView({
 		new Set(runs.map(row.value)).size > 1;
 	const changed = settings.filter(isChanged);
 	const same = settings.filter(
-		(row) => !isChanged(row) && runs[0] && row.value(runs[0]) !== none,
+		(row) => !isChanged(row) && runs[0] && row.value(runs[0]) !== NONE,
 	);
 	const row = ({ key, label, value, mono }: (typeof settings)[number]) => (
 		<ValueRow
@@ -238,166 +242,184 @@ export function RunComparisonView({
 					</>
 				}
 			/>
-			<div className="min-h-0 flex-1 overflow-y-auto">
-				<div className="max-w-5xl px-4 pt-4 pb-10">
-					<div className="space-y-5">
-						<ComparisonSummary runs={runs} />
-						<RunProgressChart
-							series={runs.map((run, index) => ({
-								name: names[index] ?? run.spec.name,
-								samples: run.progress?.samples ?? [],
-							}))}
-						/>
-					</div>
+			<PaneBody summary={<ComparisonSummary runs={runs} />}>
+				<RunProgressChart
+					series={runs.map((run, index) => ({
+						name: names[index] ?? run.spec.name,
+						samples: run.progress?.samples ?? [],
+					}))}
+				/>
 
-					<div className="mt-5 overflow-x-auto">
-						<table className="w-full table-fixed border-collapse text-[13px]">
-							<thead>
-								<tr>
-									<th className={LABEL_CELL}>
-										<span className="sr-only">
-											<Trans>Run</Trans>
+				<div className="w-fit min-w-full border-border border-t">
+					<table className="w-full table-fixed border-collapse text-[13px]">
+						<thead>
+							<tr>
+								<th className={cn(LABEL_CELL, "top-0 z-20")}>
+									<span className="sr-only">
+										<Trans>Run</Trans>
+									</span>
+								</th>
+								{runs.map((run, index) => (
+									<th
+										key={run.id}
+										scope="col"
+										className="sticky top-0 z-10 bg-background px-3 pt-2.5 pb-2 text-left align-top font-normal"
+									>
+										<button
+											type="button"
+											onClick={() => onOpenRun(run.id)}
+											className="flex max-w-full items-center gap-2 text-left font-medium hover:underline"
+											title={run.spec.name}
+										>
+											<span
+												aria-hidden
+												className="size-2 shrink-0 rounded-[2px]"
+												style={{
+													backgroundColor:
+														RUN_COLORS[index % RUN_COLORS.length],
+												}}
+											/>
+											<span className="truncate">{names[index]}</span>
+										</button>
+										<span className="mt-1 flex items-center gap-1.5 text-muted-foreground text-xs">
+											<RunStatusGlyph status={run.status} />
+											{statusLabel(run.status)}
+											{index === 0 && (
+												<>
+													{" · "}
+													<Trans context="starting point of an experiment">
+														baseline
+													</Trans>
+												</>
+											)}
 										</span>
 									</th>
-									{runs.map((run, index) => (
-										<th
-											key={run.id}
-											scope="col"
-											className="px-3 pb-2 text-left align-top font-normal"
-										>
-											<button
-												type="button"
-												onClick={() => onOpenRun(run.id)}
-												className="flex max-w-full items-center gap-2 text-left font-medium hover:underline"
-												title={run.spec.name}
-											>
-												<span
-													aria-hidden
-													className="size-2 shrink-0 rounded-[2px]"
-													style={{
-														backgroundColor:
-															RUN_COLORS[index % RUN_COLORS.length],
-													}}
-												/>
-												<span className="truncate">{names[index]}</span>
-											</button>
-											<span className="mt-1 flex items-center gap-1.5 text-muted-foreground text-xs">
-												<RunStatusGlyph status={run.status} />
-												{statusLabel(run.status)}
-											</span>
-										</th>
-									))}
-								</tr>
-							</thead>
-							<tbody>
-								<SectionRow span={span}>
-									<Trans>Results</Trans>
-								</SectionRow>
-								{metricKeys.length === 0 ? (
-									<tr className="border-border border-t">
-										<td colSpan={span} className="py-2 text-muted-foreground">
-											<Trans>None of these runs wrote metrics.json yet.</Trans>
-										</td>
-									</tr>
-								) : (
-									metricKeys.map((key) => {
-										const best = bestRunByMetric(
-											key,
-											runs.map((run) => ({
-												runId: run.id,
-												value: run.artifacts.metrics?.[key],
-											})),
-										);
-										return (
-											<tr key={key} className="border-border border-t">
-												<th scope="row" className={LABEL_CELL}>
-													<span className="block truncate" title={key}>
-														{metricLabel(key)}
-													</span>
-												</th>
-												{runs.map((run) => {
-													const value = run.artifacts.metrics?.[key];
-													const isBest = best === run.id;
-													return (
-														<td
-															key={run.id}
-															className={cn(
-																"px-3 py-2 align-top tabular-nums",
-																isBest &&
-																	"font-medium text-[var(--anvil-good)]",
-															)}
-														>
-															<span className="inline-flex items-center gap-1">
-																{value === undefined
-																	? none
-																	: formatNumber(
-																			value,
-																			metricFormat(key, value),
-																		)}
-																{isBest && (
-																	<LuCheck
-																		role="img"
-																		aria-label={t`Best`}
-																		className="size-3.5"
-																	/>
-																)}
-															</span>
-														</td>
-													);
-												})}
-											</tr>
-										);
-									})
-								)}
-								{outcomes.map(row)}
-								<SectionRow span={span}>
-									<Trans>What changed</Trans>
-								</SectionRow>
-								{changed.length > 0 ? (
-									changed.map(row)
-								) : (
-									<tr className="border-border border-t">
-										<td colSpan={span} className="py-2 text-muted-foreground">
-											<Trans>
-												The recorded settings are the same. The difference may
-												be in the code.
-											</Trans>
-										</td>
-									</tr>
-								)}
-							</tbody>
-						</table>
-					</div>
-					{same.length > 0 && runs[0] && (
-						<AnvilDisclosure
-							label={<Trans>Settings that stayed the same</Trans>}
-							className="mt-3 text-sm"
-							triggerClassName="text-muted-foreground"
-						>
-							<dl className="mt-2 grid grid-cols-[auto_minmax(0,1fr)] gap-x-6 gap-y-1.5 px-4">
-								{same.map(({ key, label, value, mono }) => (
-									<div key={key} className="contents">
-										<dt
-											className={cn(
-												"text-muted-foreground text-xs leading-5",
-												mono && "font-mono",
-											)}
-										>
-											{label}
-										</dt>
-										<dd
-											className={cn("break-words", mono && "font-mono text-xs")}
-										>
-											{runs[0] && value(runs[0])}
-										</dd>
-									</div>
 								))}
-							</dl>
-						</AnvilDisclosure>
-					)}
-					{children}
+							</tr>
+						</thead>
+						<tbody>
+							<SectionRow span={span}>
+								<Trans>Results</Trans>
+							</SectionRow>
+							{metricKeys.length === 0 ? (
+								<tr className="border-border border-t">
+									<td colSpan={span} className="py-2 text-muted-foreground">
+										<Trans>None of these runs wrote metrics.json yet.</Trans>
+									</td>
+								</tr>
+							) : (
+								metricKeys.map((key) => {
+									const best = bestRunByMetric(
+										key,
+										runs.map((run) => ({
+											runId: run.id,
+											value: run.artifacts.metrics?.[key],
+										})),
+									);
+									return (
+										<tr key={key} className="border-border border-t">
+											<th scope="row" className={LABEL_CELL}>
+												<span className="block truncate" title={key}>
+													{metricLabel(key)}
+												</span>
+											</th>
+											{runs.map((run, index) => {
+												const value = run.artifacts.metrics?.[key];
+												const isBest = best === run.id;
+												const first = runs[0]?.artifacts.metrics?.[key];
+												const change =
+													index === 0 ||
+													value === undefined ||
+													first === undefined
+														? null
+														: metricChange(key, value, first);
+												return (
+													<td
+														key={run.id}
+														className={cn(
+															"px-3 py-2 align-baseline tabular-nums",
+															isBest && "font-medium text-[var(--anvil-good)]",
+														)}
+													>
+														<span className="inline-flex items-center gap-1">
+															{value === undefined
+																? NONE
+																: formatNumber(value, metricFormat(key, value))}
+															{isBest && (
+																<LuCheck
+																	role="img"
+																	aria-label={t`Best`}
+																	className="size-3.5"
+																/>
+															)}
+														</span>
+														{change && change.change !== 0 && (
+															<span
+																className={cn(
+																	"ml-2 font-normal text-xs",
+																	change.isBetter
+																		? "text-[var(--anvil-good)]"
+																		: "text-muted-foreground",
+																)}
+															>
+																{formatNumber(change.change, change.format)}
+															</span>
+														)}
+													</td>
+												);
+											})}
+										</tr>
+									);
+								})
+							)}
+							{outcomes.map(row)}
+							<SectionRow span={span}>
+								<Trans>What changed</Trans>
+							</SectionRow>
+							{changed.length > 0 ? (
+								changed.map(row)
+							) : (
+								<tr className="border-border border-t">
+									<td colSpan={span} className="py-2 text-muted-foreground">
+										<Trans>
+											The recorded settings are the same. The difference may be
+											in the code.
+										</Trans>
+									</td>
+								</tr>
+							)}
+						</tbody>
+					</table>
 				</div>
-			</div>
+				{same.length > 0 && runs[0] && (
+					<AnvilDisclosure
+						label={<Trans>Settings that stayed the same</Trans>}
+						className="text-[13px]"
+						triggerClassName="text-muted-foreground"
+					>
+						<dl className="mt-2 grid grid-cols-[auto_minmax(0,1fr)] gap-x-6 gap-y-1.5 px-4">
+							{same.map(({ key, label, value, mono }) => (
+								<div key={key} className="contents">
+									<dt
+										className={cn(
+											"text-muted-foreground text-xs leading-5",
+											mono && "font-mono",
+										)}
+									>
+										{label}
+									</dt>
+									<dd
+										className={cn("break-words", mono && "font-mono text-xs")}
+									>
+										{runs[0] && value(runs[0])}
+									</dd>
+								</div>
+							))}
+						</dl>
+					</AnvilDisclosure>
+				)}
+				{children}
+			</PaneBody>
 		</div>
 	);
 }

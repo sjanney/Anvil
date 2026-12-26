@@ -4,6 +4,7 @@ import { useFormat } from "@superset/i18n/use-format";
 import { cn } from "@superset/ui/utils";
 import { useFormatBytes } from "../../../../../../hooks/useFormatBytes";
 import { shortGpuName } from "../../../../../../utils/shortGpuName";
+import { PaneSection } from "../../../../../components/PaneSection";
 import { TABLE_CELL, TABLE_HEAD } from "../../../../../constants";
 
 const MIB = 1024 ** 2;
@@ -64,10 +65,7 @@ export function MachineGpus({ gpus }: { gpus: MachineGpu[] }) {
 	].filter(({ read }) => gpus.some((gpu) => read(gpu) !== null));
 
 	return (
-		<section className="min-w-0">
-			<h3 className="text-muted-foreground text-xs">
-				<Trans>GPUs at the last check</Trans>
-			</h3>
+		<PaneSection title={<Trans>GPUs at the last check</Trans>}>
 			<div className="overflow-x-auto">
 				<table className="w-full text-[13px]">
 					<thead>
@@ -122,6 +120,6 @@ export function MachineGpus({ gpus }: { gpus: MachineGpu[] }) {
 					</tbody>
 				</table>
 			</div>
-		</section>
+		</PaneSection>
 	);
 }

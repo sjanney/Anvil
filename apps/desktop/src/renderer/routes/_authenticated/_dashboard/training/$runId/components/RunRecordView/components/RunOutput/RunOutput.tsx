@@ -55,7 +55,7 @@ export function RunOutput({
 	};
 	if (!logTail.trim()) {
 		return (
-			<p className="text-muted-foreground text-sm">
+			<p className="rounded-lg border border-border/70 bg-[var(--anvil-surface)] px-3 py-2.5 text-[13px] text-muted-foreground">
 				<Trans>The run has not printed anything yet.</Trans>
 			</p>
 		);
@@ -92,7 +92,7 @@ export function RunOutput({
 						)
 					}
 					className={cn(
-						"cursor-text select-text overflow-auto whitespace-pre-wrap break-words rounded-lg border border-border bg-muted/30 px-3.5 py-3 font-mono text-xs leading-5",
+						"cursor-text select-text overflow-auto whitespace-pre-wrap break-words rounded-lg border border-border/70 bg-[var(--anvil-surface)] px-3.5 py-3 font-mono text-xs leading-5",
 						fill ? "min-h-0 flex-1" : "max-h-[420px]",
 					)}
 				>

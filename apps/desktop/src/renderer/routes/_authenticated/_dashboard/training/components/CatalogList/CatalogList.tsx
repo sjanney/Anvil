@@ -4,6 +4,7 @@ import { Button } from "@superset/ui/button";
 import { Skeleton } from "@superset/ui/skeleton";
 import { cn } from "@superset/ui/utils";
 import type { KeyboardEvent, ReactNode } from "react";
+import { OPEN_ROW } from "../../constants";
 
 const STEP: Record<string, number> = { ArrowDown: 1, j: 1, ArrowUp: -1, k: -1 };
 
@@ -96,15 +97,22 @@ export function CatalogList({
 										title={isPage ? entry.name : entry.id}
 										onClick={() => onOpen(entry)}
 										className={cn(
-											"grid min-h-8 w-full grid-cols-[1.25rem_minmax(0,1fr)_auto] items-center gap-2 rounded-md px-2 py-1 text-left text-[13px] outline-none hover:bg-fill-hover focus-visible:ring-2 focus-visible:ring-ring/60 focus-visible:ring-inset",
+											"relative grid min-h-8 w-full grid-cols-[1.25rem_minmax(0,1fr)_auto] items-center gap-2 rounded-md px-2 py-1 text-left text-[13px] outline-none hover:bg-fill-hover focus-visible:ring-2 focus-visible:ring-ring/60 focus-visible:ring-inset",
 											hasMarks && "grid-cols-[1.25rem_minmax(0,1fr)_auto_1rem]",
-											isOpen && "bg-fill-selected hover:bg-fill-selected",
+											isOpen && OPEN_ROW,
 										)}
 									>
 										{entry.icon}
 										<span className="min-w-0">
 											<span className="flex min-w-0 items-baseline gap-1.5">
-												<span className="truncate">{entry.name}</span>
+												<span
+													className={cn(
+														"truncate",
+														!isOpen && "text-foreground/85",
+													)}
+												>
+													{entry.name}
+												</span>
 												{entry.note && (
 													<span className="shrink-0 text-muted-foreground text-xs">
 														{entry.note}

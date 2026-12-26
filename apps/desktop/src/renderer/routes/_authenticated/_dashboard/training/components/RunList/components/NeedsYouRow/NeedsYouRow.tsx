@@ -2,9 +2,11 @@ import { useLingui } from "@lingui/react/macro";
 import { cn } from "@superset/ui/utils";
 import { LuFlaskConical } from "react-icons/lu";
 import type { NeedsYouItem } from "../../../../../utils/needsYouItems";
+import { OPEN_ROW } from "../../../../constants";
 import { TeamTaskGlyph } from "../../../../teams/components/TeamTaskGlyph";
 import { useTaskStatusLabel } from "../../../../teams/hooks/useTaskStatusLabel";
 import { DismissButton } from "../../../DismissButton";
+import { StatusTag } from "../../../StatusTag";
 
 export function NeedsYouRow({
 	item,
@@ -24,7 +26,7 @@ export function NeedsYouRow({
 		<li
 			className={cn(
 				"group/row relative mx-1.5 flex h-[30px] items-center gap-2 rounded-md px-2 text-[13px] hover:bg-fill-hover",
-				isOpen && "bg-fill-selected hover:bg-fill-selected",
+				isOpen && OPEN_ROW,
 			)}
 		>
 			<span className="grid size-4 shrink-0 place-items-center">
@@ -33,7 +35,10 @@ export function NeedsYouRow({
 				) : item.kind === "experiment" ? (
 					<LuFlaskConical aria-hidden className="size-3.5 text-warning" />
 				) : (
-					<TeamTaskGlyph {...item.task} />
+					<TeamTaskGlyph
+						status={item.task.status}
+						workerState={item.task.workerState}
+					/>
 				)}
 			</span>
 			<button
@@ -46,13 +51,22 @@ export function NeedsYouRow({
 			>
 				{title}
 			</button>
-			<span className="max-w-[45%] shrink-0 truncate text-muted-foreground text-xs">
+			<StatusTag
+				tone={
+					item.kind === "proposal"
+						? "highlight"
+						: item.kind === "task" && item.task.status === "failed"
+							? "problem"
+							: "warning"
+				}
+				className="max-w-[45%] shrink-0"
+			>
 				{item.kind === "proposal"
 					? t({ message: "Approve?", context: "a run plan that waits" })
 					: item.kind === "experiment"
 						? t({ message: "Stalled", context: "experiment" })
 						: taskLabel(item.task)}
-			</span>
+			</StatusTag>
 			{onDismiss && <DismissButton name={title} onDismiss={onDismiss} />}
 		</li>
 	);

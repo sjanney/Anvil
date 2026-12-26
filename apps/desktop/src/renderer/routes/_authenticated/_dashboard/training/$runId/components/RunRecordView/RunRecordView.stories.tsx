@@ -34,6 +34,7 @@ const meta = {
 		onCancel: fn(),
 		isSavingNote: false,
 		onRelaunch: fn(),
+		onChange: fn(),
 		onSaveNote: fn(async () => {}),
 		onAskAgent: fn(),
 		onOpenFolder: fn(),
@@ -182,10 +183,17 @@ export const Overfitting: Story = {
 		},
 		previousBests: { eval_loss: 1.25 },
 	},
-	play: async ({ canvas }) => {
+	play: async ({ args, canvas }) => {
 		await expect(canvas.getByText(/best at step 300/)).toBeVisible();
 		await expect(canvas.getByText(/not proven yet/)).toBeVisible();
 		await expect(canvas.getByText(/Try to stop near it/)).toBeVisible();
+		await waitFor(() =>
+			expect(canvas.getByText("Best: 1.15")).toBeInTheDocument(),
+		);
+		await userEvent.click(
+			canvas.getByRole("button", { name: "Change and run" }),
+		);
+		await expect(args.onChange).toHaveBeenCalledOnce();
 		await userEvent.click(canvas.getByRole("tab", { name: "Checkpoints" }));
 		await expect(canvas.getByText("step-300").closest("li")).toHaveTextContent(
 			"Best",
@@ -265,6 +273,23 @@ export const CloseToTheBest: Story = {
 		await expect(
 			canvas.getByText("About the same as the best earlier run"),
 		).toBeVisible();
+	},
+};
+
+export const SameAsTheBest: Story = {
+	args: {
+		run: {
+			...LORA_RANK_16_RECORD,
+			artifacts: {
+				...LORA_RANK_16_RECORD.artifacts,
+				metrics: { validation_loss: 0.4661 },
+			},
+		},
+		previousBests: { validation_loss: 0.4661 },
+	},
+	play: async ({ canvas }) => {
+		const result = canvas.getAllByText("Validation loss")[0]?.parentElement;
+		await expect(result).toHaveTextContent(/^Validation loss0\.4661$/);
 	},
 };
 
@@ -363,6 +388,10 @@ export const RentedGpu: Story = {
 	play: async ({ canvas }) => {
 		await canvas.findByRole("button", { name: "Run again" });
 		await expect(canvas.queryByRole("link")).not.toBeInTheDocument();
+		// The number at the top must not look like a final bill.
+		await expect(canvas.getByText("$1.20").parentElement).toHaveTextContent(
+			"estimate",
+		);
 	},
 };
 

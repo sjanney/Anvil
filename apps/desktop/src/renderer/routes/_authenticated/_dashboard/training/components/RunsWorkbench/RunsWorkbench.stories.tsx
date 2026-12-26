@@ -9,6 +9,7 @@ import { withPierreWorkerPool } from "renderer/lib/storybook/withPierreWorkerPoo
 import { useDismissedStore } from "renderer/routes/_authenticated/_dashboard/stores/dismissedStore";
 import { HostWorkspacesContext } from "renderer/routes/_authenticated/providers/HostWorkspacesProvider";
 import { LocalHostServiceContext } from "renderer/routes/_authenticated/providers/LocalHostServiceProvider";
+import { TagFolderWorkspacesContext } from "renderer/routes/_authenticated/providers/TagFolderWorkspacesProvider";
 import { expect, userEvent, waitFor, within } from "storybook/test";
 import { Route as RunRoute } from "../../$runId/page";
 import { Route as CompareRoute } from "../../compare/page";
@@ -29,6 +30,11 @@ const WORKSPACES = {
 	isReady: true,
 	hostsSettled: true,
 } as unknown as NonNullable<ContextType<typeof HostWorkspacesContext>>;
+const FOLDERS = {
+	workspaces: [],
+	cloudWorkspaceIds: new Set<string>(),
+	isReady: true,
+};
 
 let storyCache: QueryClient;
 
@@ -74,15 +80,17 @@ function DemoWorkbench({
 	return (
 		<LocalHostServiceContext.Provider value={HOST}>
 			<HostWorkspacesContext.Provider value={WORKSPACES}>
-				<div
-					className="fixed inset-y-0 left-0 flex bg-background"
-					style={{ width: width ?? "100%" }}
-					data-story-frame
-				>
-					<QueryClientProvider client={cache}>
-						<StoryRouter routeTree={routeTree} initialPath={path} />
-					</QueryClientProvider>
-				</div>
+				<TagFolderWorkspacesContext.Provider value={FOLDERS}>
+					<div
+						className="fixed inset-y-0 left-0 flex bg-background"
+						style={{ width: width ?? "100%" }}
+						data-story-frame
+					>
+						<QueryClientProvider client={cache}>
+							<StoryRouter routeTree={routeTree} initialPath={path} />
+						</QueryClientProvider>
+					</div>
+				</TagFolderWorkspacesContext.Provider>
 			</HostWorkspacesContext.Provider>
 		</LocalHostServiceContext.Provider>
 	);
@@ -113,6 +121,23 @@ export const OpensWhatNeedsYou: Story = {
 		).toBeVisible();
 		await expect(
 			canvas.getByText("The run could not find a file it needs."),
+		).toBeVisible();
+	},
+};
+
+export const ChangesARun: Story = {
+	args: { path: `/training/${demoRunId("rank-32")}` },
+	play: async ({ canvas }) => {
+		await userEvent.click(
+			await canvas.findByRole("button", { name: "Change and run" }),
+		);
+		const dialog = within(
+			await within(document.body).findByRole("dialog", { name: "New run" }),
+		);
+		await expect(await dialog.findByDisplayValue(/--rank/)).toBeVisible();
+		await userEvent.keyboard("{Escape}");
+		await expect(
+			await canvas.findByRole("heading", title("Qwen 4B · LoRA rank 32")),
 		).toBeVisible();
 	},
 };

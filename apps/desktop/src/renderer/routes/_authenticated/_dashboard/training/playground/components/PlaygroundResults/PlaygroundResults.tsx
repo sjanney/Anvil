@@ -39,7 +39,7 @@ export function PlaygroundResults({
 				{cards.map(({ model, text, cut, leftOut, error }: PlaygroundResult) => (
 					<section
 						key={model.key}
-						className="min-w-0 rounded-lg border border-border bg-background"
+						className="min-w-0 rounded-lg border border-border/70 bg-[var(--anvil-surface)]"
 					>
 						<div className="flex min-w-0 items-center gap-2 border-border border-b px-3 py-1.5">
 							{model.kind === "checkpoint" ? (

@@ -6,6 +6,7 @@ import type { ReactNode } from "react";
 import { DiskLimitButton } from "../../../../components/DiskLimitButton";
 import { useFormatBytes } from "../../../../hooks/useFormatBytes";
 import { isContactLost, isLocalRun } from "../../../../utils/runPlace";
+import { PaneSummary } from "../../../components/PaneSummary";
 import type { TrainingRunRow } from "../../../types";
 import { useProcessorName } from "../../hooks/useProcessorName";
 import {
@@ -15,7 +16,6 @@ import {
 } from "../../utils/processors";
 import type { QueuedRun } from "../../utils/runQueue";
 import { ComputePane } from "../ComputePane";
-import { ComputeVerdict } from "../ComputeVerdict";
 import { NewRunButton } from "../NewRunButton";
 import { ProcessorHistory } from "../ProcessorHistory";
 import { type Range, RangeToggle } from "../RangeToggle";
@@ -105,7 +105,7 @@ export function OverviewPane({
 			}
 		>
 			{isDiskLow ? (
-				<ComputeVerdict
+				<PaneSummary
 					title={
 						canFineTune ? (
 							<Trans>Some runs wait for disk space</Trans>
@@ -129,9 +129,9 @@ export function OverviewPane({
 						)}
 						<DiskLimitButton />
 					</div>
-				</ComputeVerdict>
+				</PaneSummary>
 			) : (
-				<ComputeVerdict title={title}>
+				<PaneSummary title={title}>
 					{queue.length > 0 && (
 						<>
 							<Plural
@@ -162,12 +162,12 @@ export function OverviewPane({
 								</span>
 							),
 						)}
-				</ComputeVerdict>
+				</PaneSummary>
 			)}
 			{measured.length > 0 && (
 				<div
 					className={cn(
-						"grid min-w-0 gap-x-8 gap-y-6",
+						"grid min-w-0 gap-4",
 						measured.length > 1 && "@min-[680px]:grid-cols-2",
 					)}
 				>
@@ -180,7 +180,7 @@ export function OverviewPane({
 								<button
 									type="button"
 									onClick={() => onOpen(processor.id)}
-									className="hover:underline"
+									className="font-medium hover:underline"
 								>
 									{nameOf(processor)}
 								</button>

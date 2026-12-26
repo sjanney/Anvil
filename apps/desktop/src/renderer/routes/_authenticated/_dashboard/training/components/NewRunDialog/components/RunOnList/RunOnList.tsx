@@ -76,7 +76,7 @@ export function RunOnList({
 			<legend className="mb-2 font-medium text-sm">
 				<Trans>Run on</Trans>
 			</legend>
-			<div className="max-h-56 divide-y divide-border overflow-y-auto rounded-md border">
+			<div className="grid max-h-56 grid-cols-[1.625rem_minmax(0,1fr)_minmax(0,1.3fr)_auto] gap-x-2 divide-y divide-border overflow-y-auto rounded-md border">
 				{options.map((option) => {
 					const { key, machine, provider, gpu, usdPerHour, problem } = option;
 					const Icon = machine ? LuServer : LuCpu;
@@ -93,7 +93,7 @@ export function RunOnList({
 							key={key}
 							htmlFor={`${id}-${key}`}
 							className={cn(
-								"grid min-h-8 cursor-pointer grid-cols-[1rem_minmax(0,1fr)_minmax(0,1.3fr)_auto] items-center gap-x-2 px-2.5 py-1 text-[13px] hover:bg-fill-hover has-[:focus-visible]:ring-2 has-[:focus-visible]:ring-ring/60 has-[:focus-visible]:ring-inset",
+								"col-span-full grid min-h-8 cursor-pointer grid-cols-subgrid items-center px-2.5 py-1 text-[13px] hover:bg-fill-hover has-[:focus-visible]:ring-2 has-[:focus-visible]:ring-ring/60 has-[:focus-visible]:ring-inset",
 								selected === key && "bg-fill-selected hover:bg-fill-selected",
 								problem &&
 									"cursor-default text-muted-foreground hover:bg-transparent",

@@ -101,7 +101,7 @@ export function ExampleEditor({
 				</div>
 			</div>
 			{loaded ? (
-				<div className="overflow-hidden rounded-lg border border-border">
+				<div className="overflow-hidden rounded-lg border border-border/70 bg-[var(--anvil-surface)]">
 					<div className="flex items-center justify-between gap-2 py-1.5 pr-1.5 pl-3 text-[13px]">
 						<span className="min-w-0 truncate">
 							<Plural
@@ -205,16 +205,18 @@ export function ExampleEditor({
 									maxLength={4096}
 								/>
 							</div>
-							<Button
-								type="button"
-								variant="ghost"
-								size="icon-sm"
-								aria-label={t`Remove example`}
-								disabled={rows.length === 1}
-								onClick={() => onRowsChange(rows.filter((row) => row !== id))}
-							>
-								<LuTrash2 aria-hidden />
-							</Button>
+							{rows.length > 1 && (
+								<Button
+									type="button"
+									variant="ghost"
+									size="icon-sm"
+									aria-label={t`Remove example`}
+									className="justify-self-end"
+									onClick={() => onRowsChange(rows.filter((row) => row !== id))}
+								>
+									<LuTrash2 aria-hidden />
+								</Button>
+							)}
 						</div>
 					))}
 					<div className="flex flex-wrap items-center gap-3">

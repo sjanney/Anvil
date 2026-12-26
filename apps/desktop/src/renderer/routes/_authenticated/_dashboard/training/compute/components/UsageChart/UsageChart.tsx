@@ -9,7 +9,7 @@ import { cn } from "@superset/ui/utils";
 import type { ReactNode } from "react";
 import { CartesianGrid, Line, LineChart, XAxis, YAxis } from "recharts";
 import { useFormatBytes } from "../../../../hooks/useFormatBytes";
-import { RUN_COLORS } from "../../../constants";
+import { PANE_SURFACE, RUN_COLORS } from "../../../constants";
 import type { Processor } from "../../utils/processors";
 import { type UsagePoint, usagePoints } from "../../utils/usagePoints";
 
@@ -65,7 +65,7 @@ export function UsageChart({
 	] as const;
 
 	return (
-		<figure className="min-w-0 space-y-2">
+		<figure className={cn(PANE_SURFACE, "min-w-0 space-y-2 px-3 py-2.5")}>
 			<figcaption className="flex flex-wrap items-center gap-x-4 gap-y-1 text-[13px]">
 				{title}
 				{series.map(({ key, label, color, now }) => (

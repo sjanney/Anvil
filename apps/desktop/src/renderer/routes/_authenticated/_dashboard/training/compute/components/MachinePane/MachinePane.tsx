@@ -5,11 +5,11 @@ import { Button } from "@superset/ui/button";
 import { Link } from "@tanstack/react-router";
 import type { ReactNode } from "react";
 import { isContactLost, placeKey } from "../../../../utils/runPlace";
+import { PaneSummary } from "../../../components/PaneSummary";
 import type { TrainingRunRow } from "../../../types";
 import { isBusy, machineGpuName, type Processor } from "../../utils/processors";
 import type { QueuedRun } from "../../utils/runQueue";
 import { ComputePane } from "../ComputePane";
-import { ComputeVerdict } from "../ComputeVerdict";
 import { NewRunButton } from "../NewRunButton";
 import { ProcessorRuns } from "../ProcessorRuns";
 import { WaitingRuns } from "../WaitingRuns";
@@ -82,27 +82,41 @@ export function MachinePane({
 					<NewRunButton />
 				</>
 			}
+			aside={
+				<>
+					<MachineConnection machine={machine} now={now} />
+					<Button
+						size="xs"
+						variant="outline"
+						className="self-start"
+						disabled={isRemoving}
+						onClick={onRemove}
+					>
+						<Trans>Remove machine</Trans>
+					</Button>
+				</>
+			}
 		>
 			{lost ? (
-				<ComputeVerdict title={<Trans>Lost contact with {name}</Trans>}>
+				<PaneSummary title={<Trans>Lost contact with {name}</Trans>}>
 					<Trans>
 						Lost contact {lostSince}. {lostName} may still be training.
 					</Trans>
-				</ComputeVerdict>
+				</PaneSummary>
 			) : !lastCheck ? (
-				<ComputeVerdict title={<Trans>{name} is not checked yet</Trans>}>
+				<PaneSummary title={<Trans>{name} is not checked yet</Trans>}>
 					<Trans>Check it to see its GPUs, memory and disk.</Trans>
-				</ComputeVerdict>
+				</PaneSummary>
 			) : !lastCheck.reachable ? (
-				<ComputeVerdict title={<Trans>{name} did not answer</Trans>}>
+				<PaneSummary title={<Trans>{name} did not answer</Trans>}>
 					<span className="select-text">{lastCheck.problem}</span>
-				</ComputeVerdict>
+				</PaneSummary>
 			) : lastCheck.problem ? (
-				<ComputeVerdict title={<Trans>Runs cannot train on {name}</Trans>}>
+				<PaneSummary title={<Trans>Runs cannot train on {name}</Trans>}>
 					<span className="select-text">{lastCheck.problem}</span>
-				</ComputeVerdict>
+				</PaneSummary>
 			) : active ? (
-				<ComputeVerdict
+				<PaneSummary
 					title={
 						<Link
 							to="/training/$runId"
@@ -114,11 +128,11 @@ export function MachinePane({
 					}
 				/>
 			) : (
-				<ComputeVerdict title={<Trans>Ready for a run</Trans>}>
+				<PaneSummary title={<Trans>Ready for a run</Trans>}>
 					{lastCheck.gpus.length === 0 && (
 						<Trans>Anvil found no GPU. Runs there use the CPU.</Trans>
 					)}
-				</ComputeVerdict>
+				</PaneSummary>
 			)}
 			{error && (
 				<p role="alert" className="text-[13px] text-destructive">
@@ -126,17 +140,6 @@ export function MachinePane({
 				</p>
 			)}
 			{!!lastCheck?.gpus.length && <MachineGpus gpus={lastCheck.gpus} />}
-			<div className="space-y-2">
-				<MachineConnection machine={machine} now={now} />
-				<Button
-					size="xs"
-					variant="outline"
-					disabled={isRemoving}
-					onClick={onRemove}
-				>
-					<Trans>Remove machine</Trans>
-				</Button>
-			</div>
 			<ProcessorRuns runs={ownRuns} now={now} />
 			{ownQueue.length > 0 && (
 				<WaitingRuns queue={ownQueue} processors={processors} />

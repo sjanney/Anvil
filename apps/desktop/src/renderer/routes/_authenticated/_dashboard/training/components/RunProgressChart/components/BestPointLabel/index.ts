@@ -1,0 +1,1 @@
+export { BestPointLabel } from "./BestPointLabel";

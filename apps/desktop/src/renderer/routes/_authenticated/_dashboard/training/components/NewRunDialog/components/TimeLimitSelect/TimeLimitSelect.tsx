@@ -33,9 +33,9 @@ export function TimeLimitSelect({
 			maximumFractionDigits: 1,
 		});
 	const longest = hostMinutes ? duration(hostMinutes) : null;
-	const choices = CHOICES.filter(
-		(minutes) => !hostMinutes || minutes <= hostMinutes,
-	);
+	const choices = [...new Set(value === null ? CHOICES : [...CHOICES, value])]
+		.toSorted((a, b) => a - b)
+		.filter((minutes) => !hostMinutes || minutes <= hostMinutes);
 	return (
 		<div className="space-y-2">
 			<Label htmlFor="anvil-time-limit">

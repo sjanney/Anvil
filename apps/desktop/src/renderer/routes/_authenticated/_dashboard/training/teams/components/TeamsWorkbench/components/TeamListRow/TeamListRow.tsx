@@ -1,5 +1,6 @@
 import { useFormat } from "@superset/i18n/use-format";
 import { cn } from "@superset/ui/utils";
+import { OPEN_ROW } from "../../../../../constants";
 import type { TeamSummary } from "../../../../types";
 import { TeamTaskGlyph } from "../../../TeamTaskGlyph";
 
@@ -29,7 +30,7 @@ export function TeamListRow({
 		<li
 			className={cn(
 				"relative mx-1.5 flex h-[30px] items-center gap-2 rounded-md px-2 text-[13px] hover:bg-fill-hover",
-				isOpen && "bg-fill-selected hover:bg-fill-selected",
+				isOpen && OPEN_ROW,
 			)}
 		>
 			<TeamTaskGlyph status={status} workerState={null} />

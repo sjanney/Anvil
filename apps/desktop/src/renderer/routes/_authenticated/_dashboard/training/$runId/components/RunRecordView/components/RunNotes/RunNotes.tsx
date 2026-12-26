@@ -69,7 +69,7 @@ export function RunNotes({
 		},
 	].filter(({ key, text }) => key !== "conclusion" || isEnded || text);
 	return (
-		<dl className="grid grid-cols-[4.5rem_minmax(0,1fr)] gap-x-3 gap-y-1 rounded-lg bg-fill-hover px-3.5 py-2.5 text-[13px]">
+		<dl className="grid grid-cols-[4.5rem_minmax(0,1fr)] gap-x-3 gap-y-1 border-border border-t pt-2.5 text-[13px]">
 			{notes.map(({ key, label, text, placeholder }) => (
 				<div key={key} className="contents">
 					<dt className="py-0.5 text-muted-foreground">{label}</dt>
