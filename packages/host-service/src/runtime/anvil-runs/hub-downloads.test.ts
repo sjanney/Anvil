@@ -3,6 +3,7 @@ import {
 	existsSync,
 	mkdirSync,
 	mkdtempSync,
+	readFileSync,
 	rmSync,
 	writeFileSync,
 } from "node:fs";
@@ -16,7 +17,33 @@ let downloads: HubDownloads;
 
 // Stands in for the real package. The name of the model decides what happens.
 const hub = `
-import errno, os, time
+import dataclasses, errno, os, time
+
+@dataclasses.dataclass(frozen=True)
+class Named:
+    repo_id: str
+    repo_type: str = "model"
+    @property
+    def revisions(self): return [type("Revision", (), {"commit_hash": "abc"})]
+
+@dataclasses.dataclass(frozen=True)
+class Cache:
+    path: str
+    repos: frozenset
+    def delete_revisions(self, *hashes):
+        return Plan(self.path, sorted(repo.repo_id for repo in self.repos), hashes)
+
+@dataclasses.dataclass(frozen=True)
+class Plan:
+    path: str
+    ids: list
+    hashes: tuple
+    def execute(self):
+        with open(os.path.join(self.path, "deleted"), "w") as file:
+            file.write(" ".join([*self.ids, *self.hashes]))
+
+def scan_cache_dir(path):
+    return Cache(path, frozenset([Named("org/a"), Named("org/a-renamed"), Named("org/a", "dataset")]))
 
 class HfApi:
     def __init__(self, endpoint=None): pass
@@ -112,4 +139,18 @@ test("canceling a download starts the next one", async () => {
 	downloads.cancel("org/slow");
 	await until(async () => (await states())["org/next"] === "downloaded");
 	expect(await states()).toMatchObject({ "org/slow": "canceled" });
+});
+
+test("deleting a model also deletes its files in the shared store", async () => {
+	const cache = join(root, "cache");
+	mkdirSync(join(cache, "models--org--a"));
+	expect(await downloads.remove("org/a", python)).toBe(true);
+	expect(existsSync(join(cache, "deleted"))).toBe(false);
+
+	mkdirSync(join(cache, "models--org--a"));
+	mkdirSync(join(cache, "blobs"));
+	writeFileSync(join(cache, "blobs", ".huggingface-shared-blobs"), "1\n");
+	expect(await downloads.remove("org/a", python)).toBe(true);
+	expect(readFileSync(join(cache, "deleted"), "utf8")).toBe("org/a abc");
+	expect(existsSync(join(cache, "models--org--a"))).toBe(false);
 });

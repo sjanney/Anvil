@@ -1,7 +1,8 @@
-import { type ChildProcess, spawn } from "node:child_process";
+import { type ChildProcess, execFile, spawn } from "node:child_process";
 import { readdir, readFile, rm, stat } from "node:fs/promises";
 import { homedir } from "node:os";
 import { join } from "node:path";
+import { promisify } from "node:util";
 import { datasetFormat } from "@anvil/core";
 import { z } from "zod";
 
@@ -374,6 +375,38 @@ except Exception as error:
     sys.exit(exit_code(error))
 `.trim();
 
+// Newer versions of huggingface_hub keep weights in a store that all models share, and only
+// they know which file no other model needs. Revisions can have the same name in two models,
+// so the plan gets only this one.
+const deleteScript = `
+import dataclasses, sys
+from huggingface_hub import scan_cache_dir
+
+cache = scan_cache_dir(sys.argv[1])
+repos = [repo for repo in cache.repos if repo.repo_type == "model" and repo.repo_id == sys.argv[2]]
+only = dataclasses.replace(cache, repos=frozenset(repos))
+only.delete_revisions(*[revision.commit_hash for repo in repos for revision in repo.revisions]).execute()
+`.trim();
+
+/** Without this, deleting the folder of a model leaves its weights on the disk. */
+async function deleteSharedFiles(
+	cache: string,
+	id: string,
+	interpreter: string,
+) {
+	const hasStore = await stat(
+		join(cache, "blobs", ".huggingface-shared-blobs"),
+	).catch(() => null);
+	if (!hasStore) return;
+	try {
+		await promisify(execFile)(interpreter, ["-c", deleteScript, cache, id], {
+			timeout: 60_000,
+		});
+	} catch (error) {
+		console.warn("[anvil-runs] shared model files were not deleted", error);
+	}
+}
+
 interface DownloadJob {
 	id: string;
 	interpreter: string;
@@ -437,8 +470,9 @@ export class HubDownloads {
 		];
 	}
 
-	async remove(id: string) {
+	async remove(id: string, interpreter = "python3") {
 		if (this.isPending(id)) return false;
+		await deleteSharedFiles(this.cache, id, interpreter);
 		await rm(join(this.cache, cacheFolder(id)), {
 			recursive: true,
 			force: true,

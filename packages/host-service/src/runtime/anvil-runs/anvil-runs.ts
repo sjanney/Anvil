@@ -1393,7 +1393,7 @@ export class AnvilRuns {
 				"PRECONDITION_FAILED",
 				`The run "${user.spec.name}" uses this model. Wait for it to end, or cancel it.`,
 			);
-		return this.modelDownloads.remove(model);
+		return this.modelDownloads.remove(model, this.pythonPath() ?? undefined);
 	}
 
 	/** Keeps the best and the last checkpoint of each ended run. With `onlyList`, counts the others. */
