@@ -520,6 +520,9 @@ export const anvilTrainingRuns = sqliteTable(
 		>(),
 		/** Null until Anvil has looked for checkpoints outside the run folder. */
 		checkpointsSearchedAt: integer("checkpoints_searched_at"),
+		tags: text({ mode: "json" }).$type<string[]>(),
+		pinnedAt: integer("pinned_at"),
+		archivedAt: integer("archived_at"),
 	},
 	(table) => [
 		index("anvil_training_runs_experiment_idx").on(table.experimentId),

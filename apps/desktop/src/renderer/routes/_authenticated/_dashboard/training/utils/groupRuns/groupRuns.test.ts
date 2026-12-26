@@ -58,6 +58,25 @@ describe("groupRuns", () => {
 		).toEqual([["open", ""]]);
 	});
 
+	test("keeps pinned runs at the top, but a problem comes first", () => {
+		const groups = groupRuns(
+			[
+				run("failed", { status: "failed", pinnedAt: 3 }),
+				run("done"),
+				run("first", { pinnedAt: 1, projectId: "q" }),
+				run("second", { pinnedAt: 2, experimentId: "open" }),
+			],
+			[experiment("open", "active")],
+			NOW,
+		);
+		expect(shape(groups)).toEqual([
+			["needs-you", "failed"],
+			["pinned", "second first"],
+			["open", ""],
+			["earlier", "done"],
+		]);
+	});
+
 	test("a failure that the person dismissed goes back to its place", () => {
 		const failed = run("failed", { status: "failed" });
 		expect(shape(groupRuns([failed], [], NOW, ["failed"]))).toEqual([

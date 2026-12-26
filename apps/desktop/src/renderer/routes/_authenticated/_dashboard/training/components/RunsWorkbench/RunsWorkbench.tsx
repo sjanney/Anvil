@@ -77,7 +77,8 @@ export function RunsWorkbench({ children }: { children: ReactNode }) {
 	const isFiltered =
 		filter.text.trim() !== "" ||
 		filter.status !== "all" ||
-		filter.projectId !== null;
+		filter.projectId !== null ||
+		!!filter.tag;
 	const matching = filterRuns(runs, filter, projectNames);
 	const grouped = groupRuns(
 		matching,
@@ -98,6 +99,7 @@ export function RunsWorkbench({ children }: { children: ReactNode }) {
 	const waiting = items.filter(
 		({ title, projectId }) =>
 			(filter.status === "all" || filter.status === "active") &&
+			!filter.tag &&
 			(filter.projectId === null || filter.projectId === projectId) &&
 			title.toLowerCase().includes(query),
 	);
@@ -196,6 +198,9 @@ export function RunsWorkbench({ children }: { children: ReactNode }) {
 							projects={projects}
 							sort={sort}
 							metrics={sortableMetrics(runs)}
+							tags={[
+								...new Set(runs.flatMap(({ tags }) => tags ?? [])),
+							].toSorted()}
 							onFilter={setFilter}
 							onSort={setSort}
 							onNewRun={() => setNewRunOpen(true)}

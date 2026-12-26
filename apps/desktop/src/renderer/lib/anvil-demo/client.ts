@@ -2,6 +2,7 @@ import {
 	experimentStartSchema,
 	guidedRunSchema,
 	guidedRunSpec,
+	runLabelsSchema,
 	runPlaceSchema,
 	runSpecSchema,
 	trainingLimitsSchema,
@@ -142,6 +143,24 @@ function respond(path: string, input: Record<string, unknown>) {
 				),
 			}));
 			return demo.runs.find((run) => run.id === id) ?? null;
+		}
+		case "anvilRuns.label": {
+			const { name, tags, pinned, archived } = runLabelsSchema.parse(input);
+			update((state) => ({
+				...state,
+				runs: state.runs.map((run) =>
+					run.id === input.id
+						? {
+								...run,
+								spec: { ...run.spec, name: name ?? run.spec.name },
+								tags: tags ?? run.tags,
+								pinnedAt: pinned === undefined ? run.pinnedAt : +pinned,
+								archivedAt: archived === undefined ? run.archivedAt : +archived,
+							}
+						: run,
+				),
+			}));
+			return null;
 		}
 		case "anvilRuns.proposals":
 			return demo.proposals.filter(({ status }) => status === "pending");

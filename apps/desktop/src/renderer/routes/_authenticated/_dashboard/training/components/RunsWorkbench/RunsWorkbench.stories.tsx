@@ -139,6 +139,50 @@ export const DismissesAFailure: Story = {
 	},
 };
 
+export const RenamesPinsAndArchives: Story = {
+	args: { path: `/training/${demoRunId("rank-16")}` },
+	play: async ({ canvas }) => {
+		const menu = async (item: string) => {
+			await userEvent.click(
+				await canvas.findByRole("button", { name: "More run actions" }),
+			);
+			await userEvent.click(
+				await within(document.body).findByRole("menuitem", { name: item }),
+			);
+		};
+		await canvas.findByRole("heading", title("Qwen 4B · LoRA rank 16"));
+		await menu("Name and tags");
+		const dialog = within(
+			await within(document.body).findByRole("dialog", {
+				name: "Name and tags",
+			}),
+		);
+		const name = dialog.getByRole("textbox", { name: "Name" });
+		await userEvent.clear(name);
+		await userEvent.type(name, "Best adapter");
+		await userEvent.type(
+			dialog.getByRole("textbox", { name: "Tags" }),
+			"support, final",
+		);
+		await userEvent.click(dialog.getByRole("button", { name: "Save" }));
+		await canvas.findByRole("heading", title("Best adapter"));
+		await expect(canvas.getByText(/#support #final/)).toBeVisible();
+
+		await menu("Pin");
+		const pinned = within(
+			await canvas.findByRole("region", { name: "Pinned" }),
+		);
+		await expect(
+			pinned.getByRole("button", { name: "Best adapter" }),
+		).toBeVisible();
+
+		await menu("Archive");
+		await waitFor(() =>
+			expect(canvas.queryByRole("region", { name: "Pinned" })).toBeNull(),
+		);
+	},
+};
+
 export const SortedByAResult: Story = {
 	args: { path: `/training/${demoRunId("rank-16")}` },
 	play: async ({ canvas, canvasElement }) => {

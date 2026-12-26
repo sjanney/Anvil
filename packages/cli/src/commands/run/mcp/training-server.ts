@@ -2,6 +2,7 @@ import {
 	experimentStartSchema,
 	loraRunSchema,
 	runAlertSchema,
+	runLabelsSchema,
 	runPlaceSchema,
 	runSpecSchema,
 	suggestRunName,
@@ -298,6 +299,19 @@ export function createTrainingServer(
 			}),
 	);
 	server.registerTool(
+		"run_label",
+		{
+			description:
+				"Rename, tag, pin or archive a run, so that a person finds it. Tag the runs of one idea with the same tag. Archive only runs that you started.",
+			inputSchema: { ...runId, ...runLabelsSchema.shape },
+			annotations: writes,
+		},
+		async (input) =>
+			structured({
+				run: summarize(await host().anvilRuns.label.mutate(input)),
+			}),
+	);
+	server.registerTool(
 		"experiment_start",
 		{
 			description:
@@ -448,6 +462,7 @@ export function createTrainingServer(
 				project: project.describe("Only runs of this project: name or ID"),
 				status: z.enum(RUN_STATUSES).optional(),
 				experiment: z.uuid().optional().describe("Experiment ID"),
+				tag: z.string().optional().describe("Only runs with this tag"),
 			},
 			annotations: reads,
 		},

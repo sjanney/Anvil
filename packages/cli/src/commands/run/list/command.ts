@@ -20,6 +20,7 @@ export default command({
 			`Only runs with this status: ${RUN_STATUSES.join(", ")}`,
 		),
 		experiment: string().desc("Only runs of this experiment ID"),
+		tag: string().desc("Only runs with this tag"),
 		full: boolean().desc("Give everything that Anvil knows about each run"),
 	},
 	skipMiddleware: true,

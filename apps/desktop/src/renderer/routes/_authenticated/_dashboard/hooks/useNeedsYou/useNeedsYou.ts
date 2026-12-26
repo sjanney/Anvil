@@ -24,7 +24,8 @@ export function useNeedsYou() {
 		...polled,
 		queryKey: [...training, "list"],
 		queryFn: () =>
-			client?.anvilRuns.list.query({ limit: RUNS_PAGE }) ?? Promise.resolve([]),
+			client?.anvilRuns.list.query({ limit: RUNS_PAGE, withPinned: true }) ??
+			Promise.resolve([]),
 	});
 	const proposals = useQuery({
 		...polled,

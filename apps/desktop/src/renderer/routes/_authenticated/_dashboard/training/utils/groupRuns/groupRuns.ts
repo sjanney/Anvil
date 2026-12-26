@@ -10,6 +10,8 @@ interface GroupableRun {
 	stopReason?: RunStopReason | null;
 	contactLostAt?: number | null;
 	experimentId?: string | null;
+	pinnedAt?: number | null;
+	archivedAt?: number | null;
 }
 
 export interface RunListExperiment {
@@ -21,7 +23,7 @@ export interface RunListExperiment {
 }
 
 export type RunListGroup<Run> =
-	| { kind: "needs-you" | "now" | "earlier" | "sorted"; runs: Run[] }
+	| { kind: "needs-you" | "pinned" | "now" | "earlier" | "sorted"; runs: Run[] }
 	| { kind: "experiment"; experiment: RunListExperiment; runs: Run[] };
 
 const isActive = ({ status }: GroupableRun) =>
@@ -36,6 +38,10 @@ export function groupRuns<Run extends GroupableRun>(
 ): RunListGroup<Run>[] {
 	const needsYou = runsThatNeedYou(runs, now, dismissed);
 	const taken = new Set(needsYou.map(({ id }) => id));
+	const pinned = runs
+		.filter(({ id, pinnedAt }) => pinnedAt && !taken.has(id))
+		.toSorted((a, b) => (b.pinnedAt ?? 0) - (a.pinnedAt ?? 0));
+	for (const { id } of pinned) taken.add(id);
 	const members = new Map<string, Run[]>(
 		experiments.map(({ id }) => [id, [] as Run[]]),
 	);
@@ -56,6 +62,7 @@ export function groupRuns<Run extends GroupableRun>(
 		group.experiment.status === "active";
 	return [
 		{ kind: "needs-you" as const, runs: needsYou },
+		{ kind: "pinned" as const, runs: pinned },
 		{
 			kind: "now" as const,
 			runs: current.toSorted(

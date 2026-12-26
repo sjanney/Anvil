@@ -5,10 +5,11 @@ export interface RunFilter {
 	text: string;
 	status: TrainingRunsFilter;
 	projectId: string | null;
+	tag?: string | null;
 }
 
 const STATUSES: Record<
-	Exclude<TrainingRunsFilter, "all">,
+	Exclude<TrainingRunsFilter, "all" | "archived">,
 	TrainingRunRow["status"][]
 > = {
 	active: ["queued", "running", "canceling"],
@@ -18,19 +19,24 @@ const STATUSES: Record<
 
 export function filterRuns(
 	runs: readonly TrainingRunRow[],
-	{ text, status, projectId }: RunFilter,
+	{ text, status, projectId, tag }: RunFilter,
 	projectNames: ReadonlyMap<string, string>,
 ): TrainingRunRow[] {
 	const query = text.trim().toLowerCase();
 	return runs.filter(
 		(run) =>
 			(projectId === null || run.projectId === projectId) &&
-			(status === "all" || STATUSES[status].includes(run.status)) &&
+			(status === "archived") === !!run.archivedAt &&
+			(status === "all" ||
+				status === "archived" ||
+				STATUSES[status].includes(run.status)) &&
+			(!tag || !!run.tags?.includes(tag)) &&
 			(!query ||
 				[
 					run.spec.name,
 					projectNames.get(run.projectId) ?? "",
 					run.configuration?.model ?? "",
+					...(run.tags ?? []),
 					shortCommand(run.spec).text,
 				].some((value) => value.toLowerCase().includes(query))),
 	);

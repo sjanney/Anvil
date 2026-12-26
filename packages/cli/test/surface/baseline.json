@@ -4146,6 +4146,54 @@
 				}
 			]
 		},
+		"run label": {
+			"runnable": true,
+			"sandbox": false,
+			"options": [
+				{
+					"name": "archive",
+					"aliases": [],
+					"type": "boolean",
+					"required": false
+				},
+				{
+					"name": "data-dir",
+					"aliases": [],
+					"type": "string",
+					"required": false
+				},
+				{
+					"name": "name",
+					"aliases": [],
+					"type": "string",
+					"required": false
+				},
+				{
+					"name": "pin",
+					"aliases": [],
+					"type": "boolean",
+					"required": false
+				},
+				{
+					"name": "ssh",
+					"aliases": [],
+					"type": "string",
+					"required": false
+				},
+				{
+					"name": "tags",
+					"aliases": [],
+					"type": "string",
+					"required": false
+				}
+			],
+			"args": [
+				{
+					"name": "id",
+					"required": true
+				}
+			]
+		},
 		"run launch": {
 			"runnable": true,
 			"sandbox": false,
@@ -4289,6 +4337,12 @@
 				},
 				{
 					"name": "status",
+					"aliases": [],
+					"type": "string",
+					"required": false
+				},
+				{
+					"name": "tag",
 					"aliases": [],
 					"type": "string",
 					"required": false

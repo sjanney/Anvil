@@ -48,7 +48,8 @@ export function AnvilRunWatcher() {
 		...polling,
 		queryKey: ["anvil-training", activeHostUrl, "list"],
 		queryFn: () =>
-			client?.anvilRuns.list.query({ limit: RUNS_PAGE }) ?? Promise.resolve([]),
+			client?.anvilRuns.list.query({ limit: RUNS_PAGE, withPinned: true }) ??
+			Promise.resolve([]),
 		enabled: !!client && isVisible,
 	});
 	// Nobody sees the list of a hidden window, so it needs only the runs that can end.

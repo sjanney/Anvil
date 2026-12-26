@@ -4,6 +4,7 @@ import { alert } from "@superset/ui/atoms/Alert";
 import { toast } from "@superset/ui/sonner";
 import { useQuery } from "@tanstack/react-query";
 import { createFileRoute, useNavigate } from "@tanstack/react-router";
+import { useState } from "react";
 import { useNow } from "renderer/hooks/useNow";
 import { useAnvilHost } from "renderer/lib/anvil-demo/useAnvilHost";
 import { electronTrpc } from "renderer/lib/electron-trpc";
@@ -24,12 +25,14 @@ import { EvalAnswers } from "./components/EvalAnswers";
 import { ExportResultDialog } from "./components/ExportResultDialog";
 import { PaidRelaunchDialog } from "./components/PaidRelaunchDialog";
 import { RunCode } from "./components/RunCode";
+import { RunLabelsDialog } from "./components/RunLabelsDialog";
 import { RunRecordView } from "./components/RunRecordView";
 import { useCreateBranch } from "./hooks/useCreateBranch";
 import { useExportResult } from "./hooks/useExportResult";
 import { useKeepCheckpoint } from "./hooks/useKeepCheckpoint";
 import { usePaidRelaunch } from "./hooks/usePaidRelaunch";
 import { useRelaunchRun } from "./hooks/useRelaunchRun";
+import { useRunLabels } from "./hooks/useRunLabels";
 import { useRunNotes } from "./hooks/useRunNotes";
 
 const CLOCK_TICK_MS = 1000;
@@ -63,6 +66,8 @@ function RunPage() {
 		openFolder.mutate(folder),
 	);
 	const notes = useRunNotes(runId);
+	const labels = useRunLabels(runId);
+	const [isEditingLabels, setEditingLabels] = useState(false);
 	const agent = useRunAgent();
 	const projects = useQuery({
 		queryKey: ["anvil-training", activeHostUrl, "projects"],
@@ -148,6 +153,13 @@ function RunPage() {
 			cost={runCost(run, charges, now.getTime())}
 			wait={waits.get(runId)}
 			waitAction={<DiskLimitButton />}
+			labels={{
+				isPinned: !!run.pinnedAt,
+				isArchived: !!run.archivedAt,
+				onEdit: () => setEditingLabels(true),
+				onPin: (pinned) => labels.mutate({ pinned }),
+				onArchive: (archived) => labels.mutate({ archived }),
+			}}
 			onDelete={confirmDelete}
 			onKeep={(name, keep) => keepCheckpoint.mutate({ name, keep })}
 			onCreateBranch={() => createBranch.mutate()}
@@ -198,6 +210,19 @@ function RunPage() {
 			}
 		>
 			{!!answers.data?.length && <EvalAnswers answers={answers.data} />}
+			{isEditingLabels && (
+				<RunLabelsDialog
+					name={run.spec.name}
+					tags={run.tags ?? []}
+					isSaving={labels.isPending}
+					onClose={() => setEditingLabels(false)}
+					onSave={(changes) =>
+						labels.mutate(changes, {
+							onSuccess: () => setEditingLabels(false),
+						})
+					}
+				/>
+			)}
 			{exportResult.dialog && (
 				<ExportResultDialog runName={run.spec.name} {...exportResult.dialog} />
 			)}
