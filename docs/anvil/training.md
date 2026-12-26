@@ -399,6 +399,22 @@ something, so read the folder before you share it. Nothing is uploaded.
 The table in `README.md` also shows other seeds of the same run, and the runs of
 the same experiment.
 
+### Open a result from another person
+
+**Open result** in the menu of the runs list, or `anvil run open <folder>`, shows
+such a folder. Choose the project that has the data. Nothing runs yet. You see the
+command, the code, the shared scores, and what is different on this computer: files
+that are missing, data that changed, GPUs, and Python packages. Anvil does not install
+packages.
+
+The code comes from another person and can do everything that you can do. Read it, then
+start the run, or add `--start` to the command. An agent cannot start it. If the folder
+changed after you opened it, you must open it again.
+
+The run gets its own copy of the shared code, so the files of your project do not
+change. It uses the same seed, and the same model and dataset versions if the folder
+has them. Afterwards the results show the shared score beside yours.
+
 ## Compare runs
 
 Select two or more runs in **Runs** and choose **Compare**. The page shows the

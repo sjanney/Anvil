@@ -247,6 +247,10 @@ msgstr "{0, plural, one {# проект} few {# проекта} many {# прое
 msgid "{0, plural, one {# pull request} other {# pull requests}}"
 msgstr "{0, plural, one {# пул-реквест} few {# пул-реквеста} many {# пул-реквестов} other {# пул-реквеста}}"
 
+#. placeholder {0}: packages.length
+msgid "{0, plural, one {# Python package is different here} other {# Python packages are different here}}"
+msgstr "{0, plural, one {# пакет Python здесь отличается} few {# пакета Python здесь отличаются} many {# пакетов Python здесь отличаются} other {# пакета Python здесь отличаются}}"
+
 #. placeholder {0}: repositories.length
 #. placeholder {0}: selectedProjects.length
 msgid "{0, plural, one {# repository} other {# repositories}}"
@@ -2598,6 +2602,9 @@ msgstr "Добавить фильтр"
 msgid "Add a lifecycle run script in Project Settings or mark a terminal script as the workspace run."
 msgstr "Добавьте скрипт запуска в настройках проекта или отметьте скрипт терминала как запуск рабочей области."
 
+msgid "Add a project first. Anvil uses its data and its Python."
+msgstr "Сначала добавьте проект. Anvil использует его данные и его Python."
+
 msgid "Add a project to see GitHub issues."
 msgstr "Добавьте проект, чтобы видеть задачи GitHub."
 
@@ -3513,6 +3520,9 @@ msgstr "Anvil не смог связаться с этим компьютеро�
 
 msgid "Anvil could not start"
 msgstr "Не удалось запустить Anvil"
+
+msgid "Anvil does not use these files of the folder: {ignored}"
+msgstr "Anvil не использует эти файлы из папки: {ignored}"
 
 msgid "Anvil forgets {name}. Files on that machine stay there."
 msgstr "Anvil забудет {name}. Файлы на том компьютере останутся там."
@@ -11488,6 +11498,9 @@ msgstr "GPU и цены"
 msgid "GPUs at the last check"
 msgstr "GPU при последней проверке"
 
+msgid "GPUs in the shared run: {gpus}. On this computer: {localGpus}."
+msgstr "GPU в общем запуске: {gpus}. На этом компьютере: {localGpus}."
+
 msgid "Grant the OS permissions Paradev needs."
 msgstr "Выдайте разрешения ОС, нужные Paradev."
 
@@ -11963,6 +11976,9 @@ msgstr "Ещё мне очень нравится, что я могу прямо
 
 msgid "I can be in a café with my coffee while the work keeps moving forward."
 msgstr "Я могу сидеть в кафе с чашкой кофе, а работа тем временем продолжается."
+
+msgid "I read the command and the code"
+msgstr "Команда и код прочитаны"
 
 msgid "I start my morning walks with an idea, and end with a pull request."
 msgstr "Я начинаю утреннюю прогулку с идеей, а заканчиваю с пул-реквестом."
@@ -16555,6 +16571,9 @@ msgstr "Откройте пул-реквест, который добавляе�
 msgid "Open a pull request to view review status, checks, and comments."
 msgstr "Откройте пул-реквест, чтобы видеть статус ревью, проверки и комментарии."
 
+msgid "Open a result that Anvil exported"
+msgstr "Открыть результат, экспортированный Anvil"
+
 msgid "Open actions menu"
 msgstr "Открыть меню действий"
 
@@ -16855,6 +16874,9 @@ msgstr "Открыть параметры пул-реквеста"
 
 msgid "Open recent"
 msgstr "Открыть недавние"
+
+msgid "Open result"
+msgstr "Открыть результат"
 
 msgid "Open roles"
 msgstr "Вакансии"
@@ -18654,6 +18676,9 @@ msgstr "Отправка…"
 
 msgid "Put recurring work on a schedule or an event. Agents run on their own and land in a workspace for you to review."
 msgstr "Поставьте повторяющуюся работу на расписание или событие. Агенты работают сами, а результат приземляется в рабочую область для проверки."
+
+msgid "Put these files in the project first: {missing}"
+msgstr "Сначала поместите эти файлы в проект: {missing}"
 
 msgctxt "Paradev tool"
 msgid "Put workspace to sleep"
@@ -21859,6 +21884,9 @@ msgstr "Общие компоненты приложения"
 msgid "Shared component library."
 msgstr "Общая библиотека компонентов."
 
+msgid "Shared result"
+msgstr "Общий результат"
+
 msgid "Shared settings and simpler membership for teams that work in Paradev together."
 msgstr "Общие настройки и более простое управление участниками для команд, которые работают в Paradev вместе."
 
@@ -24071,6 +24099,12 @@ msgstr "Не удаётся сравнить код"
 msgid "The code changed too much to show here"
 msgstr "Код изменился слишком сильно, чтобы показать его здесь"
 
+msgid "The command and the code come from another person. They can do everything on this computer that you can do. Read them first."
+msgstr "Команда и код получены от другого человека. Они могут делать на этом компьютере всё, что можете вы. Сначала прочитайте их."
+
+msgid "The command had a key, which Anvil took out. Run it yourself with your own key."
+msgstr "В команде был ключ, и Anvil его убрал. Запустите её вручную со своим ключом."
+
 msgid "The commands Paradev runs to set up, run and archive this project's workspaces, from the repository's config.toml."
 msgstr "Команды, которые Paradev выполняет при подготовке, запуске и архивации рабочих областей этого проекта, из config.toml репозитория."
 
@@ -24190,6 +24224,9 @@ msgstr "Первые команды, небольшие, выпускают ко
 
 msgid "The folder has no code, because Anvil saved none for this run."
 msgstr "У Anvil нет сохранённого кода этого запуска, поэтому в папке его нет."
+
+msgid "The folder has no code."
+msgstr "В папке нет кода."
 
 msgid "The folder that holds the marketplace file, if it is not at the root."
 msgstr "Папка с файлом маркетплейса, если он не в корне."
@@ -24495,6 +24532,9 @@ msgstr "Самоуправляемая софтверная фабрика"
 msgid "The server could not be found"
 msgstr "Не удалось найти сервер"
 
+msgid "The shared run did not finish normally."
+msgstr "Общий запуск завершился необычно."
+
 msgid "The sign-in link was incomplete. Please try again."
 msgstr "Ссылка для входа была неполной. Попробуйте ещё раз."
 
@@ -24791,6 +24831,9 @@ msgstr "Эта конфигурация недействительна: {0}"
 
 msgid "This conversation is too long for the model"
 msgstr "Этот разговор слишком длинный для модели"
+
+msgid "This data is different from the shared run: {changed}"
+msgstr "Эти данные отличаются от данных общего запуска: {changed}"
 
 msgid "This data is not on Hugging Face, so Anvil cannot show its rows here. Open a run to see the project that has it."
 msgstr "Этих данных нет на Hugging Face, поэтому Anvil не может показать здесь их строки. Откройте запуск, чтобы увидеть проект, где они лежат."
@@ -25450,6 +25493,9 @@ msgstr "Слишком большая для этой машины"
 
 msgid "Too large to expand"
 msgstr "Слишком большой, чтобы развернуть"
+
+msgid "Too large to show. Read this file in the folder."
+msgstr "Слишком большой файл для показа. Прочитайте его в папке."
 
 msgid "Too many dictations. Try again later."
 msgstr "Слишком много диктовок. Повторите попытку позже."

@@ -23,6 +23,7 @@ export function useWorkbenchLocation() {
 		projectId?: string;
 		proposal?: string;
 		model?: string;
+		result?: string;
 	};
 	const isCompare = pathname === "/training/compare";
 	return {
@@ -39,6 +40,8 @@ export function useWorkbenchLocation() {
 		newRun: search.newRun === true,
 		dataset: search.dataset,
 		model: search.model,
+		/** The folder of a shared result to show. */
+		resultFolder: pathname === "/training" ? search.result : undefined,
 		status: pathname === "/training" ? search.status : undefined,
 		projectId: pathname === "/training" ? search.projectId : undefined,
 	};

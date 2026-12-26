@@ -247,6 +247,10 @@ msgstr "{0, plural, one {# progetto} other {# progetti}}"
 msgid "{0, plural, one {# pull request} other {# pull requests}}"
 msgstr "{0, plural, one {# pull request} other {# pull request}}"
 
+#. placeholder {0}: packages.length
+msgid "{0, plural, one {# Python package is different here} other {# Python packages are different here}}"
+msgstr "{0, plural, one {# pacchetto Python è diverso qui} many {# pacchetti Python sono diversi qui} other {# pacchetti Python sono diversi qui}}"
+
 #. placeholder {0}: repositories.length
 #. placeholder {0}: selectedProjects.length
 msgid "{0, plural, one {# repository} other {# repositories}}"
@@ -2598,6 +2602,9 @@ msgstr "Aggiungi un filtro"
 msgid "Add a lifecycle run script in Project Settings or mark a terminal script as the workspace run."
 msgstr "Aggiungi uno script di esecuzione nelle Impostazioni del progetto oppure contrassegna uno script del terminale come esecuzione del workspace."
 
+msgid "Add a project first. Anvil uses its data and its Python."
+msgstr "Aggiungi prima un progetto. Anvil usa i suoi dati e il suo Python."
+
 msgid "Add a project to see GitHub issues."
 msgstr "Aggiungi un progetto per vedere le issue GitHub."
 
@@ -3513,6 +3520,9 @@ msgstr "Anvil non ha raggiunto questo computer"
 
 msgid "Anvil could not start"
 msgstr "Impossibile avviare Anvil"
+
+msgid "Anvil does not use these files of the folder: {ignored}"
+msgstr "Anvil non usa questi file della cartella: {ignored}"
 
 msgid "Anvil forgets {name}. Files on that machine stay there."
 msgstr "Anvil dimentica {name}. I file su quel computer restano lì."
@@ -11488,6 +11498,9 @@ msgstr "GPU e prezzi"
 msgid "GPUs at the last check"
 msgstr "GPU all'ultimo controllo"
 
+msgid "GPUs in the shared run: {gpus}. On this computer: {localGpus}."
+msgstr "GPU nell'esecuzione condivisa: {gpus}. Su questo computer: {localGpus}."
+
 msgid "Grant the OS permissions Paradev needs."
 msgstr "Concedi le autorizzazioni di sistema di cui Paradev ha bisogno."
 
@@ -11963,6 +11976,9 @@ msgstr "Mi piace anche poter avviare un ambiente locale con un albero di lavoro 
 
 msgid "I can be in a café with my coffee while the work keeps moving forward."
 msgstr "Posso essere al bar con il mio caffè mentre il lavoro continua ad avanzare."
+
+msgid "I read the command and the code"
+msgstr "Ho letto il comando e il codice"
 
 msgid "I start my morning walks with an idea, and end with a pull request."
 msgstr "Inizio le mie passeggiate mattutine con un’idea e le concludo con una pull request."
@@ -16555,6 +16571,9 @@ msgstr "Apri una pull request che lo aggiunga al repository di Paradev. Lo esami
 msgid "Open a pull request to view review status, checks, and comments."
 msgstr "Apri una pull request per vedere lo stato della revisione, i controlli e i commenti."
 
+msgid "Open a result that Anvil exported"
+msgstr "Apri un risultato esportato da Anvil"
+
 msgid "Open actions menu"
 msgstr "Apri il menu delle azioni"
 
@@ -16855,6 +16874,9 @@ msgstr "Apri le opzioni della pull request"
 
 msgid "Open recent"
 msgstr "Apri recenti"
+
+msgid "Open result"
+msgstr "Apri risultato"
 
 msgid "Open roles"
 msgstr "Posizioni aperte"
@@ -18654,6 +18676,9 @@ msgstr "Push in corso…"
 
 msgid "Put recurring work on a schedule or an event. Agents run on their own and land in a workspace for you to review."
 msgstr "Metti il lavoro ricorrente su una pianificazione o un evento. Gli agenti girano da soli e il risultato arriva in un workspace da rivedere."
+
+msgid "Put these files in the project first: {missing}"
+msgstr "Metti prima questi file nel progetto: {missing}"
 
 msgctxt "Paradev tool"
 msgid "Put workspace to sleep"
@@ -21859,6 +21884,9 @@ msgstr "Componenti condivisi dell'app"
 msgid "Shared component library."
 msgstr "Libreria di componenti condivisa."
 
+msgid "Shared result"
+msgstr "Risultato condiviso"
+
 msgid "Shared settings and simpler membership for teams that work in Paradev together."
 msgstr "Impostazioni condivise e gestione dei membri più semplice per i team che lavorano insieme in Paradev."
 
@@ -24071,6 +24099,12 @@ msgstr "Impossibile confrontare il codice"
 msgid "The code changed too much to show here"
 msgstr "Il codice è cambiato troppo per essere mostrato qui"
 
+msgid "The command and the code come from another person. They can do everything on this computer that you can do. Read them first."
+msgstr "Il comando e il codice sono di un'altra persona. Su questo computer possono fare tutto ciò che puoi fare tu. Leggili prima."
+
+msgid "The command had a key, which Anvil took out. Run it yourself with your own key."
+msgstr "Il comando conteneva una chiave, che Anvil ha tolto. Eseguilo personalmente con la tua chiave."
+
 msgid "The commands Paradev runs to set up, run and archive this project's workspaces, from the repository's config.toml."
 msgstr "I comandi che Paradev esegue per preparare, avviare e archiviare i workspace di questo progetto, dal config.toml del repository."
 
@@ -24190,6 +24224,9 @@ msgstr "I primi team, piccoli, rilasciano codice scritto in maggioranza dagli ag
 
 msgid "The folder has no code, because Anvil saved none for this run."
 msgstr "Anvil non ha codice salvato per questa esecuzione, quindi la cartella non ne contiene."
+
+msgid "The folder has no code."
+msgstr "La cartella non contiene codice."
 
 msgid "The folder that holds the marketplace file, if it is not at the root."
 msgstr "La cartella che contiene il file di marketplace, se non è nella radice."
@@ -24495,6 +24532,9 @@ msgstr "La fabbrica di software a guida autonoma"
 msgid "The server could not be found"
 msgstr "Impossibile trovare il server"
 
+msgid "The shared run did not finish normally."
+msgstr "L'esecuzione condivisa non è terminata normalmente."
+
 msgid "The sign-in link was incomplete. Please try again."
 msgstr "Il link di accesso era incompleto. Riprova."
 
@@ -24791,6 +24831,9 @@ msgstr "Questa configurazione non è valida: {0}"
 
 msgid "This conversation is too long for the model"
 msgstr "Questa conversazione è troppo lunga per il modello"
+
+msgid "This data is different from the shared run: {changed}"
+msgstr "Questi dati sono diversi da quelli dell'esecuzione condivisa: {changed}"
 
 msgid "This data is not on Hugging Face, so Anvil cannot show its rows here. Open a run to see the project that has it."
 msgstr "Questi dati non sono su Hugging Face, quindi Anvil non può mostrarne le righe qui. Apri un’esecuzione per vedere il progetto che li contiene."
@@ -25450,6 +25493,9 @@ msgstr "Troppo grande per questa macchina"
 
 msgid "Too large to expand"
 msgstr "Troppo grande da espandere"
+
+msgid "Too large to show. Read this file in the folder."
+msgstr "Troppo grande da mostrare. Leggi questo file nella cartella."
 
 msgid "Too many dictations. Try again later."
 msgstr "Troppe dettature. Riprova più tardi."

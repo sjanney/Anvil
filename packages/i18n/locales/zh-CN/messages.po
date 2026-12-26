@@ -247,6 +247,10 @@ msgstr "{0, plural, one {# 个项目} other {# 个项目}}"
 msgid "{0, plural, one {# pull request} other {# pull requests}}"
 msgstr "{0, plural, other {# 个拉取请求}}"
 
+#. placeholder {0}: packages.length
+msgid "{0, plural, one {# Python package is different here} other {# Python packages are different here}}"
+msgstr "{0, plural, other {此处有 # 个 Python 软件包不同}}"
+
 #. placeholder {0}: repositories.length
 #. placeholder {0}: selectedProjects.length
 msgid "{0, plural, one {# repository} other {# repositories}}"
@@ -2598,6 +2602,9 @@ msgstr "添加筛选条件"
 msgid "Add a lifecycle run script in Project Settings or mark a terminal script as the workspace run."
 msgstr "在项目设置中添加生命周期运行脚本，或将某个终端脚本标记为工作区运行命令。"
 
+msgid "Add a project first. Anvil uses its data and its Python."
+msgstr "请先添加项目。Anvil 会使用该项目的数据和 Python。"
+
 msgid "Add a project to see GitHub issues."
 msgstr "添加项目以查看GitHub议题。"
 
@@ -3513,6 +3520,9 @@ msgstr "Anvil 无法连接到这台机器"
 
 msgid "Anvil could not start"
 msgstr "无法启动 Anvil"
+
+msgid "Anvil does not use these files of the folder: {ignored}"
+msgstr "Anvil 不使用文件夹中的这些文件：{ignored}"
 
 msgid "Anvil forgets {name}. Files on that machine stay there."
 msgstr "Anvil 将移除 {name}。该机器上的文件保留不动。"
@@ -11488,6 +11498,9 @@ msgstr "GPU 和价格"
 msgid "GPUs at the last check"
 msgstr "上次检查时的 GPU"
 
+msgid "GPUs in the shared run: {gpus}. On this computer: {localGpus}."
+msgstr "共享运行的 GPU 数：{gpus}。这台电脑：{localGpus}。"
+
 msgid "Grant the OS permissions Paradev needs."
 msgstr "授予Paradev所需的系统权限。"
 
@@ -11963,6 +11976,9 @@ msgstr "我也很喜欢能直接用手机在 Mac 上启动本地工作树环境�
 
 msgid "I can be in a café with my coffee while the work keeps moving forward."
 msgstr "我可以在咖啡馆喝咖啡，工作也一直在推进。"
+
+msgid "I read the command and the code"
+msgstr "我已阅读命令和代码"
 
 msgid "I start my morning walks with an idea, and end with a pull request."
 msgstr "我带着一个想法开始晨间散步，结束时就有了一个拉取请求。"
@@ -16555,6 +16571,9 @@ msgstr "提交一个拉取请求，将它添加到 Paradev 仓库。我们会审
 msgid "Open a pull request to view review status, checks, and comments."
 msgstr "创建拉取请求后即可查看评审状态、检查和评论。"
 
+msgid "Open a result that Anvil exported"
+msgstr "打开 Anvil 导出的结果"
+
 msgid "Open actions menu"
 msgstr "打开操作菜单"
 
@@ -16855,6 +16874,9 @@ msgstr "打开拉取请求选项"
 
 msgid "Open recent"
 msgstr "打开最近使用"
+
+msgid "Open result"
+msgstr "打开结果"
 
 msgid "Open roles"
 msgstr "空缺职位"
@@ -18654,6 +18676,9 @@ msgstr "正在推送…"
 
 msgid "Put recurring work on a schedule or an event. Agents run on their own and land in a workspace for you to review."
 msgstr "按计划或事件触发重复性工作。智能体会自行运行，结果会落在一个工作区里供你审查。"
+
+msgid "Put these files in the project first: {missing}"
+msgstr "请先将这些文件放入项目：{missing}"
 
 msgctxt "Paradev tool"
 msgid "Put workspace to sleep"
@@ -21859,6 +21884,9 @@ msgstr "共享应用组件"
 msgid "Shared component library."
 msgstr "共享组件库。"
 
+msgid "Shared result"
+msgstr "共享的结果"
+
 msgid "Shared settings and simpler membership for teams that work in Paradev together."
 msgstr "为在 Paradev 中协作的团队提供共享设置和更简单的成员管理。"
 
@@ -24071,6 +24099,12 @@ msgstr "无法比较代码"
 msgid "The code changed too much to show here"
 msgstr "代码改动过多，无法在此显示"
 
+msgid "The command and the code come from another person. They can do everything on this computer that you can do. Read them first."
+msgstr "命令和代码来自他人。它们可以在这台电脑上做你能做的任何事。请先阅读。"
+
+msgid "The command had a key, which Anvil took out. Run it yourself with your own key."
+msgstr "命令中含有密钥，Anvil 已将其移除。请使用你自己的密钥自行运行。"
+
 msgid "The commands Paradev runs to set up, run and archive this project's workspaces, from the repository's config.toml."
 msgstr "Paradev 在设置、运行和归档此项目的工作区时执行的命令，来自仓库的 config.toml。"
 
@@ -24190,6 +24224,9 @@ msgstr "第一批团队，规模都不大，在不逐行阅读的情况下交付
 
 msgid "The folder has no code, because Anvil saved none for this run."
 msgstr "Anvil 没有此运行的已保存代码，因此文件夹中也没有代码。"
+
+msgid "The folder has no code."
+msgstr "文件夹中没有代码。"
 
 msgid "The folder that holds the marketplace file, if it is not at the root."
 msgstr "如果市场文件不在根目录，填写包含它的文件夹。"
@@ -24495,6 +24532,9 @@ msgstr "自动驾驶的软件工厂"
 msgid "The server could not be found"
 msgstr "找不到服务器"
 
+msgid "The shared run did not finish normally."
+msgstr "共享的运行没有正常结束。"
+
 msgid "The sign-in link was incomplete. Please try again."
 msgstr "登录链接不完整。请重试。"
 
@@ -24791,6 +24831,9 @@ msgstr "此配置无效：{0}"
 
 msgid "This conversation is too long for the model"
 msgstr "此对话对模型来说太长了"
+
+msgid "This data is different from the shared run: {changed}"
+msgstr "这些数据与共享的运行不同：{changed}"
 
 msgid "This data is not on Hugging Face, so Anvil cannot show its rows here. Open a run to see the project that has it."
 msgstr "这些数据不在 Hugging Face 上，因此 Anvil 无法在这里显示它的行。打开一次运行即可查看数据所在的项目。"
@@ -25450,6 +25493,9 @@ msgstr "对这台机器来说太大"
 
 msgid "Too large to expand"
 msgstr "文件过大，无法展开"
+
+msgid "Too large to show. Read this file in the folder."
+msgstr "文件太大，无法显示。请在文件夹中阅读此文件。"
 
 msgid "Too many dictations. Try again later."
 msgstr "语音输入次数过多，请稍后再试。"

@@ -247,6 +247,10 @@ msgstr "{0, plural, one {# dự án} other {# dự án}}"
 msgid "{0, plural, one {# pull request} other {# pull requests}}"
 msgstr "{0, plural, other {# pull request}}"
 
+#. placeholder {0}: packages.length
+msgid "{0, plural, one {# Python package is different here} other {# Python packages are different here}}"
+msgstr "{0, plural, other {# gói Python khác ở đây}}"
+
 #. placeholder {0}: repositories.length
 #. placeholder {0}: selectedProjects.length
 msgid "{0, plural, one {# repository} other {# repositories}}"
@@ -2598,6 +2602,9 @@ msgstr "Thêm bộ lọc"
 msgid "Add a lifecycle run script in Project Settings or mark a terminal script as the workspace run."
 msgstr "Hãy thêm một script chạy vòng đời trong Cài đặt dự án hoặc đánh dấu một script terminal làm lệnh chạy của workspace."
 
+msgid "Add a project first. Anvil uses its data and its Python."
+msgstr "Hãy thêm một dự án trước. Anvil dùng dữ liệu và Python của dự án đó."
+
 msgid "Add a project to see GitHub issues."
 msgstr "Thêm một dự án để xem issue GitHub."
 
@@ -3513,6 +3520,9 @@ msgstr "Anvil không kết nối được tới máy này"
 
 msgid "Anvil could not start"
 msgstr "Không thể khởi động Anvil"
+
+msgid "Anvil does not use these files of the folder: {ignored}"
+msgstr "Anvil không dùng các tệp này trong thư mục: {ignored}"
 
 msgid "Anvil forgets {name}. Files on that machine stay there."
 msgstr "Anvil sẽ quên {name}. Tệp trên máy đó vẫn ở đó."
@@ -11488,6 +11498,9 @@ msgstr "GPU và giá"
 msgid "GPUs at the last check"
 msgstr "GPU ở lần kiểm tra cuối"
 
+msgid "GPUs in the shared run: {gpus}. On this computer: {localGpus}."
+msgstr "GPU trong lượt chạy được chia sẻ: {gpus}. Trên máy tính này: {localGpus}."
+
 msgid "Grant the OS permissions Paradev needs."
 msgstr "Cấp các quyền hệ điều hành mà Paradev cần."
 
@@ -11963,6 +11976,9 @@ msgstr "Tôi cũng rất thích việc có thể khởi tạo môi trường câ
 
 msgid "I can be in a café with my coffee while the work keeps moving forward."
 msgstr "Tôi có thể ngồi trong quán cà phê thưởng thức cà phê trong khi công việc vẫn tiếp tục tiến triển."
+
+msgid "I read the command and the code"
+msgstr "Tôi đã đọc lệnh và mã"
 
 msgid "I start my morning walks with an idea, and end with a pull request."
 msgstr "Tôi bắt đầu buổi đi bộ sáng với một ý tưởng và kết thúc với một pull request."
@@ -16555,6 +16571,9 @@ msgstr "Mở một pull request thêm plugin vào repository của Paradev. Chú
 msgid "Open a pull request to view review status, checks, and comments."
 msgstr "Hãy mở một pull request để xem trạng thái review, check và bình luận."
 
+msgid "Open a result that Anvil exported"
+msgstr "Mở kết quả do Anvil xuất"
+
 msgid "Open actions menu"
 msgstr "Mở menu hành động"
 
@@ -16855,6 +16874,9 @@ msgstr "Mở tùy chọn pull request"
 
 msgid "Open recent"
 msgstr "Mở gần đây"
+
+msgid "Open result"
+msgstr "Mở kết quả"
 
 msgid "Open roles"
 msgstr "Vị trí đang tuyển"
@@ -18654,6 +18676,9 @@ msgstr "Đang push…"
 
 msgid "Put recurring work on a schedule or an event. Agents run on their own and land in a workspace for you to review."
 msgstr "Đặt công việc lặp lại theo lịch hoặc sự kiện. Agent tự chạy và kết quả nằm trong một workspace để bạn xem lại."
+
+msgid "Put these files in the project first: {missing}"
+msgstr "Trước tiên hãy đặt các tệp này vào dự án: {missing}"
 
 msgctxt "Paradev tool"
 msgid "Put workspace to sleep"
@@ -21859,6 +21884,9 @@ msgstr "Component dùng chung của ứng dụng"
 msgid "Shared component library."
 msgstr "Thư viện component dùng chung."
 
+msgid "Shared result"
+msgstr "Kết quả được chia sẻ"
+
 msgid "Shared settings and simpler membership for teams that work in Paradev together."
 msgstr "Cài đặt dùng chung và quản lý thành viên đơn giản hơn cho các nhóm cùng làm việc trong Paradev."
 
@@ -24071,6 +24099,12 @@ msgstr "Không thể so sánh mã"
 msgid "The code changed too much to show here"
 msgstr "Mã thay đổi quá nhiều nên không thể hiển thị ở đây"
 
+msgid "The command and the code come from another person. They can do everything on this computer that you can do. Read them first."
+msgstr "Lệnh và mã này đến từ người khác. Chúng có thể làm mọi việc bạn có thể làm trên máy tính này. Hãy đọc trước."
+
+msgid "The command had a key, which Anvil took out. Run it yourself with your own key."
+msgstr "Lệnh có một khóa mà Anvil đã xóa. Hãy tự chạy lệnh bằng khóa của bạn."
+
 msgid "The commands Paradev runs to set up, run and archive this project's workspaces, from the repository's config.toml."
 msgstr "Các lệnh Paradev chạy để thiết lập, chạy và lưu trữ các workspace của dự án này, từ config.toml của repository."
 
@@ -24190,6 +24224,9 @@ msgstr "Những đội đầu tiên, quy mô nhỏ, ship code phần lớn do ag
 
 msgid "The folder has no code, because Anvil saved none for this run."
 msgstr "Anvil không có mã đã lưu cho lượt chạy này, nên thư mục không có mã."
+
+msgid "The folder has no code."
+msgstr "Thư mục không có mã."
 
 msgid "The folder that holds the marketplace file, if it is not at the root."
 msgstr "Thư mục chứa tệp marketplace, nếu tệp không nằm ở thư mục gốc."
@@ -24495,6 +24532,9 @@ msgstr "Nhà máy phần mềm tự vận hành"
 msgid "The server could not be found"
 msgstr "Không tìm thấy server"
 
+msgid "The shared run did not finish normally."
+msgstr "Lượt chạy được chia sẻ không kết thúc bình thường."
+
 msgid "The sign-in link was incomplete. Please try again."
 msgstr "Liên kết đăng nhập không đầy đủ. Vui lòng thử lại."
 
@@ -24791,6 +24831,9 @@ msgstr "Cấu hình này không hợp lệ: {0}"
 
 msgid "This conversation is too long for the model"
 msgstr "Cuộc trò chuyện này quá dài đối với mô hình"
+
+msgid "This data is different from the shared run: {changed}"
+msgstr "Dữ liệu này khác với lượt chạy được chia sẻ: {changed}"
 
 msgid "This data is not on Hugging Face, so Anvil cannot show its rows here. Open a run to see the project that has it."
 msgstr "Dữ liệu này không có trên Hugging Face, nên Anvil không thể hiển thị các hàng ở đây. Hãy mở một lần chạy để xem dự án chứa dữ liệu."
@@ -25450,6 +25493,9 @@ msgstr "Quá lớn với máy này"
 
 msgid "Too large to expand"
 msgstr "Quá lớn để mở rộng"
+
+msgid "Too large to show. Read this file in the folder."
+msgstr "Quá lớn để hiển thị. Hãy đọc tệp này trong thư mục."
 
 msgid "Too many dictations. Try again later."
 msgstr "Quá nhiều lượt đọc chính tả. Hãy thử lại sau."
