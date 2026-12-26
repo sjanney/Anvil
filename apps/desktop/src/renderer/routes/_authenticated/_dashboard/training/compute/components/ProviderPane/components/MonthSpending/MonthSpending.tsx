@@ -22,7 +22,7 @@ export function MonthSpending({
 	const isOff = limits.maxUsdPerMonth <= 0 || limits.maxUsdPerRun <= 0;
 	return (
 		<section className="min-w-0 space-y-1.5">
-			<h3 className="text-muted-foreground text-xs">
+			<h3 className="font-medium text-[13px]">
 				<Trans>Spending this month, all providers</Trans>
 			</h3>
 			{!isOff && (

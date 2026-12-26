@@ -92,7 +92,7 @@ export function ProcessorRuns({
 
 	return (
 		<section className="min-w-0">
-			<h3 className="text-muted-foreground text-xs">
+			<h3 className="font-medium text-[13px]">
 				<Trans>Recent runs</Trans>
 			</h3>
 			{shown.length === 0 ? (

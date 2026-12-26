@@ -18,7 +18,7 @@ export function ProviderGpus({
 	const { formatCurrency, formatNumber } = useFormat();
 	return (
 		<section className="min-w-0">
-			<h3 className="text-muted-foreground text-xs">
+			<h3 className="font-medium text-[13px]">
 				<Trans>GPUs and prices</Trans>
 			</h3>
 			{error ? (

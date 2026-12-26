@@ -126,7 +126,7 @@ export function ProviderPane({
 			)}
 			{isReady && (
 				<section className="space-y-2">
-					<h3 className="text-muted-foreground text-xs">
+					<h3 className="font-medium text-[13px]">
 						<Trans>Connection</Trans>
 					</h3>
 					<p className="text-[13px]">

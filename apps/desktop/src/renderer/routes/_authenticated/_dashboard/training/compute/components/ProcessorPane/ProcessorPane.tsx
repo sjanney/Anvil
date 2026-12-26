@@ -234,7 +234,7 @@ export function ProcessorPane({
 				<div className="grid gap-6 @min-[560px]:grid-cols-2">
 					{facts.length > 0 && (
 						<section>
-							<h3 className="text-muted-foreground text-xs">
+							<h3 className="font-medium text-[13px]">
 								<Trans>Right now</Trans>
 							</h3>
 							<dl className="grid grid-cols-[auto_minmax(0,1fr)] gap-x-6 pt-1 text-[13px] leading-7">
@@ -249,7 +249,7 @@ export function ProcessorPane({
 					)}
 					{!!fits && (
 						<section>
-							<h3 className="text-muted-foreground text-xs">
+							<h3 className="font-medium text-[13px]">
 								{kind === "gpu" ? (
 									<Trans>What fits in the free memory</Trans>
 								) : (

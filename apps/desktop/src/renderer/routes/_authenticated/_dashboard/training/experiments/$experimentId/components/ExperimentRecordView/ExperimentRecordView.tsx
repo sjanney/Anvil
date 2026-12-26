@@ -295,7 +295,7 @@ export function ExperimentRecordView({
 						</table>
 					)}
 					<section>
-						<h2 className="mb-1.5 text-muted-foreground text-xs">
+						<h2 className="mb-1.5 font-medium text-[13px]">
 							<Trans>Budget</Trans>
 						</h2>
 						<dl className="space-y-1.5">
@@ -318,7 +318,7 @@ export function ExperimentRecordView({
 						</dl>
 					</section>
 					<section>
-						<h2 className="mb-1 text-muted-foreground text-xs">
+						<h2 className="mb-1 font-medium text-[13px]">
 							<Trans context="training section">Runs</Trans>
 						</h2>
 						{runs.length === 0 ? (

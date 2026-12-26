@@ -198,7 +198,7 @@ export function RunSetup({
 	return (
 		<section>
 			<div className="mb-1 flex flex-wrap items-center gap-1.5">
-				<h3 className="min-w-0 flex-1 text-muted-foreground text-xs">
+				<h3 className="min-w-0 flex-1 font-medium text-[13px]">
 					<Trans>Setup</Trans>
 				</h3>
 				{onRepeatExactly && (

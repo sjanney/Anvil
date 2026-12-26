@@ -51,7 +51,7 @@ export function ChargeTable({
 	return (
 		<section className="min-w-0 space-y-1.5">
 			<div className="flex flex-wrap items-center gap-2">
-				<h3 className="min-w-0 flex-1 text-muted-foreground text-xs">
+				<h3 className="min-w-0 flex-1 font-medium text-[13px]">
 					<Trans>Every charge</Trans>
 				</h3>
 				<Select

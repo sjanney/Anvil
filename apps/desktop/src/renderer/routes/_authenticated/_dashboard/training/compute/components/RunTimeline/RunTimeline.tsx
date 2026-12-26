@@ -36,7 +36,7 @@ export function RunTimeline({
 	const from = now - WINDOW_MS;
 	return (
 		<section className="min-w-0 space-y-2">
-			<h3 className="text-muted-foreground text-xs">
+			<h3 className="font-medium text-[13px]">
 				<Trans>Who used what, last 2 hours</Trans>
 			</h3>
 			<div className="grid grid-cols-[minmax(3rem,auto)_minmax(0,1fr)_auto] items-center gap-x-3 gap-y-1.5 text-[13px]">

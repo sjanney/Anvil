@@ -37,7 +37,7 @@ export function RunDataRows({ report }: { report: RunDataReport }) {
 	];
 	return (
 		<section>
-			<h3 className="mb-1 text-muted-foreground text-xs">
+			<h3 className="mb-1 font-medium text-[13px]">
 				<Trans>Data rows</Trans>
 			</h3>
 			<dl className="grid grid-cols-[minmax(0,16rem)_auto] justify-start gap-x-3 text-[13px]">

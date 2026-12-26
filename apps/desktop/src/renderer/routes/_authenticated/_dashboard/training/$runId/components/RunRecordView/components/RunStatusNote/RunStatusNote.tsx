@@ -20,7 +20,7 @@ export function RunStatusNote({
 }) {
 	if (run.status === "failed")
 		return (
-			<div className="mt-4 rounded-xl border border-destructive/30 px-4 py-3.5">
+			<div className="rounded-lg border border-destructive/30 px-3.5 py-2.5">
 				<AnvilRunFailure
 					logTail={run.logTail}
 					exitCode={run.exitCode}
@@ -55,7 +55,7 @@ export function RunStatusNote({
 			)
 		) : null;
 	return note ? (
-		<div className="mt-4 rounded-xl border border-border bg-card px-4 py-3.5 text-muted-foreground text-sm">
+		<div className="rounded-lg border border-border px-3.5 py-2.5 text-[13px] text-muted-foreground">
 			{note}
 		</div>
 	) : null;

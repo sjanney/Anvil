@@ -65,7 +65,7 @@ export function MachineGpus({ gpus }: { gpus: MachineGpu[] }) {
 
 	return (
 		<section className="min-w-0">
-			<h3 className="text-muted-foreground text-xs">
+			<h3 className="font-medium text-[13px]">
 				<Trans>GPUs at the last check</Trans>
 			</h3>
 			<div className="overflow-x-auto">

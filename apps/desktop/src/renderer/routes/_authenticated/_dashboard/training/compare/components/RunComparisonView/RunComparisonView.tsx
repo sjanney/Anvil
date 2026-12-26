@@ -38,8 +38,9 @@ export interface RunComparisonViewProps {
 	children?: ReactNode;
 }
 
+const NONE = "—";
 const LABEL_CELL =
-	"sticky left-0 w-40 bg-background py-2 pr-4 text-left align-top font-normal text-muted-foreground";
+	"sticky left-0 w-40 bg-background py-2 pr-4 text-left align-baseline font-normal text-muted-foreground";
 
 function SectionRow({ span, children }: { span: number; children: ReactNode }) {
 	return (
@@ -47,7 +48,7 @@ function SectionRow({ span, children }: { span: number; children: ReactNode }) {
 			<th
 				colSpan={span}
 				scope="colgroup"
-				className="pt-5 pb-1.5 text-left font-normal text-muted-foreground text-xs"
+				className="pt-5 pb-1.5 text-left font-medium text-[13px]"
 			>
 				{children}
 			</th>
@@ -67,14 +68,16 @@ function ValueRow({
 	return (
 		<tr className="border-border border-t">
 			<th scope="row" className={LABEL_CELL}>
-				<span className={cn("break-words", mono && "font-mono")}>{label}</span>
+				<span className={cn("break-words", mono && "font-mono text-xs")}>
+					{label}
+				</span>
 			</th>
 			{values.map((value) => (
 				<td
 					key={value.key}
 					className={cn(
-						"break-words px-3 py-2 align-top",
-						mono && "font-mono text-xs",
+						"break-words px-3 py-2 align-baseline",
+						mono && value.text !== NONE && "font-mono text-xs leading-5",
 					)}
 				>
 					{value.text}
@@ -106,7 +109,6 @@ export function RunComparisonView({
 	const metricKeys = [
 		...new Set(runs.flatMap((run) => Object.keys(run.artifacts.metrics ?? {}))),
 	].sort();
-	const none = "—";
 	const argumentsOf = new Map(
 		runs.map((run) => [run.id, runArguments(run.spec.args)]),
 	);
@@ -122,24 +124,24 @@ export function RunComparisonView({
 		{
 			key: "model",
 			label: <Trans>Model</Trans>,
-			value: (run) => run.configuration?.model ?? none,
+			value: (run) => run.configuration?.model ?? NONE,
 		},
 		{
 			key: "dataset",
 			label: <Trans>Dataset</Trans>,
-			value: (run) => run.configuration?.dataset ?? none,
+			value: (run) => run.configuration?.dataset ?? NONE,
 		},
 		{
 			key: "testSet",
 			label: <Trans>Test set</Trans>,
-			value: (run) => run.configuration?.testSet ?? none,
+			value: (run) => run.configuration?.testSet ?? NONE,
 		},
 		...argumentKeys.map((name) => ({
 			key: `argument:${name}`,
 			label: name ?? <Trans>Arguments</Trans>,
 			value: (run: RunRecord) => {
 				const value = argumentsOf.get(run.id)?.get(name);
-				return value === undefined ? none : value || t`On`;
+				return value === undefined ? NONE : value || t`On`;
 			},
 			mono: name !== null,
 		})),
@@ -147,7 +149,7 @@ export function RunComparisonView({
 			key: "seed",
 			label: <Trans>Seed</Trans>,
 			value: ({ spec }) =>
-				spec.seed === undefined ? none : formatNumber(spec.seed),
+				spec.seed === undefined ? NONE : formatNumber(spec.seed),
 		},
 		{
 			key: "command",
@@ -158,7 +160,7 @@ export function RunComparisonView({
 		{
 			key: "project",
 			label: <Trans>Project</Trans>,
-			value: (run) => projectNames.get(run.projectId) ?? none,
+			value: (run) => projectNames.get(run.projectId) ?? NONE,
 		},
 		{
 			key: "gpus",
@@ -168,7 +170,7 @@ export function RunComparisonView({
 		{
 			key: "machine",
 			label: <Trans>Computer</Trans>,
-			value: (run) => describeMachine(run.provenance?.machine) ?? none,
+			value: (run) => describeMachine(run.provenance?.machine) ?? NONE,
 		},
 	];
 	const outcomes: typeof settings = [
@@ -178,7 +180,7 @@ export function RunComparisonView({
 			value: (run) =>
 				run.startedAt
 					? formatElapsed(run.startedAt, run.finishedAt ?? now)
-					: none,
+					: NONE,
 		},
 		{
 			key: "checkpoints",
@@ -190,7 +192,7 @@ export function RunComparisonView({
 		new Set(runs.map(row.value)).size > 1;
 	const changed = settings.filter(isChanged);
 	const same = settings.filter(
-		(row) => !isChanged(row) && runs[0] && row.value(runs[0]) !== none,
+		(row) => !isChanged(row) && runs[0] && row.value(runs[0]) !== NONE,
 	);
 	const row = ({ key, label, value, mono }: (typeof settings)[number]) => (
 		<ValueRow
@@ -322,14 +324,14 @@ export function RunComparisonView({
 														<td
 															key={run.id}
 															className={cn(
-																"px-3 py-2 align-top tabular-nums",
+																"px-3 py-2 align-baseline tabular-nums",
 																isBest &&
 																	"font-medium text-[var(--anvil-good)]",
 															)}
 														>
 															<span className="inline-flex items-center gap-1">
 																{value === undefined
-																	? none
+																	? NONE
 																	: formatNumber(
 																			value,
 																			metricFormat(key, value),

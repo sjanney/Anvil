@@ -56,7 +56,7 @@ export function ModelResults({ results }: { results: ModelResult[] }) {
 
 	return (
 		<section className="@container">
-			<h3 className="text-muted-foreground text-xs">
+			<h3 className="font-medium text-[13px]">
 				<Trans>Your results with this model</Trans>
 			</h3>
 			<div className="overflow-x-auto">

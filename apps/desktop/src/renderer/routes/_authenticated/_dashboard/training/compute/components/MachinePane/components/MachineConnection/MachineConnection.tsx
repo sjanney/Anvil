@@ -50,7 +50,7 @@ export function MachineConnection({
 	].filter(({ value }) => value);
 	return (
 		<section className="min-w-0">
-			<h3 className="text-muted-foreground text-xs">
+			<h3 className="font-medium text-[13px]">
 				<Trans>Connection</Trans>
 			</h3>
 			<dl className="grid grid-cols-[6.5rem_minmax(0,1fr)] gap-x-3 pt-1 text-[13px] leading-7">

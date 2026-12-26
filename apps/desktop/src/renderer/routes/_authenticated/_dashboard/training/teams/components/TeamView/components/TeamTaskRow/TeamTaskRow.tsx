@@ -105,7 +105,7 @@ export function TeamTaskRow({
 					aria-controls={isExpanded ? detailsId : undefined}
 					title={title}
 					onClick={() => setExpanded(!isExpanded)}
-					className="min-w-0 flex-1 truncate text-left outline-none after:absolute after:inset-0 focus-visible:after:ring-2 focus-visible:after:ring-ring/60 focus-visible:after:ring-inset"
+					className="min-w-0 flex-1 truncate text-left outline-none after:absolute after:inset-0 after:rounded-md focus-visible:after:ring-2 focus-visible:after:ring-ring/60 focus-visible:after:ring-inset"
 				>
 					{title}
 				</button>
@@ -113,7 +113,7 @@ export function TeamTaskRow({
 					className={cn(
 						"shrink-0 truncate text-muted-foreground",
 						task.status === "failed" && "text-destructive",
-						(task.status === "blocked" || needsYou) && "text-foreground",
+						(task.status === "blocked" || needsYou) && "text-warning",
 					)}
 				>
 					{statusLabel}
@@ -134,7 +134,7 @@ export function TeamTaskRow({
 							className="col-start-1 text-muted-foreground"
 							onClick={onStop}
 						>
-							<LuSquare aria-hidden className="size-3" />
+							<LuSquare aria-hidden className="size-2.5 fill-current" />
 						</Button>
 					)}
 					{onOpen && (

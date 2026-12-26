@@ -53,7 +53,7 @@ export function ModelFacts({ entry }: { entry: HubEntry }) {
 	];
 	return (
 		<section>
-			<h3 className="mb-1 text-muted-foreground text-xs">
+			<h3 className="mb-1 font-medium text-[13px]">
 				<Trans>Details</Trans>
 			</h3>
 			<dl className="grid grid-cols-[6.5rem_minmax(0,1fr)] gap-x-3 text-[13px]">

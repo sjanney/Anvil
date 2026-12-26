@@ -46,7 +46,15 @@ export function NeedsYouRow({
 			>
 				{title}
 			</button>
-			<span className="max-w-[45%] shrink-0 truncate text-muted-foreground text-xs">
+			<span
+				className={cn(
+					"max-w-[45%] shrink-0 truncate text-warning",
+					item.kind === "proposal" && "text-foreground",
+					item.kind === "task" &&
+						item.task.status === "failed" &&
+						"text-destructive",
+				)}
+			>
 				{item.kind === "proposal"
 					? t({ message: "Approve?", context: "a run plan that waits" })
 					: item.kind === "experiment"

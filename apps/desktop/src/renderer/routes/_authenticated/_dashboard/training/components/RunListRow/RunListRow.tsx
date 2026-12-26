@@ -106,7 +106,10 @@ export function RunListRow({
 				className={cn(
 					"tabular-nums",
 					isOpen && result ? "text-foreground" : "text-muted-foreground",
-					run.status === "failed" && "text-destructive",
+					showsStatus &&
+						value === undefined &&
+						run.status === "failed" &&
+						"text-destructive",
 					isLost && "text-warning",
 				)}
 			>

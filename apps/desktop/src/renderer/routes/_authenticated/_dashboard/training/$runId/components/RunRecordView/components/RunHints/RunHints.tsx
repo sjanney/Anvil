@@ -62,7 +62,7 @@ export function RunHints({ run }: { run: RunRecord }) {
 	};
 	return (
 		<section>
-			<h3 className="mb-1 text-muted-foreground text-xs">
+			<h3 className="mb-1 font-medium text-[13px]">
 				<Trans>Before the next run</Trans>
 			</h3>
 			<ul className="max-w-prose list-disc space-y-1 pl-4 text-[13px]">

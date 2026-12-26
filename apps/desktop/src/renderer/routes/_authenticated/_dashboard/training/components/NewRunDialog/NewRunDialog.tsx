@@ -300,7 +300,7 @@ export function NewRunDialog({
 			}}
 		>
 			<DialogContent
-				className="max-h-[90vh] overflow-y-auto rounded-2xl sm:max-w-2xl"
+				className="max-h-[90vh] scroll-pb-20 overflow-y-auto rounded-2xl sm:max-w-2xl"
 				// The menu that opens this dialog takes the focus back while it closes.
 				onFocusOutside={(event) => event.preventDefault()}
 			>
@@ -318,12 +318,12 @@ export function NewRunDialog({
 						</DialogDescription>
 					</DialogHeader>
 
-					<div className="flex flex-col gap-2">
-						<Label htmlFor="anvil-run-project">
+					<div className="grid grid-cols-[minmax(0,1fr)_auto] items-center gap-y-1">
+						<Label htmlFor="anvil-run-project" className="min-h-6">
 							<Trans>Project</Trans>
 						</Label>
 						{projects.length === 0 ? (
-							<div className="flex items-center justify-between gap-3 rounded-md border border-dashed px-3 py-2.5">
+							<div className="col-span-2 flex items-center justify-between gap-3 rounded-md border border-dashed px-3 py-2.5">
 								<p className="text-muted-foreground text-sm">
 									<Trans>No projects on this machine yet.</Trans>
 								</p>
@@ -343,7 +343,10 @@ export function NewRunDialog({
 								onValueChange={setChosenProjectId}
 								disabled={reviewing || isLaunching}
 							>
-								<SelectTrigger id="anvil-run-project" className="w-full">
+								<SelectTrigger
+									id="anvil-run-project"
+									className="col-span-2 w-full"
+								>
 									<SelectValue placeholder={t`Select a project`} />
 								</SelectTrigger>
 								<SelectContent>
@@ -355,14 +358,13 @@ export function NewRunDialog({
 								</SelectContent>
 							</Select>
 						)}
-					</div>
-
-					{guidedAvailable && !reviewing && (
-						<div className="flex justify-end border-border border-t pt-2">
+						{/* After the project, which gets the focus when the dialog opens. */}
+						{guidedAvailable && !reviewing && (
 							<Button
 								type="button"
 								variant="ghost"
-								size="sm"
+								size="xs"
+								className="col-start-2 row-start-1 -mr-2 text-muted-foreground"
 								onClick={() => {
 									setAdvanced(!advanced);
 									setProblem(null);
@@ -375,8 +377,9 @@ export function NewRunDialog({
 									<Trans>Write a run spec</Trans>
 								)}
 							</Button>
-						</div>
-					)}
+						)}
+					</div>
+
 					{showSpec ? (
 						<div className="flex flex-col gap-2">
 							<div className="flex items-center justify-between gap-2">
@@ -498,7 +501,7 @@ export function NewRunDialog({
 						<FieldError className="text-xs">{launchError}</FieldError>
 					)}
 
-					<DialogFooter className="items-center sm:justify-between">
+					<DialogFooter className="-mx-6 -mb-6 sticky -bottom-6 z-10 items-center border-border border-t bg-background px-6 py-3.5 sm:justify-between">
 						{reviewing ? (
 							<Button
 								type="button"

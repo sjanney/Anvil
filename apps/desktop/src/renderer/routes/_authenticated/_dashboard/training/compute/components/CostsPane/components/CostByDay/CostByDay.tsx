@@ -58,7 +58,7 @@ export function CostByDay({
 	return (
 		<section className="min-w-0 space-y-2">
 			<div className="flex flex-wrap items-center justify-between gap-2">
-				<h3 className="text-muted-foreground text-xs">
+				<h3 className="font-medium text-[13px]">
 					<Trans>Cost by day</Trans>
 				</h3>
 				<ToggleGroup

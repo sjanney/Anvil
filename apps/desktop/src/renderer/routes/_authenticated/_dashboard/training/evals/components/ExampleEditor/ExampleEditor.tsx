@@ -205,16 +205,18 @@ export function ExampleEditor({
 									maxLength={4096}
 								/>
 							</div>
-							<Button
-								type="button"
-								variant="ghost"
-								size="icon-sm"
-								aria-label={t`Remove example`}
-								disabled={rows.length === 1}
-								onClick={() => onRowsChange(rows.filter((row) => row !== id))}
-							>
-								<LuTrash2 aria-hidden />
-							</Button>
+							{rows.length > 1 && (
+								<Button
+									type="button"
+									variant="ghost"
+									size="icon-sm"
+									aria-label={t`Remove example`}
+									className="justify-self-end"
+									onClick={() => onRowsChange(rows.filter((row) => row !== id))}
+								>
+									<LuTrash2 aria-hidden />
+								</Button>
+							)}
 						</div>
 					))}
 					<div className="flex flex-wrap items-center gap-3">

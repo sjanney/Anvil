@@ -29,7 +29,7 @@ export function AnswerDifferencesView({
 	return (
 		<section className="mt-8 space-y-3 text-[13px]">
 			<div className="space-y-1">
-				<h2 className="font-medium text-sm">
+				<h2 className="font-medium text-[13px]">
 					<Trans>Where the answers differ</Trans>
 				</h2>
 				<p className="text-muted-foreground">

@@ -11,14 +11,15 @@ import {
 } from "@superset/ui/empty";
 import { Skeleton } from "@superset/ui/skeleton";
 import { useMutation, useQueryClient } from "@tanstack/react-query";
-import { createFileRoute } from "@tanstack/react-router";
+import { createFileRoute, Link } from "@tanstack/react-router";
 import { LuFlaskConical, LuPlus } from "react-icons/lu";
 import { useCreateAgentSession } from "renderer/hooks/useCreateAgentSession";
 import { useNow } from "renderer/hooks/useNow";
 import { useAnvilHost } from "renderer/lib/anvil-demo/useAnvilHost";
-import { AnvilSectionIntro } from "../../components/AnvilSectionIntro";
+import { useWindowChromeEnabled } from "../../components/WindowChromeScope";
 import { RetryNote } from "../components/RetryNote";
-import { TrainingWorkspace } from "../components/TrainingWorkspace";
+import { RunAgentToggle } from "../components/RunAgentToggle";
+import { TrainingPaneHeader } from "../components/TrainingPaneHeader";
 import { useExperiments } from "../hooks/useExperiments";
 import { useTestSets } from "../hooks/useTestSets";
 import { useTrainingRuns } from "../hooks/useTrainingRuns";
@@ -39,6 +40,7 @@ export const Route = createFileRoute(
 
 function ExperimentsPage() {
 	const { t } = useLingui();
+	const isAlone = useWindowChromeEnabled();
 	const cache = useQueryClient();
 	const now = useNow(CLOCK_TICK_MS);
 	const { activeHostUrl, client } = useAnvilHost();
@@ -79,53 +81,70 @@ function ExperimentsPage() {
 	};
 
 	return (
-		<TrainingWorkspace>
-			<AnvilSectionIntro
-				title={<Trans>Experiments</Trans>}
-				description={
-					<Trans>
-						A goal, a budget, and the runs that try to reach it. Anvil compares
-						seeds before it calls a result better.
-					</Trans>
+		<div className="flex h-full min-h-0 w-full flex-1 flex-col">
+			<TrainingPaneHeader
+				back={
+					isAlone && (
+						<Link
+							to="/training"
+							className="no-drag text-muted-foreground hover:text-foreground"
+						>
+							<Trans context="training section">Runs</Trans>
+						</Link>
+					)
 				}
+				title={<Trans>Experiments</Trans>}
 				actions={
-					<Button size="sm" onClick={openDialog}>
-						<LuPlus aria-hidden />
-						<Trans>New experiment</Trans>
-					</Button>
+					<>
+						<Button size="xs" onClick={openDialog}>
+							<LuPlus aria-hidden />
+							<Trans>New experiment</Trans>
+						</Button>
+						<RunAgentToggle />
+					</>
 				}
 			/>
-			{experiments.data && experiments.isError && <RetryNote />}
-			{experiments.data === undefined && experiments.error ? (
-				<p role="alert" className="text-muted-foreground text-sm">
-					{errorMessage(experiments.error)}
-				</p>
-			) : experiments.data === undefined ? (
-				<Skeleton className="h-28 rounded-xl" />
-			) : experiments.data.length ? (
-				<ExperimentList
-					experiments={experiments.data}
-					projectNames={new Map(projects.map(({ id, name }) => [id, name]))}
-					now={now.getTime()}
-				/>
-			) : (
-				<Empty className="rounded-xl border border-border py-16">
-					<EmptyHeader>
-						<EmptyMedia variant="icon">
-							<LuFlaskConical />
-						</EmptyMedia>
-						<EmptyTitle>
-							<Trans>No experiments yet</Trans>
-						</EmptyTitle>
-						<EmptyDescription>
-							<Trans>
-								Set a goal such as a lower validation loss. An agent runs the
-								trials and reports what worked.
-							</Trans>
-						</EmptyDescription>
-					</EmptyHeader>
-				</Empty>
-			)}
+			<main className="min-h-0 flex-1 overflow-y-auto px-4 pt-4 pb-10">
+				<div className="flex max-w-4xl flex-col gap-4">
+					<p className="max-w-prose text-[13px] text-muted-foreground">
+						<Trans>
+							A goal, a budget, and the runs that try to reach it. Anvil
+							compares seeds before it calls a result better.
+						</Trans>
+					</p>
+					{experiments.data && experiments.isError && <RetryNote />}
+					{experiments.data === undefined && experiments.error ? (
+						<p role="alert" className="text-[13px] text-muted-foreground">
+							{errorMessage(experiments.error)}
+						</p>
+					) : experiments.data === undefined ? (
+						<Skeleton className="h-28 rounded-lg" />
+					) : experiments.data.length ? (
+						<ExperimentList
+							experiments={experiments.data}
+							projectNames={new Map(projects.map(({ id, name }) => [id, name]))}
+							now={now.getTime()}
+						/>
+					) : (
+						<Empty className="py-16">
+							<EmptyHeader>
+								<EmptyMedia variant="icon">
+									<LuFlaskConical />
+								</EmptyMedia>
+								<EmptyTitle>
+									<Trans>No experiments yet</Trans>
+								</EmptyTitle>
+								<EmptyDescription>
+									<Trans>
+										Set a goal such as a lower validation loss. An agent runs
+										the trials and reports what worked.
+									</Trans>
+								</EmptyDescription>
+							</EmptyHeader>
+						</Empty>
+					)}
+				</div>
+			</main>
 			<NewExperimentDialog
 				open={isOpen}
 				onOpenChange={setIsOpen}
@@ -136,6 +155,6 @@ function ExperimentsPage() {
 				error={start.error ? errorMessage(start.error) : null}
 				onStart={(projectId, input) => start.mutate({ projectId, input })}
 			/>
-		</TrainingWorkspace>
+		</div>
 	);
 }

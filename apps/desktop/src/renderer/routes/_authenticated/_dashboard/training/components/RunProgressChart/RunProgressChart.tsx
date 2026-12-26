@@ -164,7 +164,7 @@ export function RunProgressChart({
 				)}
 			>
 				<div className="flex items-baseline gap-2">
-					<h3 className="font-medium text-sm">
+					<h3 className="font-medium text-[13px]">
 						<Trans>Progress</Trans>
 					</h3>
 					{!compact && last?.run0 !== undefined && (
@@ -172,7 +172,7 @@ export function RunProgressChart({
 							key={metric}
 							metric={metric}
 							value={last.run0}
-							className="text-muted-foreground text-sm tabular-nums"
+							className="text-[13px] text-muted-foreground tabular-nums"
 						/>
 					)}
 				</div>

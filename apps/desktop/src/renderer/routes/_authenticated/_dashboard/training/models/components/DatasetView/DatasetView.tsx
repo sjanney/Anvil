@@ -131,22 +131,17 @@ export function DatasetView({
 									totalRows={preview.totalRows}
 								/>
 								<section className="min-w-0">
-									<h3 className="mb-1 text-muted-foreground text-xs">
+									<h3 className="mb-1 font-medium text-[13px]">
 										<Trans>First rows</Trans>
 									</h3>
-									<div className="-mx-2">
-										<DatasetRows
-											columns={preview.columns}
-											rows={preview.rows}
-										/>
-									</div>
+									<DatasetRows columns={preview.columns} rows={preview.rows} />
 								</section>
 							</>
 						)
 					)}
 					{runs.length > 0 && (
 						<section>
-							<h3 className="mb-1 text-muted-foreground text-xs">
+							<h3 className="mb-1 font-medium text-[13px]">
 								<Trans>Runs that used it</Trans>
 							</h3>
 							<ul className="@container -mx-3.5">

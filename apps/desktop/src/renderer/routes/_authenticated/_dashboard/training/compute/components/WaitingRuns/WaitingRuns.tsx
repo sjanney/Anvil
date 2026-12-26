@@ -26,7 +26,7 @@ export function WaitingRuns({
 	const hasTimes = queue.some(({ expectedMs }) => expectedMs !== null);
 	return (
 		<section className="min-w-0">
-			<h3 className="text-muted-foreground text-xs">
+			<h3 className="font-medium text-[13px]">
 				<Trans>Waiting</Trans>
 			</h3>
 			{queue.length === 0 ? (

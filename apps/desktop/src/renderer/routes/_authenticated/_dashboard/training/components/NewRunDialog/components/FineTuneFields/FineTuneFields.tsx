@@ -87,7 +87,7 @@ export function FineTuneFields({
 
 	return (
 		<>
-			<div className="min-w-0 space-y-2">
+			<div className="min-w-0 space-y-2 sm:col-span-2">
 				<Label htmlFor="fine-tune-model">
 					<Trans>Base model</Trans>
 				</Label>
@@ -120,7 +120,7 @@ export function FineTuneFields({
 				</datalist>
 				{issue("model")}
 			</div>
-			<div className="min-w-0 space-y-2">
+			<div className="min-w-0 space-y-2 sm:col-span-2">
 				<Label htmlFor="fine-tune-dataset">
 					<Trans>Dataset</Trans>
 				</Label>
@@ -146,15 +146,15 @@ export function FineTuneFields({
 					</Button>
 				</div>
 				{issue("dataset")}
+				<p className="text-muted-foreground text-xs">
+					<Trans>
+						Use a JSONL, CSV or Parquet file in the project, or a dataset on
+						Hugging Face. Each row needs a prompt and an answer, a list of
+						messages, or text. Anvil keeps a part of the rows to measure the
+						validation loss.
+					</Trans>
+				</p>
 			</div>
-			<p className="text-muted-foreground text-xs sm:col-span-2">
-				<Trans>
-					Use a JSONL, CSV or Parquet file in the project, or a dataset on
-					Hugging Face. Each row needs a prompt and an answer, a list of
-					messages, or text. Anvil keeps a part of the rows to measure the
-					validation loss.
-				</Trans>
-			</p>
 			<AnvilDisclosure
 				label={<Trans>Training settings</Trans>}
 				defaultOpen={numbers.some(({ key }) => issues[key])}
