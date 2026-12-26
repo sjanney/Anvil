@@ -135,7 +135,8 @@ and sign in on the host with `hf auth login`.
 the first rows, or choose **Use this dataset** to open a new run with it.
 **On this machine** lists the models in your Hugging Face cache and removes them.
 
-**Compute → Storage** shows the disk space that each run uses. You can delete a run
+**Compute → Storage** shows the disk space that each run uses. It also counts your
+workspaces, and the code that Anvil saved for runs. You can delete a run
 there, or one checkpoint on the page of its run.
 
 ## Let an agent run it

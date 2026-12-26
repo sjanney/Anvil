@@ -323,6 +323,15 @@ function respond(path: string, input: Record<string, unknown>) {
 			update((state) => ({ ...state, limits }));
 			return limits;
 		}
+		case "anvilRuns.codeSpace":
+			return {
+				workspacesBytes: 3_140_000_000,
+				workspaces: [
+					{ id: "demo-rank", name: "lora-rank-sweep", bytes: 2_210_000_000 },
+					{ id: "demo-eval", name: "eval-harness", bytes: 930_000_000 },
+				],
+				savedCodeBytes: 4_300_000,
+			};
 		case "anvilRuns.runSizes":
 			return demo.runs.map(({ id, artifacts }) => ({
 				id,
