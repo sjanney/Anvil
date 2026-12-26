@@ -37,7 +37,7 @@ export function PaneSection({
 					framed && "px-3",
 				)}
 			>
-				<div className="flex min-w-0 flex-1 items-baseline gap-2">
+				<div className="flex min-w-0 flex-auto items-baseline gap-2">
 					<h3 className="truncate font-medium text-[13px]">{title}</h3>
 					{note}
 				</div>

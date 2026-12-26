@@ -126,6 +126,19 @@ export const ByTokens: Story = {
 	},
 };
 
+export const InASmallWindow: Story = {
+	args: { series: [counted("Short rows", 400), counted("Long rows", 1600)] },
+	play: async ({ canvas }) => {
+		const title = canvas.getByRole("heading", { name: "Progress" });
+		const frame = title.closest("section") as HTMLElement;
+		// The controls fit beside a part of the title at some of these widths.
+		for (let width = 300; width <= 520; width += 20) {
+			frame.style.width = `${width}px`;
+			await expect(title.scrollWidth).toBeLessThanOrEqual(title.clientWidth);
+		}
+	},
+};
+
 export const NoLogScaleForZero: Story = {
 	args: {
 		series: [
