@@ -31,5 +31,15 @@ export function useTeam(id: string) {
 			client?.anvilTeams.stopTask.mutate({ id: taskId }),
 		...settled,
 	});
-	return { team, stopTeam, stopTask };
+	const answerTask = useMutation({
+		mutationFn: async ({
+			taskId,
+			message,
+		}: {
+			taskId: string;
+			message: string;
+		}) => client?.anvilTeams.continueTask.mutate({ id: taskId, message }),
+		...settled,
+	});
+	return { team, stopTeam, stopTask, answerTask };
 }

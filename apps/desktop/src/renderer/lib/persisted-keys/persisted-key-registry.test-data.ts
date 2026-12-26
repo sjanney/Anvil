@@ -181,6 +181,10 @@ export const PERSISTED_KEY_REGISTRY: ReadonlyArray<
 		["pull-requests-filter-state"],
 	],
 	[
+		"src/renderer/routes/_authenticated/_dashboard/stores/dismissedStore/dismissedStore.ts",
+		["anvil-dismissed"],
+	],
+	[
 		"src/renderer/routes/_authenticated/_dashboard/training/stores/workbenchStore/workbenchStore.ts",
 		["anvil-workbench"],
 	],

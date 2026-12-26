@@ -4,7 +4,9 @@ import { Redirect } from "renderer/components/Redirect";
 import { useNow } from "renderer/hooks/useNow";
 import { WindowChromeScope } from "renderer/routes/_authenticated/_dashboard/components/WindowChromeScope";
 import { useAnvilRun } from "renderer/routes/_authenticated/_dashboard/hooks/useAnvilRun";
+import { useNeedsYou } from "renderer/routes/_authenticated/_dashboard/hooks/useNeedsYou";
 import { useRunPlace } from "renderer/routes/_authenticated/_dashboard/hooks/useRunPlace";
+import { useDismissedStore } from "renderer/routes/_authenticated/_dashboard/stores/dismissedStore";
 import { ResizablePanel } from "renderer/screens/main/components/ResizablePanel";
 import { useElementWidth } from "../../hooks/useElementWidth";
 import { useExperiments } from "../../hooks/useExperiments";
@@ -67,6 +69,8 @@ export function RunsWorkbench({ children }: { children: ReactNode }) {
 		hasProposalsLoaded,
 	} = useTrainingRuns(false, true, limit);
 	const experiments = useExperiments();
+	const { items } = useNeedsYou();
+	const { keys: dismissed, dismiss } = useDismissedStore();
 	const { placeNameOf } = useRunPlace(runs);
 	const { run } = useAnvilRun(location.runId);
 	const projectNames = new Map(projects.map(({ id, name }) => [id, name]));
@@ -82,6 +86,7 @@ export function RunsWorkbench({ children }: { children: ReactNode }) {
 				filter.projectId === null || filter.projectId === projectId,
 		),
 		now,
+		dismissed,
 	).filter(({ runs: members }) => !isFiltered || members.length > 0);
 	// A sorted list is one list: a group in between would hide who is best.
 	const groups =
@@ -90,11 +95,11 @@ export function RunsWorkbench({ children }: { children: ReactNode }) {
 			: [{ kind: "sorted" as const, runs: sortRuns(matching, sort, now) }];
 
 	const query = filter.text.trim().toLowerCase();
-	const waiting = proposals.filter(
-		({ spec, projectId }) =>
+	const waiting = items.filter(
+		({ title, projectId }) =>
 			(filter.status === "all" || filter.status === "active") &&
 			(filter.projectId === null || filter.projectId === projectId) &&
-			spec.name.toLowerCase().includes(query),
+			title.toLowerCase().includes(query),
 	);
 
 	const compare = useRunCompare({
@@ -126,11 +131,17 @@ export function RunsWorkbench({ children }: { children: ReactNode }) {
 			params: { runId },
 			replace: location.runId !== null,
 		});
+	const openExperimentPage = (experimentId: string) =>
+		void navigate({
+			to: "/training/experiments/$experimentId",
+			params: { experimentId },
+			replace: location.experimentId !== null,
+		});
 	const isEmpty =
 		!isLoading &&
 		runs.length === 0 &&
 		groups.length === 0 &&
-		proposals.length === 0;
+		items.length === 0;
 	const showsList =
 		!isEmpty && !error && (!widths.isNarrow || location.isIndex);
 	const showsPage = !widths.isNarrow || !location.isIndex || !showsList;
@@ -198,15 +209,24 @@ export function RunsWorkbench({ children }: { children: ReactNode }) {
 						/>
 						{isRetrying && <RetryNote className="px-3.5 pt-2" />}
 						<RunList
-							proposals={waiting}
+							items={waiting}
 							openProposalId={location.proposalId}
-							onOpenProposal={(proposal) =>
-								void navigate({
-									to: "/training",
-									search: { proposal },
-									replace: location.proposalId !== null,
-								})
-							}
+							onOpenItem={(item) => {
+								if (item.kind === "proposal")
+									void navigate({
+										to: "/training",
+										search: { proposal: item.proposalId },
+										replace: location.proposalId !== null,
+									});
+								else if (item.kind === "experiment")
+									openExperimentPage(item.experimentId);
+								else
+									void navigate({
+										to: "/training/teams",
+										search: { id: item.teamId },
+									});
+							}}
+							onDismiss={dismiss}
 							groups={groups}
 							sort={sort}
 							placeNameOf={placeNameOf}
@@ -216,13 +236,7 @@ export function RunsWorkbench({ children }: { children: ReactNode }) {
 							openExperimentId={location.experimentId}
 							comparedIds={compare.picked}
 							onOpenRun={openRun}
-							onOpenExperiment={(experimentId) =>
-								void navigate({
-									to: "/training/experiments/$experimentId",
-									params: { experimentId },
-									replace: location.experimentId !== null,
-								})
-							}
+							onOpenExperiment={openExperimentPage}
 							onToggleCompare={compare.toggle}
 							onClearCompare={compare.clear}
 							onLoadMore={

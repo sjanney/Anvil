@@ -1,0 +1,59 @@
+import { useLingui } from "@lingui/react/macro";
+import { cn } from "@superset/ui/utils";
+import { LuFlaskConical } from "react-icons/lu";
+import type { NeedsYouItem } from "../../../../../utils/needsYouItems";
+import { TeamTaskGlyph } from "../../../../teams/components/TeamTaskGlyph";
+import { useTaskStatusLabel } from "../../../../teams/hooks/useTaskStatusLabel";
+import { DismissButton } from "../../../DismissButton";
+
+export function NeedsYouRow({
+	item,
+	isOpen,
+	onOpen,
+	onDismiss,
+}: {
+	item: NeedsYouItem;
+	isOpen: boolean;
+	onOpen: () => void;
+	onDismiss?: () => void;
+}) {
+	const { t } = useLingui();
+	const taskLabel = useTaskStatusLabel();
+	const { title } = item;
+	return (
+		<li
+			className={cn(
+				"group/row relative mx-1.5 flex h-[30px] items-center gap-2 rounded-md px-2 text-[13px] hover:bg-fill-hover",
+				isOpen && "bg-fill-selected hover:bg-fill-selected",
+			)}
+		>
+			<span className="grid size-4 shrink-0 place-items-center">
+				{item.kind === "proposal" ? (
+					<span aria-hidden className="size-2 rounded-full bg-highlight" />
+				) : item.kind === "experiment" ? (
+					<LuFlaskConical aria-hidden className="size-3.5 text-warning" />
+				) : (
+					<TeamTaskGlyph {...item.task} />
+				)}
+			</span>
+			<button
+				type="button"
+				data-needs-you={item.key}
+				aria-current={isOpen ? "page" : undefined}
+				title={title}
+				onClick={onOpen}
+				className="min-w-0 flex-1 truncate text-left outline-none after:absolute after:inset-0 after:rounded-md focus-visible:after:ring-2 focus-visible:after:ring-ring/60 focus-visible:after:ring-inset"
+			>
+				{title}
+			</button>
+			<span className="max-w-[45%] shrink-0 truncate text-muted-foreground text-xs">
+				{item.kind === "proposal"
+					? t({ message: "Approve?", context: "a run plan that waits" })
+					: item.kind === "experiment"
+						? t({ message: "Stalled", context: "experiment" })
+						: taskLabel(item.task)}
+			</span>
+			{onDismiss && <DismissButton name={title} onDismiss={onDismiss} />}
+		</li>
+	);
+}

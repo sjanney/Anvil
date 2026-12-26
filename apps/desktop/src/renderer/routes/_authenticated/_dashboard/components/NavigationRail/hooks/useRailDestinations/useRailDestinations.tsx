@@ -17,8 +17,8 @@ import { isHostedOnlyDestination } from "renderer/lib/anvil-hosted-only";
 import { useUnreadChatCount } from "renderer/routes/_authenticated/_dashboard/chats/hooks/useUnreadChatCount";
 import type { useDashboardNavigation } from "renderer/routes/_authenticated/_dashboard/hooks/useDashboardNavigation";
 import { useFailedAutomations } from "renderer/routes/_authenticated/_dashboard/hooks/useFailedAutomations";
-// ANVIL: runs that wait for approval mark the Runs icon.
-import { usePendingProposalCount } from "renderer/routes/_authenticated/_dashboard/hooks/usePendingProposalCount";
+// ANVIL: what waits for a person marks the Runs icon.
+import { useNeedsYou } from "renderer/routes/_authenticated/_dashboard/hooks/useNeedsYou";
 import { SolarCheckCircleIcon } from "../../components/SolarCheckCircleIcon";
 import {
 	isRailDestinationPinned,
@@ -32,6 +32,8 @@ export interface RailDestination {
 	label: string;
 	alertLabel?: string;
 	alertClassName?: string;
+	/** ANVIL: shown in place of the dot. */
+	alertCount?: number;
 	icon: ComponentType<{ className?: string; strokeWidth?: number }>;
 	isIconFilled?: boolean;
 	isActive: boolean;
@@ -55,7 +57,7 @@ export function useRailDestinations(
 		env.NODE_ENV === "development";
 	const { myFailedCount } = useFailedAutomations();
 	const unreadChats = useUnreadChatCount();
-	const waitingRuns = usePendingProposalCount(); // ANVIL:
+	const { count: waitingCount } = useNeedsYou(); // ANVIL:
 
 	const destinations: (Omit<RailDestination, "isPinned"> & {
 		isAvailable?: boolean;
@@ -72,9 +74,10 @@ export function useRailDestinations(
 			label: t({ message: "Runs", context: "training section" }),
 			// ANVIL:
 			alertLabel:
-				waitingRuns > 0
-					? t({ message: `Runs (${waitingRuns} waiting for approval)` })
+				waitingCount > 0
+					? t({ message: `Runs (${waitingCount} waiting for you)` })
 					: undefined,
+			alertCount: waitingCount,
 			alertClassName: "bg-highlight",
 			icon: LuActivity,
 			isActive: navigation.isTrainingOpen,

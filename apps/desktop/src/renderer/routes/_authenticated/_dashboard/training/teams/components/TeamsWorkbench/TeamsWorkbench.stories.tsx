@@ -4,7 +4,7 @@ import { type ContextType, useEffect, useState } from "react";
 import { useAnvilDemoStore } from "renderer/lib/anvil-demo/store";
 import { StoryRouter } from "renderer/lib/storybook/StoryRouter";
 import { LocalHostServiceContext } from "renderer/routes/_authenticated/providers/LocalHostServiceProvider";
-import { expect, userEvent } from "storybook/test";
+import { expect, userEvent, waitFor } from "storybook/test";
 import { Route as TeamsRoute } from "../../page";
 
 const HOST = {
@@ -52,9 +52,22 @@ export const ShowsWhatEachWorkerDoes: Story = {
 	play: async ({ canvas }) => {
 		await canvas.findByRole("heading", { name: "Support assistant" });
 		await userEvent.click(
-			canvas.getByRole("button", { name: "Write the held-out evaluation" }),
+			canvas.getByRole("button", { name: "Clean the support tickets" }),
 		);
-		await expect(canvas.getByText(/a judge model/)).toBeVisible();
+		await expect(canvas.getByText(/212 duplicates/)).toBeVisible();
+	},
+};
+
+export const AnswersABlockedWorker: Story = {
+	play: async ({ canvas }) => {
+		await expect(await canvas.findByText(/a judge model/)).toBeVisible();
+		await userEvent.type(
+			canvas.getByRole("textbox", { name: "Message for the worker" }),
+			"Exact match{Enter}",
+		);
+		await waitFor(() =>
+			expect(canvas.queryByText("Blocked")).not.toBeInTheDocument(),
+		);
 	},
 };
 

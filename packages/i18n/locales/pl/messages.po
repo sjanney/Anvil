@@ -3471,6 +3471,9 @@ msgstr "Inny wiersz już używa tej nazwy."
 msgid "Answer any questions in the terminal below, such as a password."
 msgstr "Odpowiadaj na pytania w terminalu poniżej, na przykład podaj hasło."
 
+msgid "Answer the worker, and it continues"
+msgstr "Odpowiedz pracownikowi, a będzie kontynuować"
+
 #. placeholder {0}: tool.output
 msgid "Answer: {0}"
 msgstr "Odpowiedź: {0}"
@@ -3802,6 +3805,10 @@ msgstr "Zatwierdzaj za mnie"
 
 msgid "Approve, up to {most}"
 msgstr "Zatwierdź, do {most}"
+
+msgctxt "a run plan that waits"
+msgid "Approve?"
+msgstr "Zatwierdzić?"
 
 msgid "approved"
 msgstr "zatwierdził(a)"
@@ -8919,6 +8926,9 @@ msgstr "Wersja na dysku"
 
 msgid "Dismiss"
 msgstr "Zamknij"
+
+msgid "Dismiss {name}"
+msgstr "Odrzuć {name}"
 
 msgid "Dismiss error"
 msgstr "Zamknij błąd"
@@ -14227,6 +14237,9 @@ msgstr "Wiadomość do {title} lub @{groupDevName}, aby zapytać jej Dev"
 
 msgid "Message details"
 msgstr "Szczegóły wiadomości"
+
+msgid "Message for the worker"
+msgstr "Wiadomość do pracownika"
 
 msgid "Message in channel"
 msgstr "Wiadomość na kanale"
@@ -20570,8 +20583,8 @@ msgctxt "training section"
 msgid "Runs"
 msgstr "Uruchomienia"
 
-msgid "Runs ({waitingRuns} waiting for approval)"
-msgstr "Uruchomienia ({waitingRuns} czeka na zatwierdzenie)"
+msgid "Runs ({waitingCount} waiting for you)"
+msgstr "Przebiegi (czeka na Ciebie: {waitingCount})"
 
 msgid "Runs a local command on your machine"
 msgstr "Uruchamia lokalne polecenie na Twojej maszynie"
@@ -22745,6 +22758,10 @@ msgstr "Dodaj plik do indeksu"
 
 msgid "Staged"
 msgstr "Zaindeksowane"
+
+msgctxt "experiment"
+msgid "Stalled"
+msgstr "Utknął"
 
 msgctxt "experiment status"
 msgid "Stalled"
@@ -26706,9 +26723,6 @@ msgstr "Oczekiwanie na dane aktywności"
 msgctxt "Paradev tool"
 msgid "Waiting for agent"
 msgstr "Oczekiwanie na agenta"
-
-msgid "Waiting for approval"
-msgstr "Czeka na zatwierdzenie"
 
 msgid "Waiting for approval…"
 msgstr "Oczekiwanie na zatwierdzenie…"

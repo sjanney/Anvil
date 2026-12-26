@@ -3471,6 +3471,9 @@ msgstr "다른 행에서 이미 이 이름을 사용합니다."
 msgid "Answer any questions in the terminal below, such as a password."
 msgstr "아래 터미널에서 비밀번호 등 질문에 답하세요."
 
+msgid "Answer the worker, and it continues"
+msgstr "작업자에게 답하면 계속 진행합니다"
+
 #. placeholder {0}: tool.output
 msgid "Answer: {0}"
 msgstr "답변: {0}"
@@ -3802,6 +3805,10 @@ msgstr "대신 승인"
 
 msgid "Approve, up to {most}"
 msgstr "승인, 최대 {most}"
+
+msgctxt "a run plan that waits"
+msgid "Approve?"
+msgstr "승인할까요?"
 
 msgid "approved"
 msgstr "승인함"
@@ -8919,6 +8926,9 @@ msgstr "디스크 버전"
 
 msgid "Dismiss"
 msgstr "닫기"
+
+msgid "Dismiss {name}"
+msgstr "{name} 닫기"
 
 msgid "Dismiss error"
 msgstr "오류 닫기"
@@ -14227,6 +14237,9 @@ msgstr "{title}에 메시지, 또는 @{groupDevName}(으)로 Dev에게 질문"
 
 msgid "Message details"
 msgstr "메시지 세부 정보"
+
+msgid "Message for the worker"
+msgstr "작업자에게 보낼 메시지"
 
 msgid "Message in channel"
 msgstr "채널 내 메시지"
@@ -20570,8 +20583,8 @@ msgctxt "training section"
 msgid "Runs"
 msgstr "실행"
 
-msgid "Runs ({waitingRuns} waiting for approval)"
-msgstr "실행(승인 대기 {waitingRuns}건)"
+msgid "Runs ({waitingCount} waiting for you)"
+msgstr "실행({waitingCount}개가 회원님을 기다리는 중)"
 
 msgid "Runs a local command on your machine"
 msgstr "내 컴퓨터에서 로컬 명령을 실행합니다"
@@ -22745,6 +22758,10 @@ msgstr "파일 스테이징"
 
 msgid "Staged"
 msgstr "스테이징됨"
+
+msgctxt "experiment"
+msgid "Stalled"
+msgstr "정체됨"
 
 msgctxt "experiment status"
 msgid "Stalled"
@@ -26706,9 +26723,6 @@ msgstr "활동 데이터 대기 중"
 msgctxt "Paradev tool"
 msgid "Waiting for agent"
 msgstr "에이전트 대기 중"
-
-msgid "Waiting for approval"
-msgstr "승인 대기 중"
 
 msgid "Waiting for approval…"
 msgstr "승인을 기다리는 중…"

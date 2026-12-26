@@ -7,6 +7,7 @@ import { LuExternalLink, LuSquare } from "react-icons/lu";
 import { useTaskStatusLabel } from "../../../../hooks/useTaskStatusLabel";
 import type { TeamTask } from "../../../../types";
 import { TeamTaskGlyph } from "../../../TeamTaskGlyph";
+import { TaskAnswer } from "./components/TaskAnswer";
 
 const STOPPABLE = ["waiting", "starting", "running", "blocked"];
 
@@ -17,6 +18,7 @@ export function TeamTaskRow({
 	canStop,
 	onOpen,
 	onStop,
+	onAnswer,
 	onOpenRun,
 }: {
 	task: TeamTask;
@@ -27,12 +29,17 @@ export function TeamTaskRow({
 	/** Absent until the task has a worker. */
 	onOpen?: () => void;
 	onStop: () => void;
+	/** Sends a message to a worker that is blocked or has failed. */
+	onAnswer: (message: string) => Promise<unknown>;
 	onOpenRun: (id: string) => void;
 }) {
 	const { t } = useLingui();
 	const { formatCompactRelativeTime, formatNumber } = useFormat();
 	const statusLabel = useTaskStatusLabel()(task);
-	const [isExpanded, setExpanded] = useState(false);
+	const needsAnswer =
+		canStop && (task.status === "blocked" || task.status === "failed");
+	// The question of a blocked worker shows at once.
+	const [isExpanded, setExpanded] = useState(needsAnswer);
 	const detailsId = useId();
 	const { title, report } = task;
 	const time = task.finishedAt ?? task.startedAt;
@@ -159,6 +166,11 @@ export function TeamTaskRow({
 								</dd>
 							</div>
 						))}
+					{needsAnswer && (
+						<div className="col-start-2">
+							<TaskAnswer onSend={onAnswer} />
+						</div>
+					)}
 				</dl>
 			)}
 		</li>

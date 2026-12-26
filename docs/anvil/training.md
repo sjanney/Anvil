@@ -213,6 +213,13 @@ The lead starts workers without approval. If you want to see the plan first, say
 in your request. Anvil never merges the branches or deletes the workspaces of a
 team. Teams run on one machine and continue after you restart Anvil.
 
+**Needs you**, at the top of **Runs**, lists all that waits for a person: run
+plans, runs that failed or do not answer, workers with a question or a permission
+request, a team that waits for disk space, and experiments that nobody continues.
+The number on the **Runs** icon counts them. An item goes when you or an agent
+solves it, and you can dismiss most of them. Open a blocked task in **Teams** to
+answer its worker.
+
 `anvil team --help` lists the commands.
 
 ## Your own script

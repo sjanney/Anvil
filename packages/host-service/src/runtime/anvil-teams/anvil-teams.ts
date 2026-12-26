@@ -98,25 +98,65 @@ export class AnvilTeams {
 		clearTimeout(this.timer);
 	}
 
-	list() {
-		const teams = this.db
+	async list() {
+		const rows = this.db
 			.select()
 			.from(anvilTeams)
 			.orderBy(desc(anvilTeams.createdAt))
 			.limit(LISTED_TEAMS)
 			.all();
-		return teams.map(({ lead: _, ...team }) => {
-			const tasks = this.tasksOf(team.id);
-			return {
-				...team,
-				tasks: tasks.length,
-				done: tasks.filter(({ status }) => status === "done").length,
-				running: tasks.filter(({ status }) => ACTIVE.includes(status)).length,
-				needsAnswer: tasks.filter(
-					({ status }) => status === "blocked" || status === "failed",
-				).length,
-			};
-		});
+		return Promise.all(
+			rows.map(async (row) => {
+				const { lead: _, ...team } = row;
+				const tasks = this.tasksOf(team.id);
+				return {
+					...team,
+					waitingTasks: await this.waitingTasks(row, tasks),
+					tasks: tasks.length,
+					done: tasks.filter(({ status }) => status === "done").length,
+					running: tasks.filter(({ status }) => ACTIVE.includes(status)).length,
+					needsAnswer: tasks.filter(
+						({ status }) => status === "blocked" || status === "failed",
+					).length,
+				};
+			}),
+		);
+	}
+
+	/** Tasks that do not go on until a person or the lead does something. */
+	private async waitingTasks(team: Team, tasks: Task[]) {
+		if (team.status !== "active") return [];
+		const states = await Promise.all(
+			tasks.map(async (task) => {
+				const worker = workerOf(task);
+				const isRunning = task.status === "running";
+				return {
+					id: task.id,
+					title: task.title,
+					status: task.status,
+					startedAt: task.startedAt,
+					workerState:
+						isRunning && worker
+							? (await this.options.workers.status(worker)).state
+							: null,
+					waitReason:
+						task.status === "waiting"
+							? this.waitReason(team, task, tasks)
+							: null,
+				};
+			}),
+		);
+		// All tasks of a team wait for the same disk.
+		const waitsForDisk = states.find(
+			({ waitReason }) => waitReason === "disk_low",
+		);
+		return states.filter(
+			(task) =>
+				task.status === "blocked" ||
+				task.status === "failed" ||
+				task.workerState === "needs_input" ||
+				task === waitsForDisk,
+		);
 	}
 
 	async get(id: string) {

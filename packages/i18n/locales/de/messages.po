@@ -3471,6 +3471,9 @@ msgstr "Eine andere Zeile verwendet diesen Namen bereits."
 msgid "Answer any questions in the terminal below, such as a password."
 msgstr "Beantworte Fragen im Terminal unten, zum Beispiel nach einem Passwort."
 
+msgid "Answer the worker, and it continues"
+msgstr "Antworte dem Worker, dann macht er weiter"
+
 #. placeholder {0}: tool.output
 msgid "Answer: {0}"
 msgstr "Antwort: {0}"
@@ -3802,6 +3805,10 @@ msgstr "Für mich freigeben"
 
 msgid "Approve, up to {most}"
 msgstr "Genehmigen, bis zu {most}"
+
+msgctxt "a run plan that waits"
+msgid "Approve?"
+msgstr "Freigeben?"
 
 msgid "approved"
 msgstr "hat genehmigt"
@@ -8919,6 +8926,9 @@ msgstr "Version auf dem Datenträger"
 
 msgid "Dismiss"
 msgstr "Schließen"
+
+msgid "Dismiss {name}"
+msgstr "{name} ausblenden"
 
 msgid "Dismiss error"
 msgstr "Fehler ausblenden"
@@ -14227,6 +14237,9 @@ msgstr "Nachricht an {title} oder @{groupDevName}, um ihren Dev zu fragen"
 
 msgid "Message details"
 msgstr "Nachrichtendetails"
+
+msgid "Message for the worker"
+msgstr "Nachricht an den Worker"
 
 msgid "Message in channel"
 msgstr "Nachricht im Channel"
@@ -20570,8 +20583,8 @@ msgctxt "training section"
 msgid "Runs"
 msgstr "Läufe"
 
-msgid "Runs ({waitingRuns} waiting for approval)"
-msgstr "Läufe ({waitingRuns} warten auf Freigabe)"
+msgid "Runs ({waitingCount} waiting for you)"
+msgstr "Läufe ({waitingCount} warten auf dich)"
 
 msgid "Runs a local command on your machine"
 msgstr "Führt einen lokalen Befehl auf deinem Rechner aus"
@@ -22745,6 +22758,10 @@ msgstr "Datei stagen"
 
 msgid "Staged"
 msgstr "Gestaged"
+
+msgctxt "experiment"
+msgid "Stalled"
+msgstr "Stockt"
 
 msgctxt "experiment status"
 msgid "Stalled"
@@ -26706,9 +26723,6 @@ msgstr "Warten auf Aktivitätsdaten"
 msgctxt "Paradev tool"
 msgid "Waiting for agent"
 msgstr "Warten auf Agenten"
-
-msgid "Waiting for approval"
-msgstr "Wartet auf Freigabe"
 
 msgid "Waiting for approval…"
 msgstr "Warte auf Bestätigung…"

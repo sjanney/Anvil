@@ -13,6 +13,7 @@ export function TeamView({
 	isStopping,
 	onStop,
 	onStopTask,
+	onAnswer,
 	onOpenLead,
 	onOpenWorker,
 	onOpenRun,
@@ -23,6 +24,7 @@ export function TeamView({
 	isStopping: boolean;
 	onStop: () => void;
 	onStopTask: (id: string) => void;
+	onAnswer: (id: string, message: string) => Promise<unknown>;
 	/** Absent when the lead has no workspace. */
 	onOpenLead?: () => void;
 	onOpenWorker: (task: TeamTask) => void;
@@ -107,6 +109,7 @@ export function TeamView({
 											: undefined
 									}
 									onStop={() => onStopTask(task.id)}
+									onAnswer={(message) => onAnswer(task.id, message)}
 									onOpenRun={onOpenRun}
 								/>
 							))}

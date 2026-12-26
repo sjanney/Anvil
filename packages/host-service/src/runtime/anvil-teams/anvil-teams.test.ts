@@ -178,6 +178,37 @@ test("refuses a report that leaves work uncommitted or names an unknown run", as
 	expect((await host.find(id, "a")).status).toBe("done");
 });
 
+test("the list names the tasks that wait for a person, until they go on", async () => {
+	using host = setup();
+	const { id } = await host.start([task("ask"), task("permit"), task("work")]);
+	const waiting = async () =>
+		(await host.teams.list())[0]?.waitingTasks.map(({ title }) => title);
+	const ask = await host.untilStatus(id, "ask", "running");
+	const permit = await host.untilStatus(id, "permit", "running");
+	await host.untilStatus(id, "work", "running");
+	expect(await waiting()).toEqual([]);
+
+	host.teams.reportBlocked(ask.id, "Which tokenizer?");
+	host.statuses.set(permit.terminalId ?? "", { state: "needs_input" });
+	expect(await waiting()).toEqual(["ask", "permit"]);
+
+	await host.teams.continueTask(ask.id, "Use BPE");
+	host.statuses.delete(permit.terminalId ?? "");
+	expect(await waiting()).toEqual([]);
+
+	host.state.freeBytes = 5 * GB;
+	const more = { dependsOn: [], workspace: "own" as const };
+	await host.teams.addTasks(id, [
+		{ ...task("late"), ...more },
+		{ ...task("later"), ...more },
+	]);
+	await host.untilStatus(id, "ask", "running");
+	await host.teams.reportDone(ask.id, report);
+	expect(await waiting()).toEqual(["late"]);
+	await host.teams.stopTeam(id);
+	expect(await waiting()).toEqual([]);
+});
+
 test("a blocked worker continues in its own session with the lead's answer", async () => {
 	using host = setup();
 	const { id } = await host.start([task("a")]);
