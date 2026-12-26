@@ -28,6 +28,8 @@ interface LabelFields {
 	tags?: string[] | null;
 	pinnedAt?: number | null;
 	archivedAt?: number | null;
+	/** The disk space. Only a list that is sorted by it has this. */
+	bytes?: number;
 }
 
 export interface RunDataReport {

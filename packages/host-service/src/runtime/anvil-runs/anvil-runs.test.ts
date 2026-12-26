@@ -685,6 +685,26 @@ test("the branch of a run says what the run showed, and is made once", async () 
 	}
 });
 
+test("lists every run with its disk space, the largest first", async () => {
+	using host = setup();
+	const runs = host.open();
+	for (const [id, size] of [
+		["small", 10],
+		["large", 90_000],
+	] as const) {
+		runs.enqueue("project", spec(id), id);
+		mkdirSync(join(host.root, id, "checkpoints"), { recursive: true });
+		writeFileSync(
+			join(host.root, id, "checkpoints", "model.bin"),
+			"x".repeat(size),
+		);
+	}
+	const sizes = await runs.runSizes();
+	expect(sizes.map(({ id }) => id)).toEqual(["large", "small"]);
+	expect(sizes[0]?.bytes).toBeGreaterThanOrEqual(90_000);
+	await runs.stop();
+});
+
 test("a run can be renamed, tagged and pinned, and archived when it ended", async () => {
 	using host = setup();
 	const runs = host.open();

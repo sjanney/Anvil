@@ -38,3 +38,16 @@ test("puts the longest run first, and counts one that still trains", () => {
 		"waits",
 	]);
 });
+
+test("puts the largest run first, and one of unknown size last", () => {
+	const runs = [
+		{ ...run("unknown", 0, 1) },
+		{ ...run("small", 0, 1), bytes: 0 },
+		{ ...run("large", 0, 1), bytes: 9 },
+	];
+	expect(sortRuns(runs, { by: "size" }, 1).map(({ id }) => id)).toEqual([
+		"large",
+		"small",
+		"unknown",
+	]);
+});

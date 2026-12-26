@@ -28,6 +28,7 @@ import { RunAgentPane } from "../RunAgentPane";
 import { RunList } from "../RunList";
 import { RunListHeader } from "../RunListHeader";
 import { NewRunHost } from "./components/NewRunHost";
+import { useRunSizes } from "./hooks/useRunSizes";
 import { useWorkbenchAgent } from "./hooks/useWorkbenchAgent";
 
 const CLOCK_TICK_MS = 30_000;
@@ -69,6 +70,7 @@ export function RunsWorkbench({ children }: { children: ReactNode }) {
 		hasProposalsLoaded,
 	} = useTrainingRuns(false, true, limit);
 	const experiments = useExperiments();
+	const sizes = useRunSizes(sort.by === "size");
 	const { items } = useNeedsYou();
 	const { keys: dismissed, dismiss } = useDismissedStore();
 	const { placeNameOf } = useRunPlace(runs);
@@ -93,7 +95,16 @@ export function RunsWorkbench({ children }: { children: ReactNode }) {
 	const groups =
 		sort.by === "date" || matching.length === 0
 			? grouped
-			: [{ kind: "sorted" as const, runs: sortRuns(matching, sort, now) }];
+			: [
+					{
+						kind: "sorted" as const,
+						runs: sortRuns(
+							matching.map((run) => ({ ...run, bytes: sizes.get(run.id) })),
+							sort,
+							now,
+						),
+					},
+				];
 
 	const query = filter.text.trim().toLowerCase();
 	const waiting = items.filter(

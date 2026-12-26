@@ -50,7 +50,7 @@ export function RunSortMenu({
 						onSort(
 							value.startsWith(METRIC)
 								? { by: "metric", key: value.slice(METRIC.length) }
-								: { by: value === "duration" ? "duration" : "date" },
+								: { by: value as "date" | "duration" | "size" },
 						)
 					}
 				>
@@ -59,6 +59,9 @@ export function RunSortMenu({
 					</DropdownMenuRadioItem>
 					<DropdownMenuRadioItem value="duration">
 						<Trans>Duration</Trans>
+					</DropdownMenuRadioItem>
+					<DropdownMenuRadioItem value="size">
+						<Trans>Size</Trans>
 					</DropdownMenuRadioItem>
 					{metrics.map((key) => (
 						<DropdownMenuRadioItem key={key} value={METRIC + key}>

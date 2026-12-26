@@ -25,6 +25,7 @@ import type { TrainingRunsFilter } from "../../types";
 import type { RunFilter } from "../../utils/filterRuns";
 import type { RunSort } from "../../utils/sortRuns";
 import { RunSortMenu } from "./components/RunSortMenu";
+import { SavedFilters } from "./components/SavedFilters";
 
 const ALL = "all";
 
@@ -149,6 +150,14 @@ export function RunListHeader({
 							))}
 						</>
 					)}
+					<SavedFilters
+						current={{ filter, sort }}
+						projects={projects}
+						onApply={(saved) => {
+							onFilter(saved.filter);
+							onSort(saved.sort);
+						}}
+					/>
 				</DropdownMenuContent>
 			</DropdownMenu>
 			<DropdownMenu>
