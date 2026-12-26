@@ -7,9 +7,10 @@ import {
 	statSync,
 	writeFileSync,
 } from "node:fs";
-import { mkdir, rm, writeFile } from "node:fs/promises";
+import { mkdir, readFile, rm, writeFile } from "node:fs/promises";
 import { dirname, join, resolve, sep } from "node:path";
 import {
+	type CheckpointFormat,
 	DEFAULT_TRAINING_LIMITS,
 	isDatasetFile,
 	isPaidPlace,
@@ -122,6 +123,13 @@ import {
 	type ResultPlan,
 	writeResult,
 } from "./result-export";
+import {
+	HUB_NAME,
+	hubHeader,
+	modelFiles,
+	ResultUploads,
+	withoutLocalPaths,
+} from "./result-upload";
 import { createRunBranch } from "./run-branch";
 import type { RemoteRunProcess, RunProcess } from "./run-process";
 import { listSavedFiles, previewSavedFiles } from "./saved-files";
@@ -246,6 +254,7 @@ interface ActiveRun {
 
 export class AnvilRuns {
 	readonly modelDownloads = new HubDownloads();
+	readonly uploads = new ResultUploads();
 	readonly playground = new LocalPlayground();
 	readonly trainingSetup: TrainingSetup;
 	readonly experiments: AnvilExperiments;
@@ -1104,6 +1113,95 @@ export class AnvilRuns {
 		return { ...plan, path };
 	}
 
+	/** What an upload of the run would send, and to which account. Sends nothing. */
+	async uploadPlan(id: string) {
+		const [{ files, leftOut }, account, checkpoints] = await Promise.all([
+			this.exportResult(id, { write: false }),
+			this.uploads.account(this.pythonPath() ?? "python3"),
+			this.progress(id).then(({ checkpoints }) => checkpoints),
+		]);
+		const models = await Promise.all(
+			checkpoints.map(async ({ name, format }) => ({
+				name,
+				files: (await this.modelFiles(id, name, format)).map(
+					({ path, bytes }) => ({ path, bytes }),
+				),
+			})),
+		);
+		return {
+			account,
+			files,
+			leftOut,
+			checkpoints: models.filter((model) => model.files.length > 0),
+		};
+	}
+
+	/** Sends the result to a private repository. Ends before the upload does. */
+	async uploadResult(
+		id: string,
+		{
+			account,
+			name,
+			checkpoint,
+		}: { account: string; name: string; checkpoint?: string },
+	) {
+		if (!HUB_NAME.test(name))
+			throw new TrainingError(
+				"PRECONDITION_FAILED",
+				"Use letters, numbers, dots, hyphens and underscores in the name.",
+			);
+		const run = this.require(id);
+		const assertIdle = () => {
+			if (this.uploads.isActive(id))
+				throw new TrainingError("CONFLICT", "This run is already uploading.");
+		};
+		// The files of an upload must not change under it.
+		assertIdle();
+		const { checkpoints, dataReport } = await this.progress(id);
+		const saved = checkpoints.find((entry) => entry.name === checkpoint);
+		if (checkpoint && !saved)
+			throw new TrainingError("NOT_FOUND", "The checkpoint does not exist.");
+		const { path: folder, files } = await this.exportResult(id, {
+			write: true,
+		});
+		const model = saved
+			? await this.modelFiles(id, saved.name, saved.format)
+			: [];
+		assertIdle();
+		// Beside the exported folder, which stays as it is.
+		const scratch = join(this.outputRoot, id, "anvil-upload");
+		await rm(scratch, { recursive: true, force: true });
+		await mkdir(scratch, { recursive: true });
+		const card = join(scratch, "README.md");
+		await writeFile(
+			card,
+			hubHeader(dataReport, model) +
+				(await readFile(join(folder, "README.md"), "utf8")),
+		);
+		assertIdle();
+		this.uploads.start(id, this.pythonPath() ?? "python3", { account, name }, [
+			{ path: "README.md", source: card },
+			...files
+				.filter(({ path }) => path !== "README.md")
+				.map(({ path }) => ({ path, source: join(folder, path) })),
+			...(await withoutLocalPaths(
+				model,
+				scratch,
+				[this.projectPath(run.projectId), this.outputRoot].filter(
+					(path) => !!path,
+				) as string[],
+			)),
+		]);
+	}
+
+	private modelFiles(
+		id: string,
+		name: string,
+		format: CheckpointFormat | null,
+	) {
+		return modelFiles(join(this.outputRoot, id), name, format);
+	}
+
 	/** What a shared folder holds, and what this computer needs to run it. Runs nothing. */
 	async openResult(folder: string, projectId: string) {
 		const { record, files, ignored, digest } = await readSharedResult(folder);
@@ -1445,6 +1543,11 @@ export class AnvilRuns {
 			throw new TrainingError(
 				"PRECONDITION_FAILED",
 				"Wait for the run to end before you delete it.",
+			);
+		if (this.uploads.isActive(id))
+			throw new TrainingError(
+				"PRECONDITION_FAILED",
+				"Wait for the upload to end before you delete this run.",
 			);
 		if (run.experimentId && experimentBudget(this.db, run.experimentId).active)
 			throw new TrainingError(
@@ -1901,6 +2004,7 @@ export class AnvilRuns {
 		this.playground.stop();
 		this.recovery.resolve();
 		this.modelDownloads.stop();
+		this.uploads.stop();
 		this.trainingSetup.cancel();
 		this.gpus.stop();
 		this.places.stop();

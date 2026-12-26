@@ -389,6 +389,15 @@ function respond(path: string, input: Record<string, unknown>) {
 				leftOut: [],
 				hasCode: false,
 			};
+		case "anvilRuns.uploadState":
+			return null;
+		case "anvilRuns.uploadPlan":
+			return {
+				account: { problem: "signed-out" },
+				files: [],
+				leftOut: [],
+				checkpoints: [],
+			};
 		case "anvilRuns.openResult":
 		case "anvilRuns.rerunResult":
 			throw new Error("The demo cannot open a folder.");

@@ -68,6 +68,8 @@ export interface RunRecordViewProps {
 	onCreateBranch?: () => void;
 	/** Makes a folder that shows how the run was made. */
 	onExport?: () => void;
+	/** Sends the same folder, with a model, to the person's own account. */
+	onUpload?: () => void;
 	onDelete: (checkpoint?: string) => void;
 	onKeep?: (checkpoint: string, keep: boolean) => void;
 	/** What changed since an earlier run. Without it, there is no Code tab. */
@@ -102,6 +104,7 @@ export function RunRecordView({
 	onOpenFolder,
 	onCreateBranch,
 	onExport,
+	onUpload,
 	onDelete,
 	onKeep,
 	code,
@@ -230,6 +233,11 @@ export function RunRecordView({
 								isActive || run.configuration?.recipe === "evaluation"
 									? undefined
 									: onExport
+							}
+							onUpload={
+								isActive || run.configuration?.recipe === "evaluation"
+									? undefined
+									: onUpload
 							}
 							onDelete={() => onDelete()}
 						/>
