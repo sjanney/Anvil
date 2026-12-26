@@ -34,7 +34,7 @@ If the user only wants to see training work, run `anvil run starter`. It trains 
 
 Anvil has a LoRA recipe for language models. It uses MLX on Apple chips, and PEFT on NVIDIA GPUs or the CPU, and it measures the validation loss before and after training. It fits when the data is a JSONL, CSV or Parquet file, or a Hugging Face dataset, with a prompt and an answer, messages, or text in each row.
 
-Check the data first. Do a smoke run with 10 to 20 steps, then start the full run with `run_fine_tune`. It takes the model, dataset, steps, examples, rank, learning rate and seed. If Python packages are missing, the error gives the install command: ask the user before you run it. If the user wants to review the run first, set `propose`. Set `maxMinutes` for a run that could take long. Write your own script only if the task needs another method.
+Check the data first. Do a smoke run with 10 to 20 steps, then start the full run with `run_fine_tune`. It takes the model, dataset, steps, examples, rank, learning rate, batch size, longest row and seed. If Python packages are missing, the error gives the install command: ask the user before you run it. If the user wants to review the run first, set `propose`. Set `maxMinutes` for a run that could take long. Write your own script only if the task needs another method.
 
 ## Custom training
 
@@ -91,7 +91,7 @@ Read `status`, `stopReason`, and the last log lines before you change anything. 
 | `disk_low` | Too many checkpoints or caches | Keep fewer checkpoints. Ask before you delete anything |
 | `budget` | The experiment has no time left | Report the results so far |
 | Exit code 137, or "killed by SIGKILL" | The system had no memory left | Reduce the batch size or loader workers |
-| CUDA out of memory | The batch or sequence is too large | Halve the batch and double gradient accumulation. Then try gradient checkpointing |
+| CUDA out of memory | The batch or sequence is too large | Halve the batch and double gradient accumulation (`batchSize` and `accumulate` of `run_fine_tune`). Then try gradient checkpointing |
 | Loss does not move | Frozen weights, wrong labels, or learning rate too low | Overfit one batch to find out which |
 | Training loss falls, validation loss rises | Overfitting | Keep the best checkpoint, not the last one |
 

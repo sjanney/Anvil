@@ -295,16 +295,23 @@ export function registerModelTools(
 					.describe(
 						"A JSONL, JSON, CSV or Parquet file, relative to the project, or a Hugging Face dataset ID",
 					),
+				maxLength: z
+					.number()
+					.int()
+					.min(16)
+					.optional()
+					.describe("The maxLength of the run. The default is 512"),
 				project: shared.project,
 			},
 			annotations: { ...reads, openWorldHint: true },
 		},
-		async ({ dataset, project }) => {
+		async ({ dataset, maxLength, project }) => {
 			const client = host();
 			return structured({
 				check: await client.anvilRuns.datasetCheck.query({
 					...(await resolveRunTarget(client, project)),
 					dataset,
+					maxLength,
 				}),
 			});
 		},

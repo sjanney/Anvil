@@ -24,8 +24,8 @@ of an open model.
 1. Enter a base model from Hugging Face, or choose one with **Browse**.
 2. Enter a dataset: a JSONL, CSV or Parquet file in the project, or a dataset on
    Hugging Face. Add `:config` to the name to choose a configuration.
-3. Change the steps, the number of examples, the adapter size (rank) or the
-   learning rate if you want to.
+3. Change the steps, the number of examples, the adapter size (rank), the
+   learning rate or the batch if you want to.
 4. Review the run and start it.
 
 Each row of the data needs one of these:
@@ -46,9 +46,13 @@ rows those are. For a dataset on Hugging Face, Anvil reads the first 10,000 rows
 or 1.25 times the number of examples if that is more. The held-out rows come from
 the first 10,000.
 
-A broken or empty row is left out, and so is a row with no answer within 512
-tokens. The page of the run shows how many rows were used, held out and left
+A broken or empty row is left out, and so is a row with no answer within the
+longest row, which is 512 tokens unless you change it. The page of the run shows how many rows were used, held out and left
 out. Training stops with an error if a loss is not a number.
+
+If the memory runs out, lower the batch size or the longest row. To keep the
+effect of a large batch, raise **Batches in each step** by the same factor. The
+model then changes once after all of them, as with one large batch.
 
 The recipe records the version of the model and the dataset on Hugging Face. A
 repeat or a resumed run uses the same versions.

@@ -3526,6 +3526,9 @@ msgstr "Anvil не зміг зв'язатися з цим комп'ютером"
 msgid "Anvil could not start"
 msgstr "Не вдалося запустити Anvil"
 
+msgid "Anvil cuts a row after this many tokens. A token is often about four letters. Longer rows need more memory."
+msgstr "Anvil обрізає рядок після цієї кількості токенів. Токен — це часто близько чотирьох літер. Довшим рядкам потрібно більше пам'яті."
+
 msgid "Anvil does not use these files of the folder: {ignored}"
 msgstr "Anvil не використовує ці файли з папки: {ignored}"
 
@@ -4444,6 +4447,12 @@ msgstr "базовий варіант"
 
 msgid "Baseten must turn on Training Jobs and SSH access for your organization first. Ask support@baseten.co."
 msgstr "Спочатку Baseten має ввімкнути Training Jobs і доступ SSH для вашої організації. Напишіть на support@baseten.co."
+
+msgid "Batch size"
+msgstr "Розмір пакета"
+
+msgid "Batches in each step"
+msgstr "Пакетів на кожен крок"
 
 msgid "Before"
 msgstr "До"
@@ -11889,8 +11898,14 @@ msgstr "Чим Paradev відрізняється від простого зап
 msgid "How it works"
 msgstr "Як це працює"
 
+msgid "How many batches the model reads before it changes. This works like a larger batch in the same memory, but each step takes longer."
+msgstr "Скільки пакетів модель читає, перш ніж змінитися. Це працює як більший пакет із тією самою пам'яттю, але кожен крок триває довше."
+
 msgid "How many hidden terminals stay fully loaded ({MIN_TERMINAL_PARKED_RUNTIME_CAP}–{MAX_TERMINAL_PARKED_RUNTIME_CAP}); older ones keep running but reload their last 1,000 lines when reopened"
 msgstr "Скільки прихованих терміналів залишаються повністю завантаженими ({MIN_TERMINAL_PARKED_RUNTIME_CAP}–{MAX_TERMINAL_PARKED_RUNTIME_CAP}); старіші продовжують працювати, але після повторного відкриття підвантажують останні 1 000 рядків"
+
+msgid "How many rows the model reads at a time. More rows give a steadier result but need more memory. If the memory runs out, use fewer."
+msgstr "Скільки рядків модель читає за раз. Більше рядків дають стабільніший результат, але потребують більше пам'яті. Якщо пам'яті бракує, використовуйте менше."
 
 msgid "How many times the model is adjusted. Each step uses a few rows. More steps take longer, and with too many the model can start to memorize the rows."
 msgstr "Скільки разів модель коригується. Кожен крок використовує кілька рядків. Більше кроків триває довше, а якщо їх забагато, модель може почати запам’ятовувати рядки."
@@ -13853,6 +13868,9 @@ msgstr "Найдовший дозволений ({longest})"
 
 msgid "Longest answer, in tokens"
 msgstr "Найдовша відповідь, у токенах"
+
+msgid "Longest row (tokens)"
+msgstr "Найдовший рядок (токени)"
 
 msgid "Longest run (hours)"
 msgstr "Найдовший запуск (години)"

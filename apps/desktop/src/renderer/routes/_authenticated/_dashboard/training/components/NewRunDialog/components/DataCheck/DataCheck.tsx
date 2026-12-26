@@ -10,9 +10,12 @@ import { DataCheckReport } from "../DataCheckReport";
 export function DataCheck({
 	projectId,
 	dataset,
+	maxLength,
 }: {
 	projectId: string;
 	dataset: string;
+	/** The tokens at which the run cuts a row. */
+	maxLength: number;
 }) {
 	const { activeHostUrl, client } = useAnvilHost();
 	const isFile = isDatasetFile(dataset);
@@ -23,9 +26,10 @@ export function DataCheck({
 			"dataset-check",
 			projectId,
 			dataset,
+			maxLength,
 		],
 		queryFn: () =>
-			client?.anvilRuns.datasetCheck.query({ projectId, dataset }) ??
+			client?.anvilRuns.datasetCheck.query({ projectId, dataset, maxLength }) ??
 			Promise.resolve(null),
 		enabled: !!client && isFile,
 		// The file can change between two looks.

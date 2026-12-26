@@ -173,6 +173,9 @@ test("an agent starts the built-in fine-tune with only a model and data", async 
 				examples: 1000,
 				rank: 16,
 				learningRate: 0.0002,
+				batchSize: 4,
+				accumulate: 1,
+				maxLength: 512,
 			},
 		}),
 	]);

@@ -796,6 +796,7 @@ export class AnvilRuns {
 		projectId: string,
 		workspaceId: string | undefined,
 		dataset: string,
+		maxLength?: number,
 	) {
 		const cwd =
 			(workspaceId && this.workspacePath(projectId, workspaceId)) ||
@@ -816,6 +817,7 @@ export class AnvilRuns {
 		return checkDataset(found, {
 			interpreter: this.pythonPath() ?? undefined,
 			cwd,
+			maxLength,
 		});
 	}
 

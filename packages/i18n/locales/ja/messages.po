@@ -3532,6 +3532,9 @@ msgstr "Anvil はこのマシンに接続できませんでした"
 msgid "Anvil could not start"
 msgstr "Anvil を起動できませんでした"
 
+msgid "Anvil cuts a row after this many tokens. A token is often about four letters. Longer rows need more memory."
+msgstr "Anvilは、この数のトークンより後ろを切り捨てます。1トークンはおよそ4文字であることが多いです。長い行ほど多くのメモリが必要です。"
+
 msgid "Anvil does not use these files of the folder: {ignored}"
 msgstr "Anvilはフォルダー内の次のファイルを使いません: {ignored}"
 
@@ -4450,6 +4453,12 @@ msgstr "ベースライン"
 
 msgid "Baseten must turn on Training Jobs and SSH access for your organization first. Ask support@baseten.co."
 msgstr "先に Baseten が組織の Training Jobs と SSH アクセスを有効にする必要があります。support@baseten.co に依頼してください。"
+
+msgid "Batch size"
+msgstr "バッチサイズ"
+
+msgid "Batches in each step"
+msgstr "各ステップのバッチ数"
 
 msgid "Before"
 msgstr "変更前"
@@ -11895,8 +11904,14 @@ msgstr "ターミナルでClaude Codeを動かすのと何が違いますか?"
 msgid "How it works"
 msgstr "仕組み"
 
+msgid "How many batches the model reads before it changes. This works like a larger batch in the same memory, but each step takes longer."
+msgstr "モデルが変わる前に読むバッチの数です。同じメモリで大きなバッチのように働きますが、各ステップの時間は長くなります。"
+
 msgid "How many hidden terminals stay fully loaded ({MIN_TERMINAL_PARKED_RUNTIME_CAP}–{MAX_TERMINAL_PARKED_RUNTIME_CAP}); older ones keep running but reload their last 1,000 lines when reopened"
 msgstr "完全に読み込まれたまま保持する非表示ターミナルの数({MIN_TERMINAL_PARKED_RUNTIME_CAP}–{MAX_TERMINAL_PARKED_RUNTIME_CAP})。それより古いものは動き続けますが、再表示時に直近1,000行を再読み込みします"
+
+msgid "How many rows the model reads at a time. More rows give a steadier result but need more memory. If the memory runs out, use fewer."
+msgstr "モデルが一度に読む行の数です。多いほど結果は安定しますが、より多くのメモリが必要です。メモリが足りない場合は減らしてください。"
 
 msgid "How many times the model is adjusted. Each step uses a few rows. More steps take longer, and with too many the model can start to memorize the rows."
 msgstr "モデルを調整する回数です。各ステップで数行を使います。ステップを増やすと時間がかかり、多すぎるとモデルが行を暗記し始めることがあります。"
@@ -13859,6 +13874,9 @@ msgstr "許可される最長（{longest}）"
 
 msgid "Longest answer, in tokens"
 msgstr "回答の最大の長さ（トークン）"
+
+msgid "Longest row (tokens)"
+msgstr "最長の行（トークン）"
 
 msgid "Longest run (hours)"
 msgstr "最長の実行時間 (時間)"
