@@ -17,6 +17,7 @@ import {
 	openSync,
 	readFileSync,
 	rmSync,
+	writeFileSync,
 } from "node:fs";
 import { tmpdir } from "node:os";
 import { join, resolve } from "node:path";
@@ -185,10 +186,17 @@ try {
 	const runs: string[] = [];
 	const older = values["upgrade-from"];
 	if (older) {
+		// 2.0.30 and older cannot make the starter project without a Git name.
+		const gitConfig = join(home, ".gitconfig");
+		writeFileSync(
+			gitConfig,
+			"[user]\n\tname = Smoke\n\temail = smoke@localhost\n",
+		);
 		await open(older, "older release", false);
 		await train("Older run");
 		runs.push("Older run");
 		await killProcessesWithData(dataDir);
+		rmSync(gitConfig);
 	}
 	const first = await open(executable, "first open");
 	requireRuns(runs);
