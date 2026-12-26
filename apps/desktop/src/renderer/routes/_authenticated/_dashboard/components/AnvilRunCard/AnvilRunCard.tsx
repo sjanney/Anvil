@@ -83,6 +83,7 @@ export function AnvilRunCard({
 				metrics={metrics}
 				samples={run.progress?.samples}
 				checkpointCount={checkpoints.length}
+				bestCheckpoint={run.progress?.checkpoints.find(({ best }) => best)}
 				previousBest={best}
 				waitingFor={
 					history.find(

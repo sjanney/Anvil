@@ -4439,6 +4439,15 @@ msgstr "Wordt nu gebouwd."
 msgid "Best"
 msgstr "Beste"
 
+#. placeholder {0}: formatNumber(bestCheckpoint.step)
+msgid "best at step {0}"
+msgstr "beste bij stap {0}"
+
+#. placeholder {0}: formatNumber(bestCheckpoint.step)
+#. placeholder {1}: formatNumber( bestCheckpoint.validationLoss, metricFormat("loss", bestCheckpoint.validationLoss), )
+msgid "best at step {0}, validation loss {1}"
+msgstr "beste bij stap {0}, validatieloss {1}"
+
 msgid "Best before"
 msgstr "Beste eerdere"
 

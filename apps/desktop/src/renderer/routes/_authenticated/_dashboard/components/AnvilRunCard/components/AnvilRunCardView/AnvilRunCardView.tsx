@@ -20,7 +20,6 @@ import { AnvilRunStatusBadge } from "renderer/routes/_authenticated/_dashboard/c
 import { AnvilRunWait } from "renderer/routes/_authenticated/_dashboard/components/AnvilRunWait";
 import { useGpuLabel } from "renderer/routes/_authenticated/_dashboard/hooks/useGpuLabel";
 import type { RunWait } from "renderer/routes/_authenticated/_dashboard/hooks/useRunWaits";
-import { RunProgressChart } from "renderer/routes/_authenticated/_dashboard/training/components/RunProgressChart";
 import {
 	headlineMetric,
 	latestSample,
@@ -28,6 +27,7 @@ import {
 	metricLabel,
 } from "renderer/routes/_authenticated/_dashboard/training/utils/runMetrics";
 import { isContactLost } from "renderer/routes/_authenticated/_dashboard/utils/runPlace";
+import { RunCardChart } from "./components/RunCardChart";
 
 const LOG_LINES = 4;
 const MAX_OTHER_METRICS = 4;
@@ -49,6 +49,8 @@ export interface AnvilRunCardViewProps {
 	};
 	metrics: Record<string, number> | null;
 	checkpointCount: number;
+	/** The checkpoint with the best score. */
+	bestCheckpoint?: { step?: number; validationLoss?: number };
 	samples?: RunMetricSample[];
 	previousBest?: number | null;
 	/** The run that holds the machine while this one is queued. */
@@ -77,6 +79,7 @@ export function AnvilRunCardView({
 	run,
 	metrics,
 	checkpointCount,
+	bestCheckpoint,
 	samples,
 	previousBest = null,
 	waitingFor,
@@ -204,10 +207,10 @@ export function AnvilRunCardView({
 					)}
 					{samples?.length ? (
 						<div className="min-w-0 flex-1">
-							<RunProgressChart
-								compact
+							<RunCardChart
 								live={isLive}
-								series={[{ name: run.spec.name, samples }]}
+								name={run.spec.name}
+								samples={samples}
 							/>
 						</div>
 					) : null}
@@ -253,6 +256,23 @@ export function AnvilRunCardView({
 						) : (
 							<Trans>{checkpointCount} checkpoints saved</Trans>
 						))}
+					{checkpointCount > 1 && bestCheckpoint?.step !== undefined && (
+						<>
+							{" · "}
+							{bestCheckpoint.validationLoss === undefined ? (
+								<Trans>best at step {formatNumber(bestCheckpoint.step)}</Trans>
+							) : (
+								<Trans>
+									best at step {formatNumber(bestCheckpoint.step)}, validation
+									loss{" "}
+									{formatNumber(
+										bestCheckpoint.validationLoss,
+										metricFormat("loss", bestCheckpoint.validationLoss),
+									)}
+								</Trans>
+							)}
+						</>
+					)}
 				</span>
 				<div className="-mr-1 ml-auto flex flex-wrap items-center justify-end gap-1">
 					{(status === "queued" || status === "running") && onCancel && (

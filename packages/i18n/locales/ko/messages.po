@@ -4439,6 +4439,15 @@ msgstr "지금 만들고 있습니다."
 msgid "Best"
 msgstr "최고"
 
+#. placeholder {0}: formatNumber(bestCheckpoint.step)
+msgid "best at step {0}"
+msgstr "{0}단계가 가장 좋음"
+
+#. placeholder {0}: formatNumber(bestCheckpoint.step)
+#. placeholder {1}: formatNumber( bestCheckpoint.validationLoss, metricFormat("loss", bestCheckpoint.validationLoss), )
+msgid "best at step {0}, validation loss {1}"
+msgstr "{0}단계가 가장 좋음, 검증 손실 {1}"
+
 msgid "Best before"
 msgstr "이전 최고"
 
