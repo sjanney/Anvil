@@ -247,6 +247,10 @@ msgstr "{0, plural, one {# proje} other {# proje}}"
 msgid "{0, plural, one {# pull request} other {# pull requests}}"
 msgstr "{0, plural, one {# pull request} other {# pull request}}"
 
+#. placeholder {0}: packages.length
+msgid "{0, plural, one {# Python package is different here} other {# Python packages are different here}}"
+msgstr "{0, plural, one {# Python paketi burada farklı} other {# Python paketi burada farklı}}"
+
 #. placeholder {0}: repositories.length
 #. placeholder {0}: selectedProjects.length
 msgid "{0, plural, one {# repository} other {# repositories}}"
@@ -2598,6 +2602,9 @@ msgstr "Filtre ekle"
 msgid "Add a lifecycle run script in Project Settings or mark a terminal script as the workspace run."
 msgstr "Proje Ayarları'nda bir yaşam döngüsü çalıştırma betiği ekleyin veya bir terminal betiğini çalışma alanı çalıştırması olarak işaretleyin."
 
+msgid "Add a project first. Anvil uses its data and its Python."
+msgstr "Önce bir proje ekle. Anvil onun verilerini ve Python'unu kullanır."
+
 msgid "Add a project to see GitHub issues."
 msgstr "GitHub issue'larını görmek için bir proje ekleyin."
 
@@ -3513,6 +3520,9 @@ msgstr "Anvil bu makineye ulaşamadı"
 
 msgid "Anvil could not start"
 msgstr "Anvil başlatılamadı"
+
+msgid "Anvil does not use these files of the folder: {ignored}"
+msgstr "Anvil klasördeki şu dosyaları kullanmaz: {ignored}"
 
 msgid "Anvil forgets {name}. Files on that machine stay there."
 msgstr "Anvil {name} makinesini unutur. O makinedeki dosyalar orada kalır."
@@ -11488,6 +11498,9 @@ msgstr "GPU'lar ve fiyatlar"
 msgid "GPUs at the last check"
 msgstr "Son denetimdeki GPU'lar"
 
+msgid "GPUs in the shared run: {gpus}. On this computer: {localGpus}."
+msgstr "Paylaşılan çalıştırmadaki GPU: {gpus}. Bu bilgisayarda: {localGpus}."
+
 msgid "Grant the OS permissions Paradev needs."
 msgstr "Paradev'in ihtiyaç duyduğu işletim sistemi izinlerini verin."
 
@@ -11963,6 +11976,9 @@ msgstr "Doğrudan telefonumdan Mac’imde yerel bir çalışma ağacı ortamı b
 
 msgid "I can be in a café with my coffee while the work keeps moving forward."
 msgstr "Ben kafede kahvemi içerken iş ilerlemeye devam edebiliyor."
+
+msgid "I read the command and the code"
+msgstr "Komutu ve kodu okudum"
 
 msgid "I start my morning walks with an idea, and end with a pull request."
 msgstr "Sabah yürüyüşlerime bir fikirle başlıyor, bir pull request ile bitiriyorum."
@@ -16555,6 +16571,9 @@ msgstr "Eklentinizi Paradev deposuna ekleyen bir pull request açın. İnceleyip
 msgid "Open a pull request to view review status, checks, and comments."
 msgstr "İnceleme durumunu, kontrolleri ve yorumları görmek için bir pull request açın."
 
+msgid "Open a result that Anvil exported"
+msgstr "Anvil'in dışa aktardığı bir sonucu aç"
+
 msgid "Open actions menu"
 msgstr "Eylemler menüsünü aç"
 
@@ -16855,6 +16874,9 @@ msgstr "Pull request seçeneklerini aç"
 
 msgid "Open recent"
 msgstr "Son kullanılanı aç"
+
+msgid "Open result"
+msgstr "Sonucu aç"
 
 msgid "Open roles"
 msgstr "Açık pozisyonlar"
@@ -18654,6 +18676,9 @@ msgstr "Push ediliyor…"
 
 msgid "Put recurring work on a schedule or an event. Agents run on their own and land in a workspace for you to review."
 msgstr "Tekrarlayan işleri bir zamanlamaya veya olaya bağlayın. Ajanlar kendi başına çalışır ve sonuç, incelemeniz için bir çalışma alanına düşer."
+
+msgid "Put these files in the project first: {missing}"
+msgstr "Önce şu dosyaları projeye koy: {missing}"
 
 msgctxt "Paradev tool"
 msgid "Put workspace to sleep"
@@ -21859,6 +21884,9 @@ msgstr "Paylaşılan uygulama bileşenleri"
 msgid "Shared component library."
 msgstr "Paylaşılan bileşen kitaplığı."
 
+msgid "Shared result"
+msgstr "Paylaşılan sonuç"
+
 msgid "Shared settings and simpler membership for teams that work in Paradev together."
 msgstr "Paradev'de birlikte çalışan takımlar için paylaşılan ayarlar ve daha basit üyelik yönetimi."
 
@@ -24071,6 +24099,12 @@ msgstr "Kod karşılaştırılamıyor"
 msgid "The code changed too much to show here"
 msgstr "Kod burada gösterilemeyecek kadar çok değişti"
 
+msgid "The command and the code come from another person. They can do everything on this computer that you can do. Read them first."
+msgstr "Komut ve kod başka birine ait. Bu bilgisayarda senin yapabildiğin her şeyi yapabilirler. Önce onları oku."
+
+msgid "The command had a key, which Anvil took out. Run it yourself with your own key."
+msgstr "Komutta bir anahtar vardı ve Anvil onu çıkardı. Kendi anahtarınla kendin çalıştır."
+
 msgid "The commands Paradev runs to set up, run and archive this project's workspaces, from the repository's config.toml."
 msgstr "Paradev'in bu projenin çalışma alanlarını hazırlamak, çalıştırmak ve arşivlemek için çalıştırdığı komutlar (deponun config.toml dosyası)."
 
@@ -24190,6 +24224,9 @@ msgstr "İlk takımlar, küçük olanlar, her satırı okumadan çoğunlukla aja
 
 msgid "The folder has no code, because Anvil saved none for this run."
 msgstr "Anvil'de bu çalıştırmanın kayıtlı kodu yok, bu yüzden klasörde de yok."
+
+msgid "The folder has no code."
+msgstr "Klasörde kod yok."
 
 msgid "The folder that holds the marketplace file, if it is not at the root."
 msgstr "Pazar yeri dosyası kökte değilse, onu içeren klasör."
@@ -24495,6 +24532,9 @@ msgstr "Kendi kendini süren yazılım fabrikası"
 msgid "The server could not be found"
 msgstr "Sunucu bulunamadı"
 
+msgid "The shared run did not finish normally."
+msgstr "Paylaşılan çalıştırma normal şekilde bitmedi."
+
 msgid "The sign-in link was incomplete. Please try again."
 msgstr "Oturum açma bağlantısı eksikti. Lütfen yeniden deneyin."
 
@@ -24791,6 +24831,9 @@ msgstr "Bu yapılandırma geçersiz: {0}"
 
 msgid "This conversation is too long for the model"
 msgstr "Bu konuşma model için fazla uzun"
+
+msgid "This data is different from the shared run: {changed}"
+msgstr "Şu veriler paylaşılan çalıştırmadakinden farklı: {changed}"
 
 msgid "This data is not on Hugging Face, so Anvil cannot show its rows here. Open a run to see the project that has it."
 msgstr "Bu veriler Hugging Face’te değil, bu yüzden Anvil satırlarını burada gösteremez. Verilerin bulunduğu projeyi görmek için bir çalıştırma aç."
@@ -25450,6 +25493,9 @@ msgstr "Bu makine için çok büyük"
 
 msgid "Too large to expand"
 msgstr "Genişletmek için çok büyük"
+
+msgid "Too large to show. Read this file in the folder."
+msgstr "Gösterilemeyecek kadar büyük. Bu dosyayı klasörde oku."
 
 msgid "Too many dictations. Try again later."
 msgstr "Çok fazla sesle yazma isteği. Daha sonra yeniden deneyin."

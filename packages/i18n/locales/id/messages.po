@@ -247,6 +247,10 @@ msgstr "{0, plural, one {# proyek} other {# proyek}}"
 msgid "{0, plural, one {# pull request} other {# pull requests}}"
 msgstr "{0, plural, other {# pull request}}"
 
+#. placeholder {0}: packages.length
+msgid "{0, plural, one {# Python package is different here} other {# Python packages are different here}}"
+msgstr "{0, plural, other {# paket Python berbeda di sini}}"
+
 #. placeholder {0}: repositories.length
 #. placeholder {0}: selectedProjects.length
 msgid "{0, plural, one {# repository} other {# repositories}}"
@@ -2598,6 +2602,9 @@ msgstr "Tambah filter"
 msgid "Add a lifecycle run script in Project Settings or mark a terminal script as the workspace run."
 msgstr "Tambahkan skrip run lifecycle di Pengaturan Proyek atau tandai sebuah skrip terminal sebagai run workspace."
 
+msgid "Add a project first. Anvil uses its data and its Python."
+msgstr "Tambahkan proyek terlebih dahulu. Anvil memakai data dan Python proyek itu."
+
 msgid "Add a project to see GitHub issues."
 msgstr "Tambahkan proyek untuk melihat issue GitHub."
 
@@ -3513,6 +3520,9 @@ msgstr "Anvil tidak dapat menjangkau mesin ini"
 
 msgid "Anvil could not start"
 msgstr "Anvil tidak dapat dimulai"
+
+msgid "Anvil does not use these files of the folder: {ignored}"
+msgstr "Anvil tidak memakai file ini dari folder: {ignored}"
 
 msgid "Anvil forgets {name}. Files on that machine stay there."
 msgstr "Anvil melupakan {name}. Berkas di mesin itu tetap di sana."
@@ -11488,6 +11498,9 @@ msgstr "GPU dan harga"
 msgid "GPUs at the last check"
 msgstr "GPU pada pemeriksaan terakhir"
 
+msgid "GPUs in the shared run: {gpus}. On this computer: {localGpus}."
+msgstr "GPU di proses yang dibagikan: {gpus}. Di komputer ini: {localGpus}."
+
 msgid "Grant the OS permissions Paradev needs."
 msgstr "Berikan izin OS yang dibutuhkan Paradev."
 
@@ -11963,6 +11976,9 @@ msgstr "Saya juga senang bisa menjalankan lingkungan pohon kerja lokal di Mac la
 
 msgid "I can be in a café with my coffee while the work keeps moving forward."
 msgstr "Saya bisa duduk di kafe sambil minum kopi sementara pekerjaan terus berjalan."
+
+msgid "I read the command and the code"
+msgstr "Saya sudah membaca perintah dan kodenya"
 
 msgid "I start my morning walks with an idea, and end with a pull request."
 msgstr "Saya memulai jalan pagi dengan sebuah ide dan mengakhirinya dengan sebuah pull request."
@@ -16555,6 +16571,9 @@ msgstr "Buka pull request yang menambahkannya ke repositori Paradev. Kami meninj
 msgid "Open a pull request to view review status, checks, and comments."
 msgstr "Buka sebuah pull request untuk melihat status review, check, dan komentar."
 
+msgid "Open a result that Anvil exported"
+msgstr "Buka hasil yang diekspor Anvil"
+
 msgid "Open actions menu"
 msgstr "Buka menu aksi"
 
@@ -16855,6 +16874,9 @@ msgstr "Buka opsi pull request"
 
 msgid "Open recent"
 msgstr "Buka yang terbaru"
+
+msgid "Open result"
+msgstr "Buka hasil"
 
 msgid "Open roles"
 msgstr "Lowongan terbuka"
@@ -18654,6 +18676,9 @@ msgstr "Melakukan push…"
 
 msgid "Put recurring work on a schedule or an event. Agents run on their own and land in a workspace for you to review."
 msgstr "Jadwalkan pekerjaan berulang berdasarkan waktu atau picu lewat event. Agen berjalan sendiri dan hasilnya mendarat di sebuah workspace untuk Anda tinjau."
+
+msgid "Put these files in the project first: {missing}"
+msgstr "Masukkan dulu file ini ke proyek: {missing}"
 
 msgctxt "Paradev tool"
 msgid "Put workspace to sleep"
@@ -21859,6 +21884,9 @@ msgstr "Komponen aplikasi bersama"
 msgid "Shared component library."
 msgstr "Pustaka komponen bersama."
 
+msgid "Shared result"
+msgstr "Hasil yang dibagikan"
+
 msgid "Shared settings and simpler membership for teams that work in Paradev together."
 msgstr "Pengaturan bersama dan pengelolaan anggota yang lebih sederhana untuk tim yang bekerja bersama di Paradev."
 
@@ -24071,6 +24099,12 @@ msgstr "Kode tidak dapat dibandingkan"
 msgid "The code changed too much to show here"
 msgstr "Kode berubah terlalu banyak untuk ditampilkan di sini"
 
+msgid "The command and the code come from another person. They can do everything on this computer that you can do. Read them first."
+msgstr "Perintah dan kode ini berasal dari orang lain. Keduanya dapat melakukan semua yang dapat Anda lakukan di komputer ini. Baca dulu."
+
+msgid "The command had a key, which Anvil took out. Run it yourself with your own key."
+msgstr "Perintah ini berisi kunci yang dihapus Anvil. Jalankan sendiri dengan kunci Anda."
+
 msgid "The commands Paradev runs to set up, run and archive this project's workspaces, from the repository's config.toml."
 msgstr "Perintah yang dijalankan Paradev untuk menyiapkan, menjalankan, dan mengarsipkan workspace proyek ini, dari config.toml repositori."
 
@@ -24190,6 +24224,9 @@ msgstr "Tim-tim pertama, yang berukuran kecil, merilis kode yang mayoritas ditul
 
 msgid "The folder has no code, because Anvil saved none for this run."
 msgstr "Anvil tidak punya kode tersimpan untuk proses ini, jadi folder tidak memuatnya."
+
+msgid "The folder has no code."
+msgstr "Folder ini tidak berisi kode."
 
 msgid "The folder that holds the marketplace file, if it is not at the root."
 msgstr "Folder yang berisi file marketplace, jika tidak berada di root."
@@ -24495,6 +24532,9 @@ msgstr "Pabrik perangkat lunak yang menyetir sendiri"
 msgid "The server could not be found"
 msgstr "Servernya tidak ditemukan"
 
+msgid "The shared run did not finish normally."
+msgstr "Proses yang dibagikan tidak selesai secara normal."
+
 msgid "The sign-in link was incomplete. Please try again."
 msgstr "Tautan masuk tidak lengkap. Silakan coba lagi."
 
@@ -24791,6 +24831,9 @@ msgstr "Konfigurasi ini tidak valid: {0}"
 
 msgid "This conversation is too long for the model"
 msgstr "Percakapan ini terlalu panjang untuk model"
+
+msgid "This data is different from the shared run: {changed}"
+msgstr "Data ini berbeda dari proses yang dibagikan: {changed}"
 
 msgid "This data is not on Hugging Face, so Anvil cannot show its rows here. Open a run to see the project that has it."
 msgstr "Data ini tidak ada di Hugging Face, jadi Anvil tidak dapat menampilkan barisnya di sini. Buka run untuk melihat proyek yang memilikinya."
@@ -25450,6 +25493,9 @@ msgstr "Terlalu besar untuk mesin ini"
 
 msgid "Too large to expand"
 msgstr "Terlalu besar untuk diperluas"
+
+msgid "Too large to show. Read this file in the folder."
+msgstr "Terlalu besar untuk ditampilkan. Baca file ini di folder."
 
 msgid "Too many dictations. Try again later."
 msgstr "Terlalu banyak dikte. Coba lagi nanti."

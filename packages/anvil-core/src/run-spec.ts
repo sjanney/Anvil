@@ -143,10 +143,20 @@ export interface RunProvenance {
 	changedSinceLaunch?: boolean;
 	/** The run used a copy of a saved snapshot, not the live checkout. */
 	exact?: boolean;
+	/** The result of another person that this run repeats. */
+	shared?: SharedOrigin;
 	environment?: RunEnvironment | null;
 	/** This computer. Missing for older runs, and for runs on another machine. */
 	machine?: RunMachine;
 	data?: DataFingerprint[];
+}
+
+export interface SharedOrigin {
+	id: string;
+	name: string;
+	metrics: Record<string, number> | null;
+	model?: { id: string; revision: string | null };
+	dataset?: { id: string; revision: string | null };
 }
 
 export interface RunMachine {

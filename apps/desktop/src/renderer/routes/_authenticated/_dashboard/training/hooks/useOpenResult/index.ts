@@ -1,0 +1,1 @@
+export { useOpenResult } from "./useOpenResult";

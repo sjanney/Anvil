@@ -389,6 +389,9 @@ function respond(path: string, input: Record<string, unknown>) {
 				leftOut: [],
 				hasCode: false,
 			};
+		case "anvilRuns.openResult":
+		case "anvilRuns.rerunResult":
+			throw new Error("The demo cannot open a folder.");
 		case "anvilRuns.experiments.report":
 		case "anvilRuns.experiments.saveReport":
 			return { markdown: "", path: null };

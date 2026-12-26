@@ -241,6 +241,10 @@ msgstr "{0, plural, one {# проєкт} few {# проєкти} many {# проє
 msgid "{0, plural, one {# pull request} other {# pull requests}}"
 msgstr "{0, plural, one {# пул-реквест} few {# пул-реквести} many {# пул-реквестів} other {# пул-реквесту}}"
 
+#. placeholder {0}: packages.length
+msgid "{0, plural, one {# Python package is different here} other {# Python packages are different here}}"
+msgstr "{0, plural, one {# пакет Python тут відрізняється} few {# пакети Python тут відрізняються} many {# пакетів Python тут відрізняються} other {# пакета Python тут відрізняються}}"
+
 #. placeholder {0}: repositories.length
 #. placeholder {0}: selectedProjects.length
 msgid "{0, plural, one {# repository} other {# repositories}}"
@@ -2592,6 +2596,9 @@ msgstr "Додати фільтр"
 msgid "Add a lifecycle run script in Project Settings or mark a terminal script as the workspace run."
 msgstr "Додайте скрипт запуску життєвого циклу в налаштуваннях проєкту або позначте скрипт термінала як запуск робочого простору."
 
+msgid "Add a project first. Anvil uses its data and its Python."
+msgstr "Спочатку додайте проєкт. Anvil використовує його дані та його Python."
+
 msgid "Add a project to see GitHub issues."
 msgstr "Додайте проєкт, щоб бачити issues з GitHub."
 
@@ -3507,6 +3514,9 @@ msgstr "Anvil не зміг зв'язатися з цим комп'ютером"
 
 msgid "Anvil could not start"
 msgstr "Не вдалося запустити Anvil"
+
+msgid "Anvil does not use these files of the folder: {ignored}"
+msgstr "Anvil не використовує ці файли з папки: {ignored}"
 
 msgid "Anvil forgets {name}. Files on that machine stay there."
 msgstr "Anvil забуде {name}. Файли на тому комп'ютері залишаться там."
@@ -11482,6 +11492,9 @@ msgstr "GPU та ціни"
 msgid "GPUs at the last check"
 msgstr "GPU під час останньої перевірки"
 
+msgid "GPUs in the shared run: {gpus}. On this computer: {localGpus}."
+msgstr "GPU у спільному запуску: {gpus}. На цьому комп'ютері: {localGpus}."
+
 msgid "Grant the OS permissions Paradev needs."
 msgstr "Надайте дозволи ОС, потрібні Paradev."
 
@@ -11957,6 +11970,9 @@ msgstr "Мені також дуже подобається, що я можу з
 
 msgid "I can be in a café with my coffee while the work keeps moving forward."
 msgstr "Я можу сидіти в кав'ярні з кавою, а робота тим часом рухається далі."
+
+msgid "I read the command and the code"
+msgstr "Команду й код прочитано"
 
 msgid "I start my morning walks with an idea, and end with a pull request."
 msgstr "Я починаю ранкову прогулянку з ідеї, а закінчую пул-реквестом."
@@ -16549,6 +16565,9 @@ msgstr "Відкрийте пул-реквест, який додає плагі
 msgid "Open a pull request to view review status, checks, and comments."
 msgstr "Відкрийте пул-реквест, щоб побачити статус рев'ю, перевірки й коментарі."
 
+msgid "Open a result that Anvil exported"
+msgstr "Відкрити результат, експортований Anvil"
+
 msgid "Open actions menu"
 msgstr "Відкрити меню дій"
 
@@ -16849,6 +16868,9 @@ msgstr "Відкрити параметри пул-реквесту"
 
 msgid "Open recent"
 msgstr "Відкрити нещодавні"
+
+msgid "Open result"
+msgstr "Відкрити результат"
 
 msgid "Open roles"
 msgstr "Вакансії"
@@ -18648,6 +18670,9 @@ msgstr "Пуш..."
 
 msgid "Put recurring work on a schedule or an event. Agents run on their own and land in a workspace for you to review."
 msgstr "Запускайте регулярну роботу за розкладом або за подією. Агенти працюють самостійно, а результат з'являється в робочому просторі для вашого рев'ю."
+
+msgid "Put these files in the project first: {missing}"
+msgstr "Спочатку покладіть ці файли в проєкт: {missing}"
 
 msgctxt "Paradev tool"
 msgid "Put workspace to sleep"
@@ -21853,6 +21878,9 @@ msgstr "Спільні компоненти застосунку"
 msgid "Shared component library."
 msgstr "Спільна бібліотека компонентів."
 
+msgid "Shared result"
+msgstr "Спільний результат"
+
 msgid "Shared settings and simpler membership for teams that work in Paradev together."
 msgstr "Спільні налаштування й простіше керування учасниками для команд, які працюють у Paradev разом."
 
@@ -24065,6 +24093,12 @@ msgstr "Не вдається порівняти код"
 msgid "The code changed too much to show here"
 msgstr "Код змінився надто сильно, щоб показати його тут"
 
+msgid "The command and the code come from another person. They can do everything on this computer that you can do. Read them first."
+msgstr "Команда й код отримані від іншої людини. Вони можуть робити на цьому комп'ютері все, що можете ви. Спочатку прочитайте їх."
+
+msgid "The command had a key, which Anvil took out. Run it yourself with your own key."
+msgstr "У команді був ключ, і Anvil його прибрав. Запустіть її вручну зі своїм ключем."
+
 msgid "The commands Paradev runs to set up, run and archive this project's workspaces, from the repository's config.toml."
 msgstr "Команди з config.toml репозиторію, які Paradev виконує, щоб налаштувати, запустити й архівувати робочі простори цього проєкту."
 
@@ -24184,6 +24218,9 @@ msgstr "Перші команди, невеликі, випускають код
 
 msgid "The folder has no code, because Anvil saved none for this run."
 msgstr "Anvil не має збереженого коду цього запуску, тому в папці його немає."
+
+msgid "The folder has no code."
+msgstr "У папці немає коду."
 
 msgid "The folder that holds the marketplace file, if it is not at the root."
 msgstr "Папка з файлом маркетплейсу, якщо він не в корені."
@@ -24489,6 +24526,9 @@ msgstr "Самокерована фабрика програмного забе�
 msgid "The server could not be found"
 msgstr "Не вдалося знайти сервер"
 
+msgid "The shared run did not finish normally."
+msgstr "Спільний запуск завершився незвично."
+
 msgid "The sign-in link was incomplete. Please try again."
 msgstr "Посилання для входу неповне. Спробуйте ще раз."
 
@@ -24785,6 +24825,9 @@ msgstr "Ця конфігурація недійсна: {0}"
 
 msgid "This conversation is too long for the model"
 msgstr "Ця розмова задовга для моделі"
+
+msgid "This data is different from the shared run: {changed}"
+msgstr "Ці дані відрізняються від даних спільного запуску: {changed}"
 
 msgid "This data is not on Hugging Face, so Anvil cannot show its rows here. Open a run to see the project that has it."
 msgstr "Цих даних немає на Hugging Face, тому Anvil не може показати тут їхні рядки. Відкрийте запуск, щоб побачити проєкт, де вони лежать."
@@ -25444,6 +25487,9 @@ msgstr "Завелика для цієї машини"
 
 msgid "Too large to expand"
 msgstr "Завеликий для розгортання"
+
+msgid "Too large to show. Read this file in the folder."
+msgstr "Завеликий файл для показу. Прочитайте його в папці."
 
 msgid "Too many dictations. Try again later."
 msgstr "Забагато диктувань. Спробуйте пізніше."

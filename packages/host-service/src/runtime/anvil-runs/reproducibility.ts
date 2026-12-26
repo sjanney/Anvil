@@ -20,7 +20,12 @@ import {
 	resolve,
 } from "node:path";
 import { promisify } from "node:util";
-import type { DataFingerprint, RunEnvironment, RunSpec } from "@anvil/core";
+import type {
+	DataFingerprint,
+	RunEnvironment,
+	RunSpec,
+	SharedOrigin,
+} from "@anvil/core";
 
 const execute = promisify(execFile);
 const MAX_SNAPSHOT_BYTES = 100 * 1024 * 1024;
@@ -302,8 +307,12 @@ export async function readEnvironment(
 export function pinnedRevisions(
 	outputRoot: string,
 	earlierRunId: string | null | undefined,
+	shared?: SharedOrigin,
 ) {
-	let pinned = "";
+	let pinned =
+		shared?.model || shared?.dataset
+			? JSON.stringify({ model: shared.model, dataset: shared.dataset })
+			: "";
 	try {
 		if (earlierRunId) {
 			const { model, dataset } = JSON.parse(

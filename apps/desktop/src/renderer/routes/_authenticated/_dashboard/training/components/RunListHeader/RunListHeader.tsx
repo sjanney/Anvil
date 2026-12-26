@@ -15,6 +15,7 @@ import { cn } from "@superset/ui/utils";
 import {
 	LuActivity,
 	LuFlaskConical,
+	LuFolderOpen,
 	LuListFilter,
 	LuPlus,
 	LuSearch,
@@ -39,6 +40,7 @@ export function RunListHeader({
 	onSort,
 	onNewRun,
 	onNewExperiment,
+	onOpenResult,
 	onAskAgent,
 }: {
 	filter: RunFilter;
@@ -51,6 +53,8 @@ export function RunListHeader({
 	onSort: (sort: RunSort) => void;
 	onNewRun: () => void;
 	onNewExperiment: () => void;
+	/** Opens a folder that another person exported. */
+	onOpenResult: () => void;
 	onAskAgent: () => void;
 }) {
 	const { t } = useLingui();
@@ -183,6 +187,11 @@ export function RunListHeader({
 					<DropdownMenuItem onSelect={onAskAgent}>
 						<LuSparkles aria-hidden />
 						<Trans>Create with AI</Trans>
+					</DropdownMenuItem>
+					<DropdownMenuSeparator />
+					<DropdownMenuItem onSelect={onOpenResult}>
+						<LuFolderOpen aria-hidden />
+						<Trans>Open result</Trans>
 					</DropdownMenuItem>
 				</DropdownMenuContent>
 			</DropdownMenu>

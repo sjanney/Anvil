@@ -247,6 +247,10 @@ msgstr "{0, plural, one {# projekt} few {# projekty} many {# projektu} other {# 
 msgid "{0, plural, one {# pull request} other {# pull requests}}"
 msgstr "{0, plural, one {# pull request} few {# pull requesty} many {# pull requestu} other {# pull requestů}}"
 
+#. placeholder {0}: packages.length
+msgid "{0, plural, one {# Python package is different here} other {# Python packages are different here}}"
+msgstr "{0, plural, one {# balíček Pythonu se tu liší} few {# balíčky Pythonu se tu liší} many {# balíčku Pythonu se tu liší} other {# balíčků Pythonu se tu liší}}"
+
 #. placeholder {0}: repositories.length
 #. placeholder {0}: selectedProjects.length
 msgid "{0, plural, one {# repository} other {# repositories}}"
@@ -2598,6 +2602,9 @@ msgstr "Přidat filtr"
 msgid "Add a lifecycle run script in Project Settings or mark a terminal script as the workspace run."
 msgstr "Přidejte lifecycle run skript v nastavení projektu, nebo označte terminálový skript jako spuštění pracovního prostoru."
 
+msgid "Add a project first. Anvil uses its data and its Python."
+msgstr "Nejdřív přidej projekt. Anvil použije jeho data a jeho Python."
+
 msgid "Add a project to see GitHub issues."
 msgstr "Přidejte projekt a uvidíte GitHub issues."
 
@@ -3513,6 +3520,9 @@ msgstr "Anvil se k tomuto počítači nedostal"
 
 msgid "Anvil could not start"
 msgstr "Aplikaci Anvil se nepodařilo spustit"
+
+msgid "Anvil does not use these files of the folder: {ignored}"
+msgstr "Anvil tyto soubory ze složky nepoužije: {ignored}"
 
 msgid "Anvil forgets {name}. Files on that machine stay there."
 msgstr "Anvil zapomene {name}. Soubory na tom počítači tam zůstanou."
@@ -11488,6 +11498,9 @@ msgstr "GPU a ceny"
 msgid "GPUs at the last check"
 msgstr "GPU při poslední kontrole"
 
+msgid "GPUs in the shared run: {gpus}. On this computer: {localGpus}."
+msgstr "GPU ve sdíleném běhu: {gpus}. Na tomto počítači: {localGpus}."
+
 msgid "Grant the OS permissions Paradev needs."
 msgstr "Udělte systémová oprávnění, která Paradev potřebuje."
 
@@ -11963,6 +11976,9 @@ msgstr "Také se mi moc líbí, že můžu přímo z telefonu spustit na svém M
 
 msgid "I can be in a café with my coffee while the work keeps moving forward."
 msgstr "Můžu sedět v kavárně s kávou, zatímco práce pokračuje dál."
+
+msgid "I read the command and the code"
+msgstr "Příkaz a kód mám přečtené"
 
 msgid "I start my morning walks with an idea, and end with a pull request."
 msgstr "Ranní procházky začínám s nápadem a končím s pull requestem."
@@ -16555,6 +16571,9 @@ msgstr "Otevřete pull request, který ho přidá do repozitáře Paradev. Zkont
 msgid "Open a pull request to view review status, checks, and comments."
 msgstr "Otevřete pull request a uvidíte stav revize, kontroly a komentáře."
 
+msgid "Open a result that Anvil exported"
+msgstr "Otevřít výsledek, který exportoval Anvil"
+
 msgid "Open actions menu"
 msgstr "Otevřít nabídku akcí"
 
@@ -16855,6 +16874,9 @@ msgstr "Otevřít možnosti pull requestu"
 
 msgid "Open recent"
 msgstr "Otevřít nedávné"
+
+msgid "Open result"
+msgstr "Otevřít výsledek"
 
 msgid "Open roles"
 msgstr "Otevřené pozice"
@@ -18654,6 +18676,9 @@ msgstr "Pushování…"
 
 msgid "Put recurring work on a schedule or an event. Agents run on their own and land in a workspace for you to review."
 msgstr "Naplánujte opakující se práci podle rozvrhu nebo události. Agenti běží sami a výsledek skončí v pracovním prostoru, kde ho zkontrolujete."
+
+msgid "Put these files in the project first: {missing}"
+msgstr "Nejdřív dej do projektu tyto soubory: {missing}"
 
 msgctxt "Paradev tool"
 msgid "Put workspace to sleep"
@@ -21859,6 +21884,9 @@ msgstr "Sdílené komponenty aplikace"
 msgid "Shared component library."
 msgstr "Sdílená knihovna komponent."
 
+msgid "Shared result"
+msgstr "Sdílený výsledek"
+
 msgid "Shared settings and simpler membership for teams that work in Paradev together."
 msgstr "Sdílené nastavení a jednodušší správa členů pro týmy, které v Paradev pracují společně."
 
@@ -24071,6 +24099,12 @@ msgstr "Kód nelze porovnat"
 msgid "The code changed too much to show here"
 msgstr "Kód se změnil příliš na to, aby se zde dal zobrazit"
 
+msgid "The command and the code come from another person. They can do everything on this computer that you can do. Read them first."
+msgstr "Příkaz a kód pocházejí od jiného člověka. Na tomto počítači mohou dělat všechno, co můžeš ty. Nejdřív si je přečti."
+
+msgid "The command had a key, which Anvil took out. Run it yourself with your own key."
+msgstr "V příkazu byl klíč, který Anvil odstranil. Spusť ho ručně s vlastním klíčem."
+
 msgid "The commands Paradev runs to set up, run and archive this project's workspaces, from the repository's config.toml."
 msgstr "Příkazy, které Paradev spouští při přípravě, spuštění a archivaci pracovních prostorů tohoto projektu, ze souboru config.toml v repozitáři."
 
@@ -24190,6 +24224,9 @@ msgstr "První týmy, ty malé, dodávají kód psaný převážně agenty, ani�
 
 msgid "The folder has no code, because Anvil saved none for this run."
 msgstr "Anvil nemá pro tento běh uložený kód, takže ve složce žádný není."
+
+msgid "The folder has no code."
+msgstr "Ve složce není žádný kód."
 
 msgid "The folder that holds the marketplace file, if it is not at the root."
 msgstr "Složka se souborem marketplace, pokud není v kořeni."
@@ -24495,6 +24532,9 @@ msgstr "Samořídící softwarová továrna"
 msgid "The server could not be found"
 msgstr "Server se nepodařilo najít"
 
+msgid "The shared run did not finish normally."
+msgstr "Sdílený běh neskončil normálně."
+
 msgid "The sign-in link was incomplete. Please try again."
 msgstr "Přihlašovací odkaz byl neúplný. Zkuste to prosím znovu."
 
@@ -24791,6 +24831,9 @@ msgstr "Tato konfigurace je neplatná: {0}"
 
 msgid "This conversation is too long for the model"
 msgstr "Tato konverzace je pro model příliš dlouhá"
+
+msgid "This data is different from the shared run: {changed}"
+msgstr "Tato data se liší od sdíleného běhu: {changed}"
 
 msgid "This data is not on Hugging Face, so Anvil cannot show its rows here. Open a run to see the project that has it."
 msgstr "Tato data nejsou na Hugging Face, takže zde Anvil nemůže zobrazit jejich řádky. Otevřete běh a uvidíte projekt, ve kterém jsou."
@@ -25450,6 +25493,9 @@ msgstr "Příliš velký pro tento počítač"
 
 msgid "Too large to expand"
 msgstr "Příliš velký na rozbalení"
+
+msgid "Too large to show. Read this file in the folder."
+msgstr "Příliš velké k zobrazení. Přečti si tento soubor ve složce."
 
 msgid "Too many dictations. Try again later."
 msgstr "Příliš mnoho diktování. Zkuste to později."

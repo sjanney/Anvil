@@ -49,9 +49,12 @@ export function resultJson(record: ResultRecord) {
 		id: record.id,
 		name: spec.name,
 		status: record.status,
+		recipe: configuration?.recipe,
 		command: spec.command,
 		args: shareableArgs(spec.args),
 		seed: spec.seed ?? null,
+		gpus: spec.gpuCount ?? spec.gpuIds.length,
+		missing: record.missing,
 		model: dataReport?.model ?? configuration?.model ?? null,
 		dataset: dataReport?.dataset ?? configuration?.dataset ?? null,
 		rows: dataReport && {
@@ -105,6 +108,7 @@ export function resultCard(record: ResultRecord) {
 		facts.length > 0 ? "## How it was made" : null,
 		facts.join("\n"),
 		"## Run it again",
+		"In Anvil, use **Open result** in the menu of the runs list, or `anvil run open <folder>`. Without Anvil:",
 		rerunSteps(record),
 		"## What is not known",
 		unknowns(record, metrics)

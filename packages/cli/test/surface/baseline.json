@@ -4423,6 +4423,36 @@
 				}
 			]
 		},
+		"run open": {
+			"runnable": true,
+			"sandbox": false,
+			"options": [
+				{
+					"name": "data-dir",
+					"aliases": [],
+					"type": "string",
+					"required": false
+				},
+				{
+					"name": "project",
+					"aliases": [],
+					"type": "string",
+					"required": false
+				},
+				{
+					"name": "start",
+					"aliases": [],
+					"type": "boolean",
+					"required": false
+				}
+			],
+			"args": [
+				{
+					"name": "folder",
+					"required": true
+				}
+			]
+		},
 		"run places": {
 			"runnable": true,
 			"sandbox": false,

@@ -177,6 +177,11 @@ function startedBy({ terminalId }: { terminalId?: string }, freeOnly = false) {
 	return terminalId || freeOnly ? ("agent" as const) : ("user" as const);
 }
 
+const sharedFolder = z.object({
+	folder: z.string().min(1).max(4096),
+	projectId: z.string().min(1),
+});
+
 /** The ID of the new run. A repeated request with the same ID starts nothing. */
 const newRunId = z.uuid().optional();
 
@@ -611,6 +616,28 @@ export const anvilRunsRouter = router({
 		.mutation(({ ctx, input }) =>
 			ctx.anvilRuns.exportResult(input.id, { write: true }),
 		),
+	/** Reads a folder that another person exported. Runs nothing. */
+	openResult: localRun
+		.input(sharedFolder)
+		.query(({ ctx, input }) =>
+			ctx.anvilRuns.openResult(input.folder, input.projectId),
+		),
+	rerunResult: localRun
+		.input(
+			runLinks.extend({
+				...sharedFolder.shape,
+				digest: z.string().length(64),
+				newId: newRunId,
+			}),
+		)
+		.mutation(({ ctx, input }) => {
+			const { folder, projectId, digest, newId, ...rest } = input;
+			return ctx.anvilRuns.rerunResult(folder, projectId, digest, {
+				...links(rest, ctx.terminalAgentStore),
+				startedBy: startedBy(rest),
+				newId,
+			});
+		}),
 	remove: localRun
 		.input(runId)
 		.mutation(({ ctx, input }) => ctx.anvilRuns.remove(input.id)),
