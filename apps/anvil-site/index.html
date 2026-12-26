@@ -78,19 +78,13 @@
 <div class="actions"><a class="button button-primary" href="download.html">Download <svg class="icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2.5v8M4.5 7.5 8 11l3.5-3.5M3 13.5h10" /></svg></a><a class="button button-secondary" href="https://github.com/sjanney/Anvil">GitHub</a></div>
 </div>
 </div>
+<figure>
 <div class="workbench">
-					<picture class="workbench-window window">
-						<source media="(max-width: 767px)" srcset="assets/workbench-narrow.webp" width="1082" height="1178" />
-						<img
-							src="assets/workbench.webp"
-							width="2480"
-							height="1424"
-							fetchpriority="high"
-							alt="The Anvil app. On the left is a list of training runs. The open run shows its loss curve and says: Better than every earlier run, but not proven yet. With one seed, this gap can be luck. Run another seed."
-						/>
-					</picture>
-				</div>
-			
+<div class="workbench-window wide-only clip"><video class="window" src="assets/hero.mp4" poster="assets/hero.webp" width="1920" height="1200" muted loop playsinline preload="none" aria-label="An experiment runs in Anvil. An agent plans five setups with three seeds each, the runs finish one after another, and Anvil says which setup is better than the baseline."></video><button class="video-toggle" type="button" aria-label="Play the clip" hidden><svg viewBox="0 0 16 16" aria-hidden="true"><path class="play" d="M5 3v10l8-5z" /><path class="pause" d="M4 3h3v10H4zM9 3h3v10H9z" /></svg></button></div>
+<div class="workbench-window narrow-only clip"><video class="window" src="assets/hero-narrow.mp4" poster="assets/hero-narrow.webp" width="800" height="1050" muted loop playsinline preload="none" aria-label="An experiment runs in Anvil. An agent plans five setups with three seeds each, the runs finish one after another, and Anvil says which setup is better than the baseline."></video><button class="video-toggle" type="button" aria-label="Play the clip" hidden><svg viewBox="0 0 16 16" aria-hidden="true"><path class="play" d="M5 3v10l8-5z" /><path class="pause" d="M4 3h3v10H4zM9 3h3v10H9z" /></svg></button></div>
+</div>
+<figcaption class="muted workbench-note">A real experiment with a small text model: 15 runs on four CPU cores. The runs play at 6 times the speed.</figcaption>
+</figure>
 </section>
 <section class="agents container" aria-labelledby="agents-title">
 <h2 id="agents-title">Works with the agent you already use. These are built in, and there are more.</h2>
@@ -126,7 +120,11 @@
 							<source media="(max-width: 767px)" srcset="assets/agent-chat-narrow.webp" width="1480" height="1096" />
 							<img src="assets/agent-chat.webp" width="1600" height="1200" loading="lazy" alt="A chat with an agent. Its reply holds live cards: an eval that went from 64% to 82%, and a training run with its loss curve, which you can cancel or open." />
 						</picture></div></section>
-<section class="feature"><div class="feature-copy"><h2 class="heading-lead">You can write code in here too</h2><p>Anvil has terminals, chats and diffs, so your agent can work on the code in the same window. In this clip, Claude Code fixes a scoring script and adds a test, and the changes show up next to it.</p><p>The clip is in real time, with nothing cut out. You can run several agents at once, each in its own Git worktree.</p><a class="link" href="https://github.com/sjanney/Anvil#supported-agents">Supported agents</a></div><div class="stage clip wide-only" style="--backdrop: url(assets/plate-foundry.webp)"><div class="window">
+<section class="feature"><div class="feature-copy"><h2 class="heading-lead">It asks before it spends</h2><p>An agent can propose a run on a rented GPU. You see where it runs, for how long and the most it can cost, and nothing starts until you approve it.</p><p>You set the monthly limit, and Anvil counts what is left. This picture shows sample data.</p><a class="link" href="docs/other-machines.html">Using other machines</a></div><div class="stage" style="--backdrop: url(assets/plate-foundry.webp)"><picture class="window">
+							<source media="(max-width: 767px)" srcset="assets/approve-narrow.webp" width="1040" height="700" />
+							<img src="assets/approve.webp" width="1690" height="1200" loading="lazy" alt="A paid run that waits for approval. It is for Runpod with an RTX 4090, at $0.69 an hour and for at most 120 minutes. The most it can cost is $1.61, and $14.03 is left this month. The buttons are Decline, and Approve, up to $1.61." />
+						</picture></div></section>
+<section class="feature feature-reverse"><div class="feature-copy"><h2 class="heading-lead">You can write code in here too</h2><p>Anvil has terminals, chats and diffs, so your agent can work on the code in the same window. In this clip, Claude Code fixes a scoring script and adds a test, and the changes show up next to it.</p><p>The clip is in real time, with nothing cut out. You can run several agents at once, each in its own Git worktree.</p><a class="link" href="https://github.com/sjanney/Anvil#supported-agents">Supported agents</a></div><div class="stage clip wide-only" style="--backdrop: url(assets/plate-plan.webp)"><div class="window">
 							<video
 								src="assets/coding.mp4"
 								poster="assets/coding.webp"
@@ -141,7 +139,7 @@
 						</div>
 						<button class="video-toggle" type="button" aria-label="Play the clip" hidden>
 							<svg viewBox="0 0 16 16" aria-hidden="true"><path class="play" d="M5 3v10l8-5z" /><path class="pause" d="M4 3h3v10H4zM9 3h3v10H9z" /></svg>
-						</button></div><div class="stage clip narrow-only" style="--backdrop: url(assets/plate-foundry.webp)"><div class="window">
+						</button></div><div class="stage clip narrow-only" style="--backdrop: url(assets/plate-plan.webp)"><div class="window">
 							<video
 								src="assets/coding-narrow.mp4"
 								poster="assets/coding-narrow.webp"
@@ -157,11 +155,11 @@
 						<button class="video-toggle" type="button" aria-label="Play the clip" hidden>
 							<svg viewBox="0 0 16 16" aria-hidden="true"><path class="play" d="M5 3v10l8-5z" /><path class="pause" d="M4 3h3v10H4zM9 3h3v10H9z" /></svg>
 						</button></div></section>
-<section class="feature feature-reverse"><div class="feature-copy"><h2 class="heading-lead">Is it better, or just lucky?</h2><p>Run the same training twice with a different seed and you get a different score, so one good run doesn't prove much.</p><p>Anvil compares the seeds of each setup, and only calls one better if the gap is bigger than luck can explain. The more setups you try, the bigger the gap has to be.</p><a class="link" href="docs/experiments.html">How experiments work</a></div><div class="stage" style="--backdrop: url(assets/plate-plan.webp)"><picture class="window">
-							<source media="(max-width: 767px)" srcset="assets/experiment-narrow.webp" width="1082" height="1330" />
-							<img src="assets/experiment.webp" width="1800" height="1432" loading="lazy" alt="An experiment with three adapter sizes and three seeds each. Anvil says that rank 16 is better than the baseline: validation loss 0.004373 instead of 0.2122. The real gain is likely between 0.1704 and 0.2452, and every seed meets the target." />
+<section class="feature"><div class="feature-copy"><h2 class="heading-lead">Is it better, or just lucky?</h2><p>Run the same training twice with a different seed and you get a different score, so one good run doesn't prove much.</p><p>Anvil compares the seeds of each setup, and only calls one better if the gap is bigger than luck can explain. The more setups you try, the bigger the gap has to be.</p><p><a class="link" href="docs/experiments.html">How experiments work</a></p><p><a class="link" href="blog/seeds.html">How often luck wins, in 180 runs</a></p></div><div class="stage stage-tall" style="--backdrop: url(assets/plate-chimneys.webp)"><picture class="window">
+							<source media="(max-width: 767px)" srcset="assets/experiment-narrow.webp" width="956" height="1594" />
+							<img src="assets/experiment.webp" width="1396" height="1690" loading="lazy" alt="An experiment with five setups and three seeds each. Anvil says that embedding 24 is better than the baseline: validation loss 1.928 instead of 1.985. The real gain is likely between 0.01951 and 0.09397. A table shows every seed of every setup." />
 						</picture></div></section>
-<section class="feature"><div class="feature-copy"><h2 class="heading-lead">Then try the model</h2><p>Here's the fine-tuned model next to the one it came from, with the same support ticket. The fine-tuned model gives a team and a priority. The original says it can't help.</p><p>You can also score both on your own examples and read every answer they got wrong.</p><a class="link" href="docs/playground-and-evals.html">Testing a model</a></div><div class="stage" style="--backdrop: url(assets/plate-tools.webp)"><picture class="window">
+<section class="feature feature-reverse"><div class="feature-copy"><h2 class="heading-lead">Then try the model</h2><p>Here's the fine-tuned model next to the one it came from, with the same support ticket. The fine-tuned model gives a team and a priority. The original says it can't help.</p><p>You can also score both on your own examples and read every answer they got wrong.</p><a class="link" href="docs/playground-and-evals.html">Testing a model</a></div><div class="stage" style="--backdrop: url(assets/plate-tools.webp)"><picture class="window">
 							<source media="(max-width: 767px)" srcset="assets/playground-narrow.webp" width="1580" height="868" />
 							<img src="assets/playground.webp" width="1800" height="1280" loading="lazy" alt="The Playground. Asked to triage a support ticket about a double charge, the fine-tuned model answers: team billing, priority high. The original model says that it can't help with ticket requests." />
 						</picture></div></section>
@@ -174,11 +172,20 @@
 </section>
 <section class="section container" aria-labelledby="grid-title">
 <h2 class="heading-section" id="grid-title">Also in Anvil</h2>
-<div class="card-grid">
-<article class="card"><h3>Will it fit?</h3><p>Look up a model on Hugging Face, and Anvil tells you if your machine can run it, fine-tune it or train every weight.</p><a class="link" href="docs/models-and-datasets.html">Models and datasets</a><div class="card-media card-media-sage"><img class="window" src="assets/models.webp" width="1064" height="890" loading="lazy" alt="Qwen3 4B fits on this machine with 9.99 GB of room to train." /></div></article>
-<article class="card"><h3>Other machines</h3><p>Add one over SSH, or rent a GPU from Runpod. Both are new and have only been tested with simulated machines, so start with one small run.</p><a class="link" href="docs/other-machines.html">Using other machines</a><div class="card-media card-media-cool"><img class="window" src="assets/compute.webp" width="598" height="643" loading="lazy" alt="The Compute list: two GPUs and how busy they are, the CPU, and the free storage." /></div></article>
-<article class="card"><h3>More than one agent</h3><p>For a bigger job, one agent can split up the work and give it to others. Each of them gets its own branch.</p><a class="link" href="docs/agent-teams.html">How teams work</a><div class="card-media card-media-warm"><img class="window" src="assets/teams.webp" width="924" height="773" loading="lazy" alt="A team with four tasks: one is done, one is in work, one is blocked and one waits for the others." /></div></article>
+<div class="card-grid card-grid-two">
+<article class="card"><h3>Will it fit?</h3><p>Look up a model on Hugging Face, and Anvil tells you if your machine can run it, fine-tune it or train every weight.</p><a class="link" href="docs/models-and-datasets.html">Models and datasets</a><div class="card-media card-media-sage"><img class="window" src="assets/models.webp" width="860" height="850" loading="lazy" alt="Qwen3 4B fits on one GPU with 9.99 GB of room to train. This machine can run it and fine-tune an adapter, but training every weight is too large." /></div></article>
+<article class="card"><h3>Check a loop's wins</h3><p>Some agent loops try a change, run once and keep it if the score went up. <code>anvil audit</code> runs the kept changes again and says which ones hold up.</p><a class="link" href="blog/audit.html">What it found in one loop</a><div class="card-media card-media-warm"><div class="window report"><b>6 of 8 kept steps hold up.</b><ul><li>hidden 128 to 160<span class="muted">not proven</span></li><li>lr 0.004 to 0.005<span class="muted">holds up</span></li><li>embed 16 to 20<span class="muted">holds up</span></li><li>batch 128 to 160<span class="muted">holds up</span></li><li>embed 20 to 24<span class="muted">holds up</span></li><li>lr 0.005 to 0.006<span class="muted">not proven</span></li><li>embed 24 to 28<span class="muted">holds up</span></li><li>batch 160 to 176<span class="muted">holds up</span></li></ul></div></div></article>
+<article class="card"><h3>Other machines</h3><p>Add one over SSH, or rent a GPU from Runpod. Both are new and have only been tested with simulated machines, so start with one small run.</p><a class="link" href="docs/other-machines.html">Using other machines</a><div class="card-media card-media-cool"><img class="window" src="assets/compute-narrow.webp" width="1200" height="976" loading="lazy" alt="The Compute page with sample data: how busy two GPUs are, and which run used which machine in the last two hours." /></div></article>
+<article class="card"><h3>More than one agent</h3><p>For a bigger job, one agent can split up the work and give it to others. Each of them gets its own branch.</p><a class="link" href="docs/agent-teams.html">How teams work</a><div class="card-media card-media-sage"><img class="window" src="assets/teams.webp" width="860" height="880" loading="lazy" alt="A team with sample data. One of four tasks is done, one is in work, and one is blocked by a question." /></div></article>
 </div>
+</section>
+<section class="section container" aria-labelledby="blog-title">
+<div class="section-head"><h2 class="heading-section" id="blog-title">From the blog</h2><a class="link" href="blog/">All posts</a></div>
+<ul class="card-grid">
+<li><a class="card card-link" href="blog/introducing-anvil.html"><img src="assets/blog/introducing-anvil.webp" width="1440" height="756" loading="lazy" alt="" /><time class="muted" datetime="2026-12-26">December 26, 2026</time><h3>Introducing Anvil</h3><p class="muted">What it does, how it works with your agent, and what is not ready yet.</p></a></li>
+<li><a class="card card-link" href="blog/seeds.html"><img src="assets/blog/seeds.webp" width="1440" height="756" loading="lazy" alt="" /><time class="muted" datetime="2026-12-26">December 26, 2026</time><h3>How often does luck look like progress?</h3><p class="muted">The same training, 100 times. Nothing changed, and one try in two still beat the baseline.</p></a></li>
+<li><a class="card card-link" href="blog/audit.html"><img src="assets/blog/audit.webp" width="1440" height="756" loading="lazy" alt="" /><time class="muted" datetime="2026-12-26">December 26, 2026</time><h3>A loop found eight wins. Six held up.</h3><p class="muted">Running every kept change again, to see which ones were real.</p></a></li>
+</ul>
 </section>
 <section class="band" id="download" aria-labelledby="download-title">
 <div class="container get">

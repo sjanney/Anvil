@@ -1,0 +1,168 @@
+<!doctype html>
+<html lang="en">
+	<head>
+		<meta charset="utf-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1" />
+		<title>A loop found eight wins. Six held up. | Anvil</title>
+		<meta
+			name="description"
+			content="A simple loop changed a training script 19 times and kept eight changes. We ran each of them again to see which ones were real."
+		/>
+		<meta name="theme-color" content="#f5f2ec" />
+		<meta property="og:type" content="website" />
+		<meta property="og:title" content="A loop found eight wins. Six held up." />
+		<meta
+			property="og:description"
+			content="A simple loop changed a training script 19 times and kept eight changes. We ran each of them again to see which ones were real."
+		/>
+		<meta property="og:url" content="https://anvil-ide.vercel.app/blog/audit.html" />
+		<meta property="og:site_name" content="Anvil" />
+		<meta property="og:image" content="https://anvil-ide.vercel.app/assets/blog/audit.jpg" />
+		<meta property="og:image:width" content="1280" />
+		<meta property="og:image:height" content="640" />
+		<meta property="og:image:alt" content="A loop found eight wins. Six held up." />
+		<meta name="twitter:card" content="summary_large_image" />
+		<link rel="canonical" href="https://anvil-ide.vercel.app/blog/audit.html" />
+		<link rel="icon" href="../favicon.ico" sizes="32x32" />
+		<link rel="icon" href="../assets/icon.svg" type="image/svg+xml" />
+		<link rel="apple-touch-icon" href="../apple-touch-icon.png" />
+		<link
+			rel="preload"
+			href="../assets/fonts/inter.woff2"
+			as="font"
+			type="font/woff2"
+			crossorigin
+		/>
+		<link rel="stylesheet" href="../styles.css" />
+		<script src="../main.js" defer></script>
+	</head>
+	<body>
+<a class="skip-link" href="#main">Skip to content</a>
+
+		<header class="site-header">
+			<div class="container site-header-inner">
+				<a class="wordmark" href="../" aria-label="Anvil, home">
+					<svg viewBox="4 16 56 38" aria-hidden="true">
+						<path d="M4 16H60V28H41V44H50V54H14V44H23V28C12 28 5.5 24 4 16Z" />
+					</svg>
+					Anvil
+				</a>
+				<nav class="site-nav" aria-label="Main">
+					<a href="../#features">What it does</a>
+					<a href="../roadmap.html">Roadmap</a>
+					<a href="../blog/" aria-current="page">Blog</a>
+					<a href="../docs/">Docs</a>
+				</nav>
+				<div class="header-actions">
+					<a class="button button-small button-outline" href="https://github.com/sjanney/Anvil">GitHub</a>
+					<a class="button button-small button-primary" href="../download.html">Download</a>
+					<details class="site-menu">
+						<summary aria-label="Menu"><svg class="icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M2 5h12M2 11h12" /></svg></summary>
+						<nav aria-label="Menu">
+							<a href="../#features">What it does</a>
+							<a href="../roadmap.html">Roadmap</a>
+							<a href="../blog/" aria-current="page">Blog</a>
+							<a href="../docs/">Docs</a>
+							<a href="https://github.com/sjanney/Anvil">GitHub</a>
+						</nav>
+					</details>
+				</div>
+			</div>
+		</header>
+<main id="main">
+<article>
+<header class="opening container" id="top">
+<div class="opening-copy">
+<div><p class="muted post-date"><a class="link" href="./">Blog</a> <time datetime="2026-12-26">December 26, 2026</time></p>
+<h1>A loop found eight wins. Six held up.</h1></div>
+<div class="opening-side">
+<p>A simple loop changed a training script 19 times and kept every change that lowered the loss. We ran the kept ones again to see which were real.</p>
+</div>
+</div>
+</header>
+<div class="container">
+<section class="split post-section"><h2 class="heading-section">A loop that never sleeps</h2><div class="prose">
+<p>There is a popular way to let an agent do research. It changes the training script, runs it once, and keeps the change if the score got better. Then it does that again, all night.</p>
+<p>It works, but it has a weak spot. Every step is judged by one run, and one run can be lucky. A lucky step is kept, and the next step has to beat a score that was never really there.</p>
+<p>For this test, a short script played the part of the agent. It worked on a small model that writes Shakespeare one character at a time, tried 19 changes to the settings, and kept eight. By its own log, the validation loss fell from 1.982 to 1.843.</p>
+</div></section>
+<section class="split post-section"><h2 class="heading-section">Running it again</h2><div class="prose">
+<p><code>anvil audit</code> reads the log of a loop like this. It checks out every kept commit in its own folder, runs each one again with new seeds, and compares each step with the one before it.</p>
+<pre tabindex="0" class="command">anvil audit results.tsv --command "python3 train.py" \
+  --steps --repeats 8 --report audit.md</pre>
+<p>Only the new runs count. The score in the log was kept because it was good, so it can't be used to prove that it is good.</p>
+<p>This took 72 runs of about five seconds: the baseline and eight changes, eight times each.</p>
+</div></section>
+<figure class="chart"><h3>The gain of each kept change</h3><figcaption>How much the validation loss fell against the step before. The line shows where the real gain is likely to be. If it crosses zero, the change is not proven.</figcaption>
+<ul class="chart-key"><li class="is-key"><i></i>8 new runs, holds up</li><li><i></i>8 new runs, not proven</li><li class="is-logged"><i></i>What the loop logged, from 1 run</li></ul>
+<div class="chart-row"><b>hidden 128 to 160</b><div class="plot"><i class="rule" style="left:22.22%"></i><i class="reach" style="left:8.22%;width:51.34%"></i><i class="fresh" style="left:33.89%" title="hidden 128 to 160: fresh gain 0.0063, likely -0.0076 to 0.0202"></i><i class="logged" style="left:36.88%" title="hidden 128 to 160: logged gain 0.0079"></i></div><span>not proven</span></div>
+<div class="chart-row is-key"><b>lr 0.004 to 0.005</b><div class="plot"><i class="rule" style="left:22.22%"></i><i class="reach" style="left:30.98%;width:54.65%"></i><i class="fresh" style="left:58.30%" title="lr 0.004 to 0.005: fresh gain 0.0195, likely 0.0047 to 0.0342"></i><i class="logged" style="left:50.69%" title="lr 0.004 to 0.005: logged gain 0.0154"></i></div><span>holds up</span></div>
+<div class="chart-row is-key"><b>embedding 16 to 20</b><div class="plot"><i class="rule" style="left:22.22%"></i><i class="reach" style="left:44.65%;width:48.63%"></i><i class="fresh" style="left:68.96%" title="embedding 16 to 20: fresh gain 0.0252, likely 0.0121 to 0.0384"></i><i class="logged" style="left:75.93%" title="embedding 16 to 20: logged gain 0.0290"></i></div><span>holds up</span></div>
+<div class="chart-row is-key"><b>batch 128 to 160</b><div class="plot"><i class="rule" style="left:22.22%"></i><i class="reach" style="left:51.63%;width:30.20%"></i><i class="fresh" style="left:66.72%" title="batch 128 to 160: fresh gain 0.0240, likely 0.0159 to 0.0322"></i><i class="logged" style="left:79.41%" title="batch 128 to 160: logged gain 0.0309"></i></div><span>holds up</span></div>
+<div class="chart-row is-key"><b>embedding 20 to 24</b><div class="plot"><i class="rule" style="left:22.22%"></i><i class="reach" style="left:48.24%;width:41.43%"></i><i class="fresh" style="left:68.94%" title="embedding 20 to 24: fresh gain 0.0252, likely 0.0140 to 0.0364"></i><i class="logged" style="left:42.96%" title="embedding 20 to 24: logged gain 0.0112"></i></div><span>holds up</span></div>
+<div class="chart-row"><b>lr 0.005 to 0.006</b><div class="plot"><i class="rule" style="left:22.22%"></i><i class="reach" style="left:12.37%;width:43.83%"></i><i class="fresh" style="left:34.29%" title="lr 0.005 to 0.006: fresh gain 0.0065, likely -0.0053 to 0.0184"></i><i class="logged" style="left:38.85%" title="lr 0.005 to 0.006: logged gain 0.0090"></i></div><span>not proven</span></div>
+<div class="chart-row is-key"><b>embedding 24 to 28</b><div class="plot"><i class="rule" style="left:22.22%"></i><i class="reach" style="left:26.86%;width:30.59%"></i><i class="fresh" style="left:42.15%" title="embedding 24 to 28: fresh gain 0.0108, likely 0.0025 to 0.0190"></i><i class="logged" style="left:62.85%" title="embedding 24 to 28: logged gain 0.0219"></i></div><span>holds up</span></div>
+<div class="chart-row is-key"><b>batch 160 to 176</b><div class="plot"><i class="rule" style="left:22.22%"></i><i class="reach" style="left:30.68%;width:25.08%"></i><i class="fresh" style="left:43.22%" title="batch 160 to 176: fresh gain 0.0113, likely 0.0046 to 0.0181"></i><i class="logged" style="left:47.22%" title="batch 160 to 176: logged gain 0.0135"></i></div><span>holds up</span></div>
+<div class="chart-row" aria-hidden="true"><b></b><div class="plot-axis"><span style="left:3.70%">−0.01</span><span style="left:22.22%">0</span><span style="left:40.74%">0.01</span><span style="left:59.26%">0.02</span><span style="left:77.78%">0.03</span><span style="left:96.30%">0.04</span></div><span></span></div></figure>
+<section class="split post-section"><h2 class="heading-section">What held up</h2><div class="prose">
+<p>Six of the eight changes are real gains. Two are not proven: a wider hidden layer, and the second change to the learning rate. They may still help a little. Eight runs are not enough to say.</p>
+<p>The loop did better than you might fear. Its last version really is much better than where it started. The new runs average 1.853 instead of the 1.843 in the log, so about 7% of the gain it claimed was luck.</p>
+<div class="table-scroll"><table><thead><tr><th>Change</th><th>In the log</th><th>New runs</th><th>Likely gain</th><th>Verdict</th></tr></thead><tbody><tr><td>hidden 128 to 160</td><td>+0.0079</td><td>+0.0063</td><td>−0.0076 to +0.0202</td><td>Not proven</td></tr><tr><td>lr 0.004 to 0.005</td><td>+0.0154</td><td>+0.0195</td><td>+0.0047 to +0.0342</td><td>Holds up</td></tr><tr><td>embedding 16 to 20</td><td>+0.0290</td><td>+0.0252</td><td>+0.0121 to +0.0384</td><td>Holds up</td></tr><tr><td>batch 128 to 160</td><td>+0.0309</td><td>+0.0240</td><td>+0.0159 to +0.0322</td><td>Holds up</td></tr><tr><td>embedding 20 to 24</td><td>+0.0112</td><td>+0.0252</td><td>+0.0140 to +0.0364</td><td>Holds up</td></tr><tr><td>lr 0.005 to 0.006</td><td>+0.0090</td><td>+0.0065</td><td>−0.0053 to +0.0184</td><td>Not proven</td></tr><tr><td>embedding 24 to 28</td><td>+0.0219</td><td>+0.0108</td><td>+0.0025 to +0.0190</td><td>Holds up</td></tr><tr><td>batch 160 to 176</td><td>+0.0135</td><td>+0.0113</td><td>+0.0046 to +0.0181</td><td>Holds up</td></tr></tbody></table></div>
+</div></section>
+<section class="split post-section"><h2 class="heading-section">Fewer runs, fewer answers</h2><div class="prose">
+<p>With five repeats instead of eight, only four of the eight steps held up. Two real gains were too small to show, and the audit said how many more runs each of them needed: one and three. With eight repeats, both held up.</p>
+<p>So "not proven" does not mean "wrong". It means that you don't know yet, and that you shouldn't build on it as if you did.</p>
+<p>One warning about this. If you keep adding runs until you like the answer, you let some luck back in. Choose the number of repeats before you start when the answer matters.</p>
+</div></section>
+<section class="split post-section"><h2 class="heading-section">Try it on your own loop</h2><div class="prose">
+<p>The audit needs a git repository, a log and the command that prints the score. It reads the logs of <a class="link" href="https://github.com/karpathy/autoresearch">autoresearch</a> and pi-autoresearch. It is part of Anvil's command line in versions after 2.0.30. <a class="link" href="https://github.com/sjanney/Anvil/blob/main/docs/anvil/referee-plugin.md">A plugin for Claude Code and Codex</a> does the same without the app.</p>
+<p>This loop was a script with a fixed list of ideas, on a very small model. A real agent on a real model will give other numbers.</p>
+<ul><li><a class="link" href="data/loop-results.tsv">The log of the loop</a></li><li><a class="link" href="data/audit.md">The full report, with every run</a></li><li><a class="link" href="https://github.com/sjanney/Anvil/blob/main/docs/anvil/audit.md">How the audit judges</a></li><li><a class="link" href="seeds.html">How often does luck look like progress?</a></li></ul>
+</div></section>
+</div>
+</article>
+<section class="closing container">
+<h2>Check your last win.</h2>
+<a class="button button-primary" href="../download.html">Download Anvil</a>
+</section>
+</main>
+<footer class="site-footer">
+			<div class="container">
+				<div class="footer-columns">
+					<nav aria-labelledby="footer-features">
+						<h2 id="footer-features">What it does</h2>
+						<a href="../docs/fine-tuning.html">Fine-tuning</a>
+						<a href="../docs/experiments.html">Experiments</a>
+						<a href="../docs/playground-and-evals.html">Playground and evals</a>
+						<a href="../docs/compare-runs.html">Compare runs</a>
+						<a href="../docs/agent-teams.html">Agent teams</a>
+					</nav>
+					<nav aria-labelledby="footer-learn">
+						<h2 id="footer-learn">Learn</h2>
+						<a href="../docs/">Getting started</a>
+						<a href="../docs/command-line.html">Command line</a>
+						<a href="../docs/your-own-script.html">Your own script</a>
+						<a href="../docs/questions.html">Questions</a>
+						<a href="../blog/">Blog</a>
+					</nav>
+					<nav aria-labelledby="footer-project">
+						<h2 id="footer-project">Project</h2>
+						<a href="../download.html">Download</a>
+						<a href="../roadmap.html">Roadmap</a>
+						<a href="https://github.com/sjanney/Anvil">GitHub</a>
+						<a href="https://github.com/sjanney/Anvil/releases">Releases</a>
+						<a href="https://github.com/sjanney/Anvil/issues">Issues</a>
+						<a href="../docs/contributing.html">Contributing</a>
+					</nav>
+					<nav aria-labelledby="footer-trust">
+						<h2 id="footer-trust">Legal</h2>
+						<a href="../docs/security.html">Security policy</a>
+						<a href="../docs/license.html">MIT license</a>
+						<a href="https://github.com/paradevai/paradev">Built on Paradev</a>
+					</nav>
+					
+				</div>
+			</div>
+		</footer>
+	</body>
+</html>

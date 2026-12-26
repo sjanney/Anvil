@@ -70,7 +70,7 @@ const PAGES: Page[] = [
 		picture: {
 			name: "models",
 			plate: "chimneys",
-			alt: "Qwen3 4B fits on this machine with 9.99 GB of room to train.",
+			alt: "Qwen3 4B fits on one GPU with 9.99 GB of room to train.",
 		},
 	},
 	{
@@ -83,7 +83,7 @@ const PAGES: Page[] = [
 		picture: {
 			name: "experiment",
 			plate: "plan",
-			alt: "An experiment with three adapter sizes and three seeds each. Rank 16 is better than the baseline, and every seed meets the target.",
+			alt: "An experiment with five setups and three seeds each. Embedding 24 is better than the baseline, and a table shows every seed.",
 		},
 	},
 	{
@@ -156,7 +156,7 @@ const PAGES: Page[] = [
 		picture: {
 			name: "compute",
 			plate: "plan",
-			alt: "The Compute list: two GPUs and how busy they are, the CPU, and the free storage.",
+			alt: "The Compute page: how busy two GPUs are, which run used which machine in the last two hours, and the machines you can add.",
 			sample: true,
 		},
 	},

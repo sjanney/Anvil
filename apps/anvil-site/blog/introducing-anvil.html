@@ -1,0 +1,162 @@
+<!doctype html>
+<html lang="en">
+	<head>
+		<meta charset="utf-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1" />
+		<title>Introducing Anvil | Anvil</title>
+		<meta
+			name="description"
+			content="Anvil is a free desktop app where your coding agent trains open models, and you can see what it did and if it worked."
+		/>
+		<meta name="theme-color" content="#f5f2ec" />
+		<meta property="og:type" content="website" />
+		<meta property="og:title" content="Introducing Anvil" />
+		<meta
+			property="og:description"
+			content="Anvil is a free desktop app where your coding agent trains open models, and you can see what it did and if it worked."
+		/>
+		<meta property="og:url" content="https://anvil-ide.vercel.app/blog/introducing-anvil.html" />
+		<meta property="og:site_name" content="Anvil" />
+		<meta property="og:image" content="https://anvil-ide.vercel.app/assets/blog/introducing-anvil.jpg" />
+		<meta property="og:image:width" content="1280" />
+		<meta property="og:image:height" content="640" />
+		<meta property="og:image:alt" content="Introducing Anvil" />
+		<meta name="twitter:card" content="summary_large_image" />
+		<link rel="canonical" href="https://anvil-ide.vercel.app/blog/introducing-anvil.html" />
+		<link rel="icon" href="../favicon.ico" sizes="32x32" />
+		<link rel="icon" href="../assets/icon.svg" type="image/svg+xml" />
+		<link rel="apple-touch-icon" href="../apple-touch-icon.png" />
+		<link
+			rel="preload"
+			href="../assets/fonts/inter.woff2"
+			as="font"
+			type="font/woff2"
+			crossorigin
+		/>
+		<link rel="stylesheet" href="../styles.css" />
+		<script src="../main.js" defer></script>
+	</head>
+	<body>
+<a class="skip-link" href="#main">Skip to content</a>
+
+		<header class="site-header">
+			<div class="container site-header-inner">
+				<a class="wordmark" href="../" aria-label="Anvil, home">
+					<svg viewBox="4 16 56 38" aria-hidden="true">
+						<path d="M4 16H60V28H41V44H50V54H14V44H23V28C12 28 5.5 24 4 16Z" />
+					</svg>
+					Anvil
+				</a>
+				<nav class="site-nav" aria-label="Main">
+					<a href="../#features">What it does</a>
+					<a href="../roadmap.html">Roadmap</a>
+					<a href="../blog/" aria-current="page">Blog</a>
+					<a href="../docs/">Docs</a>
+				</nav>
+				<div class="header-actions">
+					<a class="button button-small button-outline" href="https://github.com/sjanney/Anvil">GitHub</a>
+					<a class="button button-small button-primary" href="../download.html">Download</a>
+					<details class="site-menu">
+						<summary aria-label="Menu"><svg class="icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M2 5h12M2 11h12" /></svg></summary>
+						<nav aria-label="Menu">
+							<a href="../#features">What it does</a>
+							<a href="../roadmap.html">Roadmap</a>
+							<a href="../blog/" aria-current="page">Blog</a>
+							<a href="../docs/">Docs</a>
+							<a href="https://github.com/sjanney/Anvil">GitHub</a>
+						</nav>
+					</details>
+				</div>
+			</div>
+		</header>
+<main id="main">
+<article>
+<header class="opening container" id="top">
+<div class="opening-copy">
+<div><p class="muted post-date"><a class="link" href="./">Blog</a> <time datetime="2026-12-26">December 26, 2026</time></p>
+<h1>Introducing Anvil</h1></div>
+<div class="opening-side">
+<p>Anvil is a free desktop app where your coding agent trains open models, and you can see what it did and if it worked.</p>
+</div>
+</div>
+</header>
+<div class="container">
+<section class="split post-section"><h2 class="heading-section">Why it exists</h2><div class="prose">
+<p>Coding agents are good at writing a training script. They are also happy to run it, change it and run it again. After an evening of that you have thirty folders, a few loss curves, and a message that says the last one is better.</p>
+<p>Is it? What changed? Which checkpoint was that? Is something still running?</p>
+<p>Anvil is the place where those runs live. The agent does the work, and you can follow it, stop it, compare it and try the model at the end.</p>
+</div></section>
+<figure class="made-shot post-figure"><div class="made-stage"><div class="clip wide-only"><video class="window" src="../assets/hero.mp4" poster="../assets/hero.webp" width="1920" height="1200" muted loop playsinline preload="none" aria-label="An experiment runs in Anvil. Fifteen runs finish one after another, and Anvil says which setup is better than the baseline."></video><button class="video-toggle" type="button" aria-label="Play the clip" hidden><svg viewBox="0 0 16 16" aria-hidden="true"><path class="play" d="M5 3v10l8-5z" /><path class="pause" d="M4 3h3v10H4zM9 3h3v10H9z" /></svg></button></div><div class="clip narrow-only"><video class="window" src="../assets/hero-narrow.mp4" poster="../assets/hero-narrow.webp" width="800" height="1050" muted loop playsinline preload="none" aria-label="An experiment runs in Anvil. Fifteen runs finish one after another, and Anvil says which setup is better than the baseline."></video><button class="video-toggle" type="button" aria-label="Play the clip" hidden><svg viewBox="0 0 16 16" aria-hidden="true"><path class="play" d="M5 3v10l8-5z" /><path class="pause" d="M4 3h3v10H4zM9 3h3v10H9z" /></svg></button></div></div><figcaption>A real experiment: five setups with three seeds each. The runs play at 6 times the speed.</figcaption></figure>
+<section class="split post-section"><h2 class="heading-section">What you can do with it</h2><div class="prose">
+<ul><li><strong>Fine-tune a small model.</strong> Pick a model, give it a file of examples and press start. A 135M model trains in 16 seconds on an M4 Pro.</li>
+<li><strong>Let an agent run it.</strong> Claude Code, Codex, Gemini CLI and others can start runs, read the results and plan the next one. Anvil tells the agent when a run ends.</li>
+<li><strong>Bring your own script.</strong> Anvil runs any command. If the script prints or logs its scores, you get the charts.</li>
+<li><strong>Try the model.</strong> Put the new model next to the old one and give both the same question, or score them on your own examples.</li></ul>
+</div></section>
+<section class="split post-section"><h2 class="heading-section">It tries not to fool you</h2><div class="prose">
+<p>The same training gives a different score with a different seed. So Anvil only calls a setup better when the gap is larger than the seeds can explain. If it can't tell, it says so.</p>
+<p>We measured how much this matters. <a class="link" href="seeds.html">Nine changes that do nothing</a> look like a win 90% of the time if you run each of them once and keep the best. And when we <a class="link" href="audit.html">ran the wins of a loop again</a>, six of eight held up.</p>
+</div></section>
+<section class="split post-section"><h2 class="heading-section">Your machine, your rules</h2><div class="prose">
+<p>Anvil runs on your computer. There is no Anvil account and no Anvil cloud, and your runs stay on your disk. Your agent still sends what it reads to the company that makes it, as it does anywhere else.</p>
+<p>An agent can start and cancel free runs on your machine by itself. A run that costs money waits until you approve it, with the most it can cost on the button.</p>
+</div></section>
+<figure class="made-shot post-figure"><div class="made-stage"><img class="window" src="../assets/approve.webp" width="1690" height="1200" loading="lazy" alt="A paid run that waits for approval. It shows the machine, the time limit, the price, and the most it can cost: $1.61." /></div><figcaption>A run on a rented GPU waits for a person. This picture shows sample data.</figcaption></figure>
+<section class="split post-section"><h2 class="heading-section">What is not ready</h2><div class="prose">
+<ul><li>Apple has not checked the Mac app, because it isn't notarized. You have to allow it one time in System Settings.</li>
+<li>Windows isn't supported yet.</li>
+<li>Machines over SSH and rented GPUs are new. They have only been tested with simulated machines, so start with one small run.</li>
+<li>NVIDIA GPUs have only been tested with recorded readings.</li></ul>
+<p>The <a class="link" href="../roadmap.html">roadmap</a> says what comes next.</p>
+</div></section>
+<section class="split post-section"><h2 class="heading-section">Get it</h2><div class="prose">
+<p>Anvil is open source under the <a class="link" href="../docs/license.html">MIT license</a> and works on Mac and Linux. It is a fork of <a class="link" href="https://github.com/paradevai/paradev">Paradev</a>, which gives it the terminals, chats and diffs.</p>
+<p><a class="link" href="../docs/">The guide</a> takes you from the download to a first trained model. If something breaks, <a class="link" href="https://github.com/sjanney/Anvil/issues">open an issue</a>.</p>
+</div></section>
+</div>
+</article>
+<section class="closing container">
+<h2>Train your first model.</h2>
+<a class="button button-primary" href="../download.html">Download Anvil</a>
+</section>
+</main>
+<footer class="site-footer">
+			<div class="container">
+				<div class="footer-columns">
+					<nav aria-labelledby="footer-features">
+						<h2 id="footer-features">What it does</h2>
+						<a href="../docs/fine-tuning.html">Fine-tuning</a>
+						<a href="../docs/experiments.html">Experiments</a>
+						<a href="../docs/playground-and-evals.html">Playground and evals</a>
+						<a href="../docs/compare-runs.html">Compare runs</a>
+						<a href="../docs/agent-teams.html">Agent teams</a>
+					</nav>
+					<nav aria-labelledby="footer-learn">
+						<h2 id="footer-learn">Learn</h2>
+						<a href="../docs/">Getting started</a>
+						<a href="../docs/command-line.html">Command line</a>
+						<a href="../docs/your-own-script.html">Your own script</a>
+						<a href="../docs/questions.html">Questions</a>
+						<a href="../blog/">Blog</a>
+					</nav>
+					<nav aria-labelledby="footer-project">
+						<h2 id="footer-project">Project</h2>
+						<a href="../download.html">Download</a>
+						<a href="../roadmap.html">Roadmap</a>
+						<a href="https://github.com/sjanney/Anvil">GitHub</a>
+						<a href="https://github.com/sjanney/Anvil/releases">Releases</a>
+						<a href="https://github.com/sjanney/Anvil/issues">Issues</a>
+						<a href="../docs/contributing.html">Contributing</a>
+					</nav>
+					<nav aria-labelledby="footer-trust">
+						<h2 id="footer-trust">Legal</h2>
+						<a href="../docs/security.html">Security policy</a>
+						<a href="../docs/license.html">MIT license</a>
+						<a href="https://github.com/paradevai/paradev">Built on Paradev</a>
+					</nav>
+					
+				</div>
+			</div>
+		</footer>
+	</body>
+</html>

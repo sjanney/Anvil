@@ -43,7 +43,11 @@ the script, in `robots.txt` and in the head of each page that is written by hand
 ## Blog
 
 A post is an HTML file in `blog/`, with a card in `blog/index.html`. Copy `blog/medidog.html` to
-start a new one. If the menu or the footer changes, change it in these files too.
+start a new one. The landing page shows the three newest posts, so update "From the blog" there
+too. `blog/seeds.html` and `blog/audit.html` have charts that you can copy. They are plain HTML,
+and each one needs a table with the same numbers. The data behind them is in `blog/data/`.
+
+If the menu or the footer changes, change it in these files too.
 
 ## Download page
 
@@ -61,8 +65,13 @@ reduced motion, the whole timeline is visible.
 ## Pictures
 
 - The app pictures and the clips are captures of the real app in a custom cream theme. The
-  workbench, chat, Compute and Teams pictures use demo mode. The others show real runs of
-  SmolLM2-135M on an M4 Pro.
+  approval, chat, Compute, Models and Teams pictures use demo mode. The fine-tune and Playground
+  ones show real runs of SmolLM2-135M on an M4 Pro.
+- `hero.mp4` and `experiment.webp` show a real experiment: `blog/data/train.py` with five setups
+  and three seeds, on four Linux CPU cores. The middle of the clip plays at 6 times the speed.
+  Scroll bars and pop-up messages are hidden.
+- `assets/blog/` holds the picture of each post: a `.webp` for its card, and a `.jpg` for links
+  that people share.
 - `coding.mp4` is Claude Code at work on a small sample project, in real time and without cuts.
 - The `-narrow` files are the crops that phones get. `coding-narrow.mp4` puts the terminal above
   the diff.

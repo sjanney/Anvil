@@ -73,7 +73,9 @@ wait for the oldest one. If <code>nvidia-smi</code> does not answer, Anvil tries
 2 minutes before the waiting runs fail.
 Anvil refuses a run that asks for a GPU that the machine does not have. It
 reserves GPUs for all Anvil hosts of the same user on the machine, but it does
-not see programs that start outside Anvil. GPU runs need Linux and <code>nvidia-smi</code>.</p>
+not see programs that start outside Anvil. GPU runs need Linux and <code>nvidia-smi</code>.
+An eval asks for one GPU by itself when the machine has one. The starter model
+runs on the CPU.</p>
 <p>When you cancel a run, Anvil sends SIGTERM to its process group. The script has
 30 seconds to save a checkpoint before Anvil sends SIGKILL. A run that exits
 because of a signal has exit code 128 plus the signal number. A script that has
@@ -103,14 +105,28 @@ awake. Turn this off in <strong>Compute → Limits</strong>, or with
 files, as a commit under <code>refs/anvil/runs/&lt;run id&gt;</code> in the local repository. It
 does not change your branch, index, or files. A normal <code>git push</code> does not send
 these refs. Ignored files and <code>.env</code> files that Git does not track stay out.
+The <strong>Code</strong> tab of a run and <code>anvil run uncommitted &lt;id&gt;</code> list the uncommitted files it saved.
+The <strong>New run</strong> form and <code>anvil run uncommitted</code> show them before the run starts.
 Anvil saves no snapshot if the changed files are more than 100 MB. When the run
 starts, Anvil also records a fingerprint of each path in <code>data</code>, and the Python
 packages for <code>python</code>, <code>torchrun</code>, <code>accelerate</code>, <code>uv</code> and shell scripts. For a
-shell script, these are the packages of <code>python3</code> on the PATH.</p>
+shell script, these are the packages of <code>python3</code> on the PATH. For a run on this
+computer, it also records the system, processor, memory and NVIDIA driver, so that
+you can compare speeds. The name of the computer is not recorded.</p>
 <p><code>anvil run again &lt;id&gt;</code> repeats a run and reports what changed. <code><span class="flag">--seed</span> 2</code> uses
 another seed, and <code><span class="flag">--exact</span></code> uses the saved code. <code>anvil run resume &lt;id&gt;</code>
 continues from the newest checkpoint. The script receives <code>ANVIL_SEED</code>,
 <code>ANVIL_PROJECT_DIR</code>, and <code>ANVIL_RESUME_FROM</code>.</p>
+<p><strong>Create branch</strong> in the menu of a run, or <code>anvil run branch &lt;id&gt;</code>, puts its saved
+code on a new branch, on top of the commit that the run started from. Your
+checkout stays as it is, and nothing is pushed. New files that are not code,
+such as data, stay out unless the command of the run names them. Anvil lists what
+it left out. The notes and the results of the run are in the commit message. If
+the run used committed code, the branch points at that commit and has no message
+of its own. Look at the branch before you push it: new code and settings files
+are in it, whatever they contain.</p>
+<p>In the app, <strong>Open workspace</strong> in the message that follows opens the branch in a
+new workspace. There you can check the changes and create a pull request.</p>
 <p>Training stops when you quit Anvil. Anvil asks first if a run is active. The run
 then shows that it stopped because Anvil closed, and you can resume it if it
 saved a checkpoint.</p>

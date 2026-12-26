@@ -77,11 +77,17 @@ to be running.</p>
 <tr><td><code>anvil run propose spec.json</code></td><td>Ask for approval first</td></tr>
 <tr><td><code>anvil run list</code>, <code>get &lt;id&gt;</code>, <code>logs &lt;id&gt;</code>, <code>cancel &lt;id&gt;</code></td><td>Read and stop runs. <code><span class="flag">--full</span></code> gives everything</td></tr>
 <tr><td><code>anvil run wait &lt;id&gt;</code></td><td>Wait until a run ends</td></tr>
+<tr><td><code>anvil run alert &lt;id&gt; <span class="flag">--metric</span> loss <span class="flag">--above</span> 5</code></td><td>Ask for one message during a run. Also <code><span class="flag">--step</span></code>, <code><span class="flag">--quiet-minutes</span></code> and <code><span class="flag">--time-percent</span></code></td></tr>
 <tr><td><code>anvil run evaluate</code>, <code>anvil run ask &lt;prompt&gt;</code></td><td>Score or try a model or a checkpoint</td></tr>
+<tr><td><code>anvil run test-set save &lt;name&gt;</code>, <code>list</code>, <code>remove &lt;name&gt;</code></td><td>Keep examples for evaluations</td></tr>
 <tr><td><code>anvil run again &lt;id&gt;</code>, <code>resume &lt;id&gt;</code>, <code>compare &lt;id&gt; &lt;id&gt;</code></td><td>Repeat, continue and compare runs</td></tr>
+<tr><td><code>anvil run setup</code></td><td>Install the packages for fine-tuning</td></tr>
+<tr><td><code>anvil run check-data &lt;file or id&gt;</code></td><td>Find problems in a dataset</td></tr>
 <tr><td><code>anvil run limits</code></td><td>Show or change the limits</td></tr>
 </tbody>
 </table></div>
+<p>An agent hears about the end of its run. With <code>run_alert</code>, or <code>anvil run alert</code>, it also
+gets one message during the run, for example to stop a bad run early.</p>
 <p>A command in a terminal of the app always uses the Anvil that opened the terminal. In
 another terminal, set <code>ANVIL_LOCAL_DATA_DIR</code> or pass <code><span class="flag">--data-dir</span></code> to reach an Anvil that
 keeps its data outside <code>~/.anvil/local</code>.</p>

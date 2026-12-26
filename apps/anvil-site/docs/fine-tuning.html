@@ -101,15 +101,23 @@ tokens. The page of the run shows how many rows were used, held out and left
 out. Training stops with an error if a loss is not a number.</p>
 <p>The recipe records the version of the model and the dataset on Hugging Face. A
 repeat or a resumed run uses the same versions.</p>
+<p>Before a run on a file starts, <strong>Review</strong> shows a check of the data: how many rows the
+recipe can read, copies, empty or broken rows, long rows, email addresses, API keys, card
+numbers, and one answer that most rows share. The check uses the code of the recipe. It does
+not stop you from starting the run.</p>
 <p>Each checkpoint keeps the optimizer, the step and the history. <code>resume</code> goes on
 to the number of steps of the first run. A checkpoint from an older Anvil keeps
 only the weights, so its step count starts again.</p>
 <p>The recipe uses MLX on Apple chips, and PEFT on NVIDIA GPUs or the processor.
-Install the packages in the Python that Anvil uses:</p>
+Both need Python packages. <strong>Set up training</strong> in <strong>New run</strong> or <strong>Compute → Limits</strong>
+installs them, and so does <code>anvil run setup</code>. Anvil puts them in its own Python, in the
+folder <code>training-python</code> beside its runs, and then uses that one. It needs Python 3.10 or
+newer on your computer, and up to 6 GB of disk space.</p>
+<p>To use your own Python instead, install the packages there:</p>
 <pre class="command" tabindex="0"><code class="language-bash">python3 -m pip install mlx-lm datasets torch transformers    # Apple chips
 python3 -m pip install torch transformers peft datasets      # NVIDIA GPU or processor
 </code></pre>
-<p>If a package is missing, Anvil gives you the command before the run starts. To
+<p>If a package is missing, Anvil tells you before the run starts. To
 use a virtual environment, enter the absolute path of its Python in <strong>Compute</strong>.
 Clear the field to return to <code>python3</code>.</p>
 </div>

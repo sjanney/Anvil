@@ -1,0 +1,21 @@
+commit	val_loss	memory_gb	status	description
+ce1cce8	1.982018	0.0	keep	baseline
+a6ddc9d	1.992434	0.0	discard	context 8 to 12
+6b1076b	1.974105	0.0	keep	hidden 128 to 160
+19da70e	1.958736	0.0	keep	lr 0.004 to 0.005
+b13ef03	1.929737	0.0	keep	embed 16 to 20
+f3f7097	1.939319	0.0	discard	dropout 0.0 to 0.02
+7367742	1.898859	0.0	keep	batch 128 to 160
+2d933db	1.906406	0.0	discard	context 8 to 9
+d3403cb	1.900800	0.0	discard	lr 0.005 to 0.0055
+ac4ac48	1.914432	0.0	discard	hidden 160 to 144
+ca6eca5	1.887662	0.0	keep	embed 20 to 24
+f414356	1.893952	0.0	discard	batch 160 to 144
+afd6b10	1.878681	0.0	keep	lr 0.005 to 0.006
+b368c34	1.879569	0.0	discard	context 8 to 7
+c02d282	1.892488	0.0	discard	hidden 160 to 112
+d1b5c33	1.856738	0.0	keep	embed 24 to 28
+4e5bf67	1.861021	0.0	discard	dropout 0.0 to 0.01
+d1199a8	1.862689	0.0	discard	lr 0.006 to 0.0065
+1a26731	1.843234	0.0	keep	batch 160 to 176
+e72725c	1.883056	0.0	discard	hidden 160 to 96
