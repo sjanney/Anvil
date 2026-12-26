@@ -64,14 +64,49 @@
 <p>Set a goal and a budget, repeat each setup with new seeds, and get a verdict.</p>
 </header>
 <figure class="docs-figure">
-<div class="docs-stage is-plan"><img class="window" src="../assets/experiment.webp" alt="An experiment with three adapter sizes and three seeds each. Rank 16 is better than the baseline, and every seed meets the target." /></div>
+<div class="docs-stage is-plan"><img class="window" src="../assets/experiment.webp" alt="An experiment with five setups and three seeds each. Embedding 24 is better than the baseline, and a table shows every seed." /></div>
 </figure>
 <div class="prose">
-<p>An experiment has a goal, a metric from <code>metrics.json</code>, and a budget of runs and
-minutes. Start one with <code>anvil run experiment start</code>, and launch runs with
+<p>An experiment has a goal, a metric, and a budget of runs and minutes. The metric
+is any number that each run reports, in this order:</p>
+<ol>
+<li>a key of <code>metrics.json</code> in <code>$ANVIL_RUN_DIR</code>. When this file exists, Anvil reads nothing else.</li>
+<li>a line of the output with only a name and a number: <code>METRIC p95_ms=41.5</code> or
+<code>val_bpb: 0.9979</code>. The last value of a name counts.</li>
+<li>the last value of a name in the chart: <code>metrics.jsonl</code>, or what Anvil read from the log.</li>
+<li><code>run_seconds</code>: the time the run took. Anvil measures it for every run that succeeds.</li>
+</ol>
+<p>A run does not have to train a model. To make a benchmark faster, launch it as a
+run and let it print its number:</p>
+<pre class="command" tabindex="0"><code class="language-bash">anvil run experiment start --goal &quot;Make the parser faster&quot; --metric p95_ms --direction min
+echo '{&quot;version&quot;:1,&quot;name&quot;:&quot;parse-bench&quot;,&quot;command&quot;:&quot;python3&quot;,&quot;args&quot;:[&quot;bench.py&quot;]}' &gt; bench.json
+anvil run launch bench.json --experiment &lt;id&gt;   # bench.py prints METRIC p95_ms=41.5
+</code></pre>
+<p>To make the tests faster, use <code><span class="flag">--metric</span> run_seconds</code> and a spec that runs the tests.</p>
+<h4 id="score-the-runs-with-a-test-set">Score the runs with a test set</h4>
+<p>A run can report its own number, but a saved test set is harder to fool:</p>
+<pre class="command" tabindex="0"><code class="language-bash">anvil run experiment start --goal &quot;Better at sums&quot; --test-set math --target 0.8
+anvil run launch train.json --experiment &lt;id&gt;
+anvil run evaluate --test-set math --checkpoint-run &lt;run id&gt; --checkpoint &lt;name&gt; --name &quot;Score&quot;
+</code></pre>
+<p>The experiment keeps the version that is the newest when it starts, such as
+<code>math@2</code>. An evaluation with that version joins the experiment by itself, and its
+score belongs to the run that saved the checkpoint. The last score of a run
+counts. A number with the same name that the run writes itself does not count,
+and neither does an evaluation with other settings. Evaluations use the time of
+the budget, but no runs. In the app, choose the set under <strong>Score runs with</strong>.</p>
+<p>Many tries on one test set fit it by luck. Keep a second set, and use it one time
+on the winner.</p>
+<h4 id="budget-and-results">Budget and results</h4>
+<p>Start one with <code>anvil run experiment start</code>, and launch runs with
 <code><span class="flag">--experiment</span> &lt;id&gt;</code>. A proposal can belong to an experiment too. Anvil refuses runs over the budget, groups runs that differ
 only by seed, and decides from the metrics if the target was met. When a run
-ends, Anvil wakes the agent that launched it, between its turns.</p>
+ends, Anvil wakes the agent that launched it, between its turns. If that turn
+ends in an error, for example at a usage limit, Anvil sends the message again
+after one minute, and then less and less often, at most once an hour.</p>
+<p>An experiment can stall: nothing runs, and its agent does nothing. After 30
+minutes Anvil asks the agent once to go on or to finish. If that does not help, or
+no agent is left, <strong>Runs → Experiments</strong> marks it as stalled.</p>
 <p><strong>Runs → Experiments</strong> shows the same in the app: the goal, the budget that is
 left, each setup with its seeds, and the verdict. A setup is better only if the
 gap to the baseline is larger than the seeds can explain. Anvil uses Welch's
@@ -79,11 +114,29 @@ t-test, and asks for a larger gap when you try more setups, because the best of
 many is partly luck. So setups that are really the same get a wrong &quot;better&quot; in
 at most 5% of experiments. Use three seeds for each setup: two can prove only a
 very large gain. An unproven result says why, and about how many seeds it needs.</p>
+<h2 id="the-report">The report</h2>
+<p>The report of an experiment is one page to read in the morning: the result and
+its range, how sure Anvil is, every run with the reason it was tried, failed runs,
+the time and money used, and what to try next. &quot;Nothing beat the start&quot; is a
+result too. Each number links to its run, with an <code>anvil://</code> link that opens it in
+the app. Paths of this computer and known keys are left out, so you can share it.</p>
+<p><strong>Save report</strong> on the page of an experiment writes <code>report.md</code> and shows it in
+the folder. <code>anvil run experiment report &lt;id&gt;</code> prints it, or writes it with
+<code><span class="flag">--out</span> report.md</code>. An agent gets it with the <code>experiment_report</code> tool.</p>
 <p>If two runs finish without the metric of the experiment, Anvil refuses more runs
 and lists the names that the runs did write.</p>
 <p>The baseline is the first setup that finished. To choose another one, use
 <code>anvil run experiment baseline &lt;id&gt; &lt;run id&gt;</code>. Runs are repeats only if the files
 in <code>data</code> did not change. Anvil does not group runs whose data it could not read.</p>
+<p>If Anvil restarts while an agent works on an active experiment, its chat
+continues by itself. This happens once in 30 minutes, and only if Anvil was closed
+for less than 30 minutes. In every other case, Anvil asks if the chat should resume.
+An agent that only waited for a run needs no answer: when its message is ready,
+Anvil opens its chat again, unless you closed the chat.</p>
+<p>An agent in a terminal does the same if the terminal was lost, for example when the
+computer restarted. Anvil starts the agent again in a new terminal, with the same
+conversation. This can take some minutes, because Anvil first makes sure that the
+terminal is gone. An agent that you closed stays closed.</p>
 </div>
 <p class="docs-source"><a class="link" href="https://github.com/sjanney/Anvil/blob/main/docs/anvil/training.md">View the source on GitHub</a></p>
 <nav class="docs-pager" aria-label="Next and previous page">

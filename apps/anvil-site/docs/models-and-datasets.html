@@ -64,17 +64,19 @@
 <p>Find open models and datasets, and check what fits on your machine.</p>
 </header>
 <figure class="docs-figure">
-<div class="docs-stage is-chimneys"><img class="window" src="../assets/models.webp" alt="Qwen3 4B fits on this machine with 9.99 GB of room to train." /></div>
+<div class="docs-stage is-chimneys"><img class="window" src="../assets/models.webp" alt="Qwen3 4B fits on one GPU with 9.99 GB of room to train." /></div>
 </figure>
 <div class="prose">
 <p><strong>Models</strong> searches Hugging Face. It shows models that fit your machine first.
 The memory figure is only for loading the weights, and training needs more.
-Anvil asks before a large download. For a gated model, accept access on the Hub
+Anvil asks before a large download. Downloads run one after another, and a failed one
+says why. For a gated model, accept access on the Hub
 and sign in on the host with <code>hf auth login</code>.</p>
 <p><strong>Datasets</strong> starts with a short list that works with the LoRA recipe. Preview
 the first rows, or choose <strong>Use this dataset</strong> to open a new run with it.
 <strong>On this machine</strong> lists the models in your Hugging Face cache and removes them.</p>
-<p><strong>Compute → Storage</strong> shows the disk space that each run uses. You can delete a run
+<p><strong>Compute → Storage</strong> shows the disk space that each run uses. It also counts your
+workspaces, and the code that Anvil saved for runs. You can delete a run
 there, or one checkpoint on the page of its run.</p>
 </div>
 <p class="docs-source"><a class="link" href="https://github.com/sjanney/Anvil/blob/main/docs/anvil/training.md">View the source on GitHub</a></p>

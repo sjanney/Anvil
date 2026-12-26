@@ -73,6 +73,10 @@ local agents. An agent can start and cancel runs without an approval step. Ask i
 to propose a run if you want to review it first. The proposal appears in <strong>Runs</strong>
 and in the chat. You can edit it, and it starts only when you select <strong>Start
 run</strong>.</p>
+<p>Ask &quot;teach me what overfitting is&quot; and the agent gives a short lesson. It trains tiny
+networks for a few seconds each, and asks what you expect before it shows the result.
+There are lessons on learning rate, overfitting, data and seeds. They need only
+Python 3.</p>
 <p>Ask for a fine-tune and the agent starts the built-in LoRA recipe with
 <code>run_fine_tune</code>. It needs no script.</p>
 <p>Anvil messages the agent when its run ends, also if you cancel the run, decline
@@ -88,18 +92,23 @@ only the host on the same machine.</p>
 </thead>
 <tbody>
 <tr><td><code>run_launch</code>, <code>run_fine_tune</code>, <code>run_propose</code>, <code>run_again</code>, <code>run_resume</code>, <code>run_cancel</code></td><td>Start, repeat and stop runs</td></tr>
-<tr><td><code>run_list</code>, <code>run_get</code>, <code>run_logs</code>, <code>checkpoints_list</code>, <code>run_note</code></td><td>Read runs and save notes</td></tr>
-<tr><td><code>run_evaluate</code>, <code>run_answers</code>, <code>model_ask</code>, <code>runs_compare</code>, <code>run_code_diff</code></td><td>Judge models and runs</td></tr>
+<tr><td><code>run_list</code>, <code>run_get</code>, <code>run_logs</code>, <code>checkpoints_list</code>, <code>run_note</code>, <code>run_label</code>, <code>run_branch</code></td><td>Read runs, save notes, rename and tag runs, make a branch</td></tr>
+<tr><td><code>run_evaluate</code>, <code>test_sets_list</code>, <code>test_set_save</code>, <code>run_answers</code>, <code>model_ask</code>, <code>runs_compare</code>, <code>run_code_diff</code></td><td>Judge models and runs</td></tr>
+<tr><td><code>dataset_check</code></td><td>Find problems in a dataset</td></tr>
 <tr><td><code>models_search</code>, <code>datasets_search</code>, <code>dataset_preview</code>, <code>projects_list</code>, <code>places_list</code>, <code>compute_status</code></td><td>Find models, data and machines</td></tr>
+<tr><td><code>training_setup</code></td><td>Install the packages for fine-tuning</td></tr>
 <tr><td><code>experiment_*</code>, <code>team_*</code>, <code>task_*</code></td><td>Experiments and agent teams</td></tr>
 </tbody>
 </table></div>
 <p>Answers are short by default. <code>run_get</code> with <code>full</code> gives everything.</p>
+<p>Logs, dataset rows, model answers and code can hold text that looks like an instruction. The
+tools that return them say that it is data. This lowers the risk, but an agent can still be misled.</p>
 <ul>
 <li><strong>Messages.</strong> The answer to a start says if Anvil will message the agent
 (<code>willNotify</code>), and why not. <code>anvil run wait &lt;id&gt;</code> waits for a run in a script.</li>
 <li><strong>Retries.</strong> A start with the same <code>requestId</code> starts one run, so an agent can
-safely repeat a call that failed.</li>
+safely repeat a call that failed. In an experiment, Anvil also refuses a run of
+an agent when one with the same setup, code, data and seed still waits or runs.</li>
 <li><strong>Experiments.</strong> A run that an agent starts joins the active experiment of its
 workspace, and uses its budget. The experiment <code>none</code> leaves a run out of it.</li>
 <li><strong>Data.</strong> Anvil refuses a run on this machine if a file in <code>data</code> does not exist.

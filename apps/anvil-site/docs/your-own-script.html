@@ -73,6 +73,10 @@ The script receives the optional model and dataset as <code>ANVIL_MODEL</code> a
 <p>Anvil runs the command from the project checkout or the originating workspace.
 Only run specs and scripts you trust. Put secrets in your training environment
 instead of the spec, which is saved in the run history.</p>
+<p>A run that uses the files of a workspace keeps them until it ends. If you archive
+that workspace, Anvil asks whether to stop the run or let it finish. Its files,
+terminals and chats then stay until the run ends. If you delete the workspace, its
+runs are canceled first and keep their saved checkpoints.</p>
 <p>Write results to the folder in <code>ANVIL_RUN_DIR</code>:</p>
 <div class="table-scroll"><table>
 <thead>
@@ -88,8 +92,22 @@ instead of the spec, which is saved in the run history.</p>
 the whole run. For a long run it shows a few hundred points, and keeps the first,
 the last, and the highest and lowest of each part.</p>
 <p>If the script writes no metrics files, Anvil reads its output instead. It knows
-the logs of Hugging Face Trainer, and lines such as <code>step 10 loss 0.5</code>. It also
-finds checkpoints that Trainer saves in the project.</p>
+the logs of Hugging Face Trainer, lines such as <code>step 10 loss 0.5</code>, JSON lines
+such as <code>{&quot;step&quot;: 10, &quot;loss&quot;: 0.5}</code>, and the values beside a <code>tqdm</code> progress bar.
+It also finds checkpoints that Trainer saves in the project.</p>
+<p><strong>By time</strong> draws a chart over the time that the run was active, so you can see
+which of two runs learns faster. Anvil notes the step of a run every 15 seconds
+and shares out the time between, so no script has to write it. Older runs have no
+times.</p>
+<p><strong>By tokens</strong> draws it over the tokens that the run trained on. It is fair when two
+runs have rows of different length or another batch size. The built-in fine-tune
+counts them, without padding. Your own script can write <code>trained_tokens</code> in each
+line, as a total. Hugging Face's <code>num_input_tokens_seen</code> works too.</p>
+<p>The result of a fine-tune has <code>trained_tokens_per_second</code>. It counts only the time
+of the training steps, not of validation or saving.</p>
+<p>Drag across a chart to zoom into those steps. <strong>Reset zoom</strong> shows the whole run
+again. If you drag past the right edge of a run that still trains, new steps are
+added as they arrive.</p>
 <h2 id="checkpoints">Checkpoints</h2>
 <p>Anvil copies the checkpoints of a script into the folder of its run, with their
 subfolders. It does not follow symbolic links. If two runs used the same folder
@@ -104,6 +122,9 @@ is called <code>validation_loss</code>, <code>eval_loss</code> or <code>val_loss
 keep</strong> under <strong>Compute</strong>, <strong>Limits</strong>. When a run ends, Anvil then keeps the best
 checkpoint and that many of the last ones. It also keeps every checkpoint that
 you chose to <strong>Always keep</strong>, that another run needs, or that has no score.</p>
+<p><strong>Remove old checkpoints</strong> in <strong>Compute → Storage</strong> does this for all ended runs at
+once: each keeps its best and its last checkpoint. Checkpoints that you kept, that
+another run needs, or that have no score also stay.</p>
 <p>Without <code>gpuCount</code> or <code>gpuIds</code>, CUDA devices are hidden and the script runs on
 the CPU. A script can always use the GPU of a Mac.</p>
 </div>

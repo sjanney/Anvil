@@ -70,17 +70,42 @@
 <p>A checkpoint has <strong>Try it</strong> and <strong>Evaluate</strong> on the page of its run.</p>
 <ul>
 <li><strong>Playground</strong> asks one or two models the same question. It selects the base
-model of your checkpoint for you.</li>
+model of your checkpoint for you. <strong>Options</strong> sets a system prompt, the
+temperature and the longest answer. The text appears while the model writes it.
+The next question continues the conversation, and each model sees its own earlier
+answers. <strong>Start over</strong> clears them, and so does another choice of models. When
+a conversation is too long for a model, Anvil leaves out the oldest questions and
+says so.
+A small model stays loaded, so the next answer starts sooner. Anvil closes it
+after 5 minutes, or when a run starts on this machine.</li>
 <li><strong>Evals</strong> scores a model on up to 1,000 prompts with an expected answer. An
 answer is correct if it is exactly the expected answer, or if it contains it as
-whole words or numbers: 14 does not contain 4.
+whole words or numbers: 14 does not contain 4. For a model that explains its
+steps, compare the last number of the answer: 1,250.0 is the same as 1250. Or
+write a Python regular expression as the expected answer.
 Open a JSONL file, or paste JSON lines into a prompt. Anvil can score the base
-model in the same step. The page of the eval shows each answer.</li>
+model in the same step. The page of the eval shows each answer. Compare two
+evals to see which examples only one of the models got right. Agents do this
+with <code>answers_compare</code>.</li>
+<li><strong>Test sets</strong> keep examples, the scoring and the longest answer under a name.
+Choose <strong>Save as a test set</strong> in Evals. The same name again makes a new version,
+and an old version never changes, so its scores stay comparable. The run shows
+which version it used, such as <code>math@2</code>. Agents and the CLI use the same sets.
+A saved test set does not stop a run from training on its rows:
+<a class="link" href="https://github.com/sjanney/Anvil/blob/main/docs/anvil/protected-sets.md"><code>anvil protect</code></a> does that for files.</li>
 </ul>
+<p>In an eval, an answer can have 64 tokens, or more if the expected answer is long.
+When you score by number or by regular expression, it can have 512.
+For a model that explains its steps, set <strong>Longest answer</strong>. Answers that stopped
+at the limit are marked. The starter model never stops by itself, so the setting
+does not change its answers.</p>
 <p>Use examples that the model did not see in training. Both pages open LoRA
 adapters, downloaded Safetensors text models, and the starter model. They load
 adapters from the MLX recipe with <code>mlx-lm</code>, and other models with <code>torch</code> and
 <code>transformers</code>.</p>
+<p>To keep a test set out of training data, protect it with <code>anvil protect add</code>.
+Runs whose <code>data</code> holds its rows are refused. Read
+<a class="link" href="https://github.com/sjanney/Anvil/blob/main/docs/anvil/protected-sets.md">Protected test sets</a>.</p>
 </div>
 <p class="docs-source"><a class="link" href="https://github.com/sjanney/Anvil/blob/main/docs/anvil/training.md">View the source on GitHub</a></p>
 <nav class="docs-pager" aria-label="Next and previous page">
