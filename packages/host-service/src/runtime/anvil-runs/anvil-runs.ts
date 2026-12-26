@@ -74,6 +74,7 @@ import {
 	pruneCheckpoints,
 	readCheckpoints,
 } from "./checkpoints";
+import { readCodeSpace } from "./code-space";
 import { pythonVersion, readTrainingCompute } from "./compute";
 import { checkDataset } from "./dataset-check";
 import {
@@ -1443,6 +1444,33 @@ export class AnvilRuns {
 			});
 		}
 		return sizes.sort((a, b) => b.bytes - a.bytes);
+	}
+
+	/** The disk space of code. Not a part of `storage`, because it can take a minute. */
+	codeSpace() {
+		const folders = this.db
+			.select({
+				id: workspaces.id,
+				name: workspaces.name,
+				branch: workspaces.branch,
+				path: workspaces.worktreePath,
+			})
+			.from(workspaces)
+			// A local workspace is the user's own checkout.
+			.where(ne(workspaces.type, "local"))
+			.all();
+		const repos = this.db
+			.select({ path: projects.repoPath })
+			.from(projects)
+			.all();
+		return readCodeSpace(
+			folders.map(({ id, name, branch, path }) => ({
+				id,
+				name: name || branch,
+				path,
+			})),
+			repos.map(({ path }) => path),
+		);
 	}
 
 	async storage() {

@@ -11,6 +11,7 @@ import { RUN_COLORS, TABLE_CELL, TABLE_HEAD } from "../../../../../constants";
 import { ComputePane } from "../../../ComputePane";
 import { ComputeVerdict } from "../../../ComputeVerdict";
 import type { StoredItem } from "../../utils/deleteItems";
+import { CodeSpace, type CodeSpaceProps } from "../CodeSpace";
 
 export interface StorageViewProps {
 	storage: {
@@ -31,6 +32,8 @@ export interface StorageViewProps {
 	/** The space of the checkpoints that are neither the best nor the last of a run. */
 	oldCheckpointBytes: number;
 	onRemoveOldCheckpoints: () => void;
+	/** Null while Anvil still counts it. */
+	code?: CodeSpaceProps | null;
 }
 
 /** What uses the disk, the largest first, each with a way to delete it. */
@@ -46,6 +49,7 @@ export function StorageView({
 	onDeleteItems,
 	oldCheckpointBytes,
 	onRemoveOldCheckpoints,
+	code,
 }: StorageViewProps) {
 	const { t } = useLingui();
 	const { formatNumber } = useFormat();
@@ -306,6 +310,7 @@ export function StorageView({
 					</tbody>
 				</table>
 			)}
+			{code && <CodeSpace {...code} />}
 		</ComputePane>
 	);
 }

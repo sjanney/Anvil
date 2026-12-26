@@ -548,6 +548,7 @@ export const anvilRunsRouter = router({
 	gpuHistory: localRun
 		.input(z.object({ minutes: z.number().int().min(1).max(120) }))
 		.query(({ ctx, input }) => ctx.anvilRuns.gpuHistory(input.minutes)),
+	codeSpace: localRun.query(({ ctx }) => ctx.anvilRuns.codeSpace()),
 	runSizes: localRun.query(async ({ ctx }) =>
 		(await ctx.anvilRuns.runSizes()).map(({ id, bytes }) => ({ id, bytes })),
 	),
