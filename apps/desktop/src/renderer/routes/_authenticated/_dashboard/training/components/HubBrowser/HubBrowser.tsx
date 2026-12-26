@@ -40,7 +40,7 @@ export function HubBrowser({ kind, onSelect, selectLabel }: HubBrowserProps) {
 					onSelect={toggleProvider}
 				/>
 			)}
-			<div className="flex flex-wrap items-center justify-between gap-2 rounded-xl border border-border bg-card p-2">
+			<div className="flex flex-wrap items-center justify-between gap-2 rounded-lg border border-border/70 bg-[var(--anvil-surface)] p-2">
 				<div className="relative min-w-40 flex-1">
 					<LuSearch
 						aria-hidden
@@ -60,7 +60,7 @@ export function HubBrowser({ kind, onSelect, selectLabel }: HubBrowserProps) {
 				<HubSortSelect value={sort} onChange={filters.setSort} />
 			</div>
 			{active && (
-				<div className="flex flex-wrap items-center justify-between gap-2 rounded-xl border border-border bg-card px-4 py-2">
+				<div className="flex flex-wrap items-center justify-between gap-2 rounded-lg border border-border/70 bg-[var(--anvil-surface)] px-3 py-2">
 					<output className="text-sm">
 						<Trans>Downloading</Trans> · {active.id}
 					</output>
@@ -93,11 +93,11 @@ export function HubBrowser({ kind, onSelect, selectLabel }: HubBrowserProps) {
 						<Trans>Loading</Trans>
 					</span>
 					{["first", "second", "third"].map((item) => (
-						<Skeleton key={item} className="h-16 rounded-xl" />
+						<Skeleton key={item} className="h-16 rounded-lg" />
 					))}
 				</div>
 			) : catalog.error ? (
-				<div className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-border p-4">
+				<div className="flex flex-wrap items-center justify-between gap-3 rounded-lg border border-border p-3">
 					<p role="alert" className="text-muted-foreground text-sm">
 						{errorMessage(catalog.error)}
 					</p>
@@ -111,13 +111,13 @@ export function HubBrowser({ kind, onSelect, selectLabel }: HubBrowserProps) {
 					</Button>
 				</div>
 			) : catalog.data.length === 0 ? (
-				<p className="rounded-xl border border-border p-4 text-muted-foreground text-sm">
+				<p className="rounded-lg border border-border p-3 text-muted-foreground text-sm">
 					<Trans>No results</Trans>
 				</p>
 			) : (
 				<div className="space-y-3">
 					{!query && (
-						<h2 className="font-medium text-base">
+						<h2 className="font-medium text-[13px]">
 							{provider ? (
 								provider.name
 							) : kind === "datasets" ? (
@@ -131,7 +131,7 @@ export function HubBrowser({ kind, onSelect, selectLabel }: HubBrowserProps) {
 					)}
 					<ul
 						className={cn(
-							"divide-y divide-border rounded-xl border border-border bg-card transition-opacity",
+							"divide-y divide-border rounded-lg border border-border/70 bg-[var(--anvil-surface)] transition-opacity",
 							catalog.isPlaceholderData && "opacity-60",
 						)}
 					>

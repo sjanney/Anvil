@@ -1,7 +1,11 @@
 import { Trans } from "@lingui/react/macro";
 import { useFormat } from "@superset/i18n/use-format";
 import { Button } from "@superset/ui/button";
+import { Progress } from "@superset/ui/progress";
 import type { ReactNode } from "react";
+import { PaneBody } from "../../../components/PaneBody";
+import { PaneSection } from "../../../components/PaneSection";
+import { PaneSummary } from "../../../components/PaneSummary";
 import { TrainingPaneHeader } from "../../../components/TrainingPaneHeader";
 import type { TeamDetails, TeamTask } from "../../types";
 import { TeamTaskRow } from "./components/TeamTaskRow";
@@ -66,23 +70,35 @@ export function TeamView({
 					</>
 				}
 			/>
-			<main className="min-h-0 flex-1 overflow-y-auto">
-				<div className="max-w-4xl space-y-4 px-4 pt-3 pb-10 text-[13px]">
-					<p className="max-w-prose select-text whitespace-pre-wrap">
-						{team.goal}
+			<PaneBody
+				summary={
+					<PaneSummary
+						title={
+							<Trans>
+								{done} of {total} tasks done
+							</Trans>
+						}
+					>
+						<p className="select-text whitespace-pre-wrap">{team.goal}</p>
+					</PaneSummary>
+				}
+			>
+				<Progress
+					aria-hidden
+					value={tasks.length ? (count("done") / tasks.length) * 100 : 0}
+					className="h-1"
+				/>
+				{team.conclusion && (
+					<p className="select-text whitespace-pre-wrap rounded-lg border border-border/70 bg-[var(--anvil-surface)] px-3 py-2.5">
+						{team.conclusion}
 					</p>
-					{team.conclusion && (
-						<p className="max-w-prose select-text whitespace-pre-wrap rounded-lg bg-fill-hover px-3.5 py-2.5">
-							{team.conclusion}
-						</p>
-					)}
-					<section>
-						<div className="flex h-7 items-center gap-3 px-2 text-muted-foreground text-xs tabular-nums">
-							<h2 className="flex-1">
-								<Trans>
-									{done} of {total} tasks done
-								</Trans>
-							</h2>
+				)}
+				<PaneSection
+					flush
+					title={<Trans>Tasks</Trans>}
+					actions={
+						<span className="text-muted-foreground text-xs tabular-nums">
+							{" "}
 							{isActive ? (
 								<Trans>
 									{running} of {limit} workers
@@ -92,31 +108,32 @@ export function TeamView({
 							) : (
 								<Trans context="agent team">Stopped</Trans>
 							)}
-						</div>
-						<ul className="border-border border-b">
-							{tasks.map((task) => (
-								<TeamTaskRow
-									key={task.id}
-									task={task}
-									now={now}
-									canStop={isActive}
-									dependencies={task.dependsOn.map(
-										(key) => titles.get(key) ?? key,
-									)}
-									onOpen={
-										task.workspaceId && task.terminalId
-											? () => onOpenWorker(task)
-											: undefined
-									}
-									onStop={() => onStopTask(task.id)}
-									onAnswer={(message) => onAnswer(task.id, message)}
-									onOpenRun={onOpenRun}
-								/>
-							))}
-						</ul>
-					</section>
-				</div>
-			</main>
+						</span>
+					}
+				>
+					<ul className="divide-y divide-border">
+						{tasks.map((task) => (
+							<TeamTaskRow
+								key={task.id}
+								task={task}
+								now={now}
+								canStop={isActive}
+								dependencies={task.dependsOn.map(
+									(key) => titles.get(key) ?? key,
+								)}
+								onOpen={
+									task.workspaceId && task.terminalId
+										? () => onOpenWorker(task)
+										: undefined
+								}
+								onStop={() => onStopTask(task.id)}
+								onAnswer={(message) => onAnswer(task.id, message)}
+								onOpenRun={onOpenRun}
+							/>
+						))}
+					</ul>
+				</PaneSection>
+			</PaneBody>
 		</div>
 	);
 }

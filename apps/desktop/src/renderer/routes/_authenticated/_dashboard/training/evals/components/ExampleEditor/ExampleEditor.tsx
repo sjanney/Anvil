@@ -101,7 +101,7 @@ export function ExampleEditor({
 				</div>
 			</div>
 			{loaded ? (
-				<div className="overflow-hidden rounded-lg border border-border">
+				<div className="overflow-hidden rounded-lg border border-border/70 bg-[var(--anvil-surface)]">
 					<div className="flex items-center justify-between gap-2 py-1.5 pr-1.5 pl-3 text-[13px]">
 						<span className="min-w-0 truncate">
 							<Plural

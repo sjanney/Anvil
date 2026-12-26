@@ -30,8 +30,8 @@ export function SpendingFields({
 	];
 	return (
 		<>
-			<div className="col-span-full space-y-0.5 pt-2">
-				<h2 className="font-semibold text-[15px]">
+			<div className="col-span-full space-y-0.5 border-border border-t pt-4">
+				<h2 className="font-medium text-[13px]">
 					<Trans>Paid runs</Trans>
 				</h2>
 				<p className="text-[13px] text-muted-foreground">

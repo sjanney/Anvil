@@ -1,6 +1,7 @@
 import { Trans } from "@lingui/react/macro";
 import { useFormat } from "@superset/i18n/use-format";
 import type { ReactNode } from "react";
+import { PaneSection } from "../../../../../components/PaneSection";
 import type { HubEntry } from "../../../../../hooks/useHubCatalog";
 import { licenseLabel } from "../../../../../utils/hubModel";
 
@@ -52,10 +53,7 @@ export function ModelFacts({ entry }: { entry: HubEntry }) {
 		},
 	];
 	return (
-		<section>
-			<h3 className="mb-1 font-medium text-[13px]">
-				<Trans>Details</Trans>
-			</h3>
+		<PaneSection title={<Trans>Details</Trans>}>
 			<dl className="grid grid-cols-[6.5rem_minmax(0,1fr)] gap-x-3 text-[13px]">
 				{rows
 					.filter(({ value }) => value)
@@ -66,6 +64,6 @@ export function ModelFacts({ entry }: { entry: HubEntry }) {
 						</div>
 					))}
 			</dl>
-		</section>
+		</PaneSection>
 	);
 }

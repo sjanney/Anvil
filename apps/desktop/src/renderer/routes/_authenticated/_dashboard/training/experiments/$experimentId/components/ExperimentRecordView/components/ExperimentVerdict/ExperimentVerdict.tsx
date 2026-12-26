@@ -1,6 +1,8 @@
 import type { ExperimentResults } from "@anvil/core";
 import { Trans } from "@lingui/react/macro";
 import { useFormat } from "@superset/i18n/use-format";
+import type { ReactNode } from "react";
+import { PaneSummary } from "renderer/routes/_authenticated/_dashboard/training/components/PaneSummary";
 import {
 	metricFormat,
 	metricLabel,
@@ -15,12 +17,15 @@ export function ExperimentVerdict({
 	bestName,
 	target,
 	direction,
+	action,
 }: {
 	metricKey: string;
 	results: ExperimentResults;
 	bestName: string | undefined;
 	target: number | null;
 	direction: "min" | "max";
+	/** The next step. */
+	action?: ReactNode;
 }) {
 	const { formatList, formatNumber } = useFormat();
 	const { best, baseline, verdict, reason, difference, seedsNeeded } = results;
@@ -37,9 +42,10 @@ export function ExperimentVerdict({
 		high: number(Math.max(Math.abs(difference.low), Math.abs(difference.high))),
 	};
 	return (
-		<section className="space-y-0.5 text-[13px]">
-			<p className="font-semibold text-[15px] leading-snug">
-				{!best && otherMetrics.length > 0 ? (
+		<PaneSummary
+			action={action}
+			title={
+				!best && otherMetrics.length > 0 ? (
 					<Trans>No finished run has the metric {metricKey}.</Trans>
 				) : !best ? (
 					<Trans>No run has finished with a result yet.</Trans>
@@ -62,22 +68,23 @@ export function ExperimentVerdict({
 						Too close to call: the gap between {name} and the baseline can come
 						from the seed.
 					</Trans>
-				)}
-			</p>
+				)
+			}
+		>
 			{!best && otherMetrics.length > 0 && (
-				<p className="text-muted-foreground">
+				<p>
 					<Trans>The runs have: {formatList(otherMetrics)}</Trans>
 				</p>
 			)}
 			{verdict === "better" && range && (
-				<p className="text-muted-foreground">
+				<p>
 					<Trans>
 						The real gain is likely between {range.low} and {range.high}.
 					</Trans>
 				</p>
 			)}
 			{reason === "close" && (
-				<p className="text-muted-foreground">
+				<p>
 					{seedsNeeded ? (
 						<Trans>
 							Seeds that each setup needs to settle this: about{" "}
@@ -89,7 +96,7 @@ export function ExperimentVerdict({
 				</p>
 			)}
 			{reason === "same_every_seed" && (
-				<p className="text-muted-foreground">
+				<p>
 					<Trans>
 						Every seed gave the same result. Check that the script uses
 						ANVIL_SEED.
@@ -97,7 +104,7 @@ export function ExperimentVerdict({
 				</p>
 			)}
 			{target !== null && (
-				<p className="text-muted-foreground">
+				<p>
 					{results.targetMet ? (
 						<Trans>
 							The target is met with every seed: {metric} {number(target)}
@@ -113,6 +120,6 @@ export function ExperimentVerdict({
 					)}
 				</p>
 			)}
-		</section>
+		</PaneSummary>
 	);
 }

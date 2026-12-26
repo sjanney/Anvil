@@ -5,6 +5,7 @@ import { Link } from "@tanstack/react-router";
 import { AnvilRunWait } from "../../../../components/AnvilRunWait";
 import { DiskLimitButton } from "../../../../components/DiskLimitButton";
 import { placeKey } from "../../../../utils/runPlace";
+import { PaneSection } from "../../../components/PaneSection";
 import { TABLE_CELL, TABLE_HEAD } from "../../../constants";
 import { useProcessorName } from "../../hooks/useProcessorName";
 import type { Processor } from "../../utils/processors";
@@ -25,12 +26,9 @@ export function WaitingRuns({
 	};
 	const hasTimes = queue.some(({ expectedMs }) => expectedMs !== null);
 	return (
-		<section className="min-w-0">
-			<h3 className="font-medium text-[13px]">
-				<Trans>Waiting</Trans>
-			</h3>
+		<PaneSection title={<Trans>Waiting</Trans>}>
 			{queue.length === 0 ? (
-				<p className="pt-1.5 text-[13px]">
+				<p className="text-[13px]">
 					<Trans>Nothing is waiting.</Trans>
 				</p>
 			) : (
@@ -105,6 +103,6 @@ export function WaitingRuns({
 					</tbody>
 				</table>
 			)}
-		</section>
+		</PaneSection>
 	);
 }

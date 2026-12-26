@@ -8,7 +8,7 @@ import { cn } from "@superset/ui/utils";
 import type { KeyboardEvent } from "react";
 import { LuFlaskConical } from "react-icons/lu";
 import type { NeedsYouItem } from "../../../utils/needsYouItems";
-import { RUN_COLORS } from "../../constants";
+import { OPEN_ROW, RUN_COLORS } from "../../constants";
 import type { TrainingRunRow } from "../../types";
 import { distinctNames } from "../../utils/distinctNames";
 import type { RunListGroup } from "../../utils/groupRuns";
@@ -189,9 +189,9 @@ export function RunList({
 									title={group.experiment.goal}
 									onClick={() => onOpenExperiment(group.experiment.id)}
 									className={cn(
-										"mx-1.5 flex h-7 w-[calc(100%-0.75rem)] items-center gap-2 rounded-md px-2 text-left text-muted-foreground text-xs outline-none hover:bg-fill-hover focus-visible:ring-2 focus-visible:ring-ring/60 focus-visible:ring-inset",
+										"relative mx-1.5 flex h-7 w-[calc(100%-0.75rem)] items-center gap-2 rounded-md px-2 text-left text-muted-foreground text-xs outline-none hover:bg-fill-hover focus-visible:ring-2 focus-visible:ring-ring/60 focus-visible:ring-inset",
 										openExperimentId === group.experiment.id &&
-											"bg-fill-selected text-foreground hover:bg-fill-selected",
+											cn(OPEN_ROW, "text-foreground"),
 									)}
 								>
 									<span className="grid size-4 shrink-0 place-items-center">
@@ -220,6 +220,12 @@ export function RunList({
 									) : (
 										<Trans context="training runs">Earlier</Trans>
 									)}
+									<span aria-hidden className="ml-auto tabular-nums">
+										{formatNumber(
+											group.runs.length +
+												(isNeedsYou(group) ? items.length : 0),
+										)}
+									</span>
 								</h3>
 							)}
 							<ul>

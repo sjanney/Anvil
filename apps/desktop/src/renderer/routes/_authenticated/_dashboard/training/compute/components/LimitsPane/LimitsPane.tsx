@@ -5,8 +5,8 @@ import { Input } from "@superset/ui/input";
 import { Label } from "@superset/ui/label";
 import { Switch } from "@superset/ui/switch";
 import { type FormEvent, type ReactNode, useId, useState } from "react";
+import { PaneSummary } from "../../../components/PaneSummary";
 import { ComputePane } from "../ComputePane";
-import { ComputeVerdict } from "../ComputeVerdict";
 import { SpendingFields } from "./components/SpendingFields";
 
 export interface LimitsValue
@@ -183,13 +183,13 @@ export function LimitsPane({
 				</>
 			}
 		>
-			<ComputeVerdict
+			<PaneSummary
 				title={<Trans>These limits apply to every run on this machine</Trans>}
 			>
 				<Trans>
 					Anvil also stops a run when its loss explodes or is not a number.
 				</Trans>
-			</ComputeVerdict>
+			</PaneSummary>
 			<form
 				id={id}
 				key={`${saved}:${resets}`}
@@ -210,7 +210,7 @@ export function LimitsPane({
 						]) !== saved,
 					);
 				}}
-				className="grid gap-x-6 gap-y-4 @min-[560px]:grid-cols-[13rem_minmax(0,1fr)]"
+				className="grid gap-x-6 gap-y-4 rounded-lg border border-border/70 bg-[var(--anvil-surface)] p-4 @min-[560px]:grid-cols-[13rem_minmax(0,1fr)]"
 			>
 				<Label
 					htmlFor={`${id}-python`}

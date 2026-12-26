@@ -14,6 +14,7 @@ import {
 } from "react-icons/lu";
 import { ModelIcon } from "../../../../components/ModelIcon";
 import type { HubDownloadStatus } from "../../../components/HubBrowser";
+import { PaneBody } from "../../../components/PaneBody";
 import { TrainingPaneHeader } from "../../../components/TrainingPaneHeader";
 import type { HubEntry } from "../../../hooks/useHubCatalog";
 import { weightBytes } from "../../../utils/hubModel";
@@ -154,47 +155,42 @@ export function ModelView({
 					</>
 				}
 			/>
-			<div className="min-h-0 flex-1 overflow-y-auto px-4 pt-4 pb-10">
-				<div className="flex max-w-4xl flex-col gap-6">
-					{isLoading ? (
-						<div className="space-y-3" aria-busy>
-							<Skeleton className="h-5 w-72" />
-							<Skeleton className="h-4 w-96 max-w-full" />
-							<Skeleton className="h-3.5 w-full" />
-						</div>
-					) : (
-						<>
-							<div className="flex items-start gap-3">
-								<ModelIcon id={id} />
-								<ModelVerdict
-									weightBytes={bytes}
-									fit={fit}
-									memory={memory}
-									isTextModel={isTextModel}
-									isGated={!!entry?.gated}
-									status={download?.status}
-									progress={download?.progress}
-									freeDiskBytes={freeDiskBytes}
-								/>
-							</div>
-							{problem}
-							{fit && bytes !== null && memory && (
-								<MemoryBar
-									weightBytes={bytes}
-									fit={fit}
-									memory={memory}
-									peakBytes={peaks.length > 0 ? Math.max(...peaks) : null}
-								/>
-							)}
-							{isTextModel && fit && bytes !== null && memory && (
-								<ModelUses weightBytes={bytes} fit={fit} memory={memory} />
-							)}
-							{results.length > 0 && <ModelResults results={results} />}
-							{entry && <ModelFacts entry={entry} />}
-						</>
-					)}
-				</div>
-			</div>
+			<PaneBody aside={!isLoading && entry && <ModelFacts entry={entry} />}>
+				{isLoading ? (
+					<div className="space-y-3" aria-busy>
+						<Skeleton className="h-5 w-72" />
+						<Skeleton className="h-4 w-96 max-w-full" />
+						<Skeleton className="h-3.5 w-full" />
+					</div>
+				) : (
+					<>
+						<ModelVerdict
+							icon={<ModelIcon id={id} />}
+							weightBytes={bytes}
+							fit={fit}
+							memory={memory}
+							isTextModel={isTextModel}
+							isGated={!!entry?.gated}
+							status={download?.status}
+							progress={download?.progress}
+							freeDiskBytes={freeDiskBytes}
+						/>
+						{problem}
+						{fit && bytes !== null && memory && (
+							<MemoryBar
+								weightBytes={bytes}
+								fit={fit}
+								memory={memory}
+								peakBytes={peaks.length > 0 ? Math.max(...peaks) : null}
+							/>
+						)}
+						{isTextModel && fit && bytes !== null && memory && (
+							<ModelUses weightBytes={bytes} fit={fit} memory={memory} />
+						)}
+						{results.length > 0 && <ModelResults results={results} />}
+					</>
+				)}
+			</PaneBody>
 		</div>
 	);
 }

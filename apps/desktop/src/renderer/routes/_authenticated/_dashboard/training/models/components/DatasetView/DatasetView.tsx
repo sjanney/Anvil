@@ -6,6 +6,8 @@ import { Skeleton } from "@superset/ui/skeleton";
 import type { ReactNode } from "react";
 import { LuArrowUpRight, LuLayers, LuSparkles } from "react-icons/lu";
 import { DatasetRows } from "../../../components/DatasetRows";
+import { PaneBody } from "../../../components/PaneBody";
+import { PaneSection } from "../../../components/PaneSection";
 import { RunListRow } from "../../../components/RunListRow";
 import { TrainingPaneHeader } from "../../../components/TrainingPaneHeader";
 import type { TrainingRunRow } from "../../../types";
@@ -104,47 +106,11 @@ export function DatasetView({
 					</>
 				}
 			/>
-			<div className="min-h-0 flex-1 overflow-y-auto px-4 pt-4 pb-10">
-				<div className="flex max-w-4xl flex-col gap-6">
-					{!isOnHub ? (
-						<p className="max-w-prose text-[13px] text-muted-foreground">
-							<Trans>
-								This data is not on Hugging Face, so Anvil cannot show its rows
-								here. Open a run to see the project that has it.
-							</Trans>
-						</p>
-					) : isLoading ? (
-						<div className="space-y-3" aria-busy>
-							<Skeleton className="h-5 w-72" />
-							<Skeleton className="h-4 w-96 max-w-full" />
-							<Skeleton className="h-40 w-full" />
-						</div>
-					) : error ? (
-						<p role="alert" className="text-[13px] text-muted-foreground">
-							{errorMessage(error)}
-						</p>
-					) : (
-						preview && (
-							<>
-								<DatasetVerdict
-									format={preview.format}
-									totalRows={preview.totalRows}
-								/>
-								<section className="min-w-0">
-									<h3 className="mb-1 font-medium text-[13px]">
-										<Trans>First rows</Trans>
-									</h3>
-									<DatasetRows columns={preview.columns} rows={preview.rows} />
-								</section>
-							</>
-						)
-					)}
-					{runs.length > 0 && (
-						<section>
-							<h3 className="mb-1 font-medium text-[13px]">
-								<Trans>Runs that used it</Trans>
-							</h3>
-							<ul className="@container -mx-3.5">
+			<PaneBody
+				aside={
+					runs.length > 0 && (
+						<PaneSection flush title={<Trans>Runs that used it</Trans>}>
+							<ul className="@container py-1">
 								{runs.map((run, index) => (
 									<RunListRow
 										key={run.id}
@@ -156,10 +122,41 @@ export function DatasetView({
 									/>
 								))}
 							</ul>
-						</section>
-					)}
-				</div>
-			</div>
+						</PaneSection>
+					)
+				}
+			>
+				{!isOnHub ? (
+					<p className="max-w-prose text-[13px] text-muted-foreground">
+						<Trans>
+							This data is not on Hugging Face, so Anvil cannot show its rows
+							here. Open a run to see the project that has it.
+						</Trans>
+					</p>
+				) : isLoading ? (
+					<div className="space-y-3" aria-busy>
+						<Skeleton className="h-5 w-72" />
+						<Skeleton className="h-4 w-96 max-w-full" />
+						<Skeleton className="h-40 w-full" />
+					</div>
+				) : error ? (
+					<p role="alert" className="text-[13px] text-muted-foreground">
+						{errorMessage(error)}
+					</p>
+				) : (
+					preview && (
+						<>
+							<DatasetVerdict
+								format={preview.format}
+								totalRows={preview.totalRows}
+							/>
+							<PaneSection title={<Trans>First rows</Trans>}>
+								<DatasetRows columns={preview.columns} rows={preview.rows} />
+							</PaneSection>
+						</>
+					)
+				)}
+			</PaneBody>
 		</div>
 	);
 }

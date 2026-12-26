@@ -6,10 +6,11 @@ import { ProviderLogo } from "../../../../components/ProviderLogo";
 import { PROVIDER_NAMES } from "../../../../utils/providerNames";
 import { runCost } from "../../../../utils/runCost";
 import { isContactLost, placeKey } from "../../../../utils/runPlace";
+import { PaneSection } from "../../../components/PaneSection";
+import { PaneSummary } from "../../../components/PaneSummary";
 import type { TrainingRunRow } from "../../../types";
 import { isBusy } from "../../utils/processors";
 import { ComputePane } from "../ComputePane";
-import { ComputeVerdict } from "../ComputeVerdict";
 import { NewRunButton } from "../NewRunButton";
 import { ProcessorRuns } from "../ProcessorRuns";
 import { ConnectProvider } from "./components/ConnectProvider";
@@ -63,22 +64,48 @@ export function ProviderPane({
 				</span>
 			}
 			actions={isReady && <NewRunButton />}
+			aside={
+				isReady && (
+					<>
+						{costs && (
+							<MonthSpending
+								costs={costs}
+								onSeeCosts={onSeeCosts}
+								onChangeLimits={onChangeLimits}
+							/>
+						)}
+						<PaneSection title={<Trans>Connection</Trans>}>
+							<p className="pb-2">
+								<Trans>The API key is in the system keychain.</Trans>
+							</p>
+							<Button
+								size="xs"
+								variant="outline"
+								disabled={isDisconnecting}
+								onClick={onDisconnect}
+							>
+								<Trans>Disconnect</Trans>
+							</Button>
+						</PaneSection>
+					</>
+				)
+			}
 		>
 			{!supported ? (
-				<ComputeVerdict title={<Trans>{name} is not available yet</Trans>}>
+				<PaneSummary title={<Trans>{name} is not available yet</Trans>}>
 					<Trans>
 						This version of Anvil cannot train there. A machine that you can
 						reach with SSH works under Other machines.
 					</Trans>
-				</ComputeVerdict>
+				</PaneSummary>
 			) : !connected ? (
-				<ComputeVerdict title={<Trans>Connect {name}</Trans>}>
+				<PaneSummary title={<Trans>Connect {name}</Trans>}>
 					{problem ?? (
 						<Trans>Rent a GPU for one run, and pay {name} for its time.</Trans>
 					)}
-				</ComputeVerdict>
+				</PaneSummary>
 			) : (
-				<ComputeVerdict
+				<PaneSummary
 					title={
 						training > 0 ? (
 							<Plural
@@ -99,7 +126,7 @@ export function ProviderPane({
 							other="Anvil lost contact with # runs. They may still be training."
 						/>
 					)}
-				</ComputeVerdict>
+				</PaneSummary>
 			)}
 			{error && (
 				<p role="alert" className="text-[13px] text-destructive">
@@ -109,13 +136,6 @@ export function ProviderPane({
 			{supported && !connected && (
 				<ConnectProvider provider={provider} onConnect={onConnect} />
 			)}
-			{isReady && costs && (
-				<MonthSpending
-					costs={costs}
-					onSeeCosts={onSeeCosts}
-					onChangeLimits={onChangeLimits}
-				/>
-			)}
 			{isReady && <ProviderGpus gpus={gpus} error={gpuError} />}
 			{(isReady || ownRuns.length > 0) && (
 				<ProcessorRuns
@@ -123,24 +143,6 @@ export function ProviderPane({
 					now={now}
 					costOf={(run) => runCost(run, costs?.charges ?? [], now)}
 				/>
-			)}
-			{isReady && (
-				<section className="space-y-2">
-					<h3 className="font-medium text-[13px]">
-						<Trans>Connection</Trans>
-					</h3>
-					<p className="text-[13px]">
-						<Trans>The API key is in the system keychain.</Trans>
-					</p>
-					<Button
-						size="xs"
-						variant="outline"
-						disabled={isDisconnecting}
-						onClick={onDisconnect}
-					>
-						<Trans>Disconnect</Trans>
-					</Button>
-				</section>
 			)}
 		</ComputePane>
 	);

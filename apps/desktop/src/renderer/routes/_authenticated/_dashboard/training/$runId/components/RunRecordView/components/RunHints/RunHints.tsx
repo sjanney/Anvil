@@ -1,6 +1,7 @@
 import { Trans } from "@lingui/react/macro";
 import { useFormat } from "@superset/i18n/use-format";
 import type { ReactNode } from "react";
+import { PaneSection } from "../../../../../components/PaneSection";
 import type { RunRecord } from "../../../../../types";
 import { type RunHint, runHints } from "./utils/runHints";
 
@@ -61,15 +62,12 @@ export function RunHints({ run }: { run: RunRecord }) {
 		}
 	};
 	return (
-		<section>
-			<h3 className="mb-1 font-medium text-[13px]">
-				<Trans>Before the next run</Trans>
-			</h3>
+		<PaneSection title={<Trans>Before the next run</Trans>}>
 			<ul className="max-w-prose list-disc space-y-1 pl-4 text-[13px]">
 				{hints.map((hint) => (
 					<li key={hint.kind}>{text(hint)}</li>
 				))}
 			</ul>
-		</section>
+		</PaneSection>
 	);
 }

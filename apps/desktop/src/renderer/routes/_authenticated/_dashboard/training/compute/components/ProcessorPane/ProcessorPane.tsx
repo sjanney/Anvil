@@ -4,6 +4,9 @@ import { Link } from "@tanstack/react-router";
 import type { ReactNode } from "react";
 import { useAnvilRun } from "../../../../hooks/useAnvilRun";
 import { useFormatBytes } from "../../../../hooks/useFormatBytes";
+import { PaneFacts } from "../../../components/PaneFacts";
+import { PaneSection } from "../../../components/PaneSection";
+import { PaneSummary } from "../../../components/PaneSummary";
 import type { TrainingRunRow } from "../../../types";
 import { fitParameters } from "../../../utils/fitParameters";
 import {
@@ -19,7 +22,6 @@ import {
 } from "../../utils/processors";
 import type { QueuedRun } from "../../utils/runQueue";
 import { ComputePane } from "../ComputePane";
-import { ComputeVerdict } from "../ComputeVerdict";
 import { NewRunButton } from "../NewRunButton";
 import { ProcessorHistory } from "../ProcessorHistory";
 import { ProcessorRuns } from "../ProcessorRuns";
@@ -162,7 +164,7 @@ export function ProcessorPane({
 			}
 		>
 			{active ? (
-				<ComputeVerdict
+				<PaneSummary
 					title={
 						<Link
 							to="/training/$runId"
@@ -188,9 +190,9 @@ export function ProcessorPane({
 					{kind === "gpu" && freeBytes !== null && (
 						<Trans>{formatBytes(freeBytes)} of memory is free.</Trans>
 					)}
-				</ComputeVerdict>
+				</PaneSummary>
 			) : isShared ? (
-				<ComputeVerdict
+				<PaneSummary
 					title={
 						<Trans>
 							Ready for a run, with {formatBytes(freeBytes ?? 0)} of memory
@@ -201,9 +203,9 @@ export function ProcessorPane({
 						Something other than a run uses {formatBytes(usedBytes)} here. A run
 						can be slower until it stops.
 					</Trans>
-				</ComputeVerdict>
+				</PaneSummary>
 			) : (
-				<ComputeVerdict title={<Trans>Ready for a run</Trans>}>
+				<PaneSummary title={<Trans>Ready for a run</Trans>}>
 					{kind === "apple" ? (
 						<Trans>
 							The GPU shares its memory with the rest of this Mac. Runs go one
@@ -221,8 +223,9 @@ export function ProcessorPane({
 							</Trans>
 						)
 					) : null}
-				</ComputeVerdict>
+				</PaneSummary>
 			)}
+			<PaneFacts facts={facts} />
 			{processor.historyId !== null && (
 				<ProcessorHistory
 					processor={processor}
@@ -230,51 +233,33 @@ export function ProcessorPane({
 					className="h-56"
 				/>
 			)}
-			{(facts.length > 0 || !!fits) && (
-				<div className="grid gap-6 @min-[560px]:grid-cols-2">
-					{facts.length > 0 && (
-						<section>
-							<h3 className="font-medium text-[13px]">
-								<Trans>Right now</Trans>
-							</h3>
-							<dl className="grid grid-cols-[auto_minmax(0,1fr)] gap-x-6 pt-1 text-[13px] leading-7">
-								{facts.map(({ key, label, value }) => (
-									<div key={key} className="contents">
-										<dt className="text-muted-foreground">{label}</dt>
-										<dd className="tabular-nums">{value}</dd>
-									</div>
-								))}
-							</dl>
-						</section>
-					)}
-					{!!fits && (
-						<section>
-							<h3 className="font-medium text-[13px]">
-								{kind === "gpu" ? (
-									<Trans>What fits in the free memory</Trans>
-								) : (
-									<Trans>What fits in the memory</Trans>
-								)}
-							</h3>
-							<p className="pt-1.5 text-[13px]">
-								<Trans>
-									A model of up to{" "}
-									{formatNumber(fits, {
-										notation: "compact",
-										maximumFractionDigits: 1,
-									})}{" "}
-									parameters, with room to fine-tune it.
-								</Trans>
-							</p>
-							<Link
-								to="/training/models"
-								className="text-[13px] text-link hover:underline"
-							>
-								<Trans>Find a model</Trans>
-							</Link>
-						</section>
-					)}
-				</div>
+			{!!fits && (
+				<PaneSection
+					title={
+						kind === "gpu" ? (
+							<Trans>What fits in the free memory</Trans>
+						) : (
+							<Trans>What fits in the memory</Trans>
+						)
+					}
+					actions={
+						<Link
+							to="/training/models"
+							className="text-link text-xs hover:underline"
+						>
+							<Trans>Find a model</Trans>
+						</Link>
+					}
+				>
+					<Trans>
+						A model of up to{" "}
+						{formatNumber(fits, {
+							notation: "compact",
+							maximumFractionDigits: 1,
+						})}{" "}
+						parameters, with room to fine-tune it.
+					</Trans>
+				</PaneSection>
 			)}
 			<ProcessorRuns runs={ownRuns} now={now} />
 			{queue.some(({ run }) => isHere(run)) && (

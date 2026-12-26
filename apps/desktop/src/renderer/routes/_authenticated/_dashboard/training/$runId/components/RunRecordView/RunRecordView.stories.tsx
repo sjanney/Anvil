@@ -363,6 +363,10 @@ export const RentedGpu: Story = {
 	play: async ({ canvas }) => {
 		await canvas.findByRole("button", { name: "Run again" });
 		await expect(canvas.queryByRole("link")).not.toBeInTheDocument();
+		// The number at the top must not look like a final bill.
+		await expect(canvas.getByText("$1.20").parentElement).toHaveTextContent(
+			"estimate",
+		);
 	},
 };
 

@@ -2,6 +2,7 @@ import { Trans } from "@lingui/react/macro";
 import { cn } from "@superset/ui/utils";
 import type { ReactNode } from "react";
 import { useFormatBytes } from "../../../../../../hooks/useFormatBytes";
+import { PaneSection } from "../../../../../components/PaneSection";
 import type { TrainingMemory } from "../../../../../utils/trainingMemory";
 import type { modelFit } from "../../../../utils/modelFit";
 
@@ -63,49 +64,51 @@ export function MemoryBar({
 	];
 
 	return (
-		<figure className="space-y-2.5">
-			<div aria-hidden className="relative">
-				<div className="flex h-3.5 gap-px overflow-hidden rounded-sm">
-					{parts.map(({ key, bytes, color }) => (
+		<PaneSection title={<Trans>Memory</Trans>}>
+			<figure className="space-y-2.5 py-1">
+				<div aria-hidden className="relative">
+					<div className="flex h-3.5 gap-px overflow-hidden rounded-sm">
+						{parts.map(({ key, bytes, color }) => (
+							<span
+								key={key}
+								style={{ width: at(bytes) }}
+								className={cn("h-full", color)}
+							/>
+						))}
+					</div>
+					{markers.map(({ key, bytes }) => (
 						<span
 							key={key}
-							style={{ width: at(bytes) }}
-							className={cn("h-full", color)}
+							style={{ left: at(bytes) }}
+							className="absolute -inset-y-1 w-0.5 -translate-x-1/2 bg-foreground ring-1 ring-background"
 						/>
 					))}
 				</div>
-				{markers.map(({ key, bytes }) => (
-					<span
-						key={key}
-						style={{ left: at(bytes) }}
-						className="absolute -inset-y-1 w-0.5 -translate-x-1/2 bg-foreground ring-1 ring-background"
-					/>
-				))}
-			</div>
-			<figcaption className="flex flex-wrap gap-x-4 gap-y-1 text-[13px]">
-				{parts.map(({ key, label, bytes, color }) => (
-					<span key={key} className="flex items-center gap-1.5">
-						<span aria-hidden className={cn("size-2 rounded-[2px]", color)} />
-						<span className="text-muted-foreground">{label}</span>
-						<span className="tabular-nums">{formatBytes(bytes)}</span>
-					</span>
-				))}
-				{markers.map(({ key, bytes }) => (
-					<span key={key} className="flex items-center gap-1.5">
-						<span aria-hidden className="h-3 w-0.5 bg-foreground" />
-						<span className="text-muted-foreground">
-							{key === "peak" ? (
-								<Trans>Peak in your runs</Trans>
-							) : memory.kind === "gpu" ? (
-								<Trans>One GPU has</Trans>
-							) : (
-								<Trans>This machine has</Trans>
-							)}
+				<figcaption className="flex flex-wrap gap-x-4 gap-y-1 text-[13px]">
+					{parts.map(({ key, label, bytes, color }) => (
+						<span key={key} className="flex items-center gap-1.5">
+							<span aria-hidden className={cn("size-2 rounded-[2px]", color)} />
+							<span className="text-muted-foreground">{label}</span>
+							<span className="tabular-nums">{formatBytes(bytes)}</span>
 						</span>
-						<span className="tabular-nums">{formatBytes(bytes)}</span>
-					</span>
-				))}
-			</figcaption>
-		</figure>
+					))}
+					{markers.map(({ key, bytes }) => (
+						<span key={key} className="flex items-center gap-1.5">
+							<span aria-hidden className="h-3 w-0.5 bg-foreground" />
+							<span className="text-muted-foreground">
+								{key === "peak" ? (
+									<Trans>Peak in your runs</Trans>
+								) : memory.kind === "gpu" ? (
+									<Trans>One GPU has</Trans>
+								) : (
+									<Trans>This machine has</Trans>
+								)}
+							</span>
+							<span className="tabular-nums">{formatBytes(bytes)}</span>
+						</span>
+					))}
+				</figcaption>
+			</figure>
+		</PaneSection>
 	);
 }

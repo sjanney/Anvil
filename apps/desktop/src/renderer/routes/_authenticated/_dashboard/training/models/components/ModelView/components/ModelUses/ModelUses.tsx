@@ -3,7 +3,7 @@ import { cn } from "@superset/ui/utils";
 import type { ReactNode } from "react";
 import { LuCircleAlert, LuCircleCheck, LuCircleX } from "react-icons/lu";
 import { useFormatBytes } from "../../../../../../hooks/useFormatBytes";
-import { TABLE_CELL, TABLE_HEAD } from "../../../../../constants";
+import { PANE_SURFACE, TABLE_CELL, TABLE_HEAD } from "../../../../../constants";
 import type { TrainingMemory } from "../../../../../utils/trainingMemory";
 import type { MemoryFit, modelFit } from "../../../../utils/modelFit";
 
@@ -77,39 +77,41 @@ export function ModelUses({
 		},
 	];
 	return (
-		<table className="w-full table-fixed text-left text-[13px]">
-			<thead>
-				<tr>
-					<th scope="col" className={cn(TABLE_HEAD, "w-2/5")}>
-						<Trans>What you can do with it</Trans>
-					</th>
-					<th scope="col" className={TABLE_HEAD}>
-						<Trans>Memory</Trans>
-					</th>
-					<th scope="col" className={cn(TABLE_HEAD, "truncate")}>
-						{memory.kind === "gpu" && memory.name ? (
-							<Trans context="on one GPU of this model">
-								On one {memory.name}
-							</Trans>
-						) : (
-							<Trans>On this machine</Trans>
-						)}
-					</th>
-				</tr>
-			</thead>
-			<tbody>
-				{rows.map(({ key, label, bytes, fit: rowFit }) => (
-					<tr key={key}>
-						<th scope="row" className={cn(TABLE_CELL, "font-normal")}>
-							{label}
+		<div className={cn(PANE_SURFACE, "px-3 py-1")}>
+			<table className="w-full table-fixed text-left text-[13px]">
+				<thead>
+					<tr>
+						<th scope="col" className={cn(TABLE_HEAD, "w-2/5")}>
+							<Trans>What you can do with it</Trans>
 						</th>
-						<td className={cn(TABLE_CELL, "tabular-nums")}>{bytes}</td>
-						<td className={TABLE_CELL}>
-							<FitMark fit={rowFit} />
-						</td>
+						<th scope="col" className={TABLE_HEAD}>
+							<Trans>Memory</Trans>
+						</th>
+						<th scope="col" className={cn(TABLE_HEAD, "truncate")}>
+							{memory.kind === "gpu" && memory.name ? (
+								<Trans context="on one GPU of this model">
+									On one {memory.name}
+								</Trans>
+							) : (
+								<Trans>On this machine</Trans>
+							)}
+						</th>
 					</tr>
-				))}
-			</tbody>
-		</table>
+				</thead>
+				<tbody>
+					{rows.map(({ key, label, bytes, fit: rowFit }) => (
+						<tr key={key}>
+							<th scope="row" className={cn(TABLE_CELL, "font-normal")}>
+								{label}
+							</th>
+							<td className={cn(TABLE_CELL, "tabular-nums")}>{bytes}</td>
+							<td className={TABLE_CELL}>
+								<FitMark fit={rowFit} />
+							</td>
+						</tr>
+					))}
+				</tbody>
+			</table>
+		</div>
 	);
 }

@@ -15,7 +15,7 @@ export function RunCommand({
 	const short = shortCommand({ command, args });
 	return (
 		<>
-			<span className="min-w-0 select-text break-all font-mono text-xs">
+			<span className="min-w-0 select-text font-mono text-xs [overflow-wrap:anywhere]">
 				{short.text}
 			</span>
 			{short.isShortened && (

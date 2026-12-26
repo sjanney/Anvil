@@ -19,6 +19,7 @@ import { useCopyToClipboard } from "renderer/hooks/useCopyToClipboard";
 import { ProviderLogo } from "../../../../../../components/ProviderLogo";
 import { PROVIDER_NAMES } from "../../../../../../utils/providerNames";
 import { shortGpuName } from "../../../../../../utils/shortGpuName";
+import { PaneSection } from "../../../../../components/PaneSection";
 import { TABLE_CELL, TABLE_HEAD } from "../../../../../constants";
 import { costsCsv } from "../../utils/costsCsv";
 
@@ -49,46 +50,48 @@ export function ChargeTable({
 		);
 
 	return (
-		<section className="min-w-0 space-y-1.5">
-			<div className="flex flex-wrap items-center gap-2">
-				<h3 className="min-w-0 flex-1 font-medium text-[13px]">
-					<Trans>Every charge</Trans>
-				</h3>
-				<Select
-					value={starter}
-					onValueChange={(value: RunStarter | typeof ANYONE) =>
-						setStarter(value)
-					}
-				>
-					<SelectTrigger
-						size="sm"
-						aria-label={t`Started by`}
-						className="h-6 text-xs data-[size=sm]:h-6"
+		<PaneSection
+			title={<Trans>Every charge</Trans>}
+			actions={
+				<>
+					{" "}
+					<Select
+						value={starter}
+						onValueChange={(value: RunStarter | typeof ANYONE) =>
+							setStarter(value)
+						}
 					>
-						<SelectValue />
-					</SelectTrigger>
-					<SelectContent>
-						<SelectItem value={ANYONE}>
-							<Trans>Anyone</Trans>
-						</SelectItem>
-						<SelectItem value="user">
-							<Trans context="who started a run">You</Trans>
-						</SelectItem>
-						<SelectItem value="agent">
-							<Trans>Agents</Trans>
-						</SelectItem>
-					</SelectContent>
-				</Select>
-				<Button
-					size="xs"
-					variant="outline"
-					onClick={copy}
-					disabled={shown.length === 0}
-				>
-					{copied ? <LuCheck aria-hidden /> : <LuCopy aria-hidden />}
-					{copied ? <Trans>Copied</Trans> : <Trans>Copy as CSV</Trans>}
-				</Button>
-			</div>
+						<SelectTrigger
+							size="sm"
+							aria-label={t`Started by`}
+							className="h-6 text-xs data-[size=sm]:h-6"
+						>
+							<SelectValue />
+						</SelectTrigger>
+						<SelectContent>
+							<SelectItem value={ANYONE}>
+								<Trans>Anyone</Trans>
+							</SelectItem>
+							<SelectItem value="user">
+								<Trans context="who started a run">You</Trans>
+							</SelectItem>
+							<SelectItem value="agent">
+								<Trans>Agents</Trans>
+							</SelectItem>
+						</SelectContent>
+					</Select>
+					<Button
+						size="xs"
+						variant="outline"
+						onClick={copy}
+						disabled={shown.length === 0}
+					>
+						{copied ? <LuCheck aria-hidden /> : <LuCopy aria-hidden />}
+						{copied ? <Trans>Copied</Trans> : <Trans>Copy as CSV</Trans>}
+					</Button>
+				</>
+			}
+		>
 			{shown.length === 0 ? (
 				<p className="text-[13px]">
 					<Trans>No charges this month.</Trans>
@@ -197,6 +200,6 @@ export function ChargeTable({
 					</table>
 				</div>
 			)}
-		</section>
+		</PaneSection>
 	);
 }

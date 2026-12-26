@@ -3,6 +3,7 @@ import { useFormat } from "@superset/i18n/use-format";
 import { cn } from "@superset/ui/utils";
 import { LuCheck } from "react-icons/lu";
 import { isContactLost } from "../../../utils/runPlace";
+import { OPEN_ROW } from "../../constants";
 import { useRunStatusLabel } from "../../hooks/useRunStatusLabel";
 import type { TrainingRunRow } from "../../types";
 import { headlineMetric, metricFormat } from "../../utils/runMetrics";
@@ -50,7 +51,8 @@ export function RunListRow({
 		<li
 			className={cn(
 				"group/row relative mx-1.5 grid h-[30px] grid-cols-[1rem_minmax(0,1fr)_auto_auto] items-center gap-2 rounded-md px-2 text-[13px] hover:bg-fill-hover",
-				(isOpen || isCompared) && "bg-fill-selected hover:bg-fill-selected",
+				isCompared && "bg-fill-selected hover:bg-fill-selected",
+				isOpen && OPEN_ROW,
 			)}
 		>
 			<span className="relative grid size-4 place-items-center">
@@ -90,7 +92,9 @@ export function RunListRow({
 				onClick={onOpen}
 				className="flex min-w-0 items-baseline gap-1.5 text-left outline-none after:absolute after:inset-0 after:rounded-md focus-visible:after:ring-2 focus-visible:after:ring-ring/60 focus-visible:after:ring-inset"
 			>
-				<span className="truncate">{name}</span>
+				<span className={cn("truncate", !isOpen && "text-foreground/85")}>
+					{name}
+				</span>
 				{run.spec.seed !== undefined && (
 					<span className="shrink-0 text-muted-foreground tabular-nums">
 						{t`seed ${formatNumber(run.spec.seed)}`}
@@ -105,7 +109,11 @@ export function RunListRow({
 			<span
 				className={cn(
 					"tabular-nums",
-					isOpen && result ? "text-foreground" : "text-muted-foreground",
+					isOpen && result
+						? "text-foreground"
+						: result
+							? "text-foreground/85"
+							: "text-muted-foreground",
 					showsStatus &&
 						value === undefined &&
 						run.status === "failed" &&

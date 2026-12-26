@@ -1,6 +1,5 @@
 import { providerRunUrl } from "@anvil/core";
 import { Trans, useLingui } from "@lingui/react/macro";
-import { formatElapsed } from "@superset/i18n/format";
 import { useFormat } from "@superset/i18n/use-format";
 import { Button } from "@superset/ui/button";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@superset/ui/tabs";
@@ -11,8 +10,10 @@ import type { RunWait } from "../../../../hooks/useRunWaits";
 import { PROVIDER_NAMES } from "../../../../utils/providerNames";
 import type { RunCost } from "../../../../utils/runCost";
 import { isContactLost } from "../../../../utils/runPlace";
+import { PaneBody } from "../../../components/PaneBody";
 import { RetryNote } from "../../../components/RetryNote";
 import { RunProgressChart } from "../../../components/RunProgressChart";
+import { RunStatusGlyph } from "../../../components/RunStatusGlyph";
 import { TrainingPaneHeader } from "../../../components/TrainingPaneHeader";
 import { PANE_TAB } from "../../../constants";
 import { useRunStatusLabel } from "../../../hooks/useRunStatusLabel";
@@ -25,6 +26,7 @@ import { LostContactNote } from "./components/LostContactNote";
 import { MissingMetrics } from "./components/MissingMetrics";
 import { RunCheckpoints } from "./components/RunCheckpoints";
 import { RunDataRows } from "./components/RunDataRows";
+import { RunFacts } from "./components/RunFacts";
 import { RunFitNote } from "./components/RunFitNote";
 import { RunHints } from "./components/RunHints";
 import { RunMenu, type RunMenuLabels } from "./components/RunMenu";
@@ -134,9 +136,7 @@ export function RunRecordView({
 	const lostSince = isContactLost(run) ? run.contactLostAt : null;
 	const facts = [
 		lostSince ? t`No answer` : statusLabel(run.status),
-		placeName,
 		run.finishedAt && formatRelativeTime(run.finishedAt, now),
-		run.startedAt && formatElapsed(run.startedAt, run.finishedAt ?? now),
 		run.tags?.map((tag) => `#${tag}`).join(" "),
 	].filter(Boolean);
 	const output = (
@@ -240,7 +240,7 @@ export function RunRecordView({
 				defaultValue="overview"
 				className="min-h-0 flex-1 gap-0"
 			>
-				<div className="flex h-10 shrink-0 items-center gap-3 pr-4 pl-3">
+				<div className="flex h-9 shrink-0 items-center gap-3 border-border border-b pr-4 pl-1.5">
 					<TabsList className="h-auto gap-0.5 bg-transparent p-0">
 						<TabsTrigger value="overview" className={PANE_TAB}>
 							<Trans>Overview</Trans>
@@ -259,60 +259,100 @@ export function RunRecordView({
 							<Trans>Output</Trans>
 						</TabsTrigger>
 					</TabsList>
-					<p className="ml-auto truncate text-muted-foreground text-xs tabular-nums">
-						{facts.join(" · ")}
+					<p className="ml-auto flex min-w-0 items-center gap-1.5 text-muted-foreground text-xs tabular-nums">
+						<span aria-hidden>
+							<RunStatusGlyph status={run.status} isContactLost={!!lostSince} />
+						</span>
+						<span className="truncate">{facts.join(" · ")}</span>
 					</p>
 				</div>
-				<TabsContent
-					value="overview"
-					className="min-h-0 overflow-y-auto px-4 pt-2 pb-10"
-				>
-					<div className="max-w-4xl space-y-6">
-						<div className="space-y-4">
-							{lostSince && (
-								<LostContactNote since={lostSince} placeName={placeName} />
-							)}
-							<RunVerdict
-								run={run}
-								previousBest={
-									headline ? (previousBests[headline.key] ?? null) : null
-								}
-								isRepeated={isRepeated}
-							/>
-							<RunStatusNote
-								run={run}
-								placeName={placeName}
-								wait={wait}
-								waitAction={waitAction}
-							/>
-							<RunNotes
-								key={run.id}
-								runId={run.id}
-								hypothesis={run.hypothesis ?? null}
-								conclusion={run.conclusion ?? null}
-								isEnded={!isActive}
-								isSaving={isSavingNote}
-								onSave={onSaveNote}
-							/>
-						</div>
-						{samples.length > 0 && (
-							<div className="space-y-2">
-								<RunProgressChart
-									live={isActive && !lostSince}
-									series={
-										curves
-											? [
-													{ name: t`Training loss`, samples: curves.training },
-													{
-														name: t`Validation loss`,
-														samples: curves.validation,
-													},
-												]
-											: [{ name: run.spec.name, samples }]
+				<TabsContent value="overview" className="flex min-h-0 flex-col">
+					<PaneBody
+						summary={
+							<div className="space-y-4">
+								{lostSince && (
+									<LostContactNote since={lostSince} placeName={placeName} />
+								)}
+								<RunVerdict
+									run={run}
+									previousBest={
+										headline ? (previousBests[headline.key] ?? null) : null
+									}
+									isRepeated={isRepeated}
+								/>
+								<RunStatusNote
+									run={run}
+									placeName={placeName}
+									wait={wait}
+									waitAction={waitAction}
+								/>
+								{run.startedAt !== null && (
+									<RunFacts
+										run={run}
+										previousBests={previousBests}
+										placeName={placeName}
+										cost={cost}
+										now={now}
+									/>
+								)}
+								<RunNotes
+									key={run.id}
+									runId={run.id}
+									hypothesis={run.hypothesis ?? null}
+									conclusion={run.conclusion ?? null}
+									isEnded={!isActive}
+									isSaving={isSavingNote}
+									onSave={onSaveNote}
+								/>
+							</div>
+						}
+						aside={
+							<>
+								{" "}
+								<RunSetup
+									run={run}
+									projectName={projectName}
+									placeName={placeName}
+									cost={cost}
+									isRelaunching={isRelaunching}
+									onRepeatExactly={
+										!isActive && run.provenance?.snapshot
+											? () => onRelaunch({ from: "start", exact: true })
+											: undefined
+									}
+									onNewSeed={
+										isActive
+											? undefined
+											: () =>
+													onRelaunch({
+														from: "start",
+														seed: (run.spec.seed ?? 0) + 1,
+													})
 									}
 								/>
+								{run.progress?.dataReport && (
+									<RunDataRows report={run.progress.dataReport} />
+								)}
+							</>
+						}
+					>
+						{samples.length > 0 && (
+							<RunProgressChart
+								live={isActive && !lostSince}
+								series={
+									curves
+										? [
+												{ name: t`Training loss`, samples: curves.training },
+												{
+													name: t`Validation loss`,
+													samples: curves.validation,
+												},
+											]
+										: [{ name: run.spec.name, samples }]
+								}
+							>
 								<RunFitNote samples={samples} />
-							</div>
+							</RunProgressChart>
 						)}
 						{showsOutputFirst && output}
 						<RunHints run={run} />
@@ -322,54 +362,29 @@ export function RunRecordView({
 						{run.status === "succeeded" &&
 							!Object.keys(metrics ?? {}).length &&
 							!samples.length && <MissingMetrics />}
-						{run.progress?.dataReport && (
-							<RunDataRows report={run.progress.dataReport} />
-						)}
 						{children}
-						<RunSetup
-							run={run}
-							projectName={projectName}
-							placeName={placeName}
-							cost={cost}
-							isRelaunching={isRelaunching}
-							onRepeatExactly={
-								!isActive && run.provenance?.snapshot
-									? () => onRelaunch({ from: "start", exact: true })
-									: undefined
-							}
-							onNewSeed={
-								isActive
-									? undefined
-									: () =>
-											onRelaunch({
-												from: "start",
-												seed: (run.spec.seed ?? 0) + 1,
-											})
-							}
-						/>
-					</div>
+					</PaneBody>
 				</TabsContent>
-				<TabsContent
-					value="checkpoints"
-					className="min-h-0 overflow-y-auto px-4 pb-10"
-				>
-					<RunCheckpoints
-						run={run}
-						isActive={isActive}
-						onOpenFolder={onOpenFolder}
-						onResume={(checkpoint) =>
-							onRelaunch({ from: "checkpoint", checkpoint })
-						}
-						onDelete={onDelete}
-						onKeep={onKeep}
-					/>
+				<TabsContent value="checkpoints" className="flex min-h-0 flex-col">
+					<PaneBody>
+						<RunCheckpoints
+							run={run}
+							isActive={isActive}
+							onOpenFolder={onOpenFolder}
+							onResume={(checkpoint) =>
+								onRelaunch({ from: "checkpoint", checkpoint })
+							}
+							onDelete={onDelete}
+							onKeep={onKeep}
+						/>
+					</PaneBody>
 				</TabsContent>
 				<TabsContent value="code" className="flex min-h-0 flex-col">
 					{code}
 				</TabsContent>
 				<TabsContent
 					value="output"
-					className="flex min-h-0 flex-col px-4 pt-2 pb-4"
+					className="flex min-h-0 flex-col px-4 pt-4 pb-4"
 				>
 					<RunOutput
 						fill

@@ -12,6 +12,8 @@ import { cn } from "@superset/ui/utils";
 import type { ReactNode } from "react";
 import { LuBot, LuFileText, LuPlay } from "react-icons/lu";
 import { ExperimentStatusBadge } from "../../../../components/ExperimentStatusBadge";
+import { PaneBody } from "../../../../components/PaneBody";
+import { PaneSection } from "../../../../components/PaneSection";
 import { RunProgressChart } from "../../../../components/RunProgressChart";
 import { RunStatusGlyph } from "../../../../components/RunStatusGlyph";
 import { TrainingPaneHeader } from "../../../../components/TrainingPaneHeader";
@@ -179,51 +181,74 @@ export function ExperimentRecordView({
 					</>
 				}
 			/>
-			<main className="min-h-0 flex-1 overflow-y-auto">
-				<div className="max-w-4xl space-y-6 px-4 pt-4 pb-10 text-[13px]">
-					<div className="flex flex-wrap items-start gap-3">
-						<div className="min-w-0 flex-1 basis-72">
-							<ExperimentVerdict
-								metricKey={experiment.metric}
-								results={results}
-								bestName={setupNames[0]}
-								target={experiment.target}
-								direction={experiment.direction}
-							/>
-						</div>
-						{needsSeeds ? (
-							<Button
-								size="xs"
-								onClick={onRepeatSeeds}
-								disabled={isAskingAgent}
-							>
-								<LuPlay aria-hidden />
-								<Trans>Run more seeds</Trans>
-							</Button>
-						) : (
-							!isActive && <ExperimentStatusBadge status={experiment.status} />
+			<PaneBody
+				summary={
+					<div className="space-y-4">
+						{" "}
+						<ExperimentVerdict
+							metricKey={experiment.metric}
+							results={results}
+							bestName={setupNames[0]}
+							target={experiment.target}
+							direction={experiment.direction}
+							action={
+								needsSeeds ? (
+									<Button
+										size="xs"
+										onClick={onRepeatSeeds}
+										disabled={isAskingAgent}
+									>
+										<LuPlay aria-hidden />
+										<Trans>Run more seeds</Trans>
+									</Button>
+								) : (
+									!isActive && (
+										<ExperimentStatusBadge status={experiment.status} />
+									)
+								)
+							}
+						/>{" "}
+						{testSet && (
+							<p className="text-muted-foreground">
+								<Trans>
+									The test set {testSet} scores a checkpoint of each run.
+								</Trans>
+							</p>
+						)}
+						{experiment.conclusion && (
+							<p className="select-text whitespace-pre-wrap rounded-lg border border-border/70 bg-[var(--anvil-surface)] px-3 py-2.5">
+								{experiment.conclusion}
+							</p>
 						)}
 					</div>
-					{testSet && (
-						<p className="text-muted-foreground">
-							<Trans>
-								The test set {testSet} scores a checkpoint of each run.
-							</Trans>
-						</p>
-					)}
-					{experiment.conclusion && (
-						<p className="max-w-prose select-text whitespace-pre-wrap rounded-lg bg-fill-hover px-3.5 py-2.5">
-							{experiment.conclusion}
-						</p>
-					)}
-					{series.some(({ samples }) => samples.length > 0) && (
-						<RunProgressChart series={series} />
-					)}
-					{setups.length > 0 && (
+				}
+				aside={
+					<PaneSection title={<Trans>Budget</Trans>}>
+						<dl className="space-y-2.5 py-0.5">
+							{bars.map(({ key, label, used, total, text }) => (
+								<div key={key} className="space-y-1.5">
+									<div className="flex justify-between gap-3">
+										<dt className="truncate text-muted-foreground">{label}</dt>
+										<dd className="shrink-0 tabular-nums">{text}</dd>
+									</div>
+									<Progress
+										aria-hidden
+										value={Math.min(100, (used / total) * 100)}
+										className="h-1"
+									/>
+								</div>
+							))}
+						</dl>
+					</PaneSection>
+				}
+			>
+				{" "}
+				{series.some(({ samples }) => samples.length > 0) && (
+					<RunProgressChart series={series} />
+				)}
+				{setups.length > 0 && (
+					<PaneSection title={<Trans>Results by setup</Trans>}>
 						<table className="w-full table-fixed">
-							<caption className="sr-only">
-								<Trans>Results by setup</Trans>
-							</caption>
 							<thead className="text-muted-foreground text-xs">
 								<tr>
 									<th scope="col" className="h-7 w-2/5 text-left font-normal">
@@ -293,81 +318,56 @@ export function ExperimentRecordView({
 								))}
 							</tbody>
 						</table>
-					)}
-					<section>
-						<h2 className="mb-1.5 font-medium text-[13px]">
-							<Trans>Budget</Trans>
-						</h2>
-						<dl className="space-y-1.5">
-							{bars.map(({ key, label, used, total, text }) => (
-								<div
-									key={key}
-									className="grid grid-cols-[8rem_minmax(0,1fr)_5rem] items-center gap-3"
-								>
-									<dt className="truncate text-muted-foreground">{label}</dt>
-									<dd className="contents">
-										<Progress
-											aria-hidden
-											value={Math.min(100, (used / total) * 100)}
-											className="h-1"
-										/>
-										<span className="text-right tabular-nums">{text}</span>
-									</dd>
-								</div>
-							))}
-						</dl>
-					</section>
-					<section>
-						<h2 className="mb-1 font-medium text-[13px]">
-							<Trans context="training section">Runs</Trans>
-						</h2>
-						{runs.length === 0 ? (
-							<p className="text-muted-foreground">
-								<Trans>No runs yet</Trans>
-							</p>
-						) : (
-							<ul className="divide-y divide-border">
-								{runs.map((run) => (
-									<li key={run.id}>
-										<button
-											type="button"
-											onClick={() => onOpenRun(run.id)}
-											className="flex w-full min-w-0 items-start gap-2.5 py-2 text-left hover:bg-fill-hover focus-visible:outline focus-visible:-outline-offset-2"
-										>
-											<RunStatusGlyph status={run.status} className="mt-0.5" />
-											<span className="min-w-0 flex-1">
-												<span className="block truncate">
-													{run.name}
-													{run.seed !== null && (
-														<span className="ml-1.5 text-muted-foreground tabular-nums">
-															{t`seed ${formatNumber(run.seed)}`}
-														</span>
-													)}
-												</span>
-												{run.hypothesis && (
-													<span className="block text-muted-foreground text-xs">
-														{run.hypothesis}
-													</span>
-												)}
-												{run.conclusion && (
-													<span className="block text-xs">
-														{run.conclusion}
+					</PaneSection>
+				)}
+				<PaneSection
+					flush
+					title={<Trans context="training section">Runs</Trans>}
+				>
+					{runs.length === 0 ? (
+						<p className="px-3 py-2 text-muted-foreground">
+							<Trans>No runs yet</Trans>
+						</p>
+					) : (
+						<ul className="divide-y divide-border">
+							{runs.map((run) => (
+								<li key={run.id}>
+									<button
+										type="button"
+										onClick={() => onOpenRun(run.id)}
+										className="flex w-full min-w-0 items-start gap-2.5 px-3 py-2 text-left hover:bg-fill-hover focus-visible:outline focus-visible:-outline-offset-2"
+									>
+										<RunStatusGlyph status={run.status} className="mt-0.5" />
+										<span className="min-w-0 flex-1">
+											<span className="block truncate">
+												{run.name}
+												{run.seed !== null && (
+													<span className="ml-1.5 text-muted-foreground tabular-nums">
+														{t`seed ${formatNumber(run.seed)}`}
 													</span>
 												)}
 											</span>
-											{run.value !== null && (
-												<span className="shrink-0 tabular-nums">
-													{number(run.value)}
+											{run.hypothesis && (
+												<span className="block text-muted-foreground text-xs">
+													{run.hypothesis}
 												</span>
 											)}
-										</button>
-									</li>
-								))}
-							</ul>
-						)}
-					</section>
-				</div>
-			</main>
+											{run.conclusion && (
+												<span className="block text-xs">{run.conclusion}</span>
+											)}
+										</span>
+										{run.value !== null && (
+											<span className="shrink-0 tabular-nums">
+												{number(run.value)}
+											</span>
+										)}
+									</button>
+								</li>
+							))}
+						</ul>
+					)}
+				</PaneSection>
+			</PaneBody>
 		</div>
 	);
 }

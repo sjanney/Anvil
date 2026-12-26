@@ -14,7 +14,7 @@ export function SetupChanges({ changes }: { changes: SetupChange[] }) {
 		package: t`Package`,
 	};
 	return (
-		<dl className="grid max-h-48 grid-cols-[max-content_minmax(0,1fr)] gap-x-4 gap-y-1 overflow-y-auto rounded-lg bg-fill-hover px-3.5 py-2.5 text-[13px]">
+		<dl className="grid max-h-48 grid-cols-[max-content_minmax(0,1fr)] gap-x-4 gap-y-1 overflow-y-auto rounded-lg border border-border/70 bg-[var(--anvil-surface)] px-3.5 py-2.5 text-[13px]">
 			{changes.map(({ kind, name, before, after }) => (
 				<div key={`${kind}:${name ?? ""}`} className="contents">
 					<dt className="max-w-52 truncate text-muted-foreground" title={name}>

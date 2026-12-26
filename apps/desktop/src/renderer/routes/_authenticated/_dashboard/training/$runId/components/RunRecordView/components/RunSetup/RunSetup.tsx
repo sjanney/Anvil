@@ -8,6 +8,7 @@ import { AnvilDisclosure } from "renderer/routes/_authenticated/_dashboard/compo
 import { RunCommand } from "renderer/routes/_authenticated/_dashboard/components/RunCommand";
 import { useGpuLabel } from "renderer/routes/_authenticated/_dashboard/hooks/useGpuLabel";
 import type { RunCost } from "../../../../../../utils/runCost";
+import { PaneSection } from "../../../../../components/PaneSection";
 import type { RunRecord } from "../../../../../types";
 import { describeMachine } from "../../../../../utils/describeMachine";
 
@@ -178,7 +179,7 @@ export function RunSetup({
 		},
 	];
 	const list = (entries: typeof rows) => (
-		<dl className="grid grid-cols-[6.5rem_minmax(0,1fr)] gap-x-3 text-[13px]">
+		<dl className="grid grid-cols-[5.5rem_minmax(0,1fr)] gap-x-3 text-[13px]">
 			{entries
 				.filter(
 					({ value }) =>
@@ -196,34 +197,38 @@ export function RunSetup({
 		</dl>
 	);
 	return (
-		<section>
-			<div className="mb-1 flex flex-wrap items-center gap-1.5">
-				<h3 className="min-w-0 flex-1 font-medium text-[13px]">
-					<Trans>Setup</Trans>
-				</h3>
-				{onRepeatExactly && (
-					<Button
-						variant="outline"
-						size="xs"
-						disabled={isRelaunching}
-						onClick={onRepeatExactly}
-					>
-						<LuCopy aria-hidden />
-						<Trans>Repeat exactly</Trans>
-					</Button>
-				)}
-				{onNewSeed && (
-					<Button
-						variant="outline"
-						size="xs"
-						disabled={isRelaunching}
-						onClick={onNewSeed}
-					>
-						<LuDices aria-hidden />
-						<Trans>New seed</Trans>
-					</Button>
-				)}
-			</div>
+		<PaneSection
+			title={<Trans>Setup</Trans>}
+			actions={
+				(onRepeatExactly || onNewSeed) && (
+					<>
+						{" "}
+						{onRepeatExactly && (
+							<Button
+								variant="outline"
+								size="xs"
+								disabled={isRelaunching}
+								onClick={onRepeatExactly}
+							>
+								<LuCopy aria-hidden />
+								<Trans>Repeat exactly</Trans>
+							</Button>
+						)}
+						{onNewSeed && (
+							<Button
+								variant="outline"
+								size="xs"
+								disabled={isRelaunching}
+								onClick={onNewSeed}
+							>
+								<LuDices aria-hidden />
+								<Trans>New seed</Trans>
+							</Button>
+						)}
+					</>
+				)
+			}
+		>
 			{list(rows)}
 			<AnvilDisclosure
 				label={<Trans>Details</Trans>}
@@ -232,6 +237,6 @@ export function RunSetup({
 			>
 				{list(details)}
 			</AnvilDisclosure>
-		</section>
+		</PaneSection>
 	);
 }

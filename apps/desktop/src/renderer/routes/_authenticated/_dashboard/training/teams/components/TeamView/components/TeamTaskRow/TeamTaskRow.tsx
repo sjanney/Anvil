@@ -96,8 +96,8 @@ export function TeamTaskRow({
 	];
 
 	return (
-		<li className="border-border border-t">
-			<div className="group/row relative flex h-[30px] items-center gap-2 px-2 hover:bg-fill-hover">
+		<li>
+			<div className="group/row relative flex h-8 items-center gap-2 px-3 hover:bg-fill-hover">
 				<TeamTaskGlyph status={task.status} workerState={task.workerState} />
 				<button
 					type="button"
@@ -154,7 +154,7 @@ export function TeamTaskRow({
 			{isExpanded && (
 				<dl
 					id={detailsId}
-					className="grid select-text grid-cols-[6rem_minmax(0,1fr)] gap-x-3 gap-y-1.5 pt-1 pr-2 pb-3 pl-[30px]"
+					className="grid select-text grid-cols-[6rem_minmax(0,1fr)] gap-x-3 gap-y-1.5 pt-1 pr-3 pb-3 pl-[34px]"
 				>
 					{details
 						.filter(({ value }) => value)

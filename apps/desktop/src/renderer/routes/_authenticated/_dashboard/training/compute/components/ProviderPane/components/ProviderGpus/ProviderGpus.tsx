@@ -5,6 +5,7 @@ import { useFormat } from "@superset/i18n/use-format";
 import { Skeleton } from "@superset/ui/skeleton";
 import { cn } from "@superset/ui/utils";
 import { shortGpuName } from "../../../../../../utils/shortGpuName";
+import { PaneSection } from "../../../../../components/PaneSection";
 import { TABLE_CELL, TABLE_HEAD } from "../../../../../constants";
 
 export function ProviderGpus({
@@ -17,18 +18,15 @@ export function ProviderGpus({
 }) {
 	const { formatCurrency, formatNumber } = useFormat();
 	return (
-		<section className="min-w-0">
-			<h3 className="font-medium text-[13px]">
-				<Trans>GPUs and prices</Trans>
-			</h3>
+		<PaneSection title={<Trans>GPUs and prices</Trans>}>
 			{error ? (
-				<p role="alert" className="pt-1.5 text-[13px] text-muted-foreground">
+				<p role="alert" className="text-[13px] text-muted-foreground">
 					{errorMessage(error)}
 				</p>
 			) : !gpus ? (
 				<Skeleton className="mt-1.5 h-24 w-full" />
 			) : gpus.length === 0 ? (
-				<p className="pt-1.5 text-[13px]">
+				<p className="text-[13px]">
 					<Trans>No GPU is offered now.</Trans>
 				</p>
 			) : (
@@ -94,6 +92,6 @@ export function ProviderGpus({
 					</table>
 				</div>
 			)}
-		</section>
+		</PaneSection>
 	);
 }

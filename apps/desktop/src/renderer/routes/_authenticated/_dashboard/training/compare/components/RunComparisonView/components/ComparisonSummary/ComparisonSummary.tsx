@@ -1,6 +1,7 @@
 import { Trans } from "@lingui/react/macro";
 import { useFormat } from "@superset/i18n/use-format";
 import { LuInfo, LuTriangleAlert } from "react-icons/lu";
+import { PaneSummary } from "../../../../../components/PaneSummary";
 import type { RunRecord } from "../../../../../types";
 import {
 	headlineMetric,
@@ -33,9 +34,9 @@ export function ComparisonSummary({ runs }: { runs: RunRecord[] }) {
 				comparison.setups.some(({ runs }) => runs === 1)));
 	const metric = key ? metricLabel(key) : "";
 	return (
-		<section className="space-y-1.5 text-[13px]">
-			<p className="font-semibold text-[15px] leading-snug">
-				{!best || !comparison ? (
+		<PaneSummary
+			title={
+				!best || !comparison ? (
 					<Trans>No run is clearly best on the results so far.</Trans>
 				) : comparison.verdict === "single" ? (
 					best.runs > 1 ? (
@@ -48,25 +49,25 @@ export function ComparisonSummary({ runs }: { runs: RunRecord[] }) {
 					)
 				) : comparison.verdict === "close" ? (
 					<Trans>
-						Too close to call.{" "}
-						<span className="font-semibold">{best.name}</span> is slightly ahead
-						({metric} {number(best.mean)}), but the difference can come from the
+						Too close to call. <span>{best.name}</span> is slightly ahead (
+						{metric} {number(best.mean)}), but the difference can come from the
 						seed.
 					</Trans>
 				) : best.runs > 1 ? (
 					<Trans>
-						<span className="font-semibold">{best.name}</span> has the best
-						result: {metric} {number(best.mean)} on average
+						<span>{best.name}</span> has the best result: {metric}{" "}
+						{number(best.mean)} on average
 					</Trans>
 				) : (
 					<Trans>
-						<span className="font-semibold">{best.name}</span> has the best
-						result: {metric} {number(best.mean)}
+						<span>{best.name}</span> has the best result: {metric}{" "}
+						{number(best.mean)}
 					</Trans>
-				)}
-			</p>
+				)
+			}
+		>
 			{(datasets.size > 1 || unfinished || needsSeeds) && (
-				<ul className="space-y-1 text-muted-foreground">
+				<ul className="space-y-1">
 					{needsSeeds && (
 						<li className="flex items-start gap-2">
 							<LuInfo aria-hidden className="mt-0.5 size-3.5 shrink-0" />
@@ -98,6 +99,6 @@ export function ComparisonSummary({ runs }: { runs: RunRecord[] }) {
 					)}
 				</ul>
 			)}
-		</section>
+		</PaneSummary>
 	);
 }

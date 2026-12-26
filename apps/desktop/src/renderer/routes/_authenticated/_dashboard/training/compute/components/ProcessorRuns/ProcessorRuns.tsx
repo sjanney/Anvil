@@ -7,6 +7,7 @@ import type { ReactNode } from "react";
 import { useFormatBytes } from "../../../../hooks/useFormatBytes";
 import type { RunCost } from "../../../../utils/runCost";
 import { isContactLost } from "../../../../utils/runPlace";
+import { PaneSection } from "../../../components/PaneSection";
 import { RunStatusGlyph } from "../../../components/RunStatusGlyph";
 import { TABLE_CELL, TABLE_HEAD } from "../../../constants";
 import type { TrainingRunRow } from "../../../types";
@@ -91,12 +92,9 @@ export function ProcessorRuns({
 	].filter(({ read }) => shown.some((run) => read(run) !== null));
 
 	return (
-		<section className="min-w-0">
-			<h3 className="font-medium text-[13px]">
-				<Trans>Recent runs</Trans>
-			</h3>
+		<PaneSection title={<Trans>Recent runs</Trans>}>
 			{shown.length === 0 ? (
-				<p className="pt-1.5 text-[13px]">
+				<p className="text-[13px]">
 					<Trans>No runs here yet.</Trans>
 				</p>
 			) : (
@@ -171,6 +169,6 @@ export function ProcessorRuns({
 					</table>
 				</div>
 			)}
-		</section>
+		</PaneSection>
 	);
 }

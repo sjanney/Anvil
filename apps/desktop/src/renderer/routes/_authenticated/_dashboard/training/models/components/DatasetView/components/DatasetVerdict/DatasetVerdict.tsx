@@ -1,6 +1,7 @@
 import type { DatasetFormat } from "@anvil/core";
 import { Trans } from "@lingui/react/macro";
 import { useFormat } from "@superset/i18n/use-format";
+import { PaneSummary } from "../../../../../components/PaneSummary";
 
 /** Whether the built-in fine-tuning can read the rows, and what a row is. */
 export function DatasetVerdict({
@@ -12,15 +13,16 @@ export function DatasetVerdict({
 }) {
 	const { formatNumber } = useFormat();
 	return (
-		<section className="space-y-0.5">
-			<h2 className="font-semibold text-[15px] leading-snug">
-				{format ? (
+		<PaneSummary
+			title={
+				format ? (
 					<Trans>Ready for fine-tuning as it is</Trans>
 				) : (
 					<Trans>Needs some work before fine-tuning</Trans>
-				)}
-			</h2>
-			<p className="max-w-[96ch] text-[13px] text-muted-foreground tabular-nums">
+				)
+			}
+		>
+			<p className="tabular-nums">
 				{totalRows !== null && <Trans>{formatNumber(totalRows)} rows.</Trans>}{" "}
 				{format === "chat" ? (
 					<Trans>Each row is a conversation.</Trans>
@@ -40,6 +42,6 @@ export function DatasetVerdict({
 					</Trans>
 				)}
 			</p>
-		</section>
+		</PaneSummary>
 	);
 }

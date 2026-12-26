@@ -4,6 +4,7 @@ import { useFormat } from "@superset/i18n/use-format";
 import { cn } from "@superset/ui/utils";
 import { Link } from "@tanstack/react-router";
 import { isContactLost } from "../../../../utils/runPlace";
+import { PaneSection } from "../../../components/PaneSection";
 import { useRunStatusLabel } from "../../../hooks/useRunStatusLabel";
 import type { TrainingRunRow } from "../../../types";
 import { useProcessorName } from "../../hooks/useProcessorName";
@@ -35,10 +36,7 @@ export function RunTimeline({
 	const statusLabel = useRunStatusLabel();
 	const from = now - WINDOW_MS;
 	return (
-		<section className="min-w-0 space-y-2">
-			<h3 className="font-medium text-[13px]">
-				<Trans>Who used what, last 2 hours</Trans>
-			</h3>
+		<PaneSection title={<Trans>Who used what, last 2 hours</Trans>}>
 			<div className="grid grid-cols-[minmax(3rem,auto)_minmax(0,1fr)_auto] items-center gap-x-3 gap-y-1.5 text-[13px]">
 				{processors.map((processor) => {
 					const { spans, busy } = runSpans(
@@ -113,6 +111,6 @@ export function RunTimeline({
 					))}
 				</div>
 			</div>
-		</section>
+		</PaneSection>
 	);
 }

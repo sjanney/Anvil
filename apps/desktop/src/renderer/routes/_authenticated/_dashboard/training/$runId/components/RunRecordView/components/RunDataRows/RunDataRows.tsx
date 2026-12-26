@@ -1,5 +1,6 @@
 import { Trans } from "@lingui/react/macro";
 import { useFormat } from "@superset/i18n/use-format";
+import { PaneSection } from "../../../../../components/PaneSection";
 import { useSkipReasons } from "../../../../../hooks/useSkipReasons";
 import type { RunDataReport } from "../../../../../types";
 
@@ -36,10 +37,7 @@ export function RunDataRows({ report }: { report: RunDataReport }) {
 		})),
 	];
 	return (
-		<section>
-			<h3 className="mb-1 font-medium text-[13px]">
-				<Trans>Data rows</Trans>
-			</h3>
+		<PaneSection title={<Trans>Data rows</Trans>}>
 			<dl className="grid grid-cols-[minmax(0,16rem)_auto] justify-start gap-x-3 text-[13px]">
 				{rows.map(({ key, label, value }) => (
 					<div key={key} className="contents">
@@ -57,6 +55,6 @@ export function RunDataRows({ report }: { report: RunDataReport }) {
 					{id} {revision?.slice(0, HASH_LENGTH)}
 				</p>
 			))}
-		</section>
+		</PaneSection>
 	);
 }

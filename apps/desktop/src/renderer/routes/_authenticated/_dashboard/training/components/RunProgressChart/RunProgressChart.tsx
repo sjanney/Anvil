@@ -15,9 +15,8 @@ import {
 	SelectValue,
 } from "@superset/ui/select";
 import { Toggle } from "@superset/ui/toggle";
-import { cn } from "@superset/ui/utils";
 import { useReducedMotion } from "framer-motion";
-import { useRef, useState } from "react";
+import { type ReactNode, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import {
 	CartesianGrid,
@@ -29,12 +28,13 @@ import {
 	YAxis,
 } from "recharts";
 import { AnvilMetricNumber } from "../../../components/AnvilMetricNumber";
-import { RUN_COLORS, RUN_DASHES } from "../../constants";
+import { CHOICE, CHOICE_GROUP, RUN_COLORS, RUN_DASHES } from "../../constants";
 import {
 	defaultMetric,
 	metricFormat,
 	metricLabel,
 } from "../../utils/runMetrics";
+import { PaneSection } from "../PaneSection";
 import { CurveEndPoint } from "./components/CurveEndPoint";
 import { SavePictureButton } from "./components/SavePictureButton";
 import { useDragZoom } from "./hooks/useDragZoom";
@@ -46,6 +46,8 @@ interface RunProgressChartProps {
 	compact?: boolean;
 	/** The run still trains, so its last point is not its result. */
 	live?: boolean;
+	/** What the curve means. Follows the legend. */
+	children?: ReactNode;
 }
 
 const REDRAW_MS = 400;
@@ -56,6 +58,7 @@ export function RunProgressChart({
 	series,
 	compact = false,
 	live = false,
+	children,
 }: RunProgressChartProps) {
 	const { formatNumber } = useFormat();
 	const reducedMotion = useReducedMotion();
@@ -155,108 +158,8 @@ export function RunProgressChart({
 	const shortValue = (value: number) =>
 		formatNumber(value, metricFormat(metric, value));
 
-	return (
-		<section className={cn("min-w-0", !compact && "space-y-2")}>
-			<div
-				className={cn(
-					"flex flex-wrap items-center justify-between gap-2",
-					compact && "sr-only",
-				)}
-			>
-				<div className="flex items-baseline gap-2">
-					<h3 className="font-medium text-[13px]">
-						<Trans>Progress</Trans>
-					</h3>
-					{!compact && last?.run0 !== undefined && (
-						<AnvilMetricNumber
-							key={metric}
-							metric={metric}
-							value={last.run0}
-							className="text-[13px] text-muted-foreground tabular-nums"
-						/>
-					)}
-				</div>
-				{!compact && (
-					<div className="ml-auto flex items-center gap-1">
-						{isZoomed && (
-							<Button
-								type="button"
-								size="sm"
-								variant="ghost"
-								className="text-xs"
-								onClick={zoom.reset}
-							>
-								<Trans>Reset zoom</Trans>
-							</Button>
-						)}
-						{canTime && (
-							<Toggle
-								size="sm"
-								className="text-xs"
-								pressed={isTime}
-								onPressedChange={(pressed) => {
-									// The chosen range has the other unit.
-									zoom.reset();
-									setTime(pressed);
-								}}
-							>
-								<Trans>By time</Trans>
-							</Toggle>
-						)}
-						{canSmooth && (
-							<Toggle
-								size="sm"
-								className="text-xs"
-								pressed={isSmooth}
-								onPressedChange={setSmooth}
-							>
-								<Trans>Smooth</Trans>
-							</Toggle>
-						)}
-						{canLog && (
-							<Toggle
-								size="sm"
-								className="text-xs"
-								pressed={isLog}
-								onPressedChange={setLog}
-							>
-								<Trans>Log scale</Trans>
-							</Toggle>
-						)}
-						<SavePictureButton
-							title={metricLabel(metric)}
-							legend={shown.map(({ name, index }) => ({
-								name,
-								color: RUN_COLORS[index % RUN_COLORS.length] ?? "",
-								dash: RUN_DASHES[index % RUN_DASHES.length],
-							}))}
-							findChart={() =>
-								chartRef.current?.querySelector<SVGSVGElement>(
-									"svg.recharts-surface",
-								)
-							}
-						/>
-					</div>
-				)}
-				{!compact && metrics.length > 1 ? (
-					<Select value={metric} onValueChange={setSelectedMetric}>
-						<SelectTrigger className="h-8 min-w-32">
-							<SelectValue />
-						</SelectTrigger>
-						<SelectContent>
-							{metrics.map((key) => (
-								<SelectItem key={key} value={key}>
-									{metricLabel(key)}
-								</SelectItem>
-							))}
-						</SelectContent>
-					</Select>
-				) : (
-					<span className="text-muted-foreground text-xs">
-						{metricLabel(metric)}
-					</span>
-				)}
-			</div>
+	const chart = (
+		<>
 			<div ref={chartRef} className="relative">
 				<ChartContainer
 					config={config}
@@ -409,6 +312,118 @@ export function RunProgressChart({
 					))}
 				</ul>
 			)}
-		</section>
+		</>
+	);
+	if (compact)
+		return (
+			<section className="min-w-0">
+				<h3 className="sr-only">
+					<Trans>Progress</Trans>
+				</h3>
+				{chart}
+			</section>
+		);
+	return (
+		<PaneSection
+			title={<Trans>Progress</Trans>}
+			note={
+				last?.run0 !== undefined && (
+					<AnvilMetricNumber
+						key={metric}
+						metric={metric}
+						value={last.run0}
+						className="text-[13px] text-muted-foreground tabular-nums"
+					/>
+				)
+			}
+			actions={
+				<>
+					{isZoomed && (
+						<Button
+							type="button"
+							size="xs"
+							variant="ghost"
+							onClick={zoom.reset}
+						>
+							<Trans>Reset zoom</Trans>
+						</Button>
+					)}
+					{(canTime || canSmooth || canLog) && (
+						<div className={CHOICE_GROUP}>
+							{canTime && (
+								<Toggle
+									className={CHOICE}
+									pressed={isTime}
+									onPressedChange={(pressed) => {
+										// The chosen range has the other unit.
+										zoom.reset();
+										setTime(pressed);
+									}}
+								>
+									<Trans>By time</Trans>
+								</Toggle>
+							)}
+							{canSmooth && (
+								<Toggle
+									className={CHOICE}
+									pressed={isSmooth}
+									onPressedChange={setSmooth}
+								>
+									<Trans>Smooth</Trans>
+								</Toggle>
+							)}
+							{canLog && (
+								<Toggle
+									className={CHOICE}
+									pressed={isLog}
+									onPressedChange={setLog}
+								>
+									<Trans>Log scale</Trans>
+								</Toggle>
+							)}
+						</div>
+					)}
+					{metrics.length > 1 ? (
+						<Select value={metric} onValueChange={setSelectedMetric}>
+							<SelectTrigger
+								size="sm"
+								className="min-w-28 text-xs data-[size=sm]:h-6"
+							>
+								<SelectValue />
+							</SelectTrigger>
+							<SelectContent>
+								{metrics.map((key) => (
+									<SelectItem key={key} value={key}>
+										{metricLabel(key)}
+									</SelectItem>
+								))}
+							</SelectContent>
+						</Select>
+					) : (
+						<span className="text-muted-foreground text-xs">
+							{metricLabel(metric)}
+						</span>
+					)}
+					<SavePictureButton
+						title={metricLabel(metric)}
+						legend={shown.map(({ name, index }) => ({
+							name,
+							color: RUN_COLORS[index % RUN_COLORS.length] ?? "",
+							dash: RUN_DASHES[index % RUN_DASHES.length],
+						}))}
+						findChart={() =>
+							chartRef.current?.querySelector<SVGSVGElement>(
+								"svg.recharts-surface",
+							)
+						}
+					/>
+				</>
+			}
+		>
+			<div className="space-y-2">
+				{chart}
+				{children}
+			</div>
+		</PaneSection>
 	);
 }

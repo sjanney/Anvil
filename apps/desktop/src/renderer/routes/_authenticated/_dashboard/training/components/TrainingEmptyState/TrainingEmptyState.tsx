@@ -11,26 +11,26 @@ export function TrainingEmptyState({
 }) {
 	return (
 		<div className="grid items-start gap-4 @min-[820px]:grid-cols-[minmax(0,1fr)_minmax(18rem,1fr)]">
-			<section className="space-y-4 rounded-xl border border-border bg-card p-5">
+			<section className="space-y-3 rounded-lg border border-border/70 bg-[var(--anvil-surface)] p-4">
 				<LuActivity
 					aria-hidden
 					className="size-5 text-[var(--anvil-ink-blue)]"
 				/>
-				<h2 className="font-medium text-xl tracking-tight">
+				<h2 className="font-semibold text-lg leading-6 tracking-tight">
 					<Trans>No runs yet</Trans>
 				</h2>
 				<div className="flex flex-wrap gap-2">
-					<Button size="sm" onClick={() => onAskAgent()}>
+					<Button size="xs" onClick={() => onAskAgent()}>
 						<LuBot aria-hidden />
 						<Trans>Create with AI</Trans>
 					</Button>
-					<Button asChild size="sm" variant="outline">
+					<Button asChild size="xs" variant="outline">
 						<Link to="/training" search={{ newRun: true }}>
 							<LuPlus aria-hidden />
 							<Trans>New run</Trans>
 						</Link>
 					</Button>
-					<Button asChild size="sm" variant="ghost">
+					<Button asChild size="xs" variant="ghost">
 						<Link to="/training/compute">
 							<Trans>Check my setup</Trans>
 						</Link>
