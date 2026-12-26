@@ -112,6 +112,9 @@ test("latestSample reads the newest value of the main metric", () => {
 		]),
 	).toEqual({ key: "loss", value: 1, step: 2 });
 	expect(latestSample([])).toBeNull();
+	expect(
+		latestSample([{ step: 1, values: { trained_tokens: 9, val_bpb: 2 } }])?.key,
+	).toBe("val_bpb");
 });
 
 test("metricLabel turns a metric key into words", () => {

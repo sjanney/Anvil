@@ -103,6 +103,29 @@ export const ByTime: Story = {
 	},
 };
 
+const counted = (name: string, tokensPerStep: number) => ({
+	name,
+	samples: timed(name, 2).samples.map(({ step, values }) => ({
+		step,
+		values: { ...values, trained_tokens: step * tokensPerStep },
+	})),
+});
+
+export const ByTokens: Story = {
+	args: { series: [counted("Short rows", 400), counted("Long rows", 1600)] },
+	play: async ({ canvas, canvasElement }) => {
+		const lastTick = () =>
+			[
+				...canvasElement.querySelectorAll(
+					".recharts-xAxis .recharts-cartesian-axis-tick-value",
+				),
+			].at(-1)?.textContent;
+		await waitFor(() => expect(lastTick()).toBe("390"));
+		await userEvent.click(canvas.getByRole("button", { name: "By tokens" }));
+		await waitFor(() => expect(lastTick()).toBe("624K"));
+	},
+};
+
 export const NoLogScaleForZero: Story = {
 	args: {
 		series: [

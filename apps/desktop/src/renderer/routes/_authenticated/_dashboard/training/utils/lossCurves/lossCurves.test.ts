@@ -36,6 +36,15 @@ test("lossCurves draws both losses under one name and keeps other metrics", () =
 	expect(lossCurves([{ step: 1, values: { loss: 1 } }])).toBeNull();
 });
 
+test("lossCurves keeps the token count of both, so a chart can use it", () => {
+	const curves = lossCurves([
+		{ step: 5, values: { loss: 2, val_loss: 3, trained_tokens: 900 } },
+	]);
+	const expected = [{ step: 5, values: { loss: 3, trained_tokens: 900 } }];
+	expect(curves?.validation).toEqual(expected);
+	expect(curves?.training[0]?.values).toEqual({ loss: 2, trained_tokens: 900 });
+});
+
 test("validationAt reads the step from the checkpoint name", () => {
 	const samples = run([0.9, 0.7], [1, 1]);
 	expect(validationAt(samples, "step-100")).toBe(0.7);

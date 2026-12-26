@@ -268,12 +268,14 @@ def require_number(value, what, step):
 def fit(backend, train, validation):
     batches = train_batches(train)
     data = hashlib.sha256(json.dumps([tokens for tokens, _ in train]).encode()).hexdigest()
-    start, recent = 0, []
+    start, recent, tokens = 0, [], 0
     if resume:
         state_file = Path(resume) / "training_state.json"
         if state_file.exists():
             state = json.loads(state_file.read_text())
             start, recent = state["step"], state["recent"]
+            # An older checkpoint did not count them, and a part of the count would mislead.
+            tokens = state.get("tokens")
             if start >= args.steps:
                 sys.exit(f"This checkpoint already has {start} of {args.steps} steps, so there is nothing left to train.")
             backend.restore(Path(resume))
@@ -286,6 +288,9 @@ def fit(backend, train, validation):
         else:
             print("This checkpoint has no optimizer, step or data position. Its weights continue, but the optimizer is new and the step count starts again at 0.")
 
+    def seen():
+        return {} if tokens is None else {"trained_tokens": tokens}
+
     def validate(step):
         total, count = 0.0, 0
         for at in range(0, len(validation), args.batch_size):
@@ -295,7 +300,7 @@ def fit(backend, train, validation):
             total += loss * learned
             count += learned
         require_number(total / count, "validation loss", step)
-        log(step, validation_loss=total / count)
+        log(step, validation_loss=total / count, **seen())
         return total / count
 
     def save(step, validation_loss):
@@ -304,7 +309,7 @@ def fit(backend, train, validation):
         shutil.rmtree(partial, ignore_errors=True)
         partial.mkdir()
         backend.save(partial)
-        (partial / "training_state.json").write_text(json.dumps({"step": step, "data": data, "recent": recent}))
+        (partial / "training_state.json").write_text(json.dumps({"step": step, "data": data, "recent": recent, "tokens": tokens}))
         (partial / "history.jsonl").write_text("".join(line + "\n" for line in history))
         (partial / "anvil_checkpoint.json").write_text(json.dumps({"step": step, "validation_loss": validation_loss}))
         shutil.rmtree(final, ignore_errors=True)
@@ -313,13 +318,21 @@ def fit(backend, train, validation):
     if not start:
         validate(0)
     started, step = time.monotonic(), start
+    read, training = 0, 0.0
     for step in range(start + 1, args.steps + 1):
-        loss, norm = backend.step(*collate(batch_of(train, batches, step)))
+        before = time.monotonic()
+        batch = batch_of(train, batches, step)
+        loss, norm = backend.step(*collate(batch))
+        training += time.monotonic() - before
+        size = sum(len(sequence) for sequence, _ in batch)
+        read += size
+        if tokens is not None:
+            tokens += size
         require_number(loss, "training loss", step)
         require_number(norm, "gradient", step)
         recent.append(loss)
         if step % report_every == 0 or step == args.steps:
-            log(step, loss=sum(recent) / len(recent), gradient_norm=norm)
+            log(step, loss=sum(recent) / len(recent), gradient_norm=norm, **seen())
             recent = []
         if stopping or step % eval_every == 0 or step == args.steps:
             # validate gives up when Anvil asks to stop, because it waits only a short time.
@@ -329,6 +342,8 @@ def fit(backend, train, validation):
                 break
     seconds = time.monotonic() - started
     usage = {"steps_per_minute": 60 * (step - start) / seconds} if step > start and seconds else {}
+    if training:
+        usage["trained_tokens_per_second"] = read / training
     return {**usage, **backend.usage()}
 
 def load_data(tokenizer):

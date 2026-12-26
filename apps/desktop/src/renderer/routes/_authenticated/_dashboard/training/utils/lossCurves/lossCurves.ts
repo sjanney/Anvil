@@ -1,4 +1,5 @@
 import type { RunMetricSample } from "@anvil/core";
+import { isTrainedTokens } from "../runMetrics";
 
 const VALIDATION =
 	/^(eval|val|valid|validation|test|held_?out)(_|\/|\b).*loss$/i;
@@ -41,10 +42,15 @@ export function lossCurves(samples: readonly RunMetricSample[]): {
 			} = values;
 			return { ...at, values: loss === undefined ? rest : { ...rest, loss } };
 		}),
-		validation: curve(samples, validationKey).map(({ value, ...at }) => ({
-			...at,
-			values: { loss: value },
-		})),
+		validation: samples.flatMap(({ values, ...at }) => {
+			const loss = values[validationKey];
+			if (loss === undefined || !Number.isFinite(loss)) return [];
+			// The chart can use them as its axis.
+			const tokens = Object.entries(values).filter(([key]) =>
+				isTrainedTokens(key),
+			);
+			return [{ ...at, values: { ...Object.fromEntries(tokens), loss } }];
+		}),
 	};
 }
 
