@@ -66,7 +66,8 @@ reduced motion, the whole timeline is visible.
 
 - The app pictures and the clips are captures of the real app in a custom cream theme. The
   approval, chat, Compute, Models and Teams pictures use demo mode. The fine-tune and Playground
-  ones show real runs of SmolLM2-135M on an M4 Pro.
+  ones show a real run of SmolLM2-135M on four Linux CPU cores, with made-up support tickets.
+  The clip plays the form at 1.25 times the speed and the training at 24 times.
 - `hero.mp4` and `experiment.webp` show a real experiment: `blog/data/train.py` with five setups
   and three seeds, on four Linux CPU cores. The middle of the clip plays at 6 times the speed.
   Scroll bars and pop-up messages are hidden.

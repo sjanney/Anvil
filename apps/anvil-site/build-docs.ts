@@ -44,7 +44,7 @@ const PAGES: Page[] = [
 		picture: {
 			name: "fine-tune",
 			plate: "tools",
-			alt: "A finished fine-tune of SmolLM2-135M, with its training and validation loss curves.",
+			alt: "A fine-tune of SmolLM2-135M at its last step, with its training and validation loss curves.",
 		},
 	},
 	{
