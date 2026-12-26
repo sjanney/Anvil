@@ -4,9 +4,13 @@ import { metricDirection } from "../bestRunByMetric";
 export type RunSort =
 	| { by: "date" }
 	| { by: "duration" }
+	| { by: "size" }
 	| { by: "metric"; key: string };
 
-type SortableRun = Pick<TrainingRunRow, "startedAt" | "finishedAt" | "metrics">;
+type SortableRun = Pick<
+	TrainingRunRow,
+	"startedAt" | "finishedAt" | "metrics" | "bytes"
+>;
 
 /** The metrics that can be best or worst. Others, such as a step count, have no order that helps. */
 export function sortableMetrics(runs: readonly SortableRun[]) {
@@ -15,7 +19,7 @@ export function sortableMetrics(runs: readonly SortableRun[]) {
 		.sort();
 }
 
-/** Best result or longest run first. Runs without a value come last, and keep their order. */
+/** Best result, longest or largest run first. Runs without a value come last, and keep their order. */
 export function sortRuns<Run extends SortableRun>(
 	runs: readonly Run[],
 	sort: RunSort,
@@ -28,9 +32,11 @@ export function sortRuns<Run extends SortableRun>(
 		const value =
 			sort.by === "metric"
 				? run.metrics?.[sort.key]
-				: run.startedAt === null
-					? undefined
-					: (run.finishedAt ?? now) - run.startedAt;
+				: sort.by === "size"
+					? run.bytes
+					: run.startedAt === null
+						? undefined
+						: (run.finishedAt ?? now) - run.startedAt;
 		return value === undefined || !Number.isFinite(value)
 			? Number.POSITIVE_INFINITY
 			: value * sign;

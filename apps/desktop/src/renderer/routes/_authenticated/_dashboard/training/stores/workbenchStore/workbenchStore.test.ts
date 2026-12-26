@@ -14,3 +14,23 @@ test("remembers the chat of a page, and drops the oldest past the limit", () => 
 	expect(Object.keys(chats).at(-1)).toBe("/training/1");
 	expect(localStorage.getItem("anvil-workbench")).toContain("workspace-again");
 });
+
+test("keeps a filter once, and removes it", () => {
+	const { saveFilter, removeFilter } = useWorkbenchStore.getState();
+	const filter = {
+		filter: { text: "Lora ", status: "failed", projectId: null },
+		sort: { by: "size" },
+	} as const;
+	const same = {
+		...filter,
+		filter: { ...filter.filter, text: "lora", tag: null },
+	};
+	saveFilter(filter);
+	saveFilter(same);
+	saveFilter({ ...filter, sort: { by: "date" } });
+	expect(useWorkbenchStore.getState().savedFilters).toHaveLength(2);
+	removeFilter(filter);
+	expect(useWorkbenchStore.getState().savedFilters).toEqual([
+		{ ...filter, sort: { by: "date" } },
+	]);
+});

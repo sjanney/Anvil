@@ -323,6 +323,11 @@ function respond(path: string, input: Record<string, unknown>) {
 			update((state) => ({ ...state, limits }));
 			return limits;
 		}
+		case "anvilRuns.runSizes":
+			return demo.runs.map(({ id, artifacts }) => ({
+				id,
+				bytes: artifacts.checkpoints.length * 132_000_000,
+			}));
 		case "anvilRuns.storage": {
 			const runs = demo.runs
 				.filter(({ artifacts }) => artifacts.checkpoints.length > 0)

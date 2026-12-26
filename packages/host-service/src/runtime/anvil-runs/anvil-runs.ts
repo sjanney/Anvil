@@ -1427,7 +1427,8 @@ export class AnvilRuns {
 	}
 
 	/** The disk space of each run, largest first. */
-	async storage() {
+	/** The bytes that each run uses on this machine, the largest first. */
+	async runSizes() {
 		const runs = this.db
 			.select({ id: anvilTrainingRuns.id, spec: anvilTrainingRuns.spec })
 			.from(anvilTrainingRuns)
@@ -1441,7 +1442,11 @@ export class AnvilRuns {
 				bytes: await folderBytes(join(this.outputRoot, id)),
 			});
 		}
-		sizes.sort((a, b) => b.bytes - a.bytes);
+		return sizes.sort((a, b) => b.bytes - a.bytes);
+	}
+
+	async storage() {
+		const sizes = await this.runSizes();
 		return {
 			freeBytes: this.freeDiskBytes(),
 			runsBytes: sizes.reduce((sum, { bytes }) => sum + bytes, 0),

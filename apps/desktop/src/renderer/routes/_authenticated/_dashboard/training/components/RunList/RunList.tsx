@@ -7,12 +7,14 @@ import { Skeleton } from "@superset/ui/skeleton";
 import { cn } from "@superset/ui/utils";
 import type { KeyboardEvent } from "react";
 import { LuFlaskConical } from "react-icons/lu";
+import { useFormatBytes } from "../../../hooks/useFormatBytes";
 import type { NeedsYouItem } from "../../../utils/needsYouItems";
 import { RUN_COLORS } from "../../constants";
+import { useSortLabel } from "../../hooks/useSortLabel";
 import type { TrainingRunRow } from "../../types";
 import { distinctNames } from "../../utils/distinctNames";
 import type { RunListGroup } from "../../utils/groupRuns";
-import { metricFormat, metricLabel } from "../../utils/runMetrics";
+import { metricFormat } from "../../utils/runMetrics";
 import type { RunSort } from "../../utils/sortRuns";
 import { RunListRow } from "../RunListRow";
 import { NeedsYouRow } from "./components/NeedsYouRow";
@@ -74,7 +76,8 @@ export function RunList({
 	const { t } = useLingui();
 	const { formatNumber } = useFormat();
 
-	const sortLabel = sort.by === "metric" ? metricLabel(sort.key) : t`Duration`;
+	const formatBytes = useFormatBytes();
+	const sortLabel = useSortLabel()(sort);
 	/** What the list is sorted by, so that the order explains itself. */
 	const sortedValue = (run: TrainingRunRow) => {
 		if (sort.by === "date") return undefined;
@@ -82,6 +85,8 @@ export function RunList({
 			return run.startedAt === null
 				? "—"
 				: formatElapsed(run.startedAt, run.finishedAt ?? now);
+		if (sort.by === "size")
+			return run.bytes === undefined ? "—" : formatBytes(run.bytes);
 		const value = run.metrics?.[sort.key];
 		return value === undefined
 			? "—"
