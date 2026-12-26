@@ -51,6 +51,9 @@ export function briefRow(run: RunRow) {
 		experimentId: run.experimentId ?? undefined,
 		createdAt: run.createdAt,
 		finishedAt: run.finishedAt ?? undefined,
+		tags: run.tags?.length ? run.tags : undefined,
+		pinned: run.pinnedAt ? true : undefined,
+		archived: run.archivedAt ? true : undefined,
 		metrics: shown.length > 0 ? Object.fromEntries(shown) : undefined,
 	};
 }
@@ -60,13 +63,14 @@ export interface RunFilter {
 	projectId?: string;
 	status?: string;
 	experiment?: string;
+	tag?: string;
 }
 
 export async function listRuns(
 	client: ReturnType<typeof localRunClient>,
-	{ limit = 20, projectId, status, experiment }: RunFilter,
+	{ limit = 20, projectId, status, experiment, tag }: RunFilter,
 ) {
-	const filtered = Boolean(projectId || status || experiment);
+	const filtered = Boolean(projectId || status || experiment || tag);
 	const runs = await client.anvilRuns.list.query({
 		limit: filtered ? 5000 : limit,
 	});
@@ -75,7 +79,9 @@ export async function listRuns(
 			(run) =>
 				(!projectId || run.projectId === projectId) &&
 				(!status || run.status === status) &&
-				(!experiment || run.experimentId === experiment),
+				(!experiment || run.experimentId === experiment) &&
+				(!tag ||
+					run.tags?.some((own) => own.toLowerCase() === tag.toLowerCase())),
 		)
 		.slice(0, limit);
 }

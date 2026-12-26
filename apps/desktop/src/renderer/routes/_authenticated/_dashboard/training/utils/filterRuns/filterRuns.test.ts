@@ -40,3 +40,18 @@ test("does not search inside a script that the command carries", () => {
 	expect(find("chat")).toEqual([]);
 	expect(find("steps=200")).toHaveLength(1);
 });
+
+test("finds runs by tag, and shows archived ones only when asked", () => {
+	const [first, second] = RUNS;
+	if (!first || !second) throw new Error("No sample runs.");
+	const runs = [
+		{ ...first, id: "tagged", tags: ["support"] },
+		{ ...second, id: "hidden", tags: ["support"], archivedAt: 1 },
+		{ ...second, id: "plain" },
+	];
+	const ids = (filter: object) =>
+		filterRuns(runs, { ...ALL, ...filter }, PROJECT_NAMES).map(({ id }) => id);
+	expect(ids({})).toEqual(["tagged", "plain"]);
+	expect(ids({ text: "supp", tag: "support" })).toEqual(["tagged"]);
+	expect(ids({ status: "archived" })).toEqual(["hidden"]);
+});

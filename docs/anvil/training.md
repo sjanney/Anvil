@@ -166,7 +166,7 @@ only the host on the same machine.
 | Tools | Do |
 | --- | --- |
 | `run_launch`, `run_fine_tune`, `run_propose`, `run_again`, `run_resume`, `run_cancel` | Start, repeat and stop runs |
-| `run_list`, `run_get`, `run_logs`, `checkpoints_list`, `run_note`, `run_branch` | Read runs, save notes, make a branch |
+| `run_list`, `run_get`, `run_logs`, `checkpoints_list`, `run_note`, `run_label`, `run_branch` | Read runs, save notes, rename and tag runs, make a branch |
 | `run_evaluate`, `test_sets_list`, `test_set_save`, `run_answers`, `model_ask`, `runs_compare`, `run_code_diff` | Judge models and runs |
 | `dataset_check` | Find problems in a dataset |
 | `models_search`, `datasets_search`, `dataset_preview`, `projects_list`, `places_list`, `compute_status` | Find models, data and machines |
@@ -212,6 +212,12 @@ follow them, open a worker, or stop one.
 The lead starts workers without approval. If you want to see the plan first, say so
 in your request. Anvil never merges the branches or deletes the workspaces of a
 team. Teams run on one machine and continue after you restart Anvil.
+
+**Find runs again.** The menu of a run has **Name and tags**, **Pin** and
+**Archive**. The search finds tags too, and the filter shows the runs of one tag.
+A pinned run stays at the top, however old it is. An archived run is hidden until
+you choose **Archived** in the filter. Its files stay, and its experiment still
+counts it. Agents use the same names and tags.
 
 **Needs you**, at the top of **Runs**, lists all that waits for a person: run
 plans, runs that failed or do not answer, workers with a question or a permission

@@ -21,6 +21,7 @@ Use the Anvil MCP tools when you have them. Anvil gives them to Claude and Codex
 | Continue from a checkpoint | `run_resume` | `anvil run resume ID` |
 | Compare runs | `runs_compare`, `run_code_diff` | `anvil run compare ID ID` |
 | Score a model | `run_evaluate`, `run_answers` | `anvil run evaluate --examples FILE` |
+| Rename, tag, pin or archive a run | `run_label` | `anvil run label ID --tags "support,rank 16"` |
 | Save what you learned | `run_note` | `anvil run note ID --conclusion "..."` |
 
 For "make this better" or any other goal that needs several runs, use the `anvil-run-experiments` skill. To judge a trained model, use `anvil-evaluate-model`.

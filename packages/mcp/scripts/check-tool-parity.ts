@@ -113,6 +113,7 @@ const CLI_ONLY = new Set([
 	"run experiment stop",
 	"run fine-tune",
 	"run get",
+	"run label",
 	"run launch",
 	"run limits",
 	"run list",

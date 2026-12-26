@@ -685,6 +685,30 @@ test("the branch of a run says what the run showed, and is made once", async () 
 	}
 });
 
+test("a run can be renamed, tagged and pinned, and archived when it ended", async () => {
+	using host = setup();
+	const runs = host.open();
+	runs.enqueue("project", spec("old"), "old");
+	expect(() => runs.label("old", { archived: true })).toThrow("has not ended");
+	host.children[0]?.emit("close", 0);
+	await until(() => runs.find("old")?.finishedAt !== null);
+	runs.label("old", { name: "Best", tags: ["support"], pinned: true });
+	expect(runs.label("old", { archived: true })).toMatchObject({
+		spec: { name: "Best", command: "python3" },
+		tags: ["support"],
+		pinnedAt: expect.any(Number),
+		archivedAt: expect.any(Number),
+	});
+	expect(runs.label("old", { archived: false }).archivedAt).toBeNull();
+
+	runs.enqueue("project", spec("new"), "new");
+	const ids = (withPinned: boolean) =>
+		runs.list(1, withPinned).map(({ id }) => id);
+	expect(ids(false)).toEqual(["new"]);
+	expect(ids(true)).toEqual(["new", "old"]);
+	await runs.stop();
+});
+
 test("an agent cannot start the same trial a second time while the first one is open", async () => {
 	const repo = mkdtempSync(join(tmpdir(), "anvil-repo-"));
 	try {

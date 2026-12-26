@@ -27,7 +27,7 @@ import { RunCheckpoints } from "./components/RunCheckpoints";
 import { RunDataRows } from "./components/RunDataRows";
 import { RunFitNote } from "./components/RunFitNote";
 import { RunHints } from "./components/RunHints";
-import { RunMenu } from "./components/RunMenu";
+import { RunMenu, type RunMenuLabels } from "./components/RunMenu";
 import { type RunNoteKey, RunNotes } from "./components/RunNotes";
 import { RunOutput } from "./components/RunOutput";
 import { RunResults } from "./components/RunResults";
@@ -49,6 +49,7 @@ export interface RunRecordViewProps {
 	waitAction?: ReactNode;
 	now: number;
 	isCanceling: boolean;
+	labels?: RunMenuLabels;
 	/** What is on screen is old, and Anvil is asking again. */
 	isRetrying?: boolean;
 	isRelaunching: boolean;
@@ -97,6 +98,7 @@ export function RunRecordView({
 	onRelaunch,
 	onAskAgent,
 	onSaveNote,
+	labels,
 	onOpenFolder,
 	onCreateBranch,
 	onExport,
@@ -135,6 +137,7 @@ export function RunRecordView({
 		placeName,
 		run.finishedAt && formatRelativeTime(run.finishedAt, now),
 		run.startedAt && formatElapsed(run.startedAt, run.finishedAt ?? now),
+		run.tags?.map((tag) => `#${tag}`).join(" "),
 	].filter(Boolean);
 	const output = (
 		<RunOutput logTail={run.logTail} logTruncated={run.logTruncated} />
@@ -215,6 +218,7 @@ export function RunRecordView({
 						)}
 						<RunMenu
 							canDelete={!isActive}
+							labels={labels}
 							onOpenFolder={() => onOpenFolder()}
 							onCreateBranch={
 								run.provenance?.snapshot ? onCreateBranch : undefined

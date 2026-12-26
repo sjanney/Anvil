@@ -1,1 +1,1 @@
-export { RunMenu } from "./RunMenu";
+export { RunMenu, type RunMenuLabels } from "./RunMenu";

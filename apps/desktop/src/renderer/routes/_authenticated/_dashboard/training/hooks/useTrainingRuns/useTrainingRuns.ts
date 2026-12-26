@@ -28,7 +28,8 @@ export function useTrainingRuns(
 		queryKey:
 			limit === RUNS_PAGE ? [...runsKey, "list"] : [...runsKey, "list", limit],
 		queryFn: () =>
-			client?.anvilRuns.list.query({ limit }) ?? Promise.resolve([]),
+			client?.anvilRuns.list.query({ limit, withPinned: true }) ??
+			Promise.resolve([]),
 		placeholderData: keepPreviousData,
 		enabled: !!client,
 		retry: false,

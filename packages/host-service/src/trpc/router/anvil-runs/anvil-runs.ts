@@ -8,6 +8,7 @@ import {
 	type RunPlace,
 	type RunSpec,
 	runAlertSchema,
+	runLabelsSchema,
 	runPlaceSchema,
 	runSpecSchema,
 	trainingLimitsSchema,
@@ -561,8 +562,18 @@ export const anvilRunsRouter = router({
 		};
 	}),
 	list: localRun
-		.input(z.object({ limit: z.number().int().min(1).max(5000) }).optional())
-		.query(({ ctx, input }) => ctx.anvilRuns.listWithMetrics(input?.limit)),
+		.input(
+			z
+				.object({
+					limit: z.number().int().min(1).max(5000),
+					/** Adds pinned runs that are older than the limit allows. */
+					withPinned: z.boolean().optional(),
+				})
+				.optional(),
+		)
+		.query(({ ctx, input }) =>
+			ctx.anvilRuns.listWithMetrics(input?.limit, input?.withPinned),
+		),
 	checkpoints: localRun.query(({ ctx }) => ctx.anvilRuns.openCheckpoints()),
 	answers: localRun
 		.input(runId)
@@ -721,6 +732,11 @@ export const anvilRunsRouter = router({
 		)
 		.mutation(({ ctx, input: { id, ...notes } }) =>
 			ctx.anvilRuns.note(id, notes),
+		),
+	label: localRun
+		.input(runId.extend(runLabelsSchema.shape))
+		.mutation(({ ctx, input: { id, ...labels } }) =>
+			ctx.anvilRuns.label(id, labels),
 		),
 	limits: localRun.query(({ ctx }) => ctx.anvilRuns.limits()),
 	setLimits: localRun

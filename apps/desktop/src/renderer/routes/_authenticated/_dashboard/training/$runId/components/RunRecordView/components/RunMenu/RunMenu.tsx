@@ -4,24 +4,40 @@ import {
 	DropdownMenu,
 	DropdownMenuContent,
 	DropdownMenuItem,
+	DropdownMenuSeparator,
 	DropdownMenuTrigger,
 } from "@superset/ui/dropdown-menu";
 import {
+	LuArchive,
+	LuArchiveRestore,
 	LuEllipsis,
 	LuFolderOpen,
 	LuFolderOutput,
 	LuGitBranch,
+	LuPin,
+	LuPinOff,
+	LuTag,
 	LuTrash2,
 } from "react-icons/lu";
 
+export interface RunMenuLabels {
+	isPinned: boolean;
+	isArchived: boolean;
+	onEdit: () => void;
+	onPin: (isPinned: boolean) => void;
+	onArchive: (isArchived: boolean) => void;
+}
+
 export function RunMenu({
 	canDelete,
+	labels,
 	onOpenFolder,
 	onCreateBranch,
 	onExport,
 	onDelete,
 }: {
 	canDelete: boolean;
+	labels?: RunMenuLabels;
 	onOpenFolder: () => void;
 	/** Without it, Anvil has no saved code for the run. */
 	onCreateBranch?: () => void;
@@ -42,6 +58,39 @@ export function RunMenu({
 				</Button>
 			</DropdownMenuTrigger>
 			<DropdownMenuContent align="end">
+				{labels && (
+					<>
+						<DropdownMenuItem onSelect={labels.onEdit}>
+							<LuTag aria-hidden />
+							<Trans>Name and tags</Trans>
+						</DropdownMenuItem>
+						<DropdownMenuItem onSelect={() => labels.onPin(!labels.isPinned)}>
+							{labels.isPinned ? (
+								<LuPinOff aria-hidden />
+							) : (
+								<LuPin aria-hidden />
+							)}
+							{labels.isPinned ? <Trans>Unpin</Trans> : <Trans>Pin</Trans>}
+						</DropdownMenuItem>
+						{canDelete && (
+							<DropdownMenuItem
+								onSelect={() => labels.onArchive(!labels.isArchived)}
+							>
+								{labels.isArchived ? (
+									<LuArchiveRestore aria-hidden />
+								) : (
+									<LuArchive aria-hidden />
+								)}
+								{labels.isArchived ? (
+									<Trans context="training run">Unarchive</Trans>
+								) : (
+									<Trans context="training run">Archive</Trans>
+								)}
+							</DropdownMenuItem>
+						)}
+						<DropdownMenuSeparator />
+					</>
+				)}
 				<DropdownMenuItem onSelect={onOpenFolder}>
 					<LuFolderOpen aria-hidden />
 					<Trans>Open folder</Trans>

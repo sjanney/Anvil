@@ -16,6 +16,7 @@ import {
 	minFreeDiskGiB,
 	newestFirst,
 	type RunConfiguration,
+	type RunLabels,
 	type RunPlace,
 	type RunProvenance,
 	type RunSpec,
@@ -38,6 +39,7 @@ import {
 	isNull,
 	ne,
 	or,
+	type SQL,
 	sql,
 } from "drizzle-orm";
 import {
@@ -323,7 +325,16 @@ export class AnvilRuns {
 			await this.recovery.promise;
 	}
 
-	list(limit = 100) {
+	/** The newest runs. The pinned ones come too, however old they are. */
+	list(limit = 100, withPinned = false) {
+		const newest = this.rows(undefined, limit);
+		if (!withPinned || newest.length < limit) return newest;
+		const known = new Set(newest.map(({ id }) => id));
+		const pinned = this.rows(isNotNull(anvilTrainingRuns.pinnedAt), limit);
+		return [...newest, ...pinned.filter(({ id }) => !known.has(id))];
+	}
+
+	private rows(where: SQL | undefined, limit: number) {
 		return this.db
 			.select({
 				id: anvilTrainingRuns.id,
@@ -344,20 +355,24 @@ export class AnvilRuns {
 				usdPerHour: anvilTrainingRuns.usdPerHour,
 				billedUsd: anvilTrainingRuns.billedUsd,
 				contactLostAt: anvilTrainingRuns.contactLostAt,
+				tags: anvilTrainingRuns.tags,
+				pinnedAt: anvilTrainingRuns.pinnedAt,
+				archivedAt: anvilTrainingRuns.archivedAt,
 				hasSavedCode:
 					sql`json_extract(${anvilTrainingRuns.provenance}, '$.snapshot') is not null`.mapWith(
 						Boolean,
 					),
 			})
 			.from(anvilTrainingRuns)
+			.where(where)
 			.orderBy(desc(anvilTrainingRuns.createdAt), desc(anvilTrainingRuns.id))
 			.limit(limit)
 			.all();
 	}
 
-	async listWithMetrics(limit?: number) {
+	async listWithMetrics(limit?: number, withPinned?: boolean) {
 		return Promise.all(
-			this.list(limit).map(async (run) => ({
+			this.list(limit, withPinned).map(async (run) => ({
 				...run,
 				metrics: await this.metrics(run.id, run.finishedAt !== null),
 			})),
@@ -784,6 +799,27 @@ export class AnvilRuns {
 		this.require(id);
 		if (Object.values(notes).some((value) => value !== undefined))
 			this.update(id, notes);
+		return this.require(id);
+	}
+
+	label(id: string, { name, tags, pinned, archived }: RunLabels) {
+		const run = this.require(id);
+		if (archived && run.finishedAt === null)
+			throw new TrainingError(
+				"CONFLICT",
+				"This run has not ended. Cancel it, or wait until it ends.",
+			);
+		const since = (isOn: boolean | undefined) =>
+			isOn === undefined ? undefined : isOn ? Date.now() : null;
+		const changes = {
+			// The name is not part of the setup, so comparisons stay the same.
+			spec: name === undefined ? undefined : { ...run.spec, name },
+			tags,
+			pinnedAt: since(pinned),
+			archivedAt: since(archived),
+		};
+		if (Object.values(changes).some((value) => value !== undefined))
+			this.update(id, changes);
 		return this.require(id);
 	}
 

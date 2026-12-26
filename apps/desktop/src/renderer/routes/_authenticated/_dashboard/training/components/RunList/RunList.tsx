@@ -165,6 +165,10 @@ export function RunList({
 									: {
 											sorted: sortLabel,
 											"needs-you": t`Needs you`,
+											pinned: t({
+												message: "Pinned",
+												context: "training runs",
+											}),
 											now: t({ message: "Now", context: "training runs" }),
 											earlier: t({
 												message: "Earlier",
@@ -209,6 +213,8 @@ export function RunList({
 										sortLabel
 									) : group.kind === "needs-you" ? (
 										<Trans>Needs you</Trans>
+									) : group.kind === "pinned" ? (
+										<Trans context="training runs">Pinned</Trans>
 									) : group.kind === "now" ? (
 										<Trans context="training runs">Now</Trans>
 									) : (

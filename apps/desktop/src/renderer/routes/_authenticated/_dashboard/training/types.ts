@@ -23,6 +23,13 @@ interface RemoteFields {
 	contactLostAt?: number | null;
 }
 
+/** How a person finds the run again. */
+interface LabelFields {
+	tags?: string[] | null;
+	pinnedAt?: number | null;
+	archivedAt?: number | null;
+}
+
 export interface RunDataReport {
 	used: number;
 	held_out: number;
@@ -32,7 +39,7 @@ export interface RunDataReport {
 	dataset?: { id: string; revision: string | null };
 }
 
-export interface RunRecord extends RemoteFields {
+export interface RunRecord extends RemoteFields, LabelFields {
 	id: string;
 	projectId: string;
 	spec: RunSpec;
@@ -65,7 +72,7 @@ export interface RunRecord extends RemoteFields {
 	};
 }
 
-export interface TrainingRunRow extends RemoteFields {
+export interface TrainingRunRow extends RemoteFields, LabelFields {
 	id: string;
 	projectId: string;
 	spec: RunSpec;
@@ -85,4 +92,9 @@ export interface TrainingRunRow extends RemoteFields {
 	metrics?: Record<string, number> | null;
 }
 
-export type TrainingRunsFilter = "all" | "active" | "finished" | "failed";
+export type TrainingRunsFilter =
+	| "all"
+	| "active"
+	| "finished"
+	| "failed"
+	| "archived";

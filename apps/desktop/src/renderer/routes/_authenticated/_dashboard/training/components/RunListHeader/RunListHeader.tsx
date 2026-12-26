@@ -2,6 +2,7 @@ import { Trans, useLingui } from "@lingui/react/macro";
 import { Button } from "@superset/ui/button";
 import {
 	DropdownMenu,
+	DropdownMenuCheckboxItem,
 	DropdownMenuContent,
 	DropdownMenuItem,
 	DropdownMenuLabel,
@@ -32,6 +33,7 @@ export function RunListHeader({
 	sort,
 	metrics,
 	projects,
+	tags,
 	onFilter,
 	onSort,
 	onNewRun,
@@ -43,6 +45,7 @@ export function RunListHeader({
 	/** The metrics that the runs can be sorted by. */
 	metrics: readonly string[];
 	projects: { id: string; name: string }[];
+	tags: readonly string[];
 	onFilter: (filter: RunFilter) => void;
 	onSort: (sort: RunSort) => void;
 	onNewRun: () => void;
@@ -50,7 +53,8 @@ export function RunListHeader({
 	onAskAgent: () => void;
 }) {
 	const { t } = useLingui();
-	const isFiltered = filter.status !== ALL || filter.projectId !== null;
+	const isFiltered =
+		filter.status !== ALL || filter.projectId !== null || !!filter.tag;
 	return (
 		<PageHeader
 			reservesWindowControls={false}
@@ -103,6 +107,9 @@ export function RunListHeader({
 						<DropdownMenuRadioItem value="failed">
 							<Trans context="training runs">Failed or stopped</Trans>
 						</DropdownMenuRadioItem>
+						<DropdownMenuRadioItem value="archived">
+							<Trans context="training runs">Archived</Trans>
+						</DropdownMenuRadioItem>
 					</DropdownMenuRadioGroup>
 					<DropdownMenuSeparator />
 					<DropdownMenuLabel className="font-normal text-muted-foreground text-xs">
@@ -123,6 +130,25 @@ export function RunListHeader({
 							</DropdownMenuRadioItem>
 						))}
 					</DropdownMenuRadioGroup>
+					{tags.length > 0 && (
+						<>
+							<DropdownMenuSeparator />
+							<DropdownMenuLabel className="font-normal text-muted-foreground text-xs">
+								<Trans context="training run">Tags</Trans>
+							</DropdownMenuLabel>
+							{tags.map((tag) => (
+								<DropdownMenuCheckboxItem
+									key={tag}
+									checked={filter.tag === tag}
+									onCheckedChange={(isOn) =>
+										onFilter({ ...filter, tag: isOn ? tag : null })
+									}
+								>
+									<span className="truncate">{tag}</span>
+								</DropdownMenuCheckboxItem>
+							))}
+						</>
+					)}
 				</DropdownMenuContent>
 			</DropdownMenu>
 			<DropdownMenu>

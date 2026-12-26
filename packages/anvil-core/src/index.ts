@@ -28,6 +28,7 @@ export {
 	suggestRunName,
 } from "./recipes";
 export { type RunAlert, runAlertSchema } from "./run-alert";
+export { parseTags, type RunLabels, runLabelsSchema } from "./run-labels";
 export * from "./run-spec";
 export * from "./seed-comparison";
 export * from "./team";
