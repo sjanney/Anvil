@@ -149,6 +149,10 @@ export const RenamesPinsAndArchives: Story = {
 			await userEvent.click(
 				await within(document.body).findByRole("menuitem", { name: item }),
 			);
+			// An item of a menu that still fades out does nothing.
+			await waitFor(() =>
+				expect(within(document.body).queryByRole("menu")).toBeNull(),
+			);
 		};
 		await canvas.findByRole("heading", title("Qwen 4B · LoRA rank 16"));
 		await menu("Name and tags");
