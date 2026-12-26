@@ -7,6 +7,7 @@ import { Skeleton } from "@superset/ui/skeleton";
 import { cn } from "@superset/ui/utils";
 import type { KeyboardEvent } from "react";
 import { LuFlaskConical } from "react-icons/lu";
+import type { NeedsYouItem } from "../../../utils/needsYouItems";
 import { RUN_COLORS } from "../../constants";
 import type { TrainingRunRow } from "../../types";
 import { distinctNames } from "../../utils/distinctNames";
@@ -14,6 +15,7 @@ import type { RunListGroup } from "../../utils/groupRuns";
 import { metricFormat, metricLabel } from "../../utils/runMetrics";
 import type { RunSort } from "../../utils/sortRuns";
 import { RunListRow } from "../RunListRow";
+import { NeedsYouRow } from "./components/NeedsYouRow";
 
 const STEP: Record<string, number> = {
 	ArrowDown: 1,
@@ -23,10 +25,12 @@ const STEP: Record<string, number> = {
 };
 
 export interface RunListProps {
-	/** Run plans that wait for a person. They come first. */
-	proposals?: { id: string; spec: { name: string } }[];
+	/** What waits for a person, apart from runs. It comes first. */
+	items?: NeedsYouItem[];
 	openProposalId?: string | null;
-	onOpenProposal?: (proposalId: string) => void;
+	onOpenItem?: (item: NeedsYouItem) => void;
+	/** Hides an item or a failed run that the person does not want to act on. */
+	onDismiss?: (key: string) => void;
 	groups: RunListGroup<TrainingRunRow>[];
 	sort?: RunSort;
 	placeNameOf?: (run: TrainingRunRow) => string | null;
@@ -44,12 +48,15 @@ export interface RunListProps {
 	onLoadMore?: () => void;
 }
 
-const ENTRIES = "[data-run-id], [data-experiment-id], [data-proposal-id]";
+const ENTRIES = "[data-run-id], [data-experiment-id], [data-needs-you]";
+
+const isNeedsYou = ({ kind }: { kind: string }) => kind === "needs-you";
 
 export function RunList({
-	proposals = [],
+	items = [],
 	openProposalId,
-	onOpenProposal,
+	onOpenItem,
+	onDismiss,
 	groups,
 	sort = { by: "date" },
 	placeNameOf,
@@ -104,6 +111,21 @@ export function RunList({
 		}
 	};
 
+	const itemRows = items.map((item) => (
+		<NeedsYouRow
+			key={item.key}
+			item={item}
+			isOpen={
+				(item.kind === "proposal" && item.proposalId === openProposalId) ||
+				(item.kind === "experiment" && item.experimentId === openExperimentId)
+			}
+			onOpen={() => onOpenItem?.(item)}
+			onDismiss={
+				item.canDismiss && onDismiss ? () => onDismiss(item.key) : undefined
+			}
+		/>
+	));
+
 	return (
 		<>
 			{/* biome-ignore lint/a11y/noStaticElementInteractions: the arrow keys move between the buttons inside */}
@@ -118,42 +140,17 @@ export function RunList({
 						))}
 					</div>
 				)}
-				{!isLoading && groups.length === 0 && proposals.length === 0 && (
+				{!isLoading && groups.length === 0 && items.length === 0 && (
 					<p className="px-3.5 py-6 text-center text-[13px] text-muted-foreground">
 						<Trans>No matching runs</Trans>
 					</p>
 				)}
-				{proposals.length > 0 && (
-					<section aria-label={t`Waiting for approval`}>
+				{items.length > 0 && !groups.some(isNeedsYou) && (
+					<section aria-label={t`Needs you`}>
 						<h3 className="flex h-7 items-center px-3.5 text-muted-foreground text-xs">
-							<Trans>Waiting for approval</Trans>
+							<Trans>Needs you</Trans>
 						</h3>
-						<ul>
-							{proposals.map(({ id, spec }) => (
-								<li key={id}>
-									<button
-										type="button"
-										data-proposal-id={id}
-										aria-current={openProposalId === id ? "page" : undefined}
-										title={spec.name}
-										onClick={() => onOpenProposal?.(id)}
-										className={cn(
-											"mx-1.5 flex h-7 w-[calc(100%-0.75rem)] items-center gap-2 rounded-md px-2 text-left text-[13px] outline-none hover:bg-fill-hover focus-visible:ring-2 focus-visible:ring-ring/60 focus-visible:ring-inset",
-											openProposalId === id &&
-												"bg-fill-selected hover:bg-fill-selected",
-										)}
-									>
-										<span className="grid size-4 shrink-0 place-items-center">
-											<span
-												aria-hidden
-												className="size-2 rounded-full bg-highlight"
-											/>
-										</span>
-										<span className="min-w-0 flex-1 truncate">{spec.name}</span>
-									</button>
-								</li>
-							))}
-						</ul>
+						<ul>{itemRows}</ul>
 					</section>
 				)}
 				{groups.map((group) => {
@@ -220,6 +217,7 @@ export function RunList({
 								</h3>
 							)}
 							<ul>
+								{isNeedsYou(group) && itemRows}
 								{group.runs.map((run, index) => {
 									const slot = comparedIds.indexOf(run.id);
 									return (
@@ -238,6 +236,13 @@ export function RunList({
 											}
 											onOpen={() => onOpenRun(run.id)}
 											onToggleCompare={() => onToggleCompare(run.id)}
+											onDismiss={
+												isNeedsYou(group) &&
+												run.status === "failed" &&
+												onDismiss
+													? () => onDismiss(run.id)
+													: undefined
+											}
 										/>
 									);
 								})}

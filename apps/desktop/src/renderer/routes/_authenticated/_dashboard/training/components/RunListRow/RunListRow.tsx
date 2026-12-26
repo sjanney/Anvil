@@ -6,6 +6,7 @@ import { isContactLost } from "../../../utils/runPlace";
 import { useRunStatusLabel } from "../../hooks/useRunStatusLabel";
 import type { TrainingRunRow } from "../../types";
 import { headlineMetric, metricFormat } from "../../utils/runMetrics";
+import { DismissButton } from "../DismissButton";
 import { RunStatusGlyph } from "../RunStatusGlyph";
 
 export function RunListRow({
@@ -18,6 +19,7 @@ export function RunListRow({
 	compareColor,
 	onOpen,
 	onToggleCompare,
+	onDismiss,
 }: {
 	run: TrainingRunRow;
 	/** The part of the name that tells this run from the others of its group. */
@@ -33,6 +35,8 @@ export function RunListRow({
 	onOpen: () => void;
 	/** Absent where runs cannot be picked for a comparison. */
 	onToggleCompare?: () => void;
+	/** Set for a problem that the person can leave as it is. */
+	onDismiss?: () => void;
 }) {
 	const { t } = useLingui();
 	const { formatCompactRelativeTime, formatNumber } = useFormat();
@@ -125,6 +129,7 @@ export function RunListRow({
 					now,
 				)}
 			</span>
+			{onDismiss && <DismissButton name={fullName} onDismiss={onDismiss} />}
 		</li>
 	);
 }

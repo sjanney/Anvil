@@ -3471,6 +3471,9 @@ msgstr "Tento název už používá jiný řádek."
 msgid "Answer any questions in the terminal below, such as a password."
 msgstr "Odpovězte na dotazy v terminálu níže, například heslo."
 
+msgid "Answer the worker, and it continues"
+msgstr "Odpověz pracovníkovi a bude pokračovat"
+
 #. placeholder {0}: tool.output
 msgid "Answer: {0}"
 msgstr "Odpověď: {0}"
@@ -3802,6 +3805,10 @@ msgstr "Schvalovat za mě"
 
 msgid "Approve, up to {most}"
 msgstr "Schválit, až {most}"
+
+msgctxt "a run plan that waits"
+msgid "Approve?"
+msgstr "Schválit?"
 
 msgid "approved"
 msgstr "schválil(a)"
@@ -8919,6 +8926,9 @@ msgstr "Verze na disku"
 
 msgid "Dismiss"
 msgstr "Zavřít"
+
+msgid "Dismiss {name}"
+msgstr "Skrýt {name}"
 
 msgid "Dismiss error"
 msgstr "Zavřít chybu"
@@ -14227,6 +14237,9 @@ msgstr "Zpráva pro {title}, nebo @{groupDevName} pro dotaz na jejího Dev"
 
 msgid "Message details"
 msgstr "Podrobnosti zprávy"
+
+msgid "Message for the worker"
+msgstr "Zpráva pro pracovníka"
 
 msgid "Message in channel"
 msgstr "Zpráva v kanálu"
@@ -20570,8 +20583,8 @@ msgctxt "training section"
 msgid "Runs"
 msgstr "Běhy"
 
-msgid "Runs ({waitingRuns} waiting for approval)"
-msgstr "Běhy ({waitingRuns} čeká na schválení)"
+msgid "Runs ({waitingCount} waiting for you)"
+msgstr "Běhy (čeká na tebe: {waitingCount})"
 
 msgid "Runs a local command on your machine"
 msgstr "Spouští lokální příkaz na vašem počítači"
@@ -22745,6 +22758,10 @@ msgstr "Připravit soubor"
 
 msgid "Staged"
 msgstr "Připravené"
+
+msgctxt "experiment"
+msgid "Stalled"
+msgstr "Uvázlo"
 
 msgctxt "experiment status"
 msgid "Stalled"
@@ -26706,9 +26723,6 @@ msgstr "Čeká se na data o aktivitě"
 msgctxt "Paradev tool"
 msgid "Waiting for agent"
 msgstr "Čekám na agenta"
-
-msgid "Waiting for approval"
-msgstr "Čeká na schválení"
 
 msgid "Waiting for approval…"
 msgstr "Čeká se na schválení…"

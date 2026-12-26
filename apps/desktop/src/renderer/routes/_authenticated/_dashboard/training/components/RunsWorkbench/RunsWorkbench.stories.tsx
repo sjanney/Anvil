@@ -6,6 +6,7 @@ import { demoRunId } from "renderer/lib/anvil-demo/fixtures";
 import { useAnvilDemoStore } from "renderer/lib/anvil-demo/store";
 import { StoryRouter } from "renderer/lib/storybook/StoryRouter";
 import { withPierreWorkerPool } from "renderer/lib/storybook/withPierreWorkerPool";
+import { useDismissedStore } from "renderer/routes/_authenticated/_dashboard/stores/dismissedStore";
 import { HostWorkspacesContext } from "renderer/routes/_authenticated/providers/HostWorkspacesProvider";
 import { LocalHostServiceContext } from "renderer/routes/_authenticated/providers/LocalHostServiceProvider";
 import { expect, userEvent, waitFor, within } from "storybook/test";
@@ -116,6 +117,28 @@ export const OpensWhatNeedsYou: Story = {
 	},
 };
 
+export const DismissesAFailure: Story = {
+	args: { path: `/training/${demoRunId("rank-16")}` },
+	play: async ({ canvas }) => {
+		useDismissedStore.setState({ keys: [] });
+		const needsYou = within(
+			await canvas.findByRole("region", { name: "Needs you" }),
+		);
+		await expect(
+			needsYou.getByRole("button", { name: "Write the held-out evaluation" }),
+		).toBeVisible();
+		const name = "Rank 32 · support eval";
+		await userEvent.click(
+			await needsYou.findByRole("button", { name: `Dismiss ${name}` }),
+		);
+		await waitFor(() =>
+			expect(needsYou.queryByRole("button", { name })).toBeNull(),
+		);
+		await expect(canvas.getByRole("button", { name })).toBeVisible();
+		useDismissedStore.setState({ keys: [] });
+	},
+};
+
 export const SortedByAResult: Story = {
 	args: { path: `/training/${demoRunId("rank-16")}` },
 	play: async ({ canvas, canvasElement }) => {
@@ -129,8 +152,10 @@ export const SortedByAResult: Story = {
 		);
 		const list = await canvas.findByRole("region", { name: "Validation loss" });
 		await expect(
-			canvas.queryByRole("region", { name: "Needs you" }),
-		).not.toBeInTheDocument();
+			canvas
+				.getByRole("region", { name: "Needs you" })
+				.querySelector("[data-run-id]"),
+		).toBeNull();
 		const values = within(list)
 			.getAllByRole("listitem")
 			.map((row) => Number(row.children[2]?.textContent))
@@ -237,9 +262,10 @@ export const NarrowWindowShowsWhatWaits: Story = {
 	args: { width: 520 },
 	play: async ({ canvas }) => {
 		const waiting = within(
-			await canvas.findByRole("region", { name: "Waiting for approval" }),
+			await canvas.findByRole("region", { name: "Needs you" }),
 		);
-		await userEvent.click(waiting.getByRole("button"));
+		const [plan] = waiting.getAllByRole("button");
+		if (plan) await userEvent.click(plan);
 		await expect(
 			await canvas.findByRole("button", { name: /^Approve/ }),
 		).toBeVisible();

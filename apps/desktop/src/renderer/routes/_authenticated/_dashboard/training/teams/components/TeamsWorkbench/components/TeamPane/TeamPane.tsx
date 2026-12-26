@@ -18,7 +18,7 @@ export function TeamPane({
 }) {
 	const { t } = useLingui();
 	const navigate = useNavigate();
-	const { team, stopTeam, stopTask } = useTeam(id);
+	const { team, stopTeam, stopTask, answerTask } = useTeam(id);
 	const { data } = team;
 
 	if (!data)
@@ -64,6 +64,9 @@ export function TeamPane({
 			isStopping={stopTeam.isPending}
 			onStop={confirmStop}
 			onStopTask={(taskId) => stopTask.mutate(taskId)}
+			onAnswer={(taskId, message) =>
+				answerTask.mutateAsync({ taskId, message })
+			}
 			onOpenLead={lead ? () => openAgent(lead) : undefined}
 			onOpenWorker={({ workspaceId, terminalId, chatSessionId }) => {
 				if (workspaceId) openAgent({ workspaceId, terminalId, chatSessionId });

@@ -3471,6 +3471,9 @@ msgstr "Это имя уже используется в другой строк
 msgid "Answer any questions in the terminal below, such as a password."
 msgstr "Отвечайте на вопросы в терминале ниже, например введите пароль."
 
+msgid "Answer the worker, and it continues"
+msgstr "Ответьте исполнителю, и он продолжит"
+
 #. placeholder {0}: tool.output
 msgid "Answer: {0}"
 msgstr "Ответ: {0}"
@@ -3802,6 +3805,10 @@ msgstr "Одобрять за меня"
 
 msgid "Approve, up to {most}"
 msgstr "Одобрить, до {most}"
+
+msgctxt "a run plan that waits"
+msgid "Approve?"
+msgstr "Одобрить?"
 
 msgid "approved"
 msgstr "одобрил(а)"
@@ -8919,6 +8926,9 @@ msgstr "Версия на диске"
 
 msgid "Dismiss"
 msgstr "Закрыть"
+
+msgid "Dismiss {name}"
+msgstr "Скрыть {name}"
 
 msgid "Dismiss error"
 msgstr "Закрыть ошибку"
@@ -14227,6 +14237,9 @@ msgstr "Сообщение для {title} или @{groupDevName}, чтобы с�
 
 msgid "Message details"
 msgstr "Сведения о сообщении"
+
+msgid "Message for the worker"
+msgstr "Сообщение для исполнителя"
 
 msgid "Message in channel"
 msgstr "Сообщение в канале"
@@ -20570,8 +20583,8 @@ msgctxt "training section"
 msgid "Runs"
 msgstr "Запуски"
 
-msgid "Runs ({waitingRuns} waiting for approval)"
-msgstr "Запуски (ожидают одобрения: {waitingRuns})"
+msgid "Runs ({waitingCount} waiting for you)"
+msgstr "Запуски (ждут вас: {waitingCount})"
 
 msgid "Runs a local command on your machine"
 msgstr "Запускает локальную команду на вашей машине"
@@ -22745,6 +22758,10 @@ msgstr "Проиндексировать файл"
 
 msgid "Staged"
 msgstr "Проиндексировано"
+
+msgctxt "experiment"
+msgid "Stalled"
+msgstr "Застыл"
 
 msgctxt "experiment status"
 msgid "Stalled"
@@ -26706,9 +26723,6 @@ msgstr "Ожидание данных об активности"
 msgctxt "Paradev tool"
 msgid "Waiting for agent"
 msgstr "Ожидание агента"
-
-msgid "Waiting for approval"
-msgstr "Ожидают одобрения"
 
 msgid "Waiting for approval…"
 msgstr "Ожидание подтверждения…"

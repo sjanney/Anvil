@@ -3471,6 +3471,9 @@ msgstr "其他列已使用此名稱。"
 msgid "Answer any questions in the terminal below, such as a password."
 msgstr "請在下方終端機中回答問題，例如輸入密碼。"
 
+msgid "Answer the worker, and it continues"
+msgstr "回覆工作代理後，它會繼續"
+
 #. placeholder {0}: tool.output
 msgid "Answer: {0}"
 msgstr "回答：{0}"
@@ -3802,6 +3805,10 @@ msgstr "替我批准"
 
 msgid "Approve, up to {most}"
 msgstr "核准，最多 {most}"
+
+msgctxt "a run plan that waits"
+msgid "Approve?"
+msgstr "核准？"
 
 msgid "approved"
 msgstr "已核准"
@@ -8919,6 +8926,9 @@ msgstr "磁碟版本"
 
 msgid "Dismiss"
 msgstr "忽略"
+
+msgid "Dismiss {name}"
+msgstr "忽略 {name}"
 
 msgid "Dismiss error"
 msgstr "關閉錯誤提示"
@@ -14227,6 +14237,9 @@ msgstr "傳訊息給 {title}，或用 @{groupDevName} 詢問它的 Dev"
 
 msgid "Message details"
 msgstr "訊息詳細資訊"
+
+msgid "Message for the worker"
+msgstr "給工作代理的訊息"
 
 msgid "Message in channel"
 msgstr "頻道中的訊息"
@@ -20570,8 +20583,8 @@ msgctxt "training section"
 msgid "Runs"
 msgstr "執行"
 
-msgid "Runs ({waitingRuns} waiting for approval)"
-msgstr "執行（{waitingRuns} 項等待核准）"
+msgid "Runs ({waitingCount} waiting for you)"
+msgstr "執行（{waitingCount} 項等待你處理）"
 
 msgid "Runs a local command on your machine"
 msgstr "在你的機器上執行本地命令"
@@ -22745,6 +22758,10 @@ msgstr "暫存檔案"
 
 msgid "Staged"
 msgstr "已暫存"
+
+msgctxt "experiment"
+msgid "Stalled"
+msgstr "停滯"
 
 msgctxt "experiment status"
 msgid "Stalled"
@@ -26706,9 +26723,6 @@ msgstr "正在等待活動資料"
 msgctxt "Paradev tool"
 msgid "Waiting for agent"
 msgstr "正在等待代理程式"
-
-msgid "Waiting for approval"
-msgstr "等待核准"
 
 msgid "Waiting for approval…"
 msgstr "正在等待核准…"

@@ -38,8 +38,13 @@ export function PinnableRailButton({
 						badge={
 							destination.alertLabel ? (
 								<RailAlertDot
+									count={destination.alertCount}
 									className={cn(
-										expanded ? "shrink-0" : "absolute top-2 right-2",
+										expanded
+											? "shrink-0"
+											: destination.alertCount
+												? "absolute top-0 right-0"
+												: "absolute top-2 right-2",
 										destination.alertClassName,
 									)}
 								/>

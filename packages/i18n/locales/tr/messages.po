@@ -3471,6 +3471,9 @@ msgstr "Bu adı başka bir satır zaten kullanıyor."
 msgid "Answer any questions in the terminal below, such as a password."
 msgstr "Aşağıdaki terminalde parola gibi soruları yanıtla."
 
+msgid "Answer the worker, and it continues"
+msgstr "Çalışana yanıt ver, devam etsin"
+
 #. placeholder {0}: tool.output
 msgid "Answer: {0}"
 msgstr "Yanıt: {0}"
@@ -3802,6 +3805,10 @@ msgstr "Benim yerime onayla"
 
 msgid "Approve, up to {most}"
 msgstr "Onayla, en fazla {most}"
+
+msgctxt "a run plan that waits"
+msgid "Approve?"
+msgstr "Onaylansın mı?"
 
 msgid "approved"
 msgstr "onayladı"
@@ -8919,6 +8926,9 @@ msgstr "Diskteki sürüm"
 
 msgid "Dismiss"
 msgstr "Kapat"
+
+msgid "Dismiss {name}"
+msgstr "{name} öğesini kapat"
 
 msgid "Dismiss error"
 msgstr "Hatayı kapat"
@@ -14227,6 +14237,9 @@ msgstr "{title} için mesaj veya Dev'ine sormak için @{groupDevName}"
 
 msgid "Message details"
 msgstr "Mesaj ayrıntıları"
+
+msgid "Message for the worker"
+msgstr "Çalışana mesaj"
 
 msgid "Message in channel"
 msgstr "Kanalda mesaj"
@@ -20570,8 +20583,8 @@ msgctxt "training section"
 msgid "Runs"
 msgstr "Çalıştırmalar"
 
-msgid "Runs ({waitingRuns} waiting for approval)"
-msgstr "Çalıştırmalar ({waitingRuns} tanesi onay bekliyor)"
+msgid "Runs ({waitingCount} waiting for you)"
+msgstr "Çalıştırmalar ({waitingCount} öğe seni bekliyor)"
 
 msgid "Runs a local command on your machine"
 msgstr "Makinenizde yerel bir komut çalıştırır"
@@ -22745,6 +22758,10 @@ msgstr "Dosyayı hazırla"
 
 msgid "Staged"
 msgstr "Hazırlanmış"
+
+msgctxt "experiment"
+msgid "Stalled"
+msgstr "Durakladı"
 
 msgctxt "experiment status"
 msgid "Stalled"
@@ -26706,9 +26723,6 @@ msgstr "Etkinlik verileri bekleniyor"
 msgctxt "Paradev tool"
 msgid "Waiting for agent"
 msgstr "Ajan bekleniyor"
-
-msgid "Waiting for approval"
-msgstr "Onay bekliyor"
 
 msgid "Waiting for approval…"
 msgstr "Onay bekleniyor…"

@@ -147,6 +147,10 @@ function summary({ tasks, lead: _, ...team }: TeamDetails): TeamSummary {
 		done: count("done"),
 		running: count("starting", "running"),
 		needsAnswer: count("blocked", "failed"),
+		waitingTasks:
+			team.status === "active"
+				? tasks.filter(({ status }) => status === "blocked")
+				: [],
 	};
 }
 
@@ -162,6 +166,25 @@ export function respondToTeams(
 	if (path === "anvilTeams.list") return teams.map(summary);
 	if (path === "anvilTeams.get")
 		return teams.find((team) => team.id === input.id) ?? null;
+	if (path === "anvilTeams.continueTask") {
+		update((demo) => ({
+			...demo,
+			teams: demo.teams.map((team) => ({
+				...team,
+				tasks: team.tasks.map((entry) =>
+					entry.id === input.id
+						? {
+								...entry,
+								status: "running" as const,
+								workerState: "working" as const,
+								reason: null,
+							}
+						: entry,
+				),
+			})),
+		}));
+		return null;
+	}
 	const stopsTeam = path === "anvilTeams.stop";
 	const now = Date.now();
 	update((demo) => ({

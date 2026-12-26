@@ -58,6 +58,13 @@ describe("groupRuns", () => {
 		).toEqual([["open", ""]]);
 	});
 
+	test("a failure that the person dismissed goes back to its place", () => {
+		const failed = run("failed", { status: "failed" });
+		expect(shape(groupRuns([failed], [], NOW, ["failed"]))).toEqual([
+			["earlier", "failed"],
+		]);
+	});
+
 	test("lists a run of an unknown experiment with the others", () => {
 		expect(
 			shape(groupRuns([run("orphan", { experimentId: "gone" })], [], NOW)),

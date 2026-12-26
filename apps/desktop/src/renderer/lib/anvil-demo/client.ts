@@ -522,6 +522,7 @@ function respond(path: string, input: Record<string, unknown>) {
 		case "anvilRuns.playgroundStream":
 			return writeDemoAnswer(input.checkpointRunId !== undefined);
 		case "anvilTeams.list":
+		case "anvilTeams.continueTask":
 		case "anvilTeams.get":
 		case "anvilTeams.stop":
 		case "anvilTeams.stopTask":

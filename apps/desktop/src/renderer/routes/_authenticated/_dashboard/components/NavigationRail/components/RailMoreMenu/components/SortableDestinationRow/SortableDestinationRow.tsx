@@ -58,7 +58,10 @@ export function SortableDestinationRow({
 				/>
 				{destination.label}
 				{destination.alertLabel && (
-					<RailAlertDot className={destination.alertClassName} />
+					<RailAlertDot
+						count={destination.alertCount}
+						className={destination.alertClassName}
+					/>
 				)}
 			</DropdownMenuItem>
 			<DropdownMenuItem
