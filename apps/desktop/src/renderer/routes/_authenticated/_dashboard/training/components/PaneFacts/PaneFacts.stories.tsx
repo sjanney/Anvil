@@ -8,6 +8,7 @@ const meta = {
 		facts: [
 			{
 				key: "loss",
+				isMain: true,
 				label: "Validation loss",
 				value: "0.64",
 				note: "−0.02",

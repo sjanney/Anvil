@@ -13,13 +13,15 @@ import type { ReactNode } from "react";
 import { LuBot, LuFileText, LuPlay } from "react-icons/lu";
 import { ExperimentStatusBadge } from "../../../../components/ExperimentStatusBadge";
 import { PaneBody } from "../../../../components/PaneBody";
+import { PaneFacts } from "../../../../components/PaneFacts";
 import { PaneSection } from "../../../../components/PaneSection";
 import { RunProgressChart } from "../../../../components/RunProgressChart";
 import { RunStatusGlyph } from "../../../../components/RunStatusGlyph";
 import { TrainingPaneHeader } from "../../../../components/TrainingPaneHeader";
-import { RUN_COLORS } from "../../../../constants";
+import { ROW_RULE, RUN_COLORS } from "../../../../constants";
 import { distinctNames } from "../../../../utils/distinctNames";
-import { metricFormat } from "../../../../utils/runMetrics";
+import { metricChange } from "../../../../utils/metricChange";
+import { metricFormat, metricLabel } from "../../../../utils/runMetrics";
 import { ExperimentVerdict } from "./components/ExperimentVerdict";
 import { SeedStrip } from "./components/SeedStrip";
 
@@ -114,6 +116,11 @@ export function ExperimentRecordView({
 		isActive &&
 		results.verdict === "unproven" &&
 		(setups.some(({ seeds }) => seeds < 2) || !!results.seedsNeeded);
+	const { best, baseline } = results;
+	const change =
+		best && baseline && best !== baseline
+			? metricChange(experiment.metric, best.mean, baseline.mean)
+			: null;
 	const bars = [
 		{
 			key: "runs",
@@ -184,7 +191,6 @@ export function ExperimentRecordView({
 			<PaneBody
 				summary={
 					<div className="space-y-4">
-						{" "}
 						<ExperimentVerdict
 							metricKey={experiment.metric}
 							results={results}
@@ -207,7 +213,36 @@ export function ExperimentRecordView({
 									)
 								)
 							}
-						/>{" "}
+						/>
+						{best && (
+							<PaneFacts
+								facts={[
+									{
+										key: "best",
+										isMain: true,
+										label: metricLabel(experiment.metric),
+										value: number(best.mean),
+										note: change?.change
+											? formatNumber(change.change, change.format)
+											: null,
+										isGood: change?.isBetter,
+									},
+									{
+										key: "target",
+										label: <Trans context="value to reach">Target</Trans>,
+										value:
+											experiment.target === null
+												? null
+												: number(experiment.target),
+									},
+									{
+										key: "seeds",
+										label: <Trans>Seeds</Trans>,
+										value: formatNumber(best.seeds),
+									},
+								]}
+							/>
+						)}
 						{testSet && (
 							<p className="text-muted-foreground">
 								<Trans>
@@ -216,7 +251,7 @@ export function ExperimentRecordView({
 							</p>
 						)}
 						{experiment.conclusion && (
-							<p className="select-text whitespace-pre-wrap rounded-lg border border-border/70 bg-[var(--anvil-surface)] px-3 py-2.5">
+							<p className="select-text whitespace-pre-wrap border-border border-t pt-2.5">
 								{experiment.conclusion}
 							</p>
 						)}
@@ -242,7 +277,6 @@ export function ExperimentRecordView({
 					</PaneSection>
 				}
 			>
-				{" "}
 				{series.some(({ samples }) => samples.length > 0) && (
 					<RunProgressChart series={series} />
 				)}
@@ -329,9 +363,9 @@ export function ExperimentRecordView({
 							<Trans>No runs yet</Trans>
 						</p>
 					) : (
-						<ul className="divide-y divide-border">
+						<ul>
 							{runs.map((run) => (
-								<li key={run.id}>
+								<li key={run.id} className={ROW_RULE}>
 									<button
 										type="button"
 										onClick={() => onOpenRun(run.id)}

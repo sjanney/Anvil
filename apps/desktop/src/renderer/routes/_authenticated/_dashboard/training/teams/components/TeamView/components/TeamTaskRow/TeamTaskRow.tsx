@@ -1,9 +1,10 @@
 import { Trans, useLingui } from "@lingui/react/macro";
 import { useFormat } from "@superset/i18n/use-format";
 import { Button } from "@superset/ui/button";
-import { cn } from "@superset/ui/utils";
 import { type ReactNode, useId, useState } from "react";
 import { LuExternalLink, LuSquare } from "react-icons/lu";
+import { StatusTag } from "../../../../../components/StatusTag";
+import { ROW_RULE } from "../../../../../constants";
 import { useTaskStatusLabel } from "../../../../hooks/useTaskStatusLabel";
 import type { TeamTask } from "../../../../types";
 import { TeamTaskGlyph } from "../../../TeamTaskGlyph";
@@ -96,7 +97,7 @@ export function TeamTaskRow({
 	];
 
 	return (
-		<li>
+		<li className={ROW_RULE}>
 			<div className="group/row relative flex h-8 items-center gap-2 px-3 hover:bg-fill-hover">
 				<TeamTaskGlyph status={task.status} workerState={task.workerState} />
 				<button
@@ -109,15 +110,15 @@ export function TeamTaskRow({
 				>
 					{title}
 				</button>
-				<span
-					className={cn(
-						"shrink-0 truncate text-muted-foreground",
-						task.status === "failed" && "text-destructive",
-						(task.status === "blocked" || needsYou) && "text-warning",
-					)}
-				>
-					{statusLabel}
-				</span>
+				{task.status === "failed" ? (
+					<StatusTag tone="problem">{statusLabel}</StatusTag>
+				) : task.status === "blocked" || needsYou ? (
+					<StatusTag tone="warning">{statusLabel}</StatusTag>
+				) : (
+					<span className="shrink-0 truncate text-muted-foreground">
+						{statusLabel}
+					</span>
+				)}
 				<span className="hidden w-16 shrink-0 truncate text-right text-muted-foreground text-xs @min-[560px]:inline">
 					{task.agent}
 				</span>

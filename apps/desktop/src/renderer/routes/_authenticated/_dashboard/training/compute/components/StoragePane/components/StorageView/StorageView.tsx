@@ -210,7 +210,7 @@ export function StorageView({
 				</div>
 			)}
 			{rows.length > 0 && (
-				<div className={cn(PANE_SURFACE, "px-3 py-1")}>
+				<div className="border-border border-t pt-1">
 					<table className="w-full table-fixed text-[13px]">
 						<thead>
 							<tr>

@@ -1,5 +1,5 @@
 import type { RunMetricSample } from "@anvil/core";
-import { Trans } from "@lingui/react/macro";
+import { Trans, useLingui } from "@lingui/react/macro";
 import { useFormat } from "@superset/i18n/use-format";
 import { Button } from "@superset/ui/button";
 import {
@@ -24,6 +24,7 @@ import {
 	LineChart,
 	ReferenceArea,
 	ReferenceDot,
+	ReferenceLine,
 	XAxis,
 	YAxis,
 } from "recharts";
@@ -35,6 +36,7 @@ import {
 	metricLabel,
 } from "../../utils/runMetrics";
 import { PaneSection } from "../PaneSection";
+import { BestPointLabel } from "./components/BestPointLabel";
 import { CurveEndPoint } from "./components/CurveEndPoint";
 import { SavePictureButton } from "./components/SavePictureButton";
 import { useDragZoom } from "./hooks/useDragZoom";
@@ -46,11 +48,15 @@ interface RunProgressChartProps {
 	compact?: boolean;
 	/** The run still trains, so its last point is not its result. */
 	live?: boolean;
+	/** The point to mark: after it, the curve only got worse. */
+	best?: { series: number; metric: string; step: number };
 	/** What the curve means. Follows the legend. */
 	children?: ReactNode;
 }
 
 const REDRAW_MS = 400;
+/** Before this share of the width, the label goes after the line. */
+const EARLY = 0.3;
 /** With fewer points there is no noise to hide. */
 const MIN_SMOOTH_POINTS = 10;
 
@@ -58,8 +64,10 @@ export function RunProgressChart({
 	series,
 	compact = false,
 	live = false,
+	best,
 	children,
 }: RunProgressChartProps) {
+	const { t } = useLingui();
 	const { formatNumber } = useFormat();
 	const reducedMotion = useReducedMotion();
 	const [overlay, setOverlay] = useState<HTMLDivElement | null>(null);
@@ -158,6 +166,17 @@ export function RunProgressChart({
 	const shortValue = (value: number) =>
 		formatNumber(value, metricFormat(metric, value));
 
+	const first = visible[0]?.x ?? 0;
+	const end = visible.at(-1)?.x ?? 0;
+	const marked =
+		!compact && best?.metric === metric
+			? curves
+					.find(({ index }) => index === best.series)
+					?.points.find(
+						({ step, x }) => step === best.step && x >= first && x <= end,
+					)
+			: undefined;
+
 	const chart = (
 		<>
 			<div ref={chartRef} className="relative">
@@ -219,6 +238,28 @@ export function RunProgressChart({
 								/>
 							}
 						/>
+						{marked && (
+							<ReferenceArea
+								x1={marked.x}
+								x2={end}
+								fill="var(--warning)"
+								fillOpacity={0.09}
+							/>
+						)}
+						{marked && (
+							<ReferenceLine
+								x={marked.x}
+								stroke="var(--muted-foreground)"
+								strokeDasharray="3 3"
+								label={
+									<BestPointLabel
+										isEarly={marked.x - first < (end - first) * EARLY}
+										value={t`Best: ${shortValue(marked.value)}`}
+										step={t`Step ${formatNumber(marked.step)}`}
+									/>
+								}
+							/>
+						)}
 						{shown.map(({ index, ...entry }) => (
 							<Line
 								key={`${entry.name}-${index}`}
@@ -260,6 +301,16 @@ export function RunProgressChart({
 								x2={Math.min(zoom.selection.to, visible.at(-1)?.x ?? 0)}
 								fill="var(--foreground)"
 								fillOpacity={0.1}
+							/>
+						)}
+						{marked && (
+							<ReferenceDot
+								x={marked.x}
+								y={marked.value}
+								r={5}
+								fill="var(--highlight)"
+								stroke="var(--background)"
+								strokeWidth={2}
 							/>
 						)}
 						{last && visible.includes(last) && (
@@ -325,6 +376,7 @@ export function RunProgressChart({
 		);
 	return (
 		<PaneSection
+			framed
 			title={<Trans>Progress</Trans>}
 			note={
 				last?.run0 !== undefined && (

@@ -2,10 +2,11 @@ import { Trans } from "@lingui/react/macro";
 import { useFormat } from "@superset/i18n/use-format";
 import { Button } from "@superset/ui/button";
 import { ToggleGroup, ToggleGroupItem } from "@superset/ui/toggle-group";
+import { cn } from "@superset/ui/utils";
 import { useState } from "react";
 import { LuCheck, LuX } from "react-icons/lu";
 import { PaneSection } from "../../../components/PaneSection";
-import { CHOICE, CHOICE_GROUP } from "../../../constants";
+import { CHOICE, CHOICE_GROUP, ROW_RULE } from "../../../constants";
 
 const PAGE = 20;
 
@@ -53,12 +54,12 @@ export function EvalAnswers({ answers }: { answers: EvalAnswer[] }) {
 				</ToggleGroup>
 			}
 		>
-			<ul className="divide-y divide-border">
+			<ul>
 				{shown.slice(0, limit).map((entry, index) => (
 					<li
 						// biome-ignore lint/suspicious/noArrayIndexKey: an eval can repeat an example
 						key={index}
-						className="flex gap-2.5 px-3 py-2.5 text-[13px]"
+						className={cn(ROW_RULE, "flex gap-2.5 px-3 py-2.5 text-[13px]")}
 					>
 						{entry.correct ? (
 							<LuCheck

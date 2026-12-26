@@ -1,12 +1,20 @@
 import { Trans } from "@lingui/react/macro";
 import { useFormat } from "@superset/i18n/use-format";
+import { Button } from "@superset/ui/button";
 import type { ReactNode } from "react";
-import { PaneSection } from "../../../../../components/PaneSection";
+import { PaneCallout } from "../../../../../components/PaneCallout";
 import type { RunRecord } from "../../../../../types";
 import { type RunHint, runHints } from "./utils/runHints";
 
 /** Tells a person who is new to training what to do with a finished run. */
-export function RunHints({ run }: { run: RunRecord }) {
+export function RunHints({
+	run,
+	onChange,
+}: {
+	run: RunRecord;
+	/** Opens a new run that starts from the settings of this one. */
+	onChange?: () => void;
+}) {
 	const { formatNumber } = useFormat();
 	const hints = runHints(run);
 	if (hints.length === 0) return null;
@@ -62,12 +70,26 @@ export function RunHints({ run }: { run: RunRecord }) {
 		}
 	};
 	return (
-		<PaneSection title={<Trans>Before the next run</Trans>}>
-			<ul className="max-w-prose list-disc space-y-1 pl-4 text-[13px]">
+		<PaneCallout
+			title={<Trans>Before the next run</Trans>}
+			action={
+				onChange && (
+					<Button
+						size="xs"
+						variant="outline"
+						className="h-7"
+						onClick={onChange}
+					>
+						<Trans>Change and run</Trans>
+					</Button>
+				)
+			}
+		>
+			<ul className="space-y-1">
 				{hints.map((hint) => (
 					<li key={hint.kind}>{text(hint)}</li>
 				))}
 			</ul>
-		</PaneSection>
+		</PaneCallout>
 	);
 }

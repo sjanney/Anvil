@@ -64,7 +64,7 @@ export function MemoryBar({
 	];
 
 	return (
-		<PaneSection title={<Trans>Memory</Trans>}>
+		<PaneSection framed title={<Trans>Memory</Trans>}>
 			<figure className="space-y-2.5 py-1">
 				<div aria-hidden className="relative">
 					<div className="flex h-3.5 gap-px overflow-hidden rounded-sm">

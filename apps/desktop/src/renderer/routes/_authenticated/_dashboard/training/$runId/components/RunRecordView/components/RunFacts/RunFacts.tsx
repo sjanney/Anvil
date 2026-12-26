@@ -45,11 +45,14 @@ export function RunFacts({
 			facts={[
 				{
 					key: "result",
+					isMain: true,
 					label: result && metricLabel(result.key),
 					value:
 						result &&
 						formatNumber(result.value, metricFormat(result.key, result.value)),
-					note: change?.change && formatNumber(change.change, change.format),
+					note: change?.change
+						? formatNumber(change.change, change.format)
+						: null,
 					isGood: change?.isBetter,
 				},
 				{

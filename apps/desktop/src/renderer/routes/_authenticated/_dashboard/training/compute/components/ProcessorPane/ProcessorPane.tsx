@@ -97,6 +97,7 @@ export function ProcessorPane({
 	const facts = [
 		{
 			key: "usage",
+			isMain: true,
 			label: <Trans>Usage</Trans>,
 			value:
 				utilization === null

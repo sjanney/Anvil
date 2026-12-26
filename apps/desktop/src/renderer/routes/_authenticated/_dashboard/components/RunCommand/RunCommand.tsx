@@ -1,6 +1,6 @@
 import { Trans } from "@lingui/react/macro";
 import { Button } from "@superset/ui/button";
-import { useState } from "react";
+import { Fragment, useState } from "react";
 import { shortCommand } from "../../utils/shortCommand";
 
 /** A command line, with any script that it carries behind a button. */
@@ -16,7 +16,13 @@ export function RunCommand({
 	return (
 		<>
 			<span className="min-w-0 select-text font-mono text-xs [overflow-wrap:anywhere]">
-				{short.text}
+				{short.text.split(" ").map((part, index) => (
+					// Without this, a line can end inside `--config`.
+					<Fragment key={`${index}-${part}`}>
+						{index > 0 && " "}
+						<span className="inline-block max-w-full">{part}</span>
+					</Fragment>
+				))}
 			</span>
 			{short.isShortened && (
 				<Button

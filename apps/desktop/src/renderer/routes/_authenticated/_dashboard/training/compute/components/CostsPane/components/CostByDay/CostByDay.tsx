@@ -55,6 +55,7 @@ export function CostByDay({
 
 	return (
 		<PaneSection
+			framed
 			title={<Trans>Cost by day</Trans>}
 			actions={
 				<ToggleGroup

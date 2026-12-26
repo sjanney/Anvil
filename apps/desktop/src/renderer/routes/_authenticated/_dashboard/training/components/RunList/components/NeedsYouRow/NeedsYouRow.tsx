@@ -6,6 +6,7 @@ import { OPEN_ROW } from "../../../../constants";
 import { TeamTaskGlyph } from "../../../../teams/components/TeamTaskGlyph";
 import { useTaskStatusLabel } from "../../../../teams/hooks/useTaskStatusLabel";
 import { DismissButton } from "../../../DismissButton";
+import { StatusTag } from "../../../StatusTag";
 
 export function NeedsYouRow({
 	item,
@@ -50,21 +51,22 @@ export function NeedsYouRow({
 			>
 				{title}
 			</button>
-			<span
-				className={cn(
-					"max-w-[45%] shrink-0 truncate text-warning",
-					item.kind === "proposal" && "text-foreground",
-					item.kind === "task" &&
-						item.task.status === "failed" &&
-						"text-destructive",
-				)}
+			<StatusTag
+				tone={
+					item.kind === "proposal"
+						? "highlight"
+						: item.kind === "task" && item.task.status === "failed"
+							? "problem"
+							: "warning"
+				}
+				className="max-w-[45%] shrink-0"
 			>
 				{item.kind === "proposal"
 					? t({ message: "Approve?", context: "a run plan that waits" })
 					: item.kind === "experiment"
 						? t({ message: "Stalled", context: "experiment" })
 						: taskLabel(item.task)}
-			</span>
+			</StatusTag>
 			{onDismiss && <DismissButton name={title} onDismiss={onDismiss} />}
 		</li>
 	);

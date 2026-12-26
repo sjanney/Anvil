@@ -12,7 +12,7 @@ import { PaneBody } from "../../../components/PaneBody";
 import { RunProgressChart } from "../../../components/RunProgressChart";
 import { RunStatusGlyph } from "../../../components/RunStatusGlyph";
 import { TrainingPaneHeader } from "../../../components/TrainingPaneHeader";
-import { PANE_SURFACE, RUN_COLORS } from "../../../constants";
+import { RUN_COLORS } from "../../../constants";
 import { useRunStatusLabel } from "../../../hooks/useRunStatusLabel";
 import type { RunRecord } from "../../../types";
 import { bestRunByMetric } from "../../../utils/bestRunByMetric";
@@ -42,7 +42,7 @@ export interface RunComparisonViewProps {
 
 const NONE = "—";
 const LABEL_CELL =
-	"sticky left-0 w-40 bg-[var(--anvil-surface)] py-2 pr-4 text-left align-baseline font-normal text-muted-foreground";
+	"sticky left-0 w-40 bg-background py-2 pr-4 text-left align-baseline font-normal text-muted-foreground";
 
 function SectionRow({ span, children }: { span: number; children: ReactNode }) {
 	return (
@@ -250,7 +250,7 @@ export function RunComparisonView({
 					}))}
 				/>
 
-				<div className={cn(PANE_SURFACE, "w-fit min-w-full px-3 pb-2")}>
+				<div className="w-fit min-w-full border-border border-t">
 					<table className="w-full table-fixed border-collapse text-[13px]">
 						<thead>
 							<tr>
@@ -263,7 +263,7 @@ export function RunComparisonView({
 									<th
 										key={run.id}
 										scope="col"
-										className="sticky top-0 z-10 bg-[var(--anvil-surface)] px-3 pt-2.5 pb-2 text-left align-top font-normal"
+										className="sticky top-0 z-10 bg-background px-3 pt-2.5 pb-2 text-left align-top font-normal"
 									>
 										<button
 											type="button"

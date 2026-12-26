@@ -8,7 +8,6 @@ import {
 import { useAnvilHost } from "renderer/lib/anvil-demo/useAnvilHost";
 import { useLoadState } from "../../../hooks/useLoadState";
 import type { LaunchInput } from "../../components/NewRunDialog";
-import { clearDrafts } from "../useDraftState";
 
 const LIST_POLL_MS = 3000;
 
@@ -65,8 +64,6 @@ export function useTrainingRuns(
 			return client.anvilRuns.launch.mutate({ id, ...input });
 		},
 		onSuccess: () => {
-			// The run started, so what was typed for it is done with.
-			clearDrafts("newRun.");
 			// Not awaited: the prices of a provider come from the network.
 			void cache.invalidateQueries({ queryKey: runsKey });
 		},

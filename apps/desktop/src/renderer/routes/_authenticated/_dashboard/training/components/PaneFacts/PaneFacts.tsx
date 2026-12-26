@@ -1,6 +1,5 @@
 import { cn } from "@superset/ui/utils";
 import type { ReactNode } from "react";
-import { PANE_SURFACE } from "../../constants";
 
 export interface PaneFact {
 	key: string;
@@ -8,6 +7,8 @@ export interface PaneFact {
 	/** A fact without a value is left out. */
 	value: ReactNode;
 	note?: ReactNode;
+	/** The number that the page is about. */
+	isMain?: boolean;
 	/** The note is good news. */
 	isGood?: boolean;
 }
@@ -17,17 +18,18 @@ export function PaneFacts({ facts }: { facts: PaneFact[] }) {
 	const shown = facts.filter(({ value }) => value != null && value !== "");
 	if (shown.length === 0) return null;
 	return (
-		<dl className={cn(PANE_SURFACE, "flex flex-wrap gap-px overflow-hidden")}>
-			{shown.map(({ key, label, value, note, isGood }) => (
-				<div
-					key={key}
-					// The outline fills the 1px gaps, so each line of cells has its own rules.
-					className="min-w-32 flex-1 px-3 py-2 outline outline-border/70"
-				>
+		<dl className="flex flex-wrap gap-x-9 gap-y-3">
+			{shown.map(({ key, label, value, note, isMain, isGood }) => (
+				<div key={key} className="min-w-0 max-w-full">
 					<dt className="truncate text-muted-foreground text-xs">{label}</dt>
 					<dd className="flex min-w-0 items-baseline gap-2">
 						<span
-							className="truncate font-medium text-base tabular-nums"
+							className={cn(
+								"truncate tabular-nums",
+								isMain
+									? "font-semibold text-[28px] leading-8 tracking-[-0.02em]"
+									: "font-medium text-base leading-8",
+							)}
 							title={typeof value === "string" ? value : undefined}
 						>
 							{value}

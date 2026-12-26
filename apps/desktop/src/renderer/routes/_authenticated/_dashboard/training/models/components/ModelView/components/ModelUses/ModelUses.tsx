@@ -3,7 +3,7 @@ import { cn } from "@superset/ui/utils";
 import type { ReactNode } from "react";
 import { LuCircleAlert, LuCircleCheck, LuCircleX } from "react-icons/lu";
 import { useFormatBytes } from "../../../../../../hooks/useFormatBytes";
-import { PANE_SURFACE, TABLE_CELL, TABLE_HEAD } from "../../../../../constants";
+import { TABLE_CELL, TABLE_HEAD } from "../../../../../constants";
 import type { TrainingMemory } from "../../../../../utils/trainingMemory";
 import type { MemoryFit, modelFit } from "../../../../utils/modelFit";
 
@@ -77,7 +77,7 @@ export function ModelUses({
 		},
 	];
 	return (
-		<div className={cn(PANE_SURFACE, "px-3 py-1")}>
+		<div className="border-border border-t pt-1">
 			<table className="w-full table-fixed text-left text-[13px]">
 				<thead>
 					<tr>

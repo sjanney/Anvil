@@ -89,7 +89,7 @@ export function TeamView({
 					className="h-1"
 				/>
 				{team.conclusion && (
-					<p className="select-text whitespace-pre-wrap rounded-lg border border-border/70 bg-[var(--anvil-surface)] px-3 py-2.5">
+					<p className="select-text whitespace-pre-wrap border-border border-t pt-2.5">
 						{team.conclusion}
 					</p>
 				)}
@@ -111,7 +111,7 @@ export function TeamView({
 						</span>
 					}
 				>
-					<ul className="divide-y divide-border">
+					<ul>
 						{tasks.map((task) => (
 							<TeamTaskRow
 								key={task.id}

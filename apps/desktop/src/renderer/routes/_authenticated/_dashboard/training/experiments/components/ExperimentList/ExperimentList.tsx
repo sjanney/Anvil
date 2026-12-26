@@ -4,6 +4,7 @@ import { useFormat } from "@superset/i18n/use-format";
 import { Link } from "@tanstack/react-router";
 import { LuChevronRight } from "react-icons/lu";
 import { ExperimentStatusBadge } from "../../../components/ExperimentStatusBadge";
+import { ROW_RULE } from "../../../constants";
 import { metricFormat, metricLabel } from "../../../utils/runMetrics";
 
 export interface ExperimentRow {
@@ -31,7 +32,7 @@ export function ExperimentList({
 }) {
 	const { formatNumber, formatRelativeTime } = useFormat();
 	return (
-		<ul className="divide-y divide-border overflow-hidden rounded-lg border border-border/70 bg-[var(--anvil-surface)]">
+		<ul className="-mx-3">
 			{experiments.map((experiment) => {
 				const metric = metricLabel(experiment.metric);
 				const target =
@@ -42,7 +43,7 @@ export function ExperimentList({
 								metricFormat(experiment.metric, experiment.target),
 							);
 				return (
-					<li key={experiment.id}>
+					<li key={experiment.id} className={ROW_RULE}>
 						<Link
 							to="/training/experiments/$experimentId"
 							params={{ experimentId: experiment.id }}

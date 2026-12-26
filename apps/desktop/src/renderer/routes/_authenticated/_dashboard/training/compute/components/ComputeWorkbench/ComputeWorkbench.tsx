@@ -37,6 +37,7 @@ import {
 	type CatalogEntry,
 	CatalogList,
 } from "../../../components/CatalogList";
+import { StatusTag } from "../../../components/StatusTag";
 import { TrainingSetup } from "../../../components/TrainingSetup";
 import { useElementWidth } from "../../../hooks/useElementWidth";
 import { useTrainingRuns } from "../../../hooks/useTrainingRuns";
@@ -225,9 +226,9 @@ export function ComputeWorkbench({ view }: { view: string | undefined }) {
 		};
 	};
 	const noAnswer = (
-		<span className="text-warning">
+		<StatusTag tone="warning">
 			<Trans>No answer</Trans>
-		</span>
+		</StatusTag>
 	);
 	const runsAt = (key: string) =>
 		runs.filter((run) => placeKey(run.place) === key);

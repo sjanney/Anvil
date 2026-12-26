@@ -18,7 +18,7 @@ import { TrainingPaneHeader } from "../../../components/TrainingPaneHeader";
 import { PANE_TAB } from "../../../constants";
 import { useRunStatusLabel } from "../../../hooks/useRunStatusLabel";
 import type { RunRecord } from "../../../types";
-import { lossCurves } from "../../../utils/lossCurves";
+import { fitSignal, lossCurves } from "../../../utils/lossCurves";
 import { runFailure } from "../../../utils/runFailure";
 import { headlineMetric } from "../../../utils/runMetrics";
 import type { Relaunch } from "../../hooks/useRelaunchRun";
@@ -62,6 +62,8 @@ export interface RunRecordViewProps {
 	/** Cancels a run whose machine does not answer, without the machine. */
 	onGiveUp?: () => void;
 	onRelaunch: (request: Relaunch) => void;
+	/** Opens a new run that starts from the settings of this one. */
+	onChange?: () => void;
 	onAskAgent: () => void;
 	onSaveNote: (key: RunNoteKey, text: string) => Promise<unknown>;
 	/** Without a name, opens the folder of the run. */
@@ -98,6 +100,7 @@ export function RunRecordView({
 	onCancel,
 	onGiveUp,
 	onRelaunch,
+	onChange,
 	onAskAgent,
 	onSaveNote,
 	labels,
@@ -117,6 +120,7 @@ export function RunRecordView({
 	const { metrics, checkpoints } = run.artifacts;
 	const samples = run.progress?.samples ?? [];
 	const curves = lossCurves(samples);
+	const fit = fitSignal(samples);
 	const headline = headlineMetric(metrics);
 	const canCancel = run.status === "queued" || run.status === "running";
 	const isActive = canCancel || run.status === "canceling";
@@ -304,11 +308,11 @@ export function RunRecordView({
 									isSaving={isSavingNote}
 									onSave={onSaveNote}
 								/>
+								<RunHints run={run} onChange={onChange} />
 							</div>
 						}
 						aside={
 							<>
-								{" "}
 								<RunSetup
 									run={run}
 									projectName={projectName}
@@ -339,6 +343,11 @@ export function RunRecordView({
 						{samples.length > 0 && (
 							<RunProgressChart
 								live={isActive && !lostSince}
+								best={
+									fit?.kind === "overfitting"
+										? { series: 1, metric: "loss", step: fit.bestStep }
+										: undefined
+								}
 								series={
 									curves
 										? [
@@ -355,7 +364,6 @@ export function RunRecordView({
 							</RunProgressChart>
 						)}
 						{showsOutputFirst && output}
-						<RunHints run={run} />
 						{metrics && Object.keys(metrics).length > 0 && (
 							<RunResults metrics={metrics} previousBests={previousBests} />
 						)}

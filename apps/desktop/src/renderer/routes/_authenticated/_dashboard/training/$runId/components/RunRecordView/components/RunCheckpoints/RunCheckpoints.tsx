@@ -8,6 +8,7 @@ import {
 	DropdownMenuItem,
 	DropdownMenuTrigger,
 } from "@superset/ui/dropdown-menu";
+import { cn } from "@superset/ui/utils";
 import { Link } from "@tanstack/react-router";
 import {
 	LuEllipsis,
@@ -19,6 +20,7 @@ import {
 	LuTrash2,
 } from "react-icons/lu";
 import { useFormatBytes } from "../../../../../../hooks/useFormatBytes";
+import { ROW_RULE } from "../../../../../constants";
 import type { RunRecord } from "../../../../../types";
 import { validationAt } from "../../../../../utils/lossCurves";
 import { metricFormat } from "../../../../../utils/runMetrics";
@@ -67,7 +69,7 @@ export function RunCheckpoints({
 	const marked = checkpoints.some(({ entry }) => entry?.best);
 	const lowest = losses.length > 1 ? Math.min(...losses) : null;
 	return (
-		<ul className="divide-y divide-border rounded-lg border border-border/70 bg-[var(--anvil-surface)] text-[13px]">
+		<ul className="-mx-3 -mt-2 text-[13px]">
 			{checkpoints.map(({ name, entry, loss }) => {
 				const facts = [
 					loss === null
@@ -82,7 +84,10 @@ export function RunCheckpoints({
 				return (
 					<li
 						key={name}
-						className="flex min-w-0 flex-wrap items-center gap-x-3 gap-y-1.5 px-3 py-2"
+						className={cn(
+							ROW_RULE,
+							"flex min-w-0 flex-wrap items-center gap-x-3 gap-y-1.5 px-3 py-2",
+						)}
 					>
 						<div className="min-w-40 flex-1">
 							<p className="flex min-w-0 items-center gap-2">

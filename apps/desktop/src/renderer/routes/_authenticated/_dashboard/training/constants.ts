@@ -17,6 +17,10 @@ export const RUN_DASHES = [undefined, "7 3", "2 3", "10 3 2 3", "4 2"];
 export const PANE_SURFACE =
 	"rounded-lg border border-border/70 bg-[var(--anvil-surface)]";
 
+/** A line between the rows of a flush list. It starts and ends with the text, not with the hover fill. */
+export const ROW_RULE =
+	"relative after:pointer-events-none after:absolute after:inset-x-3 after:top-0 after:h-px after:bg-border first:after:hidden";
+
 /** The row of the open page in a list. The row itself must be `relative`. */
 export const OPEN_ROW =
 	"bg-fill-selected before:absolute before:inset-y-1.5 before:left-0 before:w-0.5 before:rounded-full before:bg-highlight hover:bg-fill-selected";

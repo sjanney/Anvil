@@ -210,7 +210,7 @@ export function LimitsPane({
 						]) !== saved,
 					);
 				}}
-				className="grid gap-x-6 gap-y-4 rounded-lg border border-border/70 bg-[var(--anvil-surface)] p-4 @min-[560px]:grid-cols-[13rem_minmax(0,1fr)]"
+				className="grid gap-x-6 gap-y-4 border-border border-t pt-4 @min-[560px]:grid-cols-[13rem_minmax(0,1fr)]"
 			>
 				<Label
 					htmlFor={`${id}-python`}

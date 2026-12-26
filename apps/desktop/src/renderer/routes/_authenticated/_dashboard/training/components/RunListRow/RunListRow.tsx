@@ -9,6 +9,7 @@ import type { TrainingRunRow } from "../../types";
 import { headlineMetric, metricFormat } from "../../utils/runMetrics";
 import { DismissButton } from "../DismissButton";
 import { RunStatusGlyph } from "../RunStatusGlyph";
+import { StatusTag } from "../StatusTag";
 
 export function RunListRow({
 	run,
@@ -114,25 +115,19 @@ export function RunListRow({
 						: result
 							? "text-foreground/85"
 							: "text-muted-foreground",
-					showsStatus &&
-						value === undefined &&
-						run.status === "failed" &&
-						"text-destructive",
-					isLost && "text-warning",
 				)}
 			>
-				{isLost
-					? t`No answer`
-					: value !== undefined
-						? value
-						: result
-							? formatNumber(
-									result.value,
-									metricFormat(result.key, result.value),
-								)
-							: showsStatus && run.status !== "running"
-								? statusLabel(run.status)
-								: null}
+				{isLost ? (
+					<StatusTag tone="warning">{t`No answer`}</StatusTag>
+				) : value !== undefined ? (
+					value
+				) : result ? (
+					formatNumber(result.value, metricFormat(result.key, result.value))
+				) : run.status === "failed" ? (
+					<StatusTag tone="problem">{statusLabel(run.status)}</StatusTag>
+				) : showsStatus && run.status !== "running" ? (
+					statusLabel(run.status)
+				) : null}
 			</span>
 			<span className="hidden min-w-12 whitespace-nowrap text-right text-muted-foreground text-xs tabular-nums @min-[270px]:inline">
 				{formatCompactRelativeTime(

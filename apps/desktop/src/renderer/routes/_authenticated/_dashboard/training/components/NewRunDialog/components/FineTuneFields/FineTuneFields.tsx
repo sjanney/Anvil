@@ -11,7 +11,14 @@ import { HubDialog } from "../HubDialog";
 
 export type FineTuneDraft = Pick<
 	Extract<GuidedRun, { recipe: "lora" }>,
-	"model" | "dataset" | "steps" | "examples" | "rank" | "learningRate"
+	| "model"
+	| "dataset"
+	| "steps"
+	| "examples"
+	| "rank"
+	| "learningRate"
+	// A run that starts from another one keeps its seed.
+	| "seed"
 >;
 
 export const FINE_TUNE_DEFAULTS: FineTuneDraft = {
