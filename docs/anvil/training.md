@@ -399,6 +399,18 @@ something, so read the folder before you share it. Nothing is uploaded.
 The table in `README.md` also shows other seeds of the same run, and the runs of
 the same experiment.
 
+### Upload to Hugging Face
+
+**Upload to Hugging Face** in the menu of a run sends the same files, and a model
+that you choose, to your own account. You see every file first. Anvil always makes a
+new private repository. You can make it public on Hugging Face later. It does not write
+to a repository that already has files.
+
+Sign in on this computer with `hf auth login`, with a token that can write. Anvil does
+not read the token. The optimizer and other training files stay here. A trained model
+can repeat parts of its training data, so think about that before you make it public.
+Only a person can start an upload: the CLI and the tools for agents do not have it.
+
 ### Open a result from another person
 
 **Open result** in the menu of the runs list, or `anvil run open <folder>`, shows

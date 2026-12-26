@@ -185,9 +185,13 @@ msgstr "{0, plural, one {# archivo modificado} other {# archivos modificados}}"
 msgid "{0, plural, one {# file in the folder} other {# files in the folder}}"
 msgstr "{0, plural, one {# archivo en la carpeta} many {# archivos en la carpeta} other {# archivos en la carpeta}}"
 
-#. placeholder {0}: result.leftOut.length
+#. placeholder {0}: leftOut.length
 msgid "{0, plural, one {# file stays out} other {# files stay out}}"
 msgstr "{0, plural, one {# archivo queda fuera} many {# archivos quedan fuera} other {# archivos quedan fuera}}"
+
+#. placeholder {0}: files.length
+msgid "{0, plural, one {# file to upload} other {# files to upload}}"
+msgstr "{0, plural, one {# archivo para subir} many {# archivos para subir} other {# archivos para subir}}"
 
 #. placeholder {0}: 4
 msgid "{0, plural, one {# file} other {# files}}"
@@ -3506,6 +3510,9 @@ msgstr "Anvil puede comprobar los datos cuando Python tiene los paquetes de entr
 msgid "Anvil can install them in its own Python, so yours does not change. They can take 6 GB of disk space."
 msgstr "Anvil puede instalarlos en su propio Python, así que el tuyo no cambia. Pueden ocupar 6 GB de espacio en disco."
 
+msgid "Anvil cannot reach Hugging Face."
+msgstr "Anvil no puede conectar con Hugging Face."
+
 msgid "Anvil connects with SSH, using your own keys and SSH settings."
 msgstr "Anvil se conecta por SSH con tus propias claves y ajustes de SSH."
 
@@ -5015,6 +5022,9 @@ msgstr "Cancelar ejecución"
 
 msgid "Cancel the automatic resume"
 msgstr "Cancelar la reanudación automática"
+
+msgid "Cancel upload"
+msgstr "Cancelar subida"
 
 msgid "Canceled"
 msgstr "Cancelado"
@@ -15501,6 +15511,9 @@ msgstr "No se encontraron métricas"
 msgid "No mobile simulator available here. This needs either an EAS simulator on a cloud sandbox or a local iOS/Android toolchain."
 msgstr "No hay ningún simulador móvil disponible aquí. Se necesita un simulador de EAS en un entorno aislado en la nube o una cadena de herramientas local de iOS/Android."
 
+msgid "No model, only the result"
+msgstr "Sin modelo, solo el resultado"
+
 msgid "No models on this machine yet."
 msgstr "Aún no hay modelos en este equipo."
 
@@ -21741,6 +21754,9 @@ msgstr "Preparar este proyecto para Paradev"
 msgid "Set up training"
 msgstr "Configurar el entrenamiento"
 
+msgid "Set up training in Compute first. It installs what the upload needs."
+msgstr "Configura primero el entrenamiento en Cómputo. Instala lo que necesita la subida."
+
 msgid "Set up with agent"
 msgstr "Preparar con un agente"
 
@@ -22184,6 +22200,9 @@ msgstr "Vuelve a iniciar sesión para usar el dictado"
 
 msgid "Sign in as Local Admin (dev)"
 msgstr "Iniciar sesión como Local Admin (dev)"
+
+msgid "Sign in first: run \"hf auth login\" in a terminal, with a token that can write."
+msgstr "Inicia sesión primero: ejecuta \"hf auth login\" en un terminal, con un token que pueda escribir."
 
 msgid "Sign in once. Paradev keeps the connection."
 msgstr "Inicia sesión una vez. Paradev mantiene la conexión."
@@ -24476,6 +24495,9 @@ msgstr "El periodo de recuperación ha terminado. Escribe a support@paradev.com.
 msgid "The remote branch has diverged. Pull before continuing."
 msgstr "La rama remota ha divergido. Haz pull antes de continuar."
 
+msgid "The repository is private. Read the files before you make it public: a model can repeat its training data, and the search for keys can miss one."
+msgstr "El repositorio es privado. Lee los archivos antes de hacerlo público: un modelo puede repetir sus datos de entrenamiento, y la búsqueda de claves puede pasar alguna por alto."
+
 msgid "The request failed."
 msgstr "La solicitud falló."
 
@@ -24592,6 +24614,9 @@ msgstr "El turno falló"
 
 msgid "The update can also:"
 msgstr "La actualización también puede:"
+
+msgid "The upload failed. Try again."
+msgstr "La subida ha fallado. Inténtalo de nuevo."
 
 msgid "The user wants the tooltip to show only the shortcut.\n"
 "\n"
@@ -25108,8 +25133,14 @@ msgstr "Esto elimina el worktree del disco y cierra el espacio de trabajo."
 msgid "This replaces its label, command, arguments, prompt and resume settings, environment variables, and icon with the current bundled configuration."
 msgstr "Esto sustituye su etiqueta, comando, argumentos, ajustes de prompt y reanudación, variables de entorno e icono por la configuración incluida actual."
 
+msgid "This repository already has files. Choose another name."
+msgstr "Este repositorio ya tiene archivos. Elige otro nombre."
+
 msgid "This repository does not allow merging from here."
 msgstr "Este repositorio no permite fusionar desde aquí."
+
+msgid "This repository is public. Choose another name."
+msgstr "Este repositorio es público. Elige otro nombre."
 
 msgid "This run"
 msgstr "Esta ejecución"
@@ -26324,11 +26355,23 @@ msgstr "Mejora el plan de tu organización, conecta GitHub y elige Nube en la pa
 msgid "Upgrade your plan"
 msgstr "Mejora tu plan"
 
+msgid "Upload"
+msgstr "Subir"
+
 msgid "Upload files"
 msgstr "Subir archivos"
 
 msgid "Upload image…"
 msgstr "Subir imagen…"
+
+msgid "Upload to Hugging Face"
+msgstr "Subir a Hugging Face"
+
+msgid "Uploaded to {repo}"
+msgstr "Subido a {repo}"
+
+msgid "Uploading to {repo}"
+msgstr "Subiendo a {repo}"
 
 msgid "Uploading…"
 msgstr "Subiendo…"
@@ -27680,6 +27723,9 @@ msgstr "Puedes cambiarlo más tarde en Ajustes."
 msgid "You can close this tab."
 msgstr "Puedes cerrar esta pestaña."
 
+msgid "You can close this window. The upload stops if you quit Anvil."
+msgstr "Puedes cerrar esta ventana. La subida se detiene si cierras Anvil."
+
 msgid "You can only delete your own messages"
 msgstr "Solo puedes eliminar tus propios mensajes"
 
@@ -27888,6 +27934,9 @@ msgstr "Tu cuenta de GitHub no puede leer {repo}"
 
 msgid "Your GitHub link comes from the account you signed in with, so it shows as verified and cannot be edited here."
 msgstr "Tu enlace de GitHub procede de la cuenta con la que iniciaste sesión, por eso aparece como verificado y no se puede editar aquí."
+
+msgid "Your Hugging Face token cannot write. Sign in again with one that can."
+msgstr "Tu token de Hugging Face no puede escribir. Inicia sesión de nuevo con uno que pueda."
 
 msgid "Your last payment failed."
 msgstr "Tu último pago falló."

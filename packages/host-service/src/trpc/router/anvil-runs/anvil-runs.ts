@@ -616,6 +616,27 @@ export const anvilRunsRouter = router({
 		.mutation(({ ctx, input }) =>
 			ctx.anvilRuns.exportResult(input.id, { write: true }),
 		),
+	uploadPlan: localRun
+		.input(runId)
+		.query(({ ctx, input }) => ctx.anvilRuns.uploadPlan(input.id)),
+	uploadState: localRun
+		.input(runId)
+		.query(({ ctx, input }) => ctx.anvilRuns.uploads.state(input.id)),
+	/** Always private, and only for a person: no agent tool or command calls it. */
+	uploadResult: localRun
+		.input(
+			runId.extend({
+				account: z.string().min(1).max(100),
+				name: z.string().min(1).max(96),
+				checkpoint: z.string().min(1).max(255).optional(),
+			}),
+		)
+		.mutation(({ ctx, input: { id, ...target } }) =>
+			ctx.anvilRuns.uploadResult(id, target),
+		),
+	cancelUpload: localRun
+		.input(runId)
+		.mutation(({ ctx, input }) => ctx.anvilRuns.uploads.cancel(input.id)),
 	/** Reads a folder that another person exported. Runs nothing. */
 	openResult: localRun
 		.input(sharedFolder)

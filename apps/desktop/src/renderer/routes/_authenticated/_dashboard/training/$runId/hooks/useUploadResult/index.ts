@@ -1,0 +1,1 @@
+export { useUploadResult } from "./useUploadResult";
