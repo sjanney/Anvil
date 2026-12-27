@@ -510,9 +510,8 @@ very large gain. An unproven result says why, and about how many seeds it needs.
 
 The report of an experiment is one page to read in the morning: the result and
 its range, how sure Anvil is, every run with the reason it was tried, failed runs,
-the time and money used, and what to try next. "Nothing beat the start" is a
-result too. Each number links to its run, with an `anvil://` link that opens it in
-the app. Paths of this computer and known keys are left out, so you can share it.
+the time and money used, and what to try next. If nothing beat the start, it says
+so. Each number links to its run, with an `anvil://` link that opens it in the app. Paths of this computer and known keys are left out, so you can share it.
 
 **Save report** on the page of an experiment writes `report.md` and shows it in
 the folder. `anvil run experiment report <id>` prints it, or writes it with

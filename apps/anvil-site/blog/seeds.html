@@ -83,7 +83,7 @@
 <div class="container">
 <section class="split post-section"><h2 class="heading-section">The setup</h2><div class="prose">
 <p>A seed is the number that starts the random parts of training: the first weights and the order of the examples. It has nothing to do with how good an idea is, but it still moves the score.</p>
-<p>The model here predicts the next character of Shakespeare from the eight before it. It is about 110 lines of Python with NumPy, and one run takes about five seconds on four CPU cores. That makes it cheap to repeat something people rarely repeat.</p>
+<p>The model here predicts the next character of Shakespeare from the eight before it. It is about 110 lines of Python with NumPy, and one run takes about five seconds on four CPU cores. That makes 100 repeats cheap.</p>
 <p>The baseline ran with 100 seeds. Four changes ran with 20 seeds each, so 180 runs in all. Every run was scored on the same 20,000 held-out characters.</p>
 </div></section>
 <figure class="chart"><h3>Every run of five setups</h3><figcaption>Validation loss, lower is better. A dot is one run, and the line is the average. Only the seed changes inside a row.</figcaption>
@@ -97,12 +97,12 @@
 <section class="split post-section"><h2 class="heading-section">What the seed does alone</h2><div class="prose">
 <p>The baseline scored anywhere from 1.965 to 2.000, with an average of 1.982. Nothing was different between those runs except the seed.</p>
 <p>A larger embedding is a real gain. Its worst run beat the best run of the baseline. A wider hidden layer and dropout are both worse at this length of training.</p>
-<p>A longer context is the tricky one. It is slightly worse on average, but one run of it still beats one run of the baseline 13% of the time. If you try it once and it wins, you keep a change that hurts.</p>
+<p>A longer context is slightly worse on average, but one run of it still beats one run of the baseline 13% of the time. If you try it once and it wins, you keep a change that hurts.</p>
 <div class="table-scroll"><table><thead><tr><th>Setup</th><th>Runs</th><th>Average</th><th>Best</th><th>Worst</th></tr></thead><tbody><tr><td>embedding 24</td><td>20</td><td>1.9308</td><td>1.9141</td><td>1.9508</td></tr><tr><td>baseline</td><td>100</td><td>1.9822</td><td>1.9647</td><td>2.0004</td></tr><tr><td>context 12</td><td>20</td><td>1.9928</td><td>1.9790</td><td>2.0041</td></tr><tr><td>dropout 0.1</td><td>20</td><td>2.0174</td><td>2.0044</td><td>2.0276</td></tr><tr><td>hidden 256</td><td>20</td><td>2.0182</td><td>1.9955</td><td>2.0371</td></tr></tbody></table></div>
 </div></section>
-<section class="split post-section"><h2 class="heading-section">The more you try, the luckier you get</h2><div class="prose">
-<p>Now take a change that does nothing at all. Try it once against one baseline run, and it wins half of the time. That is a coin toss.</p>
-<p>An agent does not stop at one try. If it makes nine useless changes and keeps the best score, it "beats" the baseline 90% of the time. The average fake gain is about 0.012, which is more than the real gap between the baseline and the longer context.</p>
+<section class="split post-section"><h2 class="heading-section">What happens with more tries</h2><div class="prose">
+<p>Take a change that does nothing at all. Try it once against one baseline run, and it wins half of the time.</p>
+<p>An agent that makes nine useless changes and keeps the best score "beats" the baseline 90% of the time. The average fake gain is about 0.012, which is more than the real gap between the baseline and the longer context.</p>
 </div></section>
 <figure class="chart chart-bars"><h3>How often a change that does nothing looks better</h3><figcaption>Every try here is the same setup as the baseline, so each win is luck.</figcaption>
 <ul class="chart-key"><li><i></i>Keep the best single run</li><li class="is-key"><i></i>Three seeds and Anvil's rule</li></ul>
@@ -112,11 +112,11 @@
 <div class="chart-row"><b>9 tries</b><span class="bars"><span class="bar-line"><i class="bar" style="width:76.5%"></i>90%</span><span class="bar-line is-key"><i class="bar" style="width:2.4%"></i>2.8%</span></span></div>
 </figure>
 <section class="split post-section"><h2 class="heading-section">What helps</h2><div class="prose">
-<p>Two things, and both are simple. Run each setup with a few seeds, and ask for a bigger gap when you try more setups.</p>
+<p>Run each setup with a few seeds, and ask for a bigger gap when you try more setups.</p>
 <p>Anvil does this in every experiment. It compares the seeds of each setup with <a class="link" href="https://en.wikipedia.org/wiki/Welch%27s_t-test">Welch's t-test</a> at 5%, and divides that 5% by the number of setups you tried. With three seeds each, a useless change was called better in 3 to 4% of cases, for one try or for nine.</p>
-<p>The price is time. Three seeds cost three times as much as one, and a small real gain can still end as "not proven". Anvil then says about how many seeds it needs.</p>
+<p>Three seeds take three times as long as one, and a small real gain can still end as "not proven". Anvil then says about how many seeds it needs.</p>
 </div></section>
-<figure class="made-shot post-figure is-tall"><div class="made-stage"><img class="window" src="../assets/experiment.webp" width="1396" height="1690" loading="lazy" alt="An Anvil experiment with the same five setups and three seeds each. It says that embedding 24 is better than the baseline: validation loss 1.928 instead of 1.985." /></div><figcaption>The same five setups as an experiment in Anvil, with three seeds each. It took 15 runs to find the one real gain.</figcaption></figure>
+<figure class="made-shot post-figure"><div class="made-stage"><img class="window" src="../assets/experiment.webp" width="1920" height="1200" loading="lazy" alt="An Anvil experiment with the same five setups and three seeds each. It says that embedding 24 is better than the baseline: validation loss 1.928 instead of 1.985." /></div><figcaption>The same five setups as an experiment in Anvil, with three seeds each. It took 15 runs to find the one real gain.</figcaption></figure>
 <section class="split post-section"><h2 class="heading-section">Check it yourself</h2><div class="prose">
 <p>This is one tiny model on one dataset. In a bigger model the spread can be smaller or larger, so measure yours before you trust a gap.</p>
 <p>The percentages come from drawing runs at random from the 100 baseline runs, 5,000 times for Anvil's rule.</p>
@@ -125,7 +125,7 @@
 </div>
 </article>
 <section class="closing container">
-<h2>Run it three times.</h2>
+<h2>Train your first model.</h2>
 <a class="button button-primary" href="../download.html">Download Anvil</a>
 </section>
 </main>

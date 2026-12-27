@@ -3,14 +3,14 @@
 	<head>
 		<meta charset="utf-8" />
 		<meta name="viewport" content="width=device-width, initial-scale=1" />
-		<title>A loop found eight wins. Six held up. | Anvil</title>
+		<title>Six of a loop's eight wins held up | Anvil</title>
 		<meta
 			name="description"
 			content="A simple loop changed a training script 19 times and kept eight changes. We ran each of them again to see which ones were real."
 		/>
 		<meta name="theme-color" content="#f5f2ec" />
 		<meta property="og:type" content="website" />
-		<meta property="og:title" content="A loop found eight wins. Six held up." />
+		<meta property="og:title" content="Six of a loop's eight wins held up" />
 		<meta
 			property="og:description"
 			content="A simple loop changed a training script 19 times and kept eight changes. We ran each of them again to see which ones were real."
@@ -20,7 +20,7 @@
 		<meta property="og:image" content="https://anvil-ide.vercel.app/assets/blog/audit.jpg" />
 		<meta property="og:image:width" content="1280" />
 		<meta property="og:image:height" content="640" />
-		<meta property="og:image:alt" content="A loop found eight wins. Six held up." />
+		<meta property="og:image:alt" content="Six of a loop's eight wins held up" />
 		<meta name="twitter:card" content="summary_large_image" />
 		<link rel="canonical" href="https://anvil-ide.vercel.app/blog/audit.html" />
 		<link rel="icon" href="../favicon.ico" sizes="32x32" />
@@ -74,16 +74,16 @@
 <header class="opening container" id="top">
 <div class="opening-copy">
 <div><p class="muted post-date"><a class="link" href="./">Blog</a> <time datetime="2026-12-26">December 26, 2026</time></p>
-<h1>A loop found eight wins. Six held up.</h1></div>
+<h1>Six of a loop's eight wins held up</h1></div>
 <div class="opening-side">
 <p>A simple loop changed a training script 19 times and kept every change that lowered the loss. We ran the kept ones again to see which were real.</p>
 </div>
 </div>
 </header>
 <div class="container">
-<section class="split post-section"><h2 class="heading-section">A loop that never sleeps</h2><div class="prose">
-<p>There is a popular way to let an agent do research. It changes the training script, runs it once, and keeps the change if the score got better. Then it does that again, all night.</p>
-<p>It works, but it has a weak spot. Every step is judged by one run, and one run can be lucky. A lucky step is kept, and the next step has to beat a score that was never really there.</p>
+<section class="split post-section"><h2 class="heading-section">How the loop works</h2><div class="prose">
+<p>In a loop like <a class="link" href="https://github.com/karpathy/autoresearch">autoresearch</a>, an agent changes the training script, runs it once, and keeps the change if the score got better. Then it does that again, all night.</p>
+<p>Every step is judged by one run, and one run can be lucky. The loop keeps the lucky step, and the next one has to beat a score that was partly luck.</p>
 <p>For this test, a short script played the part of the agent. It worked on a small model that writes Shakespeare one character at a time, tried 19 changes to the settings, and kept eight. By its own log, the validation loss fell from 1.982 to 1.843.</p>
 </div></section>
 <section class="split post-section"><h2 class="heading-section">Running it again</h2><div class="prose">
@@ -106,13 +106,13 @@
 <div class="chart-row" aria-hidden="true"><b></b><div class="plot-axis"><span style="left:3.70%">−0.01</span><span style="left:22.22%">0</span><span style="left:40.74%">0.01</span><span style="left:59.26%">0.02</span><span style="left:77.78%">0.03</span><span style="left:96.30%">0.04</span></div><span></span></div></figure>
 <section class="split post-section"><h2 class="heading-section">What held up</h2><div class="prose">
 <p>Six of the eight changes are real gains. Two are not proven: a wider hidden layer, and the second change to the learning rate. They may still help a little. Eight runs are not enough to say.</p>
-<p>The loop did better than you might fear. Its last version really is much better than where it started. The new runs average 1.853 instead of the 1.843 in the log, so about 7% of the gain it claimed was luck.</p>
+<p>The last version is still much better than the first. The new runs average 1.853 instead of the 1.843 in the log, so about 7% of the gain it claimed was luck.</p>
 <div class="table-scroll"><table><thead><tr><th>Change</th><th>In the log</th><th>New runs</th><th>Likely gain</th><th>Verdict</th></tr></thead><tbody><tr><td>hidden 128 to 160</td><td>+0.0079</td><td>+0.0063</td><td>−0.0076 to +0.0202</td><td>Not proven</td></tr><tr><td>lr 0.004 to 0.005</td><td>+0.0154</td><td>+0.0195</td><td>+0.0047 to +0.0342</td><td>Holds up</td></tr><tr><td>embedding 16 to 20</td><td>+0.0290</td><td>+0.0252</td><td>+0.0121 to +0.0384</td><td>Holds up</td></tr><tr><td>batch 128 to 160</td><td>+0.0309</td><td>+0.0240</td><td>+0.0159 to +0.0322</td><td>Holds up</td></tr><tr><td>embedding 20 to 24</td><td>+0.0112</td><td>+0.0252</td><td>+0.0140 to +0.0364</td><td>Holds up</td></tr><tr><td>lr 0.005 to 0.006</td><td>+0.0090</td><td>+0.0065</td><td>−0.0053 to +0.0184</td><td>Not proven</td></tr><tr><td>embedding 24 to 28</td><td>+0.0219</td><td>+0.0108</td><td>+0.0025 to +0.0190</td><td>Holds up</td></tr><tr><td>batch 160 to 176</td><td>+0.0135</td><td>+0.0113</td><td>+0.0046 to +0.0181</td><td>Holds up</td></tr></tbody></table></div>
 </div></section>
-<section class="split post-section"><h2 class="heading-section">Fewer runs, fewer answers</h2><div class="prose">
+<section class="split post-section"><h2 class="heading-section">The same audit with five repeats</h2><div class="prose">
 <p>With five repeats instead of eight, only four of the eight steps held up. Two real gains were too small to show, and the audit said how many more runs each of them needed: one and three. With eight repeats, both held up.</p>
-<p>So "not proven" does not mean "wrong". It means that you don't know yet, and that you shouldn't build on it as if you did.</p>
-<p>One warning about this. If you keep adding runs until you like the answer, you let some luck back in. Choose the number of repeats before you start when the answer matters.</p>
+<p>"Not proven" means that you don't know yet, so run the step more times before you build on it.</p>
+<p>Choose the number of repeats before you start. If you keep adding runs until you like the answer, you let some luck back in.</p>
 </div></section>
 <section class="split post-section"><h2 class="heading-section">Try it on your own loop</h2><div class="prose">
 <p>The audit needs a git repository, a log and the command that prints the score. It reads the logs of <a class="link" href="https://github.com/karpathy/autoresearch">autoresearch</a> and pi-autoresearch. It is part of Anvil's command line in versions after 2.0.30. <a class="link" href="https://github.com/sjanney/Anvil/blob/main/docs/anvil/referee-plugin.md">A plugin for Claude Code and Codex</a> does the same without the app.</p>
@@ -122,7 +122,7 @@
 </div>
 </article>
 <section class="closing container">
-<h2>Check your last win.</h2>
+<h2>Train your first model.</h2>
 <a class="button button-primary" href="../download.html">Download Anvil</a>
 </section>
 </main>

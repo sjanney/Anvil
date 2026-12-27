@@ -74,8 +74,7 @@ reduced motion, the whole timeline is visible.
 - `assets/blog/` holds the picture of each post: a `.webp` for its card, and a `.jpg` for links
   that people share.
 - `coding.mp4` is Claude Code at work on a small sample project, in real time and without cuts.
-- The `-narrow` files are the crops that phones get. `coding-narrow.mp4` puts the terminal above
-  the diff.
+- Each app picture shows the whole window, on phones too. Do not crop one.
 - The workbench backdrop is
   [Forging the Shaft](https://commons.wikimedia.org/wiki/File:Forging_the_Shaft_MET_DT2074.jpg)
   by John Ferguson Weir (The Met, CC0).
