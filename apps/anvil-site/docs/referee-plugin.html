@@ -107,6 +107,9 @@ the path of the repository. The skill tells it to.</p>
 <p>A test fails when the file is older than the code. Raise <code>version</code> in both
 <code>plugin.json</code> files and <code>SERVER_VERSION</code> in <code>src/mcp/server.ts</code> together.</p>
 <h2 id="publish-to-npm">Publish to npm</h2>
+<p>The package has two uses. <code>npx anvil-referee audit</code> is the
+<a class="link" href="audit.html">audit</a> in a terminal. Without arguments, <code>npx -y anvil-referee</code> is the
+MCP server that an agent starts.</p>
 <p>Nothing is published yet. These are the steps for the owner of the repository.
 They need an npm account with two-factor authentication.</p>
 <ol>
@@ -118,13 +121,14 @@ and the commands in <code>npm/README.md</code>.</li>
 cd packages/anvil-referee/dist-npm
 npm pack --dry-run
 </code></pre>
-The list must hold <code>bin/anvil-referee-mcp.js</code>, <code>README.md</code>, <code>LICENSE.md</code> and
+The list must hold <code>bin/anvil-referee.js</code>, <code>README.md</code>, <code>LICENSE.md</code> and
 <code>package.json</code>, and nothing else.</li>
 <li>Try it from a folder outside the repository:
 <pre class="command" tabindex="0"><code class="language-bash">npm pack                       # writes anvil-referee-0.1.0.tgz
 mkdir /tmp/try &amp;&amp; cd /tmp/try &amp;&amp; npm init -y
 npm install /path/to/anvil-referee-0.1.0.tgz
-npx anvil-referee-mcp          # waits for MCP messages; Ctrl+C to stop
+npx anvil-referee --version
+npx anvil-referee audit --help
 </code></pre>
 </li>
 <li>Sign in and publish:
