@@ -194,7 +194,8 @@ tools that return them say that it is data. This lowers the risk, but an agent c
 
 For a large job, ask an agent to use a team. It becomes the lead: it splits the
 job into tasks, and Anvil starts a worker agent for each one. Open **Teams** to
-follow them, open a worker, or stop one.
+follow them. Click a task to see its worker beside the list: the live chat or
+terminal, and the instructions and result of the task.
 
 - **Workspaces.** Each worker gets its own workspace and branch, from the last
   commit of the lead's branch. A task that only reads can share the lead's
@@ -206,6 +207,10 @@ follow them, open a worker, or stop one.
   does not exist. It does not check that the summary is true: the lead does that.
 - **Messages.** Anvil messages the lead when a task is done, blocked or failed. If
   a worker stops without a report, Anvil asks it for one, and then tells the lead.
+- **Your answers.** **Needs you**, above the tasks, shows each question, failure and
+  permission request. Answer a worker there and it continues. Anvil tells the worker
+  that the message is from you, and tells the lead what you wrote. You can start a
+  stopped or failed task again. Until you do, the tasks that depend on it wait.
 - **Limits.** The lead sets how many workers run at the same time: 3 if it does not
   say, and 8 at most. All teams together run up to 8. A new workspace waits until
   10 GB of disk is free, and more while other new workspaces install their packages.
@@ -224,8 +229,7 @@ counts it. Agents use the same names and tags.
 plans, runs that failed or do not answer, workers with a question or a permission
 request, a team that waits for disk space, and experiments that nobody continues.
 The number on the **Runs** icon counts them. An item goes when you or an agent
-solves it, and you can dismiss most of them. Open a blocked task in **Teams** to
-answer its worker.
+solves it, and you can dismiss most of them. Answer a blocked worker in **Teams**.
 
 `anvil team --help` lists the commands.
 

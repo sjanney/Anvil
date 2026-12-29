@@ -1,0 +1,1 @@
+export { teamPanes } from "./teamPanes";

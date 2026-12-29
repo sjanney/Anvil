@@ -1,6 +1,6 @@
 import { AGENT_PANE_WIDTH, RUN_LIST_WIDTH } from "../../stores/workbenchStore";
 
-const MIN_PAGE_WIDTH = 440;
+export const MIN_PAGE_WIDTH = 440;
 
 /**
  * Fits the panes in the window. The page keeps its minimum, so the agent and

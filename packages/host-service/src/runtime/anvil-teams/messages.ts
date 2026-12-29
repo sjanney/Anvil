@@ -48,7 +48,9 @@ export function workerPrompt(team: Team, task: Task, dependencies: Task[]) {
 		`## Your task: ${task.title}\n${task.instructions}`,
 		dependencyText(dependencies),
 		task.followUp &&
-			`## Earlier work\nAnother session already worked on this task in this workspace. Read its changes first. The lead agent now says:\n${task.followUp}`,
+			(task.terminalId
+				? `## Earlier work\nAnother session already worked on this task in this workspace. Read its changes first.\n${task.followUp}`
+				: `## Message\n${task.followUp}`),
 		[
 			"## Rules",
 			"- Do only this task. Other workers do the other parts at the same time.",
@@ -65,8 +67,12 @@ export function workerPrompt(team: Team, task: Task, dependencies: Task[]) {
 		.join("\n\n");
 }
 
-export const followUpText = (task: Task, message: string) =>
-	`[Anvil team] The lead agent has a message about your task ${JSON.stringify(task.title)}:\n${message}\n\nReport again when you are finished:\n${reportHelp(task.id)}`;
+export const saidBy = (message: string, fromUser: boolean) =>
+	`${fromUser ? "The user" : "The lead agent"} says:\n${message}`;
+
+/** `followUp` names who wrote it. See `saidBy`. */
+export const followUpText = (task: Task, followUp: string) =>
+	`[Anvil team] A message about your task ${JSON.stringify(task.title)}. ${followUp}\n\nReport again when you are finished:\n${reportHelp(task.id)}`;
 
 export const reminderText = (task: Task) =>
 	`[Anvil team] You ended your turn, but did not report on your task ${JSON.stringify(task.title)}. Continue if it is not finished.\n${reportHelp(task.id)}`;
@@ -82,6 +88,9 @@ const notices = {
 	idle: "has a worker that ended its turn two times without a report. Read its session, then use task_continue or task_stop",
 	stopped:
 		"was stopped by the user. Do not start it again unless the user asks",
+	answered:
+		"has a message from the user, and its worker continues. Do not answer it again",
+	restarted: "was started again by the user. Do not start it a second time",
 };
 
 /** Holds no text from a worker, so a worker cannot write prompts for the lead. */
@@ -90,6 +99,8 @@ export function leadNotice(
 	tasks: Task[],
 	kind: keyof typeof notices | "disk_low",
 	task: Task,
+	/** What the user wrote to the worker. */
+	userMessage?: string,
 ) {
 	const name = JSON.stringify(team.name);
 	if (kind === "disk_low")
@@ -100,6 +111,7 @@ export function leadNotice(
 	const waiting = count("waiting");
 	return [
 		`[Anvil team ${name}] Task ${JSON.stringify(task.title)} (${task.id}) ${notices[kind]}.`,
+		userMessage && `The user wrote: ${JSON.stringify(userMessage)}.`,
 		`Now ${active} running, ${waiting} waiting, ${count("blocked")} blocked, ${count("failed")} failed, ${count("done")} of ${tasks.length} done.`,
 		`Read the team with team_get (${team.id}).`,
 		active === 0 && count("done") === tasks.length

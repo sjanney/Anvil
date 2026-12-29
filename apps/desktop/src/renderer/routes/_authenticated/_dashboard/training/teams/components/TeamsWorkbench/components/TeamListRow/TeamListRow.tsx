@@ -1,5 +1,7 @@
+import { Trans } from "@lingui/react/macro";
 import { useFormat } from "@superset/i18n/use-format";
 import { cn } from "@superset/ui/utils";
+import { StatusTag } from "../../../../../components/StatusTag";
 import { OPEN_ROW } from "../../../../../constants";
 import type { TeamSummary } from "../../../../types";
 import { TeamTaskGlyph } from "../../../TeamTaskGlyph";
@@ -16,12 +18,13 @@ export function TeamListRow({
 	onOpen: () => void;
 }) {
 	const { formatCompactRelativeTime, formatNumber } = useFormat();
+	const needsYou = team.waitingTasks.length > 0;
 	const status =
 		team.status === "finished"
 			? "done"
 			: team.status === "stopped"
 				? "canceled"
-				: team.needsAnswer > 0
+				: needsYou
 					? "blocked"
 					: team.running > 0
 						? "running"
@@ -46,9 +49,15 @@ export function TeamListRow({
 			<span className="text-muted-foreground tabular-nums">
 				{`${formatNumber(team.done)}/${formatNumber(team.tasks)}`}
 			</span>
-			<span className="min-w-12 text-right text-muted-foreground text-xs tabular-nums">
-				{formatCompactRelativeTime(team.finishedAt ?? team.createdAt, now)}
-			</span>
+			{needsYou ? (
+				<StatusTag tone="warning" className="shrink-0">
+					<Trans>Needs you</Trans>
+				</StatusTag>
+			) : (
+				<span className="min-w-12 text-right text-muted-foreground text-xs tabular-nums">
+					{formatCompactRelativeTime(team.finishedAt ?? team.createdAt, now)}
+				</span>
+			)}
 		</li>
 	);
 }

@@ -1,4 +1,4 @@
-import { Trans } from "@lingui/react/macro";
+import { Trans, useLingui } from "@lingui/react/macro";
 import { errorMessage } from "@superset/i18n/errors";
 import { Button } from "@superset/ui/button";
 import {
@@ -10,7 +10,7 @@ import {
 	EmptyTitle,
 } from "@superset/ui/empty";
 import { useNavigate } from "@tanstack/react-router";
-import { LuArrowLeft, LuUsers } from "react-icons/lu";
+import { LuArrowLeft, LuPlus, LuUsers } from "react-icons/lu";
 import { useNow } from "renderer/hooks/useNow";
 import { PageHeader } from "renderer/routes/_authenticated/_dashboard/components/PageHeader";
 import { StateScreenShell } from "renderer/routes/_authenticated/_dashboard/components/StateScreenShell";
@@ -22,38 +22,47 @@ import {
 	RUN_LIST_WIDTH,
 	useWorkbenchStore,
 } from "../../../stores/workbenchStore";
-import { paneWidths } from "../../../utils/paneWidths";
 import { TEAM_PROMPT } from "../../constants";
 import { useTeams } from "../../hooks/useTeams";
+import { teamPanes } from "../../utils/teamPanes";
 import { TeamListRow } from "./components/TeamListRow";
 import { TeamPane } from "./components/TeamPane";
 
 const CLOCK_TICK_MS = 30_000;
 
-/** The agent teams, with the tasks of the open one beside the list. */
-export function TeamsWorkbench({ id }: { id: string | undefined }) {
+/** The agent teams, the tasks of the open one, and the worker of the open task. */
+export function TeamsWorkbench({
+	id,
+	taskId,
+}: {
+	id: string | undefined;
+	taskId: string | undefined;
+}) {
+	const { t } = useLingui();
 	const navigate = useNavigate();
 	const startChat = useStartTrainingChat();
 	const store = useWorkbenchStore();
 	const now = useNow(CLOCK_TICK_MS).getTime();
 	const { ref, width } = useElementWidth<HTMLDivElement>();
 	const teams = useTeams();
-	const { list: listWidth, isNarrow } = paneWidths({
+	const panes = teamPanes({
 		available: width,
 		list: store.listWidth,
-		agent: store.agentWidth,
-		isAgentOpen: false,
+		worker: store.agentWidth,
+		isTeamOpen: id !== undefined,
+		isWorkerOpen: id !== undefined && taskId !== undefined,
 	});
+	const { isNarrow } = panes;
 	const openId = id ?? (isNarrow ? null : (teams.data?.[0]?.id ?? null));
-	const show = (next: string | undefined) =>
+	const show = (next: string | undefined, task?: string) =>
 		void navigate({
 			to: "/training/teams",
-			search: { id: next },
+			search: { id: next, task },
 			replace: !isNarrow,
 		});
 
 	const isEmpty = !teams.data?.length && !id;
-	const showsList = !isEmpty && (!isNarrow || openId === null);
+	const showsList = !isEmpty && panes.showsList;
 	return (
 		<div ref={ref} className="flex h-full min-h-0 w-full min-w-0 flex-1">
 			{isEmpty && (
@@ -95,7 +104,7 @@ export function TeamsWorkbench({ id }: { id: string | undefined }) {
 			{showsList && (
 				<ResizablePanel
 					disabled={isNarrow}
-					width={listWidth}
+					width={panes.listWidth}
 					onWidthChange={store.setListWidth}
 					minWidth={RUN_LIST_WIDTH.min}
 					maxWidth={RUN_LIST_WIDTH.max}
@@ -111,6 +120,18 @@ export function TeamsWorkbench({ id }: { id: string | undefined }) {
 							<h2 className="font-medium">
 								<Trans>Teams</Trans>
 							</h2>
+						}
+						end={
+							<Button
+								variant="ghost"
+								size="icon-xs"
+								aria-label={t`Start a team`}
+								title={t`Start a team`}
+								className="text-muted-foreground"
+								onClick={() => startChat(TEAM_PROMPT)}
+							>
+								<LuPlus aria-hidden className="size-4" />
+							</Button>
 						}
 					/>
 					<ul className="min-h-0 flex-1 overflow-y-auto py-1.5">
@@ -128,11 +149,16 @@ export function TeamsWorkbench({ id }: { id: string | undefined }) {
 			)}
 			{openId !== null && (
 				<WindowChromeScope enabled={!showsList}>
-					<div className="flex min-w-0 flex-1 flex-col overflow-hidden bg-background">
+					<div className="flex min-w-0 flex-1 overflow-hidden bg-background">
 						<TeamPane
 							key={openId}
 							id={openId}
 							now={now}
+							openTaskId={taskId}
+							onOpenTask={(task) => show(openId, task)}
+							showsTeam={panes.showsTeam || !panes.showsWorker}
+							showsWorker={panes.showsWorker}
+							workerWidth={panes.workerWidth}
 							back={
 								showsList ? undefined : (
 									<Button

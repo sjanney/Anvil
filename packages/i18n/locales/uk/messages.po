@@ -17016,9 +17016,6 @@ msgstr "відкрити завдання в робочому просторі"
 msgid "Open the worker"
 msgstr "Відкрити виконавця"
 
-msgid "Open the worker of {title}"
-msgstr "Відкрити виконавця завдання {title}"
-
 msgid "Open the workspace in the app picked in the Open In menu (VS Code, Cursor, etc.)"
 msgstr "Відкрити робочий простір у застосунку, вибраному в меню «Відкрити в» (VS Code, Cursor тощо)"
 
@@ -17231,6 +17228,9 @@ msgstr "Інші комп'ютери"
 
 msgid "Other people are using this project. Type <0>{projectName}</0> to confirm."
 msgstr "Цей проєкт використовують інші люди. Введіть <0>{projectName}</0>, щоб підтвердити."
+
+msgid "Other tasks wait for this one."
+msgstr "Інші завдання чекають на це."
 
 msgid "Other Team Members"
 msgstr "Інші учасники команди"
@@ -22902,6 +22902,9 @@ msgstr "Початок"
 msgid "Start {0} now"
 msgstr "Запустити {0} зараз"
 
+msgid "Start {title} again"
+msgstr "Запустити знову: {title}"
+
 msgid "Start a conversation to see messages here"
 msgstr "Почніть розмову, щоб тут з'явилися повідомлення"
 
@@ -22925,6 +22928,10 @@ msgstr "Запустити команду"
 
 msgid "Start again"
 msgstr "Почати знову"
+
+msgctxt "team task"
+msgid "Start again"
+msgstr "Запустити знову"
 
 msgid "Start agents automatically: from a Sentry error, a Linear issue, a GitHub pull request, or a schedule the agent sets itself."
 msgstr "Запускайте агентів автоматично: за помилкою в Sentry, тікетом у Linear, пул-реквестом у GitHub або за розкладом, який агент задає сам."
@@ -27373,6 +27380,10 @@ msgstr "Працював {0} хв {1} с"
 
 msgid "Worked for {seconds}s"
 msgstr "Працював {seconds} с"
+
+msgctxt "agent team"
+msgid "Worker"
+msgstr "Виконавець"
 
 msgid "Workflow run completed…"
 msgstr "Запуск workflow завершено…"

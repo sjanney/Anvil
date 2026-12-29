@@ -17022,9 +17022,6 @@ msgstr "タスクをワークスペースで開く"
 msgid "Open the worker"
 msgstr "ワーカーを開く"
 
-msgid "Open the worker of {title}"
-msgstr "{title} のワーカーを開く"
-
 msgid "Open the workspace in the app picked in the Open In menu (VS Code, Cursor, etc.)"
 msgstr "「開く」メニューで選んだアプリ (VS Code、Cursorなど) でワークスペースを開く"
 
@@ -17237,6 +17234,9 @@ msgstr "他のマシン"
 
 msgid "Other people are using this project. Type <0>{projectName}</0> to confirm."
 msgstr "他のユーザーがこのプロジェクトを使用しています。確認のため <0>{projectName}</0> と入力してください。"
+
+msgid "Other tasks wait for this one."
+msgstr "他のタスクがこのタスクを待っています。"
 
 msgid "Other Team Members"
 msgstr "他のチームメンバー"
@@ -22908,6 +22908,9 @@ msgstr "開始日"
 msgid "Start {0} now"
 msgstr "{0} を今すぐ開始"
 
+msgid "Start {title} again"
+msgstr "{title} を再開"
+
 msgid "Start a conversation to see messages here"
 msgstr "会話を始めるとここにメッセージが表示されます"
 
@@ -22931,6 +22934,10 @@ msgstr "チームを開始"
 
 msgid "Start again"
 msgstr "やり直す"
+
+msgctxt "team task"
+msgid "Start again"
+msgstr "再開"
 
 msgid "Start agents automatically: from a Sentry error, a Linear issue, a GitHub pull request, or a schedule the agent sets itself."
 msgstr "エージェントを自動で起動: Sentry のエラー、Linear の課題、GitHub のプルリクエスト、またはエージェント自身が設定するスケジュールをきっかけに。"
@@ -27379,6 +27386,10 @@ msgstr "作業時間 {0}分{1}秒"
 
 msgid "Worked for {seconds}s"
 msgstr "作業時間 {seconds}秒"
+
+msgctxt "agent team"
+msgid "Worker"
+msgstr "ワーカー"
 
 msgid "Workflow run completed…"
 msgstr "ワークフロー実行完了…"

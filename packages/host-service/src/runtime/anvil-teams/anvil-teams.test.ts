@@ -35,7 +35,12 @@ function setup() {
 	const stopped: string[] = [];
 	const sent: { to: string; text: string }[] = [];
 	const statuses = new Map<string, WorkerStatus>();
-	const state = { freeBytes: 100 * GB, uncommitted: false, failLaunch: false };
+	const state = {
+		freeBytes: 100 * GB,
+		uncommitted: false,
+		failLaunch: false,
+		launchGate: Promise.resolve(),
+	};
 	const open = () =>
 		new AnvilTeams(db as unknown as HostDb, {
 			workers: {
@@ -44,6 +49,7 @@ function setup() {
 				launch: async (input) => {
 					if (state.failLaunch) throw new Error("no such model");
 					launched.push(input);
+					await state.launchGate;
 					return {};
 				},
 				status: async ({ terminalId }) =>
@@ -225,6 +231,75 @@ test("a blocked worker continues in its own session with the lead's answer", asy
 	expect(host.launched).toHaveLength(1);
 	expect(host.sent[1]).toMatchObject({ to: terminalId });
 	expect(host.sent[1]?.text).toContain("Use BPE");
+});
+
+test("an answer from the user says so to the worker, and tells the lead", async () => {
+	using host = setup();
+	const { id } = await host.start([task("a"), task("b")]);
+	const a = await host.untilStatus(id, "a", "running");
+	const b = await host.untilStatus(id, "b", "running");
+	for (const { terminalId } of [a, b])
+		host.statuses.set(terminalId ?? "", {
+			state: "working",
+			agent: host.agent(terminalId ?? ""),
+		});
+	host.teams.reportBlocked(a.id, "Which tokenizer?");
+	host.sent.length = 0;
+
+	await host.teams.continueTask(a.id, "Use BPE", true);
+	await until(() => host.sent.length === 2);
+	const toLead = host.sent.find(({ to }) => to === "lead")?.text;
+	const toWorker = host.sent.find(({ to }) => to === a.terminalId)?.text;
+	expect(toLead).toContain("Use BPE");
+	expect(toLead).toContain("user");
+	expect(toWorker).toContain("The user says:\nUse BPE");
+	expect(toWorker).not.toContain("lead agent");
+
+	host.sent.length = 0;
+	await host.teams.continueTask(b.id, "Smaller batch");
+	expect(host.sent).toHaveLength(1);
+	expect(host.sent[0]?.text).toContain("The lead agent says:\nSmaller batch");
+});
+
+test("a stopped task starts again, and then the tasks that wait for it", async () => {
+	using host = setup();
+	const { id } = await host.start([task("a"), task("b", { dependsOn: ["a"] })]);
+	const a = await host.untilStatus(id, "a", "running");
+	await host.teams.stopTask(a.id);
+	host.statuses.set(a.terminalId ?? "", { state: "gone" });
+	await host.teams.continueTask(a.id, undefined, true);
+	const again = await host.untilStatus(id, "a", "running");
+	expect(again.workspaceId).toBe(a.workspaceId);
+	expect(host.launched[1]?.prompt).toContain("Earlier work");
+	await host.teams.reportDone(a.id, report);
+	const b = await host.untilStatus(id, "b", "running");
+
+	const late = await host.start([task("c"), task("d", { dependsOn: ["c"] })]);
+	const d = await host.find(late.id, "d");
+	await host.teams.stopTask(d.id);
+	await host.teams.continueTask(d.id, undefined, true);
+	const c = await host.untilStatus(late.id, "c", "running");
+	await host.teams.reportDone(c.id, report);
+	await host.untilStatus(late.id, "d", "running");
+	expect(host.launched.at(-1)?.prompt).not.toContain("Earlier work");
+	expect(b.status).toBe("running");
+});
+
+test("a task that is stopped and started again during its launch keeps one worker", async () => {
+	using host = setup();
+	const release = Promise.withResolvers<void>();
+	host.state.launchGate = release.promise;
+	const { id } = await host.start([task("a")]);
+	await until(() => host.launched.length === 1);
+	const a = await host.find(id, "a");
+	await host.teams.stopTask(a.id);
+	host.statuses.set(a.terminalId ?? "", { state: "gone" });
+	await host.teams.continueTask(a.id, "Again", true);
+	release.resolve();
+	await host.untilStatus(id, "a", "running");
+	expect(host.stopped).toEqual([a.terminalId ?? ""]);
+	expect(host.launched).toHaveLength(2);
+	expect(host.launched[1]?.prompt).toContain("Again");
 });
 
 test("a worker that closes fails its task, and a new one continues in its workspace", async () => {

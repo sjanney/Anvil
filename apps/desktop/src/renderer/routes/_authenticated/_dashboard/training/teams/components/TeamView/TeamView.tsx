@@ -8,38 +8,42 @@ import { PaneSection } from "../../../components/PaneSection";
 import { PaneSummary } from "../../../components/PaneSummary";
 import { TrainingPaneHeader } from "../../../components/TrainingPaneHeader";
 import type { TeamDetails, TeamTask } from "../../types";
+import { tasksThatNeedYou } from "../../utils/tasksThatNeedYou";
 import { TeamTaskRow } from "./components/TeamTaskRow";
+import { WaitingTask } from "./components/WaitingTask";
 
 export function TeamView({
 	team,
 	now,
 	back,
 	isStopping,
+	openTaskId,
+	onOpenTask,
 	onStop,
 	onStopTask,
-	onAnswer,
+	onContinueTask,
 	onOpenLead,
-	onOpenWorker,
-	onOpenRun,
 }: {
 	team: TeamDetails;
 	now: number;
 	back?: ReactNode;
 	isStopping: boolean;
+	/** The task whose worker is beside this page. */
+	openTaskId: string | undefined;
+	onOpenTask: (id: string) => void;
 	onStop: () => void;
 	onStopTask: (id: string) => void;
-	onAnswer: (id: string, message: string) => Promise<unknown>;
+	/** Without a message the task starts again as it was. */
+	onContinueTask: (id: string, message?: string) => Promise<unknown>;
 	/** Absent when the lead has no workspace. */
 	onOpenLead?: () => void;
-	onOpenWorker: (task: TeamTask) => void;
-	onOpenRun: (id: string) => void;
 }) {
 	const { formatNumber } = useFormat();
 	const { tasks } = team;
 	const isActive = team.status === "active";
 	const count = (...statuses: TeamTask["status"][]) =>
 		tasks.filter(({ status }) => statuses.includes(status)).length;
-	const titles = new Map(tasks.map(({ key, title }) => [key, title]));
+	const waiting = isActive ? tasksThatNeedYou(tasks) : [];
 	const done = formatNumber(count("done"));
 	const total = formatNumber(tasks.length);
 	const running = formatNumber(count("starting", "running"));
@@ -93,6 +97,20 @@ export function TeamView({
 						{team.conclusion}
 					</p>
 				)}
+				{waiting.length > 0 && (
+					<PaneSection flush title={<Trans>Needs you</Trans>}>
+						<ul>
+							{waiting.map((task) => (
+								<WaitingTask
+									key={task.id}
+									task={task}
+									onOpen={() => onOpenTask(task.id)}
+									onContinue={(message) => onContinueTask(task.id, message)}
+								/>
+							))}
+						</ul>
+					</PaneSection>
+				)}
 				<PaneSection
 					flush
 					title={<Trans>Tasks</Trans>}
@@ -117,18 +135,11 @@ export function TeamView({
 								key={task.id}
 								task={task}
 								now={now}
-								canStop={isActive}
-								dependencies={task.dependsOn.map(
-									(key) => titles.get(key) ?? key,
-								)}
-								onOpen={
-									task.workspaceId && task.terminalId
-										? () => onOpenWorker(task)
-										: undefined
-								}
+								isTeamActive={isActive}
+								isOpen={task.id === openTaskId}
+								onOpen={() => onOpenTask(task.id)}
 								onStop={() => onStopTask(task.id)}
-								onAnswer={(message) => onAnswer(task.id, message)}
-								onOpenRun={onOpenRun}
+								onRestart={() => void onContinueTask(task.id).catch(() => {})}
 							/>
 						))}
 					</ul>

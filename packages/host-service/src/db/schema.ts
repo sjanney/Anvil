@@ -660,7 +660,7 @@ export const anvilTeamTasks = sqliteTable(
 		terminalId: text("terminal_id"),
 		chatSessionId: text("chat_session_id"),
 		agentSessionId: text("agent_session_id"),
-		/** What the lead wants after an earlier attempt. */
+		/** What the lead or the user says after an earlier attempt. */
 		followUp: text("follow_up"),
 		report: text({ mode: "json" }).$type<TeamTaskReport>(),
 		/** Why the task is blocked or failed. */

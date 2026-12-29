@@ -21,6 +21,7 @@ import {
 	followUpText,
 	leadNotice,
 	reminderText,
+	saidBy,
 	teamStoppedText,
 	workerPrompt,
 } from "./messages";
@@ -262,31 +263,44 @@ export class AnvilTeams {
 		return this.task(id);
 	}
 
-	async continueTask(id: string, message: string) {
+	/** `message` can only be absent for a task that starts again as it was. */
+	async continueTask(id: string, message?: string, fromUser = false) {
 		const task = this.task(id);
-		this.activeTeam(task.teamId);
+		const team = this.activeTeam(task.teamId);
 		if (task.status === "waiting" || task.status === "starting")
 			throw refuse(
 				"This task has not started yet. Send the message when it runs.",
 			);
 		const worker = workerOf(task);
-		if (task.status === "running" && worker) {
+		const followUp =
+			message || worker
+				? saidBy(message ?? "Continue this task.", fromUser)
+				: null;
+		if (task.status === "running" && worker && followUp) {
 			const { agent } = await this.options.workers.status(worker);
 			if (!agent)
 				throw refuse("Anvil cannot send a message to this worker now.");
-			this.options.outbox.add(agent, followUpText(task, message));
+			this.options.outbox.add(agent, followUpText(task, followUp));
 			this.update(id, { remindedAt: Date.now(), leadToldIdle: false });
+			if (fromUser) this.tellLead(team, "answered", task, message);
 			return this.task(id);
 		}
 		this.update(id, {
 			status: "waiting",
-			followUp: message,
+			followUp,
 			report: null,
 			reason: null,
 			remindedAt: null,
 			leadToldIdle: false,
 			finishedAt: null,
 		});
+		if (fromUser)
+			this.tellLead(
+				team,
+				task.status === "blocked" ? "answered" : "restarted",
+				this.task(id),
+				message,
+			);
 		this.wake();
 		return this.task(id);
 	}
@@ -487,10 +501,13 @@ export class AnvilTeams {
 					tasks.filter(({ key }) => task.dependsOn.includes(key)),
 				),
 			});
-			this.update(id, { chatSessionId, followUp: null });
+			this.update(id, { chatSessionId });
 			const { status } = this.task(id);
-			if (status === "starting") this.update(id, { status: "running" });
-			else if (status === "canceled") await this.stopWorker(this.task(id));
+			if (status === "starting")
+				this.update(id, { status: "running", followUp: null });
+			// It was stopped during the launch. "waiting": and then started again.
+			else if (status === "canceled" || status === "waiting")
+				await this.stopWorker(this.task(id));
 		} catch (error) {
 			const task = this.task(id);
 			if (task.status !== "starting") return;
@@ -570,11 +587,12 @@ export class AnvilTeams {
 		team: Team,
 		kind: Parameters<typeof leadNotice>[2],
 		task: Task,
+		userMessage?: string,
 	) {
 		if (team.lead)
 			this.options.outbox.add(
 				team.lead,
-				leadNotice(team, this.tasksOf(team.id), kind, task),
+				leadNotice(team, this.tasksOf(team.id), kind, task, userMessage),
 			);
 	}
 

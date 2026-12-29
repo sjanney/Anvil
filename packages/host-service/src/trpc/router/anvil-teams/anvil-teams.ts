@@ -58,9 +58,15 @@ export const anvilTeamsRouter = router({
 			ctx.teams.stopTask(input.id, input.terminalId),
 		),
 	continueTask: localTeam
-		.input(id.extend({ message: text }))
+		.input(
+			id.extend({
+				message: text.optional(),
+				/** The app sets it. Without it the message is from the lead agent. */
+				fromUser: z.boolean().optional(),
+			}),
+		)
 		.mutation(({ ctx, input }) =>
-			ctx.teams.continueTask(input.id, input.message),
+			ctx.teams.continueTask(input.id, input.message, input.fromUser),
 		),
 	reportDone: localTeam
 		.input(

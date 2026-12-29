@@ -4,12 +4,16 @@ import { TeamsWorkbench } from "./components/TeamsWorkbench";
 export const Route = createFileRoute(
 	"/_authenticated/_dashboard/training/teams/",
 )({
-	validateSearch: (search: Record<string, unknown>): { id?: string } => ({
+	validateSearch: (
+		search: Record<string, unknown>,
+	): { id?: string; task?: string } => ({
 		id: typeof search.id === "string" ? search.id : undefined,
+		task: typeof search.task === "string" ? search.task : undefined,
 	}),
 	component: TeamsPage,
 });
 
 function TeamsPage() {
-	return <TeamsWorkbench id={Route.useSearch().id} />;
+	const { id, task } = Route.useSearch();
+	return <TeamsWorkbench id={id} taskId={task} />;
 }

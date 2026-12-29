@@ -149,7 +149,9 @@ function summary({ tasks, lead: _, ...team }: TeamDetails): TeamSummary {
 		needsAnswer: count("blocked", "failed"),
 		waitingTasks:
 			team.status === "active"
-				? tasks.filter(({ status }) => status === "blocked")
+				? tasks.filter(
+						({ status }) => status === "blocked" || status === "failed",
+					)
 				: [],
 	};
 }
@@ -178,6 +180,7 @@ export function respondToTeams(
 								status: "running" as const,
 								workerState: "working" as const,
 								reason: null,
+								finishedAt: null,
 							}
 						: entry,
 				),
