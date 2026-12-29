@@ -1,0 +1,258 @@
+<!doctype html>
+<!-- Made by build-releases.ts from releases.ts. Edit that file instead. -->
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Releases | Anvil</title>
+<meta name="description" content="The big new features of each version of Anvil, with pictures." />
+<meta name="theme-color" content="#f5f2ec" />
+<meta property="og:type" content="website" />
+<meta property="og:title" content="Releases | Anvil" />
+<meta property="og:description" content="The big new features of each version of Anvil, with pictures." />
+<meta property="og:url" content="https://anvil-ide.vercel.app/releases.html" />
+<meta property="og:site_name" content="Anvil" />
+<meta property="og:image" content="https://anvil-ide.vercel.app/assets/social-preview.png" />
+<meta property="og:image:width" content="1280" />
+<meta property="og:image:height" content="640" />
+<meta property="og:image:alt" content="Anvil: train open models with Claude Code, Codex, and any coding agent" />
+<meta name="twitter:card" content="summary_large_image" />
+<link rel="canonical" href="https://anvil-ide.vercel.app/releases.html" />
+<link rel="icon" href="favicon.ico" sizes="32x32" />
+<link rel="icon" href="assets/icon.svg" type="image/svg+xml" />
+<link rel="apple-touch-icon" href="apple-touch-icon.png" />
+<link rel="preload" href="assets/fonts/inter.woff2" as="font" type="font/woff2" crossorigin />
+<link rel="stylesheet" href="styles.css" />
+<script src="docs.js" defer></script>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header">
+			<div class="container site-header-inner">
+				<a class="wordmark" href="./" aria-label="Anvil, home">
+					<svg viewBox="4 16 56 38" aria-hidden="true">
+						<path d="M4 16H60V28H41V44H50V54H14V44H23V28C12 28 5.5 24 4 16Z" />
+					</svg>
+					Anvil
+				</a>
+				<nav class="site-nav" aria-label="Main">
+					<a href="./#features">What it does</a>
+					<a href="./releases.html" aria-current="page">Releases</a>
+					<a href="./roadmap.html">Roadmap</a>
+					<a href="./blog/">Blog</a>
+					<a href="./docs/">Docs</a>
+				</nav>
+				<div class="header-actions">
+					<a class="button button-small button-outline" href="https://github.com/sjanney/Anvil">GitHub</a>
+					<a class="button button-small button-primary" href="./download.html">Download</a>
+					<details class="site-menu">
+						<summary aria-label="Menu"><svg class="icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M2 5h12M2 11h12" /></svg></summary>
+						<nav aria-label="Menu">
+							<a href="./#features">What it does</a>
+							<a href="./releases.html" aria-current="page">Releases</a>
+							<a href="./roadmap.html">Roadmap</a>
+							<a href="./blog/">Blog</a>
+							<a href="./docs/">Docs</a>
+							<a href="https://github.com/sjanney/Anvil">GitHub</a>
+						</nav>
+					</details>
+				</div>
+			</div>
+		</header>
+<main id="main">
+<section class="opening container" id="top">
+<div class="opening-copy">
+<h1>Releases</h1>
+<div class="opening-side">
+<p>What each version brought. Anvil tells you when a new one is out, and installs it for you.</p>
+<p class="muted">All pictures show the newest version.</p>
+<div class="actions"><a class="button button-primary" href="download.html">Download 2.0.31</a><a class="button button-secondary" href="roadmap.html">What comes next</a></div>
+</div>
+</div>
+<nav class="versions" aria-label="Versions">
+<a href="#v2-0-31"><b>2.0.31</b><time datetime="2026-12-29">December 29, 2026</time></a>
+<a href="#v2-0-30"><b>2.0.30</b><time datetime="2026-12-24">December 24, 2026</time></a>
+<a href="#v2-0-23"><b>2.0.23</b><time datetime="2026-12-23">December 23, 2026</time></a>
+</nav>
+</section>
+<div class="releases container">
+<section class="release" id="v2-0-31" aria-labelledby="v2-0-31-title">
+<div class="release-copy">
+<time datetime="2026-12-29">December 29, 2026</time>
+<h2 class="heading-section" id="v2-0-31-title">2.0.31 <span class="tag">Latest</span></h2>
+<p>The biggest update so far, with 77 changes.</p>
+<a class="link" href="https://github.com/sjanney/Anvil/releases/tag/desktop-v2.0.31">Every change, on GitHub</a>
+</div>
+<div class="release-body">
+<ul class="showcases">
+<li class="showcase">
+<h3>A fair test</h3>
+<p>Experiments only call a setup better when luck can&#x27;t explain the gap. Anvil repeats each setup with new seeds and asks for a larger gap when you try more ideas. You also get a report of the whole experiment: one page to read in the morning, with every run and the reason it was tried.</p>
+<a class="link" href="docs/experiments.html">Read the guide</a>
+<figure class="docs-figure"><div class="docs-stage is-tools"><a class="zoom" href="assets/docs/experiment.webp"><img class="window" src="assets/docs/experiment.webp" width="539" height="750" style="--width: 539px" loading="lazy" alt="An experiment with three setups and three seeds each. Embedding 24 is better than the baseline, and dots show every seed." /></a></div></figure>
+</li>
+<li class="showcase">
+<h3>A better Playground</h3>
+<p>Ask follow-up questions, and read the answers while the models write them. Put your fine-tune next to the model it came from. Set a system prompt, the temperature and the longest answer. A small model stays loaded, so the next answer starts sooner.</p>
+<a class="link" href="docs/playground-and-evals.html">Read the guide</a>
+<figure class="docs-figure"><div class="docs-stage is-foundry"><a class="zoom" href="assets/docs/playground.webp"><img class="window" src="assets/docs/playground.webp" width="940" height="608" style="--width: 940px" loading="lazy" alt="The Playground. A fine-tuned model and its base model answer the same support ticket." /></a></div></figure>
+</li>
+<li class="showcase">
+<h3>Nine dark themes</h3>
+<p>Nord, Dracula, Tokyo Night and six more. Try one on before you pick it. The charts, the terminal and the code editor change with the app. You can also make your own from one small file.</p>
+<a class="link" href="docs/themes.html">Read the guide</a>
+<figure class="docs-figure"><div class="docs-stage is-chimneys"><a class="zoom" href="assets/docs/themes.webp"><img class="window" src="assets/docs/themes.webp" width="900" height="760" style="--width: 900px" loading="lazy" alt="The same experiment in four themes: Nord, Tokyo Night, Gruvbox Dark and Rosé Pine." /></a></div></figure>
+</li>
+<li class="showcase">
+<h3>Test sets that keep their word</h3>
+<p>Save your examples under a name, and score every model on the same ones. A saved test set has versions, so old scores stay comparable. Count an answer as right by its number, a pattern or a phrase, then see which questions only one of two models got right.</p>
+<a class="link" href="docs/playground-and-evals.html#evals">Read the guide</a>
+<figure class="docs-figure"><div class="docs-stage is-plan"><a class="zoom" href="assets/docs/answers.webp"><img class="window" src="assets/docs/answers.webp" width="639" height="595" style="--width: 639px" loading="lazy" alt="Two evals compared: the fine-tuned model and its base model on the same 16 questions." /></a></div></figure>
+</li>
+<li class="showcase">
+<h3>Protected test sets</h3>
+<p>A run is refused if its training data holds a row of your test set. Anvil saves fingerprints of the rows, warns about near copies, and counts how often the set was scored.</p>
+<a class="link" href="docs/protected-test-sets.html">Read the guide</a>
+<pre class="command" tabindex="0"><code>$ anvil protect check data/mixed.jsonl
+data/mixed.jsonl: 2 rows are in a protected test set (set exam, lines 12, 27).
+data/mixed.jsonl: 3 rows look like rows of a protected test set (set exam, lines 17, 21, 29).</code></pre>
+</li>
+<li class="showcase">
+<h3>One-button setup</h3>
+<p>Anvil installs what fine-tuning needs, and leaves your own Python alone. Before a run starts, it also checks your data for copies, cut-off rows, keys, card numbers and email addresses.</p>
+<a class="link" href="docs/fine-tuning.html">Read the guide</a>
+<figure class="docs-figure"><div class="docs-stage is-foundry"><a class="zoom" href="assets/docs/review.webp"><img class="window" src="assets/docs/review.webp" width="670" height="615" style="--width: 670px" loading="lazy" alt="The review step of a new run. The data check says that training can use 600 of 600 rows." /></a></div></figure>
+</li>
+<li class="showcase">
+<h3>Results you can share</h3>
+<p>Export a run, open one from somebody else, or upload it to Hugging Face. The folder has the code, settings, versions and scores. Your data stays out, and you see every file first.</p>
+<a class="link" href="docs/share-a-result.html">Read the guide</a>
+<figure class="docs-figure"><div class="docs-stage is-chimneys"><a class="zoom" href="assets/docs/export.webp"><img class="window" src="assets/docs/export.webp" width="508" height="418" style="--width: 508px" loading="lazy" alt="The Export result window. It lists five files in the folder and two files that stay out." /></a></div></figure>
+</li>
+</ul>
+<h3 class="release-more">Also in 2.0.31</h3>
+<ul class="release-list">
+<li><h4><a class="link" href="docs/audit.html">Audit a loop</a></h4><p><code>anvil audit</code> runs an agent&#x27;s kept changes again and says which hold up.</p></li>
+<li><h4><a class="link" href="docs/referee-plugin.html">Referee plugin</a></h4><p>The audit and protected test sets in Claude Code or Codex, without the app.</p></li>
+<li><h4><a class="link" href="docs/managing-runs.html#needs-you">Needs you</a></h4><p>Everything that waits for a person, in one list.</p></li>
+<li><h4><a class="link" href="docs/your-own-script.html#charts">Better charts</a></h4><p>Zoom, smooth, or draw them by time or by tokens.</p></li>
+<li><h4><a class="link" href="docs/managing-runs.html#names-tags-and-pins">Names, tags and pins</a></h4><p>Rename a run, tag it, keep it on top or archive it.</p></li>
+<li><h4><a class="link" href="docs/agents.html#lessons">Lessons</a></h4><p>Ask an agent to teach you overfitting, and it trains tiny models to show you.</p></li>
+<li><h4><a class="link" href="docs/managing-runs.html#repeat-and-resume">A branch from any run</a></h4><p>Get the exact code of a run back on a new Git branch.</p></li>
+<li><h4><a class="link" href="docs/experiments.html#baselines-and-restarts">Work that goes on</a></h4><p>An agent continues its experiment after Anvil restarts.</p></li>
+</ul>
+</div>
+</section>
+<section class="release" id="v2-0-30" aria-labelledby="v2-0-30-title">
+<div class="release-copy">
+<time datetime="2026-12-24">December 24, 2026</time>
+<h2 class="heading-section" id="v2-0-30-title">2.0.30</h2>
+<p>Results that repeat, and tools that agents find on their own.</p>
+<a class="link" href="https://github.com/sjanney/Anvil/releases/tag/desktop-v2.0.30">Every change, on GitHub</a>
+</div>
+<div class="release-body">
+<ul class="showcases">
+<li class="showcase">
+<h3>Tools in every chat</h3>
+<p>Claude Code and Codex can train, test and compare models with nothing to set up. The runs that an agent starts are live cards in the chat, and it gets a message when one ends.</p>
+<a class="link" href="docs/agents.html">Read the guide</a>
+<figure class="docs-figure"><div class="docs-stage is-tools"><a class="zoom" href="assets/agent-chat.webp"><img class="window" src="assets/agent-chat.webp" width="800" height="600" style="--width: 800px" loading="lazy" alt="A chat with an agent. Its reply holds live cards for an eval and a training run." /></a></div><figcaption>This picture shows sample data.</figcaption></figure>
+</li>
+<li class="showcase">
+<h3>Safe checkpoints</h3>
+<p>Resume from the newest checkpoint, even if the app quit during training. Anvil copies each checkpoint into the folder of its run, and marks the one with the best score.</p>
+<a class="link" href="docs/your-own-script.html#checkpoints">Read the guide</a>
+<figure class="docs-figure"><div class="docs-stage is-foundry"><a class="zoom" href="assets/docs/checkpoints.webp"><img class="window" src="assets/docs/checkpoints.webp" width="639" height="290" style="--width: 639px" loading="lazy" alt="The Checkpoints tab with four checkpoints. The one at step 200 is marked as the best." /></a></div></figure>
+</li>
+<li class="showcase">
+<h3>A new start page</h3>
+<p>Say what you want to train, or start from a template.</p>
+<a class="link" href="docs/">Read the guide</a>
+<figure class="docs-figure"><div class="docs-stage is-chimneys"><a class="zoom" href="assets/docs/new-chat.webp"><img class="window" src="assets/docs/new-chat.webp" width="780" height="460" style="--width: 780px" loading="lazy" alt="The New chat page, with a message box, three templates and the recent runs." /></a></div></figure>
+</li>
+</ul>
+<h3 class="release-more">Also in 2.0.30</h3>
+<ul class="release-list">
+<li><h4><a class="link" href="docs/managing-runs.html#repeat-and-resume">Repeatable runs</a></h4><p>The same settings and seed give the same numbers on a Mac.</p></li>
+<li><h4><a class="link" href="docs/other-machines.html#rented-gpus">Baseten</a></h4><p>A second place to rent a GPU. Tested with simulated machines only.</p></li>
+</ul>
+</div>
+</section>
+<section class="release" id="v2-0-23" aria-labelledby="v2-0-23-title">
+<div class="release-copy">
+<time datetime="2026-12-23">December 23, 2026</time>
+<h2 class="heading-section" id="v2-0-23-title">2.0.23</h2>
+<p>The first version you could download.</p>
+<a class="link" href="https://github.com/sjanney/Anvil/releases/tag/desktop-v2.0.23">Every change, on GitHub</a>
+</div>
+<div class="release-body">
+<ul class="showcases">
+<li class="showcase">
+<h3>Local training</h3>
+<p>Start runs on your own computer, follow the loss live, and compare runs side by side.</p>
+<a class="link" href="docs/compare-runs.html">Read the guide</a>
+<figure class="docs-figure"><div class="docs-stage is-tools"><a class="zoom" href="assets/docs/compare.webp"><img class="window" src="assets/docs/compare.webp" width="639" height="805" style="--width: 639px" loading="lazy" alt="Two runs compared: their curves in one chart, their results, and the one setting that changed." /></a></div></figure>
+</li>
+<li class="showcase">
+<h3>Agent teams</h3>
+<p>One agent splits up a job, and each worker gets its own branch.</p>
+<a class="link" href="docs/agent-teams.html">Read the guide</a>
+<figure class="docs-figure"><div class="docs-stage is-foundry"><a class="zoom" href="assets/teams.webp"><img class="window" src="assets/teams.webp" width="430" height="440" style="--width: 430px" loading="lazy" alt="A team with four tasks: one is done, one is in work, one is blocked and one waits." /></a></div><figcaption>This picture shows sample data.</figcaption></figure>
+</li>
+<li class="showcase">
+<h3>Other machines</h3>
+<p>SSH machines and rented Runpod GPUs, with spending limits. Tested with simulated machines only.</p>
+<a class="link" href="docs/other-machines.html">Read the guide</a>
+<figure class="docs-figure"><div class="docs-stage is-chimneys"><a class="zoom" href="assets/compute.webp"><img class="window" src="assets/compute.webp" width="1000" height="685" style="--width: 1000px" loading="lazy" alt="The Compute page: how busy two GPUs are, and which run used which machine." /></a></div><figcaption>This picture shows sample data.</figcaption></figure>
+</li>
+</ul>
+<h3 class="release-more">Also in 2.0.23</h3>
+<ul class="release-list">
+<li><h4><a class="link" href="docs/fine-tuning.html">Fine-tuning and Playground</a></h4><p>Train an open model on your own examples, then ask it and the original the same question.</p></li>
+<li><h4><a class="link" href="docs/experiments.html">Experiments</a></h4><p>Set a goal and a budget, and repeat each setup with new seeds.</p></li>
+<li><h4><a class="link" href="docs/agents.html">Runs started by agents</a></h4><p>An agent starts a run and gets a message when it ends.</p></li>
+</ul>
+</div>
+</section>
+</div>
+</main>
+<footer class="site-footer">
+			<div class="container">
+				<div class="footer-columns">
+					<nav aria-labelledby="footer-features">
+						<h2 id="footer-features">What it does</h2>
+						<a href="./docs/fine-tuning.html">Fine-tuning</a>
+						<a href="./docs/experiments.html">Experiments</a>
+						<a href="./docs/playground-and-evals.html">Playground and evals</a>
+						<a href="./docs/compare-runs.html">Compare runs</a>
+						<a href="./docs/agent-teams.html">Agent teams</a>
+					</nav>
+					<nav aria-labelledby="footer-learn">
+						<h2 id="footer-learn">Learn</h2>
+						<a href="./docs/">Getting started</a>
+						<a href="./docs/command-line.html">Command line</a>
+						<a href="./docs/your-own-script.html">Your own script</a>
+						<a href="./docs/questions.html">Questions</a>
+						<a href="./blog/">Blog</a>
+					</nav>
+					<nav aria-labelledby="footer-project">
+						<h2 id="footer-project">Project</h2>
+						<a href="./download.html">Download</a>
+						<a href="./roadmap.html">Roadmap</a>
+						<a href="https://github.com/sjanney/Anvil">GitHub</a>
+						<a href="./releases.html">Releases</a>
+						<a href="https://github.com/sjanney/Anvil/issues">Issues</a>
+						<a href="./docs/contributing.html">Contributing</a>
+					</nav>
+					<nav aria-labelledby="footer-trust">
+						<h2 id="footer-trust">Legal</h2>
+						<a href="./docs/security.html">Security policy</a>
+						<a href="./docs/license.html">MIT license</a>
+						<a href="https://github.com/paradevai/paradev">Built on Paradev</a>
+					</nav>
+					<nav aria-labelledby="footer-pictures"><h2 id="footer-pictures">Pictures</h2><a href="https://commons.wikimedia.org/wiki/File:Encyclopedie_volume_3-208.jpg">Forges, from Diderot's Encyclopédie</a></nav>
+				</div>
+			</div>
+		</footer>
+</body>
+</html>

@@ -23,6 +23,7 @@
 <link rel="apple-touch-icon" href="../apple-touch-icon.png" />
 <link rel="preload" href="../assets/fonts/inter.woff2" as="font" type="font/woff2" crossorigin />
 <link rel="stylesheet" href="../styles.css" />
+<script src="../docs.js" defer></script>
 </head>
 <body>
 <a class="skip-link" href="#main">Skip to content</a>
@@ -36,6 +37,7 @@
 				</a>
 				<nav class="site-nav" aria-label="Main">
 					<a href="../#features">What it does</a>
+					<a href="../releases.html">Releases</a>
 					<a href="../roadmap.html">Roadmap</a>
 					<a href="../blog/">Blog</a>
 					<a href="../docs/" aria-current="page">Docs</a>
@@ -47,6 +49,7 @@
 						<summary aria-label="Menu"><svg class="icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M2 5h12M2 11h12" /></svg></summary>
 						<nav aria-label="Menu">
 							<a href="../#features">What it does</a>
+							<a href="../releases.html">Releases</a>
 							<a href="../roadmap.html">Roadmap</a>
 							<a href="../blog/">Blog</a>
 							<a href="../docs/" aria-current="page">Docs</a>
@@ -58,8 +61,15 @@
 		</header>
 <div class="docs container">
 <main class="docs-page" id="main">
+<search class="docs-search" hidden>
+<label class="visually-hidden" for="docs-query">Search the docs</label>
+<input id="docs-query" type="search" placeholder="Search the docs" autocomplete="off" spellcheck="false" />
+<ul class="docs-results" hidden></ul>
+<p class="visually-hidden" aria-live="polite"></p>
+</search>
 <header class="docs-title">
 <a class="docs-jump link" href="#docs-nav">All pages</a>
+<p class="docs-group">Training</p>
 <h1>Protected test sets</h1>
 <p>Keep the rows of a test set out of training data, and count how often it is used.</p>
 </header>
@@ -75,6 +85,13 @@ reach</a> for a way to make that harder.</p>
 anvil protect check data/train.jsonl       # look for test rows in data
 anvil protect score exam                   # the score, and how often it was taken
 anvil protect list
+</code></pre>
+<p>For a person in a terminal, <code>check</code> also prints the rows below its answer:</p>
+<pre class="command" tabindex="0"><code class="language-text">$ anvil protect check data/mixed.jsonl
+data/mixed.jsonl: 2 rows are in a protected test set (set exam, lines 12, 27).
+data/mixed.jsonl: 3 rows look like rows of a protected test set (set exam, lines 17, 21, 29).
+
+data/mixed.jsonl:12 same as exam: {&quot;prompt&quot;: &quot;Can I change the email address on Reports? Thanks!&quot;, &quot;expected&quot;: &quot;Reports&quot;}
 </code></pre>
 <h2 id="what-it-does">What it does</h2>
 <ul>
@@ -164,6 +181,7 @@ mistakes and easy shortcuts, not as a lock.</p>
 <a href="command-line.html">Command line</a>
 <a href="your-own-script.html">Your own script</a>
 <a href="other-machines.html">Other machines</a>
+<a href="themes.html">Themes</a>
 <h2>Project</h2>
 <a href="contributing.html">Contributing</a>
 <a href="security.html">Security policy</a>
@@ -200,7 +218,7 @@ mistakes and easy shortcuts, not as a lock.</p>
 						<a href="../download.html">Download</a>
 						<a href="../roadmap.html">Roadmap</a>
 						<a href="https://github.com/sjanney/Anvil">GitHub</a>
-						<a href="https://github.com/sjanney/Anvil/releases">Releases</a>
+						<a href="../releases.html">Releases</a>
 						<a href="https://github.com/sjanney/Anvil/issues">Issues</a>
 						<a href="../docs/contributing.html">Contributing</a>
 					</nav>

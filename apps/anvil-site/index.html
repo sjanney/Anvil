@@ -50,6 +50,7 @@
 				</a>
 				<nav class="site-nav" aria-label="Main">
 					<a href="#features">What it does</a>
+					<a href="releases.html">Releases</a>
 					<a href="roadmap.html">Roadmap</a>
 					<a href="blog/">Blog</a>
 					<a href="docs/">Docs</a>
@@ -61,6 +62,7 @@
 						<summary aria-label="Menu"><svg class="icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M2 5h12M2 11h12" /></svg></summary>
 						<nav aria-label="Menu">
 							<a href="#features">What it does</a>
+							<a href="releases.html">Releases</a>
 							<a href="roadmap.html">Roadmap</a>
 							<a href="blog/">Blog</a>
 							<a href="docs/">Docs</a>
@@ -74,7 +76,7 @@
 <section class="opening container" id="top">
 <div class="opening-copy">
 <div>
-<a class="news" href="roadmap.html#v2-0-31"><b>2.0.31 is out</b> <span>See what's new</span><svg class="icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" /></svg></a>
+<!-- newest release --><a class="news" href="releases.html#v2-0-31"><b>2.0.31 is out</b> <span>See what's new</span><svg class="icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" /></svg></a><!-- /newest release -->
 <h1 class="words"><span>Let</span> <span>your</span> <span>coding</span> <span>agent</span> <span>train</span> <span>the</span> <span>model,</span> <span>and</span> <span>see</span> <span>what</span> <span>it</span> <span>did.</span></h1>
 </div>
 <div class="opening-side">
@@ -185,6 +187,28 @@
 <div class="clip"><video src="assets/medidog/valley.mp4" poster="assets/medidog/valley.webp" width="1440" height="756" muted loop playsinline preload="none" aria-label="A yellow robot dog with medical supplies on its back walks past hanging steel, crosses a plank over a river and heads for the forest."></video><button class="video-toggle" type="button" aria-label="Play the clip" hidden><svg viewBox="0 0 16 16" aria-hidden="true"><path class="play" d="M5 3v10l8-5z" /><path class="pause" d="M4 3h3v10H4zM9 3h3v10H9z" /></svg></button></div>
 </div>
 </section>
+<section class="section container" id="new" aria-labelledby="new-title">
+<!-- new features -->
+<div class="section-head"><h2 class="heading-section" id="new-title">New in 2.0.31</h2><a class="link" href="releases.html">All releases</a></div>
+<ul class="card-grid news-cards">
+<li><a class="card card-link" href="releases.html#v2-0-31"><span class="news-media is-tools"><img class="window" src="assets/docs/experiment.webp" width="539" height="750" style="--width: 539px" loading="lazy" alt="An experiment with three setups and three seeds each. Embedding 24 is better than the baseline, and dots show every seed." /></span><h3>A fair test</h3><p>Experiments only call a setup better when luck can&#x27;t explain the gap.</p></a></li>
+<li><a class="card card-link" href="releases.html#v2-0-31"><span class="news-media is-foundry"><img class="window" src="assets/docs/playground.webp" width="940" height="608" style="--width: 940px" loading="lazy" alt="The Playground. A fine-tuned model and its base model answer the same support ticket." /></span><h3>A better Playground</h3><p>Ask follow-up questions, and read the answers while the models write them.</p></a></li>
+<li><a class="card card-link" href="releases.html#v2-0-31"><span class="news-media is-chimneys"><img class="window" src="assets/docs/themes.webp" width="900" height="760" style="--width: 900px" loading="lazy" alt="The same experiment in four themes: Nord, Tokyo Night, Gruvbox Dark and Rosé Pine." /></span><h3>Nine dark themes</h3><p>Nord, Dracula, Tokyo Night and six more. Try one on before you pick it.</p></a></li>
+</ul>
+<ul class="release-list news-list">
+<li><h3><a class="link" href="docs/playground-and-evals.html#evals">Test sets that keep their word</a></h3><p>Save your examples under a name, and score every model on the same ones.</p></li>
+<li><h3><a class="link" href="docs/protected-test-sets.html">Protected test sets</a></h3><p>A run is refused if its training data holds a row of your test set.</p></li>
+<li><h3><a class="link" href="docs/fine-tuning.html">One-button setup</a></h3><p>Anvil installs what fine-tuning needs, and leaves your own Python alone.</p></li>
+<li><h3><a class="link" href="docs/share-a-result.html">Results you can share</a></h3><p>Export a run, open one from somebody else, or upload it to Hugging Face.</p></li>
+<li><h3><a class="link" href="docs/audit.html">Audit a loop</a></h3><p><code>anvil audit</code> runs an agent&#x27;s kept changes again and says which hold up.</p></li>
+<li><h3><a class="link" href="docs/referee-plugin.html">Referee plugin</a></h3><p>The audit and protected test sets in Claude Code or Codex, without the app.</p></li>
+</ul>
+<ul class="earlier">
+<li><a href="releases.html#v2-0-30"><b>2.0.30</b><span>Tools in every chat, Safe checkpoints, A new start page</span><svg class="icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" /></svg></a></li>
+<li><a href="releases.html#v2-0-23"><b>2.0.23</b><span>Local training, Agent teams, Other machines</span><svg class="icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" /></svg></a></li>
+</ul>
+<!-- /new features -->
+</section>
 <section class="section container" aria-labelledby="grid-title">
 <h2 class="heading-section" id="grid-title">Also in Anvil</h2>
 <div class="card-grid card-grid-two">
@@ -276,7 +300,7 @@
 						<a href="download.html">Download</a>
 						<a href="roadmap.html">Roadmap</a>
 						<a href="https://github.com/sjanney/Anvil">GitHub</a>
-						<a href="https://github.com/sjanney/Anvil/releases">Releases</a>
+						<a href="releases.html">Releases</a>
 						<a href="https://github.com/sjanney/Anvil/issues">Issues</a>
 						<a href="docs/contributing.html">Contributing</a>
 					</nav>

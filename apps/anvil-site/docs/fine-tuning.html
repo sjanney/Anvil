@@ -23,6 +23,7 @@
 <link rel="apple-touch-icon" href="../apple-touch-icon.png" />
 <link rel="preload" href="../assets/fonts/inter.woff2" as="font" type="font/woff2" crossorigin />
 <link rel="stylesheet" href="../styles.css" />
+<script src="../docs.js" defer></script>
 </head>
 <body>
 <a class="skip-link" href="#main">Skip to content</a>
@@ -36,6 +37,7 @@
 				</a>
 				<nav class="site-nav" aria-label="Main">
 					<a href="../#features">What it does</a>
+					<a href="../releases.html">Releases</a>
 					<a href="../roadmap.html">Roadmap</a>
 					<a href="../blog/">Blog</a>
 					<a href="../docs/" aria-current="page">Docs</a>
@@ -47,6 +49,7 @@
 						<summary aria-label="Menu"><svg class="icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M2 5h12M2 11h12" /></svg></summary>
 						<nav aria-label="Menu">
 							<a href="../#features">What it does</a>
+							<a href="../releases.html">Releases</a>
 							<a href="../roadmap.html">Roadmap</a>
 							<a href="../blog/">Blog</a>
 							<a href="../docs/" aria-current="page">Docs</a>
@@ -58,14 +61,18 @@
 		</header>
 <div class="docs container">
 <main class="docs-page" id="main">
+<search class="docs-search" hidden>
+<label class="visually-hidden" for="docs-query">Search the docs</label>
+<input id="docs-query" type="search" placeholder="Search the docs" autocomplete="off" spellcheck="false" />
+<ul class="docs-results" hidden></ul>
+<p class="visually-hidden" aria-live="polite"></p>
+</search>
 <header class="docs-title">
 <a class="docs-jump link" href="#docs-nav">All pages</a>
+<p class="docs-group">Training</p>
 <h1>Fine-tuning</h1>
 <p>Train a LoRA adapter on top of an open model with your own examples.</p>
 </header>
-<figure class="docs-figure">
-<div class="docs-stage is-tools"><img class="window" src="../assets/fine-tune.webp" alt="A fine-tune of SmolLM2-135M at its last step, with its training and validation loss curves." /></div>
-</figure>
 <div class="prose">
 <p><strong>Runs → New run</strong> starts with the LoRA recipe. It trains a small adapter on top
 of an open model.</p>
@@ -77,6 +84,11 @@ Hugging Face. Add <code>:config</code> to the name to choose a configuration.</l
 learning rate if you want to.</li>
 <li>Review the run and start it.</li>
 </ol>
+<figure class="docs-figure">
+<div class="docs-stage is-tools"><a class="zoom" href="../assets/docs/form.webp"><img class="window" src="../assets/docs/form.webp" width="670" height="718" style="--width: 670px" alt="The New run form. It has a project, a base model, a dataset and the training settings." /></a></div>
+<figcaption>The New run form with a small model and a file of support tickets.</figcaption>
+</figure>
+<h2 id="the-format-of-your-data">The format of your data</h2>
 <p>Each row of the data needs one of these:</p>
 <div class="table-scroll"><table>
 <thead>
@@ -89,6 +101,7 @@ learning rate if you want to.</li>
 </tbody>
 </table></div>
 <p>A conversation teaches each assistant turn. User turns at the end are dropped.</p>
+<h2 id="rows-for-the-validation-loss">Rows for the validation loss</h2>
 <p>Anvil keeps about 10% of the rows, from 2 to 100 different rows, to measure the
 validation loss before and after training. The content of a row decides its
 side, so the seed and the number of examples do not change these rows. The
@@ -101,13 +114,26 @@ tokens. The page of the run shows how many rows were used, held out and left
 out. Training stops with an error if a loss is not a number.</p>
 <p>The recipe records the version of the model and the dataset on Hugging Face. A
 repeat or a resumed run uses the same versions.</p>
+<h2 id="check-the-data">Check the data</h2>
 <p>Before a run on a file starts, <strong>Review</strong> shows a check of the data: how many rows the
 recipe can read, copies, empty or broken rows, long rows, email addresses, API keys, card
 numbers, and one answer that most rows share. The check uses the code of the recipe. It does
 not stop you from starting the run.</p>
+<figure class="docs-figure">
+<div class="docs-stage is-foundry"><a class="zoom" href="../assets/docs/review.webp"><img class="window" src="../assets/docs/review.webp" width="670" height="615" style="--width: 670px" loading="lazy" alt="The review step of a new run. The data check says that training can use 600 of 600 rows and that Anvil found no problems." /></a></div>
+<figcaption>The review step, with the data check at the end.</figcaption>
+</figure>
+<h2 id="the-result">The result</h2>
+<p>The page of a finished run starts with its validation loss, and says how it compares with
+the earlier runs of the same model and data.</p>
+<figure class="docs-figure">
+<div class="docs-stage is-chimneys"><a class="zoom" href="../assets/docs/finished.webp"><img class="window" src="../assets/docs/finished.webp" width="639" height="745" style="--width: 639px" loading="lazy" alt="A finished fine-tune. Its validation loss is 0.003896 after 200 steps, and a line below the chart says that there is no sign of overfitting." /></a></div>
+<figcaption>This run took 6 minutes on a processor, with no GPU. The support tickets are made up, and many are alike, so the loss gets very low.</figcaption>
+</figure>
 <p>Each checkpoint keeps the optimizer, the step and the history. <code>resume</code> goes on
 to the number of steps of the first run. A checkpoint from an older Anvil keeps
 only the weights, so its step count starts again.</p>
+<h2 id="packages">Packages</h2>
 <p>The recipe uses MLX on Apple chips, and PEFT on NVIDIA GPUs or the processor.
 Both need Python packages. <strong>Set up training</strong> in <strong>New run</strong> or <strong>Compute → Limits</strong>
 installs them, and so does <code>anvil run setup</code>. Anvil puts them in its own Python, in the
@@ -149,12 +175,20 @@ Clear the field to return to <code>python3</code>.</p>
 <a href="command-line.html">Command line</a>
 <a href="your-own-script.html">Your own script</a>
 <a href="other-machines.html">Other machines</a>
+<a href="themes.html">Themes</a>
 <h2>Project</h2>
 <a href="contributing.html">Contributing</a>
 <a href="security.html">Security policy</a>
 <a href="license.html">MIT license</a>
 </nav>
-
+<nav class="docs-contents" aria-label="On this page">
+<h2>On this page</h2>
+<a href="#the-format-of-your-data">The format of your data</a>
+<a href="#rows-for-the-validation-loss">Rows for the validation loss</a>
+<a href="#check-the-data">Check the data</a>
+<a href="#the-result">The result</a>
+<a href="#packages">Packages</a>
+</nav>
 </div>
 <footer class="site-footer">
 			<div class="container">
@@ -180,7 +214,7 @@ Clear the field to return to <code>python3</code>.</p>
 						<a href="../download.html">Download</a>
 						<a href="../roadmap.html">Roadmap</a>
 						<a href="https://github.com/sjanney/Anvil">GitHub</a>
-						<a href="https://github.com/sjanney/Anvil/releases">Releases</a>
+						<a href="../releases.html">Releases</a>
 						<a href="https://github.com/sjanney/Anvil/issues">Issues</a>
 						<a href="../docs/contributing.html">Contributing</a>
 					</nav>

@@ -5,11 +5,11 @@
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <title>Managing runs | Anvil</title>
-<meta name="description" content="How runs wait, when Anvil stops them, and how to repeat or resume one." />
+<meta name="description" content="Find a run, see what waits for you, set limits, and repeat or resume a run." />
 <meta name="theme-color" content="#f5f2ec" />
 <meta property="og:type" content="website" />
 <meta property="og:title" content="Managing runs | Anvil" />
-<meta property="og:description" content="How runs wait, when Anvil stops them, and how to repeat or resume one." />
+<meta property="og:description" content="Find a run, see what waits for you, set limits, and repeat or resume a run." />
 <meta property="og:url" content="https://anvil-ide.vercel.app/docs/managing-runs.html" />
 <meta property="og:site_name" content="Anvil" />
 <meta property="og:image" content="https://anvil-ide.vercel.app/assets/social-preview.png" />
@@ -23,6 +23,7 @@
 <link rel="apple-touch-icon" href="../apple-touch-icon.png" />
 <link rel="preload" href="../assets/fonts/inter.woff2" as="font" type="font/woff2" crossorigin />
 <link rel="stylesheet" href="../styles.css" />
+<script src="../docs.js" defer></script>
 </head>
 <body>
 <a class="skip-link" href="#main">Skip to content</a>
@@ -36,6 +37,7 @@
 				</a>
 				<nav class="site-nav" aria-label="Main">
 					<a href="../#features">What it does</a>
+					<a href="../releases.html">Releases</a>
 					<a href="../roadmap.html">Roadmap</a>
 					<a href="../blog/">Blog</a>
 					<a href="../docs/" aria-current="page">Docs</a>
@@ -47,6 +49,7 @@
 						<summary aria-label="Menu"><svg class="icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M2 5h12M2 11h12" /></svg></summary>
 						<nav aria-label="Menu">
 							<a href="../#features">What it does</a>
+							<a href="../releases.html">Releases</a>
 							<a href="../roadmap.html">Roadmap</a>
 							<a href="../blog/">Blog</a>
 							<a href="../docs/" aria-current="page">Docs</a>
@@ -58,13 +61,44 @@
 		</header>
 <div class="docs container">
 <main class="docs-page" id="main">
+<search class="docs-search" hidden>
+<label class="visually-hidden" for="docs-query">Search the docs</label>
+<input id="docs-query" type="search" placeholder="Search the docs" autocomplete="off" spellcheck="false" />
+<ul class="docs-results" hidden></ul>
+<p class="visually-hidden" aria-live="polite"></p>
+</search>
 <header class="docs-title">
 <a class="docs-jump link" href="#docs-nav">All pages</a>
+<p class="docs-group">Training</p>
 <h1>Managing runs</h1>
-<p>How runs wait, when Anvil stops them, and how to repeat or resume one.</p>
+<p>Find a run, see what waits for you, set limits, and repeat or resume a run.</p>
 </header>
 <div class="prose">
+<h2 id="find-a-run">Find a run</h2>
+<p>The search above the list finds runs by name and tag. The buttons next to it sort and filter
+the list. Select two runs with <code>X</code> to <a class="link" href="compare-runs.html">compare them</a>.</p>
+<h3 id="names-tags-and-pins">Names, tags and pins</h3>
+<p>The menu of a run has <strong>Name and tags</strong>, <strong>Pin</strong> and
+<strong>Archive</strong>. The filter shows the runs of one tag.
+A pinned run stays at the top, however old it is. An archived run is hidden until
+you choose <strong>Archived</strong> in the filter. Its files stay, and its experiment still
+counts it. Agents use the same names and tags.</p>
+<figure class="docs-figure">
+<div class="docs-stage is-tools"><a class="zoom" href="../assets/docs/run-menu.webp"><img class="window" src="../assets/docs/run-menu.webp" width="539" height="390" style="--width: 539px" alt="The menu of a run: Name and tags, Pin, Archive, Open folder, Create branch, Export result, Upload to Hugging Face and Delete run." /></a></div>
+<figcaption>Everything you can do with a finished run.</figcaption>
+</figure>
+<h3 id="needs-you">Needs you</h3>
+<p><strong>Needs you</strong>, at the top of <strong>Runs</strong>, lists all that waits for a person: run
+plans, runs that failed or do not answer, workers with a question or a permission
+request, a team that waits for disk space, and experiments that nobody continues.
+The number on the <strong>Runs</strong> icon counts them. An item goes when you or an agent
+solves it, and you can dismiss most of them. Open a blocked task in <strong>Teams</strong> to
+answer its worker.</p>
 <h2 id="the-queue">The queue</h2>
+<figure class="docs-figure">
+<div class="docs-stage is-foundry"><a class="zoom" href="../assets/docs/queue.webp"><img class="window" src="../assets/docs/queue.webp" width="832" height="510" style="--width: 832px" loading="lazy" alt="The list of runs. Five runs are queued, one is training and three are done." /></a></div>
+<figcaption>Nine runs of an experiment. They train one after another.</figcaption>
+</figure>
 <p>Anvil starts one CPU run at a time per local host service. For a CUDA script, set
 <code>&quot;gpuCount&quot;: 1</code> to use any free GPU, or <code>&quot;gpuIds&quot;: &#91;0]</code> to choose one. GPU runs
 start side by side when their GPUs are free. When the oldest waiting run needs
@@ -76,6 +110,7 @@ reserves GPUs for all Anvil hosts of the same user on the machine, but it does
 not see programs that start outside Anvil. GPU runs need Linux and <code>nvidia-smi</code>.
 An eval asks for one GPU by itself when the machine has one. The starter model
 runs on the CPU.</p>
+<h3 id="when-you-cancel-a-run">When you cancel a run</h3>
 <p>When you cancel a run, Anvil sends SIGTERM to its process group. The script has
 30 seconds to save a checkpoint before Anvil sends SIGKILL. A run that exits
 because of a signal has exit code 128 plus the signal number. A script that has
@@ -87,6 +122,10 @@ to 65,536 log characters. Removing a project cancels its runs.</p>
 that is not a number or that explodes, or when the disk is almost full. The run
 gets the status failed and a stop reason, and has 30 seconds to save a
 checkpoint. Time while the machine sleeps does not count.</p>
+<figure class="docs-figure">
+<div class="docs-stage is-chimneys"><a class="zoom" href="../assets/docs/limits.webp"><img class="window" src="../assets/docs/limits.webp" width="539" height="505" style="--width: 539px" loading="lazy" alt="The Limits page: the longest run is 6 hours, a silent run stops after 30 minutes, and 10 GiB of disk stay free." /></a></div>
+<figcaption>The limits of this machine, in Compute.</figcaption>
+</figure>
 <p><code>anvil run limits</code> shows the limits of the host. The defaults are 6 hours for
 each run, 20 queued runs, 10 GiB of free disk to start a run, and 30 minutes
 without progress. Change one with, for example,
@@ -117,6 +156,10 @@ you can compare speeds. The name of the computer is not recorded.</p>
 another seed, and <code><span class="flag">--exact</span></code> uses the saved code. <code>anvil run resume &lt;id&gt;</code>
 continues from the newest checkpoint. The script receives <code>ANVIL_SEED</code>,
 <code>ANVIL_PROJECT_DIR</code>, and <code>ANVIL_RESUME_FROM</code>.</p>
+<figure class="docs-figure">
+<div class="docs-stage is-plan"><a class="zoom" href="../assets/docs/code.webp"><img class="window" src="../assets/docs/code.webp" width="539" height="230" style="--width: 539px" loading="lazy" alt="The Code tab of a run. The code is the same as before, and the command has one new setting: embed 24." /></a></div>
+<figcaption>The Code tab says what changed since an earlier run.</figcaption>
+</figure>
 <p><strong>Create branch</strong> in the menu of a run, or <code>anvil run branch &lt;id&gt;</code>, puts its saved
 code on a new branch, on top of the commit that the run started from. Your
 checkout stays as it is, and nothing is pushed. New files that are not code,
@@ -159,6 +202,7 @@ saved a checkpoint.</p>
 <a href="command-line.html">Command line</a>
 <a href="your-own-script.html">Your own script</a>
 <a href="other-machines.html">Other machines</a>
+<a href="themes.html">Themes</a>
 <h2>Project</h2>
 <a href="contributing.html">Contributing</a>
 <a href="security.html">Security policy</a>
@@ -166,6 +210,7 @@ saved a checkpoint.</p>
 </nav>
 <nav class="docs-contents" aria-label="On this page">
 <h2>On this page</h2>
+<a href="#find-a-run">Find a run</a>
 <a href="#the-queue">The queue</a>
 <a href="#limits">Limits</a>
 <a href="#repeat-and-resume">Repeat and resume</a>
@@ -195,7 +240,7 @@ saved a checkpoint.</p>
 						<a href="../download.html">Download</a>
 						<a href="../roadmap.html">Roadmap</a>
 						<a href="https://github.com/sjanney/Anvil">GitHub</a>
-						<a href="https://github.com/sjanney/Anvil/releases">Releases</a>
+						<a href="../releases.html">Releases</a>
 						<a href="https://github.com/sjanney/Anvil/issues">Issues</a>
 						<a href="../docs/contributing.html">Contributing</a>
 					</nav>

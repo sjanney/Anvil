@@ -23,6 +23,7 @@
 <link rel="apple-touch-icon" href="../apple-touch-icon.png" />
 <link rel="preload" href="../assets/fonts/inter.woff2" as="font" type="font/woff2" crossorigin />
 <link rel="stylesheet" href="../styles.css" />
+<script src="../docs.js" defer></script>
 </head>
 <body>
 <a class="skip-link" href="#main">Skip to content</a>
@@ -36,6 +37,7 @@
 				</a>
 				<nav class="site-nav" aria-label="Main">
 					<a href="../#features">What it does</a>
+					<a href="../releases.html">Releases</a>
 					<a href="../roadmap.html">Roadmap</a>
 					<a href="../blog/">Blog</a>
 					<a href="../docs/" aria-current="page">Docs</a>
@@ -47,6 +49,7 @@
 						<summary aria-label="Menu"><svg class="icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M2 5h12M2 11h12" /></svg></summary>
 						<nav aria-label="Menu">
 							<a href="../#features">What it does</a>
+							<a href="../releases.html">Releases</a>
 							<a href="../roadmap.html">Roadmap</a>
 							<a href="../blog/">Blog</a>
 							<a href="../docs/" aria-current="page">Docs</a>
@@ -58,53 +61,76 @@
 		</header>
 <div class="docs container">
 <main class="docs-page" id="main">
+<search class="docs-search" hidden>
+<label class="visually-hidden" for="docs-query">Search the docs</label>
+<input id="docs-query" type="search" placeholder="Search the docs" autocomplete="off" spellcheck="false" />
+<ul class="docs-results" hidden></ul>
+<p class="visually-hidden" aria-live="polite"></p>
+</search>
 <header class="docs-title">
 <a class="docs-jump link" href="#docs-nav">All pages</a>
+<p class="docs-group">Training</p>
 <h1>Playground and evals</h1>
 <p>Compare a checkpoint with its base model, or score both on your own examples.</p>
 </header>
-<figure class="docs-figure">
-<div class="docs-stage is-foundry"><img class="window" src="../assets/playground.webp" alt="The Playground. A fine-tuned model and its base model answer the same support ticket." /></div>
-</figure>
 <div class="prose">
 <p>A checkpoint has <strong>Try it</strong> and <strong>Evaluate</strong> on the page of its run.</p>
+<h2 id="playground">Playground</h2>
+<p><strong>Playground</strong> asks one or two models the same question. It selects the base model of
+your checkpoint for you. The text appears while the model writes it.</p>
+<figure class="docs-figure">
+<div class="docs-stage is-tools"><a class="zoom" href="../assets/docs/playground.webp"><img class="window" src="../assets/docs/playground.webp" width="940" height="608" style="--width: 940px" alt="The Playground. The fine-tuned model and its base model answer two questions in a row about a help desk." /></a></div>
+<figcaption>The fine-tuned model on the left knows the answers of this help desk. Its base model on the right does not.</figcaption>
+</figure>
 <ul>
-<li><strong>Playground</strong> asks one or two models the same question. It selects the base
-model of your checkpoint for you. <strong>Options</strong> sets a system prompt, the
-temperature and the longest answer. The text appears while the model writes it.
-The next question continues the conversation, and each model sees its own earlier
-answers. <strong>Start over</strong> clears them, and so does another choice of models. When
-a conversation is too long for a model, Anvil leaves out the oldest questions and
-says so.
-A small model stays loaded, so the next answer starts sooner. Anvil closes it
-after 5 minutes, or when a run starts on this machine.</li>
-<li><strong>Evals</strong> scores a model on up to 1,000 prompts with an expected answer. An
-answer is correct if it is exactly the expected answer, or if it contains it as
-whole words or numbers: 14 does not contain 4. For a model that explains its
-steps, compare the last number of the answer: 1,250.0 is the same as 1250. Or
-write a Python regular expression as the expected answer.
-Open a JSONL file, or paste JSON lines into a prompt. Anvil can score the base
-model in the same step. The page of the eval shows each answer. Compare two
-evals to see which examples only one of the models got right. Agents do this
-with <code>answers_compare</code>.</li>
-<li><strong>Test sets</strong> keep examples, the scoring and the longest answer under a name.
-Choose <strong>Save as a test set</strong> in Evals. The same name again makes a new version,
-and an old version never changes, so its scores stay comparable. The run shows
-which version it used, such as <code>math@2</code>. Agents and the CLI use the same sets.
-A saved test set does not stop a run from training on its rows:
-<a class="link" href="protected-test-sets.html"><code>anvil protect</code></a> does that for files.</li>
+<li><strong>Follow-up questions.</strong> The next question continues the conversation, and each model
+sees its own earlier answers. <strong>Start over</strong> clears them, and so does another choice of
+models. When a conversation is too long for a model, Anvil leaves out the oldest
+questions and says so.</li>
+<li><strong>Options</strong> sets a system prompt, the temperature and the longest answer.</li>
+<li><strong>Speed.</strong> A small model stays loaded, so the next answer starts sooner. Anvil closes
+it after 5 minutes, or when a run starts on this machine.</li>
 </ul>
-<p>In an eval, an answer can have 64 tokens, or more if the expected answer is long.
-When you score by number or by regular expression, it can have 512.
-For a model that explains its steps, set <strong>Longest answer</strong>. Answers that stopped
-at the limit are marked. The starter model never stops by itself, so the setting
-does not change its answers.</p>
+<h2 id="evals">Evals</h2>
+<p><strong>Evals</strong> scores a model on up to 1,000 prompts with an expected answer. Open a JSONL
+file, or paste JSON lines into a prompt. Anvil can score the base model in the same step.</p>
+<figure class="docs-figure">
+<div class="docs-stage is-foundry"><a class="zoom" href="../assets/docs/evals.webp"><img class="window" src="../assets/docs/evals.webp" width="652" height="575" style="--width: 652px" loading="lazy" alt="The Evals form with a checkpoint, a way to score it, and a saved test set of 16 examples." /></a></div>
+<figcaption>An eval of a checkpoint and its base model, with a saved test set.</figcaption>
+</figure>
+<p>Choose when an answer is correct:</p>
+<div class="table-scroll"><table>
+<thead>
+<tr><th>Scoring</th><th>An answer is correct if it</th></tr>
+</thead>
+<tbody>
+<tr><td>Exact</td><td>Is exactly the expected answer</td></tr>
+<tr><td>Contains</td><td>Has the expected answer in it, as whole words or numbers: 14 does not contain 4</td></tr>
+<tr><td>Number</td><td>Ends with the same number: 1,250.0 is the same as 1250. For a model that explains its steps</td></tr>
+<tr><td>Pattern</td><td>Matches the expected answer, which is a Python regular expression</td></tr>
+</tbody>
+</table></div>
+<p>The page of the eval shows each answer. Compare two evals to see which examples only one
+of the models got right. Agents do this with <code>answers_compare</code>.</p>
+<figure class="docs-figure">
+<div class="docs-stage is-chimneys"><a class="zoom" href="../assets/docs/answers.webp"><img class="window" src="../assets/docs/answers.webp" width="639" height="595" style="--width: 639px" loading="lazy" alt="Two evals compared. The fine-tuned model got 15 examples right that its base model got wrong." /></a></div>
+<figcaption>The fine-tuned model got 16 of 16 right, and its base model got 1. These questions are close to the training rows, so real data gives lower scores.</figcaption>
+</figure>
+<p>An answer can have 64 tokens, or more if the expected answer is long. When you score by
+number or by regular expression, it can have 512. For a model that explains its steps, set
+<strong>Longest answer</strong>. Answers that stopped at the limit are marked. The starter model never
+stops by itself, so the setting does not change its answers.</p>
+<h2 id="test-sets">Test sets</h2>
+<p><strong>Test sets</strong> keep examples, the scoring and the longest answer under a name. Choose
+<strong>Save as a test set</strong> in Evals. The same name again makes a new version, and an old
+version never changes, so its scores stay comparable. The run shows which version it used,
+such as <code>math@2</code>. Agents and the CLI use the same sets.</p>
 <p>Use examples that the model did not see in training. Both pages open LoRA
 adapters, downloaded Safetensors text models, and the starter model. They load
 adapters from the MLX recipe with <code>mlx-lm</code>, and other models with <code>torch</code> and
 <code>transformers</code>.</p>
-<p>To keep a test set out of training data, protect it with <code>anvil protect add</code>.
-Runs whose <code>data</code> holds its rows are refused. Read
+<p>A saved test set does not stop a run from training on its rows. For a file, protect it with
+<code>anvil protect add</code>. Runs whose <code>data</code> holds its rows are refused. Read
 <a class="link" href="protected-test-sets.html">Protected test sets</a>.</p>
 </div>
 <p class="docs-source"><a class="link" href="https://github.com/sjanney/Anvil/blob/main/docs/anvil/training.md">View the source on GitHub</a></p>
@@ -135,12 +161,18 @@ Runs whose <code>data</code> holds its rows are refused. Read
 <a href="command-line.html">Command line</a>
 <a href="your-own-script.html">Your own script</a>
 <a href="other-machines.html">Other machines</a>
+<a href="themes.html">Themes</a>
 <h2>Project</h2>
 <a href="contributing.html">Contributing</a>
 <a href="security.html">Security policy</a>
 <a href="license.html">MIT license</a>
 </nav>
-
+<nav class="docs-contents" aria-label="On this page">
+<h2>On this page</h2>
+<a href="#playground">Playground</a>
+<a href="#evals">Evals</a>
+<a href="#test-sets">Test sets</a>
+</nav>
 </div>
 <footer class="site-footer">
 			<div class="container">
@@ -166,7 +198,7 @@ Runs whose <code>data</code> holds its rows are refused. Read
 						<a href="../download.html">Download</a>
 						<a href="../roadmap.html">Roadmap</a>
 						<a href="https://github.com/sjanney/Anvil">GitHub</a>
-						<a href="https://github.com/sjanney/Anvil/releases">Releases</a>
+						<a href="../releases.html">Releases</a>
 						<a href="https://github.com/sjanney/Anvil/issues">Issues</a>
 						<a href="../docs/contributing.html">Contributing</a>
 					</nav>

@@ -23,6 +23,7 @@
 <link rel="apple-touch-icon" href="../apple-touch-icon.png" />
 <link rel="preload" href="../assets/fonts/inter.woff2" as="font" type="font/woff2" crossorigin />
 <link rel="stylesheet" href="../styles.css" />
+<script src="../docs.js" defer></script>
 </head>
 <body>
 <a class="skip-link" href="#main">Skip to content</a>
@@ -36,6 +37,7 @@
 				</a>
 				<nav class="site-nav" aria-label="Main">
 					<a href="../#features">What it does</a>
+					<a href="../releases.html">Releases</a>
 					<a href="../roadmap.html">Roadmap</a>
 					<a href="../blog/">Blog</a>
 					<a href="../docs/" aria-current="page">Docs</a>
@@ -47,6 +49,7 @@
 						<summary aria-label="Menu"><svg class="icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M2 5h12M2 11h12" /></svg></summary>
 						<nav aria-label="Menu">
 							<a href="../#features">What it does</a>
+							<a href="../releases.html">Releases</a>
 							<a href="../roadmap.html">Roadmap</a>
 							<a href="../blog/">Blog</a>
 							<a href="../docs/" aria-current="page">Docs</a>
@@ -58,26 +61,45 @@
 		</header>
 <div class="docs container">
 <main class="docs-page" id="main">
+<search class="docs-search" hidden>
+<label class="visually-hidden" for="docs-query">Search the docs</label>
+<input id="docs-query" type="search" placeholder="Search the docs" autocomplete="off" spellcheck="false" />
+<ul class="docs-results" hidden></ul>
+<p class="visually-hidden" aria-live="polite"></p>
+</search>
 <header class="docs-title">
 <a class="docs-jump link" href="#docs-nav">All pages</a>
+<p class="docs-group">Training</p>
 <h1>Models and datasets</h1>
 <p>Find open models and datasets, and check what fits on your machine.</p>
 </header>
-<figure class="docs-figure">
-<div class="docs-stage is-chimneys"><img class="window" src="../assets/models.webp" alt="Qwen3 4B fits on one GPU with 9.99 GB of room to train." /></div>
-</figure>
 <div class="prose">
+<h2 id="models">Models</h2>
 <p><strong>Models</strong> searches Hugging Face. It shows models that fit your machine first.
 The memory figure is only for loading the weights, and training needs more.
 Anvil asks before a large download. Downloads run one after another, and a failed one
 says why. For a gated model, accept access on the Hub
 and sign in on the host with <code>hf auth login</code>.</p>
+<figure class="docs-figure">
+<div class="docs-stage is-tools"><a class="zoom" href="../assets/docs/models.webp"><img class="window" src="../assets/docs/models.webp" width="940" height="595" style="--width: 940px" alt="The Models page with GPT-2 open. It fits on this machine, and a table says that you can run it, fine-tune it and train every weight." /></a></div>
+<figcaption>The Models page. A machine with 16 GB of memory has room to train every weight of GPT-2.</figcaption>
+</figure>
+<h2 id="datasets">Datasets</h2>
 <p><strong>Datasets</strong> starts with a short list that works with the LoRA recipe. Preview
-the first rows, or choose <strong>Use this dataset</strong> to open a new run with it.
-<strong>On this machine</strong> lists the models in your Hugging Face cache and removes them.</p>
+the first rows, or choose <strong>Use this dataset</strong> to open a new run with it.</p>
+<figure class="docs-figure">
+<div class="docs-stage is-foundry"><a class="zoom" href="../assets/docs/datasets.webp"><img class="window" src="../assets/docs/datasets.webp" width="940" height="465" style="--width: 940px" loading="lazy" alt="The list of datasets. It starts with data from your own runs, then has six datasets that are good for a first fine-tune." /></a></div>
+<figcaption>Data from your own runs comes first, then six datasets for a first fine-tune.</figcaption>
+</figure>
+<h2 id="disk-space">Disk space</h2>
+<p><strong>On this machine</strong> lists the models in your Hugging Face cache and removes them.</p>
 <p><strong>Compute → Storage</strong> shows the disk space that each run uses. It also counts your
 workspaces, and the code that Anvil saved for runs. You can delete a run
 there, or one checkpoint on the page of its run.</p>
+<figure class="docs-figure">
+<div class="docs-stage is-chimneys"><a class="zoom" href="../assets/docs/storage.webp"><img class="window" src="../assets/docs/storage.webp" width="539" height="563" style="--width: 539px" loading="lazy" alt="The Storage page. Downloaded models use 272 MB and runs use 1.11 MB, and each one has a delete button." /></a></div>
+<figcaption>Storage in Compute. Tick several runs or models to delete them together.</figcaption>
+</figure>
 </div>
 <p class="docs-source"><a class="link" href="https://github.com/sjanney/Anvil/blob/main/docs/anvil/training.md">View the source on GitHub</a></p>
 <nav class="docs-pager" aria-label="Next and previous page">
@@ -107,12 +129,18 @@ there, or one checkpoint on the page of its run.</p>
 <a href="command-line.html">Command line</a>
 <a href="your-own-script.html">Your own script</a>
 <a href="other-machines.html">Other machines</a>
+<a href="themes.html">Themes</a>
 <h2>Project</h2>
 <a href="contributing.html">Contributing</a>
 <a href="security.html">Security policy</a>
 <a href="license.html">MIT license</a>
 </nav>
-
+<nav class="docs-contents" aria-label="On this page">
+<h2>On this page</h2>
+<a href="#models">Models</a>
+<a href="#datasets">Datasets</a>
+<a href="#disk-space">Disk space</a>
+</nav>
 </div>
 <footer class="site-footer">
 			<div class="container">
@@ -138,7 +166,7 @@ there, or one checkpoint on the page of its run.</p>
 						<a href="../download.html">Download</a>
 						<a href="../roadmap.html">Roadmap</a>
 						<a href="https://github.com/sjanney/Anvil">GitHub</a>
-						<a href="https://github.com/sjanney/Anvil/releases">Releases</a>
+						<a href="../releases.html">Releases</a>
 						<a href="https://github.com/sjanney/Anvil/issues">Issues</a>
 						<a href="../docs/contributing.html">Contributing</a>
 					</nav>

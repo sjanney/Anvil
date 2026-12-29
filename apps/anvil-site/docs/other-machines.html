@@ -23,6 +23,7 @@
 <link rel="apple-touch-icon" href="../apple-touch-icon.png" />
 <link rel="preload" href="../assets/fonts/inter.woff2" as="font" type="font/woff2" crossorigin />
 <link rel="stylesheet" href="../styles.css" />
+<script src="../docs.js" defer></script>
 </head>
 <body>
 <a class="skip-link" href="#main">Skip to content</a>
@@ -36,6 +37,7 @@
 				</a>
 				<nav class="site-nav" aria-label="Main">
 					<a href="../#features">What it does</a>
+					<a href="../releases.html">Releases</a>
 					<a href="../roadmap.html">Roadmap</a>
 					<a href="../blog/">Blog</a>
 					<a href="../docs/" aria-current="page">Docs</a>
@@ -47,6 +49,7 @@
 						<summary aria-label="Menu"><svg class="icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M2 5h12M2 11h12" /></svg></summary>
 						<nav aria-label="Menu">
 							<a href="../#features">What it does</a>
+							<a href="../releases.html">Releases</a>
 							<a href="../roadmap.html">Roadmap</a>
 							<a href="../blog/">Blog</a>
 							<a href="../docs/" aria-current="page">Docs</a>
@@ -58,15 +61,18 @@
 		</header>
 <div class="docs container">
 <main class="docs-page" id="main">
+<search class="docs-search" hidden>
+<label class="visually-hidden" for="docs-query">Search the docs</label>
+<input id="docs-query" type="search" placeholder="Search the docs" autocomplete="off" spellcheck="false" />
+<ul class="docs-results" hidden></ul>
+<p class="visually-hidden" aria-live="polite"></p>
+</search>
 <header class="docs-title">
 <a class="docs-jump link" href="#docs-nav">All pages</a>
+<p class="docs-group">Reference</p>
 <h1>Other machines</h1>
 <p>Train on your own machines over SSH, or on rented GPUs from Runpod or Baseten.</p>
 </header>
-<figure class="docs-figure">
-<div class="docs-stage is-plan"><img class="window" src="../assets/compute.webp" alt="The Compute page: how busy two GPUs are, which run used which machine in the last two hours, and the machines you can add." /></div>
-<figcaption>This picture shows sample data.</figcaption>
-</figure>
 <div class="prose">
 <p>A run looks the same wherever it trains: the same chart, log, checkpoints and agent
 messages. Choose the place under <strong>Run on</strong> in <strong>New run</strong>. <code>anvil run places</code> lists the places
@@ -75,10 +81,18 @@ and their prices, and <code><span class="flag">--machine</span> &lt;id&gt;</code
 <p>Open <strong>Compute → Add machine</strong> and enter <code>user@host</code>, or a <code>Host</code> name from your SSH
 settings. Anvil uses your own keys. The machine needs Linux or macOS and a Python with
 the training packages. It does not need Anvil.</p>
+<figure class="docs-figure">
+<div class="docs-stage is-tools"><a class="zoom" href="../assets/docs/add-machine.webp"><img class="window" src="../assets/docs/add-machine.webp" width="445" height="426" style="--width: 445px" alt="The Add machine window, with fields for the SSH target, a name, and the Python on that machine." /></a></div>
+<figcaption>Anvil checks the connection and the Python before it adds a machine.</figcaption>
+</figure>
 <p>Anvil copies the saved code to the machine and trains there without needing the
 connection. Lost contact is not a failure, and quitting Anvil does not stop the run.
 Anvil brings the results back when the machine answers.</p>
 <h2 id="rented-gpus">Rented GPUs</h2>
+<figure class="docs-figure">
+<div class="docs-stage is-foundry"><a class="zoom" href="../assets/compute.webp"><img class="window" src="../assets/compute.webp" width="1000" height="685" style="--width: 1000px" loading="lazy" alt="The Compute page: how busy two GPUs are, which run used which machine in the last two hours, and the machines you can add." /></a></div>
+<figcaption>Compute shows every machine and provider. This picture shows sample data.</figcaption>
+</figure>
 <p>Connect a provider in <strong>Compute</strong> with an API key, which Anvil keeps in the system
 keychain. Each run gets its own machine, and Anvil turns it off when the run ends. The
 machine also stops by itself after its time limit, when your computer is off.</p>
@@ -115,7 +129,7 @@ and files stay there.</p>
 <p class="docs-source"><a class="link" href="https://github.com/sjanney/Anvil/blob/main/docs/anvil/training.md">View the source on GitHub</a></p>
 <nav class="docs-pager" aria-label="Next and previous page">
 <a href="your-own-script.html"><span class="muted">Previous</span>Your own script</a>
-<a href="contributing.html"><span class="muted">Next</span>Contributing</a>
+<a href="themes.html"><span class="muted">Next</span>Themes</a>
 </nav>
 </main>
 <nav class="docs-nav" id="docs-nav" aria-label="Documentation">
@@ -140,6 +154,7 @@ and files stay there.</p>
 <a href="command-line.html">Command line</a>
 <a href="your-own-script.html">Your own script</a>
 <a href="other-machines.html" aria-current="page">Other machines</a>
+<a href="themes.html">Themes</a>
 <h2>Project</h2>
 <a href="contributing.html">Contributing</a>
 <a href="security.html">Security policy</a>
@@ -176,7 +191,7 @@ and files stay there.</p>
 						<a href="../download.html">Download</a>
 						<a href="../roadmap.html">Roadmap</a>
 						<a href="https://github.com/sjanney/Anvil">GitHub</a>
-						<a href="https://github.com/sjanney/Anvil/releases">Releases</a>
+						<a href="../releases.html">Releases</a>
 						<a href="https://github.com/sjanney/Anvil/issues">Issues</a>
 						<a href="../docs/contributing.html">Contributing</a>
 					</nav>

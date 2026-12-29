@@ -45,7 +45,7 @@ bun run dev:anvil
 
 **3. Train your first model.** Choose **Train a tiny model from scratch** and send the prompt. All it needs is Python, and it takes a few seconds.
 
-**4. Fine-tune a real one.** Install the training packages (up to 5 GB), then open **Runs** and choose **+ → New run**.
+**4. Fine-tune a real one.** Install the training packages (up to 6 GB), then open **Runs** and choose **+ → New run**.
 
 ```bash
 python3 -m pip install mlx-lm datasets torch transformers    # Apple chips

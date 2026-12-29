@@ -3,6 +3,13 @@
 Choose a theme in **Settings → Appearance**. A theme is one JSON file with colors. It sets the
 colors of the app, the terminal and the code editor.
 
+![The same experiment in four themes: Nord, Tokyo Night, Gruvbox Dark and Rosé Pine.](../../apps/anvil-site/assets/docs/themes.webp "One experiment in Nord, Tokyo Night, Gruvbox Dark and Rosé Pine.")
+
+Anvil has light and dark themes built in. Move through the list to see each one on the app
+before you choose it.
+
+![The list of themes in the Appearance settings.](../../apps/anvil-site/assets/docs/theme-list.webp "The themes in the settings, with the people who made them.")
+
 ## Get more themes
 
 This repository has 27 ready-made themes in

@@ -23,6 +23,7 @@
 <link rel="apple-touch-icon" href="../apple-touch-icon.png" />
 <link rel="preload" href="../assets/fonts/inter.woff2" as="font" type="font/woff2" crossorigin />
 <link rel="stylesheet" href="../styles.css" />
+<script src="../docs.js" defer></script>
 </head>
 <body>
 <a class="skip-link" href="#main">Skip to content</a>
@@ -36,6 +37,7 @@
 				</a>
 				<nav class="site-nav" aria-label="Main">
 					<a href="../#features">What it does</a>
+					<a href="../releases.html">Releases</a>
 					<a href="../roadmap.html">Roadmap</a>
 					<a href="../blog/">Blog</a>
 					<a href="../docs/" aria-current="page">Docs</a>
@@ -47,6 +49,7 @@
 						<summary aria-label="Menu"><svg class="icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M2 5h12M2 11h12" /></svg></summary>
 						<nav aria-label="Menu">
 							<a href="../#features">What it does</a>
+							<a href="../releases.html">Releases</a>
 							<a href="../roadmap.html">Roadmap</a>
 							<a href="../blog/">Blog</a>
 							<a href="../docs/" aria-current="page">Docs</a>
@@ -58,8 +61,15 @@
 		</header>
 <div class="docs container">
 <main class="docs-page" id="main">
+<search class="docs-search" hidden>
+<label class="visually-hidden" for="docs-query">Search the docs</label>
+<input id="docs-query" type="search" placeholder="Search the docs" autocomplete="off" spellcheck="false" />
+<ul class="docs-results" hidden></ul>
+<p class="visually-hidden" aria-live="polite"></p>
+</search>
 <header class="docs-title">
 <a class="docs-jump link" href="#docs-nav">All pages</a>
+<p class="docs-group">Reference</p>
 <h1>Your own script</h1>
 <p>Run any training command from your project and show its results in Anvil.</p>
 </header>
@@ -95,6 +105,7 @@ the last, and the highest and lowest of each part.</p>
 the logs of Hugging Face Trainer, lines such as <code>step 10 loss 0.5</code>, JSON lines
 such as <code>{&quot;step&quot;: 10, &quot;loss&quot;: 0.5}</code>, and the values beside a <code>tqdm</code> progress bar.
 It also finds checkpoints that Trainer saves in the project.</p>
+<h2 id="charts">Charts</h2>
 <p><strong>By time</strong> draws a chart over the time that the run was active, so you can see
 which of two runs learns faster. Anvil notes the step of a run every 15 seconds
 and shares out the time between, so no script has to write it. Older runs have no
@@ -113,6 +124,10 @@ added as they arrive.</p>
 subfolders. It does not follow symbolic links. If two runs used the same folder
 when a checkpoint was written, Anvil does not guess which one saved it. The
 output of the run says where the files are.</p>
+<figure class="docs-figure">
+<div class="docs-stage is-tools"><a class="zoom" href="../assets/docs/checkpoints.webp"><img class="window" src="../assets/docs/checkpoints.webp" width="639" height="290" style="--width: 639px" alt="The Checkpoints tab with four checkpoints. The one at step 200 is marked as the best." /></a></div>
+<figcaption>Each checkpoint can be tried, scored or resumed.</figcaption>
+</figure>
 <p>Checkpoints are in order of their training step: from <code>anvil_checkpoint.json</code>,
 then <code>trainer_state.json</code>, then the number in the name. <strong>Best</strong> is the lowest
 validation loss, or the best value of the metric of an experiment. If the
@@ -156,6 +171,7 @@ the CPU. A script can always use the GPU of a Mac.</p>
 <a href="command-line.html">Command line</a>
 <a href="your-own-script.html" aria-current="page">Your own script</a>
 <a href="other-machines.html">Other machines</a>
+<a href="themes.html">Themes</a>
 <h2>Project</h2>
 <a href="contributing.html">Contributing</a>
 <a href="security.html">Security policy</a>
@@ -187,7 +203,7 @@ the CPU. A script can always use the GPU of a Mac.</p>
 						<a href="../download.html">Download</a>
 						<a href="../roadmap.html">Roadmap</a>
 						<a href="https://github.com/sjanney/Anvil">GitHub</a>
-						<a href="https://github.com/sjanney/Anvil/releases">Releases</a>
+						<a href="../releases.html">Releases</a>
 						<a href="https://github.com/sjanney/Anvil/issues">Issues</a>
 						<a href="../docs/contributing.html">Contributing</a>
 					</nav>
