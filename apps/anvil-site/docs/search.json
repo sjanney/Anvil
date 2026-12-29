@@ -1,0 +1,566 @@
+[
+	{
+		"href": "./",
+		"page": "Getting started",
+		"heading": "",
+		"text": "From the download to a model that you trained, in four steps. The first launch of a new install opens a short tour of the main pages. To see it again, open the account menu and choose Help → Tour of Anvil ."
+	},
+	{
+		"href": "./#1-sign-in-to-your-agent",
+		"page": "Getting started",
+		"heading": "1. Sign in to your agent",
+		"text": "Open New chat . If the selected agent is not signed in, a strip above the composer says so: sign in to Claude Code or Codex through its own flow, or select I use an API key . Compute shows which Python and GPU Anvil found. New chat, with templates to start from and your recent runs."
+	},
+	{
+		"href": "./#2-train-a-tiny-model",
+		"page": "Getting started",
+		"heading": "2. Train a tiny model",
+		"text": "Choose Train a tiny model from scratch and send the prompt. The agent starts a 60-step run on sample text with anvil run starter , in a local starter project if you selected none. It uses only Python 3. Add --review to approve the run first."
+	},
+	{
+		"href": "./#3-follow-the-run",
+		"page": "Getting started",
+		"heading": "3. Follow the run",
+		"text": "Open Runs and choose the run. The page says how the run does in one sentence, and draws the loss while the model trains. Checkpoints has the saved versions of the model, Code shows what changed since an earlier run, and Output is the log. A fine-tune after 80 of 200 steps. The dashed line is the validation loss."
+	},
+	{
+		"href": "./#4-go-on-with-your-own-data",
+		"page": "Getting started",
+		"heading": "4. Go on with your own data",
+		"text": "Fine-tune a model on your own examples, then test it beside the model that it came from."
+	},
+	{
+		"href": "questions.html",
+		"page": "Questions",
+		"heading": "",
+		"text": "Short answers about hardware, data, agents and privacy."
+	},
+	{
+		"href": "questions.html#what-is-anvil",
+		"page": "Questions",
+		"heading": "What is Anvil?",
+		"text": "A desktop app for training, fine-tuning and testing open models with coding agents. Training happens on your machine, and your data, runs and checkpoints stay there."
+	},
+	{
+		"href": "questions.html#how-is-anvil-related-to-paradev",
+		"page": "Questions",
+		"heading": "How is Anvil related to Paradev?",
+		"text": "Anvil is a fork of Paradev , the open-source workspace for coding agents (MIT). It adds training and keeps the rest: parallel workspaces, chats, terminals, diffs and the browser. It's a separate project, not made or supported by the Paradev team."
+	},
+	{
+		"href": "questions.html#do-i-need-a-gpu",
+		"page": "Questions",
+		"heading": "Do I need a GPU?",
+		"text": "No. The starter model trains on any CPU in a few seconds, and small LoRA runs work on Apple chips. Bigger models need an NVIDIA GPU on Linux or a Mac with enough memory. The Models page can filter to what fits your machine."
+	},
+	{
+		"href": "questions.html#which-platforms-does-it-run-on",
+		"page": "Questions",
+		"heading": "Which platforms does it run on?",
+		"text": "Mainly macOS. Training also runs on a Linux host, and you need Linux for NVIDIA GPUs. Windows isn't supported yet. It's planned, and you can follow it in issue #41 ."
+	},
+	{
+		"href": "questions.html#what-data-can-i-fine-tune-on",
+		"page": "Questions",
+		"heading": "What data can I fine-tune on?",
+		"text": "A JSONL, CSV or Parquet file in your project, or a dataset on Hugging Face. Each row needs a prompt and an answer, a list of messages, or plain text."
+	},
+	{
+		"href": "questions.html#can-i-use-my-own-training-script",
+		"page": "Questions",
+		"heading": "Can I use my own training script?",
+		"text": "Yes. Anvil runs any command from your project and reads metrics.json , metrics.jsonl and checkpoints/ from the run folder. It also picks up Hugging Face Trainer logs and lines such as step 10 loss 0.5 . See custom scripts ."
+	},
+	{
+		"href": "questions.html#does-an-agent-need-my-approval-to-start-training",
+		"page": "Questions",
+		"heading": "Does an agent need my approval to start training?",
+		"text": "No, it starts the run when you ask. If you want to check it first, ask the agent to propose it. Every run has limits on time, disk space and queueing, and anything that costs money always needs your approval."
+	},
+	{
+		"href": "questions.html#what-happens-to-a-run-when-i-quit",
+		"page": "Questions",
+		"heading": "What happens to a run when I quit?",
+		"text": "A local run stops. Anvil warns you first, and the script gets 30 seconds to save a checkpoint you can resume from. Runs on an SSH machine or a rented GPU keep going without the app."
+	},
+	{
+		"href": "questions.html#can-i-reproduce-an-old-run",
+		"page": "Questions",
+		"heading": "Can I reproduce an old run?",
+		"text": "For Git projects, Anvil saves the code at launch, including uncommitted changes. It also records your packages and a fingerprint of the data, though it doesn't copy them. Run again tells you what has changed since."
+	},
+	{
+		"href": "questions.html#does-anvil-send-my-data-anywhere",
+		"page": "Questions",
+		"heading": "Does Anvil send my data anywhere?",
+		"text": "It doesn't send your training data, and there are no analytics or crash reports when you start it with bun run dev:anvil . It does connect to these: Hugging Face , when you search for or download a model or dataset. models.dev , to download a public list of AI models and their limits. Your coding agent sends what it reads to its own provider. The provider of each agent that you are signed in to , such as Anthropic or OpenAI, every few minutes to show how much of your plan is left. Anvil uses the agent's own login for this. ChatGPT , when you dictate a message and Codex is signed in to ChatGPT. It gets the recording. Without that sign-in, your Mac turns the speech into text itself, and the recording stays on it. GitHub , to look for and download new versions of Anvil when you use the installed app, for the pull requests of your projects if you use the gh command, and for the picture of a project's owner. The Git server of your project , to see if its main branch has changed. This only downloads. The website behind a link in a chat , when you point at the link, to show a preview. Your SSH machines, Runpod and Baseten , only if you add them. A run there gets a copy of the code and data that it needs. Improvements are tracked in issue #13 ."
+	},
+	{
+		"href": "fine-tuning.html",
+		"page": "Fine-tuning",
+		"heading": "",
+		"text": "Train a LoRA adapter on top of an open model with your own examples. Runs → New run starts with the LoRA recipe. It trains a small adapter on top of an open model. Enter a base model from Hugging Face, or choose one with Browse . Enter a dataset: a JSONL, CSV or Parquet file in the project, or a dataset on Hugging Face. Add :config to the name to choose a configuration. Change the steps, the number of examples, the adapter size (rank) or the learning rate if you want to. Review the run and start it. The New run form with a small model and a file of support tickets."
+	},
+	{
+		"href": "fine-tuning.html#the-format-of-your-data",
+		"page": "Fine-tuning",
+		"heading": "The format of your data",
+		"text": "Each row of the data needs one of these: Columns Example A question and an answer prompt or instruction or question , with completion or response or output or answer A conversation messages or conversations Plain text text A conversation teaches each assistant turn. User turns at the end are dropped."
+	},
+	{
+		"href": "fine-tuning.html#rows-for-the-validation-loss",
+		"page": "Fine-tuning",
+		"heading": "Rows for the validation loss",
+		"text": "Anvil keeps about 10% of the rows, from 2 to 100 different rows, to measure the validation loss before and after training. The content of a row decides its side, so the seed and the number of examples do not change these rows. The number of examples limits the training rows only, and the seed decides which rows those are. For a dataset on Hugging Face, Anvil reads the first 10,000 rows, or 1.25 times the number of examples if that is more. The held-out rows come from the first 10,000. A broken or empty row is left out, and so is a row with no answer within 512 tokens. The page of the run shows how many rows were used, held out and left out. Training stops with an error if a loss is not a number. The recipe records the version of the model and the dataset on Hugging Face. A repeat or a resumed run uses the same versions."
+	},
+	{
+		"href": "fine-tuning.html#check-the-data",
+		"page": "Fine-tuning",
+		"heading": "Check the data",
+		"text": "Before a run on a file starts, Review shows a check of the data: how many rows the recipe can read, copies, empty or broken rows, long rows, email addresses, API keys, card numbers, and one answer that most rows share. The check uses the code of the recipe. It does not stop you from starting the run. The review step, with the data check at the end."
+	},
+	{
+		"href": "fine-tuning.html#the-result",
+		"page": "Fine-tuning",
+		"heading": "The result",
+		"text": "The page of a finished run starts with its validation loss, and says how it compares with the earlier runs of the same model and data. This run took 6 minutes on a processor, with no GPU. The support tickets are made up, and many are alike, so the loss gets very low. Each checkpoint keeps the optimizer, the step and the history. resume goes on to the number of steps of the first run. A checkpoint from an older Anvil keeps only the weights, so its step count starts again."
+	},
+	{
+		"href": "fine-tuning.html#packages",
+		"page": "Fine-tuning",
+		"heading": "Packages",
+		"text": "The recipe uses MLX on Apple chips, and PEFT on NVIDIA GPUs or the processor. Both need Python packages. Set up training in New run or Compute → Limits installs them, and so does anvil run setup . Anvil puts them in its own Python, in the folder training-python beside its runs, and then uses that one. It needs Python 3.10 or newer on your computer, and up to 6 GB of disk space. To use your own Python instead, install the packages there: python3 -m pip install mlx-lm datasets torch transformers # Apple chips python3 -m pip install torch transformers peft datasets # NVIDIA GPU or processor If a package is missing, Anvil tells you before the run starts. To use a virtual environment, enter the absolute path of its Python in Compute . Clear the field to return to python3 ."
+	},
+	{
+		"href": "playground-and-evals.html",
+		"page": "Playground and evals",
+		"heading": "",
+		"text": "Compare a checkpoint with its base model, or score both on your own examples. A checkpoint has Try it and Evaluate on the page of its run."
+	},
+	{
+		"href": "playground-and-evals.html#playground",
+		"page": "Playground and evals",
+		"heading": "Playground",
+		"text": "Playground asks one or two models the same question. It selects the base model of your checkpoint for you. The text appears while the model writes it. The fine-tuned model on the left knows the answers of this help desk. Its base model on the right does not. Follow-up questions. The next question continues the conversation, and each model sees its own earlier answers. Start over clears them, and so does another choice of models. When a conversation is too long for a model, Anvil leaves out the oldest questions and says so. Options sets a system prompt, the temperature and the longest answer. Speed. A small model stays loaded, so the next answer starts sooner. Anvil closes it after 5 minutes, or when a run starts on this machine."
+	},
+	{
+		"href": "playground-and-evals.html#evals",
+		"page": "Playground and evals",
+		"heading": "Evals",
+		"text": "Evals scores a model on up to 1,000 prompts with an expected answer. Open a JSONL file, or paste JSON lines into a prompt. Anvil can score the base model in the same step. An eval of a checkpoint and its base model, with a saved test set. Choose when an answer is correct: Scoring An answer is correct if it Exact Is exactly the expected answer Contains Has the expected answer in it, as whole words or numbers: 14 does not contain 4 Number Ends with the same number: 1,250.0 is the same as 1250. For a model that explains its steps Pattern Matches the expected answer, which is a Python regular expression The page of the eval shows each answer. Compare two evals to see which examples only one of the models got right. Agents do this with answers_compare . The fine-tuned model got 16 of 16 right, and its base model got 1. These questions are close to the training rows, so real data gives lower scores. An answer can have 64 tokens, or more if the expected answer is long. When you score by number or by regular expression, it can have 512. For a model that explains its steps, set Longest answer . Answers that stopped at the limit are marked. The starter model never stops by itself, so the setting does not change its answers."
+	},
+	{
+		"href": "playground-and-evals.html#test-sets",
+		"page": "Playground and evals",
+		"heading": "Test sets",
+		"text": "Test sets keep examples, the scoring and the longest answer under a name. Choose Save as a test set in Evals. The same name again makes a new version, and an old version never changes, so its scores stay comparable. The run shows which version it used, such as math@2 . Agents and the CLI use the same sets. Use examples that the model did not see in training. Both pages open LoRA adapters, downloaded Safetensors text models, and the starter model. They load adapters from the MLX recipe with mlx-lm , and other models with torch and transformers . A saved test set does not stop a run from training on its rows. For a file, protect it with anvil protect add . Runs whose data holds its rows are refused. Read Protected test sets ."
+	},
+	{
+		"href": "models-and-datasets.html",
+		"page": "Models and datasets",
+		"heading": "",
+		"text": "Find open models and datasets, and check what fits on your machine."
+	},
+	{
+		"href": "models-and-datasets.html#models",
+		"page": "Models and datasets",
+		"heading": "Models",
+		"text": "Models searches Hugging Face. It shows models that fit your machine first. The memory figure is only for loading the weights, and training needs more. Anvil asks before a large download. Downloads run one after another, and a failed one says why. For a gated model, accept access on the Hub and sign in on the host with hf auth login . The Models page. A machine with 16 GB of memory has room to train every weight of GPT-2."
+	},
+	{
+		"href": "models-and-datasets.html#datasets",
+		"page": "Models and datasets",
+		"heading": "Datasets",
+		"text": "Datasets starts with a short list that works with the LoRA recipe. Preview the first rows, or choose Use this dataset to open a new run with it. Data from your own runs comes first, then six datasets for a first fine-tune."
+	},
+	{
+		"href": "models-and-datasets.html#disk-space",
+		"page": "Models and datasets",
+		"heading": "Disk space",
+		"text": "On this machine lists the models in your Hugging Face cache and removes them. Compute → Storage shows the disk space that each run uses. It also counts your workspaces, and the code that Anvil saved for runs. You can delete a run there, or one checkpoint on the page of its run. Storage in Compute. Tick several runs or models to delete them together."
+	},
+	{
+		"href": "experiments.html",
+		"page": "Experiments",
+		"heading": "",
+		"text": "Set a goal and a budget, repeat each setup with new seeds, and get a verdict. An experiment has a goal, a metric, and a budget of runs and minutes. A real experiment: three setups, three seeds each. The dots show every seed."
+	},
+	{
+		"href": "experiments.html#start-one",
+		"page": "Experiments",
+		"heading": "Start one",
+		"text": "Choose New experiment in Runs , and give an agent the goal and the budget. From a terminal, use anvil run experiment start , and launch runs with --experiment <id> . A proposal can belong to an experiment too. A goal and a budget are enough. The agent chooses what to try."
+	},
+	{
+		"href": "experiments.html#the-metric",
+		"page": "Experiments",
+		"heading": "The metric",
+		"text": "The metric is any number that each run reports, in this order: a key of metrics.json in $ANVIL_RUN_DIR . When this file exists, Anvil reads nothing else. a line of the output with only a name and a number: METRIC p95_ms=41.5 or val_bpb: 0.9979 . The last value of a name counts. the last value of a name in the chart: metrics.jsonl , or what Anvil read from the log. run_seconds : the time the run took. Anvil measures it for every run that succeeds. A run does not have to train a model. To make a benchmark faster, launch it as a run and let it print its number: anvil run experiment start --goal \"Make the parser faster\" --metric p95_ms --direction min echo '{\"version\":1,\"name\":\"parse-bench\",\"command\":\"python3\",\"args\":[\"bench.py\"]}' > bench.json anvil run launch bench.json --experiment <id> # bench.py prints METRIC p95_ms=41.5 To make the tests faster, use --metric run_seconds and a spec that runs the tests."
+	},
+	{
+		"href": "experiments.html#score-the-runs-with-a-test-set",
+		"page": "Experiments",
+		"heading": "Score the runs with a test set",
+		"text": "A run can report its own number, but a saved test set is harder to fool: anvil run experiment start --goal \"Better at sums\" --test-set math --target 0.8 anvil run launch train.json --experiment <id> anvil run evaluate --test-set math --checkpoint-run <run id> --checkpoint <name> --name \"Score\" The experiment keeps the version that is the newest when it starts, such as math@2 . An evaluation with that version joins the experiment by itself, and its score belongs to the run that saved the checkpoint. The last score of a run counts. A number with the same name that the run writes itself does not count, and neither does an evaluation with other settings. Evaluations use the time of the budget, but no runs. In the app, choose the set under Score runs with . Many tries on one test set fit it by luck. Keep a second set, and use it one time on the winner."
+	},
+	{
+		"href": "experiments.html#budget-and-results",
+		"page": "Experiments",
+		"heading": "Budget and results",
+		"text": "Anvil refuses runs over the budget, groups runs that differ only by seed, and decides from the metrics if the target was met. When a run ends, Anvil wakes the agent that launched it, between its turns. If that turn ends in an error, for example at a usage limit, Anvil sends the message again after one minute, and then less and less often, at most once an hour. An experiment can stall: nothing runs, and its agent does nothing. After 30 minutes Anvil asks the agent once to go on or to finish. If that does not help, or no agent is left, Runs → Experiments marks it as stalled."
+	},
+	{
+		"href": "experiments.html#when-a-setup-is-better",
+		"page": "Experiments",
+		"heading": "When a setup is better",
+		"text": "Runs → Experiments shows the goal, the budget that is left, each setup with its seeds, and the verdict. A setup is better only if the gap to the baseline is larger than the seeds can explain. Anvil uses Welch's t-test, and asks for a larger gap when you try more setups, because the best of many is partly luck. So setups that are really the same get a wrong \"better\" in at most 5% of experiments. Use three seeds for each setup: two can prove only a very large gain. An unproven result says why, and about how many seeds it needs."
+	},
+	{
+		"href": "experiments.html#the-report",
+		"page": "Experiments",
+		"heading": "The report",
+		"text": "The report of an experiment is one page to read in the morning: the result and its range, how sure Anvil is, every run with the reason it was tried, failed runs, the time and money used, and what to try next. \"Nothing beat the start\" is a result too. Each number links to its run, with an anvil:// link that opens it in the app. Paths of this computer and known keys are left out, so you can share it. The start of a real one, without its links: # Make the model better at the next character embedding 24 beat the start, and the gain holds up. - Best: embedding 24, mean 1.999, from 1.988 to 2.01 over 3 runs - Start: baseline, mean 2.046 over 3 runs ## How sure It holds up. The difference is -0.04773 (likely -0.07025 to -0.02521). Anvil compared the mean of each seed with Welch's t-test, and made the bar higher for the 2 setups tried. Save report on the page of an experiment writes report.md and shows it in the folder. anvil run experiment report <id> prints it, or writes it with --out report.md . An agent gets it with the experiment_report tool."
+	},
+	{
+		"href": "experiments.html#baselines-and-restarts",
+		"page": "Experiments",
+		"heading": "Baselines and restarts",
+		"text": "If two runs finish without the metric of the experiment, Anvil refuses more runs and lists the names that the runs did write. The baseline is the first setup that finished. To choose another one, use anvil run experiment baseline <id> <run id> . Runs are repeats only if the files in data did not change. Anvil does not group runs whose data it could not read. If Anvil restarts while an agent works on an active experiment, its chat continues by itself. This happens once in 30 minutes, and only if Anvil was closed for less than 30 minutes. In every other case, Anvil asks if the chat should resume. An agent that only waited for a run needs no answer: when its message is ready, Anvil opens its chat again, unless you closed the chat. An agent in a terminal does the same if the terminal was lost, for example when the computer restarted. Anvil starts the agent again in a new terminal, with the same conversation. This can take some minutes, because Anvil first makes sure that the terminal is gone. An agent that you closed stays closed."
+	},
+	{
+		"href": "compare-runs.html",
+		"page": "Compare runs",
+		"heading": "",
+		"text": "See the curves, results and changed settings of several runs together. Select two or more runs in Runs and choose Compare . The page shows the curves together, the results, and only the settings that changed. It calls the result too close if the difference can come from the seed, with the same rule as an experiment. Two runs with one changed setting. One seed each is not enough, and Anvil says so. anvil run compare <id> <id> shows how the final metrics of two runs differ."
+	},
+	{
+		"href": "managing-runs.html",
+		"page": "Managing runs",
+		"heading": "",
+		"text": "Find a run, see what waits for you, set limits, and repeat or resume a run."
+	},
+	{
+		"href": "managing-runs.html#find-a-run",
+		"page": "Managing runs",
+		"heading": "Find a run",
+		"text": "The search above the list finds runs by name and tag. The buttons next to it sort and filter the list. Select two runs with X to compare them ."
+	},
+	{
+		"href": "managing-runs.html#names-tags-and-pins",
+		"page": "Managing runs",
+		"heading": "Names, tags and pins",
+		"text": "The menu of a run has Name and tags , Pin and Archive . The filter shows the runs of one tag. A pinned run stays at the top, however old it is. An archived run is hidden until you choose Archived in the filter. Its files stay, and its experiment still counts it. Agents use the same names and tags. Everything you can do with a finished run."
+	},
+	{
+		"href": "managing-runs.html#needs-you",
+		"page": "Managing runs",
+		"heading": "Needs you",
+		"text": "Needs you , at the top of Runs , lists all that waits for a person: run plans, runs that failed or do not answer, workers with a question or a permission request, a team that waits for disk space, and experiments that nobody continues. The number on the Runs icon counts them. An item goes when you or an agent solves it, and you can dismiss most of them. Open a blocked task in Teams to answer its worker."
+	},
+	{
+		"href": "managing-runs.html#the-queue",
+		"page": "Managing runs",
+		"heading": "The queue",
+		"text": "Nine runs of an experiment. They train one after another. Anvil starts one CPU run at a time per local host service. For a CUDA script, set \"gpuCount\": 1 to use any free GPU, or \"gpuIds\": [0] to choose one. GPU runs start side by side when their GPUs are free. When the oldest waiting run needs more GPUs than are free, later runs can use them for up to 10 minutes. Then they wait for the oldest one. If nvidia-smi does not answer, Anvil tries again for 2 minutes before the waiting runs fail. Anvil refuses a run that asks for a GPU that the machine does not have. It reserves GPUs for all Anvil hosts of the same user on the machine, but it does not see programs that start outside Anvil. GPU runs need Linux and nvidia-smi . An eval asks for one GPU by itself when the machine has one. The starter model runs on the CPU."
+	},
+	{
+		"href": "managing-runs.html#when-you-cancel-a-run",
+		"page": "Managing runs",
+		"heading": "When you cancel a run",
+		"text": "When you cancel a run, Anvil sends SIGTERM to its process group. The script has 30 seconds to save a checkpoint before Anvil sends SIGKILL. A run that exits because of a signal has exit code 128 plus the signal number. A script that has already ended keeps its own result, even if you cancel while Anvil copies its checkpoints. The host keeps up to 65,536 log characters. Removing a project cancels its runs."
+	},
+	{
+		"href": "managing-runs.html#limits",
+		"page": "Managing runs",
+		"heading": "Limits",
+		"text": "Anvil stops a run when it reaches the time limit, makes no progress, has a loss that is not a number or that explodes, or when the disk is almost full. The run gets the status failed and a stop reason, and has 30 seconds to save a checkpoint. Time while the machine sleeps does not count. The limits of this machine, in Compute. anvil run limits shows the limits of the host. The defaults are 6 hours for each run, 20 queued runs, 10 GiB of free disk to start a run, and 30 minutes without progress. Change one with, for example, anvil run limits --max-run-minutes 600 . A spec can set limits.maxMinutes , limits.minFreeDiskGiB , limits.stallMinutes , and limits.stopOnDivergence . The first two can only lower the host limit. The built-in recipes ask for less disk space, so a small run does not wait for 10 GiB. You can also change the limits in Compute , or with Change limit on a run that waits for space. A Mac does not go to sleep by itself during a run, or for 10 minutes after it, so that an agent can start the next one. The screen can still turn off, and a Mac with a closed lid still sleeps. A run on your own SSH machine does not keep the Mac awake. Turn this off in Compute → Limits , or with anvil run limits --no-keep-awake . Linux is not covered."
+	},
+	{
+		"href": "managing-runs.html#repeat-and-resume",
+		"page": "Managing runs",
+		"heading": "Repeat and resume",
+		"text": "At launch, Anvil saves the code of a Git project, with uncommitted and untracked files, as a commit under refs/anvil/runs/<run id> in the local repository. It does not change your branch, index, or files. A normal git push does not send these refs. Ignored files and .env files that Git does not track stay out. The Code tab of a run and anvil run uncommitted <id> list the uncommitted files it saved. The New run form and anvil run uncommitted show them before the run starts. Anvil saves no snapshot if the changed files are more than 100 MB. When the run starts, Anvil also records a fingerprint of each path in data , and the Python packages for python , torchrun , accelerate , uv and shell scripts. For a shell script, these are the packages of python3 on the PATH. For a run on this computer, it also records the system, processor, memory and NVIDIA driver, so that you can compare speeds. The name of the computer is not recorded. anvil run again <id> repeats a run and reports what changed. --seed 2 uses another seed, and --exact uses the saved code. anvil run resume <id> continues from the newest checkpoint. The script receives ANVIL_SEED , ANVIL_PROJECT_DIR , and ANVIL_RESUME_FROM . The Code tab says what changed since an earlier run. Create branch in the menu of a run, or anvil run branch <id> , puts its saved code on a new branch, on top of the commit that the run started from. Your checkout stays as it is, and nothing is pushed. New files that are not code, such as data, stay out unless the command of the run names them. Anvil lists what it left out. The notes and the results of the run are in the commit message. If the run used committed code, the branch points at that commit and has no message of its own. Look at the branch before you push it: new code and settings files are in it, whatever they contain. In the app, Open workspace in the message that follows opens the branch in a new workspace. There you can check the changes and create a pull request. Training stops when you quit Anvil. Anvil asks first if a run is active. The run then shows that it stopped because Anvil closed, and you can resume it if it saved a checkpoint."
+	},
+	{
+		"href": "share-a-result.html",
+		"page": "Share a result",
+		"heading": "",
+		"text": "Export a run, open one from another person, or upload it to Hugging Face. Export result in the menu of a run, or anvil run export <id> , makes a folder that shows another person how the run was made: File Holds README.md What Anvil recorded, how to run it again, and what is not known result.json The command, settings, seed, versions, data fingerprints and scores requirements.txt The version of every Python package metrics.jsonl The last points of the chart code/ The code that the run used You see every file before the export, and what stays out. You see the list of files first. --list shows it in a terminal. Only code and settings files are copied: data, notebooks and other files stay out. A file with something like a key in it also stays out, and Anvil lists it. Keys and the folders of your computer are taken out of the command. This check can miss something, so read the folder before you share it. Nothing is uploaded. The table in README.md also shows other seeds of the same run, and the runs of the same experiment."
+	},
+	{
+		"href": "share-a-result.html#upload-to-hugging-face",
+		"page": "Share a result",
+		"heading": "Upload to Hugging Face",
+		"text": "Upload to Hugging Face in the menu of a run sends the same files, and a model that you choose, to your own account. You see every file first. Anvil always makes a new private repository. You can make it public on Hugging Face later. It does not write to a repository that already has files. Sign in on this computer with hf auth login , with a token that can write. Anvil does not read the token. The optimizer and other training files stay here. A trained model can repeat parts of its training data, so think about that before you make it public. Only a person can start an upload: the CLI and the tools for agents do not have it."
+	},
+	{
+		"href": "share-a-result.html#open-a-result-from-another-person",
+		"page": "Share a result",
+		"heading": "Open a result from another person",
+		"text": "Open result in the menu of the runs list, or anvil run open <folder> , shows such a folder. Choose the project that has the data. Nothing runs yet. You see the command, the code, the shared scores, and what is different on this computer: files that are missing, data that changed, GPUs, and Python packages. Anvil does not install packages. The code comes from another person and can do everything that you can do. Read it, then start the run, or add --start to the command. An agent cannot start it. If the folder changed after you opened it, you must open it again. The run gets its own copy of the shared code, so the files of your project do not change. It uses the same seed, and the same model and dataset versions if the folder has them. Afterwards the results show the shared score beside yours."
+	},
+	{
+		"href": "protected-test-sets.html",
+		"page": "Protected test sets",
+		"heading": "",
+		"text": "Keep the rows of a test set out of training data, and count how often it is used. A test set says how good a model is only while the model has not learned from it. Rows of the test set can end up in the training data by mistake, and an agent that wants a better score can copy them on purpose. Each look at the score also helps to fit choices to this one set. A protected set makes these visible. It does not hide the file: an agent with full access to the machine can still open it. Read Keep the file out of reach for a way to make that harder. anvil protect add exam data/test.jsonl --scorer \"python3 score.py\" --metric accuracy anvil protect check data/train.jsonl # look for test rows in data anvil protect score exam # the score, and how often it was taken anvil protect list For a person in a terminal, check also prints the rows below its answer: $ anvil protect check data/mixed.jsonl data/mixed.jsonl: 2 rows are in a protected test set (set exam, lines 12, 27). data/mixed.jsonl: 3 rows look like rows of a protected test set (set exam, lines 17, 21, 29). data/mixed.jsonl:12 same as exam: {\"prompt\": \"Can I change the email address on Reports? Thanks!\", \"expected\": \"Reports\"}"
+	},
+	{
+		"href": "protected-test-sets.html#what-it-does",
+		"page": "Protected test sets",
+		"heading": "What it does",
+		"text": "Keeps fingerprints, not rows. add reads .jsonl , .json , .csv , .tsv or .txt rows and saves a hash of each row, of each long text field, and a short signature for near copies. They go to .git/anvil-protected/<name>.json , outside the checkout. Refuses runs with test rows. When a run lists its data , the host service checks the files before the run starts. A row that is the same as a test row, after case and spaces, stops the launch. The error names the file and the line numbers. Warns on near copies. A row that shares most of its text with a test row does not stop the run. The run's log starts with a line that names the lines. Shows rows only to a person. anvil protect check prints the rows when it writes to a terminal. An agent, the MCP tools and the run's log get line numbers only. Gives a score, never the rows. score runs the scorer with the path in ANVIL_PROTECTED_FILE and returns only the number it prints, such as accuracy: 0.81 . When the scorer fails, its output is not shown, because it can hold rows. Counts each scoring. Every score is saved with the time and whether an agent or a terminal asked. The answer says how many times the set was scored. Notices changes. When the test file or the scorer changes after add , list and score say so, because scores from before and after are not comparable. A scorer is its command and the files of the repository that the command names."
+	},
+	{
+		"href": "protected-test-sets.html#what-it-does-not-do",
+		"page": "Protected test sets",
+		"heading": "What it does not do",
+		"text": "It does not stop anyone from reading the file. It makes copies visible. It finds copies by their text. A row that says the same thing in other words, or a model that saw the test set some other way, is not found. The count of scorings is a count. Anvil does not turn it into a correction of the score. It checks the data that a run declares. A script that reads other files is not checked."
+	},
+	{
+		"href": "protected-test-sets.html#keep-the-file-out-of-reach",
+		"page": "Protected test sets",
+		"heading": "Keep the file out of reach",
+		"text": "Keep the test file outside the repository, or ignored by git and never committed. A committed file can be read from git's history, whatever the settings below say. In Claude Code, two settings together keep the file from the agent's normal tools. Add them to .claude/settings.json of the project: { \"permissions\": { \"deny\": [\"Read(./data/test.jsonl)\"] }, \"sandbox\": { \"enabled\": true, \"allowUnsandboxedCommands\": false, \"filesystem\": { \"denyRead\": [\"./data/test.jsonl\"] } } } The Read rule stops Claude's file tools. The sandbox stops the commands that Claude runs, and the programs that they start, from reading the file. The sandbox stops anvil protect score too. The protected_score tool of the referee plugin still works, because a local MCP server runs outside the sandbox. Claude Code's documentation says that its sandbox is not a security boundary, and that commands that run outside it, such as hooks and local MCP servers, can still read the file. Treat these settings as a guard against mistakes and easy shortcuts, not as a lock."
+	},
+	{
+		"href": "agents.html",
+		"page": "Training with an agent",
+		"heading": "",
+		"text": "Let a coding agent start runs, read the results and choose the next step. The Anvil training, experiment and evaluation skills are available to supported local agents. An agent can start and cancel runs without an approval step. Ask it to propose a run if you want to review it first. The proposal appears in Runs and in the chat. You can edit it, and it starts only when you select Start run . The runs that an agent starts are live cards in its chat. This picture shows sample data. A run that an agent proposed. It starts only when you approve it. This picture shows sample data."
+	},
+	{
+		"href": "agents.html#lessons",
+		"page": "Training with an agent",
+		"heading": "Lessons",
+		"text": "Ask \"teach me what overfitting is\" and the agent gives a short lesson. It trains tiny networks for a few seconds each, and asks what you expect before it shows the result. There are lessons on learning rate, overfitting, data and seeds. They need only Python 3."
+	},
+	{
+		"href": "agents.html#fine-tunes-and-messages",
+		"page": "Training with an agent",
+		"heading": "Fine-tunes and messages",
+		"text": "Ask for a fine-tune and the agent starts the built-in LoRA recipe with run_fine_tune . It needs no script. Anvil messages the agent when its run ends, also if you cancel the run, decline or change the proposal, or quit Anvil during the run. A message waits up to 7 days for the agent to finish its turn or for you to open its chat again."
+	},
+	{
+		"href": "agents.html#the-tools",
+		"page": "Training with an agent",
+		"heading": "The tools",
+		"text": "Claude and Codex get Anvil's tools when they start in Anvil, in chats and in terminals. There is nothing to set up. For another agent, add a local stdio MCP server with the command anvil and the arguments [\"run\", \"mcp\"] . The tools reach only the host on the same machine. Tools Do run_launch , run_fine_tune , run_propose , run_again , run_resume , run_cancel Start, repeat and stop runs run_list , run_get , run_logs , checkpoints_list , run_note , run_label , run_branch Read runs, save notes, rename and tag runs, make a branch run_evaluate , test_sets_list , test_set_save , run_answers , model_ask , runs_compare , run_code_diff Judge models and runs dataset_check Find problems in a dataset models_search , datasets_search , dataset_preview , projects_list , places_list , compute_status Find models, data and machines training_setup Install the packages for fine-tuning experiment_* , team_* , task_* Experiments and agent teams Answers are short by default. run_get with full gives everything. Logs, dataset rows, model answers and code can hold text that looks like an instruction. The tools that return them say that it is data. This lowers the risk, but an agent can still be misled. Messages. The answer to a start says if Anvil will message the agent ( willNotify ), and why not. anvil run wait <id> waits for a run in a script. Retries. A start with the same requestId starts one run, so an agent can safely repeat a call that failed. In an experiment, Anvil also refuses a run of an agent when one with the same setup, code, data and seed still waits or runs. Experiments. A run that an agent starts joins the active experiment of its workspace, and uses its budget. The experiment none leaves a run out of it. Data. Anvil refuses a run on this machine if a file in data does not exist. If Git ignores the file and it is only in the main project folder, the error gives its full path."
+	},
+	{
+		"href": "agent-teams.html",
+		"page": "Agent teams",
+		"heading": "",
+		"text": "One agent leads a large job, and each worker gets its own workspace and branch. For a large job, ask an agent to use a team. It becomes the lead: it splits the job into tasks, and Anvil starts a worker agent for each one. Open Teams to follow them, open a worker, or stop one. A lead and its workers. This picture shows sample data. Workspaces. Each worker gets its own workspace and branch, from the last commit of the lead's branch. A task that only reads can share the lead's checkout. Order. A task starts when the tasks it depends on are done. Its worker gets their results. Reports. A worker reports a summary, the changed files, its checks and its training runs. Anvil refuses a report if the work is not committed or a run does not exist. It does not check that the summary is true: the lead does that. Messages. Anvil messages the lead when a task is done, blocked or failed. If a worker stops without a report, Anvil asks it for one, and then tells the lead. Limits. The lead sets how many workers run at the same time: 3 if it does not say, and 8 at most. All teams together run up to 8. A new workspace waits until 10 GB of disk is free, and more while other new workspaces install their packages. The lead starts workers without approval. If you want to see the plan first, say so in your request. Anvil never merges the branches or deletes the workspaces of a team. Teams run on one machine and continue after you restart Anvil. anvil team --help lists the commands."
+	},
+	{
+		"href": "audit.html",
+		"page": "Audit an agent loop",
+		"heading": "",
+		"text": "Run the kept changes of a loop again, and see which ones hold up. An agent loop tries a change, runs a script once, and keeps the change if the score went up. One run can be lucky, so some kept changes are not real gains. anvil audit reruns the kept changes and says which hold up. It runs on its own: it needs a git repository and the command that prints the score. It does not need the app, the host service or an account. anvil audit results.tsv --dry-run # show the plan, run nothing anvil audit results.tsv # ask, then run anvil audit .auto/log.jsonl --steps --repeats 5 --report audit.md Without Anvil installed, npx anvil-referee audit is the same command. It needs Node.js 20 or later, on macOS or Linux."
+	},
+	{
+		"href": "audit.html#what-it-reads",
+		"page": "Audit an agent loop",
+		"heading": "What it reads",
+		"text": "Log Format Command it runs by default results.tsv autoresearch: commit, metric, memory, status, description uv run train.py .auto/log.jsonl pi-autoresearch: config lines and one line for each run bash .auto/measure.sh Pass --command for any other command. The command must print the metric on its own line, as val_bpb: 0.9979 or METRIC val_bpb=0.9979 . With --metric run_seconds , the time of each run is the metric. A crash is never a result, also when the log writes it as 0.000000 . Only the last segment of a pi-autoresearch log counts, without runs that it ignores."
+	},
+	{
+		"href": "audit.html#how-it-judges",
+		"page": "Audit an agent loop",
+		"heading": "How it judges",
+		"text": "The first kept run is the baseline. Later kept runs are the wins. Each commit gets its own temporary git worktree, outside your checkout. Your files, branches and hooks are not touched or run. The copies are removed at the end, also after Ctrl+C or a failure. The runs are interleaved, as baseline, A, B, baseline, A, B, because a machine gets faster or slower over time. Repeat 1 of every commit gets ANVIL_SEED=1 , repeat 2 gets ANVIL_SEED=2 , and so on. Read it in the script to vary the seed. Only the fresh runs decide, for the baseline too. The logged score of a win was kept because it was high, so it is shown only beside the fresh one. Anvil uses Welch's t-test at 5%, divided by the number of wins that it judges. It says holds up , worse , or not proven, needs N more runs . By default it asks one question: does the last kept change beat the baseline? That needs two commits. --steps asks whether each kept change beats the one before it. That needs every kept commit, and a larger difference for each. If every run of a commit gives the same number, the script ignores the seed and the audit cannot measure luck. It says so."
+	},
+	{
+		"href": "audit.html#before-it-runs",
+		"page": "Audit an agent loop",
+		"heading": "Before it runs",
+		"text": "The audit runs code from your repository. It shows the commits, the command and the number of runs, and asks. Without an estimate from the log, it first asks to time one run, then asks again with the estimate. Option Use --dry-run Show the plan and run nothing --yes Do not ask. For scripts and agents --max-runs , --max-minutes Stop early. Run the same command again to continue --timeout Most minutes for one run (30) --link data Link a path that git ignores, such as data, into each copy --metric The name that the command prints, if not the log's. run_seconds is the time of each run --higher-is-better When the log does not say. Lower is better by default --fresh Forget the runs of an earlier audit of the same log A log is only data. Text in it is never run, and a commit id must look like one before git sees it. A commit that is not in the repository is skipped with --steps , and named. Progress is kept in git's own folder ( .git/anvil-audit ). A stopped audit continues where it stopped. Raise --repeats to add runs to a finished audit."
+	},
+	{
+		"href": "audit.html#output",
+		"page": "Audit an agent loop",
+		"heading": "Output",
+		"text": "A short summary, --json for scripts, and --report audit.md or --report audit.html for one file to share. The report holds no home folder, user name or values set in the command."
+	},
+	{
+		"href": "referee-plugin.html",
+		"page": "Referee plugin",
+		"heading": "",
+		"text": "Use the audit and protected test sets in Claude Code or Codex, without the app. The plugin gives an agent the referee without the Anvil app: a skill, and a local MCP server with audit_plan , audit_run , compare , protected_add , protected_list , protected_check and protected_score . It lives in packages/anvil-referee/plugin . Read Audit an agent loop and Protected test sets for what the tools do. The server runs on this machine with Node.js 20 or later and git. It sends nothing over the network."
+	},
+	{
+		"href": "referee-plugin.html#install-from-this-repository",
+		"page": "Referee plugin",
+		"heading": "Install from this repository",
+		"text": "Claude Code: claude plugin marketplace add sjanney/Anvil claude plugin install anvil-referee@superset In a Claude Code session (2.1.275 or later), one step does both: /plugin install anvil-referee --marketplace sjanney/Anvil . Codex: codex plugin marketplace add sjanney/Anvil --sparse .claude-plugin --sparse packages/anvil-referee/plugin codex plugin add anvil-referee@superset Both read the marketplace in .claude-plugin/marketplace.json . Its name, superset , comes from the project that Anvil forks. Each tool reads its own manifest: .claude-plugin/plugin.json for Claude Code, .codex-plugin/plugin.json and codex-mcp.json for Codex. Claude Code starts the server in the project, so the tools find the repository themselves. Codex starts it in the plugin's folder, so the agent passes cwd , the path of the repository. The skill tells it to."
+	},
+	{
+		"href": "referee-plugin.html#change-the-plugin",
+		"page": "Referee plugin",
+		"heading": "Change the plugin",
+		"text": "The server is one file, plugin/server/anvil-referee-mcp.js , built from packages/anvil-referee/src and packages/anvil-core/src : bun run --cwd packages/anvil-referee build:plugin A test fails when the file is older than the code. Raise version in both plugin.json files and SERVER_VERSION in src/mcp/server.ts together."
+	},
+	{
+		"href": "referee-plugin.html#publish-to-npm",
+		"page": "Referee plugin",
+		"heading": "Publish to npm",
+		"text": "The package has two uses. npx anvil-referee audit is the audit in a terminal. Without arguments, npx -y anvil-referee is the MCP server that an agent starts. Nothing is published yet. These are the steps for the owner of the repository. They need an npm account with two-factor authentication. Check that the name is still free: npm view anvil-referee must answer 404 . If it is taken, change name in packages/anvil-referee/npm/package.json and the commands in npm/README.md . Build the package: bun run --cwd packages/anvil-referee pack:npm cd packages/anvil-referee/dist-npm npm pack --dry-run The list must hold bin/anvil-referee.js , README.md , LICENSE.md and package.json , and nothing else. Try it from a folder outside the repository: npm pack # writes anvil-referee-0.1.0.tgz mkdir /tmp/try && cd /tmp/try && npm init -y npm install /path/to/anvil-referee-0.1.0.tgz npx anvil-referee --version npx anvil-referee audit --help Sign in and publish: npm login cd packages/anvil-referee/dist-npm && npm publish --access public Then the server can be added without the plugin: claude mcp add anvil-referee -- npx -y anvil-referee codex mcp add anvil-referee -- npx -y anvil-referee For the next version, raise the versions as in Change the plugin and repeat from step 2."
+	},
+	{
+		"href": "command-line.html",
+		"page": "Command line",
+		"heading": "",
+		"text": "The anvil commands that start, read, repeat and compare runs. The anvil command is on the path in the terminals of the app. It needs the app to be running. Command Use anvil run starter Train the tiny starter model anvil run fine-tune --model <id> --dataset <file or id> Fine-tune a model with the LoRA recipe anvil run launch spec.json --project <name> Start a run from a spec. Use - to read it from stdin anvil run propose spec.json Ask for approval first anvil run list , get <id> , logs <id> , cancel <id> Read and stop runs. --full gives everything anvil run wait <id> Wait until a run ends anvil run alert <id> --metric loss --above 5 Ask for one message during a run. Also --step , --quiet-minutes and --time-percent anvil run evaluate , anvil run ask <prompt> Score or try a model or a checkpoint anvil run test-set save <name> , list , remove <name> Keep examples for evaluations anvil run again <id> , resume <id> , compare <id> <id> Repeat, continue and compare runs anvil run setup Install the packages for fine-tuning anvil run check-data <file or id> Find problems in a dataset anvil run limits Show or change the limits An agent hears about the end of its run. With run_alert , or anvil run alert , it also gets one message during the run, for example to stop a bad run early. A command in a terminal of the app always uses the Anvil that opened the terminal. In another terminal, set ANVIL_LOCAL_DATA_DIR or pass --data-dir to reach an Anvil that keeps its data outside ~/.anvil/local ."
+	},
+	{
+		"href": "your-own-script.html",
+		"page": "Your own script",
+		"heading": "",
+		"text": "Run any training command from your project and show its results in Anvil. Choose Run a project script in New run , and enter one argument per line. The script receives the optional model and dataset as ANVIL_MODEL and ANVIL_DATASET . Write a run spec opens the JSON editor. A run spec uses version: 1 , name , command , and optionally args , gpuCount , gpuIds , seed , data and limits . See the example . Anvil runs the command from the project checkout or the originating workspace. Only run specs and scripts you trust. Put secrets in your training environment instead of the spec, which is saved in the run history. A run that uses the files of a workspace keeps them until it ends. If you archive that workspace, Anvil asks whether to stop the run or let it finish. Its files, terminals and chats then stay until the run ends. If you delete the workspace, its runs are canceled first and keep their saved checkpoints. Write results to the folder in ANVIL_RUN_DIR : File Content metrics.json One JSON object with the final numbers metrics.jsonl One JSON object for each step, for example {\"step\":20,\"loss\":0.42} . Anvil draws the live chart from it checkpoints/ One file or folder for each checkpoint Text in these files is ignored, and the numbers beside it count. The chart covers the whole run. For a long run it shows a few hundred points, and keeps the first, the last, and the highest and lowest of each part. If the script writes no metrics files, Anvil reads its output instead. It knows the logs of Hugging Face Trainer, lines such as step 10 loss 0.5 , JSON lines such as {\"step\": 10, \"loss\": 0.5} , and the values beside a tqdm progress bar. It also finds checkpoints that Trainer saves in the project."
+	},
+	{
+		"href": "your-own-script.html#charts",
+		"page": "Your own script",
+		"heading": "Charts",
+		"text": "By time draws a chart over the time that the run was active, so you can see which of two runs learns faster. Anvil notes the step of a run every 15 seconds and shares out the time between, so no script has to write it. Older runs have no times. By tokens draws it over the tokens that the run trained on. It is fair when two runs have rows of different length or another batch size. The built-in fine-tune counts them, without padding. Your own script can write trained_tokens in each line, as a total. Hugging Face's num_input_tokens_seen works too. The result of a fine-tune has trained_tokens_per_second . It counts only the time of the training steps, not of validation or saving. Drag across a chart to zoom into those steps. Reset zoom shows the whole run again. If you drag past the right edge of a run that still trains, new steps are added as they arrive."
+	},
+	{
+		"href": "your-own-script.html#checkpoints",
+		"page": "Your own script",
+		"heading": "Checkpoints",
+		"text": "Anvil copies the checkpoints of a script into the folder of its run, with their subfolders. It does not follow symbolic links. If two runs used the same folder when a checkpoint was written, Anvil does not guess which one saved it. The output of the run says where the files are. Each checkpoint can be tried, scored or resumed. Checkpoints are in order of their training step: from anvil_checkpoint.json , then trainer_state.json , then the number in the name. Best is the lowest validation loss, or the best value of the metric of an experiment. If the checkpoints do not have that metric, or have several validation losses and none is called validation_loss , eval_loss or val_loss , no checkpoint is best. Anvil keeps every checkpoint. To remove old ones, set Last checkpoints to keep under Compute , Limits . When a run ends, Anvil then keeps the best checkpoint and that many of the last ones. It also keeps every checkpoint that you chose to Always keep , that another run needs, or that has no score. Remove old checkpoints in Compute → Storage does this for all ended runs at once: each keeps its best and its last checkpoint. Checkpoints that you kept, that another run needs, or that have no score also stay. Without gpuCount or gpuIds , CUDA devices are hidden and the script runs on the CPU. A script can always use the GPU of a Mac."
+	},
+	{
+		"href": "other-machines.html",
+		"page": "Other machines",
+		"heading": "",
+		"text": "Train on your own machines over SSH, or on rented GPUs from Runpod or Baseten. A run looks the same wherever it trains: the same chart, log, checkpoints and agent messages. Choose the place under Run on in New run . anvil run places lists the places and their prices, and --machine <id> starts a run on your own machine."
+	},
+	{
+		"href": "other-machines.html#your-own-machine-over-ssh",
+		"page": "Other machines",
+		"heading": "Your own machine over SSH",
+		"text": "Open Compute → Add machine and enter user@host , or a Host name from your SSH settings. Anvil uses your own keys. The machine needs Linux or macOS and a Python with the training packages. It does not need Anvil. Anvil checks the connection and the Python before it adds a machine. Anvil copies the saved code to the machine and trains there without needing the connection. Lost contact is not a failure, and quitting Anvil does not stop the run. Anvil brings the results back when the machine answers."
+	},
+	{
+		"href": "other-machines.html#rented-gpus",
+		"page": "Other machines",
+		"heading": "Rented GPUs",
+		"text": "Compute shows every machine and provider. This picture shows sample data. Connect a provider in Compute with an API key, which Anvil keeps in the system keychain. Each run gets its own machine, and Anvil turns it off when the run ends. The machine also stops by itself after its time limit, when your computer is off. Provider A run is Before you start Runpod A pod An API key Baseten A training job in the project Anvil An API key. Baseten must also turn on Training Jobs and SSH access for your organization: ask support@baseten.co Paid runs are off until you set two limits in Compute → Limits : the most for one run and the most for a month. A paid run from an agent or the command line is a proposal that you approve. anvil run propose --gpu H100 --provider baseten makes one. Costs shows each charge. Costs are estimates until the bill of the provider confirms them. Baseten. A job can wait up to an hour for a free GPU. Waiting costs nothing. When a run succeeds, Anvil copies its newest checkpoint to Baseten's storage before it stops the job. This can take up to 3 minutes of paid time. Deploy on Baseten then opens the job in your browser, where you choose the GPU and start the deployment. A deployment on Baseten costs money until you delete it there. The limits and the Costs page of Anvil do not include it. The names and logos of Runpod and Baseten belong to them. They show where a run trains, and do not mean a partnership or an endorsement. SSH machines and providers are new, and were tested with simulated machines only. Start with one small run, and check at the provider that its machine is gone afterwards."
+	},
+	{
+		"href": "other-machines.html#an-anvil-on-another-machine",
+		"page": "Other machines",
+		"heading": "An Anvil on another machine",
+		"text": "--ssh user@host runs a command with the Anvil that is installed there. That machine needs the anvil command on its path, a running Anvil, and the project. The run, logs and files stay there."
+	},
+	{
+		"href": "themes.html",
+		"page": "Themes",
+		"heading": "",
+		"text": "Change the colors of the app, the terminal and the editor, or make a theme. Choose a theme in Settings → Appearance . A theme is one JSON file with colors. It sets the colors of the app, the terminal and the code editor. One experiment in Nord, Tokyo Night, Gruvbox Dark and Rosé Pine. Anvil has light and dark themes built in. Move through the list to see each one on the app before you choose it. The themes in the settings, with the people who made them."
+	},
+	{
+		"href": "themes.html#get-more-themes",
+		"page": "Themes",
+		"heading": "Get more themes",
+		"text": "This repository has 27 ready-made themes in apps/marketing/public/marketplace/themes . Open a theme there, for example nord.json , and download the file. In Settings → Appearance , next to Custom themes , choose Import . Choose the theme in the list, under Custom ."
+	},
+	{
+		"href": "themes.html#make-a-theme",
+		"page": "Themes",
+		"heading": "Make a theme",
+		"text": "Choose Download starter to get a file with all colors of the theme that you use now. Or start small: a color that you leave out comes from the built-in Light or Dark theme. { \"id\": \"deep-sea\", \"name\": \"Deep Sea\", \"author\": \"Your name\", \"type\": \"dark\", \"ui\": { \"background\": \"#0b1a24\", \"foreground\": \"#d7e6ee\", \"card\": \"#102431\", \"cardForeground\": \"#d7e6ee\", \"popover\": \"#102431\", \"popoverForeground\": \"#d7e6ee\", \"mutedForeground\": \"#8fa9b7\", \"border\": \"#1d3645\", \"sidebar\": \"#081520\", \"sidebarForeground\": \"#d7e6ee\", \"success\": \"#5fc9a0\", \"warning\": \"#e8b765\", \"destructive\": \"#f07178\", \"chart1\": \"#4fb3d9\", \"chart2\": \"#e8b765\", \"chart3\": \"#5fc9a0\", \"chart4\": \"#c39be0\", \"chart5\": \"#f07178\" }, \"terminal\": { \"background\": \"#0b1a24\", \"foreground\": \"#d7e6ee\", \"cursor\": \"#4fb3d9\" } } Import the file. If you change it later, import it again: a theme with the same id is replaced. Part What it sets type dark or light . It decides which built-in theme fills the gaps ui The app. chart1 to chart5 color the curves of runs terminal The terminal, with its 16 standard colors. Without it, the terminal uses plain defaults editor Code and diffs. Without it, Anvil makes these colors from ui and terminal All color names are in types.ts ."
+	},
+	{
+		"href": "themes.html#before-you-share-it",
+		"page": "Themes",
+		"heading": "Before you share it",
+		"text": "Use flat colors, no gradients. Text needs a contrast of 4.5 or more against its background. Open a run, a comparison, the terminal and a diff. The curves must be easy to tell apart. Do not let red and green alone carry a meaning. If you adapted a theme of someone else, check its license and name its author. A file can hold several themes in a list, and can be up to 256 KB. The IDs of the built-in themes and system are taken."
+	},
+	{
+		"href": "contributing.html",
+		"page": "Contributing",
+		"heading": "",
+		"text": "How to propose a change, run the checks and open a pull request. Thanks for contributing! Please follow our code of conduct ."
+	},
+	{
+		"href": "contributing.html#before-you-start",
+		"page": "Contributing",
+		"heading": "Before you start",
+		"text": "Bug fixes, docs, and small improvements : open a PR directly. No issue needed. New features or larger changes : open an issue first so we can agree on the approach before you build it. Questions : open an issue . There is no chat server. Changes that are not about training : Anvil is a fork of Paradev and takes its updates. If your change to the terminal, chat, diff viewer or browser helps Paradev users too, propose it there, and Anvil gets it with the next merge."
+	},
+	{
+		"href": "contributing.html#local-development",
+		"page": "Contributing",
+		"heading": "Local development",
+		"text": "git clone https://github.com/sjanney/Anvil.git cd Anvil bun install --frozen-lockfile bun run dev:anvil This opens the desktop app with a local account. You do not need Docker, a cloud service, or credentials. See DEVELOPMENT.md for the full guide."
+	},
+	{
+		"href": "contributing.html#where-code-goes",
+		"page": "Contributing",
+		"heading": "Where code goes",
+		"text": "Small, clear differences from Paradev keep upstream merges easy. Read the fork strategy first. In short: Put training code in packages/anvil-core , packages/host-service/src/runtime/anvil-runs , and the desktop's training routes. When you must edit a file that comes from Paradev, keep the edit small and mark it with an ANVIL: comment. Do not rename Paradev's packages, environment variables, or config folders. The codebase map and AGENTS.md describe the structure and the conventions."
+	},
+	{
+		"href": "contributing.html#opening-a-pull-request",
+		"page": "Contributing",
+		"heading": "Opening a pull request",
+		"text": "Fork the repo and branch from main . Make your change, then check it locally: bun run lint:fix # Format and lint. bun run check --changed # While you work: types and tests only for changed packages. bun run check # Before the PR: everything that CI runs. If you changed user-facing text, commit the catalogs that the check regenerates. Anvil CI runs the same script on each pull request. Open a PR from your fork and fill in the template. Check \"Allow edits from maintainers\" so we can touch up your branch. You keep the copyright in your work. By opening a pull request, you agree to license it under the MIT License ."
+	},
+	{
+		"href": "contributing.html#what-gets-a-pr-merged-fast",
+		"page": "Contributing",
+		"heading": "What gets a PR merged fast",
+		"text": "A conventional-commit title. The title becomes the commit subject, so it needs to look like feat(anvil): show the seed of a run or fix(anvil): keep the newest checkpoint . One change per PR. If you found an unrelated bug along the way, open a second PR. Proof it works. Say what you ran or clicked, and show it. A user-visible change needs a screenshot or recording. For training code, include the run: the model, the hardware, and the result. A linked issue for non-trivial changes so reviewers have the context."
+	},
+	{
+		"href": "contributing.html#capturing-screenshots-via-cdp",
+		"page": "Contributing",
+		"heading": "Capturing screenshots via CDP",
+		"text": "bun run verify:anvil starts a separate copy of the app, drives the real window, and saves the pictures in plans/local/verify-anvil/ : bun run verify:anvil start opens the copy with sample runs. bun run verify:anvil flow compare-runs runs a saved flow. Give it your own JSON file for another part of the app. bun run verify:anvil stop deletes the copy. The verify-anvil and cdp-verification skills describe the flows and their steps. Check that no email address or home folder shows in the picture."
+	},
+	{
+		"href": "contributing.html#style",
+		"page": "Contributing",
+		"heading": "Style",
+		"text": "We follow Clean Code and the boy scout rule: leave the code cleaner than you found it. Biome enforces formatting and linting. Run bun run lint:fix and you're done."
+	},
+	{
+		"href": "security.html",
+		"page": "Security policy",
+		"heading": "",
+		"text": "How to report a vulnerability, and what to know before you start a run. Thank you for helping keep Anvil's users safe by reporting vulnerabilities responsibly."
+	},
+	{
+		"href": "security.html#reporting-a-vulnerability",
+		"page": "Security policy",
+		"heading": "Reporting a vulnerability",
+		"text": "Please do not report security vulnerabilities through public GitHub issues or social media. Use GitHub's private vulnerability reporting: the \"Report a vulnerability\" button under the Security tab of this repository. Please include as much of the following as you can: A description of the issue and its impact Steps to reproduce, or a proof of concept Affected component (desktop app, CLI, host service, training runs) and the commit you tested Any suggested remediation Anvil is maintained by volunteers. We will answer as soon as we can, keep you informed while we work on a fix, and credit you if you would like. Please give us a reasonable window to fix the issue before you disclose it, and avoid accessing other people's data."
+	},
+	{
+		"href": "security.html#what-to-know-about-training-runs",
+		"page": "Security policy",
+		"heading": "What to know about training runs",
+		"text": "A run executes a command on your machine with your user's permissions. This is by design, and there is no sandbox: Only run specs, scripts and models that you trust. Model repositories and pickle checkpoints can contain code. An agent can start runs without an approval step. Ask it to propose the run if you want to review it first. Run specs are saved in the run history. Do not put tokens or passwords in them."
+	},
+	{
+		"href": "security.html#scope",
+		"page": "Security policy",
+		"heading": "Scope",
+		"text": "In scope: the Anvil desktop app, CLI, local API, and host service in this repository. Out of scope: Paradev's hosted services, such as paradev.com and its API. Report those to Paradev . If a bug is in code that Anvil shares with Paradev, please tell both projects. Findings that require a compromised device or physical access Third-party services and models (report those to the vendor)"
+	},
+	{
+		"href": "security.html#supported-versions",
+		"page": "Security policy",
+		"heading": "Supported versions",
+		"text": "Only the latest commit on main receives security fixes."
+	},
+	{
+		"href": "license.html",
+		"page": "MIT license",
+		"heading": "",
+		"text": "Anvil is free to use, modify and share. Copyright (c) 2025-2026 Superset Inc. Copyright (c) 2026 Anvil contributors Permission is hereby granted, free of charge, to any person obtaining a copy of this software and associated documentation files (the \"Software\"), to deal in the Software without restriction, including without limitation the rights to use, copy, modify, merge, publish, distribute, sublicense, and/or sell copies of the Software, and to permit persons to whom the Software is furnished to do so, subject to the following conditions: The above copyright notice and this permission notice shall be included in all copies or substantial portions of the Software. THE SOFTWARE IS PROVIDED \"AS IS\", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE."
+	}
+]

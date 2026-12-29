@@ -16,6 +16,16 @@ anvil protect score exam                   # the score, and how often it was tak
 anvil protect list
 ```
 
+For a person in a terminal, `check` also prints the rows below its answer:
+
+```text
+$ anvil protect check data/mixed.jsonl
+data/mixed.jsonl: 2 rows are in a protected test set (set exam, lines 12, 27).
+data/mixed.jsonl: 3 rows look like rows of a protected test set (set exam, lines 17, 21, 29).
+
+data/mixed.jsonl:12 same as exam: {"prompt": "Can I change the email address on Reports? Thanks!", "expected": "Reports"}
+```
+
 ## What it does
 
 - **Keeps fingerprints, not rows.** `add` reads `.jsonl`, `.json`, `.csv`,

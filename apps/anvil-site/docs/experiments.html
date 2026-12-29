@@ -23,6 +23,7 @@
 <link rel="apple-touch-icon" href="../apple-touch-icon.png" />
 <link rel="preload" href="../assets/fonts/inter.woff2" as="font" type="font/woff2" crossorigin />
 <link rel="stylesheet" href="../styles.css" />
+<script src="../docs.js" defer></script>
 </head>
 <body>
 <a class="skip-link" href="#main">Skip to content</a>
@@ -36,6 +37,7 @@
 				</a>
 				<nav class="site-nav" aria-label="Main">
 					<a href="../#features">What it does</a>
+					<a href="../releases.html">Releases</a>
 					<a href="../roadmap.html">Roadmap</a>
 					<a href="../blog/">Blog</a>
 					<a href="../docs/" aria-current="page">Docs</a>
@@ -47,6 +49,7 @@
 						<summary aria-label="Menu"><svg class="icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M2 5h12M2 11h12" /></svg></summary>
 						<nav aria-label="Menu">
 							<a href="../#features">What it does</a>
+							<a href="../releases.html">Releases</a>
 							<a href="../roadmap.html">Roadmap</a>
 							<a href="../blog/">Blog</a>
 							<a href="../docs/" aria-current="page">Docs</a>
@@ -58,17 +61,34 @@
 		</header>
 <div class="docs container">
 <main class="docs-page" id="main">
+<search class="docs-search" hidden>
+<label class="visually-hidden" for="docs-query">Search the docs</label>
+<input id="docs-query" type="search" placeholder="Search the docs" autocomplete="off" spellcheck="false" />
+<ul class="docs-results" hidden></ul>
+<p class="visually-hidden" aria-live="polite"></p>
+</search>
 <header class="docs-title">
 <a class="docs-jump link" href="#docs-nav">All pages</a>
+<p class="docs-group">Training</p>
 <h1>Experiments</h1>
 <p>Set a goal and a budget, repeat each setup with new seeds, and get a verdict.</p>
 </header>
-<figure class="docs-figure">
-<div class="docs-stage is-plan"><img class="window" src="../assets/experiment.webp" alt="An experiment with five setups and three seeds each. Embedding 24 is better than the baseline, and a table shows every seed." /></div>
-</figure>
 <div class="prose">
-<p>An experiment has a goal, a metric, and a budget of runs and minutes. The metric
-is any number that each run reports, in this order:</p>
+<p>An experiment has a goal, a metric, and a budget of runs and minutes.</p>
+<figure class="docs-figure">
+<div class="docs-stage is-tools"><a class="zoom" href="../assets/docs/experiment.webp"><img class="window" src="../assets/docs/experiment.webp" width="539" height="750" style="--width: 539px" alt="An experiment with three setups and three seeds each. Embedding 24 is better than the baseline: a validation loss of 1.999 instead of 2.046." /></a></div>
+<figcaption>A real experiment: three setups, three seeds each. The dots show every seed.</figcaption>
+</figure>
+<h2 id="start-one">Start one</h2>
+<p>Choose <strong>New experiment</strong> in <strong>Runs</strong>, and give an agent the goal and the budget. From a
+terminal, use <code>anvil run experiment start</code>, and launch runs with <code><span class="flag">--experiment</span> &lt;id&gt;</code>. A
+proposal can belong to an experiment too.</p>
+<figure class="docs-figure">
+<div class="docs-stage is-foundry"><a class="zoom" href="../assets/docs/new-experiment.webp"><img class="window" src="../assets/docs/new-experiment.webp" width="573" height="513" style="--width: 573px" loading="lazy" alt="The New experiment form: a goal, a project, a metric, a target, the most runs and the most training time." /></a></div>
+<figcaption>A goal and a budget are enough. The agent chooses what to try.</figcaption>
+</figure>
+<h2 id="the-metric">The metric</h2>
+<p>The metric is any number that each run reports, in this order:</p>
 <ol>
 <li>a key of <code>metrics.json</code> in <code>$ANVIL_RUN_DIR</code>. When this file exists, Anvil reads nothing else.</li>
 <li>a line of the output with only a name and a number: <code>METRIC p95_ms=41.5</code> or
@@ -83,7 +103,7 @@ echo '{&quot;version&quot;:1,&quot;name&quot;:&quot;parse-bench&quot;,&quot;comm
 anvil run launch bench.json --experiment &lt;id&gt;   # bench.py prints METRIC p95_ms=41.5
 </code></pre>
 <p>To make the tests faster, use <code><span class="flag">--metric</span> run_seconds</code> and a spec that runs the tests.</p>
-<h4 id="score-the-runs-with-a-test-set">Score the runs with a test set</h4>
+<h2 id="score-the-runs-with-a-test-set">Score the runs with a test set</h2>
 <p>A run can report its own number, but a saved test set is harder to fool:</p>
 <pre class="command" tabindex="0"><code class="language-bash">anvil run experiment start --goal &quot;Better at sums&quot; --test-set math --target 0.8
 anvil run launch train.json --experiment &lt;id&gt;
@@ -97,9 +117,8 @@ and neither does an evaluation with other settings. Evaluations use the time of
 the budget, but no runs. In the app, choose the set under <strong>Score runs with</strong>.</p>
 <p>Many tries on one test set fit it by luck. Keep a second set, and use it one time
 on the winner.</p>
-<h4 id="budget-and-results">Budget and results</h4>
-<p>Start one with <code>anvil run experiment start</code>, and launch runs with
-<code><span class="flag">--experiment</span> &lt;id&gt;</code>. A proposal can belong to an experiment too. Anvil refuses runs over the budget, groups runs that differ
+<h2 id="budget-and-results">Budget and results</h2>
+<p>Anvil refuses runs over the budget, groups runs that differ
 only by seed, and decides from the metrics if the target was met. When a run
 ends, Anvil wakes the agent that launched it, between its turns. If that turn
 ends in an error, for example at a usage limit, Anvil sends the message again
@@ -107,8 +126,8 @@ after one minute, and then less and less often, at most once an hour.</p>
 <p>An experiment can stall: nothing runs, and its agent does nothing. After 30
 minutes Anvil asks the agent once to go on or to finish. If that does not help, or
 no agent is left, <strong>Runs → Experiments</strong> marks it as stalled.</p>
-<p><strong>Runs → Experiments</strong> shows the same in the app: the goal, the budget that is
-left, each setup with its seeds, and the verdict. A setup is better only if the
+<h2 id="when-a-setup-is-better">When a setup is better</h2>
+<p><strong>Runs → Experiments</strong> shows the goal, the budget that is left, each setup with its seeds, and the verdict. A setup is better only if the
 gap to the baseline is larger than the seeds can explain. Anvil uses Welch's
 t-test, and asks for a larger gap when you try more setups, because the best of
 many is partly luck. So setups that are really the same get a wrong &quot;better&quot; in
@@ -120,9 +139,23 @@ its range, how sure Anvil is, every run with the reason it was tried, failed run
 the time and money used, and what to try next. &quot;Nothing beat the start&quot; is a
 result too. Each number links to its run, with an <code>anvil://</code> link that opens it in
 the app. Paths of this computer and known keys are left out, so you can share it.</p>
+<p>The start of a real one, without its links:</p>
+<pre class="command" tabindex="0"><code class="language-text"># Make the model better at the next character
+
+embedding 24 beat the start, and the gain holds up.
+
+- Best: embedding 24, mean 1.999, from 1.988 to 2.01 over 3 runs
+- Start: baseline, mean 2.046 over 3 runs
+
+## How sure
+
+It holds up. The difference is -0.04773 (likely -0.07025 to -0.02521). Anvil compared
+the mean of each seed with Welch's t-test, and made the bar higher for the 2 setups tried.
+</code></pre>
 <p><strong>Save report</strong> on the page of an experiment writes <code>report.md</code> and shows it in
 the folder. <code>anvil run experiment report &lt;id&gt;</code> prints it, or writes it with
 <code><span class="flag">--out</span> report.md</code>. An agent gets it with the <code>experiment_report</code> tool.</p>
+<h2 id="baselines-and-restarts">Baselines and restarts</h2>
 <p>If two runs finish without the metric of the experiment, Anvil refuses more runs
 and lists the names that the runs did write.</p>
 <p>The baseline is the first setup that finished. To choose another one, use
@@ -166,12 +199,22 @@ terminal is gone. An agent that you closed stays closed.</p>
 <a href="command-line.html">Command line</a>
 <a href="your-own-script.html">Your own script</a>
 <a href="other-machines.html">Other machines</a>
+<a href="themes.html">Themes</a>
 <h2>Project</h2>
 <a href="contributing.html">Contributing</a>
 <a href="security.html">Security policy</a>
 <a href="license.html">MIT license</a>
 </nav>
-
+<nav class="docs-contents" aria-label="On this page">
+<h2>On this page</h2>
+<a href="#start-one">Start one</a>
+<a href="#the-metric">The metric</a>
+<a href="#score-the-runs-with-a-test-set">Score the runs with a test set</a>
+<a href="#budget-and-results">Budget and results</a>
+<a href="#when-a-setup-is-better">When a setup is better</a>
+<a href="#the-report">The report</a>
+<a href="#baselines-and-restarts">Baselines and restarts</a>
+</nav>
 </div>
 <footer class="site-footer">
 			<div class="container">
@@ -197,7 +240,7 @@ terminal is gone. An agent that you closed stays closed.</p>
 						<a href="../download.html">Download</a>
 						<a href="../roadmap.html">Roadmap</a>
 						<a href="https://github.com/sjanney/Anvil">GitHub</a>
-						<a href="https://github.com/sjanney/Anvil/releases">Releases</a>
+						<a href="../releases.html">Releases</a>
 						<a href="https://github.com/sjanney/Anvil/issues">Issues</a>
 						<a href="../docs/contributing.html">Contributing</a>
 					</nav>

@@ -1,0 +1,236 @@
+<!doctype html>
+<!-- Made by build-docs.ts from docs/anvil/themes.md. Edit that file instead. -->
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Themes | Anvil</title>
+<meta name="description" content="Change the colors of the app, the terminal and the editor, or make a theme." />
+<meta name="theme-color" content="#f5f2ec" />
+<meta property="og:type" content="website" />
+<meta property="og:title" content="Themes | Anvil" />
+<meta property="og:description" content="Change the colors of the app, the terminal and the editor, or make a theme." />
+<meta property="og:url" content="https://anvil-ide.vercel.app/docs/themes.html" />
+<meta property="og:site_name" content="Anvil" />
+<meta property="og:image" content="https://anvil-ide.vercel.app/assets/social-preview.png" />
+<meta property="og:image:width" content="1280" />
+<meta property="og:image:height" content="640" />
+<meta property="og:image:alt" content="Anvil: train open models with Claude Code, Codex, and any coding agent" />
+<meta name="twitter:card" content="summary_large_image" />
+<link rel="canonical" href="https://anvil-ide.vercel.app/docs/themes.html" />
+<link rel="icon" href="../favicon.ico" sizes="32x32" />
+<link rel="icon" href="../assets/icon.svg" type="image/svg+xml" />
+<link rel="apple-touch-icon" href="../apple-touch-icon.png" />
+<link rel="preload" href="../assets/fonts/inter.woff2" as="font" type="font/woff2" crossorigin />
+<link rel="stylesheet" href="../styles.css" />
+<script src="../docs.js" defer></script>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header">
+			<div class="container site-header-inner">
+				<a class="wordmark" href="../" aria-label="Anvil, home">
+					<svg viewBox="4 16 56 38" aria-hidden="true">
+						<path d="M4 16H60V28H41V44H50V54H14V44H23V28C12 28 5.5 24 4 16Z" />
+					</svg>
+					Anvil
+				</a>
+				<nav class="site-nav" aria-label="Main">
+					<a href="../#features">What it does</a>
+					<a href="../releases.html">Releases</a>
+					<a href="../roadmap.html">Roadmap</a>
+					<a href="../blog/">Blog</a>
+					<a href="../docs/" aria-current="page">Docs</a>
+				</nav>
+				<div class="header-actions">
+					<a class="button button-small button-outline" href="https://github.com/sjanney/Anvil">GitHub</a>
+					<a class="button button-small button-primary" href="../download.html">Download</a>
+					<details class="site-menu">
+						<summary aria-label="Menu"><svg class="icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M2 5h12M2 11h12" /></svg></summary>
+						<nav aria-label="Menu">
+							<a href="../#features">What it does</a>
+							<a href="../releases.html">Releases</a>
+							<a href="../roadmap.html">Roadmap</a>
+							<a href="../blog/">Blog</a>
+							<a href="../docs/" aria-current="page">Docs</a>
+							<a href="https://github.com/sjanney/Anvil">GitHub</a>
+						</nav>
+					</details>
+				</div>
+			</div>
+		</header>
+<div class="docs container">
+<main class="docs-page" id="main">
+<search class="docs-search" hidden>
+<label class="visually-hidden" for="docs-query">Search the docs</label>
+<input id="docs-query" type="search" placeholder="Search the docs" autocomplete="off" spellcheck="false" />
+<ul class="docs-results" hidden></ul>
+<p class="visually-hidden" aria-live="polite"></p>
+</search>
+<header class="docs-title">
+<a class="docs-jump link" href="#docs-nav">All pages</a>
+<p class="docs-group">Reference</p>
+<h1>Themes</h1>
+<p>Change the colors of the app, the terminal and the editor, or make a theme.</p>
+</header>
+<div class="prose">
+<p>Choose a theme in <strong>Settings → Appearance</strong>. A theme is one JSON file with colors. It sets the
+colors of the app, the terminal and the code editor.</p>
+<figure class="docs-figure">
+<div class="docs-stage is-tools"><a class="zoom" href="../assets/docs/themes.webp"><img class="window" src="../assets/docs/themes.webp" width="900" height="760" style="--width: 900px" alt="The same experiment in four themes: Nord, Tokyo Night, Gruvbox Dark and Rosé Pine." /></a></div>
+<figcaption>One experiment in Nord, Tokyo Night, Gruvbox Dark and Rosé Pine.</figcaption>
+</figure>
+<p>Anvil has light and dark themes built in. Move through the list to see each one on the app
+before you choose it.</p>
+<figure class="docs-figure">
+<div class="docs-stage is-foundry"><a class="zoom" href="../assets/docs/theme-list.webp"><img class="window" src="../assets/docs/theme-list.webp" width="765" height="485" style="--width: 765px" loading="lazy" alt="The list of themes in the Appearance settings." /></a></div>
+<figcaption>The themes in the settings, with the people who made them.</figcaption>
+</figure>
+<h2 id="get-more-themes">Get more themes</h2>
+<p>This repository has 27 ready-made themes in
+<a class="link" href="https://github.com/sjanney/Anvil/blob/main/apps/marketing/public/marketplace/themes"><code>apps/marketing/public/marketplace/themes</code></a>.</p>
+<ol>
+<li>Open a theme there, for example <code>nord.json</code>, and download the file.</li>
+<li>In <strong>Settings → Appearance</strong>, next to <strong>Custom themes</strong>, choose <strong>Import</strong>.</li>
+<li>Choose the theme in the list, under <strong>Custom</strong>.</li>
+</ol>
+<h2 id="make-a-theme">Make a theme</h2>
+<p>Choose <strong>Download starter</strong> to get a file with all colors of the theme that you use now. Or start
+small: a color that you leave out comes from the built-in Light or Dark theme.</p>
+<pre class="command" tabindex="0"><code class="language-json">{
+    &quot;id&quot;: &quot;deep-sea&quot;,
+    &quot;name&quot;: &quot;Deep Sea&quot;,
+    &quot;author&quot;: &quot;Your name&quot;,
+    &quot;type&quot;: &quot;dark&quot;,
+    &quot;ui&quot;: {
+        &quot;background&quot;: &quot;#0b1a24&quot;,
+        &quot;foreground&quot;: &quot;#d7e6ee&quot;,
+        &quot;card&quot;: &quot;#102431&quot;,
+        &quot;cardForeground&quot;: &quot;#d7e6ee&quot;,
+        &quot;popover&quot;: &quot;#102431&quot;,
+        &quot;popoverForeground&quot;: &quot;#d7e6ee&quot;,
+        &quot;mutedForeground&quot;: &quot;#8fa9b7&quot;,
+        &quot;border&quot;: &quot;#1d3645&quot;,
+        &quot;sidebar&quot;: &quot;#081520&quot;,
+        &quot;sidebarForeground&quot;: &quot;#d7e6ee&quot;,
+        &quot;success&quot;: &quot;#5fc9a0&quot;,
+        &quot;warning&quot;: &quot;#e8b765&quot;,
+        &quot;destructive&quot;: &quot;#f07178&quot;,
+        &quot;chart1&quot;: &quot;#4fb3d9&quot;,
+        &quot;chart2&quot;: &quot;#e8b765&quot;,
+        &quot;chart3&quot;: &quot;#5fc9a0&quot;,
+        &quot;chart4&quot;: &quot;#c39be0&quot;,
+        &quot;chart5&quot;: &quot;#f07178&quot;
+    },
+    &quot;terminal&quot;: {
+        &quot;background&quot;: &quot;#0b1a24&quot;,
+        &quot;foreground&quot;: &quot;#d7e6ee&quot;,
+        &quot;cursor&quot;: &quot;#4fb3d9&quot;
+    }
+}
+</code></pre>
+<p>Import the file. If you change it later, import it again: a theme with the same <code>id</code> is replaced.</p>
+<div class="table-scroll"><table>
+<thead>
+<tr><th>Part</th><th>What it sets</th></tr>
+</thead>
+<tbody>
+<tr><td><code>type</code></td><td><code>dark</code> or <code>light</code>. It decides which built-in theme fills the gaps</td></tr>
+<tr><td><code>ui</code></td><td>The app. <code>chart1</code> to <code>chart5</code> color the curves of runs</td></tr>
+<tr><td><code>terminal</code></td><td>The terminal, with its 16 standard colors. Without it, the terminal uses plain defaults</td></tr>
+<tr><td><code>editor</code></td><td>Code and diffs. Without it, Anvil makes these colors from <code>ui</code> and <code>terminal</code></td></tr>
+</tbody>
+</table></div>
+<p>All color names are in <a class="link" href="https://github.com/sjanney/Anvil/blob/main/packages/shared/src/themes/types.ts"><code>types.ts</code></a>.</p>
+<h2 id="before-you-share-it">Before you share it</h2>
+<ul>
+<li>Use flat colors, no gradients.</li>
+<li>Text needs a contrast of 4.5 or more against its background.</li>
+<li>Open a run, a comparison, the terminal and a diff. The curves must be easy to tell apart.</li>
+<li>Do not let red and green alone carry a meaning.</li>
+<li>If you adapted a theme of someone else, check its license and name its author.</li>
+</ul>
+<p>A file can hold several themes in a list, and can be up to 256 KB. The IDs of the built-in themes and
+<code>system</code> are taken.</p>
+</div>
+<p class="docs-source"><a class="link" href="https://github.com/sjanney/Anvil/blob/main/docs/anvil/themes.md">View the source on GitHub</a></p>
+<nav class="docs-pager" aria-label="Next and previous page">
+<a href="other-machines.html"><span class="muted">Previous</span>Other machines</a>
+<a href="contributing.html"><span class="muted">Next</span>Contributing</a>
+</nav>
+</main>
+<nav class="docs-nav" id="docs-nav" aria-label="Documentation">
+<h2>Start</h2>
+<a href="./">Getting started</a>
+<a href="questions.html">Questions</a>
+<h2>Training</h2>
+<a href="fine-tuning.html">Fine-tuning</a>
+<a href="playground-and-evals.html">Playground and evals</a>
+<a href="models-and-datasets.html">Models and datasets</a>
+<a href="experiments.html">Experiments</a>
+<a href="compare-runs.html">Compare runs</a>
+<a href="managing-runs.html">Managing runs</a>
+<a href="share-a-result.html">Share a result</a>
+<a href="protected-test-sets.html">Protected test sets</a>
+<h2>Agents</h2>
+<a href="agents.html">Training with an agent</a>
+<a href="agent-teams.html">Agent teams</a>
+<a href="audit.html">Audit an agent loop</a>
+<a href="referee-plugin.html">Referee plugin</a>
+<h2>Reference</h2>
+<a href="command-line.html">Command line</a>
+<a href="your-own-script.html">Your own script</a>
+<a href="other-machines.html">Other machines</a>
+<a href="themes.html" aria-current="page">Themes</a>
+<h2>Project</h2>
+<a href="contributing.html">Contributing</a>
+<a href="security.html">Security policy</a>
+<a href="license.html">MIT license</a>
+</nav>
+<nav class="docs-contents" aria-label="On this page">
+<h2>On this page</h2>
+<a href="#get-more-themes">Get more themes</a>
+<a href="#make-a-theme">Make a theme</a>
+<a href="#before-you-share-it">Before you share it</a>
+</nav>
+</div>
+<footer class="site-footer">
+			<div class="container">
+				<div class="footer-columns">
+					<nav aria-labelledby="footer-features">
+						<h2 id="footer-features">What it does</h2>
+						<a href="../docs/fine-tuning.html">Fine-tuning</a>
+						<a href="../docs/experiments.html">Experiments</a>
+						<a href="../docs/playground-and-evals.html">Playground and evals</a>
+						<a href="../docs/compare-runs.html">Compare runs</a>
+						<a href="../docs/agent-teams.html">Agent teams</a>
+					</nav>
+					<nav aria-labelledby="footer-learn">
+						<h2 id="footer-learn">Learn</h2>
+						<a href="../docs/">Getting started</a>
+						<a href="../docs/command-line.html">Command line</a>
+						<a href="../docs/your-own-script.html">Your own script</a>
+						<a href="../docs/questions.html">Questions</a>
+						<a href="../blog/">Blog</a>
+					</nav>
+					<nav aria-labelledby="footer-project">
+						<h2 id="footer-project">Project</h2>
+						<a href="../download.html">Download</a>
+						<a href="../roadmap.html">Roadmap</a>
+						<a href="https://github.com/sjanney/Anvil">GitHub</a>
+						<a href="../releases.html">Releases</a>
+						<a href="https://github.com/sjanney/Anvil/issues">Issues</a>
+						<a href="../docs/contributing.html">Contributing</a>
+					</nav>
+					<nav aria-labelledby="footer-trust">
+						<h2 id="footer-trust">Legal</h2>
+						<a href="../docs/security.html">Security policy</a>
+						<a href="../docs/license.html">MIT license</a>
+						<a href="https://github.com/paradevai/paradev">Built on Paradev</a>
+					</nav>
+					<nav aria-labelledby="footer-pictures"><h2 id="footer-pictures">Pictures</h2><a href="https://commons.wikimedia.org/wiki/File:Encyclopedie_volume_3-208.jpg">Forges, from Diderot's Encyclopédie</a></nav>
+				</div>
+			</div>
+		</footer>
+</body>
+</html>

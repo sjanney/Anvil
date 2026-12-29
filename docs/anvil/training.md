@@ -8,13 +8,32 @@ Python 3.
 The first launch of a new install opens a short tour of the main pages. To see it
 again, open the account menu and choose **Help → Tour of Anvil**.
 
+### 1. Sign in to your agent
+
 Open **New chat**. If the selected agent is not signed in, a strip above the
 composer says so: sign in to Claude Code or Codex through its own flow, or select
 **I use an API key**. **Compute** shows which Python and GPU Anvil found.
-Choose **Train a tiny model from scratch** and send the
-prompt. The agent starts a 60-step run on sample text with `anvil run starter`,
-in a local starter project if you selected none. It uses only Python 3. Add
-`--review` to approve the run first.
+
+![The New chat page. A strip above the message box says that Claude Code needs a sign-in. Below are three templates and the recent runs.](../../apps/anvil-site/assets/docs/new-chat.webp "New chat, with templates to start from and your recent runs.")
+
+### 2. Train a tiny model
+
+Choose **Train a tiny model from scratch** and send the prompt. The agent starts a
+60-step run on sample text with `anvil run starter`, in a local starter project if you
+selected none. It uses only Python 3. Add `--review` to approve the run first.
+
+### 3. Follow the run
+
+Open **Runs** and choose the run. The page says how the run does in one sentence, and
+draws the loss while the model trains. **Checkpoints** has the saved versions of the
+model, **Code** shows what changed since an earlier run, and **Output** is the log.
+
+![A fine-tune that still runs. The page says that the loss is 0.613 at step 80, and draws the training loss and the validation loss.](../../apps/anvil-site/assets/docs/training.webp "A fine-tune after 80 of 200 steps. The dashed line is the validation loss.")
+
+### 4. Go on with your own data
+
+[Fine-tune a model](#fine-tune-a-model) on your own examples, then
+[test it](#test-a-model) beside the model that it came from.
 
 ## Fine-tune a model
 
@@ -28,6 +47,10 @@ of an open model.
    learning rate if you want to.
 4. Review the run and start it.
 
+![The New run form. It has a project, a base model, a dataset and the training settings.](../../apps/anvil-site/assets/docs/form.webp "The New run form with a small model and a file of support tickets.")
+
+### The format of your data
+
 Each row of the data needs one of these:
 
 | Columns | Example |
@@ -37,6 +60,8 @@ Each row of the data needs one of these:
 | Plain text | `text` |
 
 A conversation teaches each assistant turn. User turns at the end are dropped.
+
+### Rows for the validation loss
 
 Anvil keeps about 10% of the rows, from 2 to 100 different rows, to measure the
 validation loss before and after training. The content of a row decides its
@@ -53,14 +78,27 @@ out. Training stops with an error if a loss is not a number.
 The recipe records the version of the model and the dataset on Hugging Face. A
 repeat or a resumed run uses the same versions.
 
+### Check the data
+
 Before a run on a file starts, **Review** shows a check of the data: how many rows the
 recipe can read, copies, empty or broken rows, long rows, email addresses, API keys, card
 numbers, and one answer that most rows share. The check uses the code of the recipe. It does
 not stop you from starting the run.
 
+![The review step of a new run. The data check says that training can use 600 of 600 rows and that Anvil found no problems.](../../apps/anvil-site/assets/docs/review.webp "The review step, with the data check at the end.")
+
+### The result
+
+The page of a finished run starts with its validation loss, and says how it compares with
+the earlier runs of the same model and data.
+
+![A finished fine-tune. Its validation loss is 0.003896 after 200 steps, and a line below the chart says that there is no sign of overfitting.](../../apps/anvil-site/assets/docs/finished.webp "This run took 6 minutes on a processor, with no GPU. The support tickets are made up, and many are alike, so the loss gets very low.")
+
 Each checkpoint keeps the optimizer, the step and the history. `resume` goes on
 to the number of steps of the first run. A checkpoint from an older Anvil keeps
 only the weights, so its step count starts again.
+
+### Packages
 
 The recipe uses MLX on Apple chips, and PEFT on NVIDIA GPUs or the processor.
 Both need Python packages. **Set up training** in **New run** or **Compute → Limits**
@@ -83,47 +121,66 @@ Clear the field to return to `python3`.
 
 A checkpoint has **Try it** and **Evaluate** on the page of its run.
 
-- **Playground** asks one or two models the same question. It selects the base
-  model of your checkpoint for you. **Options** sets a system prompt, the
-  temperature and the longest answer. The text appears while the model writes it.
-  The next question continues the conversation, and each model sees its own earlier
-  answers. **Start over** clears them, and so does another choice of models. When
-  a conversation is too long for a model, Anvil leaves out the oldest questions and
-  says so.
-  A small model stays loaded, so the next answer starts sooner. Anvil closes it
-  after 5 minutes, or when a run starts on this machine.
-- **Evals** scores a model on up to 1,000 prompts with an expected answer. An
-  answer is correct if it is exactly the expected answer, or if it contains it as
-  whole words or numbers: 14 does not contain 4. For a model that explains its
-  steps, compare the last number of the answer: 1,250.0 is the same as 1250. Or
-  write a Python regular expression as the expected answer.
-  Open a JSONL file, or paste JSON lines into a prompt. Anvil can score the base
-  model in the same step. The page of the eval shows each answer. Compare two
-  evals to see which examples only one of the models got right. Agents do this
-  with `answers_compare`.
-- **Test sets** keep examples, the scoring and the longest answer under a name.
-  Choose **Save as a test set** in Evals. The same name again makes a new version,
-  and an old version never changes, so its scores stay comparable. The run shows
-  which version it used, such as `math@2`. Agents and the CLI use the same sets.
-  A saved test set does not stop a run from training on its rows:
-  [`anvil protect`](protected-sets.md) does that for files.
+### Playground
 
-In an eval, an answer can have 64 tokens, or more if the expected answer is long.
-When you score by number or by regular expression, it can have 512.
-For a model that explains its steps, set **Longest answer**. Answers that stopped
-at the limit are marked. The starter model never stops by itself, so the setting
-does not change its answers.
+**Playground** asks one or two models the same question. It selects the base model of
+your checkpoint for you. The text appears while the model writes it.
+
+![The Playground. The fine-tuned model and its base model answer two questions in a row about a help desk.](../../apps/anvil-site/assets/docs/playground.webp "The fine-tuned model on the left knows the answers of this help desk. Its base model on the right does not.")
+
+- **Follow-up questions.** The next question continues the conversation, and each model
+  sees its own earlier answers. **Start over** clears them, and so does another choice of
+  models. When a conversation is too long for a model, Anvil leaves out the oldest
+  questions and says so.
+- **Options** sets a system prompt, the temperature and the longest answer.
+- **Speed.** A small model stays loaded, so the next answer starts sooner. Anvil closes
+  it after 5 minutes, or when a run starts on this machine.
+
+### Evals
+
+**Evals** scores a model on up to 1,000 prompts with an expected answer. Open a JSONL
+file, or paste JSON lines into a prompt. Anvil can score the base model in the same step.
+
+![The Evals form with a checkpoint, a way to score it, and a saved test set of 16 examples.](../../apps/anvil-site/assets/docs/evals.webp "An eval of a checkpoint and its base model, with a saved test set.")
+
+Choose when an answer is correct:
+
+| Scoring | An answer is correct if it |
+| --- | --- |
+| Exact | Is exactly the expected answer |
+| Contains | Has the expected answer in it, as whole words or numbers: 14 does not contain 4 |
+| Number | Ends with the same number: 1,250.0 is the same as 1250. For a model that explains its steps |
+| Pattern | Matches the expected answer, which is a Python regular expression |
+
+The page of the eval shows each answer. Compare two evals to see which examples only one
+of the models got right. Agents do this with `answers_compare`.
+
+![Two evals compared. The fine-tuned model got 15 examples right that its base model got wrong.](../../apps/anvil-site/assets/docs/answers.webp "The fine-tuned model got 16 of 16 right, and its base model got 1. These questions are close to the training rows, so real data gives lower scores.")
+
+An answer can have 64 tokens, or more if the expected answer is long. When you score by
+number or by regular expression, it can have 512. For a model that explains its steps, set
+**Longest answer**. Answers that stopped at the limit are marked. The starter model never
+stops by itself, so the setting does not change its answers.
+
+### Test sets
+
+**Test sets** keep examples, the scoring and the longest answer under a name. Choose
+**Save as a test set** in Evals. The same name again makes a new version, and an old
+version never changes, so its scores stay comparable. The run shows which version it used,
+such as `math@2`. Agents and the CLI use the same sets.
 
 Use examples that the model did not see in training. Both pages open LoRA
 adapters, downloaded Safetensors text models, and the starter model. They load
 adapters from the MLX recipe with `mlx-lm`, and other models with `torch` and
 `transformers`.
 
-To keep a test set out of training data, protect it with `anvil protect add`.
-Runs whose `data` holds its rows are refused. Read
+A saved test set does not stop a run from training on its rows. For a file, protect it with
+`anvil protect add`. Runs whose `data` holds its rows are refused. Read
 [Protected test sets](protected-sets.md).
 
 ## Models and datasets
+
+### Models
 
 **Models** searches Hugging Face. It shows models that fit your machine first.
 The memory figure is only for loading the weights, and training needs more.
@@ -131,13 +188,24 @@ Anvil asks before a large download. Downloads run one after another, and a faile
 says why. For a gated model, accept access on the Hub
 and sign in on the host with `hf auth login`.
 
+![The Models page with GPT-2 open. It fits on this machine, and a table says that you can run it, fine-tune it and train every weight.](../../apps/anvil-site/assets/docs/models.webp "The Models page. A machine with 16 GB of memory has room to train every weight of GPT-2.")
+
+### Datasets
+
 **Datasets** starts with a short list that works with the LoRA recipe. Preview
 the first rows, or choose **Use this dataset** to open a new run with it.
+
+![The list of datasets. It starts with data from your own runs, then has six datasets that are good for a first fine-tune.](../../apps/anvil-site/assets/docs/datasets.webp "Data from your own runs comes first, then six datasets for a first fine-tune.")
+
+### Disk space
+
 **On this machine** lists the models in your Hugging Face cache and removes them.
 
 **Compute → Storage** shows the disk space that each run uses. It also counts your
 workspaces, and the code that Anvil saved for runs. You can delete a run
 there, or one checkpoint on the page of its run.
+
+![The Storage page. Downloaded models use 272 MB and runs use 1.11 MB, and each one has a delete button.](../../apps/anvil-site/assets/docs/storage.webp "Storage in Compute. Tick several runs or models to delete them together.")
 
 ## Let an agent run it
 
@@ -147,10 +215,18 @@ to propose a run if you want to review it first. The proposal appears in **Runs*
 and in the chat. You can edit it, and it starts only when you select **Start
 run**.
 
+![A chat with an agent. Its reply holds live cards for an eval and a training run.](../../apps/anvil-site/assets/agent-chat.webp "The runs that an agent starts are live cards in its chat. This picture shows sample data.")
+
+![A run that waits for approval, with its command, model, data and the reason that the agent gave.](../../apps/anvil-site/assets/approve.webp "A run that an agent proposed. It starts only when you approve it. This picture shows sample data.")
+
+### Lessons
+
 Ask "teach me what overfitting is" and the agent gives a short lesson. It trains tiny
 networks for a few seconds each, and asks what you expect before it shows the result.
 There are lessons on learning rate, overfitting, data and seeds. They need only
 Python 3.
+
+### Fine-tunes and messages
 
 Ask for a fine-tune and the agent starts the built-in LoRA recipe with
 `run_fine_tune`. It needs no script.
@@ -158,6 +234,8 @@ Ask for a fine-tune and the agent starts the built-in LoRA recipe with
 Anvil messages the agent when its run ends, also if you cancel the run, decline
 or change the proposal, or quit Anvil during the run. A message waits up to 7 days for the
 agent to finish its turn or for you to open its chat again.
+
+### The tools
 
 Claude and Codex get Anvil's tools when they start in Anvil, in chats and in
 terminals. There is nothing to set up. For another agent, add a local stdio MCP
@@ -196,6 +274,8 @@ For a large job, ask an agent to use a team. It becomes the lead: it splits the
 job into tasks, and Anvil starts a worker agent for each one. Open **Teams** to
 follow them, open a worker, or stop one.
 
+![A team with four tasks: one is done, one is in work, one is blocked and one waits.](../../apps/anvil-site/assets/teams.webp "A lead and its workers. This picture shows sample data.")
+
 - **Workspaces.** Each worker gets its own workspace and branch, from the last
   commit of the lead's branch. A task that only reads can share the lead's
   checkout.
@@ -213,19 +293,6 @@ follow them, open a worker, or stop one.
 The lead starts workers without approval. If you want to see the plan first, say so
 in your request. Anvil never merges the branches or deletes the workspaces of a
 team. Teams run on one machine and continue after you restart Anvil.
-
-**Find runs again.** The menu of a run has **Name and tags**, **Pin** and
-**Archive**. The search finds tags too, and the filter shows the runs of one tag.
-A pinned run stays at the top, however old it is. An archived run is hidden until
-you choose **Archived** in the filter. Its files stay, and its experiment still
-counts it. Agents use the same names and tags.
-
-**Needs you**, at the top of **Runs**, lists all that waits for a person: run
-plans, runs that failed or do not answer, workers with a question or a permission
-request, a team that waits for disk space, and experiments that nobody continues.
-The number on the **Runs** icon counts them. An item goes when you or an agent
-solves it, and you can dismiss most of them. Open a blocked task in **Teams** to
-answer its worker.
 
 `anvil team --help` lists the commands.
 
@@ -264,6 +331,8 @@ the logs of Hugging Face Trainer, lines such as `step 10 loss 0.5`, JSON lines
 such as `{"step": 10, "loss": 0.5}`, and the values beside a `tqdm` progress bar.
 It also finds checkpoints that Trainer saves in the project.
 
+### Charts
+
 **By time** draws a chart over the time that the run was active, so you can see
 which of two runs learns faster. Anvil notes the step of a run every 15 seconds
 and shares out the time between, so no script has to write it. Older runs have no
@@ -288,6 +357,8 @@ subfolders. It does not follow symbolic links. If two runs used the same folder
 when a checkpoint was written, Anvil does not guess which one saved it. The
 output of the run says where the files are.
 
+![The Checkpoints tab with four checkpoints. The one at step 200 is marked as the best.](../../apps/anvil-site/assets/docs/checkpoints.webp "Each checkpoint can be tried, scored or resumed.")
+
 Checkpoints are in order of their training step: from `anvil_checkpoint.json`,
 then `trainer_state.json`, then the number in the name. **Best** is the lowest
 validation loss, or the best value of the metric of an experiment. If the
@@ -306,7 +377,33 @@ another run needs, or that have no score also stay.
 Without `gpuCount` or `gpuIds`, CUDA devices are hidden and the script runs on
 the CPU. A script can always use the GPU of a Mac.
 
+## Find a run
+
+The search above the list finds runs by name and tag. The buttons next to it sort and filter
+the list. Select two runs with `X` to [compare them](#compare-runs).
+
+### Names, tags and pins
+
+The menu of a run has **Name and tags**, **Pin** and
+**Archive**. The filter shows the runs of one tag.
+A pinned run stays at the top, however old it is. An archived run is hidden until
+you choose **Archived** in the filter. Its files stay, and its experiment still
+counts it. Agents use the same names and tags.
+
+![The menu of a run: Name and tags, Pin, Archive, Open folder, Create branch, Export result, Upload to Hugging Face and Delete run.](../../apps/anvil-site/assets/docs/run-menu.webp "Everything you can do with a finished run.")
+
+### Needs you
+
+**Needs you**, at the top of **Runs**, lists all that waits for a person: run
+plans, runs that failed or do not answer, workers with a question or a permission
+request, a team that waits for disk space, and experiments that nobody continues.
+The number on the **Runs** icon counts them. An item goes when you or an agent
+solves it, and you can dismiss most of them. Open a blocked task in **Teams** to
+answer its worker.
+
 ## The queue
+
+![The list of runs. Five runs are queued, one is training and three are done.](../../apps/anvil-site/assets/docs/queue.webp "Nine runs of an experiment. They train one after another.")
 
 Anvil starts one CPU run at a time per local host service. For a CUDA script, set
 `"gpuCount": 1` to use any free GPU, or `"gpuIds": [0]` to choose one. GPU runs
@@ -319,6 +416,8 @@ reserves GPUs for all Anvil hosts of the same user on the machine, but it does
 not see programs that start outside Anvil. GPU runs need Linux and `nvidia-smi`.
 An eval asks for one GPU by itself when the machine has one. The starter model
 runs on the CPU.
+
+### When you cancel a run
 
 When you cancel a run, Anvil sends SIGTERM to its process group. The script has
 30 seconds to save a checkpoint before Anvil sends SIGKILL. A run that exits
@@ -333,6 +432,8 @@ Anvil stops a run when it reaches the time limit, makes no progress, has a loss
 that is not a number or that explodes, or when the disk is almost full. The run
 gets the status failed and a stop reason, and has 30 seconds to save a
 checkpoint. Time while the machine sleeps does not count.
+
+![The Limits page: the longest run is 6 hours, a silent run stops after 30 minutes, and 10 GiB of disk stay free.](../../apps/anvil-site/assets/docs/limits.webp "The limits of this machine, in Compute.")
 
 `anvil run limits` shows the limits of the host. The defaults are 6 hours for
 each run, 20 queued runs, 10 GiB of free disk to start a run, and 30 minutes
@@ -369,6 +470,8 @@ another seed, and `--exact` uses the saved code. `anvil run resume <id>`
 continues from the newest checkpoint. The script receives `ANVIL_SEED`,
 `ANVIL_PROJECT_DIR`, and `ANVIL_RESUME_FROM`.
 
+![The Code tab of a run. The code is the same as before, and the command has one new setting: embed 24.](../../apps/anvil-site/assets/docs/code.webp "The Code tab says what changed since an earlier run.")
+
 **Create branch** in the menu of a run, or `anvil run branch <id>`, puts its saved
 code on a new branch, on top of the commit that the run started from. Your
 checkout stays as it is, and nothing is pushed. New files that are not code,
@@ -397,6 +500,8 @@ that shows another person how the run was made:
 | `requirements.txt` | The version of every Python package |
 | `metrics.jsonl` | The last points of the chart |
 | `code/` | The code that the run used |
+
+![The Export result window. It lists five files in the folder and two files that stay out, because they are not code.](../../apps/anvil-site/assets/docs/export.webp "You see every file before the export, and what stays out.")
 
 You see the list of files first. `--list` shows it in a terminal. Only code and
 settings files are copied: data, notebooks and other files stay out. A file with
@@ -441,12 +546,28 @@ Select two or more runs in **Runs** and choose **Compare**. The page shows the
 curves together, the results, and only the settings that changed. It calls the
 result too close if the difference can come from the seed, with the same rule as
 an experiment.
+
+![Two runs compared. Their curves are in one chart, a table has the results, and the only changed setting is embed 24.](../../apps/anvil-site/assets/docs/compare.webp "Two runs with one changed setting. One seed each is not enough, and Anvil says so.")
+
 `anvil run compare <id> <id>` shows how the final metrics of two runs differ.
 
 ## Experiments
 
-An experiment has a goal, a metric, and a budget of runs and minutes. The metric
-is any number that each run reports, in this order:
+An experiment has a goal, a metric, and a budget of runs and minutes.
+
+![An experiment with three setups and three seeds each. Embedding 24 is better than the baseline: a validation loss of 1.999 instead of 2.046.](../../apps/anvil-site/assets/docs/experiment.webp "A real experiment: three setups, three seeds each. The dots show every seed.")
+
+### Start one
+
+Choose **New experiment** in **Runs**, and give an agent the goal and the budget. From a
+terminal, use `anvil run experiment start`, and launch runs with `--experiment <id>`. A
+proposal can belong to an experiment too.
+
+![The New experiment form: a goal, a project, a metric, a target, the most runs and the most training time.](../../apps/anvil-site/assets/docs/new-experiment.webp "A goal and a budget are enough. The agent chooses what to try.")
+
+### The metric
+
+The metric is any number that each run reports, in this order:
 
 1. a key of `metrics.json` in `$ANVIL_RUN_DIR`. When this file exists, Anvil reads nothing else.
 2. a line of the output with only a name and a number: `METRIC p95_ms=41.5` or
@@ -465,7 +586,7 @@ anvil run launch bench.json --experiment <id>   # bench.py prints METRIC p95_ms=
 
 To make the tests faster, use `--metric run_seconds` and a spec that runs the tests.
 
-#### Score the runs with a test set
+### Score the runs with a test set
 
 A run can report its own number, but a saved test set is harder to fool:
 
@@ -485,10 +606,9 @@ the budget, but no runs. In the app, choose the set under **Score runs with**.
 Many tries on one test set fit it by luck. Keep a second set, and use it one time
 on the winner.
 
-#### Budget and results
+### Budget and results
 
-Start one with `anvil run experiment start`, and launch runs with
-`--experiment <id>`. A proposal can belong to an experiment too. Anvil refuses runs over the budget, groups runs that differ
+Anvil refuses runs over the budget, groups runs that differ
 only by seed, and decides from the metrics if the target was met. When a run
 ends, Anvil wakes the agent that launched it, between its turns. If that turn
 ends in an error, for example at a usage limit, Anvil sends the message again
@@ -498,8 +618,9 @@ An experiment can stall: nothing runs, and its agent does nothing. After 30
 minutes Anvil asks the agent once to go on or to finish. If that does not help, or
 no agent is left, **Runs → Experiments** marks it as stalled.
 
-**Runs → Experiments** shows the same in the app: the goal, the budget that is
-left, each setup with its seeds, and the verdict. A setup is better only if the
+### When a setup is better
+
+**Runs → Experiments** shows the goal, the budget that is left, each setup with its seeds, and the verdict. A setup is better only if the
 gap to the baseline is larger than the seeds can explain. Anvil uses Welch's
 t-test, and asks for a larger gap when you try more setups, because the best of
 many is partly luck. So setups that are really the same get a wrong "better" in
@@ -514,9 +635,27 @@ the time and money used, and what to try next. "Nothing beat the start" is a
 result too. Each number links to its run, with an `anvil://` link that opens it in
 the app. Paths of this computer and known keys are left out, so you can share it.
 
+The start of a real one, without its links:
+
+```text
+# Make the model better at the next character
+
+embedding 24 beat the start, and the gain holds up.
+
+- Best: embedding 24, mean 1.999, from 1.988 to 2.01 over 3 runs
+- Start: baseline, mean 2.046 over 3 runs
+
+## How sure
+
+It holds up. The difference is -0.04773 (likely -0.07025 to -0.02521). Anvil compared
+the mean of each seed with Welch's t-test, and made the bar higher for the 2 setups tried.
+```
+
 **Save report** on the page of an experiment writes `report.md` and shows it in
 the folder. `anvil run experiment report <id>` prints it, or writes it with
 `--out report.md`. An agent gets it with the `experiment_report` tool.
+
+### Baselines and restarts
 
 If two runs finish without the metric of the experiment, Anvil refuses more runs
 and lists the names that the runs did write.
@@ -576,11 +715,15 @@ Open **Compute → Add machine** and enter `user@host`, or a `Host` name from yo
 settings. Anvil uses your own keys. The machine needs Linux or macOS and a Python with
 the training packages. It does not need Anvil.
 
+![The Add machine window, with fields for the SSH target, a name, and the Python on that machine.](../../apps/anvil-site/assets/docs/add-machine.webp "Anvil checks the connection and the Python before it adds a machine.")
+
 Anvil copies the saved code to the machine and trains there without needing the
 connection. Lost contact is not a failure, and quitting Anvil does not stop the run.
 Anvil brings the results back when the machine answers.
 
 ### Rented GPUs
+
+![The Compute page: how busy two GPUs are, which run used which machine in the last two hours, and the machines you can add.](../../apps/anvil-site/assets/compute.webp "Compute shows every machine and provider. This picture shows sample data.")
 
 Connect a provider in **Compute** with an API key, which Anvil keeps in the system
 keychain. Each run gets its own machine, and Anvil turns it off when the run ends. The

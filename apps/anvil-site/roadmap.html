@@ -49,6 +49,7 @@
 				</a>
 				<nav class="site-nav" aria-label="Main">
 					<a href="./#features">What it does</a>
+					<a href="releases.html">Releases</a>
 					<a href="roadmap.html" aria-current="page">Roadmap</a>
 					<a href="blog/">Blog</a>
 					<a href="docs/">Docs</a>
@@ -60,6 +61,7 @@
 						<summary aria-label="Menu"><svg class="icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M2 5h12M2 11h12" /></svg></summary>
 						<nav aria-label="Menu">
 							<a href="./#features">What it does</a>
+							<a href="releases.html">Releases</a>
 							<a href="roadmap.html" aria-current="page">Roadmap</a>
 							<a href="blog/">Blog</a>
 							<a href="docs/">Docs</a>
@@ -80,7 +82,7 @@
 </div>
 <div class="overview">
 <ol class="window">
-<li class="is-released"><a href="#released"><i class="node" aria-hidden="true"></i><b>Released</b><span>Anvil 2.0.31 is the latest version</span></a></li>
+<li class="is-released"><a href="#released"><i class="node" aria-hidden="true"></i><b>Released</b><span><!-- newest version -->Anvil 2.0.31 is the latest version<!-- /newest version --></span></a></li>
 <li><a href="#trust"><i class="node" aria-hidden="true"></i><b>Trust</b><span>Results you can rely on</span></a></li>
 <li><a href="#daily-use"><i class="node" aria-hidden="true"></i><b>Daily use</b><span>Easier to start, better every day</span></a></li>
 <li><a href="#big-features"><i class="node" aria-hidden="true"></i><b>Big features</b><span>Research, data and sharing</span></a></li>
@@ -91,42 +93,48 @@
 <div class="timeline container">
 <div class="timeline-cover" aria-hidden="true"></div>
 <section class="phase is-released" id="released" aria-labelledby="released-title">
-<div class="phase-copy"><span class="status">Out now</span><h2 class="heading-section" id="released-title">Released</h2><p>Everything here is in the version you can download today.</p><a class="link" href="download.html">Download Anvil</a></div>
+<div class="phase-copy"><span class="status">Out now</span><h2 class="heading-section" id="released-title">Released</h2><p>Everything here is in the version you can download today.</p><a class="link" href="releases.html">See every release</a></div>
 <ol class="events">
+<!-- releases -->
 <li class="event" id="v2-0-23" data-reveal><i class="node" aria-hidden="true"></i><time datetime="2026-12-23">December 23, 2026</time><h3>Anvil 2.0.23</h3><p>The first version you could download.</p>
 <ul class="release-list">
-<li><h4><a class="link" href="docs/managing-runs.html">Local training</a></h4><p>Start runs on your own computer, follow the loss live, and compare runs side by side.</p></li>
+<li><h4><a class="link" href="docs/compare-runs.html">Local training</a></h4><p>Start runs on your own computer, follow the loss live, and compare runs side by side.</p></li>
+<li><h4><a class="link" href="docs/agent-teams.html">Agent teams</a></h4><p>One agent splits up a job, and each worker gets its own branch.</p></li>
+<li><h4><a class="link" href="docs/other-machines.html">Other machines</a></h4><p>SSH machines and rented Runpod GPUs, with spending limits. Tested with simulated machines only.</p></li>
 <li><h4><a class="link" href="docs/fine-tuning.html">Fine-tuning and Playground</a></h4><p>Train an open model on your own examples, then ask it and the original the same question.</p></li>
 <li><h4><a class="link" href="docs/experiments.html">Experiments</a></h4><p>Set a goal and a budget, and repeat each setup with new seeds.</p></li>
 <li><h4><a class="link" href="docs/agents.html">Runs started by agents</a></h4><p>An agent starts a run and gets a message when it ends.</p></li>
-<li><h4><a class="link" href="docs/agent-teams.html">Agent teams</a></h4><p>One agent splits up a job, and each worker gets its own branch.</p></li>
-<li><h4><a class="link" href="docs/other-machines.html">Other machines</a></h4><p>SSH machines and rented Runpod GPUs, with spending limits. Tested with simulated machines only.</p></li>
 </ul>
-<a class="link" href="https://github.com/sjanney/Anvil/releases/tag/desktop-v2.0.23">Release notes</a></li>
+<a class="link" href="releases.html#v2-0-23">See it in pictures</a></li>
 <li class="event" id="v2-0-30" data-reveal><i class="node" aria-hidden="true"></i><time datetime="2026-12-24">December 24, 2026</time><h3>Anvil 2.0.30</h3><p>Results that repeat, and tools that agents find on their own.</p>
 <ul class="release-list">
-<li><h4>Repeatable runs</h4><p>The same settings and seed give the same numbers on a Mac.</p></li>
-<li><h4><a class="link" href="docs/your-own-script.html#checkpoints">Safe checkpoints</a></h4><p>Resume from the newest checkpoint, even if the app quit during training.</p></li>
 <li><h4><a class="link" href="docs/agents.html">Tools in every chat</a></h4><p>Claude Code and Codex can train, test and compare models with nothing to set up.</p></li>
-<li><h4><a class="link" href="docs/other-machines.html">Baseten</a></h4><p>A second place to rent a GPU. Tested with simulated machines only.</p></li>
+<li><h4><a class="link" href="docs/your-own-script.html#checkpoints">Safe checkpoints</a></h4><p>Resume from the newest checkpoint, even if the app quit during training.</p></li>
+<li><h4><a class="link" href="docs/">A new start page</a></h4><p>Say what you want to train, or start from a template.</p></li>
+<li><h4><a class="link" href="docs/managing-runs.html#repeat-and-resume">Repeatable runs</a></h4><p>The same settings and seed give the same numbers on a Mac.</p></li>
+<li><h4><a class="link" href="docs/other-machines.html#rented-gpus">Baseten</a></h4><p>A second place to rent a GPU. Tested with simulated machines only.</p></li>
 </ul>
-<a class="link" href="https://github.com/sjanney/Anvil/releases/tag/desktop-v2.0.30">Release notes</a></li>
+<a class="link" href="releases.html#v2-0-30">See it in pictures</a></li>
 <li class="event" id="v2-0-31" data-reveal><i class="node" aria-hidden="true"></i><time datetime="2026-12-29">December 29, 2026</time><h3>Anvil 2.0.31 <span class="tag">Latest</span></h3><p>The biggest update so far, with 77 changes.</p>
 <ul class="release-list">
-<li><h4><a class="link" href="docs/experiments.html">A fair test</a></h4><p>Experiments only call a setup better when luck can't explain the gap.</p></li>
-<li><h4><a class="link" href="docs/audit.html">Audit a loop</a></h4><p><code>anvil audit</code> runs an agent's kept changes again and says which hold up.</p></li>
+<li><h4><a class="link" href="docs/experiments.html">A fair test</a></h4><p>Experiments only call a setup better when luck can&#x27;t explain the gap.</p></li>
+<li><h4><a class="link" href="docs/playground-and-evals.html">A better Playground</a></h4><p>Ask follow-up questions, and read the answers while the models write them.</p></li>
+<li><h4><a class="link" href="docs/themes.html">Nine dark themes</a></h4><p>Nord, Dracula, Tokyo Night and six more. Try one on before you pick it.</p></li>
+<li><h4><a class="link" href="docs/playground-and-evals.html#evals">Test sets that keep their word</a></h4><p>Save your examples under a name, and score every model on the same ones.</p></li>
 <li><h4><a class="link" href="docs/protected-test-sets.html">Protected test sets</a></h4><p>A run is refused if its training data holds a row of your test set.</p></li>
 <li><h4><a class="link" href="docs/fine-tuning.html">One-button setup</a></h4><p>Anvil installs what fine-tuning needs, and leaves your own Python alone.</p></li>
-<li><h4><a class="link" href="docs/command-line.html">Dataset check</a></h4><p>Finds copies, cut-off rows, keys and email addresses before you train.</p></li>
-<li><h4><a class="link" href="docs/experiments.html">Reports</a></h4><p>One page for each experiment, to read in the morning.</p></li>
 <li><h4><a class="link" href="docs/share-a-result.html">Results you can share</a></h4><p>Export a run, open one from somebody else, or upload it to Hugging Face.</p></li>
-<li><h4><a class="link" href="docs/agent-teams.html">Needs you</a></h4><p>Everything that waits for a person, in one list.</p></li>
-<li><h4><a class="link" href="docs/playground-and-evals.html">A better Playground</a></h4><p>Follow-up questions, answers as they're written, and saved test sets.</p></li>
-<li><h4><a class="link" href="docs/your-own-script.html">Better charts</a></h4><p>Zoom, smooth, or draw them by time or by tokens.</p></li>
-<li><h4><a class="link" href="docs/agents.html">Lessons</a></h4><p>Ask an agent to teach you overfitting, and it trains tiny models to show you.</p></li>
-<li><h4>Nine dark themes</h4><p>Nord, Dracula, Tokyo Night and six more.</p></li>
+<li><h4><a class="link" href="docs/audit.html">Audit a loop</a></h4><p><code>anvil audit</code> runs an agent&#x27;s kept changes again and says which hold up.</p></li>
+<li><h4><a class="link" href="docs/referee-plugin.html">Referee plugin</a></h4><p>The audit and protected test sets in Claude Code or Codex, without the app.</p></li>
+<li><h4><a class="link" href="docs/managing-runs.html#needs-you">Needs you</a></h4><p>Everything that waits for a person, in one list.</p></li>
+<li><h4><a class="link" href="docs/your-own-script.html#charts">Better charts</a></h4><p>Zoom, smooth, or draw them by time or by tokens.</p></li>
+<li><h4><a class="link" href="docs/managing-runs.html#names-tags-and-pins">Names, tags and pins</a></h4><p>Rename a run, tag it, keep it on top or archive it.</p></li>
+<li><h4><a class="link" href="docs/agents.html#lessons">Lessons</a></h4><p>Ask an agent to teach you overfitting, and it trains tiny models to show you.</p></li>
+<li><h4><a class="link" href="docs/managing-runs.html#repeat-and-resume">A branch from any run</a></h4><p>Get the exact code of a run back on a new Git branch.</p></li>
+<li><h4><a class="link" href="docs/experiments.html#baselines-and-restarts">Work that goes on</a></h4><p>An agent continues its experiment after Anvil restarts.</p></li>
 </ul>
-<a class="link" href="https://github.com/sjanney/Anvil/releases/tag/desktop-v2.0.31">Release notes</a></li>
+<a class="link" href="releases.html#v2-0-31">See it in pictures</a></li>
+<!-- /releases -->
 </ol>
 </section>
 <p class="today" data-reveal><i class="node" aria-hidden="true"></i>Today</p>
@@ -242,7 +250,7 @@
 						<a href="download.html">Download</a>
 						<a href="roadmap.html" aria-current="page">Roadmap</a>
 						<a href="https://github.com/sjanney/Anvil">GitHub</a>
-						<a href="https://github.com/sjanney/Anvil/releases">Releases</a>
+						<a href="releases.html">Releases</a>
 						<a href="https://github.com/sjanney/Anvil/issues">Issues</a>
 						<a href="docs/contributing.html">Contributing</a>
 					</nav>

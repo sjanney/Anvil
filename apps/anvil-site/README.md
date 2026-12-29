@@ -2,10 +2,11 @@
 
 Live at <https://anvil-ide.vercel.app>.
 
-Static pages with no dependencies. Only the docs pages are made by a script, and the result
-is committed. Paths are relative, so the pages work from any folder of any static host. The
-exceptions are `404.html`, which any path can lead to, and the full addresses in the page
-heads, `sitemap.xml` and `robots.txt`.
+Static pages with no dependencies. Scripts make the docs, the releases page and the marked parts
+of two other pages, and the result is committed. `bun apps/anvil-site/build.ts` runs them all.
+Paths are relative, so the pages work from any folder of any static host. The exceptions are
+`404.html`, which any path can lead to, and the full addresses in the page heads, `sitemap.xml`
+and `robots.txt`.
 
 ```bash
 python3 -m http.server 4870 -d apps/anvil-site    # then open http://localhost:4870
@@ -28,17 +29,41 @@ vercel deploy --prod
 ## Docs pages
 
 The pages in `docs/` come from the Markdown in this repository: the training guide, the FAQ
-in the main README, `CONTRIBUTING.md`, `SECURITY.md` and `LICENSE.md`. Do not edit the HTML.
-Edit the Markdown, then run:
+in the main README, `CONTRIBUTING.md`, `SECURITY.md`, `LICENSE.md` and other files in
+`docs/anvil/`. Do not edit the HTML. Edit the Markdown, then run:
 
 ```bash
-bun apps/anvil-site/build-docs.ts
+bun apps/anvil-site/build.ts
 ```
 
-The script holds the list of pages, their titles and pictures. It takes the header and the
-footer from `roadmap.html`, and stops if a section it needs was renamed. It also writes
-`404.html` and `sitemap.xml`, so run it after you add a page. The address of the site is in
-the script, in `robots.txt` and in the head of each page that is written by hand.
+`build-docs.ts` holds the list of pages and their titles. It takes the header and the footer from
+`roadmap.html`, and stops if a section it needs was renamed. It also writes `404.html` and
+`sitemap.xml`, so run it after you add a page. The address of the site is in `page.ts`, in
+`robots.txt` and in the head of each page that is written by hand.
+
+- **Pictures** are in the Markdown, so GitHub shows them too. Put one in `assets/docs/` as WebP,
+  at twice the size that it should have on the page, with an empty line above and below it:
+  `![What it shows](../../apps/anvil-site/assets/docs/form.webp "The caption")`. The first
+  picture of a page is also on its card on the docs home. A page without one needs a `command`.
+- **`docs.js`** adds the search, the copy buttons, the mark in "On this page" and the pictures
+  that open in full size. The pages work without it. The search reads `docs/search.json`, which
+  the build writes.
+
+## Releases
+
+Every release has an entry in `releases.ts`, newest first. `build-releases.ts` makes these from it:
+
+- `releases.html`, with a picture of each big feature.
+- "New in …" and the link above the headline on the landing page. The first three features with a
+  picture are the cards. A release with only fixes leaves "New in …" as it was.
+- "Released" and the latest version on the roadmap.
+
+The parts of `index.html` and `roadmap.html` between comments such as `<!-- new features -->` are
+written by the script. The release workflow stops if the new version is not on these pages. All
+steps of a release are in `scripts/release/README.md`.
+
+The pictures of old releases show the app of today, and the page says so. When a new picture
+replaces one, use the same file name.
 
 ## Blog
 
@@ -57,15 +82,14 @@ Simple Icons (CC0); all marks belong to their owners.
 
 ## Roadmap
 
-`roadmap.html` is written by hand from the releases, the GitHub milestones and the "Done when"
-lists of their issues. A goal is `is-done` only when its issue is closed. `is-started` means that
+`roadmap.html` is written by hand from the GitHub milestones and the "Done when" lists of their
+issues. Only "Released" comes from `releases.ts`. A goal is `is-done` only when its issue is closed. `is-started` means that
 part of it is in a release, and the card says what is still missing.
 
 "Someday" and "The big goals" are ideas without an issue. When one gets an issue, move it to its
 milestone.
 
-After a release, add it under Released, move the "Latest" tag, and update the date at the top, the
-goals that changed and the link above the headline on the landing page. `roadmap.js` counts the
+After a release, update the date at the top and the goals that changed. `roadmap.js` counts the
 goals for the overview and draws the line on scroll. Without it, or with reduced motion, the whole
 timeline is visible.
 
@@ -84,6 +108,9 @@ one try. If that rule changes, change it here too. The demo stays hidden until t
 - `hero.mp4` and `experiment.webp` show a real experiment: `blog/data/train.py` with five setups
   and three seeds, on four Linux CPU cores. The middle of the clip plays at 6 times the speed.
   Scroll bars and pop-up messages are hidden.
+- `assets/docs/` holds captures of the real app from a separate copy with its own data. They show
+  a real fine-tune of SmolLM2-135M on a processor, with made-up support tickets, and a real
+  experiment with a small character model.
 - `assets/blog/` holds the picture of each post: a `.webp` for its card, and a `.jpg` for links
   that people share.
 - `coding.mp4` is Claude Code at work on a small sample project, in real time and without cuts.

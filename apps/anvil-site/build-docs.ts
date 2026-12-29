@@ -1,10 +1,15 @@
 import { mkdirSync } from "node:fs";
 import { dirname, join, normalize } from "node:path";
+import {
+	GITHUB,
+	headHtml,
+	pictureSize,
+	REPO,
+	readShell,
+	SITE,
+	SITE_URL,
+} from "./page";
 
-const SITE = import.meta.dir;
-const REPO = join(SITE, "../..");
-const GITHUB = "https://github.com/sjanney/Anvil";
-const SITE_URL = "https://anvil-ide.vercel.app";
 const TRAINING = "docs/anvil/training.md";
 
 interface Page {
@@ -15,7 +20,8 @@ interface Page {
 	file: string;
 	/** Titles of the `##` sections to use. Without it, the page is the whole file. */
 	sections?: string[];
-	picture?: { name: string; plate: string; alt: string; sample?: boolean };
+	/** For the card of a page that has no picture. */
+	command?: string;
 }
 
 const PAGES: Page[] = [
@@ -23,7 +29,7 @@ const PAGES: Page[] = [
 		slug: "index",
 		title: "Getting started",
 		group: "Start",
-		lead: "Install Anvil, connect a coding agent and train a first model.",
+		lead: "From the download to a model that you trained, in four steps.",
 		file: TRAINING,
 		sections: ["Train a first model"],
 	},
@@ -41,11 +47,6 @@ const PAGES: Page[] = [
 		lead: "Train a LoRA adapter on top of an open model with your own examples.",
 		file: TRAINING,
 		sections: ["Fine-tune a model"],
-		picture: {
-			name: "fine-tune",
-			plate: "tools",
-			alt: "A fine-tune of SmolLM2-135M at its last step, with its training and validation loss curves.",
-		},
 	},
 	{
 		slug: "playground-and-evals",
@@ -54,11 +55,6 @@ const PAGES: Page[] = [
 		lead: "Compare a checkpoint with its base model, or score both on your own examples.",
 		file: TRAINING,
 		sections: ["Test a model"],
-		picture: {
-			name: "playground",
-			plate: "foundry",
-			alt: "The Playground. A fine-tuned model and its base model answer the same support ticket.",
-		},
 	},
 	{
 		slug: "models-and-datasets",
@@ -67,11 +63,6 @@ const PAGES: Page[] = [
 		lead: "Find open models and datasets, and check what fits on your machine.",
 		file: TRAINING,
 		sections: ["Models and datasets"],
-		picture: {
-			name: "models",
-			plate: "chimneys",
-			alt: "Qwen3 4B fits on one GPU with 9.99 GB of room to train.",
-		},
 	},
 	{
 		slug: "experiments",
@@ -80,11 +71,6 @@ const PAGES: Page[] = [
 		lead: "Set a goal and a budget, repeat each setup with new seeds, and get a verdict.",
 		file: TRAINING,
 		sections: ["Experiments"],
-		picture: {
-			name: "experiment",
-			plate: "plan",
-			alt: "An experiment with five setups and three seeds each. Embedding 24 is better than the baseline, and a table shows every seed.",
-		},
 	},
 	{
 		slug: "compare-runs",
@@ -98,9 +84,9 @@ const PAGES: Page[] = [
 		slug: "managing-runs",
 		title: "Managing runs",
 		group: "Training",
-		lead: "How runs wait, when Anvil stops them, and how to repeat or resume one.",
+		lead: "Find a run, see what waits for you, set limits, and repeat or resume a run.",
 		file: TRAINING,
-		sections: ["The queue", "Limits", "Repeat and resume"],
+		sections: ["Find a run", "The queue", "Limits", "Repeat and resume"],
 	},
 	{
 		slug: "share-a-result",
@@ -116,6 +102,7 @@ const PAGES: Page[] = [
 		group: "Training",
 		lead: "Keep the rows of a test set out of training data, and count how often it is used.",
 		file: "docs/anvil/protected-sets.md",
+		command: "anvil protect",
 	},
 	{
 		slug: "agents",
@@ -124,12 +111,6 @@ const PAGES: Page[] = [
 		lead: "Let a coding agent start runs, read the results and choose the next step.",
 		file: TRAINING,
 		sections: ["Let an agent run it"],
-		picture: {
-			name: "agent-chat",
-			plate: "chimneys",
-			alt: "A chat with an agent. Its reply holds live cards for an eval and a training run.",
-			sample: true,
-		},
 	},
 	{
 		slug: "agent-teams",
@@ -138,12 +119,6 @@ const PAGES: Page[] = [
 		lead: "One agent leads a large job, and each worker gets its own workspace and branch.",
 		file: TRAINING,
 		sections: ["Agent teams"],
-		picture: {
-			name: "teams",
-			plate: "tools",
-			alt: "A team with four tasks: one is done, one is in work, one is blocked and one waits.",
-			sample: true,
-		},
 	},
 	{
 		slug: "audit",
@@ -151,6 +126,7 @@ const PAGES: Page[] = [
 		group: "Agents",
 		lead: "Run the kept changes of a loop again, and see which ones hold up.",
 		file: "docs/anvil/audit.md",
+		command: "anvil audit",
 	},
 	{
 		slug: "referee-plugin",
@@ -158,6 +134,7 @@ const PAGES: Page[] = [
 		group: "Agents",
 		lead: "Use the audit and protected test sets in Claude Code or Codex, without the app.",
 		file: "docs/anvil/referee-plugin.md",
+		command: "/plugin install",
 	},
 	{
 		slug: "command-line",
@@ -166,6 +143,7 @@ const PAGES: Page[] = [
 		lead: "The anvil commands that start, read, repeat and compare runs.",
 		file: TRAINING,
 		sections: ["From the command line"],
+		command: "anvil run",
 	},
 	{
 		slug: "your-own-script",
@@ -174,6 +152,7 @@ const PAGES: Page[] = [
 		lead: "Run any training command from your project and show its results in Anvil.",
 		file: TRAINING,
 		sections: ["Your own script"],
+		command: "python3 train.py",
 	},
 	{
 		slug: "other-machines",
@@ -182,12 +161,13 @@ const PAGES: Page[] = [
 		lead: "Train on your own machines over SSH, or on rented GPUs from Runpod or Baseten.",
 		file: TRAINING,
 		sections: ["Other machines"],
-		picture: {
-			name: "compute",
-			plate: "plan",
-			alt: "The Compute page: how busy two GPUs are, which run used which machine in the last two hours, and the machines you can add.",
-			sample: true,
-		},
+	},
+	{
+		slug: "themes",
+		title: "Themes",
+		group: "Reference",
+		lead: "Change the colors of the app, the terminal and the editor, or make a theme.",
+		file: "docs/anvil/themes.md",
 	},
 	{
 		slug: "contributing",
@@ -220,14 +200,19 @@ const anchorOf = (heading: string) =>
 		.toLowerCase()
 		.replace(/[^\w\- ]/g, "")
 		.replaceAll(" ", "-");
-const escapeHtml = (text: string) => Bun.escapeHTML(text);
 
 function splitSections(markdown: string): Map<string, string> {
 	const sections = new Map<string, string>();
-	for (const part of markdown.split(/^## /m).slice(1)) {
-		const end = part.indexOf("\n");
-		sections.set(part.slice(0, end).trim(), part.slice(end + 1).trim());
+	let title = "";
+	let isCode = false;
+	for (const line of markdown.split("\n")) {
+		if (line.startsWith("```")) isCode = !isCode;
+		if (!isCode && line.startsWith("## ")) {
+			title = line.slice(3).trim();
+			sections.set(title, "");
+		} else if (title) sections.set(title, `${sections.get(title)}${line}\n`);
 	}
+	for (const [name, text] of sections) sections.set(name, text.trim());
 	return sections;
 }
 
@@ -310,29 +295,107 @@ async function bodyOf(page: Page): Promise<string> {
 	);
 }
 
-function pictureHtml({ picture }: Page): string {
-	if (!picture) return "";
-	const caption = picture.sample
-		? "\n<figcaption>This picture shows sample data.</figcaption>"
-		: "";
-	return `<figure class="docs-figure">
-<div class="docs-stage is-${picture.plate}"><img class="window" src="../assets/${picture.name}.webp" alt="${escapeHtml(picture.alt)}" /></div>${caption}
-</figure>
-`;
+const PLATES = ["tools", "foundry", "chimneys", "plan"];
+
+/** A picture that stands alone in the Markdown. Its title is the caption. */
+function addFigures(html: string): string {
+	let count = 0;
+	const result = html.replace(
+		/<p>(<img [^>]*>)<\/p>/g,
+		(whole: string, image: string) => {
+			const path = image.match(
+				/src="[^"]*anvil-site\/assets\/([^"]+)\.webp"/,
+			)?.[1];
+			if (!path) return whole;
+			const alt = image.match(/alt="([^"]*)"/)?.[1] ?? "";
+			const caption = image.match(/title="([^"]*)"/)?.[1];
+			const file = `../assets/${path}.webp`;
+			const plate = PLATES[count % PLATES.length];
+			const loading = count === 0 ? "" : ' loading="lazy"';
+			count += 1;
+			return `<figure class="docs-figure">
+<div class="docs-stage is-${plate}"><a class="zoom" href="${file}"><img class="window" src="${file}" ${pictureSize(path)}${loading} alt="${alt}" /></a></div>
+${caption ? `<figcaption>${caption}</figcaption>\n` : ""}</figure>`;
+		},
+	);
+	if (result.includes('src="../../'))
+		throw new Error("A picture needs an empty line above and below it");
+	return result;
 }
 
-function startHtml(): string {
-	const cards = PAGES.filter(
-		(page) => page.slug !== "index" && page.group !== "Project",
-	).map(
-		(page) =>
-			`<li><a class="goal" href="${hrefOf(page)}"><h3>${page.title}</h3><p>${page.lead}</p></a></li>`,
-	);
-	return `<h2 id="all-guides">All guides</h2>
-<ul class="goals">
+function cardHtml(page: Page, body: string): string {
+	const picture = body.match(/<img class="window" src="([^"]+)"/)?.[1];
+	if (!picture && !page.command)
+		throw new Error(`${page.slug} needs a picture or a command for its card`);
+	const preview = picture
+		? `<img src="${picture}" loading="lazy" alt="" />`
+		: `<code>${page.command}</code>`;
+	return `<li><a class="guide" href="${hrefOf(page)}"><span class="guide-media${picture ? "" : " is-command"}">${preview}</span><h3>${page.title}</h3><p>${page.lead}</p></a></li>`;
+}
+
+function guidesHtml(bodies: Map<Page, string>): string {
+	return [
+		["Training", "Training guides"],
+		["Agents", "Agent guides"],
+		["Reference", "Reference"],
+	]
+		.map(([group, title = ""]) => {
+			const cards = PAGES.filter((page) => page.group === group).map((page) =>
+				cardHtml(page, bodies.get(page) ?? ""),
+			);
+			return `<h2 id="${anchorOf(title)}">${title}</h2>
+<ul class="guides">
 ${cards.join("\n")}
 </ul>
 `;
+		})
+		.join("");
+}
+
+interface Entry {
+	href: string;
+	page: string;
+	heading: string;
+	text: string;
+}
+
+const textOf = (html: string) =>
+	html
+		.replace(/<[^>]+>/g, " ")
+		.replace(/&#(\d+);/g, (_, code) => String.fromCharCode(Number(code)))
+		.replaceAll("&quot;", '"')
+		.replaceAll("&lt;", "<")
+		.replaceAll("&gt;", ">")
+		.replaceAll("&amp;", "&")
+		.replace(/\s+/g, " ")
+		.trim();
+
+/** One entry for each heading, so that a result opens at the right place. */
+function searchEntries(page: Page, body: string): Entry[] {
+	const [start = "", ...parts] = `\n${body}`.split(
+		/(?=<h[23] id="|<details class="question" id=")/,
+	);
+	const entries = parts.map((part) => {
+		const [opening = "", id = "", heading = ""] =
+			part.match(
+				/<(?:h[23]|details class="question") id="([^"]+)">(?:<summary>)?(.*?)<\/(?:h[23]|summary)>/,
+			) ?? [];
+		return {
+			href: `${hrefOf(page)}#${id}`,
+			page: page.title,
+			heading: textOf(heading),
+			text: textOf(part.slice(opening.length)),
+		};
+	});
+	return [
+		{
+			href: hrefOf(page),
+			page: page.title,
+			heading: "",
+			text: textOf(`${page.lead} ${start}`),
+		},
+		...entries,
+	];
 }
 
 function navHtml(current: Page): string {
@@ -371,74 +434,41 @@ ${link(PAGES[index + 1], "Next")}
 </nav>`;
 }
 
-/** The header and the footer come from the roadmap page. */
-async function readShell(root: string) {
-	const html = await Bun.file(join(SITE, "roadmap.html")).text();
-	const pick = (tag: string) => {
-		const found = html.match(new RegExp(`<${tag}[ >][\\s\\S]*?</${tag}>`))?.[0];
-		if (!found) throw new Error(`roadmap.html has no <${tag}>`);
-		return found
-			.replaceAll(' aria-current="page"', "")
-			.replace(
-				/href="(?!https?:|#)(?:\.\/)?([^"]*)"/g,
-				(_, path) => `href="${root}${path}"`,
-			);
-	};
-	return { header: pick("header"), footer: pick("footer") };
-}
-
-const shell = await readShell("../");
-shell.header = shell.header.replaceAll(
-	'<a href="../docs/">Docs',
-	'<a href="../docs/" aria-current="page">Docs',
-);
+const shell = await readShell("../", "docs/");
 mkdirSync(join(SITE, "docs"), { recursive: true });
+const bodies = new Map<Page, string>();
+for (const page of PAGES) bodies.set(page, addFigures(await bodyOf(page)));
+
 for (const [index, page] of PAGES.entries()) {
-	const content = await bodyOf(page);
-	const body = page.slug === "index" ? `${content}${startHtml()}` : content;
-	const source = `${GITHUB}/blob/main/${page.file}`;
-	const url = `${SITE_URL}/docs/${page.slug === "index" ? "" : `${page.slug}.html`}`;
+	const isStart = page.slug === "index";
+	const body = `${bodies.get(page)}${isStart ? guidesHtml(bodies) : ""}`;
+	const file = isStart ? "" : `${page.slug}.html`;
 	await Bun.write(
 		join(SITE, "docs", `${page.slug}.html`),
 		`<!doctype html>
 <!-- Made by build-docs.ts from ${page.file}. Edit that file instead. -->
 <html lang="en">
-<head>
-<meta charset="utf-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1" />
-<title>${page.title} | Anvil</title>
-<meta name="description" content="${escapeHtml(page.lead)}" />
-<meta name="theme-color" content="#f5f2ec" />
-<meta property="og:type" content="website" />
-<meta property="og:title" content="${page.title} | Anvil" />
-<meta property="og:description" content="${escapeHtml(page.lead)}" />
-<meta property="og:url" content="${url}" />
-<meta property="og:site_name" content="Anvil" />
-<meta property="og:image" content="${SITE_URL}/assets/social-preview.png" />
-<meta property="og:image:width" content="1280" />
-<meta property="og:image:height" content="640" />
-<meta property="og:image:alt" content="Anvil: train open models with Claude Code, Codex, and any coding agent" />
-<meta name="twitter:card" content="summary_large_image" />
-<link rel="canonical" href="${url}" />
-<link rel="icon" href="../favicon.ico" sizes="32x32" />
-<link rel="icon" href="../assets/icon.svg" type="image/svg+xml" />
-<link rel="apple-touch-icon" href="../apple-touch-icon.png" />
-<link rel="preload" href="../assets/fonts/inter.woff2" as="font" type="font/woff2" crossorigin />
-<link rel="stylesheet" href="../styles.css" />
-</head>
+${headHtml({ title: page.title, description: page.lead, path: `docs/${file}`, root: "../", script: "docs.js" })}
 <body>
 <a class="skip-link" href="#main">Skip to content</a>
 ${shell.header}
 <div class="docs container">
 <main class="docs-page" id="main">
+<search class="docs-search" hidden>
+<label class="visually-hidden" for="docs-query">Search the docs</label>
+<input id="docs-query" type="search" placeholder="Search the docs" autocomplete="off" spellcheck="false" />
+<ul class="docs-results" hidden></ul>
+<p class="visually-hidden" aria-live="polite"></p>
+</search>
 <header class="docs-title">
 <a class="docs-jump link" href="#docs-nav">All pages</a>
+<p class="docs-group">${page.group}</p>
 <h1>${page.title}</h1>
 <p>${page.lead}</p>
-${page.slug === "index" ? '<a class="button button-primary" href="../download.html">Download Anvil</a>\n' : ""}</header>
-${pictureHtml(page)}<div class="prose">
-${page.slug === "index" ? '<h2 id="train-a-first-model">Train a first model</h2>\n' : ""}${body}</div>
-<p class="docs-source"><a class="link" href="${source}">View the source on GitHub</a></p>
+${isStart ? '<a class="button button-primary" href="../download.html">Download Anvil</a>\n' : ""}</header>
+<div class="prose">
+${body}</div>
+<p class="docs-source"><a class="link" href="${GITHUB}/blob/main/${page.file}">View the source on GitHub</a></p>
 ${pagerHtml(index)}
 </main>
 <nav class="docs-nav" id="docs-nav" aria-label="Documentation">
@@ -452,6 +482,14 @@ ${shell.footer}
 `,
 	);
 }
+await Bun.write(
+	join(SITE, "docs", "search.json"),
+	`${JSON.stringify(
+		PAGES.flatMap((page) => searchEntries(page, bodies.get(page) ?? "")),
+		null,
+		"\t",
+	)}\n`,
+);
 
 // Any path can lead to this page, so its links start at the root of the site.
 const rootShell = await readShell("/");
@@ -487,6 +525,7 @@ ${rootShell.footer}
 const paths = [
 	"",
 	"download.html",
+	"releases.html",
 	"roadmap.html",
 	"blog/",
 	...[...new Bun.Glob("*.html").scanSync(join(SITE, "blog"))]
