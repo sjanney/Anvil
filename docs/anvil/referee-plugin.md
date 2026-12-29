@@ -51,6 +51,10 @@ A test fails when the file is older than the code. Raise `version` in both
 
 ## Publish to npm
 
+The package has two uses. `npx anvil-referee audit` is the
+[audit](audit.md) in a terminal. Without arguments, `npx -y anvil-referee` is the
+MCP server that an agent starts.
+
 Nothing is published yet. These are the steps for the owner of the repository.
 They need an npm account with two-factor authentication.
 
@@ -63,14 +67,15 @@ They need an npm account with two-factor authentication.
    cd packages/anvil-referee/dist-npm
    npm pack --dry-run
    ```
-   The list must hold `bin/anvil-referee-mcp.js`, `README.md`, `LICENSE.md` and
+   The list must hold `bin/anvil-referee.js`, `README.md`, `LICENSE.md` and
    `package.json`, and nothing else.
 3. Try it from a folder outside the repository:
    ```bash
    npm pack                       # writes anvil-referee-0.1.0.tgz
    mkdir /tmp/try && cd /tmp/try && npm init -y
    npm install /path/to/anvil-referee-0.1.0.tgz
-   npx anvil-referee-mcp          # waits for MCP messages; Ctrl+C to stop
+   npx anvil-referee --version
+   npx anvil-referee audit --help
    ```
 4. Sign in and publish:
    ```bash

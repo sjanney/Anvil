@@ -1,6 +1,6 @@
 {
 	"name": "anvil-referee",
-	"description": "MCP server that checks whether an agent's experiment results are real: audit a loop, compare results, protect test sets.",
+	"description": "Check whether an agent's experiment results are real. Audit a loop from a terminal, or give an agent the MCP server.",
 	"license": "MIT",
 	"type": "module",
 	"repository": {
@@ -16,7 +16,7 @@
 		"autoresearch"
 	],
 	"bin": {
-		"anvil-referee-mcp": "bin/anvil-referee-mcp.js"
+		"anvil-referee": "bin/anvil-referee.js"
 	},
 	"files": [
 		"bin",
