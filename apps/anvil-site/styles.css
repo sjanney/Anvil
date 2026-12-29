@@ -249,7 +249,6 @@ button.button-primary {
 	width: 100%;
 	height: 52px;
 	background: var(--color-canvas);
-	view-transition-name: site-header;
 }
 
 .site-header::after {
@@ -588,6 +587,10 @@ button.button-primary {
 	transition:
 		transform 0.35s var(--ease-out),
 		opacity 0.2s ease-out;
+}
+
+.luck.is-running :is(.luck-plot i, .luck-bar i) {
+	transition: none;
 }
 
 .luck-plot :is(.is-baseline, .is-idea) {
@@ -1383,13 +1386,14 @@ button.button-primary {
 	gap: 3px;
 	max-width: min(220px, 100% - 20px);
 	margin-block: 16px 8px;
+	transform-origin: left;
+	animation: draw-across 700ms 400ms var(--ease-out) backwards;
 }
 
 .meter i {
 	flex: 1;
 	height: 6px;
 	border-radius: 3px;
-	animation: pop 350ms calc(500ms + var(--index) * 45ms) ease-out backwards;
 }
 
 .meter .is-done {
@@ -1422,11 +1426,18 @@ button.button-primary {
 	transform-origin: bottom;
 }
 
-.ember {
+.ember-track {
 	position: absolute;
 	z-index: 3;
-	top: -5px;
-	left: calc(20px + var(--rail) - 4px);
+	inset: 0 auto 0 calc(20px + var(--rail) - 4px);
+	width: 10px;
+	transform: translateY(-100%);
+	pointer-events: none;
+}
+
+.ember {
+	position: absolute;
+	bottom: -5px;
 	width: 10px;
 	height: 10px;
 	border-radius: 50%;
@@ -2645,7 +2656,10 @@ button.button-primary {
 	}
 }
 
-/* Motion. Only transform and opacity move, so scrolling stays smooth. */
+/*
+Motion. Only transform and opacity move, so scrolling stays smooth.
+No page transitions: the browser would copy two whole pages while the new one animates in.
+*/
 
 @keyframes rise {
 	from {
@@ -2664,13 +2678,7 @@ button.button-primary {
 @keyframes rise-window {
 	from {
 		opacity: 0;
-		transform: translateY(64px) scale(0.95);
-	}
-}
-
-@keyframes appear {
-	from {
-		opacity: 0;
+		transform: translateY(56px);
 	}
 }
 
@@ -2697,6 +2705,24 @@ button.button-primary {
 	}
 }
 
+@keyframes uncover {
+	from {
+		transform: scaleY(1);
+	}
+	to {
+		transform: scaleY(0);
+	}
+}
+
+@keyframes follow {
+	from {
+		transform: translateY(-100%);
+	}
+	to {
+		transform: none;
+	}
+}
+
 @keyframes drift {
 	from {
 		transform: translateY(-7%);
@@ -2718,25 +2744,29 @@ button.button-primary {
 	animation: spark var(--time) var(--start) ease-out infinite paused;
 }
 
-/* Light from the furnace, on the left of the painting. */
+/* A forge out of view keeps no layers for its sparks. */
+.forge:not(.is-lit) .sparks {
+	display: none;
+}
+
+/* Light from the furnace, on the left of the painting. A shadow is painted once, a blur in each frame. */
 .sparks::before {
 	content: "";
 	position: absolute;
-	top: 42%;
-	left: -2%;
-	width: 24%;
-	aspect-ratio: 1;
+	top: 56%;
+	left: 10%;
+	width: 1px;
+	height: 1px;
 	border-radius: 50%;
-	background: #ff9a3c;
-	filter: blur(60px);
+	box-shadow: 0 0 110px 110px #ff9a3c;
 	opacity: 0.12;
 	animation: flicker 5s ease-in-out infinite paused;
 }
 
 .workbench:has(.is-playing) .sparks i,
 .workbench:has(.is-playing) .sparks::before,
-.is-lit .sparks i,
-.is-lit .sparks::before {
+.closing .sparks i,
+.closing .sparks::before {
 	animation-play-state: running;
 }
 
@@ -2767,10 +2797,6 @@ button.button-primary {
 }
 
 @media (prefers-reduced-motion: no-preference) {
-	@view-transition {
-		navigation: auto;
-	}
-
 	.opening-copy > * {
 		animation: rise 700ms var(--ease-out) backwards;
 	}
@@ -2846,10 +2872,6 @@ button.button-primary {
 
 	.opening-copy > :nth-child(2) {
 		animation-delay: 100ms;
-	}
-
-	.workbench {
-		animation: appear 900ms 150ms ease-out backwards;
 	}
 
 	.workbench-window {
@@ -2933,6 +2955,22 @@ button.button-primary {
 
 		.forge {
 			view-timeline: --forge;
+		}
+
+		/* The line ends 75% down the window, like REVEAL_LINE in roadmap.js. */
+		.timeline {
+			view-timeline: --road;
+			view-timeline-inset: 75% 25%;
+		}
+
+		.timeline-cover {
+			animation: uncover linear both;
+			animation-timeline: --road;
+		}
+
+		.ember-track {
+			animation: follow linear both;
+			animation-timeline: --road;
 		}
 
 		.forge::before {
@@ -3306,7 +3344,7 @@ button.button-primary {
 @media (prefers-reduced-motion: reduce) {
 	.overview li:not(:last-child)::before,
 	.overview .node,
-	.meter i,
+	.meter,
 	.today .node::after {
 		animation: none;
 	}

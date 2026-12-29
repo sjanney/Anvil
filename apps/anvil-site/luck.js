@@ -116,6 +116,7 @@ function setUpLuck(section, scores) {
 		button.addEventListener("click", () => {
 			let left = Number(button.dataset.try);
 			for (const each of buttons) each.disabled = true;
+			section.classList.toggle("is-running", left > 1);
 			const next = () => {
 				let verdicts = [];
 				// Two tries in each frame, so that 100 take about a second.
@@ -125,6 +126,7 @@ function setUpLuck(section, scores) {
 				show(verdicts);
 				if (left > 0) return requestAnimationFrame(next);
 				for (const each of buttons) each.disabled = false;
+				section.classList.remove("is-running");
 				speak();
 			};
 			next();

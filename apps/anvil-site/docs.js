@@ -69,6 +69,7 @@ function followHeadings(contents) {
 		if (heading) links.set(heading, link);
 	}
 	const headings = [...links.keys()];
+	let marked;
 	const mark = () => {
 		const isEnd =
 			innerHeight + scrollY >= document.documentElement.scrollHeight - 4;
@@ -76,10 +77,10 @@ function followHeadings(contents) {
 			(heading) => heading.getBoundingClientRect().top < innerHeight * 0.3,
 		);
 		const current = isEnd ? headings.at(-1) : (passed.at(-1) ?? headings[0]);
-		for (const [heading, link] of links) {
-			if (heading === current) link.setAttribute("aria-current", "true");
-			else link.removeAttribute("aria-current");
-		}
+		if (current === marked) return;
+		links.get(marked)?.removeAttribute("aria-current");
+		links.get(current).setAttribute("aria-current", "true");
+		marked = current;
 	};
 	new IntersectionObserver(mark, {
 		rootMargin: "0px 0px -70% 0px",
