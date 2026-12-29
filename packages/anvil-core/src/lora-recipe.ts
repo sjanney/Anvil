@@ -419,7 +419,8 @@ def mlx_backend():
 
         def restore(self, folder):
             saved = mx.load(str(folder / "optimizer.safetensors"))
-            mx.random.state[0] = saved.pop("random")
+            # In place: MLX 0.32.5 and later refuse a new item in this list.
+            mx.random.state[0][:] = saved.pop("random")
             optimizer.init(model.trainable_parameters())
             optimizer.state = tree_unflatten(list(saved.items()))
 
