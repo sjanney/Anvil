@@ -35,6 +35,7 @@
 		/>
 		<link rel="stylesheet" href="styles.css" />
 		<script src="main.js" defer></script>
+		<script src="luck.js" defer></script>
 	</head>
 	<body>
 <a class="skip-link" href="#main">Skip to content</a>
@@ -72,14 +73,17 @@
 <main id="main">
 <section class="opening container" id="top">
 <div class="opening-copy">
-<h1>Let your coding agent train the model, and see what it did.</h1>
+<div>
+<a class="news" href="roadmap.html#v2-0-31"><b>2.0.31 is out</b> <span>See what's new</span><svg class="icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" /></svg></a>
+<h1 class="words"><span>Let</span> <span>your</span> <span>coding</span> <span>agent</span> <span>train</span> <span>the</span> <span>model,</span> <span>and</span> <span>see</span> <span>what</span> <span>it</span> <span>did.</span></h1>
+</div>
 <div class="opening-side">
 <p>Anvil is a desktop app for training open models. An agent starts the runs, and you get one place to follow them, compare them and try the model at the end.</p>
 <div class="actions"><a class="button button-primary" href="download.html">Download <svg class="icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2.5v8M4.5 7.5 8 11l3.5-3.5M3 13.5h10" /></svg></a><a class="button button-secondary" href="https://github.com/sjanney/Anvil">GitHub</a></div>
 </div>
 </div>
 <figure>
-<div class="workbench">
+<div class="workbench forge">
 <div class="workbench-window wide-only clip"><video class="window" src="assets/hero.mp4" poster="assets/hero.webp" width="1920" height="1200" muted loop playsinline preload="none" aria-label="An experiment runs in Anvil. An agent plans five setups with three seeds each, the runs finish one after another, and Anvil says which setup is better than the baseline."></video><button class="video-toggle" type="button" aria-label="Play the clip" hidden><svg viewBox="0 0 16 16" aria-hidden="true"><path class="play" d="M5 3v10l8-5z" /><path class="pause" d="M4 3h3v10H4zM9 3h3v10H9z" /></svg></button></div>
 <div class="workbench-window narrow-only clip"><video class="window" src="assets/hero-narrow.mp4" poster="assets/hero-narrow.webp" width="800" height="1050" muted loop playsinline preload="none" aria-label="An experiment runs in Anvil. An agent plans five setups with three seeds each, the runs finish one after another, and Anvil says which setup is better than the baseline."></video><button class="video-toggle" type="button" aria-label="Play the clip" hidden><svg viewBox="0 0 16 16" aria-hidden="true"><path class="play" d="M5 3v10l8-5z" /><path class="pause" d="M4 3h3v10H4zM9 3h3v10H9z" /></svg></button></div>
 </div>
@@ -159,6 +163,17 @@
 							<source media="(max-width: 767px)" srcset="assets/experiment-narrow.webp" width="956" height="1594" />
 							<img src="assets/experiment.webp" width="1396" height="1690" loading="lazy" alt="An experiment with five setups and three seeds each. Anvil says that embedding 24 is better than the baseline: validation loss 1.928 instead of 1.985. The real gain is likely between 0.01951 and 0.09397. A table shows every seed of every setup." />
 						</picture></div></section>
+<section class="feature luck" hidden><div class="feature-copy"><h2 class="heading-lead">Try your luck</h2><p>Each dot is a real run of one training. They all have the same settings, and only the seed is different.</p><p>Press the button, and your "new idea" gets three runs from this pile. So does the baseline. The idea changes nothing, so every win is luck.</p><div class="actions"><button class="button button-primary" type="button" data-try="1">Try an idea</button><button class="button button-secondary" type="button" data-try="100">Try 100</button></div></div><div class="stage" style="--backdrop: url(assets/plate-plan.webp)"><div class="window luck-window">
+<div class="luck-head"><h3>100 runs of the same training</h3><p class="muted">Validation loss. Lower is better.</p></div>
+<div class="luck-plot" aria-hidden="true"></div>
+<div class="luck-axis muted" aria-hidden="true"></div>
+<ul class="chart-key"><li class="is-baseline"><i></i>Baseline</li><li class="is-key"><i></i>Your idea</li></ul>
+<dl class="luck-score">
+<div data-rule="one"><dt>If you run each one once</dt><dd class="luck-verdict">Not tried yet</dd><dd class="luck-bar" aria-hidden="true"><i></i></dd><dd class="luck-count muted"></dd></div>
+<div data-rule="seeds"><dt>With three seeds and Anvil's rule</dt><dd class="luck-verdict">Not tried yet</dd><dd class="luck-bar" aria-hidden="true"><i></i></dd><dd class="luck-count muted"></dd></div>
+</dl>
+<p class="visually-hidden" aria-live="polite"></p>
+</div></div></section>
 <section class="feature feature-reverse"><div class="feature-copy"><h2 class="heading-lead">Then try the model</h2><p>Here's the fine-tuned model next to the one it came from, with the same support ticket. The new one gives a team and a priority. The original says that it can't help with tickets.</p><p>You can also score both on your own examples and read every answer they got wrong.</p><a class="link" href="docs/playground-and-evals.html">Testing a model</a></div><div class="stage" style="--backdrop: url(assets/plate-tools.webp)"><picture class="window">
 							<source media="(max-width: 767px)" srcset="assets/playground-narrow.webp" width="924" height="640" />
 							<img src="assets/playground.webp" width="1800" height="1074" loading="lazy" alt="The Playground. Asked to triage a support ticket about a double charge, the fine-tuned model answers: team billing, priority high. The original model says that it can't help with tickets." />
@@ -175,8 +190,29 @@
 <div class="card-grid card-grid-two">
 <article class="card"><h3>Will it fit?</h3><p>Look up a model on Hugging Face, and Anvil tells you if your machine can run it, fine-tune it or train every weight.</p><a class="link" href="docs/models-and-datasets.html">Models and datasets</a><div class="card-media card-media-sage"><img class="window" src="assets/models.webp" width="860" height="850" loading="lazy" alt="Qwen3 4B fits on one GPU with 9.99 GB of room to train. This machine can run it and fine-tune an adapter, but training every weight is too large." /></div></article>
 <article class="card"><h3>Check a loop's wins</h3><p>Some agent loops try a change, run once and keep it if the score went up. <code>anvil audit</code> runs the kept changes again and says which ones hold up.</p><a class="link" href="blog/audit.html">What it found in one loop</a><div class="card-media card-media-warm"><div class="window report"><b>6 of 8 kept steps hold up.</b><ul><li>hidden 128 to 160<span class="muted">not proven</span></li><li>lr 0.004 to 0.005<span class="muted">holds up</span></li><li>embed 16 to 20<span class="muted">holds up</span></li><li>batch 128 to 160<span class="muted">holds up</span></li><li>embed 20 to 24<span class="muted">holds up</span></li><li>lr 0.005 to 0.006<span class="muted">not proven</span></li><li>embed 24 to 28<span class="muted">holds up</span></li><li>batch 160 to 176<span class="muted">holds up</span></li></ul></div></div></article>
-<article class="card"><h3>Other machines</h3><p>Add one over SSH, or rent a GPU from Runpod. Both are new and have only been tested with simulated machines, so start with one small run.</p><a class="link" href="docs/other-machines.html">Using other machines</a><div class="card-media card-media-cool"><img class="window" src="assets/compute-narrow.webp" width="1200" height="976" loading="lazy" alt="The Compute page with sample data: how busy two GPUs are, and which run used which machine in the last two hours." /></div></article>
+<article class="card"><h3>Other machines</h3><p>Add one over SSH, or rent a GPU from Runpod or Baseten. All of this is new and has only been tested with simulated machines, so start with one small run.</p><a class="link" href="docs/other-machines.html">Using other machines</a><div class="card-media card-media-cool"><img class="window" src="assets/compute-narrow.webp" width="1200" height="976" loading="lazy" alt="The Compute page with sample data: how busy two GPUs are, and which run used which machine in the last two hours." /></div></article>
 <article class="card"><h3>More than one agent</h3><p>For a bigger job, one agent can split up the work and give it to others. Each of them gets its own branch.</p><a class="link" href="docs/agent-teams.html">How teams work</a><div class="card-media card-media-sage"><img class="window" src="assets/teams.webp" width="860" height="880" loading="lazy" alt="A team with sample data. One of four tasks is done, one is in work, and one is blocked by a question." /></div></article>
+</div>
+<ul class="extras">
+<li><a href="docs/fine-tuning.html"><h3>Set up with one button</h3><p class="muted">Anvil installs what fine-tuning needs in its own folder. Your own Python stays as it is.</p></a></li>
+<li><a href="docs/command-line.html"><h3>Check your data first</h3><p class="muted">Find copies, cut-off rows, keys and email addresses before you train on them.</p></a></li>
+<li><a href="docs/protected-test-sets.html"><h3>Protect the test</h3><p class="muted">Mark a test set, and Anvil refuses a run that has its rows in the training data.</p></a></li>
+<li><a href="docs/managing-runs.html#limits"><h3>Stop a bad run</h3><p class="muted">If the loss explodes, or the run hangs or fills the disk, Anvil stops it and says why.</p></a></li>
+<li><a href="docs/managing-runs.html#repeat-and-resume"><h3>Pick up where it stopped</h3><p class="muted">Resume from the newest checkpoint, or repeat a run with its exact code and another seed.</p></a></li>
+<li><a href="docs/agent-teams.html"><h3>See what needs you</h3><p class="muted">Approvals, failed runs and agents with a question wait for you in one list.</p></a></li>
+<li><a href="docs/share-a-result.html"><h3>Send someone the result</h3><p class="muted">Export a run with its code and scores. They can run it again and compare.</p></a></li>
+<li><a href="docs/agents.html"><h3>Learn as you go</h3><p class="muted">Ask an agent what overfitting is. It trains a tiny model in seconds and shows you.</p></a></li>
+</ul>
+</section>
+<section class="band" id="yours" aria-labelledby="yours-title">
+<div class="container split">
+<div class="goal-copy"><h2 class="heading-section" id="yours-title">It's your model</h2><p>Your data, runs and checkpoints are ordinary files on your own disk.</p><a class="link" href="docs/questions.html#does-anvil-send-my-data-anywhere">Everything Anvil connects to</a></div>
+<dl class="download-notes">
+<div><dt>No account</dt><dd>Anvil has no sign-in and no cloud service of its own. You use the agent plans and keys you already have.</dd></div>
+<div><dt>Your data stays with you</dt><dd>Anvil only sends your training data somewhere when you train on another machine or share a result. Your agent does send what it reads to the company that makes it.</dd></div>
+<div><dt>You approve the spending</dt><dd>Paid runs are off until you set a limit for each run and for the month. An agent can only suggest one.</dd></div>
+<div><dt>Open source</dt><dd>The code is on GitHub under the MIT license, so you can read it, change it and share it.</dd></div>
+</dl>
 </div>
 </section>
 <section class="section container" aria-labelledby="blog-title">
@@ -187,20 +223,33 @@
 <li><a class="card card-link" href="blog/audit.html"><img src="assets/blog/audit.webp" width="1440" height="756" loading="lazy" alt="" /><time class="muted" datetime="2026-12-26">December 26, 2026</time><h3>A loop found eight wins. Six held up.</h3><p class="muted">Running every kept change again, to see which ones were real.</p></a></li>
 </ul>
 </section>
+<section class="section container split" id="questions" aria-labelledby="questions-title">
+<div class="goal-copy"><h2 class="heading-section" id="questions-title">Questions</h2><a class="link" href="docs/questions.html">All questions</a></div>
+<div class="questions">
+<details class="question"><summary>Do I need a GPU?</summary><p>No. The starter model trains on any computer in a few seconds, and small fine-tunes work on Apple chips. For bigger models you need an NVIDIA GPU on Linux, or a Mac with enough memory.</p></details>
+<details class="question"><summary>Which computers does it run on?</summary><p>Macs with an Apple or Intel chip, and 64-bit Linux. Windows is planned.</p></details>
+<details class="question"><summary>What data can I use?</summary><p>A JSONL, CSV or Parquet file, or a dataset from Hugging Face. Each row needs a prompt and an answer, a list of messages, or plain text.</p></details>
+<details class="question"><summary>Can I use my own training script?</summary><p>Yes. Anvil runs any command from your project, and reads the logs of Hugging Face Trainer and ordinary training loops. <a class="link" href="docs/your-own-script.html">How that works</a></p></details>
+<details class="question"><summary>What happens when I quit during a run?</summary><p>A run on your computer stops. Anvil warns you first and gives the script 30 seconds to save a checkpoint, so you can resume it later. Runs on other machines keep going.</p></details>
+<details class="question"><summary>Is it finished?</summary><p>No. Anvil is young and changes fast. The <a class="link" href="roadmap.html">roadmap</a> says what works, what is half done and what is only planned.</p></details>
+</div>
+</section>
 <section class="band" id="download" aria-labelledby="download-title">
 <div class="container get">
 <h2 class="heading-section" id="download-title">Download</h2>
 <p>Free and open source, with no account to create.</p>
 <div class="platform-tiles">
 <a class="platform-tile" href="download.html#mac"><i class="platform-mark" style="--mark: url(assets/platforms/apple.svg)"></i><b>Mac</b><span class="muted">Apple or Intel chip</span></a>
+<a class="platform-tile" href="download.html#linux"><i class="platform-mark" style="--mark: url(assets/platforms/linux.svg)"></i><b>Linux</b><span class="muted">64-bit Intel or AMD</span></a>
 <a class="platform-tile is-soon" href="download.html#windows"><i class="platform-mark" style="--mark: url(assets/platforms/windows.svg)"></i><b>Windows</b><span class="muted">Coming soon</span></a>
 </div>
-<p>Using Linux? <a class="link" href="download.html#linux">Get the Linux version.</a></p>
 </div>
 </section>
-<section class="closing container">
+<section class="container finale">
+<div class="closing forge">
 <h2>Train your first model.</h2>
 <a class="button button-primary" data-download href="download.html"><span>Download Anvil</span><svg class="icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2.5v8M4.5 7.5 8 11l3.5-3.5M3 13.5h10" /></svg></a>
+</div>
 </section>
 </main>
 <footer class="site-footer">

@@ -92,7 +92,7 @@ Choose <strong>Save as a test set</strong> in Evals. The same name again makes a
 and an old version never changes, so its scores stay comparable. The run shows
 which version it used, such as <code>math@2</code>. Agents and the CLI use the same sets.
 A saved test set does not stop a run from training on its rows:
-<a class="link" href="https://github.com/sjanney/Anvil/blob/main/docs/anvil/protected-sets.md"><code>anvil protect</code></a> does that for files.</li>
+<a class="link" href="protected-test-sets.html"><code>anvil protect</code></a> does that for files.</li>
 </ul>
 <p>In an eval, an answer can have 64 tokens, or more if the expected answer is long.
 When you score by number or by regular expression, it can have 512.
@@ -105,7 +105,7 @@ adapters from the MLX recipe with <code>mlx-lm</code>, and other models with <co
 <code>transformers</code>.</p>
 <p>To keep a test set out of training data, protect it with <code>anvil protect add</code>.
 Runs whose <code>data</code> holds its rows are refused. Read
-<a class="link" href="https://github.com/sjanney/Anvil/blob/main/docs/anvil/protected-sets.md">Protected test sets</a>.</p>
+<a class="link" href="protected-test-sets.html">Protected test sets</a>.</p>
 </div>
 <p class="docs-source"><a class="link" href="https://github.com/sjanney/Anvil/blob/main/docs/anvil/training.md">View the source on GitHub</a></p>
 <nav class="docs-pager" aria-label="Next and previous page">
@@ -124,9 +124,13 @@ Runs whose <code>data</code> holds its rows are refused. Read
 <a href="experiments.html">Experiments</a>
 <a href="compare-runs.html">Compare runs</a>
 <a href="managing-runs.html">Managing runs</a>
+<a href="share-a-result.html">Share a result</a>
+<a href="protected-test-sets.html">Protected test sets</a>
 <h2>Agents</h2>
 <a href="agents.html">Training with an agent</a>
 <a href="agent-teams.html">Agent teams</a>
+<a href="audit.html">Audit an agent loop</a>
+<a href="referee-plugin.html">Referee plugin</a>
 <h2>Reference</h2>
 <a href="command-line.html">Command line</a>
 <a href="your-own-script.html">Your own script</a>

@@ -57,10 +57,23 @@ Simple Icons (CC0); all marks belong to their owners.
 
 ## Roadmap
 
-`roadmap.html` is written by hand from the GitHub milestones and the "Done when" lists of
-their issues. When an issue closes, move its goal to Released with the date, and update the
-counts in the overview at the top. `roadmap.js` draws the line on scroll. Without it, or with
-reduced motion, the whole timeline is visible.
+`roadmap.html` is written by hand from the releases, the GitHub milestones and the "Done when"
+lists of their issues. A goal is `is-done` only when its issue is closed. `is-started` means that
+part of it is in a release, and the card says what is still missing.
+
+"Someday" and "The big goals" are ideas without an issue. When one gets an issue, move it to its
+milestone.
+
+After a release, add it under Released, move the "Latest" tag, and update the date at the top, the
+goals that changed and the link above the headline on the landing page. `roadmap.js` counts the
+goals for the overview and draws the line on scroll. Without it, or with reduced motion, the whole
+timeline is visible.
+
+## Try your luck
+
+`luck.js` runs the demo on the landing page. It draws runs from the 100 baseline rows in
+`blog/data/seeds.csv` and uses the same test as `packages/anvil-core/src/seed-comparison.ts`, for
+one try. If that rule changes, change it here too. The demo stays hidden until the data has loaded.
 
 ## Pictures
 
