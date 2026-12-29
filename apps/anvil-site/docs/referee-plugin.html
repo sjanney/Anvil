@@ -1,0 +1,213 @@
+<!doctype html>
+<!-- Made by build-docs.ts from docs/anvil/referee-plugin.md. Edit that file instead. -->
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Referee plugin | Anvil</title>
+<meta name="description" content="Use the audit and protected test sets in Claude Code or Codex, without the app." />
+<meta name="theme-color" content="#f5f2ec" />
+<meta property="og:type" content="website" />
+<meta property="og:title" content="Referee plugin | Anvil" />
+<meta property="og:description" content="Use the audit and protected test sets in Claude Code or Codex, without the app." />
+<meta property="og:url" content="https://anvil-ide.vercel.app/docs/referee-plugin.html" />
+<meta property="og:site_name" content="Anvil" />
+<meta property="og:image" content="https://anvil-ide.vercel.app/assets/social-preview.png" />
+<meta property="og:image:width" content="1280" />
+<meta property="og:image:height" content="640" />
+<meta property="og:image:alt" content="Anvil: train open models with Claude Code, Codex, and any coding agent" />
+<meta name="twitter:card" content="summary_large_image" />
+<link rel="canonical" href="https://anvil-ide.vercel.app/docs/referee-plugin.html" />
+<link rel="icon" href="../favicon.ico" sizes="32x32" />
+<link rel="icon" href="../assets/icon.svg" type="image/svg+xml" />
+<link rel="apple-touch-icon" href="../apple-touch-icon.png" />
+<link rel="preload" href="../assets/fonts/inter.woff2" as="font" type="font/woff2" crossorigin />
+<link rel="stylesheet" href="../styles.css" />
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header">
+			<div class="container site-header-inner">
+				<a class="wordmark" href="../" aria-label="Anvil, home">
+					<svg viewBox="4 16 56 38" aria-hidden="true">
+						<path d="M4 16H60V28H41V44H50V54H14V44H23V28C12 28 5.5 24 4 16Z" />
+					</svg>
+					Anvil
+				</a>
+				<nav class="site-nav" aria-label="Main">
+					<a href="../#features">What it does</a>
+					<a href="../roadmap.html">Roadmap</a>
+					<a href="../blog/">Blog</a>
+					<a href="../docs/" aria-current="page">Docs</a>
+				</nav>
+				<div class="header-actions">
+					<a class="button button-small button-outline" href="https://github.com/sjanney/Anvil">GitHub</a>
+					<a class="button button-small button-primary" href="../download.html">Download</a>
+					<details class="site-menu">
+						<summary aria-label="Menu"><svg class="icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M2 5h12M2 11h12" /></svg></summary>
+						<nav aria-label="Menu">
+							<a href="../#features">What it does</a>
+							<a href="../roadmap.html">Roadmap</a>
+							<a href="../blog/">Blog</a>
+							<a href="../docs/" aria-current="page">Docs</a>
+							<a href="https://github.com/sjanney/Anvil">GitHub</a>
+						</nav>
+					</details>
+				</div>
+			</div>
+		</header>
+<div class="docs container">
+<main class="docs-page" id="main">
+<header class="docs-title">
+<a class="docs-jump link" href="#docs-nav">All pages</a>
+<h1>Referee plugin</h1>
+<p>Use the audit and protected test sets in Claude Code or Codex, without the app.</p>
+</header>
+<div class="prose">
+<p>The plugin gives an agent the referee without the Anvil app: a skill, and a
+local MCP server with <code>audit_plan</code>, <code>audit_run</code>, <code>compare</code>, <code>protected_add</code>,
+<code>protected_list</code>, <code>protected_check</code> and <code>protected_score</code>. It lives in
+<code>packages/anvil-referee/plugin</code>. Read <a class="link" href="audit.html">Audit an agent loop</a> and
+<a class="link" href="protected-test-sets.html">Protected test sets</a> for what the tools do.</p>
+<p>The server runs on this machine with Node.js 20 or later and git. It sends
+nothing over the network.</p>
+<h2 id="install-from-this-repository">Install from this repository</h2>
+<p>Claude Code:</p>
+<pre class="command" tabindex="0"><code class="language-bash">claude plugin marketplace add sjanney/Anvil
+claude plugin install anvil-referee@superset
+</code></pre>
+<p>In a Claude Code session (2.1.275 or later), one step does both:
+<code>/plugin install anvil-referee <span class="flag">--marketplace</span> sjanney/Anvil</code>.</p>
+<p>Codex:</p>
+<pre class="command" tabindex="0"><code class="language-bash">codex plugin marketplace add sjanney/Anvil --sparse .claude-plugin --sparse packages/anvil-referee/plugin
+codex plugin add anvil-referee@superset
+</code></pre>
+<p>Both read the marketplace in <code>.claude-plugin/marketplace.json</code>. Its name,
+<code>superset</code>, comes from the project that Anvil forks. Each tool reads its own
+manifest: <code>.claude-plugin/plugin.json</code> for Claude Code,
+<code>.codex-plugin/plugin.json</code> and <code>codex-mcp.json</code> for Codex.</p>
+<p>Claude Code starts the server in the project, so the tools find the repository
+themselves. Codex starts it in the plugin's folder, so the agent passes <code>cwd</code>,
+the path of the repository. The skill tells it to.</p>
+<h2 id="change-the-plugin">Change the plugin</h2>
+<p>The server is one file, <code>plugin/server/anvil-referee-mcp.js</code>, built from
+<code>packages/anvil-referee/src</code> and <code>packages/anvil-core/src</code>:</p>
+<pre class="command" tabindex="0"><code class="language-bash">bun run --cwd packages/anvil-referee build:plugin
+</code></pre>
+<p>A test fails when the file is older than the code. Raise <code>version</code> in both
+<code>plugin.json</code> files and <code>SERVER_VERSION</code> in <code>src/mcp/server.ts</code> together.</p>
+<h2 id="publish-to-npm">Publish to npm</h2>
+<p>Nothing is published yet. These are the steps for the owner of the repository.
+They need an npm account with two-factor authentication.</p>
+<ol>
+<li>Check that the name is still free: <code>npm view anvil-referee</code> must answer
+<code>404</code>. If it is taken, change <code>name</code> in <code>packages/anvil-referee/npm/package.json</code>
+and the commands in <code>npm/README.md</code>.</li>
+<li>Build the package:
+<pre class="command" tabindex="0"><code class="language-bash">bun run --cwd packages/anvil-referee pack:npm
+cd packages/anvil-referee/dist-npm
+npm pack --dry-run
+</code></pre>
+The list must hold <code>bin/anvil-referee-mcp.js</code>, <code>README.md</code>, <code>LICENSE.md</code> and
+<code>package.json</code>, and nothing else.</li>
+<li>Try it from a folder outside the repository:
+<pre class="command" tabindex="0"><code class="language-bash">npm pack                       # writes anvil-referee-0.1.0.tgz
+mkdir /tmp/try &amp;&amp; cd /tmp/try &amp;&amp; npm init -y
+npm install /path/to/anvil-referee-0.1.0.tgz
+npx anvil-referee-mcp          # waits for MCP messages; Ctrl+C to stop
+</code></pre>
+</li>
+<li>Sign in and publish:
+<pre class="command" tabindex="0"><code class="language-bash">npm login
+cd packages/anvil-referee/dist-npm &amp;&amp; npm publish --access public
+</code></pre>
+</li>
+<li>Then the server can be added without the plugin:
+<pre class="command" tabindex="0"><code class="language-bash">claude mcp add anvil-referee -- npx -y anvil-referee
+codex mcp add anvil-referee -- npx -y anvil-referee
+</code></pre>
+</li>
+</ol>
+<p>For the next version, raise the versions as in <a class="link" href="#change-the-plugin">Change the plugin</a>
+and repeat from step 2.</p>
+</div>
+<p class="docs-source"><a class="link" href="https://github.com/sjanney/Anvil/blob/main/docs/anvil/referee-plugin.md">View the source on GitHub</a></p>
+<nav class="docs-pager" aria-label="Next and previous page">
+<a href="audit.html"><span class="muted">Previous</span>Audit an agent loop</a>
+<a href="command-line.html"><span class="muted">Next</span>Command line</a>
+</nav>
+</main>
+<nav class="docs-nav" id="docs-nav" aria-label="Documentation">
+<h2>Start</h2>
+<a href="./">Getting started</a>
+<a href="questions.html">Questions</a>
+<h2>Training</h2>
+<a href="fine-tuning.html">Fine-tuning</a>
+<a href="playground-and-evals.html">Playground and evals</a>
+<a href="models-and-datasets.html">Models and datasets</a>
+<a href="experiments.html">Experiments</a>
+<a href="compare-runs.html">Compare runs</a>
+<a href="managing-runs.html">Managing runs</a>
+<a href="share-a-result.html">Share a result</a>
+<a href="protected-test-sets.html">Protected test sets</a>
+<h2>Agents</h2>
+<a href="agents.html">Training with an agent</a>
+<a href="agent-teams.html">Agent teams</a>
+<a href="audit.html">Audit an agent loop</a>
+<a href="referee-plugin.html" aria-current="page">Referee plugin</a>
+<h2>Reference</h2>
+<a href="command-line.html">Command line</a>
+<a href="your-own-script.html">Your own script</a>
+<a href="other-machines.html">Other machines</a>
+<h2>Project</h2>
+<a href="contributing.html">Contributing</a>
+<a href="security.html">Security policy</a>
+<a href="license.html">MIT license</a>
+</nav>
+<nav class="docs-contents" aria-label="On this page">
+<h2>On this page</h2>
+<a href="#install-from-this-repository">Install from this repository</a>
+<a href="#change-the-plugin">Change the plugin</a>
+<a href="#publish-to-npm">Publish to npm</a>
+</nav>
+</div>
+<footer class="site-footer">
+			<div class="container">
+				<div class="footer-columns">
+					<nav aria-labelledby="footer-features">
+						<h2 id="footer-features">What it does</h2>
+						<a href="../docs/fine-tuning.html">Fine-tuning</a>
+						<a href="../docs/experiments.html">Experiments</a>
+						<a href="../docs/playground-and-evals.html">Playground and evals</a>
+						<a href="../docs/compare-runs.html">Compare runs</a>
+						<a href="../docs/agent-teams.html">Agent teams</a>
+					</nav>
+					<nav aria-labelledby="footer-learn">
+						<h2 id="footer-learn">Learn</h2>
+						<a href="../docs/">Getting started</a>
+						<a href="../docs/command-line.html">Command line</a>
+						<a href="../docs/your-own-script.html">Your own script</a>
+						<a href="../docs/questions.html">Questions</a>
+						<a href="../blog/">Blog</a>
+					</nav>
+					<nav aria-labelledby="footer-project">
+						<h2 id="footer-project">Project</h2>
+						<a href="../download.html">Download</a>
+						<a href="../roadmap.html">Roadmap</a>
+						<a href="https://github.com/sjanney/Anvil">GitHub</a>
+						<a href="https://github.com/sjanney/Anvil/releases">Releases</a>
+						<a href="https://github.com/sjanney/Anvil/issues">Issues</a>
+						<a href="../docs/contributing.html">Contributing</a>
+					</nav>
+					<nav aria-labelledby="footer-trust">
+						<h2 id="footer-trust">Legal</h2>
+						<a href="../docs/security.html">Security policy</a>
+						<a href="../docs/license.html">MIT license</a>
+						<a href="https://github.com/paradevai/paradev">Built on Paradev</a>
+					</nav>
+					<nav aria-labelledby="footer-pictures"><h2 id="footer-pictures">Pictures</h2><a href="https://commons.wikimedia.org/wiki/File:Encyclopedie_volume_3-208.jpg">Forges, from Diderot's Encyclopédie</a></nav>
+				</div>
+			</div>
+		</footer>
+</body>
+</html>
