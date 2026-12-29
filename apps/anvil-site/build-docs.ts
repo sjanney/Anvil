@@ -103,6 +103,21 @@ const PAGES: Page[] = [
 		sections: ["The queue", "Limits", "Repeat and resume"],
 	},
 	{
+		slug: "share-a-result",
+		title: "Share a result",
+		group: "Training",
+		lead: "Export a run, open one from another person, or upload it to Hugging Face.",
+		file: TRAINING,
+		sections: ["Share a result"],
+	},
+	{
+		slug: "protected-test-sets",
+		title: "Protected test sets",
+		group: "Training",
+		lead: "Keep the rows of a test set out of training data, and count how often it is used.",
+		file: "docs/anvil/protected-sets.md",
+	},
+	{
 		slug: "agents",
 		title: "Training with an agent",
 		group: "Agents",
@@ -131,6 +146,20 @@ const PAGES: Page[] = [
 		},
 	},
 	{
+		slug: "audit",
+		title: "Audit an agent loop",
+		group: "Agents",
+		lead: "Run the kept changes of a loop again, and see which ones hold up.",
+		file: "docs/anvil/audit.md",
+	},
+	{
+		slug: "referee-plugin",
+		title: "Referee plugin",
+		group: "Agents",
+		lead: "Use the audit and protected test sets in Claude Code or Codex, without the app.",
+		file: "docs/anvil/referee-plugin.md",
+	},
+	{
 		slug: "command-line",
 		title: "Command line",
 		group: "Reference",
@@ -150,7 +179,7 @@ const PAGES: Page[] = [
 		slug: "other-machines",
 		title: "Other machines",
 		group: "Reference",
-		lead: "Train on your own machines over SSH, or on rented GPUs from Runpod.",
+		lead: "Train on your own machines over SSH, or on rented GPUs from Runpod or Baseten.",
 		file: TRAINING,
 		sections: ["Other machines"],
 		picture: {
@@ -206,6 +235,7 @@ function splitSections(markdown: string): Map<string, string> {
 function resolveLink(href: string, from: Page): string {
 	if (/^(https?:|mailto:)/.test(href)) return href;
 	const [path = "", anchor] = href.split("#");
+	if (!path && !from.sections) return href;
 	const file = path ? normalize(join(dirname(from.file), path)) : from.file;
 	const inFile = PAGES.filter((page) => page.file === file);
 	const page = anchor

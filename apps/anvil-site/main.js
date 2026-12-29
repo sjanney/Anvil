@@ -58,6 +58,9 @@ const MOVING = [
 	".card",
 	".platform-tile",
 	".closing h2",
+	".extras li",
+	".download-notes div",
+	".question",
 	".post-section > *",
 	".post-part",
 	".made-shot",
@@ -72,12 +75,13 @@ function setUpReveal() {
 	const observer = new IntersectionObserver(
 		(entries) => {
 			let step = 0;
-			for (const { isIntersecting, target } of entries) {
+			for (const { boundingClientRect, isIntersecting, target } of entries) {
 				if (!isIntersecting) continue;
 				target.style.setProperty("--delay", `${step * STEP_MS}ms`);
 				target.classList.replace("will-show", "is-shown");
 				observer.unobserve(target);
-				step += 1;
+				// After a jump, parts above the window must not delay the visible ones.
+				if (boundingClientRect.bottom > 0) step += 1;
 			}
 		},
 		// Parts above the window count as seen, for a link into the page.
@@ -97,8 +101,8 @@ function setUpReveal() {
 	}
 }
 
-/** Sparks from the furnace in the painting. CSS moves them while the clip plays. */
-function addSparks(workbench) {
+/** Sparks from the furnace in the painting. CSS moves them while the forge is lit. */
+function addSparks(forge) {
 	const sparks = document.createElement("div");
 	sparks.className = "sparks";
 	sparks.setAttribute("aria-hidden", "true");
@@ -119,11 +123,18 @@ function addSparks(workbench) {
 		}
 		sparks.append(spark);
 	}
-	workbench.prepend(sparks);
+	forge.prepend(sparks);
 }
 
 if (!matchMedia("(prefers-reduced-motion: reduce)").matches) {
 	setUpReveal();
-	const workbench = document.querySelector(".workbench");
-	if (workbench) addSparks(workbench);
+	const forgeInView = new IntersectionObserver((entries) => {
+		for (const { isIntersecting, target } of entries) {
+			target.classList.toggle("is-lit", isIntersecting);
+		}
+	});
+	for (const forge of document.querySelectorAll(".forge")) {
+		addSparks(forge);
+		if (forge.matches(".closing")) forgeInView.observe(forge);
+	}
 }

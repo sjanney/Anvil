@@ -1,0 +1,220 @@
+<!doctype html>
+<!-- Made by build-docs.ts from docs/anvil/audit.md. Edit that file instead. -->
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Audit an agent loop | Anvil</title>
+<meta name="description" content="Run the kept changes of a loop again, and see which ones hold up." />
+<meta name="theme-color" content="#f5f2ec" />
+<meta property="og:type" content="website" />
+<meta property="og:title" content="Audit an agent loop | Anvil" />
+<meta property="og:description" content="Run the kept changes of a loop again, and see which ones hold up." />
+<meta property="og:url" content="https://anvil-ide.vercel.app/docs/audit.html" />
+<meta property="og:site_name" content="Anvil" />
+<meta property="og:image" content="https://anvil-ide.vercel.app/assets/social-preview.png" />
+<meta property="og:image:width" content="1280" />
+<meta property="og:image:height" content="640" />
+<meta property="og:image:alt" content="Anvil: train open models with Claude Code, Codex, and any coding agent" />
+<meta name="twitter:card" content="summary_large_image" />
+<link rel="canonical" href="https://anvil-ide.vercel.app/docs/audit.html" />
+<link rel="icon" href="../favicon.ico" sizes="32x32" />
+<link rel="icon" href="../assets/icon.svg" type="image/svg+xml" />
+<link rel="apple-touch-icon" href="../apple-touch-icon.png" />
+<link rel="preload" href="../assets/fonts/inter.woff2" as="font" type="font/woff2" crossorigin />
+<link rel="stylesheet" href="../styles.css" />
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header">
+			<div class="container site-header-inner">
+				<a class="wordmark" href="../" aria-label="Anvil, home">
+					<svg viewBox="4 16 56 38" aria-hidden="true">
+						<path d="M4 16H60V28H41V44H50V54H14V44H23V28C12 28 5.5 24 4 16Z" />
+					</svg>
+					Anvil
+				</a>
+				<nav class="site-nav" aria-label="Main">
+					<a href="../#features">What it does</a>
+					<a href="../roadmap.html">Roadmap</a>
+					<a href="../blog/">Blog</a>
+					<a href="../docs/" aria-current="page">Docs</a>
+				</nav>
+				<div class="header-actions">
+					<a class="button button-small button-outline" href="https://github.com/sjanney/Anvil">GitHub</a>
+					<a class="button button-small button-primary" href="../download.html">Download</a>
+					<details class="site-menu">
+						<summary aria-label="Menu"><svg class="icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M2 5h12M2 11h12" /></svg></summary>
+						<nav aria-label="Menu">
+							<a href="../#features">What it does</a>
+							<a href="../roadmap.html">Roadmap</a>
+							<a href="../blog/">Blog</a>
+							<a href="../docs/" aria-current="page">Docs</a>
+							<a href="https://github.com/sjanney/Anvil">GitHub</a>
+						</nav>
+					</details>
+				</div>
+			</div>
+		</header>
+<div class="docs container">
+<main class="docs-page" id="main">
+<header class="docs-title">
+<a class="docs-jump link" href="#docs-nav">All pages</a>
+<h1>Audit an agent loop</h1>
+<p>Run the kept changes of a loop again, and see which ones hold up.</p>
+</header>
+<div class="prose">
+<p>An agent loop tries a change, runs a script once, and keeps the change if the
+score went up. One run can be lucky, so some kept changes are not real gains.
+<code>anvil audit</code> reruns the kept changes and says which hold up.</p>
+<p>It runs on its own: it needs a git repository and the command that prints the
+score. It does not need the app, the host service or an account.</p>
+<pre class="command" tabindex="0"><code class="language-bash">anvil audit results.tsv --dry-run      # show the plan, run nothing
+anvil audit results.tsv                # ask, then run
+anvil audit .auto/log.jsonl --steps --repeats 5 --report audit.md
+</code></pre>
+<h2 id="what-it-reads">What it reads</h2>
+<div class="table-scroll"><table>
+<thead>
+<tr><th>Log</th><th>Format</th><th>Command it runs by default</th></tr>
+</thead>
+<tbody>
+<tr><td><code>results.tsv</code></td><td>autoresearch: commit, metric, memory, status, description</td><td><code>uv run train.py</code></td></tr>
+<tr><td><code>.auto/log.jsonl</code></td><td>pi-autoresearch: config lines and one line for each run</td><td><code>bash .auto/measure.sh</code></td></tr>
+</tbody>
+</table></div>
+<p>Pass <code><span class="flag">--command</span></code> for any other command. The command must print the metric on
+its own line, as <code>val_bpb: 0.9979</code> or <code>METRIC val_bpb=0.9979</code>. With
+<code><span class="flag">--metric</span> run_seconds</code>, the time of each run is the metric.</p>
+<p>A crash is never a result, also when the log writes it as <code>0.000000</code>. Only the
+last segment of a pi-autoresearch log counts, without runs that it ignores.</p>
+<h2 id="how-it-judges">How it judges</h2>
+<ol>
+<li>The first kept run is the baseline. Later kept runs are the wins.</li>
+<li>Each commit gets its own temporary git worktree, outside your checkout. Your
+files, branches and hooks are not touched or run. The copies are removed at
+the end, also after Ctrl+C or a failure.</li>
+<li>The runs are interleaved, as baseline, A, B, baseline, A, B, because a
+machine gets faster or slower over time. Repeat 1 of every commit gets
+<code>ANVIL_SEED=1</code>, repeat 2 gets <code>ANVIL_SEED=2</code>, and so on. Read it in the script
+to vary the seed.</li>
+<li>Only the fresh runs decide, for the baseline too. The logged score of a win
+was kept because it was high, so it is shown only beside the fresh one.</li>
+<li>Anvil uses Welch's t-test at 5%, divided by the number of wins that it
+judges. It says <strong>holds up</strong>, <strong>worse</strong>, or <strong>not proven, needs N more runs</strong>.</li>
+</ol>
+<p>By default it asks one question: does the last kept change beat the baseline?
+That needs two commits. <code><span class="flag">--steps</span></code> asks whether each kept change beats the one
+before it. That needs every kept commit, and a larger difference for each.</p>
+<p>If every run of a commit gives the same number, the script ignores the seed and
+the audit cannot measure luck. It says so.</p>
+<h2 id="before-it-runs">Before it runs</h2>
+<p>The audit runs code from your repository. It shows the commits, the command and
+the number of runs, and asks. Without an estimate from the log, it first asks
+to time one run, then asks again with the estimate.</p>
+<div class="table-scroll"><table>
+<thead>
+<tr><th>Option</th><th>Use</th></tr>
+</thead>
+<tbody>
+<tr><td><code><span class="flag">--dry-run</span></code></td><td>Show the plan and run nothing</td></tr>
+<tr><td><code><span class="flag">--yes</span></code></td><td>Do not ask. For scripts and agents</td></tr>
+<tr><td><code><span class="flag">--max-runs</span></code>, <code><span class="flag">--max-minutes</span></code></td><td>Stop early. Run the same command again to continue</td></tr>
+<tr><td><code><span class="flag">--timeout</span></code></td><td>Most minutes for one run (30)</td></tr>
+<tr><td><code><span class="flag">--link</span> data</code></td><td>Link a path that git ignores, such as data, into each copy</td></tr>
+<tr><td><code><span class="flag">--metric</span></code></td><td>The name that the command prints, if not the log's. <code>run_seconds</code> is the time of each run</td></tr>
+<tr><td><code><span class="flag">--higher-is-better</span></code></td><td>When the log does not say. Lower is better by default</td></tr>
+<tr><td><code><span class="flag">--fresh</span></code></td><td>Forget the runs of an earlier audit of the same log</td></tr>
+</tbody>
+</table></div>
+<p>A log is only data. Text in it is never run, and a commit id must look like one
+before git sees it. A commit that is not in the repository is skipped with
+<code><span class="flag">--steps</span></code>, and named.</p>
+<p>Progress is kept in git's own folder (<code>.git/anvil-audit</code>). A stopped audit
+continues where it stopped. Raise <code><span class="flag">--repeats</span></code> to add runs to a finished audit.</p>
+<h2 id="output">Output</h2>
+<p>A short summary, <code><span class="flag">--json</span></code> for scripts, and <code><span class="flag">--report</span> audit.md</code> or
+<code><span class="flag">--report</span> audit.html</code> for one file to share. The report holds no home folder,
+user name or values set in the command.</p>
+</div>
+<p class="docs-source"><a class="link" href="https://github.com/sjanney/Anvil/blob/main/docs/anvil/audit.md">View the source on GitHub</a></p>
+<nav class="docs-pager" aria-label="Next and previous page">
+<a href="agent-teams.html"><span class="muted">Previous</span>Agent teams</a>
+<a href="referee-plugin.html"><span class="muted">Next</span>Referee plugin</a>
+</nav>
+</main>
+<nav class="docs-nav" id="docs-nav" aria-label="Documentation">
+<h2>Start</h2>
+<a href="./">Getting started</a>
+<a href="questions.html">Questions</a>
+<h2>Training</h2>
+<a href="fine-tuning.html">Fine-tuning</a>
+<a href="playground-and-evals.html">Playground and evals</a>
+<a href="models-and-datasets.html">Models and datasets</a>
+<a href="experiments.html">Experiments</a>
+<a href="compare-runs.html">Compare runs</a>
+<a href="managing-runs.html">Managing runs</a>
+<a href="share-a-result.html">Share a result</a>
+<a href="protected-test-sets.html">Protected test sets</a>
+<h2>Agents</h2>
+<a href="agents.html">Training with an agent</a>
+<a href="agent-teams.html">Agent teams</a>
+<a href="audit.html" aria-current="page">Audit an agent loop</a>
+<a href="referee-plugin.html">Referee plugin</a>
+<h2>Reference</h2>
+<a href="command-line.html">Command line</a>
+<a href="your-own-script.html">Your own script</a>
+<a href="other-machines.html">Other machines</a>
+<h2>Project</h2>
+<a href="contributing.html">Contributing</a>
+<a href="security.html">Security policy</a>
+<a href="license.html">MIT license</a>
+</nav>
+<nav class="docs-contents" aria-label="On this page">
+<h2>On this page</h2>
+<a href="#what-it-reads">What it reads</a>
+<a href="#how-it-judges">How it judges</a>
+<a href="#before-it-runs">Before it runs</a>
+<a href="#output">Output</a>
+</nav>
+</div>
+<footer class="site-footer">
+			<div class="container">
+				<div class="footer-columns">
+					<nav aria-labelledby="footer-features">
+						<h2 id="footer-features">What it does</h2>
+						<a href="../docs/fine-tuning.html">Fine-tuning</a>
+						<a href="../docs/experiments.html">Experiments</a>
+						<a href="../docs/playground-and-evals.html">Playground and evals</a>
+						<a href="../docs/compare-runs.html">Compare runs</a>
+						<a href="../docs/agent-teams.html">Agent teams</a>
+					</nav>
+					<nav aria-labelledby="footer-learn">
+						<h2 id="footer-learn">Learn</h2>
+						<a href="../docs/">Getting started</a>
+						<a href="../docs/command-line.html">Command line</a>
+						<a href="../docs/your-own-script.html">Your own script</a>
+						<a href="../docs/questions.html">Questions</a>
+						<a href="../blog/">Blog</a>
+					</nav>
+					<nav aria-labelledby="footer-project">
+						<h2 id="footer-project">Project</h2>
+						<a href="../download.html">Download</a>
+						<a href="../roadmap.html">Roadmap</a>
+						<a href="https://github.com/sjanney/Anvil">GitHub</a>
+						<a href="https://github.com/sjanney/Anvil/releases">Releases</a>
+						<a href="https://github.com/sjanney/Anvil/issues">Issues</a>
+						<a href="../docs/contributing.html">Contributing</a>
+					</nav>
+					<nav aria-labelledby="footer-trust">
+						<h2 id="footer-trust">Legal</h2>
+						<a href="../docs/security.html">Security policy</a>
+						<a href="../docs/license.html">MIT license</a>
+						<a href="https://github.com/paradevai/paradev">Built on Paradev</a>
+					</nav>
+					<nav aria-labelledby="footer-pictures"><h2 id="footer-pictures">Pictures</h2><a href="https://commons.wikimedia.org/wiki/File:Encyclopedie_volume_3-208.jpg">Forges, from Diderot's Encyclopédie</a></nav>
+				</div>
+			</div>
+		</footer>
+</body>
+</html>
