@@ -12,6 +12,7 @@ import type {
 import { COMPANY } from "@superset/shared/constants";
 import { toast } from "@superset/ui/sonner";
 import { type RefObject, useCallback, useMemo, useState } from "react";
+import { isHostedOnlyDestination } from "renderer/lib/anvil-hosted-only";
 import { useCreateAutomation } from "renderer/routes/_authenticated/_dashboard/hooks/useCreateAutomation";
 import { useWorkspace } from "renderer/routes/_authenticated/_dashboard/workspace/providers/WorkspaceProvider";
 import { fastOption } from "renderer/routes/_authenticated/components/AgentComposer/utils/toggleOption";
@@ -170,7 +171,8 @@ export function useAppCommands({
 			...(onOpenFind ? { openFind: leaveComposer(onOpenFind) } : {}),
 			...(openStatus ? { openStatus: leaveComposer(openStatus) } : {}),
 			createAutomation:
-				hostUrl === "demo:"
+				// ANVIL: nothing local starts an automation, so /automation is not offered.
+				isHostedOnlyDestination("automations") || hostUrl === "demo:"
 					? undefined
 					: (prompt: string) => {
 							void createAutomation({

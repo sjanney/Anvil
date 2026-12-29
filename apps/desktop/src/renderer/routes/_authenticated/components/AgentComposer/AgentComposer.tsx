@@ -7,6 +7,7 @@ import type {
 import { PromptInput } from "@superset/chat-ui/PromptInput";
 import { useCallback, useMemo } from "react";
 import { track } from "renderer/lib/analytics";
+import { isHostedOnlyDestination } from "renderer/lib/anvil-hosted-only";
 import { electronTrpcClient } from "renderer/lib/trpc-client";
 import { useAttachmentPreview } from "./hooks/useAttachmentPreview";
 import { useComposerDictation } from "./hooks/useComposerDictation";
@@ -52,7 +53,8 @@ export function AgentComposer({
 	const providers = useMemo(
 		() => [
 			pluginProvider,
-			pageProvider,
+			// ANVIL: there are no pages without Paradev's service.
+			...(isHostedOnlyDestination("pages") ? [] : [pageProvider]),
 			...(trackerProvider ? [trackerProvider] : []),
 			...mentionProviders,
 		],
