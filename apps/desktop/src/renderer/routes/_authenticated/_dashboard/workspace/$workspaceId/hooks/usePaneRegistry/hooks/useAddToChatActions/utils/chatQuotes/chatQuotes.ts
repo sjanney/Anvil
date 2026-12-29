@@ -16,6 +16,6 @@ export function codeQuote(path: string, selection: CodeSelection): string {
 
 /** Null when the output is too long for a quote. */
 export function terminalQuote(text: string): string | null {
-	const quote = `Terminal output:\n${text}`;
+	const quote = `Terminal output\n${text}`;
 	return quote.length > QUOTED_REPLY_MAX_CHARS ? null : quote;
 }

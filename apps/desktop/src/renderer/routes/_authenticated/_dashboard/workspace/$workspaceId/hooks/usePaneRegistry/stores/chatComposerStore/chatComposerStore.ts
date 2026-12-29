@@ -16,8 +16,14 @@ interface MountedComposer {
 
 let focusCount = 0;
 
+type AddToComposer = (target: ChatComposerTarget) => void;
+
 interface ChatComposerStore {
 	composers: Record<string, MountedComposer>;
+	/** ANVIL: by workspace, what the next composer that mounts there receives. */
+	waiting: Record<string, AddToComposer[]>;
+	/** ANVIL: returns a function that cancels it. */
+	addOnMount: (workspaceId: string, add: AddToComposer) => () => void;
 	register: (
 		id: string,
 		workspaceId: string,
@@ -27,15 +33,31 @@ interface ChatComposerStore {
 	unregister: (id: string) => void;
 }
 
-export const useChatComposerStore = create<ChatComposerStore>()((set) => ({
+export const useChatComposerStore = create<ChatComposerStore>()((set, get) => ({
 	composers: {},
-	register: (id, workspaceId, target) =>
+	waiting: {},
+	addOnMount: (workspaceId, add) => {
+		const update = (change: (adds: AddToComposer[]) => AddToComposer[]) =>
+			set(({ waiting }) => ({
+				waiting: {
+					...waiting,
+					[workspaceId]: change(waiting[workspaceId] ?? []),
+				},
+			}));
+		update((adds) => [...adds, add]);
+		return () => update((adds) => adds.filter((other) => other !== add));
+	},
+	register: (id, workspaceId, target) => {
+		const { [workspaceId]: adds = [], ...waiting } = get().waiting;
 		set((state) => ({
+			waiting,
 			composers: {
 				...state.composers,
 				[id]: { workspaceId, target, focusOrder: 0 },
 			},
-		})),
+		}));
+		for (const add of adds) add(target);
+	},
 	markActive: (id) =>
 		set((state) => {
 			const composer = state.composers[id];

@@ -23,7 +23,7 @@ test("code too long for a quote becomes its location", () => {
 
 test("terminal output says what it is, and is refused when too long", () => {
 	expect(terminalQuote("npm ERR! code 1")).toBe(
-		"Terminal output:\nnpm ERR! code 1",
+		"Terminal output\nnpm ERR! code 1",
 	);
 	expect(terminalQuote("x".repeat(4000))).toBeNull();
 });

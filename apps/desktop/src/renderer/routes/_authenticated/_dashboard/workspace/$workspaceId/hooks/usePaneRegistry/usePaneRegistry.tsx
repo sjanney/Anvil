@@ -265,10 +265,15 @@ export function usePaneRegistry({
 		onKilled: clearWorkspaceRunTerminal,
 	});
 
-	const { createNewAgentSession, focusAgentTerminal } = useAgentSessionLauncher(
-		{ workspaceId, store },
-	);
-	const { addCodeToChat, addTerminalToChat } = useAddToChatActions(workspaceId);
+	const { createNewAgentSession, focusAgentTerminal, openNewChat } =
+		useAgentSessionLauncher({ workspaceId, store });
+	const { addCodeToChat, addTerminalToChat } = useAddToChatActions({
+		workspaceId,
+		store,
+		linkedStores,
+		revealLinkedStores,
+		openNewChat,
+	});
 	const forkIntoOtherSurface = useSurfaceFork(
 		workspaceId,
 		createNewAgentSession,
