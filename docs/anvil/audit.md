@@ -13,6 +13,9 @@ anvil audit results.tsv                # ask, then run
 anvil audit .auto/log.jsonl --steps --repeats 5 --report audit.md
 ```
 
+Without Anvil installed, `npx anvil-referee audit` is the same command. It needs
+Node.js 20 or later, on macOS or Linux.
+
 ## What it reads
 
 | Log | Format | Command it runs by default |

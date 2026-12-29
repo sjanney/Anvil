@@ -71,6 +71,17 @@ Set a goal, a metric, and a budget of runs and minutes. Anvil groups runs that d
 
 <a href="docs/anvil/training.md#experiments"><img src="docs/anvil/assets/readme/experiment.png" alt="An experiment with three adapter sizes and two seeds each. Anvil says that rank 16 is better than the baseline with every seed, and shows the curves, each seed and the budget that is left." width="100%" /></a>
 
+### Check any agent loop, without the app
+
+Loops such as [autoresearch](https://github.com/karpathy/autoresearch) try a change, run it once and keep it if the score went up. One run can be lucky. The referee runs the kept changes again with new seeds, and says which ones hold up. It needs only git and Node.js 20, and it shows the plan and asks before it runs your code. [Docs →](docs/anvil/audit.md)
+
+```bash
+npx anvil-referee audit results.tsv --dry-run            # show the plan, run nothing
+npx anvil-referee audit results.tsv --report audit.md    # ask, run, and write a report
+```
+
+It also works as a [plugin for Claude Code and Codex](docs/anvil/referee-plugin.md), so an agent can check its own results before it reports them.
+
 ### Let an agent run the training
 
 Ask Claude Code or Codex in a chat. It starts runs, reads the logs and metrics, and suggests what to try next. Anvil messages the agent when a run ends, so it can keep working while you're away. If you'd rather check a run first, ask the agent to propose it, and nothing starts until you approve. [Docs →](docs/anvil/training.md#let-an-agent-run-it)

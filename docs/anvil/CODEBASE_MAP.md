@@ -7,7 +7,8 @@ Where Anvil's own code lives, and what it inherits from Paradev.
 | Part | Location |
 |---|---|
 | Run specs, recipes, limits, experiment and team rules | `packages/anvil-core` |
-| `anvil audit`: rerun the kept results of an agent loop | `packages/anvil-referee` |
+| `anvil audit`: rerun the kept results of an agent loop | `packages/anvil-referee`, with the command in `src/cli/audit-command.ts` |
+| `npx anvil-referee`: the same command and the MCP server, as an npm package | `packages/anvil-referee/src/cli/main.ts`, `packages/anvil-referee/npm` |
 | `anvil protect`: protected test sets | `packages/anvil-referee/src/protected`, `anvil-runs/protected-data.ts` |
 | Referee plugin for Claude Code and Codex: skill, MCP server | `packages/anvil-referee/plugin`, `packages/anvil-referee/src/mcp` |
 | Queue, processes, metrics, checkpoints, evals, Hugging Face | `packages/host-service/src/runtime/anvil-runs` |

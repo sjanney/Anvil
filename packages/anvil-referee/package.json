@@ -4,7 +4,8 @@
 	"private": true,
 	"type": "module",
 	"exports": {
-		".": "./src/index.ts"
+		".": "./src/index.ts",
+		"./audit-command": "./src/cli/audit-command.ts"
 	},
 	"scripts": {
 		"typecheck": "tsc --noEmit --emitDeclarationOnly false",
@@ -15,6 +16,7 @@
 	"dependencies": {
 		"@anvil/core": "workspace:*",
 		"@modelcontextprotocol/sdk": "1.32.0",
+		"@superset/cli-framework": "workspace:*",
 		"zod": "4.6.6"
 	},
 	"devDependencies": {
