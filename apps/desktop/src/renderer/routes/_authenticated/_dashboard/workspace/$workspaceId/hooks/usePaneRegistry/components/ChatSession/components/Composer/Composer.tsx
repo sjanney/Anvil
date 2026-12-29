@@ -53,6 +53,7 @@ import { useFooterTier } from "renderer/routes/_authenticated/components/AgentCo
 import { useGitHubMentionProviders } from "renderer/routes/_authenticated/components/AgentComposer/hooks/useGitHubMentionProviders";
 import { useCollections } from "renderer/routes/_authenticated/providers/CollectionsProvider";
 import { useHostWorkspaces } from "renderer/routes/_authenticated/providers/HostWorkspacesProvider";
+import { useRevealChat } from "../../../../providers/ChatRevealProvider";
 import { useChatComposerStore } from "../../../../stores/chatComposerStore";
 import { CHAT_COLUMN_CLASSNAME, CHAT_GUTTER_CLASSNAME } from "../../constants";
 import { useChatWiring } from "../../hooks/useSessionClient";
@@ -332,13 +333,18 @@ export const Composer = memo(function Composer({
 	useChatLaunchArrival(rootRef, workspaceId);
 	const footerTier = useFooterTier(rootRef);
 	const composerId = useId();
+	const revealChat = useRevealChat();
 	useEffect(() => {
+		// ANVIL: nothing can be added to a composer that takes no input.
+		if (readOnly) return;
 		const { register, unregister } = useChatComposerStore.getState();
 		register(composerId, workspaceId, {
 			addFiles: (files) => promptInputRef.current?.addFiles(files),
+			addQuote: (text) => promptInputRef.current?.addQuote(text),
+			reveal: () => (revealChat ?? focusInput)(),
 		});
 		return () => unregister(composerId);
-	}, [composerId, workspaceId]);
+	}, [composerId, workspaceId, readOnly, revealChat, focusInput]);
 	useEffect(() => {
 		const recovered = takeRecoveredDraft(draftKey);
 		if (recovered) promptInputRef.current?.restoreDraft(recovered);

@@ -15,6 +15,7 @@ import {
 	releaseCloudLaunch,
 } from "renderer/stores/workspace-creates/pendingCloudLaunch";
 import { useLinkClickHint } from "../../hooks/useLinkClickHint";
+import { ChatRevealProvider } from "../../providers/ChatRevealProvider";
 import { chatDraftKey } from "../../utils/chatDraftKey";
 import { openChatHistory } from "../../utils/chatHistoryOpen";
 import { forkedChatPaneData } from "../../utils/forkedChatPaneData";
@@ -60,6 +61,11 @@ export function ChatPane({
 		() => new Set(openFilePathsIn(fileViewerStore.getState())),
 		[fileViewerStore],
 	);
+	// ANVIL: "Add to chat" in another pane shows the chat it added to.
+	const revealChat = useCallback(() => {
+		if (rightPane?.store === ctx.store) rightPane.reveal();
+		ctx.store.getState().focusPane(ctx.pane.id);
+	}, [rightPane, ctx.store, ctx.pane.id]);
 	const latest = useRef(data);
 	latest.current = data;
 	const paneId = ctx.pane.id;
@@ -120,7 +126,7 @@ export function ChatPane({
 
 	if (data.agentSession) {
 		return (
-			<>
+			<ChatRevealProvider reveal={revealChat}>
 				<AgentChatPane
 					agentSessionId={data.agentSession.id}
 					agentName={data.agentSession.agentName}
@@ -139,12 +145,12 @@ export function ChatPane({
 					hoverPosition={null}
 					clickHint={hint}
 				/>
-			</>
+			</ChatRevealProvider>
 		);
 	}
 
 	return (
-		<>
+		<ChatRevealProvider reveal={revealChat}>
 			<AcpChatPane
 				key={`${data.draftId ?? data.terminalId}:${data.agent?.id}`}
 				agent={data.agent}
@@ -295,6 +301,6 @@ export function ChatPane({
 				workspaceId={workspaceId}
 			/>
 			<LinkHoverHint hoverLabel={null} hoverPosition={null} clickHint={hint} />
-		</>
+		</ChatRevealProvider>
 	);
 }

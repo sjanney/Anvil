@@ -125,6 +125,43 @@ export const Submenu: Story = {
 	},
 };
 
+/** The entry hands focus to another pane, as "Add to chat" does. */
+export const ActionMovesFocus: Story = {
+	args: {
+		actions: [
+			{
+				key: "add-to-chat",
+				label: "Add to chat",
+				onSelect: () =>
+					requestAnimationFrame(() =>
+						document.querySelector<HTMLElement>("#story-prompt")?.focus(),
+					),
+			},
+		],
+	},
+	decorators: [
+		(Story) => (
+			<div className="flex flex-col gap-2">
+				<button type="button">Terminal</button>
+				<Story />
+				<input aria-label="Prompt" id="story-prompt" />
+			</div>
+		),
+	],
+	play: async ({ canvasElement }) => {
+		const canvas = within(canvasElement);
+		canvas.getByRole("button", { name: "Terminal" }).focus();
+		const menu = await openMenu(canvasElement);
+		await userEvent.click(
+			within(menu).getByRole("menuitem", { name: "Add to chat" }),
+		);
+		await waitFor(() => expect(menu).not.toBeInTheDocument());
+		// Radix gives focus back in a timer after the menu is gone.
+		await new Promise((resolve) => setTimeout(resolve, 0));
+		await expect(canvas.getByLabelText("Prompt")).toHaveFocus();
+	},
+};
+
 export const WithoutActions: Story = {
 	args: { actions: [] },
 	play: async ({ canvasElement }) => {

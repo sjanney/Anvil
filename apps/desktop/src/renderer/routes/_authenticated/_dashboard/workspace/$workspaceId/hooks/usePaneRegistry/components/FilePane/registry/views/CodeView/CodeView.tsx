@@ -1,4 +1,4 @@
-import { useCallback, useMemo, useRef } from "react";
+import { useCallback, useEffect, useMemo, useRef } from "react";
 import {
 	createPaneScrollStateKey,
 	getPaneScrollState,
@@ -7,6 +7,7 @@ import {
 import { CodeEditor } from "renderer/routes/_authenticated/components/CodeEditor";
 import type { CodeEditorAdapter } from "renderer/routes/_authenticated/components/CodeEditor/CodeEditorAdapter";
 import { detectLanguage } from "shared/detect-language";
+import { registerCodeSelection } from "../../../../../stores/codeSelectionRegistry";
 import type { ViewProps } from "../../types";
 
 import { usePendingFilePosition } from "./hooks/usePendingFilePosition";
@@ -15,11 +16,21 @@ export function CodeView({
 	document,
 	filePath,
 	workspaceId,
+	paneId,
 	isActive,
 	pendingPosition,
 	onPositionRevealed,
 }: ViewProps) {
 	const editorRef = useRef<CodeEditorAdapter | null>(null);
+	// ANVIL: the pane's menu offers "Add to chat" for the selection.
+	useEffect(
+		() =>
+			registerCodeSelection(
+				paneId,
+				() => editorRef.current?.getSelectedCode() ?? null,
+			),
+		[paneId],
+	);
 	usePendingFilePosition({
 		editorRef,
 		isReady: document.content.kind === "text",

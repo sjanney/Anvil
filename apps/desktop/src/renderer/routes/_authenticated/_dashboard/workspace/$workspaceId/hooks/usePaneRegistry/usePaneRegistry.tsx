@@ -124,6 +124,7 @@ import { TerminalPaneHeaderExtras } from "./components/TerminalPane/components/T
 import { TerminalPaneIcon } from "./components/TerminalPane/components/TerminalPaneIcon";
 import { TerminalSessionDropdown } from "./components/TerminalPane/components/TerminalSessionDropdown";
 import { terminalContextMenuLinkStore } from "./components/TerminalPane/contextMenuLinkStore";
+import { useAddToChatActions } from "./hooks/useAddToChatActions";
 import { useSurfaceFork } from "./hooks/useSurfaceFork";
 import { useUndoableChatClose } from "./hooks/useUndoableChatClose";
 import { useUndoableTerminalClose } from "./hooks/useUndoableTerminalClose";
@@ -267,6 +268,7 @@ export function usePaneRegistry({
 	const { createNewAgentSession, focusAgentTerminal } = useAgentSessionLauncher(
 		{ workspaceId, store },
 	);
+	const { addCodeToChat, addTerminalToChat } = useAddToChatActions(workspaceId);
 	const forkIntoOtherSurface = useSurfaceFork(
 		workspaceId,
 		createNewAgentSession,
@@ -421,8 +423,10 @@ export function usePaneRegistry({
 							});
 						});
 					},
-					contextMenuActions: (_ctx, defaults) =>
-						defaults.map((d) =>
+					contextMenuActions: (_ctx, defaults) => [
+						addCodeToChat,
+						{ key: "sep-add-to-chat", type: "separator" },
+						...defaults.map((d) =>
 							d.key === "close-pane"
 								? {
 										...d,
@@ -432,6 +436,7 @@ export function usePaneRegistry({
 									}
 								: d,
 						),
+					],
 				},
 				diff: {
 					keepAlive: true,
@@ -623,6 +628,7 @@ export function usePaneRegistry({
 									}
 								},
 							},
+							addTerminalToChat,
 							{
 								key: "paste",
 								label: t({
@@ -1184,6 +1190,8 @@ export function usePaneRegistry({
 			chatPaneIcon,
 			onOpenSubagent,
 			rightStore,
+			addCodeToChat,
+			addTerminalToChat,
 		],
 	);
 }

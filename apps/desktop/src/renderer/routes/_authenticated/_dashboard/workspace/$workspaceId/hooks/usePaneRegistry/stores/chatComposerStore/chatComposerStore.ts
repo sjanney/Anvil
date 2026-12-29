@@ -2,6 +2,10 @@ import { create } from "zustand";
 
 export interface ChatComposerTarget {
 	addFiles(files: File[]): void;
+	/** ANVIL: adds a quote card, as "Add to chat" on a reply does. */
+	addQuote(text: string): void;
+	/** ANVIL: brings the chat to the front and focuses it. */
+	reveal(): void;
 }
 
 interface MountedComposer {

@@ -84,6 +84,12 @@ function ContextMenuItems<TData>({
 	);
 }
 
+/** ANVIL: an entry can focus another pane; the closing menu must not take that focus back. */
+function keepMovedFocus(event: Event) {
+	const active = document.activeElement;
+	if (active && active !== document.body) event.preventDefault();
+}
+
 export function PaneContextMenu<TData>({
 	children,
 	actions,
@@ -96,7 +102,7 @@ export function PaneContextMenu<TData>({
 	return (
 		<ContextMenu>
 			<ContextMenuTrigger asChild>{children}</ContextMenuTrigger>
-			<ContextMenuContent>
+			<ContextMenuContent onCloseAutoFocus={keepMovedFocus}>
 				<ContextMenuItems actions={actions} context={context} />
 			</ContextMenuContent>
 		</ContextMenu>

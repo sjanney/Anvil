@@ -9,12 +9,19 @@ export interface EditorSelectionLines {
 	endLine: number;
 }
 
+/** ANVIL: the selected code, for "Add to chat". */
+export interface CodeSelection extends EditorSelectionLines {
+	text: string;
+}
+
 export interface CodeEditorAdapter {
 	focus(): void;
 	getValue(): string;
 	setValue(value: string): void;
 	revealPosition(line: number, column?: number): void;
 	getSelectionLines(): EditorSelectionLines | null;
+	/** ANVIL: null when nothing but space is selected. */
+	getSelectedCode(): CodeSelection | null;
 	selectAll(): void;
 	cut(): void;
 	copy(): void;
@@ -53,6 +60,18 @@ export function createCodeMirrorAdapter(view: EditorView): CodeEditorAdapter {
 			const startLine = view.state.doc.lineAt(selection.from).number;
 			const endLine = view.state.doc.lineAt(selection.to).number;
 			return { startLine, endLine };
+		},
+		getSelectedCode() {
+			const { from, to } = view.state.selection.main;
+			const text = view.state.sliceDoc(from, to).replace(/\n+$/, "");
+			if (!text.trim()) return null;
+			const { doc } = view.state;
+			return {
+				text,
+				startLine: doc.lineAt(from).number,
+				// A selection that ends at the start of a line does not include that line.
+				endLine: doc.lineAt(from + text.length).number,
+			};
 		},
 		selectAll() {
 			selectAll(view);

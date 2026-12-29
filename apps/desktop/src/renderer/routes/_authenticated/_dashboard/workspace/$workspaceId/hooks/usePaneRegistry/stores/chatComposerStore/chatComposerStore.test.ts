@@ -4,7 +4,11 @@ import {
 	useChatComposerStore,
 } from "./chatComposerStore";
 
-const target = () => ({ addFiles: () => {} });
+const target = () => ({
+	addFiles: () => {},
+	addQuote: () => {},
+	reveal: () => {},
+});
 const lastActive = (workspaceId: string) =>
 	lastActiveChatComposer(
 		useChatComposerStore.getState().composers,

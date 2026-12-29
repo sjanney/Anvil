@@ -48,3 +48,27 @@ describe("file position reveal", () => {
 		expect(foldedRanges(view.state).size).toBe(0);
 	});
 });
+
+describe("selected code", () => {
+	function selectedCode(doc: string, anchor: number, head: number) {
+		const { view, adapter } = makeEditor(doc);
+		view.dispatch({ selection: { anchor, head } });
+		return adapter.getSelectedCode();
+	}
+	it("gives the text and its lines, whichever way it was selected", () => {
+		const expected = { text: "\ttwo\nthree", startLine: 2, endLine: 3 };
+		expect(selectedCode("one\n\ttwo\nthree", 4, 14)).toEqual(expected);
+		expect(selectedCode("one\n\ttwo\nthree", 14, 4)).toEqual(expected);
+	});
+	it("leaves out a line that the selection only reaches the start of", () => {
+		expect(selectedCode("one\ntwo\nthree", 0, 8)).toEqual({
+			text: "one\ntwo",
+			startLine: 1,
+			endLine: 2,
+		});
+	});
+	it("is null for a cursor or for blank space", () => {
+		expect(selectedCode("one\n  \ntwo", 2, 2)).toBeNull();
+		expect(selectedCode("one\n  \ntwo", 3, 7)).toBeNull();
+	});
+});
