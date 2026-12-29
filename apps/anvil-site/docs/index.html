@@ -5,11 +5,11 @@
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <title>Getting started | Anvil</title>
-<meta name="description" content="From the download to a model that you trained, in four steps." />
+<meta name="description" content="From downloading Anvil to a model you trained yourself, in four steps." />
 <meta name="theme-color" content="#f5f2ec" />
 <meta property="og:type" content="website" />
 <meta property="og:title" content="Getting started | Anvil" />
-<meta property="og:description" content="From the download to a model that you trained, in four steps." />
+<meta property="og:description" content="From downloading Anvil to a model you trained yourself, in four steps." />
 <meta property="og:url" content="https://anvil-ide.vercel.app/docs/" />
 <meta property="og:site_name" content="Anvil" />
 <meta property="og:image" content="https://anvil-ide.vercel.app/assets/social-preview.png" />
@@ -71,59 +71,60 @@
 <a class="docs-jump link" href="#docs-nav">All pages</a>
 <p class="docs-group">Start</p>
 <h1>Getting started</h1>
-<p>From the download to a model that you trained, in four steps.</p>
+<p>From downloading Anvil to a model you trained yourself, in four steps.</p>
 <a class="button button-primary" href="../download.html">Download Anvil</a>
 </header>
 <div class="prose">
-<p>The first launch of a new install opens a short tour of the main pages. To see it
-again, open the account menu and choose <strong>Help → Tour of Anvil</strong>.</p>
+<p>The first time you open Anvil, it gives you a short tour of the main pages. If you skipped
+it, or just want to see it again, open the account menu and choose <strong>Help → Tour of Anvil</strong>.</p>
 <h2 id="1-sign-in-to-your-agent">1. Sign in to your agent</h2>
-<p>Open <strong>New chat</strong>. If the selected agent is not signed in, a strip above the
-composer says so: sign in to Claude Code or Codex through its own flow, or select
-<strong>I use an API key</strong>. <strong>Compute</strong> shows which Python and GPU Anvil found.</p>
+<p>Open <strong>New chat</strong>. If your agent isn't signed in yet, you'll see a strip above the message
+box. Sign in to Claude Code or Codex the way you normally would, or choose <strong>I use an API
+key</strong>. If you're curious which Python and GPU Anvil found, have a look at <strong>Compute</strong>.</p>
 <figure class="docs-figure">
 <div class="docs-stage is-tools"><a class="zoom" href="../assets/docs/new-chat.webp"><img class="window" src="../assets/docs/new-chat.webp" width="780" height="460" style="--width: 780px" alt="The New chat page. A strip above the message box says that Claude Code needs a sign-in. Below are three templates and the recent runs." /></a></div>
 <figcaption>New chat, with templates to start from and your recent runs.</figcaption>
 </figure>
 <h2 id="2-train-a-tiny-model">2. Train a tiny model</h2>
-<p>Choose <strong>Train a tiny model from scratch</strong> and send the prompt. The agent starts a
-60-step run on sample text with <code>anvil run starter</code>, in a local starter project if you
-selected none. It uses only Python 3. Add <code><span class="flag">--review</span></code> to approve the run first.</p>
+<p>Choose <strong>Train a tiny model from scratch</strong> and send the prompt. The agent runs
+<code>anvil run starter</code>, which trains for 60 steps on some sample text. If you haven't picked a
+project, Anvil makes a starter one for you. All it needs is Python 3. If you'd like to
+approve the run before it starts, add <code><span class="flag">--review</span></code>.</p>
 <h2 id="3-follow-the-run">3. Follow the run</h2>
-<p>Open <strong>Runs</strong> and choose the run. The page says how the run does in one sentence, and
-draws the loss while the model trains. <strong>Checkpoints</strong> has the saved versions of the
-model, <strong>Code</strong> shows what changed since an earlier run, and <strong>Output</strong> is the log.</p>
+<p>Open <strong>Runs</strong> and click on your run. One sentence at the top tells you how it's going, and
+the loss curve grows while the model trains. The saved versions of the model are under
+<strong>Checkpoints</strong>. <strong>Code</strong> shows what changed since an earlier run, and <strong>Output</strong> is the log.</p>
 <figure class="docs-figure">
 <div class="docs-stage is-foundry"><a class="zoom" href="../assets/docs/training.webp"><img class="window" src="../assets/docs/training.webp" width="639" height="620" style="--width: 639px" loading="lazy" alt="A fine-tune that still runs. The page says that the loss is 0.613 at step 80, and draws the training loss and the validation loss." /></a></div>
 <figcaption>A fine-tune after 80 of 200 steps. The dashed line is the validation loss.</figcaption>
 </figure>
 <h2 id="4-go-on-with-your-own-data">4. Go on with your own data</h2>
-<p><a class="link" href="fine-tuning.html">Fine-tune a model</a> on your own examples, then
-<a class="link" href="playground-and-evals.html">test it</a> beside the model that it came from.</p>
+<p>That's the whole loop. Next, <a class="link" href="fine-tuning.html">fine-tune a model</a> on your own examples,
+then <a class="link" href="playground-and-evals.html">test it</a> next to the model it came from.</p>
 <h2 id="training-guides">Training guides</h2>
 <ul class="guides">
-<li><a class="guide" href="fine-tuning.html"><span class="guide-media"><img src="../assets/docs/form.webp" loading="lazy" alt="" /></span><h3>Fine-tuning</h3><p>Train a LoRA adapter on top of an open model with your own examples.</p></a></li>
-<li><a class="guide" href="playground-and-evals.html"><span class="guide-media"><img src="../assets/docs/playground.webp" loading="lazy" alt="" /></span><h3>Playground and evals</h3><p>Compare a checkpoint with its base model, or score both on your own examples.</p></a></li>
-<li><a class="guide" href="models-and-datasets.html"><span class="guide-media"><img src="../assets/docs/models.webp" loading="lazy" alt="" /></span><h3>Models and datasets</h3><p>Find open models and datasets, and check what fits on your machine.</p></a></li>
-<li><a class="guide" href="experiments.html"><span class="guide-media"><img src="../assets/docs/experiment.webp" loading="lazy" alt="" /></span><h3>Experiments</h3><p>Set a goal and a budget, repeat each setup with new seeds, and get a verdict.</p></a></li>
-<li><a class="guide" href="compare-runs.html"><span class="guide-media"><img src="../assets/docs/compare.webp" loading="lazy" alt="" /></span><h3>Compare runs</h3><p>See the curves, results and changed settings of several runs together.</p></a></li>
-<li><a class="guide" href="managing-runs.html"><span class="guide-media"><img src="../assets/docs/run-menu.webp" loading="lazy" alt="" /></span><h3>Managing runs</h3><p>Find a run, see what waits for you, set limits, and repeat or resume a run.</p></a></li>
-<li><a class="guide" href="share-a-result.html"><span class="guide-media"><img src="../assets/docs/export.webp" loading="lazy" alt="" /></span><h3>Share a result</h3><p>Export a run, open one from another person, or upload it to Hugging Face.</p></a></li>
-<li><a class="guide" href="protected-test-sets.html"><span class="guide-media is-command"><code>anvil protect</code></span><h3>Protected test sets</h3><p>Keep the rows of a test set out of training data, and count how often it is used.</p></a></li>
+<li><a class="guide" href="fine-tuning.html"><span class="guide-media"><img src="../assets/docs/form.webp" loading="lazy" alt="" /></span><h3>Fine-tuning</h3><p>Teach an open model your own examples, even on an ordinary computer.</p></a></li>
+<li><a class="guide" href="playground-and-evals.html"><span class="guide-media"><img src="../assets/docs/playground.webp" loading="lazy" alt="" /></span><h3>Playground and evals</h3><p>Talk to your model next to the one it came from, or score both on your own examples.</p></a></li>
+<li><a class="guide" href="models-and-datasets.html"><span class="guide-media"><img src="../assets/docs/models.webp" loading="lazy" alt="" /></span><h3>Models and datasets</h3><p>Find an open model and some data, and check what fits on your machine.</p></a></li>
+<li><a class="guide" href="experiments.html"><span class="guide-media"><img src="../assets/docs/experiment.webp" loading="lazy" alt="" /></span><h3>Experiments</h3><p>Find out if an idea really helps, or if you just got lucky.</p></a></li>
+<li><a class="guide" href="compare-runs.html"><span class="guide-media"><img src="../assets/docs/compare.webp" loading="lazy" alt="" /></span><h3>Compare runs</h3><p>Put a few runs side by side and see what made the difference.</p></a></li>
+<li><a class="guide" href="managing-runs.html"><span class="guide-media"><img src="../assets/docs/run-menu.webp" loading="lazy" alt="" /></span><h3>Managing runs</h3><p>Find a run again, see what needs you, set limits, and repeat or resume a run.</p></a></li>
+<li><a class="guide" href="share-a-result.html"><span class="guide-media"><img src="../assets/docs/export.webp" loading="lazy" alt="" /></span><h3>Share a result</h3><p>Let someone else check your result, or check theirs.</p></a></li>
+<li><a class="guide" href="protected-test-sets.html"><span class="guide-media is-command"><code>anvil protect</code></span><h3>Protected test sets</h3><p>Make sure your model never trains on its own exam.</p></a></li>
 </ul>
 <h2 id="agent-guides">Agent guides</h2>
 <ul class="guides">
-<li><a class="guide" href="agents.html"><span class="guide-media"><img src="../assets/agent-chat.webp" loading="lazy" alt="" /></span><h3>Training with an agent</h3><p>Let a coding agent start runs, read the results and choose the next step.</p></a></li>
-<li><a class="guide" href="agent-teams.html"><span class="guide-media"><img src="../assets/teams.webp" loading="lazy" alt="" /></span><h3>Agent teams</h3><p>One agent leads a large job, and each worker gets its own workspace and branch.</p></a></li>
-<li><a class="guide" href="audit.html"><span class="guide-media is-command"><code>anvil audit</code></span><h3>Audit an agent loop</h3><p>Run the kept changes of a loop again, and see which ones hold up.</p></a></li>
-<li><a class="guide" href="referee-plugin.html"><span class="guide-media is-command"><code>/plugin install</code></span><h3>Referee plugin</h3><p>Use the audit and protected test sets in Claude Code or Codex, without the app.</p></a></li>
+<li><a class="guide" href="agents.html"><span class="guide-media"><img src="../assets/agent-chat.webp" loading="lazy" alt="" /></span><h3>Training with an agent</h3><p>Let your coding agent start runs, read the results and work out what to try next.</p></a></li>
+<li><a class="guide" href="agent-teams.html"><span class="guide-media"><img src="../assets/teams.webp" loading="lazy" alt="" /></span><h3>Agent teams</h3><p>When a job is too big for one agent, let it lead a few others.</p></a></li>
+<li><a class="guide" href="audit.html"><span class="guide-media is-command"><code>anvil audit</code></span><h3>Audit an agent loop</h3><p>Your agent says it found some wins. Run them again and see which ones hold up.</p></a></li>
+<li><a class="guide" href="referee-plugin.html"><span class="guide-media is-command"><code>/plugin install</code></span><h3>Referee plugin</h3><p>The audit and protected test sets inside Claude Code or Codex, without the app.</p></a></li>
 </ul>
 <h2 id="reference">Reference</h2>
 <ul class="guides">
-<li><a class="guide" href="command-line.html"><span class="guide-media is-command"><code>anvil run</code></span><h3>Command line</h3><p>The anvil commands that start, read, repeat and compare runs.</p></a></li>
-<li><a class="guide" href="your-own-script.html"><span class="guide-media"><img src="../assets/docs/checkpoints.webp" loading="lazy" alt="" /></span><h3>Your own script</h3><p>Run any training command from your project and show its results in Anvil.</p></a></li>
-<li><a class="guide" href="other-machines.html"><span class="guide-media"><img src="../assets/docs/add-machine.webp" loading="lazy" alt="" /></span><h3>Other machines</h3><p>Train on your own machines over SSH, or on rented GPUs from Runpod or Baseten.</p></a></li>
-<li><a class="guide" href="themes.html"><span class="guide-media"><img src="../assets/docs/themes.webp" loading="lazy" alt="" /></span><h3>Themes</h3><p>Change the colors of the app, the terminal and the editor, or make a theme.</p></a></li>
+<li><a class="guide" href="command-line.html"><span class="guide-media is-command"><code>anvil run</code></span><h3>Command line</h3><p>Everything you can do with runs from a terminal.</p></a></li>
+<li><a class="guide" href="your-own-script.html"><span class="guide-media"><img src="../assets/docs/checkpoints.webp" loading="lazy" alt="" /></span><h3>Your own script</h3><p>Already have a training script? Run it in Anvil and get the charts.</p></a></li>
+<li><a class="guide" href="other-machines.html"><span class="guide-media"><img src="../assets/docs/add-machine.webp" loading="lazy" alt="" /></span><h3>Other machines</h3><p>Train on a bigger computer over SSH, or rent a GPU from Runpod or Baseten.</p></a></li>
+<li><a class="guide" href="themes.html"><span class="guide-media"><img src="../assets/docs/themes.webp" loading="lazy" alt="" /></span><h3>Themes</h3><p>Change the colors of the app, the terminal and the editor, or make a theme of your own.</p></a></li>
 </ul>
 </div>
 <p class="docs-source"><a class="link" href="https://github.com/sjanney/Anvil/blob/main/docs/anvil/training.md">View the source on GitHub</a></p>

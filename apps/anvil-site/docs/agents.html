@@ -5,11 +5,11 @@
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <title>Training with an agent | Anvil</title>
-<meta name="description" content="Let a coding agent start runs, read the results and choose the next step." />
+<meta name="description" content="Let your coding agent start runs, read the results and work out what to try next." />
 <meta name="theme-color" content="#f5f2ec" />
 <meta property="og:type" content="website" />
 <meta property="og:title" content="Training with an agent | Anvil" />
-<meta property="og:description" content="Let a coding agent start runs, read the results and choose the next step." />
+<meta property="og:description" content="Let your coding agent start runs, read the results and work out what to try next." />
 <meta property="og:url" content="https://anvil-ide.vercel.app/docs/agents.html" />
 <meta property="og:site_name" content="Anvil" />
 <meta property="og:image" content="https://anvil-ide.vercel.app/assets/social-preview.png" />
@@ -71,14 +71,13 @@
 <a class="docs-jump link" href="#docs-nav">All pages</a>
 <p class="docs-group">Agents</p>
 <h1>Training with an agent</h1>
-<p>Let a coding agent start runs, read the results and choose the next step.</p>
+<p>Let your coding agent start runs, read the results and work out what to try next.</p>
 </header>
 <div class="prose">
-<p>The Anvil training, experiment and evaluation skills are available to supported
-local agents. An agent can start and cancel runs without an approval step. Ask it
-to propose a run if you want to review it first. The proposal appears in <strong>Runs</strong>
-and in the chat. You can edit it, and it starts only when you select <strong>Start
-run</strong>.</p>
+<p>Agents come with Anvil's skills for training, experiments and evals, so you can just ask. An
+agent can start and cancel runs without checking with you each time. If you'd rather look
+first, ask it to propose the run. The proposal shows up in <strong>Runs</strong> and in the chat, where you
+can edit it, and nothing starts until you choose <strong>Start run</strong>.</p>
 <figure class="docs-figure">
 <div class="docs-stage is-tools"><a class="zoom" href="../assets/agent-chat.webp"><img class="window" src="../assets/agent-chat.webp" width="800" height="600" style="--width: 800px" alt="A chat with an agent. Its reply holds live cards for an eval and a training run." /></a></div>
 <figcaption>The runs that an agent starts are live cards in its chat. This picture shows sample data.</figcaption>
@@ -88,21 +87,20 @@ run</strong>.</p>
 <figcaption>A run that an agent proposed. It starts only when you approve it. This picture shows sample data.</figcaption>
 </figure>
 <h2 id="lessons">Lessons</h2>
-<p>Ask &quot;teach me what overfitting is&quot; and the agent gives a short lesson. It trains tiny
-networks for a few seconds each, and asks what you expect before it shows the result.
-There are lessons on learning rate, overfitting, data and seeds. They need only
-Python 3.</p>
+<p>New to this? Ask &quot;teach me what overfitting is&quot;. The agent trains a few tiny networks, each
+in a few seconds, and asks what you think will happen before it shows you. There are lessons
+on learning rate, overfitting, data and seeds, and all they need is Python 3.</p>
 <h2 id="fine-tunes-and-messages">Fine-tunes and messages</h2>
-<p>Ask for a fine-tune and the agent starts the built-in LoRA recipe with
-<code>run_fine_tune</code>. It needs no script.</p>
-<p>Anvil messages the agent when its run ends, also if you cancel the run, decline
-or change the proposal, or quit Anvil during the run. A message waits up to 7 days for the
-agent to finish its turn or for you to open its chat again.</p>
+<p>You don't need a script for a fine-tune. Ask for one, and the agent uses the built-in LoRA
+recipe through <code>run_fine_tune</code>.</p>
+<p>When the run ends, Anvil messages the agent, so nobody has to sit and wait. The agent also
+hears about it if you cancel the run, decline or change the proposal, or quit Anvil halfway
+through. If the agent is busy or its chat is closed, the message waits for up to 7 days.</p>
 <h2 id="the-tools">The tools</h2>
-<p>Claude and Codex get Anvil's tools when they start in Anvil, in chats and in
-terminals. There is nothing to set up. For another agent, add a local stdio MCP
-server with the command <code>anvil</code> and the arguments <code>&#91;&quot;run&quot;, &quot;mcp&quot;]</code>. The tools reach
-only the host on the same machine.</p>
+<p>Claude and Codex get Anvil's tools as soon as they start in Anvil, in chats and in terminals,
+so there's nothing to set up. For any other agent, add a local stdio MCP server with the
+command <code>anvil</code> and the arguments <code>&#91;&quot;run&quot;, &quot;mcp&quot;]</code>. The tools only reach the Anvil on the same
+machine.</p>
 <div class="table-scroll"><table>
 <thead>
 <tr><th>Tools</th><th>Do</th></tr>
@@ -117,20 +115,21 @@ only the host on the same machine.</p>
 <tr><td><code>experiment_*</code>, <code>team_*</code>, <code>task_*</code></td><td>Experiments and agent teams</td></tr>
 </tbody>
 </table></div>
-<p>Answers are short by default. <code>run_get</code> with <code>full</code> gives everything.</p>
-<p>Logs, dataset rows, model answers and code can hold text that looks like an instruction. The
-tools that return them say that it is data. This lowers the risk, but an agent can still be misled.</p>
+<p>Answers are short by default. <code>run_get</code> with <code>full</code> gives you everything.</p>
+<p>Logs, dataset rows, model answers and code can contain text that looks like an instruction.
+The tools that return them tell the agent to treat it as data. That helps, but an agent can
+still be fooled.</p>
 <ul>
-<li><strong>Messages.</strong> The answer to a start says if Anvil will message the agent
-(<code>willNotify</code>), and why not. <code>anvil run wait &lt;id&gt;</code> waits for a run in a script.</li>
-<li><strong>Retries.</strong> A start with the same <code>requestId</code> starts one run, so an agent can
-safely repeat a call that failed. In an experiment, Anvil also refuses a run of
-an agent when one with the same setup, code, data and seed still waits or runs.</li>
-<li><strong>Experiments.</strong> A run that an agent starts joins the active experiment of its
-workspace, and uses its budget. The experiment <code>none</code> leaves a run out of it.</li>
-<li><strong>Data.</strong> Anvil refuses a run on this machine if a file in <code>data</code> does not exist.
-If Git ignores the file and it is only in the main project folder, the error gives
-its full path.</li>
+<li><strong>Messages.</strong> When an agent starts a run, the answer says whether Anvil will message it
+(<code>willNotify</code>), and if not, why. In a script, <code>anvil run wait &lt;id&gt;</code> waits for the run.</li>
+<li><strong>Retries.</strong> Starting twice with the same <code>requestId</code> gives you one run, so it's safe to
+repeat a call that failed. In an experiment, Anvil also refuses a run from an agent if one
+with the same setup, code, data and seed is already waiting or running.</li>
+<li><strong>Experiments.</strong> When an agent has an active experiment in its workspace, its runs join it
+and use its budget. To leave a run out, set the experiment to <code>none</code>.</li>
+<li><strong>Data.</strong> Anvil won't start a run on this machine if a file in <code>data</code> doesn't exist. If Git
+ignores the file and it's only in the main project folder, the error gives you its full
+path.</li>
 </ul>
 </div>
 <p class="docs-source"><a class="link" href="https://github.com/sjanney/Anvil/blob/main/docs/anvil/training.md">View the source on GitHub</a></p>

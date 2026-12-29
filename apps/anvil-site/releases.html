@@ -64,8 +64,8 @@
 <div class="opening-copy">
 <h1>Releases</h1>
 <div class="opening-side">
-<p>What each version brought. Anvil tells you when a new one is out, and installs it for you.</p>
-<p class="muted">All pictures show the newest version.</p>
+<p>What's new in Anvil, version by version. When a new one comes out, Anvil tells you and installs it for you.</p>
+<p class="muted">The pictures all show the newest version, so older features may have looked a little different back then.</p>
 <div class="actions"><a class="button button-primary" href="download.html">Download 2.0.31</a><a class="button button-secondary" href="roadmap.html">What comes next</a></div>
 </div>
 </div>
@@ -80,38 +80,38 @@
 <div class="release-copy">
 <time datetime="2026-12-29">December 29, 2026</time>
 <h2 class="heading-section" id="v2-0-31-title">2.0.31 <span class="tag">Latest</span></h2>
-<p>The biggest update so far, with 77 changes.</p>
+<p>Our biggest update so far, with 77 changes.</p>
 <a class="link" href="https://github.com/sjanney/Anvil/releases/tag/desktop-v2.0.31">Every change, on GitHub</a>
 </div>
 <div class="release-body">
 <ul class="showcases">
 <li class="showcase">
 <h3>A fair test</h3>
-<p>Experiments only call a setup better when luck can&#x27;t explain the gap. Anvil repeats each setup with new seeds and asks for a larger gap when you try more ideas. You also get a report of the whole experiment: one page to read in the morning, with every run and the reason it was tried.</p>
+<p>Anvil only calls a setup better if luck can&#x27;t explain the gap. Every setup runs a few times with new seeds, and the more ideas you try, the bigger the gap has to be. When it&#x27;s over, you get one page to read with your morning coffee. It has every run, and why it was tried.</p>
 <a class="link" href="docs/experiments.html">Read the guide</a>
 <figure class="docs-figure"><div class="docs-stage is-tools"><a class="zoom" href="assets/docs/experiment.webp"><img class="window" src="assets/docs/experiment.webp" width="539" height="750" style="--width: 539px" loading="lazy" alt="An experiment with three setups and three seeds each. Embedding 24 is better than the baseline, and dots show every seed." /></a></div></figure>
 </li>
 <li class="showcase">
 <h3>A better Playground</h3>
-<p>Ask follow-up questions, and read the answers while the models write them. Put your fine-tune next to the model it came from. Set a system prompt, the temperature and the longest answer. A small model stays loaded, so the next answer starts sooner.</p>
+<p>Ask follow-up questions, and watch the models write their answers. Put your fine-tune next to the model it came from and just start talking. You can set a system prompt, the temperature and the longest answer. Small models stay loaded, so you&#x27;re not left waiting for the next answer.</p>
 <a class="link" href="docs/playground-and-evals.html">Read the guide</a>
 <figure class="docs-figure"><div class="docs-stage is-foundry"><a class="zoom" href="assets/docs/playground.webp"><img class="window" src="assets/docs/playground.webp" width="940" height="608" style="--width: 940px" loading="lazy" alt="The Playground. A fine-tuned model and its base model answer the same support ticket." /></a></div></figure>
 </li>
 <li class="showcase">
 <h3>Nine dark themes</h3>
-<p>Nord, Dracula, Tokyo Night and six more. Try one on before you pick it. The charts, the terminal and the code editor change with the app. You can also make your own from one small file.</p>
+<p>Nord, Dracula, Tokyo Night and six more. You can try them on first. The charts, the terminal and the code editor all change along with the app. Don&#x27;t see your favorite? Make your own from one small file.</p>
 <a class="link" href="docs/themes.html">Read the guide</a>
 <figure class="docs-figure"><div class="docs-stage is-chimneys"><a class="zoom" href="assets/docs/themes.webp"><img class="window" src="assets/docs/themes.webp" width="900" height="760" style="--width: 900px" loading="lazy" alt="The same experiment in four themes: Nord, Tokyo Night, Gruvbox Dark and Rosé Pine." /></a></div></figure>
 </li>
 <li class="showcase">
-<h3>Test sets that keep their word</h3>
-<p>Save your examples under a name, and score every model on the same ones. A saved test set has versions, so old scores stay comparable. Count an answer as right by its number, a pattern or a phrase, then see which questions only one of two models got right.</p>
+<h3>Saved test sets</h3>
+<p>Give your examples a name, and score every model on the same ones. Test sets have versions now, so you can still compare last month&#x27;s scores. Mark answers by number, pattern or phrase, then look at the questions that only one of your two models got right.</p>
 <a class="link" href="docs/playground-and-evals.html#evals">Read the guide</a>
 <figure class="docs-figure"><div class="docs-stage is-plan"><a class="zoom" href="assets/docs/answers.webp"><img class="window" src="assets/docs/answers.webp" width="639" height="595" style="--width: 639px" loading="lazy" alt="Two evals compared: the fine-tuned model and its base model on the same 16 questions." /></a></div></figure>
 </li>
 <li class="showcase">
 <h3>Protected test sets</h3>
-<p>A run is refused if its training data holds a row of your test set. Anvil saves fingerprints of the rows, warns about near copies, and counts how often the set was scored.</p>
+<p>Anvil won&#x27;t start a run that has your test rows in its training data. It&#x27;s easy to train on your test by accident, and an agent might do it on purpose. Anvil keeps fingerprints of the rows, warns you about near copies, and counts how often the set was scored.</p>
 <a class="link" href="docs/protected-test-sets.html">Read the guide</a>
 <pre class="command" tabindex="0"><code>$ anvil protect check data/mixed.jsonl
 data/mixed.jsonl: 2 rows are in a protected test set (set exam, lines 12, 27).
@@ -119,27 +119,27 @@ data/mixed.jsonl: 3 rows look like rows of a protected test set (set exam, lines
 </li>
 <li class="showcase">
 <h3>One-button setup</h3>
-<p>Anvil installs what fine-tuning needs, and leaves your own Python alone. Before a run starts, it also checks your data for copies, cut-off rows, keys, card numbers and email addresses.</p>
+<p>Anvil installs what fine-tuning needs and doesn&#x27;t touch your own Python. It also looks through your data before a run starts, for copies, cut-off rows, keys, card numbers and email addresses. Better to find those before your model learns them.</p>
 <a class="link" href="docs/fine-tuning.html">Read the guide</a>
 <figure class="docs-figure"><div class="docs-stage is-foundry"><a class="zoom" href="assets/docs/review.webp"><img class="window" src="assets/docs/review.webp" width="670" height="615" style="--width: 670px" loading="lazy" alt="The review step of a new run. The data check says that training can use 600 of 600 rows." /></a></div></figure>
 </li>
 <li class="showcase">
 <h3>Results you can share</h3>
-<p>Export a run, open one from somebody else, or upload it to Hugging Face. The folder has the code, settings, versions and scores. Your data stays out, and you see every file first.</p>
+<p>Export a run, open someone else&#x27;s, or upload yours to Hugging Face. You get a folder with the code, settings, versions and scores. Your data stays out of it, and you see every file before it&#x27;s written.</p>
 <a class="link" href="docs/share-a-result.html">Read the guide</a>
 <figure class="docs-figure"><div class="docs-stage is-chimneys"><a class="zoom" href="assets/docs/export.webp"><img class="window" src="assets/docs/export.webp" width="508" height="418" style="--width: 508px" loading="lazy" alt="The Export result window. It lists five files in the folder and two files that stay out." /></a></div></figure>
 </li>
 </ul>
 <h3 class="release-more">Also in 2.0.31</h3>
 <ul class="release-list">
-<li><h4><a class="link" href="docs/audit.html">Audit a loop</a></h4><p><code>anvil audit</code> runs an agent&#x27;s kept changes again and says which hold up.</p></li>
-<li><h4><a class="link" href="docs/referee-plugin.html">Referee plugin</a></h4><p>The audit and protected test sets in Claude Code or Codex, without the app.</p></li>
-<li><h4><a class="link" href="docs/managing-runs.html#needs-you">Needs you</a></h4><p>Everything that waits for a person, in one list.</p></li>
-<li><h4><a class="link" href="docs/your-own-script.html#charts">Better charts</a></h4><p>Zoom, smooth, or draw them by time or by tokens.</p></li>
-<li><h4><a class="link" href="docs/managing-runs.html#names-tags-and-pins">Names, tags and pins</a></h4><p>Rename a run, tag it, keep it on top or archive it.</p></li>
-<li><h4><a class="link" href="docs/agents.html#lessons">Lessons</a></h4><p>Ask an agent to teach you overfitting, and it trains tiny models to show you.</p></li>
-<li><h4><a class="link" href="docs/managing-runs.html#repeat-and-resume">A branch from any run</a></h4><p>Get the exact code of a run back on a new Git branch.</p></li>
-<li><h4><a class="link" href="docs/experiments.html#baselines-and-restarts">Work that goes on</a></h4><p>An agent continues its experiment after Anvil restarts.</p></li>
+<li><h4><a class="link" href="docs/audit.html">Audit a loop</a></h4><p><code>anvil audit</code> runs an agent&#x27;s kept changes again and tells you which were real.</p></li>
+<li><h4><a class="link" href="docs/referee-plugin.html">Referee plugin</a></h4><p>The audit and protected test sets inside Claude Code or Codex, no app needed.</p></li>
+<li><h4><a class="link" href="docs/managing-runs.html#needs-you">Needs you</a></h4><p>Everything that&#x27;s waiting for you, in one list.</p></li>
+<li><h4><a class="link" href="docs/your-own-script.html#charts">Better charts</a></h4><p>Zoom in, smooth them out, or draw them by time or by tokens.</p></li>
+<li><h4><a class="link" href="docs/managing-runs.html#names-tags-and-pins">Names, tags and pins</a></h4><p>Rename a run, tag it, keep it at the top or put it away.</p></li>
+<li><h4><a class="link" href="docs/agents.html#lessons">Lessons</a></h4><p>Ask your agent what overfitting is, and it trains tiny models to show you.</p></li>
+<li><h4><a class="link" href="docs/managing-runs.html#repeat-and-resume">A branch from any run</a></h4><p>Get the exact code of an old run back, on a new Git branch.</p></li>
+<li><h4><a class="link" href="docs/experiments.html#baselines-and-restarts">Agents that carry on</a></h4><p>If Anvil restarts, your agent picks its experiment up again.</p></li>
 </ul>
 </div>
 </section>
@@ -147,34 +147,34 @@ data/mixed.jsonl: 3 rows look like rows of a protected test set (set exam, lines
 <div class="release-copy">
 <time datetime="2026-12-24">December 24, 2026</time>
 <h2 class="heading-section" id="v2-0-30-title">2.0.30</h2>
-<p>Results that repeat, and tools that agents find on their own.</p>
+<p>Runs you can repeat, and tools your agent finds by itself.</p>
 <a class="link" href="https://github.com/sjanney/Anvil/releases/tag/desktop-v2.0.30">Every change, on GitHub</a>
 </div>
 <div class="release-body">
 <ul class="showcases">
 <li class="showcase">
 <h3>Tools in every chat</h3>
-<p>Claude Code and Codex can train, test and compare models with nothing to set up. The runs that an agent starts are live cards in the chat, and it gets a message when one ends.</p>
+<p>Claude Code and Codex can train, test and compare models right away. There&#x27;s nothing to set up. When an agent starts a run, you see it live as a card in the chat. When it ends, the agent gets a message, so nobody has to sit and wait.</p>
 <a class="link" href="docs/agents.html">Read the guide</a>
 <figure class="docs-figure"><div class="docs-stage is-tools"><a class="zoom" href="assets/agent-chat.webp"><img class="window" src="assets/agent-chat.webp" width="800" height="600" style="--width: 800px" loading="lazy" alt="A chat with an agent. Its reply holds live cards for an eval and a training run." /></a></div><figcaption>This picture shows sample data.</figcaption></figure>
 </li>
 <li class="showcase">
 <h3>Safe checkpoints</h3>
-<p>Resume from the newest checkpoint, even if the app quit during training. Anvil copies each checkpoint into the folder of its run, and marks the one with the best score.</p>
+<p>Carry on from the newest checkpoint, even if the app quit in the middle of training. Anvil keeps a copy of every checkpoint in the folder of its run and marks the one with the best score, so you don&#x27;t have to remember which it was.</p>
 <a class="link" href="docs/your-own-script.html#checkpoints">Read the guide</a>
 <figure class="docs-figure"><div class="docs-stage is-foundry"><a class="zoom" href="assets/docs/checkpoints.webp"><img class="window" src="assets/docs/checkpoints.webp" width="639" height="290" style="--width: 639px" loading="lazy" alt="The Checkpoints tab with four checkpoints. The one at step 200 is marked as the best." /></a></div></figure>
 </li>
 <li class="showcase">
 <h3>A new start page</h3>
-<p>Say what you want to train, or start from a template.</p>
+<p>Just say what you want to train, or start from a template.</p>
 <a class="link" href="docs/">Read the guide</a>
 <figure class="docs-figure"><div class="docs-stage is-chimneys"><a class="zoom" href="assets/docs/new-chat.webp"><img class="window" src="assets/docs/new-chat.webp" width="780" height="460" style="--width: 780px" loading="lazy" alt="The New chat page, with a message box, three templates and the recent runs." /></a></div></figure>
 </li>
 </ul>
 <h3 class="release-more">Also in 2.0.30</h3>
 <ul class="release-list">
-<li><h4><a class="link" href="docs/managing-runs.html#repeat-and-resume">Repeatable runs</a></h4><p>The same settings and seed give the same numbers on a Mac.</p></li>
-<li><h4><a class="link" href="docs/other-machines.html#rented-gpus">Baseten</a></h4><p>A second place to rent a GPU. Tested with simulated machines only.</p></li>
+<li><h4><a class="link" href="docs/managing-runs.html#repeat-and-resume">Repeatable runs</a></h4><p>On a Mac, the same settings and seed give you the same numbers.</p></li>
+<li><h4><a class="link" href="docs/other-machines.html#rented-gpus">Baseten</a></h4><p>A second place to rent a GPU. So far, we&#x27;ve only tested it with simulated machines.</p></li>
 </ul>
 </div>
 </section>
@@ -182,35 +182,35 @@ data/mixed.jsonl: 3 rows look like rows of a protected test set (set exam, lines
 <div class="release-copy">
 <time datetime="2026-12-23">December 23, 2026</time>
 <h2 class="heading-section" id="v2-0-23-title">2.0.23</h2>
-<p>The first version you could download.</p>
+<p>The one that started it: the first version you could download.</p>
 <a class="link" href="https://github.com/sjanney/Anvil/releases/tag/desktop-v2.0.23">Every change, on GitHub</a>
 </div>
 <div class="release-body">
 <ul class="showcases">
 <li class="showcase">
 <h3>Local training</h3>
-<p>Start runs on your own computer, follow the loss live, and compare runs side by side.</p>
+<p>Train on your own computer, watch the loss fall, and compare runs side by side.</p>
 <a class="link" href="docs/compare-runs.html">Read the guide</a>
 <figure class="docs-figure"><div class="docs-stage is-tools"><a class="zoom" href="assets/docs/compare.webp"><img class="window" src="assets/docs/compare.webp" width="639" height="805" style="--width: 639px" loading="lazy" alt="Two runs compared: their curves in one chart, their results, and the one setting that changed." /></a></div></figure>
 </li>
 <li class="showcase">
 <h3>Agent teams</h3>
-<p>One agent splits up a job, and each worker gets its own branch.</p>
+<p>One agent splits up a big job, and each worker gets its own branch.</p>
 <a class="link" href="docs/agent-teams.html">Read the guide</a>
 <figure class="docs-figure"><div class="docs-stage is-foundry"><a class="zoom" href="assets/teams.webp"><img class="window" src="assets/teams.webp" width="430" height="440" style="--width: 430px" loading="lazy" alt="A team with four tasks: one is done, one is in work, one is blocked and one waits." /></a></div><figcaption>This picture shows sample data.</figcaption></figure>
 </li>
 <li class="showcase">
 <h3>Other machines</h3>
-<p>SSH machines and rented Runpod GPUs, with spending limits. Tested with simulated machines only.</p>
+<p>Your own machines over SSH, and rented Runpod GPUs with spending limits. So far, we&#x27;ve only tested this with simulated machines.</p>
 <a class="link" href="docs/other-machines.html">Read the guide</a>
 <figure class="docs-figure"><div class="docs-stage is-chimneys"><a class="zoom" href="assets/compute.webp"><img class="window" src="assets/compute.webp" width="1000" height="685" style="--width: 1000px" loading="lazy" alt="The Compute page: how busy two GPUs are, and which run used which machine." /></a></div><figcaption>This picture shows sample data.</figcaption></figure>
 </li>
 </ul>
 <h3 class="release-more">Also in 2.0.23</h3>
 <ul class="release-list">
-<li><h4><a class="link" href="docs/fine-tuning.html">Fine-tuning and Playground</a></h4><p>Train an open model on your own examples, then ask it and the original the same question.</p></li>
-<li><h4><a class="link" href="docs/experiments.html">Experiments</a></h4><p>Set a goal and a budget, and repeat each setup with new seeds.</p></li>
-<li><h4><a class="link" href="docs/agents.html">Runs started by agents</a></h4><p>An agent starts a run and gets a message when it ends.</p></li>
+<li><h4><a class="link" href="docs/fine-tuning.html">Fine-tuning and Playground</a></h4><p>Train an open model on your own examples, then ask it and the original the same thing.</p></li>
+<li><h4><a class="link" href="docs/experiments.html">Experiments</a></h4><p>Set a goal and a budget, and run each idea more than once.</p></li>
+<li><h4><a class="link" href="docs/agents.html">Runs started by agents</a></h4><p>Your agent can start a run, and it gets a message when it&#x27;s done.</p></li>
 </ul>
 </div>
 </section>

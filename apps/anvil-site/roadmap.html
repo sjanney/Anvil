@@ -6,14 +6,14 @@
 		<title>Anvil roadmap</title>
 		<meta
 			name="description"
-			content="What is out in Anvil, what is in progress and what comes next."
+			content="What's out in Anvil, what we're working on, and where we'd like to end up."
 		/>
 		<meta name="theme-color" content="#f5f2ec" />
 		<meta property="og:type" content="website" />
 		<meta property="og:title" content="Anvil roadmap" />
 		<meta
 			property="og:description"
-			content="What is out, what is in progress and what comes next."
+			content="What's out, what we're working on, and where we'd like to end up."
 		/>
 		<meta property="og:url" content="https://anvil-ide.vercel.app/roadmap.html" />
 		<meta property="og:site_name" content="Anvil" />
@@ -76,7 +76,7 @@
 <div class="opening-copy">
 <h1>Roadmap</h1>
 <div class="opening-side">
-<p>What's out, what we're working on, and where we want to end up. Each goal in a milestone links to its issue on GitHub. We don't set dates for things that aren't finished.</p>
+<p>Here's what's out, what we're working on, and where we'd like to end up. Every goal in a milestone links to its issue on GitHub, so you can follow along. You won't find dates for things that aren't finished, because we'd only get them wrong.</p>
 <p class="muted updated">Updated <time datetime="2026-12-29">December 29, 2026</time></p>
 </div>
 </div>
@@ -93,45 +93,45 @@
 <div class="timeline container">
 <div class="timeline-cover" aria-hidden="true"></div>
 <section class="phase is-released" id="released" aria-labelledby="released-title">
-<div class="phase-copy"><span class="status">Out now</span><h2 class="heading-section" id="released-title">Released</h2><p>Everything here is in the version you can download today.</p><a class="link" href="releases.html">See every release</a></div>
+<div class="phase-copy"><span class="status">Out now</span><h2 class="heading-section" id="released-title">Released</h2><p>All of this is in the version you can download today.</p><a class="link" href="releases.html">See every release</a></div>
 <ol class="events">
 <!-- releases -->
-<li class="event" id="v2-0-23" data-reveal><i class="node" aria-hidden="true"></i><time datetime="2026-12-23">December 23, 2026</time><h3>Anvil 2.0.23</h3><p>The first version you could download.</p>
+<li class="event" id="v2-0-23" data-reveal><i class="node" aria-hidden="true"></i><time datetime="2026-12-23">December 23, 2026</time><h3>Anvil 2.0.23</h3><p>The one that started it: the first version you could download.</p>
 <ul class="release-list">
-<li><h4><a class="link" href="docs/compare-runs.html">Local training</a></h4><p>Start runs on your own computer, follow the loss live, and compare runs side by side.</p></li>
-<li><h4><a class="link" href="docs/agent-teams.html">Agent teams</a></h4><p>One agent splits up a job, and each worker gets its own branch.</p></li>
-<li><h4><a class="link" href="docs/other-machines.html">Other machines</a></h4><p>SSH machines and rented Runpod GPUs, with spending limits. Tested with simulated machines only.</p></li>
-<li><h4><a class="link" href="docs/fine-tuning.html">Fine-tuning and Playground</a></h4><p>Train an open model on your own examples, then ask it and the original the same question.</p></li>
-<li><h4><a class="link" href="docs/experiments.html">Experiments</a></h4><p>Set a goal and a budget, and repeat each setup with new seeds.</p></li>
-<li><h4><a class="link" href="docs/agents.html">Runs started by agents</a></h4><p>An agent starts a run and gets a message when it ends.</p></li>
+<li><h4><a class="link" href="docs/compare-runs.html">Local training</a></h4><p>Train on your own computer, watch the loss fall, and compare runs side by side.</p></li>
+<li><h4><a class="link" href="docs/agent-teams.html">Agent teams</a></h4><p>One agent splits up a big job, and each worker gets its own branch.</p></li>
+<li><h4><a class="link" href="docs/other-machines.html">Other machines</a></h4><p>Your own machines over SSH, and rented Runpod GPUs with spending limits. So far, we&#x27;ve only tested this with simulated machines.</p></li>
+<li><h4><a class="link" href="docs/fine-tuning.html">Fine-tuning and Playground</a></h4><p>Train an open model on your own examples, then ask it and the original the same thing.</p></li>
+<li><h4><a class="link" href="docs/experiments.html">Experiments</a></h4><p>Set a goal and a budget, and run each idea more than once.</p></li>
+<li><h4><a class="link" href="docs/agents.html">Runs started by agents</a></h4><p>Your agent can start a run, and it gets a message when it&#x27;s done.</p></li>
 </ul>
 <a class="link" href="releases.html#v2-0-23">See it in pictures</a></li>
-<li class="event" id="v2-0-30" data-reveal><i class="node" aria-hidden="true"></i><time datetime="2026-12-24">December 24, 2026</time><h3>Anvil 2.0.30</h3><p>Results that repeat, and tools that agents find on their own.</p>
+<li class="event" id="v2-0-30" data-reveal><i class="node" aria-hidden="true"></i><time datetime="2026-12-24">December 24, 2026</time><h3>Anvil 2.0.30</h3><p>Runs you can repeat, and tools your agent finds by itself.</p>
 <ul class="release-list">
-<li><h4><a class="link" href="docs/agents.html">Tools in every chat</a></h4><p>Claude Code and Codex can train, test and compare models with nothing to set up.</p></li>
-<li><h4><a class="link" href="docs/your-own-script.html#checkpoints">Safe checkpoints</a></h4><p>Resume from the newest checkpoint, even if the app quit during training.</p></li>
-<li><h4><a class="link" href="docs/">A new start page</a></h4><p>Say what you want to train, or start from a template.</p></li>
-<li><h4><a class="link" href="docs/managing-runs.html#repeat-and-resume">Repeatable runs</a></h4><p>The same settings and seed give the same numbers on a Mac.</p></li>
-<li><h4><a class="link" href="docs/other-machines.html#rented-gpus">Baseten</a></h4><p>A second place to rent a GPU. Tested with simulated machines only.</p></li>
+<li><h4><a class="link" href="docs/agents.html">Tools in every chat</a></h4><p>Claude Code and Codex can train, test and compare models right away. There&#x27;s nothing to set up.</p></li>
+<li><h4><a class="link" href="docs/your-own-script.html#checkpoints">Safe checkpoints</a></h4><p>Carry on from the newest checkpoint, even if the app quit in the middle of training.</p></li>
+<li><h4><a class="link" href="docs/">A new start page</a></h4><p>Just say what you want to train, or start from a template.</p></li>
+<li><h4><a class="link" href="docs/managing-runs.html#repeat-and-resume">Repeatable runs</a></h4><p>On a Mac, the same settings and seed give you the same numbers.</p></li>
+<li><h4><a class="link" href="docs/other-machines.html#rented-gpus">Baseten</a></h4><p>A second place to rent a GPU. So far, we&#x27;ve only tested it with simulated machines.</p></li>
 </ul>
 <a class="link" href="releases.html#v2-0-30">See it in pictures</a></li>
-<li class="event" id="v2-0-31" data-reveal><i class="node" aria-hidden="true"></i><time datetime="2026-12-29">December 29, 2026</time><h3>Anvil 2.0.31 <span class="tag">Latest</span></h3><p>The biggest update so far, with 77 changes.</p>
+<li class="event" id="v2-0-31" data-reveal><i class="node" aria-hidden="true"></i><time datetime="2026-12-29">December 29, 2026</time><h3>Anvil 2.0.31 <span class="tag">Latest</span></h3><p>Our biggest update so far, with 77 changes.</p>
 <ul class="release-list">
-<li><h4><a class="link" href="docs/experiments.html">A fair test</a></h4><p>Experiments only call a setup better when luck can&#x27;t explain the gap.</p></li>
-<li><h4><a class="link" href="docs/playground-and-evals.html">A better Playground</a></h4><p>Ask follow-up questions, and read the answers while the models write them.</p></li>
-<li><h4><a class="link" href="docs/themes.html">Nine dark themes</a></h4><p>Nord, Dracula, Tokyo Night and six more. Try one on before you pick it.</p></li>
-<li><h4><a class="link" href="docs/playground-and-evals.html#evals">Test sets that keep their word</a></h4><p>Save your examples under a name, and score every model on the same ones.</p></li>
-<li><h4><a class="link" href="docs/protected-test-sets.html">Protected test sets</a></h4><p>A run is refused if its training data holds a row of your test set.</p></li>
-<li><h4><a class="link" href="docs/fine-tuning.html">One-button setup</a></h4><p>Anvil installs what fine-tuning needs, and leaves your own Python alone.</p></li>
-<li><h4><a class="link" href="docs/share-a-result.html">Results you can share</a></h4><p>Export a run, open one from somebody else, or upload it to Hugging Face.</p></li>
-<li><h4><a class="link" href="docs/audit.html">Audit a loop</a></h4><p><code>anvil audit</code> runs an agent&#x27;s kept changes again and says which hold up.</p></li>
-<li><h4><a class="link" href="docs/referee-plugin.html">Referee plugin</a></h4><p>The audit and protected test sets in Claude Code or Codex, without the app.</p></li>
-<li><h4><a class="link" href="docs/managing-runs.html#needs-you">Needs you</a></h4><p>Everything that waits for a person, in one list.</p></li>
-<li><h4><a class="link" href="docs/your-own-script.html#charts">Better charts</a></h4><p>Zoom, smooth, or draw them by time or by tokens.</p></li>
-<li><h4><a class="link" href="docs/managing-runs.html#names-tags-and-pins">Names, tags and pins</a></h4><p>Rename a run, tag it, keep it on top or archive it.</p></li>
-<li><h4><a class="link" href="docs/agents.html#lessons">Lessons</a></h4><p>Ask an agent to teach you overfitting, and it trains tiny models to show you.</p></li>
-<li><h4><a class="link" href="docs/managing-runs.html#repeat-and-resume">A branch from any run</a></h4><p>Get the exact code of a run back on a new Git branch.</p></li>
-<li><h4><a class="link" href="docs/experiments.html#baselines-and-restarts">Work that goes on</a></h4><p>An agent continues its experiment after Anvil restarts.</p></li>
+<li><h4><a class="link" href="docs/experiments.html">A fair test</a></h4><p>Anvil only calls a setup better if luck can&#x27;t explain the gap.</p></li>
+<li><h4><a class="link" href="docs/playground-and-evals.html">A better Playground</a></h4><p>Ask follow-up questions, and watch the models write their answers.</p></li>
+<li><h4><a class="link" href="docs/themes.html">Nine dark themes</a></h4><p>Nord, Dracula, Tokyo Night and six more. You can try them on first.</p></li>
+<li><h4><a class="link" href="docs/playground-and-evals.html#evals">Saved test sets</a></h4><p>Give your examples a name, and score every model on the same ones.</p></li>
+<li><h4><a class="link" href="docs/protected-test-sets.html">Protected test sets</a></h4><p>Anvil won&#x27;t start a run that has your test rows in its training data.</p></li>
+<li><h4><a class="link" href="docs/fine-tuning.html">One-button setup</a></h4><p>Anvil installs what fine-tuning needs and doesn&#x27;t touch your own Python.</p></li>
+<li><h4><a class="link" href="docs/share-a-result.html">Results you can share</a></h4><p>Export a run, open someone else&#x27;s, or upload yours to Hugging Face.</p></li>
+<li><h4><a class="link" href="docs/audit.html">Audit a loop</a></h4><p><code>anvil audit</code> runs an agent&#x27;s kept changes again and tells you which were real.</p></li>
+<li><h4><a class="link" href="docs/referee-plugin.html">Referee plugin</a></h4><p>The audit and protected test sets inside Claude Code or Codex, no app needed.</p></li>
+<li><h4><a class="link" href="docs/managing-runs.html#needs-you">Needs you</a></h4><p>Everything that&#x27;s waiting for you, in one list.</p></li>
+<li><h4><a class="link" href="docs/your-own-script.html#charts">Better charts</a></h4><p>Zoom in, smooth them out, or draw them by time or by tokens.</p></li>
+<li><h4><a class="link" href="docs/managing-runs.html#names-tags-and-pins">Names, tags and pins</a></h4><p>Rename a run, tag it, keep it at the top or put it away.</p></li>
+<li><h4><a class="link" href="docs/agents.html#lessons">Lessons</a></h4><p>Ask your agent what overfitting is, and it trains tiny models to show you.</p></li>
+<li><h4><a class="link" href="docs/managing-runs.html#repeat-and-resume">A branch from any run</a></h4><p>Get the exact code of an old run back, on a new Git branch.</p></li>
+<li><h4><a class="link" href="docs/experiments.html#baselines-and-restarts">Agents that carry on</a></h4><p>If Anvil restarts, your agent picks its experiment up again.</p></li>
 </ul>
 <a class="link" href="releases.html#v2-0-31">See it in pictures</a></li>
 <!-- /releases -->
@@ -140,51 +140,51 @@
 <p class="today" data-reveal><i class="node" aria-hidden="true"></i>Today</p>
 <section class="phase" id="trust" aria-labelledby="trust-title">
 <i class="node" data-reveal aria-hidden="true"></i>
-<div class="phase-copy"><span class="status">Milestone 1</span><h2 class="heading-section" id="trust-title">Trust</h2><p>Numbers you can rely on, checkpoints that survive, and no surprises about your data.</p><a class="link" href="https://github.com/sjanney/Anvil/milestone/1">View milestone</a></div>
+<div class="phase-copy"><span class="status">Milestone 1</span><h2 class="heading-section" id="trust-title">Trust</h2><p>If you can't trust the numbers, nothing else matters. So this comes first: honest results, checkpoints that survive, and no surprises about your data.</p><a class="link" href="https://github.com/sjanney/Anvil/milestone/1">View milestone</a></div>
 <ul class="goals">
-<li data-reveal><a class="goal is-done" href="https://github.com/sjanney/Anvil/issues/10"><span class="state">Done</span><h3>Repeatable runs</h3><p>The same settings and seed give the same numbers on a Mac.</p><span class="goal-link">Issue #10</span></a></li>
-<li data-reveal><a class="goal is-done" href="https://github.com/sjanney/Anvil/issues/11"><span class="state">Done</span><h3>Safe checkpoints</h3><p>Resuming always uses the newest checkpoint, even if the app quit during training.</p><span class="goal-link">Issue #11</span></a></li>
-<li data-reveal><a class="goal is-started" href="https://github.com/sjanney/Anvil/issues/12"><span class="state">In progress</span><h3>Fair comparisons</h3><p>A change that does nothing is called better in at most 5% of experiments.</p><dl><div><dt>Out now</dt><dd>A fair test in every experiment. It gives a reason and says how many seeds are missing.</dd></div><div><dt>Still to do</dt><dd>Saying why two runs weren't grouped together.</dd></div></dl><span class="goal-link">Issue #12</span></a></li>
-<li data-reveal><a class="goal is-started" href="https://github.com/sjanney/Anvil/issues/13"><span class="state">In progress</span><h3>Clear privacy</h3><p>You know what Anvil saves and who it contacts.</p><dl><div><dt>Out now</dt><dd>The README lists every service we know of, and you see what a run saves before it starts.</dd></div><div><dt>Still to do</dt><dd>An automatic check of everything the app contacts.</dd></div></dl><span class="goal-link">Issue #13</span></a></li>
-<li data-reveal><a class="goal is-started" href="https://github.com/sjanney/Anvil/issues/14"><span class="state">In progress</span><h3>Separate from Paradev</h3><p>Both apps work on one computer without getting in each other's way.</p><dl><div><dt>Out now</dt><dd>Each app has its own skills. Cloud features that Anvil doesn't have are hidden.</dd></div><div><dt>Still to do</dt><dd>Taking Paradev's name and cloud steps out of the last few skills.</dd></div></dl><span class="goal-link">Issue #14</span></a></li>
+<li data-reveal><a class="goal is-done" href="https://github.com/sjanney/Anvil/issues/10"><span class="state">Done</span><h3>Repeatable runs</h3><p>Run it again on a Mac with the same settings and seed, and you get the same numbers.</p><span class="goal-link">Issue #10</span></a></li>
+<li data-reveal><a class="goal is-done" href="https://github.com/sjanney/Anvil/issues/11"><span class="state">Done</span><h3>Safe checkpoints</h3><p>You always carry on from the newest checkpoint, even if the app quit in the middle of training.</p><span class="goal-link">Issue #11</span></a></li>
+<li data-reveal><a class="goal is-started" href="https://github.com/sjanney/Anvil/issues/12"><span class="state">In progress</span><h3>Fair comparisons</h3><p>A change that does nothing is called better in at most 5% of experiments.</p><dl><div><dt>Out now</dt><dd>A fair test in every experiment. It tells you why, and how many more seeds you'd need.</dd></div><div><dt>Still to do</dt><dd>Telling you why two runs weren't grouped together.</dd></div></dl><span class="goal-link">Issue #12</span></a></li>
+<li data-reveal><a class="goal is-started" href="https://github.com/sjanney/Anvil/issues/13"><span class="state">In progress</span><h3>Clear privacy</h3><p>You know what Anvil saves and who it talks to.</p><dl><div><dt>Out now</dt><dd>The README lists every service we know of, and you see what a run saves before it starts.</dd></div><div><dt>Still to do</dt><dd>An automatic check of everything the app connects to.</dd></div></dl><span class="goal-link">Issue #13</span></a></li>
+<li data-reveal><a class="goal is-started" href="https://github.com/sjanney/Anvil/issues/14"><span class="state">In progress</span><h3>Separate from Paradev</h3><p>Use both apps on one computer without them getting in each other's way.</p><dl><div><dt>Out now</dt><dd>Each app has its own skills. Cloud features that Anvil doesn't have are hidden.</dd></div><div><dt>Still to do</dt><dd>Taking Paradev's name and cloud steps out of the last few skills.</dd></div></dl><span class="goal-link">Issue #14</span></a></li>
 </ul>
 </section>
 <section class="phase" id="daily-use" aria-labelledby="daily-use-title">
 <i class="node" data-reveal aria-hidden="true"></i>
-<div class="phase-copy"><span class="status">Milestone 2</span><h2 class="heading-section" id="daily-use-title">Daily use</h2><p>Less setup, fewer interruptions, and screens that help.</p><a class="link" href="https://github.com/sjanney/Anvil/milestone/2">View milestone</a></div>
+<div class="phase-copy"><span class="status">Milestone 2</span><h2 class="heading-section" id="daily-use-title">Daily use</h2><p>The small things you notice every day: less setup, fewer interruptions, and screens that actually help.</p><a class="link" href="https://github.com/sjanney/Anvil/milestone/2">View milestone</a></div>
 <ul class="goals">
-<li data-reveal><a class="goal is-done" href="https://github.com/sjanney/Anvil/issues/18"><span class="state">Done</span><h3>Runs and logs</h3><p>Read the start of a log while the run still writes to it, and keep your place after a restart.</p><span class="goal-link">Issue #18</span></a></li>
-<li data-reveal><a class="goal is-started" href="https://github.com/sjanney/Anvil/issues/15"><span class="state">In progress</span><h3>Tools for every agent chat</h3><p>A new Claude or Codex chat can train, test and compare models with no setup.</p><dl><div><dt>Out now</dt><dd>All the tools, in chats and terminals.</dd></div><div><dt>Still to do</dt><dd>Watching a signed-in agent do a whole job, and fix a run that failed.</dd></div></dl><span class="goal-link">Issue #15</span></a></li>
-<li data-reveal><a class="goal is-started" href="https://github.com/sjanney/Anvil/issues/16"><span class="state">In progress</span><h3>Overnight work</h3><p>An experiment finishes, or says why it stopped.</p><dl><div><dt>Out now</dt><dd>Work goes on after a restart or a usage limit, and Anvil notices when an experiment stalls.</dd></div><div><dt>Still to do</dt><dd>A full test night with both of those in it.</dd></div></dl><span class="goal-link">Issue #16</span></a></li>
-<li data-reveal><a class="goal is-started" href="https://github.com/sjanney/Anvil/issues/17"><span class="state">In progress</span><h3>An easy first run</h3><p>Train a first model on a Mac without opening a terminal.</p><dl><div><dt>Out now</dt><dd>A setup button, a short tour, and clear reasons when a download fails.</dd></div><div><dt>Still to do</dt><dd>An estimate of time and memory before you start.</dd></div></dl><span class="goal-link">Issue #17</span></a></li>
+<li data-reveal><a class="goal is-done" href="https://github.com/sjanney/Anvil/issues/18"><span class="state">Done</span><h3>Runs and logs</h3><p>Read a log from the top while the run is still writing to it, and don't lose your place after a restart.</p><span class="goal-link">Issue #18</span></a></li>
+<li data-reveal><a class="goal is-started" href="https://github.com/sjanney/Anvil/issues/15"><span class="state">In progress</span><h3>Tools for every agent chat</h3><p>Open a new Claude or Codex chat, and it can already train, test and compare models.</p><dl><div><dt>Out now</dt><dd>All the tools, in chats and terminals.</dd></div><div><dt>Still to do</dt><dd>Watching a signed-in agent do a whole job from start to end, including fixing a run that failed.</dd></div></dl><span class="goal-link">Issue #15</span></a></li>
+<li data-reveal><a class="goal is-started" href="https://github.com/sjanney/Anvil/issues/16"><span class="state">In progress</span><h3>Overnight work</h3><p>In the morning, the experiment is done, or you know why it isn't.</p><dl><div><dt>Out now</dt><dd>Agents carry on after a restart or a usage limit, and Anvil notices when an experiment stalls.</dd></div><div><dt>Still to do</dt><dd>A whole night of testing with both of those in it.</dd></div></dl><span class="goal-link">Issue #16</span></a></li>
+<li data-reveal><a class="goal is-started" href="https://github.com/sjanney/Anvil/issues/17"><span class="state">In progress</span><h3>An easy first run</h3><p>Train your first model on a Mac without ever opening a terminal.</p><dl><div><dt>Out now</dt><dd>A setup button, a short tour, and clear reasons when a download fails.</dd></div><div><dt>Still to do</dt><dd>An estimate of time and memory before you start.</dd></div></dl><span class="goal-link">Issue #17</span></a></li>
 <li data-reveal><a class="goal is-started" href="https://github.com/sjanney/Anvil/issues/19"><span class="state">In progress</span><h3>Playground and evals</h3><p>Quick answers, and scores you can trust.</p><dl><div><dt>Out now</dt><dd>Follow-ups, saved test sets, and scoring by number or pattern.</dd></div><div><dt>Still to do</dt><dd>Checking that a second answer starts in under a second on an M4 Pro.</dd></div></dl><span class="goal-link">Issue #19</span></a></li>
 <li data-reveal><a class="goal is-started" href="https://github.com/sjanney/Anvil/issues/20"><span class="state">In progress</span><h3>Charts and speed</h3><p>See the whole run, and what slows it down.</p><dl><div><dt>Out now</dt><dd>Zoom, smoothing, and charts by time or tokens.</dd></div><div><dt>Still to do</dt><dd>Batch size settings, and a note that names the bottleneck.</dd></div></dl><span class="goal-link">Issue #20</span></a></li>
-<li data-reveal><a class="goal is-started" href="https://github.com/sjanney/Anvil/issues/38"><span class="state">In progress</span><h3>Themes</h3><p>Every training page follows the theme you pick.</p><dl><div><dt>Out now</dt><dd>Eleven dark themes, with a preview before you apply one.</dd></div><div><dt>Still to do</dt><dd>A theme of Anvil's own.</dd></div></dl><span class="goal-link">Issue #38</span></a></li>
-<li data-reveal><a class="goal is-started" href="https://github.com/sjanney/Anvil/issues/48"><span class="state">In progress</span><h3>Tasks screen</h3><p>Every control on the page works without a cloud account.</p><dl><div><dt>Out now</dt><dd>Tasks no longer freeze the app.</dd></div><div><dt>Still to do</dt><dd>The tab with GitHub issues.</dd></div></dl><span class="goal-link">Issue #48</span></a></li>
-<li data-reveal><a class="goal is-planned" href="https://github.com/sjanney/Anvil/issues/40"><span class="state">Planned</span><h3>Training templates</h3><p>Go from the home screen to a trained, tested model without writing a prompt or finding data.</p><span class="goal-link">Issue #40</span></a></li>
+<li data-reveal><a class="goal is-started" href="https://github.com/sjanney/Anvil/issues/38"><span class="state">In progress</span><h3>Themes</h3><p>Pick a theme, and every training page follows it.</p><dl><div><dt>Out now</dt><dd>Eleven dark themes, with a preview before you apply one.</dd></div><div><dt>Still to do</dt><dd>A theme of Anvil's own.</dd></div></dl><span class="goal-link">Issue #38</span></a></li>
+<li data-reveal><a class="goal is-started" href="https://github.com/sjanney/Anvil/issues/48"><span class="state">In progress</span><h3>Tasks screen</h3><p>Everything on the page works without a cloud account.</p><dl><div><dt>Out now</dt><dd>Tasks no longer freeze the app.</dd></div><div><dt>Still to do</dt><dd>The tab with GitHub issues.</dd></div></dl><span class="goal-link">Issue #48</span></a></li>
+<li data-reveal><a class="goal is-planned" href="https://github.com/sjanney/Anvil/issues/40"><span class="state">Planned</span><h3>Training templates</h3><p>Go from the home screen to a trained, tested model without writing a prompt or hunting for data.</p><span class="goal-link">Issue #40</span></a></li>
 </ul>
 </section>
 <section class="phase" id="big-features" aria-labelledby="big-features-title">
 <i class="node" data-reveal aria-hidden="true"></i>
-<div class="phase-copy"><span class="status">Milestone 3</span><h2 class="heading-section" id="big-features-title">Big features</h2><p>Research that runs overnight, tools for your data, and models you can take with you.</p><a class="link" href="https://github.com/sjanney/Anvil/milestone/3">View milestone</a></div>
+<div class="phase-copy"><span class="status">Milestone 3</span><h2 class="heading-section" id="big-features-title">Big features</h2><p>The ones we're most excited about: research that runs overnight, tools for your data, and models you can take with you.</p><a class="link" href="https://github.com/sjanney/Anvil/milestone/3">View milestone</a></div>
 <ul class="goals">
-<li data-reveal><a class="goal is-started" href="https://github.com/sjanney/Anvil/issues/23"><span class="state">In progress</span><h3>Overnight research</h3><p>Agents work toward a goal while you sleep, and you read the report in the morning.</p><dl><div><dt>Out now</dt><dd>The report, where every number links to its run.</dd></div><div><dt>Still to do</dt><dd>Sweeps, a notebook of ideas, and a budget kept back for the final check.</dd></div></dl><span class="goal-link">Issue #23</span></a></li>
-<li data-reveal><a class="goal is-started" href="https://github.com/sjanney/Anvil/issues/24"><span class="state">In progress</span><h3>Protected test sets</h3><p>The model never trains on its own exam.</p><dl><div><dt>Out now</dt><dd>Runs with test rows are refused, and Anvil counts how often a set was used.</dd></div><div><dt>Still to do</dt><dd>Removing the leaked rows for you.</dd></div></dl><span class="goal-link">Issue #24</span></a></li>
+<li data-reveal><a class="goal is-started" href="https://github.com/sjanney/Anvil/issues/23"><span class="state">In progress</span><h3>Overnight research</h3><p>Your agents work toward a goal while you sleep, and you read the report over breakfast.</p><dl><div><dt>Out now</dt><dd>The report, where every number links to its run.</dd></div><div><dt>Still to do</dt><dd>Sweeps, a notebook of ideas, and a budget kept back for the final check.</dd></div></dl><span class="goal-link">Issue #23</span></a></li>
+<li data-reveal><a class="goal is-started" href="https://github.com/sjanney/Anvil/issues/24"><span class="state">In progress</span><h3>Protected test sets</h3><p>The model never trains on its own exam.</p><dl><div><dt>Out now</dt><dd>Anvil refuses runs with test rows in them, and counts how often a set was used.</dd></div><div><dt>Still to do</dt><dd>Removing the leaked rows for you.</dd></div></dl><span class="goal-link">Issue #24</span></a></li>
 <li data-reveal><a class="goal is-started" href="https://github.com/sjanney/Anvil/issues/25"><span class="state">In progress</span><h3>Dataset workbench</h3><p>See, check and clean your data in the app.</p><dl><div><dt>Out now</dt><dd>A check for copies, cut-off rows and private information.</dd></div><div><dt>Still to do</dt><dd>A view of the data as the model sees it, and versions.</dd></div></dl><span class="goal-link">Issue #25</span></a></li>
-<li data-reveal><a class="goal is-started" href="https://github.com/sjanney/Anvil/issues/28"><span class="state">In progress</span><h3>Results others can rerun</h3><p>Someone else can run your result and compare the score.</p><dl><div><dt>Out now</dt><dd>Export, open and rerun, and private uploads to Hugging Face.</dd></div><div><dt>Still to do</dt><dd>A test with two real computers.</dd></div></dl><span class="goal-link">Issue #28</span></a></li>
-<li data-reveal><a class="goal is-started" href="https://github.com/sjanney/Anvil/issues/32"><span class="state">In progress</span><h3>One inbox</h3><p>Nothing waits for you without showing up in one list.</p><dl><div><dt>Out now</dt><dd>The Needs you list, plus names, tags, pins and an archive for runs.</dd></div><div><dt>Still to do</dt><dd>Jumping straight to the error in a log.</dd></div></dl><span class="goal-link">Issue #32</span></a></li>
-<li data-reveal><a class="goal is-started" href="https://github.com/sjanney/Anvil/issues/33"><span class="state">In progress</span><h3>Learning mode</h3><p>Short lessons that use real runs.</p><dl><div><dt>Out now</dt><dd>Five lessons with an agent, and plain explanations of training words.</dd></div><div><dt>Still to do</dt><dd>Trying them with real students.</dd></div></dl><span class="goal-link">Issue #33</span></a></li>
+<li data-reveal><a class="goal is-started" href="https://github.com/sjanney/Anvil/issues/28"><span class="state">In progress</span><h3>Results others can rerun</h3><p>Someone else can run your result themselves and see if they get the same score.</p><dl><div><dt>Out now</dt><dd>Export, open and rerun, and private uploads to Hugging Face.</dd></div><div><dt>Still to do</dt><dd>A test with two real computers.</dd></div></dl><span class="goal-link">Issue #28</span></a></li>
+<li data-reveal><a class="goal is-started" href="https://github.com/sjanney/Anvil/issues/32"><span class="state">In progress</span><h3>One inbox</h3><p>If something's waiting for you, it's in one list.</p><dl><div><dt>Out now</dt><dd>The Needs you list, plus names, tags, pins and an archive for runs.</dd></div><div><dt>Still to do</dt><dd>Jumping straight to the error in a log.</dd></div></dl><span class="goal-link">Issue #32</span></a></li>
+<li data-reveal><a class="goal is-started" href="https://github.com/sjanney/Anvil/issues/33"><span class="state">In progress</span><h3>Learning mode</h3><p>Short lessons with real runs instead of slides.</p><dl><div><dt>Out now</dt><dd>Five lessons with an agent, and plain explanations of training words.</dd></div><div><dt>Still to do</dt><dd>Trying them with real students.</dd></div></dl><span class="goal-link">Issue #33</span></a></li>
 <li data-reveal><a class="goal is-started" href="https://github.com/sjanney/Anvil/issues/74"><span class="state">In progress</span><h3>Cards you can try</h3><p>Move a control in the chat, see what changes, and send your choice back.</p><dl><div><dt>Out now</dt><dd>A calmer New chat page.</dd></div><div><dt>Still to do</dt><dd>The cards, such as what a LoRA rank changes.</dd></div></dl><span class="goal-link">Issue #74</span></a></li>
-<li data-reveal><a class="goal is-planned" href="https://github.com/sjanney/Anvil/issues/27"><span class="state">Planned</span><h3>Export to Ollama and LM Studio</h3><p>Use your model in other apps, with a check that it still answers correctly.</p><span class="goal-link">Issue #27</span></a></li>
-<li data-reveal><a class="goal is-planned" href="https://github.com/sjanney/Anvil/issues/26"><span class="state">Planned</span><h3>Many ideas at once</h3><p>Several agents test different ideas in one experiment, ranked in one list.</p><span class="goal-link">Issue #26</span></a></li>
-<li data-reveal><a class="goal is-planned" href="https://github.com/sjanney/Anvil/issues/29"><span class="state">Planned</span><h3>Standard benchmarks</h3><p>See if a fine-tune got better at its task but worse at everything else.</p><span class="goal-link">Issue #29</span></a></li>
-<li data-reveal><a class="goal is-planned" href="https://github.com/sjanney/Anvil/issues/30"><span class="state">Planned</span><h3>Train from preferences</h3><p>The answers you pick in the Playground become training data for DPO.</p><span class="goal-link">Issue #30</span></a></li>
+<li data-reveal><a class="goal is-planned" href="https://github.com/sjanney/Anvil/issues/27"><span class="state">Planned</span><h3>Export to Ollama and LM Studio</h3><p>Use your model in other apps, and check that it still gives the right answers there.</p><span class="goal-link">Issue #27</span></a></li>
+<li data-reveal><a class="goal is-planned" href="https://github.com/sjanney/Anvil/issues/26"><span class="state">Planned</span><h3>Many ideas at once</h3><p>Several agents each try their own idea in one experiment, and you see them ranked in one list.</p><span class="goal-link">Issue #26</span></a></li>
+<li data-reveal><a class="goal is-planned" href="https://github.com/sjanney/Anvil/issues/29"><span class="state">Planned</span><h3>Standard benchmarks</h3><p>Find out if your fine-tune got better at its task but worse at everything else.</p><span class="goal-link">Issue #29</span></a></li>
+<li data-reveal><a class="goal is-planned" href="https://github.com/sjanney/Anvil/issues/30"><span class="state">Planned</span><h3>Train from preferences</h3><p>Pick the answer you like better in the Playground, and it becomes training data for DPO.</p><span class="goal-link">Issue #30</span></a></li>
 <li data-reveal><a class="goal is-planned" href="https://github.com/sjanney/Anvil/issues/31"><span class="state">Planned</span><h3>Unsloth and Axolotl</h3><p>Train one dataset with different engines, and compare them in one chart.</p><span class="goal-link">Issue #31</span></a></li>
 </ul>
 </section>
 <section class="phase" id="contribute" aria-labelledby="contribute-title">
 <i class="node" data-reveal aria-hidden="true"></i>
-<div class="phase-copy"><span class="status">Help wanted</span><h2 class="heading-section" id="contribute-title">You can help</h2><p>We don't have the hardware or accounts to test these. If you do, we'd love a hand.</p><a class="link" href="docs/contributing.html">Contributing guide</a></div>
+<div class="phase-copy"><span class="status">Help wanted</span><h2 class="heading-section" id="contribute-title">You can help</h2><p>We don't have the hardware or the accounts to test these ourselves. If you do, we'd love a hand.</p><a class="link" href="docs/contributing.html">Contributing guide</a></div>
 <ul class="goals">
 <li data-reveal><a class="goal is-planned" href="https://github.com/sjanney/Anvil/issues/41"><span class="state">Planned</span><h3>Windows</h3><p>Install Anvil on Windows, fine-tune a small model, then stop and resume it.</p><span class="goal-link">Issue #41</span></a></li>
 <li data-reveal><a class="goal is-started" href="https://github.com/sjanney/Anvil/issues/6"><span class="state">In progress</span><h3>Rented GPUs</h3><p>One real run on Runpod and on Baseten.</p><dl><div><dt>Out now</dt><dd>Both are in the app, tested with simulated machines.</dd></div><div><dt>Still to do</dt><dd>A real run, and proof that the machine is gone afterwards.</dd></div></dl><span class="goal-link">Issue #6</span></a></li>
@@ -193,36 +193,36 @@
 </section>
 <section class="phase" id="someday" aria-labelledby="someday-title">
 <i class="node" data-reveal aria-hidden="true"></i>
-<div class="phase-copy"><span class="status">Ideas</span><h2 class="heading-section" id="someday-title">Someday</h2><p>Things we'd love to build. They're ideas, not plans, and some may never happen.</p><a class="link" href="https://github.com/sjanney/Anvil/issues/new/choose">Tell us which you want</a></div>
+<div class="phase-copy"><span class="status">Ideas</span><h2 class="heading-section" id="someday-title">Someday</h2><p>Things we'd love to build one day. They're ideas, not plans, and some of them may never happen.</p><a class="link" href="https://github.com/sjanney/Anvil/issues/new/choose">Tell us which you want</a></div>
 <ul class="release-list ideas">
-<li data-reveal><h3>Models that see and hear</h3><p>Fine-tune on your own pictures and recordings, not only text.</p></li>
-<li data-reveal><h3>Learn from a score</h3><p>Reward good answers instead of writing them, for math, code and anything a script can check.</p></li>
-<li data-reveal><h3>Teach a small model</h3><p>Let a big open model train a tiny one, until it's good enough to run on a laptop.</p></li>
-<li data-reveal><h3>Write the missing examples</h3><p>An agent finds what your model gets wrong and drafts new examples. You pick which ones go in.</p></li>
-<li data-reveal><h3>Train your own coding agent</h3><p>Turn sessions that went well into training data for a model that knows your project.</p></li>
-<li data-reveal><h3>From paper to run</h3><p>Give an agent a paper. It rebuilds the main result and tells you what held up.</p></li>
-<li data-reveal><h3>Look inside the model</h3><p>See what a fine-tune changed, and which examples taught it that.</p></li>
-<li data-reveal><h3>Mix two models</h3><p>Combine two fine-tunes, then check that both skills survived.</p></li>
-<li data-reveal><h3>One run, many machines</h3><p>Split a run across every GPU you can reach, and keep going if one drops out.</p></li>
-<li data-reveal><h3>Robots and simulations</h3><p>Watch the robot practice beside its chart, and replay the moment it learned to walk.</p></li>
-<li data-reveal><h3>Check in from your phone</h3><p>See how the night is going, approve a run, or stop one.</p></li>
-<li data-reveal><h3>Recipes from other people</h3><p>Start from a setup that somebody proved, with the runs that prove it.</p></li>
+<li data-reveal><h3>Models that see and hear</h3><p>Fine-tune on your own pictures and recordings, and not just on text.</p></li>
+<li data-reveal><h3>Learn from a score</h3><p>Instead of writing out good answers, reward them. It suits math, code and anything a script can check.</p></li>
+<li data-reveal><h3>Teach a small model</h3><p>Let a big open model teach a tiny one, until the tiny one can do the job on your laptop.</p></li>
+<li data-reveal><h3>Write the missing examples</h3><p>An agent works out what your model gets wrong and drafts new examples. You decide which ones go in.</p></li>
+<li data-reveal><h3>Train your own coding agent</h3><p>Take the sessions that went well and turn them into a model that knows your project.</p></li>
+<li data-reveal><h3>From paper to run</h3><p>Hand your agent a paper. It rebuilds the main result and tells you which parts held up.</p></li>
+<li data-reveal><h3>Look inside the model</h3><p>See what a fine-tune really changed, and which examples taught it that.</p></li>
+<li data-reveal><h3>Mix two models</h3><p>Combine two fine-tunes, then check that neither one forgot its skill.</p></li>
+<li data-reveal><h3>One run, many machines</h3><p>Split a run across every GPU you can get your hands on, and keep going if one drops out.</p></li>
+<li data-reveal><h3>Robots and simulations</h3><p>Watch a robot practice next to its chart, and replay the moment it learned to walk.</p></li>
+<li data-reveal><h3>Check in from your phone</h3><p>See how the night's going, approve a run, or stop one from the couch.</p></li>
+<li data-reveal><h3>Recipes from other people</h3><p>Start from a setup that already worked for someone else, with the runs to prove it.</p></li>
 </ul>
 </section>
 <section class="phase" id="big-goals" aria-labelledby="big-goals-title">
 <i class="node" data-reveal aria-hidden="true"></i>
-<div class="phase-copy"><span class="status">Why we do this</span><h2 class="heading-section" id="big-goals-title">The big goals</h2><p>We may never be able to tick these off. They're how we choose what to build next.</p></div>
+<div class="phase-copy"><span class="status">Why we do this</span><h2 class="heading-section" id="big-goals-title">The big goals</h2><p>We may never get to tick these off, and that's fine. They're how we decide what to build next.</p></div>
 <ul class="aims">
-<li data-reveal><h3>If you can explain a job, you can train a model for it.</h3><p>You bring the examples and know what a good answer looks like. Anvil and your agent do the rest.</p></li>
-<li data-reveal><h3>Every claim comes with its proof.</h3><p>Behind any score, anyone can find the data, the code and the seeds, run it again and get the same answer.</p></li>
-<li data-reveal><h3>A research lab on one desk.</h3><p>Agents read, try ideas and throw out the bad ones, day and night. You choose the questions and decide what to believe.</p></li>
-<li data-reveal><h3>Small models that beat big ones at your job.</h3><p>A model that runs on your own computer, does one thing better than a giant in the cloud, and belongs to you.</p></li>
-<li data-reveal><h3>Models that keep getting better.</h3><p>A model learns from its mistakes every week, and never replaces the old one until it has beaten it fairly.</p></li>
+<li data-reveal><h3>If you can explain a job, you can train a model for it.</h3><p>You know what a good answer looks like, and you bring the examples. Anvil and your agent take it from there.</p></li>
+<li data-reveal><h3>Every claim comes with its proof.</h3><p>See a score, and you can find the data, the code and the seeds behind it. Run it yourself, and you get the same answer.</p></li>
+<li data-reveal><h3>A research lab on one desk.</h3><p>Agents read, try things and throw out what doesn't work, day and night. You ask the questions, and you decide what to believe.</p></li>
+<li data-reveal><h3>Small models that beat big ones at your job.</h3><p>It runs on your own computer, it does one thing better than a giant in the cloud, and it's yours.</p></li>
+<li data-reveal><h3>Models that keep getting better.</h3><p>Every week, your model learns from its mistakes. The new one only takes over once it has beaten the old one fairly.</p></li>
 </ul>
 </section>
 </div>
 <section class="closing container">
-<h2>What's missing?</h2>
+<h2>What would you add?</h2>
 <a class="button button-primary" href="https://github.com/sjanney/Anvil/issues/new/choose">Suggest a feature</a>
 </section>
 </main>

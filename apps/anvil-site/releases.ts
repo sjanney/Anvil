@@ -31,13 +31,13 @@ export const RELEASES: Release[] = [
 	{
 		version: "2.0.31",
 		date: "2026-12-29",
-		summary: "The biggest update so far, with 77 changes.",
+		summary: "Our biggest update so far, with 77 changes.",
 		features: [
 			{
 				title: "A fair test",
-				text: "Experiments only call a setup better when luck can't explain the gap.",
+				text: "Anvil only calls a setup better if luck can't explain the gap.",
 				details:
-					"Anvil repeats each setup with new seeds and asks for a larger gap when you try more ideas. You also get a report of the whole experiment: one page to read in the morning, with every run and the reason it was tried.",
+					"Every setup runs a few times with new seeds, and the more ideas you try, the bigger the gap has to be. When it's over, you get one page to read with your morning coffee. It has every run, and why it was tried.",
 				guide: "experiments",
 				picture: {
 					name: "docs/experiment",
@@ -46,9 +46,9 @@ export const RELEASES: Release[] = [
 			},
 			{
 				title: "A better Playground",
-				text: "Ask follow-up questions, and read the answers while the models write them.",
+				text: "Ask follow-up questions, and watch the models write their answers.",
 				details:
-					"Put your fine-tune next to the model it came from. Set a system prompt, the temperature and the longest answer. A small model stays loaded, so the next answer starts sooner.",
+					"Put your fine-tune next to the model it came from and just start talking. You can set a system prompt, the temperature and the longest answer. Small models stay loaded, so you're not left waiting for the next answer.",
 				guide: "playground-and-evals",
 				picture: {
 					name: "docs/playground",
@@ -57,9 +57,9 @@ export const RELEASES: Release[] = [
 			},
 			{
 				title: "Nine dark themes",
-				text: "Nord, Dracula, Tokyo Night and six more. Try one on before you pick it.",
+				text: "Nord, Dracula, Tokyo Night and six more. You can try them on first.",
 				details:
-					"The charts, the terminal and the code editor change with the app. You can also make your own from one small file.",
+					"The charts, the terminal and the code editor all change along with the app. Don't see your favorite? Make your own from one small file.",
 				guide: "themes",
 				picture: {
 					name: "docs/themes",
@@ -67,10 +67,10 @@ export const RELEASES: Release[] = [
 				},
 			},
 			{
-				title: "Test sets that keep their word",
-				text: "Save your examples under a name, and score every model on the same ones.",
+				title: "Saved test sets",
+				text: "Give your examples a name, and score every model on the same ones.",
 				details:
-					"A saved test set has versions, so old scores stay comparable. Count an answer as right by its number, a pattern or a phrase, then see which questions only one of two models got right.",
+					"Test sets have versions now, so you can still compare last month's scores. Mark answers by number, pattern or phrase, then look at the questions that only one of your two models got right.",
 				guide: "playground-and-evals#evals",
 				picture: {
 					name: "docs/answers",
@@ -79,9 +79,9 @@ export const RELEASES: Release[] = [
 			},
 			{
 				title: "Protected test sets",
-				text: "A run is refused if its training data holds a row of your test set.",
+				text: "Anvil won't start a run that has your test rows in its training data.",
 				details:
-					"Anvil saves fingerprints of the rows, warns about near copies, and counts how often the set was scored.",
+					"It's easy to train on your test by accident, and an agent might do it on purpose. Anvil keeps fingerprints of the rows, warns you about near copies, and counts how often the set was scored.",
 				guide: "protected-test-sets",
 				terminal: `$ anvil protect check data/mixed.jsonl
 data/mixed.jsonl: 2 rows are in a protected test set (set exam, lines 12, 27).
@@ -89,9 +89,9 @@ data/mixed.jsonl: 3 rows look like rows of a protected test set (set exam, lines
 			},
 			{
 				title: "One-button setup",
-				text: "Anvil installs what fine-tuning needs, and leaves your own Python alone.",
+				text: "Anvil installs what fine-tuning needs and doesn't touch your own Python.",
 				details:
-					"Before a run starts, it also checks your data for copies, cut-off rows, keys, card numbers and email addresses.",
+					"It also looks through your data before a run starts, for copies, cut-off rows, keys, card numbers and email addresses. Better to find those before your model learns them.",
 				guide: "fine-tuning",
 				picture: {
 					name: "docs/review",
@@ -100,9 +100,9 @@ data/mixed.jsonl: 3 rows look like rows of a protected test set (set exam, lines
 			},
 			{
 				title: "Results you can share",
-				text: "Export a run, open one from somebody else, or upload it to Hugging Face.",
+				text: "Export a run, open someone else's, or upload yours to Hugging Face.",
 				details:
-					"The folder has the code, settings, versions and scores. Your data stays out, and you see every file first.",
+					"You get a folder with the code, settings, versions and scores. Your data stays out of it, and you see every file before it's written.",
 				guide: "share-a-result",
 				picture: {
 					name: "docs/export",
@@ -113,42 +113,42 @@ data/mixed.jsonl: 3 rows look like rows of a protected test set (set exam, lines
 		more: [
 			{
 				title: "Audit a loop",
-				text: "`anvil audit` runs an agent's kept changes again and says which hold up.",
+				text: "`anvil audit` runs an agent's kept changes again and tells you which were real.",
 				guide: "audit",
 			},
 			{
 				title: "Referee plugin",
-				text: "The audit and protected test sets in Claude Code or Codex, without the app.",
+				text: "The audit and protected test sets inside Claude Code or Codex, no app needed.",
 				guide: "referee-plugin",
 			},
 			{
 				title: "Needs you",
-				text: "Everything that waits for a person, in one list.",
+				text: "Everything that's waiting for you, in one list.",
 				guide: "managing-runs#needs-you",
 			},
 			{
 				title: "Better charts",
-				text: "Zoom, smooth, or draw them by time or by tokens.",
+				text: "Zoom in, smooth them out, or draw them by time or by tokens.",
 				guide: "your-own-script#charts",
 			},
 			{
 				title: "Names, tags and pins",
-				text: "Rename a run, tag it, keep it on top or archive it.",
+				text: "Rename a run, tag it, keep it at the top or put it away.",
 				guide: "managing-runs#names-tags-and-pins",
 			},
 			{
 				title: "Lessons",
-				text: "Ask an agent to teach you overfitting, and it trains tiny models to show you.",
+				text: "Ask your agent what overfitting is, and it trains tiny models to show you.",
 				guide: "agents#lessons",
 			},
 			{
 				title: "A branch from any run",
-				text: "Get the exact code of a run back on a new Git branch.",
+				text: "Get the exact code of an old run back, on a new Git branch.",
 				guide: "managing-runs#repeat-and-resume",
 			},
 			{
-				title: "Work that goes on",
-				text: "An agent continues its experiment after Anvil restarts.",
+				title: "Agents that carry on",
+				text: "If Anvil restarts, your agent picks its experiment up again.",
 				guide: "experiments#baselines-and-restarts",
 			},
 		],
@@ -156,13 +156,13 @@ data/mixed.jsonl: 3 rows look like rows of a protected test set (set exam, lines
 	{
 		version: "2.0.30",
 		date: "2026-12-24",
-		summary: "Results that repeat, and tools that agents find on their own.",
+		summary: "Runs you can repeat, and tools your agent finds by itself.",
 		features: [
 			{
 				title: "Tools in every chat",
-				text: "Claude Code and Codex can train, test and compare models with nothing to set up.",
+				text: "Claude Code and Codex can train, test and compare models right away. There's nothing to set up.",
 				details:
-					"The runs that an agent starts are live cards in the chat, and it gets a message when one ends.",
+					"When an agent starts a run, you see it live as a card in the chat. When it ends, the agent gets a message, so nobody has to sit and wait.",
 				guide: "agents",
 				picture: {
 					name: "agent-chat",
@@ -172,9 +172,9 @@ data/mixed.jsonl: 3 rows look like rows of a protected test set (set exam, lines
 			},
 			{
 				title: "Safe checkpoints",
-				text: "Resume from the newest checkpoint, even if the app quit during training.",
+				text: "Carry on from the newest checkpoint, even if the app quit in the middle of training.",
 				details:
-					"Anvil copies each checkpoint into the folder of its run, and marks the one with the best score.",
+					"Anvil keeps a copy of every checkpoint in the folder of its run and marks the one with the best score, so you don't have to remember which it was.",
 				guide: "your-own-script#checkpoints",
 				picture: {
 					name: "docs/checkpoints",
@@ -183,7 +183,7 @@ data/mixed.jsonl: 3 rows look like rows of a protected test set (set exam, lines
 			},
 			{
 				title: "A new start page",
-				text: "Say what you want to train, or start from a template.",
+				text: "Just say what you want to train, or start from a template.",
 				guide: "index",
 				picture: {
 					name: "docs/new-chat",
@@ -194,12 +194,12 @@ data/mixed.jsonl: 3 rows look like rows of a protected test set (set exam, lines
 		more: [
 			{
 				title: "Repeatable runs",
-				text: "The same settings and seed give the same numbers on a Mac.",
+				text: "On a Mac, the same settings and seed give you the same numbers.",
 				guide: "managing-runs#repeat-and-resume",
 			},
 			{
 				title: "Baseten",
-				text: "A second place to rent a GPU. Tested with simulated machines only.",
+				text: "A second place to rent a GPU. So far, we've only tested it with simulated machines.",
 				guide: "other-machines#rented-gpus",
 			},
 		],
@@ -207,11 +207,11 @@ data/mixed.jsonl: 3 rows look like rows of a protected test set (set exam, lines
 	{
 		version: "2.0.23",
 		date: "2026-12-23",
-		summary: "The first version you could download.",
+		summary: "The one that started it: the first version you could download.",
 		features: [
 			{
 				title: "Local training",
-				text: "Start runs on your own computer, follow the loss live, and compare runs side by side.",
+				text: "Train on your own computer, watch the loss fall, and compare runs side by side.",
 				guide: "compare-runs",
 				picture: {
 					name: "docs/compare",
@@ -220,7 +220,7 @@ data/mixed.jsonl: 3 rows look like rows of a protected test set (set exam, lines
 			},
 			{
 				title: "Agent teams",
-				text: "One agent splits up a job, and each worker gets its own branch.",
+				text: "One agent splits up a big job, and each worker gets its own branch.",
 				guide: "agent-teams",
 				picture: {
 					name: "teams",
@@ -230,7 +230,7 @@ data/mixed.jsonl: 3 rows look like rows of a protected test set (set exam, lines
 			},
 			{
 				title: "Other machines",
-				text: "SSH machines and rented Runpod GPUs, with spending limits. Tested with simulated machines only.",
+				text: "Your own machines over SSH, and rented Runpod GPUs with spending limits. So far, we've only tested this with simulated machines.",
 				guide: "other-machines",
 				picture: {
 					name: "compute",
@@ -242,17 +242,17 @@ data/mixed.jsonl: 3 rows look like rows of a protected test set (set exam, lines
 		more: [
 			{
 				title: "Fine-tuning and Playground",
-				text: "Train an open model on your own examples, then ask it and the original the same question.",
+				text: "Train an open model on your own examples, then ask it and the original the same thing.",
 				guide: "fine-tuning",
 			},
 			{
 				title: "Experiments",
-				text: "Set a goal and a budget, and repeat each setup with new seeds.",
+				text: "Set a goal and a budget, and run each idea more than once.",
 				guide: "experiments",
 			},
 			{
 				title: "Runs started by agents",
-				text: "An agent starts a run and gets a message when it ends.",
+				text: "Your agent can start a run, and it gets a message when it's done.",
 				guide: "agents",
 			},
 		],

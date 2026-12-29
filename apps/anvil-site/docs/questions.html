@@ -5,11 +5,11 @@
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <title>Questions | Anvil</title>
-<meta name="description" content="Short answers about hardware, data, agents and privacy." />
+<meta name="description" content="The things people usually want to know, about hardware, data, agents and privacy." />
 <meta name="theme-color" content="#f5f2ec" />
 <meta property="og:type" content="website" />
 <meta property="og:title" content="Questions | Anvil" />
-<meta property="og:description" content="Short answers about hardware, data, agents and privacy." />
+<meta property="og:description" content="The things people usually want to know, about hardware, data, agents and privacy." />
 <meta property="og:url" content="https://anvil-ide.vercel.app/docs/questions.html" />
 <meta property="og:site_name" content="Anvil" />
 <meta property="og:image" content="https://anvil-ide.vercel.app/assets/social-preview.png" />
@@ -71,38 +71,38 @@
 <a class="docs-jump link" href="#docs-nav">All pages</a>
 <p class="docs-group">Start</p>
 <h1>Questions</h1>
-<p>Short answers about hardware, data, agents and privacy.</p>
+<p>The things people usually want to know, about hardware, data, agents and privacy.</p>
 </header>
 <div class="prose">
 <details class="question" id="what-is-anvil"><summary>What is Anvil?</summary>
-<p>A desktop app for training, fine-tuning and testing open models with coding agents. Training happens on your machine, and your data, runs and checkpoints stay there.</p>
+<p>It's a desktop app for training, fine-tuning and testing open models with your coding agent. Training happens on your own machine, and that's where your data, runs and checkpoints stay.</p>
 </details>
 <details class="question" id="how-is-anvil-related-to-paradev"><summary>How is Anvil related to Paradev?</summary>
-<p>Anvil is a fork of <a class="link" href="https://github.com/paradevai/paradev">Paradev</a>, the open-source workspace for coding agents (MIT). It adds training and keeps the rest: parallel workspaces, chats, terminals, diffs and the browser. It's a separate project, not made or supported by the Paradev team.</p>
+<p>Anvil started as a fork of <a class="link" href="https://github.com/paradevai/paradev">Paradev</a>, the open-source workspace for coding agents (MIT). We added training and kept the rest: parallel workspaces, chats, terminals, diffs and the browser. It's a separate project, and the Paradev team doesn't make or support it.</p>
 </details>
 <details class="question" id="do-i-need-a-gpu"><summary>Do I need a GPU?</summary>
-<p>No. The starter model trains on any CPU in a few seconds, and small LoRA runs work on Apple chips. Bigger models need an NVIDIA GPU on Linux or a Mac with enough memory. The Models page can filter to what fits your machine.</p>
+<p>Not to get started. The starter model trains on any CPU in a few seconds, and small LoRA runs work fine on Apple chips. For bigger models you'll want an NVIDIA GPU on Linux, or a Mac with enough memory. Not sure what fits? The Models page can show you only the ones that do.</p>
 </details>
 <details class="question" id="which-platforms-does-it-run-on"><summary>Which platforms does it run on?</summary>
-<p>Mainly macOS. Training also runs on a Linux host, and you need Linux for NVIDIA GPUs. Windows isn't supported yet. It's planned, and you can follow it in <a class="link" href="https://github.com/sjanney/Anvil/issues/41">issue #41</a>.</p>
+<p>Mainly macOS. It also runs on Linux, and that's what you need for NVIDIA GPUs. Windows isn't supported yet, but it's planned. You can follow along in <a class="link" href="https://github.com/sjanney/Anvil/issues/41">issue #41</a>.</p>
 </details>
 <details class="question" id="what-data-can-i-fine-tune-on"><summary>What data can I fine-tune on?</summary>
 <p>A JSONL, CSV or Parquet file in your project, or a dataset on Hugging Face. Each row needs a prompt and an answer, a list of messages, or plain text.</p>
 </details>
 <details class="question" id="can-i-use-my-own-training-script"><summary>Can I use my own training script?</summary>
-<p>Yes. Anvil runs any command from your project and reads <code>metrics.json</code>, <code>metrics.jsonl</code> and <code>checkpoints/</code> from the run folder. It also picks up Hugging Face Trainer logs and lines such as <code>step 10 loss 0.5</code>. See <a class="link" href="your-own-script.html">custom scripts</a>.</p>
+<p>Yes, please do. Anvil runs any command from your project and reads <code>metrics.json</code>, <code>metrics.jsonl</code> and <code>checkpoints/</code> from the run folder. It also picks up Hugging Face Trainer logs and lines such as <code>step 10 loss 0.5</code>. See <a class="link" href="your-own-script.html">custom scripts</a>.</p>
 </details>
 <details class="question" id="does-an-agent-need-my-approval-to-start-training"><summary>Does an agent need my approval to start training?</summary>
-<p>No, it starts the run when you ask. If you want to check it first, ask the agent to propose it. Every run has limits on time, disk space and queueing, and anything that costs money always needs your approval.</p>
+<p>Not for free runs on your own machine. If you'd rather check a run first, ask the agent to propose it. Every run has limits on time, disk space and queueing, and anything that costs money always needs your approval.</p>
 </details>
 <details class="question" id="what-happens-to-a-run-when-i-quit"><summary>What happens to a run when I quit?</summary>
-<p>A local run stops. Anvil warns you first, and the script gets 30 seconds to save a checkpoint you can resume from. Runs on an SSH machine or a rented GPU keep going without the app.</p>
+<p>If it's on your computer, it stops. Anvil warns you first, and the script gets 30 seconds to save a checkpoint, so you can pick it up later. Runs on an SSH machine or a rented GPU keep going without the app.</p>
 </details>
 <details class="question" id="can-i-reproduce-an-old-run"><summary>Can I reproduce an old run?</summary>
-<p>For Git projects, Anvil saves the code at launch, including uncommitted changes. It also records your packages and a fingerprint of the data, though it doesn't copy them. <strong>Run again</strong> tells you what has changed since.</p>
+<p>If your project uses Git, yes. Anvil saves the code when the run starts, including changes you haven't committed. It also writes down your packages and a fingerprint of your data, though it doesn't copy those. <strong>Run again</strong> then tells you what's changed since.</p>
 </details>
 <details class="question" id="does-anvil-send-my-data-anywhere"><summary>Does Anvil send my data anywhere?</summary>
-<p>It doesn't send your training data, and there are no analytics or crash reports when you start it with <code>bun run dev:anvil</code>. It does connect to these:</p>
+<p>Not your training data, unless you train on another machine or upload a result yourself. There are also no analytics or crash reports when you start it with <code>bun run dev:anvil</code>. It does connect to a few things, and here's the whole list as far as we know:</p>
 <ul>
 <li><strong>Hugging Face</strong>, when you search for or download a model or dataset.</li>
 <li><strong>models.dev</strong>, to download a public list of AI models and their limits.</li>

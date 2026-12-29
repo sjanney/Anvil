@@ -5,11 +5,11 @@
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <title>Audit an agent loop | Anvil</title>
-<meta name="description" content="Run the kept changes of a loop again, and see which ones hold up." />
+<meta name="description" content="Your agent says it found some wins. Run them again and see which ones hold up." />
 <meta name="theme-color" content="#f5f2ec" />
 <meta property="og:type" content="website" />
 <meta property="og:title" content="Audit an agent loop | Anvil" />
-<meta property="og:description" content="Run the kept changes of a loop again, and see which ones hold up." />
+<meta property="og:description" content="Your agent says it found some wins. Run them again and see which ones hold up." />
 <meta property="og:url" content="https://anvil-ide.vercel.app/docs/audit.html" />
 <meta property="og:site_name" content="Anvil" />
 <meta property="og:image" content="https://anvil-ide.vercel.app/assets/social-preview.png" />
@@ -71,20 +71,21 @@
 <a class="docs-jump link" href="#docs-nav">All pages</a>
 <p class="docs-group">Agents</p>
 <h1>Audit an agent loop</h1>
-<p>Run the kept changes of a loop again, and see which ones hold up.</p>
+<p>Your agent says it found some wins. Run them again and see which ones hold up.</p>
 </header>
 <div class="prose">
-<p>An agent loop tries a change, runs a script once, and keeps the change if the
-score went up. One run can be lucky, so some kept changes are not real gains.
-<code>anvil audit</code> reruns the kept changes and says which hold up.</p>
-<p>It runs on its own: it needs a git repository and the command that prints the
-score. It does not need the app, the host service or an account.</p>
+<p>Your agent worked all night and says it found eight improvements. Did it? If it
+tried each change once and kept it because the score went up, some of those were
+probably just lucky. <code>anvil audit</code> runs the kept changes again and tells you which
+ones hold up.</p>
+<p>All it takes is a git repository and the command that prints the score. The app doesn't
+have to be open, and you don't need an account.</p>
 <pre class="command" tabindex="0"><code class="language-bash">anvil audit results.tsv --dry-run      # show the plan, run nothing
 anvil audit results.tsv                # ask, then run
 anvil audit .auto/log.jsonl --steps --repeats 5 --report audit.md
 </code></pre>
-<p>Without Anvil installed, <code>npx anvil-referee audit</code> is the same command. It needs
-Node.js 20 or later, on macOS or Linux.</p>
+<p>Don't have Anvil installed? The <a class="link" href="referee-plugin.html">referee plugin</a> does the same thing in
+Claude Code and Codex. It needs Node.js 20 or later, on macOS or Linux.</p>
 <h2 id="what-it-reads">What it reads</h2>
 <div class="table-scroll"><table>
 <thead>
@@ -95,59 +96,62 @@ Node.js 20 or later, on macOS or Linux.</p>
 <tr><td><code>.auto/log.jsonl</code></td><td>pi-autoresearch: config lines and one line for each run</td><td><code>bash .auto/measure.sh</code></td></tr>
 </tbody>
 </table></div>
-<p>Pass <code><span class="flag">--command</span></code> for any other command. The command must print the metric on
-its own line, as <code>val_bpb: 0.9979</code> or <code>METRIC val_bpb=0.9979</code>. With
-<code><span class="flag">--metric</span> run_seconds</code>, the time of each run is the metric.</p>
-<p>A crash is never a result, also when the log writes it as <code>0.000000</code>. Only the
-last segment of a pi-autoresearch log counts, without runs that it ignores.</p>
+<p>If you use another command, pass it with <code><span class="flag">--command</span></code>. It has to print the metric on
+its own line, as <code>val_bpb: 0.9979</code> or <code>METRIC val_bpb=0.9979</code>. If you're after
+speed, <code><span class="flag">--metric</span> run_seconds</code> uses the time of each run.</p>
+<p>A crash never counts as a result, even if the log writes it down as <code>0.000000</code>. In a
+pi-autoresearch log, only the last segment counts, without the runs it ignores.</p>
 <h2 id="how-it-judges">How it judges</h2>
 <ol>
-<li>The first kept run is the baseline. Later kept runs are the wins.</li>
+<li>The first run your loop kept is the baseline. The ones it kept after that are
+the wins.</li>
 <li>Each commit gets its own temporary git worktree, outside your checkout. Your
-files, branches and hooks are not touched or run. The copies are removed at
-the end, also after Ctrl+C or a failure.</li>
-<li>The runs are interleaved, as baseline, A, B, baseline, A, B, because a
-machine gets faster or slower over time. Repeat 1 of every commit gets
-<code>ANVIL_SEED=1</code>, repeat 2 gets <code>ANVIL_SEED=2</code>, and so on. Read it in the script
-to vary the seed.</li>
-<li>Only the fresh runs decide, for the baseline too. The logged score of a win
-was kept because it was high, so it is shown only beside the fresh one.</li>
-<li>Anvil uses Welch's t-test at 5%, divided by the number of wins that it
-judges. It says <strong>holds up</strong>, <strong>worse</strong>, or <strong>not proven, needs N more runs</strong>.</li>
+files and branches aren't touched, and your hooks don't run. The copies are
+removed at the end, even if you press Ctrl+C or something fails.</li>
+<li>The runs take turns: baseline, A, B, baseline, A, B. That's because a machine
+gets faster or slower over time, and this way it's fair to everyone. Repeat 1
+of every commit gets <code>ANVIL_SEED=1</code>, repeat 2 gets <code>ANVIL_SEED=2</code>, and so on.
+Read it in your script to vary the seed.</li>
+<li>Only the fresh runs decide, and that goes for the baseline too. The score in the
+log was kept because it was good, so it can't prove anything. You still see it
+next to the fresh one.</li>
+<li>The math is Welch's t-test at 5%, divided by the number of wins it judges. The
+answer is <strong>holds up</strong>, <strong>worse</strong>, or <strong>not proven, needs N more runs</strong>.</li>
 </ol>
-<p>By default it asks one question: does the last kept change beat the baseline?
-That needs two commits. <code><span class="flag">--steps</span></code> asks whether each kept change beats the one
-before it. That needs every kept commit, and a larger difference for each.</p>
-<p>If every run of a commit gives the same number, the script ignores the seed and
-the audit cannot measure luck. It says so.</p>
+<p>Normally you get the answer to one question: does the last kept change beat the
+baseline? That only needs two commits. With <code><span class="flag">--steps</span></code>, the audit checks whether each
+kept change beats the one before it. For that it needs every kept commit, and each
+difference has to be larger.</p>
+<p>If every run of a commit gives the same number, your script is ignoring the seed. Then
+the audit can't measure luck, and it tells you that.</p>
 <h2 id="before-it-runs">Before it runs</h2>
-<p>The audit runs code from your repository. It shows the commits, the command and
-the number of runs, and asks. Without an estimate from the log, it first asks
-to time one run, then asks again with the estimate.</p>
+<p>The audit runs code from your repository, so it asks first. You see the commits, the
+command and the number of runs. If the log doesn't say how long a run takes, it asks
+to time one, then asks again once it has an estimate.</p>
 <div class="table-scroll"><table>
 <thead>
 <tr><th>Option</th><th>Use</th></tr>
 </thead>
 <tbody>
-<tr><td><code><span class="flag">--dry-run</span></code></td><td>Show the plan and run nothing</td></tr>
-<tr><td><code><span class="flag">--yes</span></code></td><td>Do not ask. For scripts and agents</td></tr>
-<tr><td><code><span class="flag">--max-runs</span></code>, <code><span class="flag">--max-minutes</span></code></td><td>Stop early. Run the same command again to continue</td></tr>
-<tr><td><code><span class="flag">--timeout</span></code></td><td>Most minutes for one run (30)</td></tr>
-<tr><td><code><span class="flag">--link</span> data</code></td><td>Link a path that git ignores, such as data, into each copy</td></tr>
+<tr><td><code><span class="flag">--dry-run</span></code></td><td>Only show the plan</td></tr>
+<tr><td><code><span class="flag">--yes</span></code></td><td>Don't ask. This is for scripts and agents</td></tr>
+<tr><td><code><span class="flag">--max-runs</span></code>, <code><span class="flag">--max-minutes</span></code></td><td>Stop early. Run the same command again to carry on</td></tr>
+<tr><td><code><span class="flag">--timeout</span></code></td><td>The most minutes one run can take (30)</td></tr>
+<tr><td><code><span class="flag">--link</span> data</code></td><td>Give each copy a path that git ignores, such as your data</td></tr>
 <tr><td><code><span class="flag">--metric</span></code></td><td>The name that the command prints, if not the log's. <code>run_seconds</code> is the time of each run</td></tr>
-<tr><td><code><span class="flag">--higher-is-better</span></code></td><td>When the log does not say. Lower is better by default</td></tr>
-<tr><td><code><span class="flag">--fresh</span></code></td><td>Forget the runs of an earlier audit of the same log</td></tr>
+<tr><td><code><span class="flag">--higher-is-better</span></code></td><td>For when the log doesn't say. Normally, lower is better</td></tr>
+<tr><td><code><span class="flag">--fresh</span></code></td><td>Start over, without the runs of an earlier audit of the same log</td></tr>
 </tbody>
 </table></div>
-<p>A log is only data. Text in it is never run, and a commit id must look like one
-before git sees it. A commit that is not in the repository is skipped with
-<code><span class="flag">--steps</span></code>, and named.</p>
-<p>Progress is kept in git's own folder (<code>.git/anvil-audit</code>). A stopped audit
-continues where it stopped. Raise <code><span class="flag">--repeats</span></code> to add runs to a finished audit.</p>
+<p>The log is only read, never run, and a commit id has to look like one before git
+gets to see it. With <code><span class="flag">--steps</span></code>, a commit that isn't in the repository is skipped, and
+the audit tells you which.</p>
+<p>You can stop an audit at any time and pick it up later. Its progress is in git's own
+folder (<code>.git/anvil-audit</code>). To add runs to a finished audit, raise <code><span class="flag">--repeats</span></code>.</p>
 <h2 id="output">Output</h2>
-<p>A short summary, <code><span class="flag">--json</span></code> for scripts, and <code><span class="flag">--report</span> audit.md</code> or
-<code><span class="flag">--report</span> audit.html</code> for one file to share. The report holds no home folder,
-user name or values set in the command.</p>
+<p>You get a short summary. Add <code><span class="flag">--json</span></code> for scripts, or <code><span class="flag">--report</span> audit.md</code> or
+<code><span class="flag">--report</span> audit.html</code> for one file you can share. The report doesn't have your home
+folder, your user name or any values you set in the command.</p>
 </div>
 <p class="docs-source"><a class="link" href="https://github.com/sjanney/Anvil/blob/main/docs/anvil/audit.md">View the source on GitHub</a></p>
 <nav class="docs-pager" aria-label="Next and previous page">

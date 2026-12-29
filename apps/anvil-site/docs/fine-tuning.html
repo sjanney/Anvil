@@ -5,11 +5,11 @@
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <title>Fine-tuning | Anvil</title>
-<meta name="description" content="Train a LoRA adapter on top of an open model with your own examples." />
+<meta name="description" content="Teach an open model your own examples, even on an ordinary computer." />
 <meta name="theme-color" content="#f5f2ec" />
 <meta property="og:type" content="website" />
 <meta property="og:title" content="Fine-tuning | Anvil" />
-<meta property="og:description" content="Train a LoRA adapter on top of an open model with your own examples." />
+<meta property="og:description" content="Teach an open model your own examples, even on an ordinary computer." />
 <meta property="og:url" content="https://anvil-ide.vercel.app/docs/fine-tuning.html" />
 <meta property="og:site_name" content="Anvil" />
 <meta property="og:image" content="https://anvil-ide.vercel.app/assets/social-preview.png" />
@@ -71,25 +71,25 @@
 <a class="docs-jump link" href="#docs-nav">All pages</a>
 <p class="docs-group">Training</p>
 <h1>Fine-tuning</h1>
-<p>Train a LoRA adapter on top of an open model with your own examples.</p>
+<p>Teach an open model your own examples, even on an ordinary computer.</p>
 </header>
 <div class="prose">
-<p><strong>Runs → New run</strong> starts with the LoRA recipe. It trains a small adapter on top
-of an open model.</p>
+<p><strong>Runs → New run</strong> opens with the LoRA recipe already chosen. LoRA leaves the original model
+as it is and trains a small adapter on top, which is why it works on ordinary computers.</p>
 <ol>
-<li>Enter a base model from Hugging Face, or choose one with <strong>Browse</strong>.</li>
-<li>Enter a dataset: a JSONL, CSV or Parquet file in the project, or a dataset on
-Hugging Face. Add <code>:config</code> to the name to choose a configuration.</li>
-<li>Change the steps, the number of examples, the adapter size (rank) or the
-learning rate if you want to.</li>
-<li>Review the run and start it.</li>
+<li>Type the name of a base model from Hugging Face, or find one with <strong>Browse</strong>.</li>
+<li>Add your data. That can be a JSONL, CSV or Parquet file in the project, or a dataset on
+Hugging Face. If the dataset has several configurations, add <code>:config</code> to its name.</li>
+<li>Change the steps, the number of examples, the adapter size (rank) or the learning rate
+if you want to. The defaults are fine for a first try.</li>
+<li>Look over the review and start the run.</li>
 </ol>
 <figure class="docs-figure">
 <div class="docs-stage is-tools"><a class="zoom" href="../assets/docs/form.webp"><img class="window" src="../assets/docs/form.webp" width="670" height="718" style="--width: 670px" alt="The New run form. It has a project, a base model, a dataset and the training settings." /></a></div>
 <figcaption>The New run form with a small model and a file of support tickets.</figcaption>
 </figure>
 <h2 id="the-format-of-your-data">The format of your data</h2>
-<p>Each row of the data needs one of these:</p>
+<p>Each row needs one of these:</p>
 <div class="table-scroll"><table>
 <thead>
 <tr><th>Columns</th><th>Example</th></tr>
@@ -100,52 +100,53 @@ learning rate if you want to.</li>
 <tr><td>Plain text</td><td><code>text</code></td></tr>
 </tbody>
 </table></div>
-<p>A conversation teaches each assistant turn. User turns at the end are dropped.</p>
+<p>In a conversation, the model learns from every assistant turn. If the conversation ends with
+the user talking, those last turns are dropped, since there's no answer to learn from.</p>
 <h2 id="rows-for-the-validation-loss">Rows for the validation loss</h2>
-<p>Anvil keeps about 10% of the rows, from 2 to 100 different rows, to measure the
-validation loss before and after training. The content of a row decides its
-side, so the seed and the number of examples do not change these rows. The
-number of examples limits the training rows only, and the seed decides which
-rows those are. For a dataset on Hugging Face, Anvil reads the first 10,000 rows,
-or 1.25 times the number of examples if that is more. The held-out rows come from
-the first 10,000.</p>
-<p>A broken or empty row is left out, and so is a row with no answer within 512
-tokens. The page of the run shows how many rows were used, held out and left
-out. Training stops with an error if a loss is not a number.</p>
-<p>The recipe records the version of the model and the dataset on Hugging Face. A
-repeat or a resumed run uses the same versions.</p>
+<p>Anvil sets aside about 10% of your rows, between 2 and 100 different ones, and never trains
+on them. It uses them to measure the validation loss before and after training. Which rows
+get set aside depends only on what's in them, so changing the seed or the number of examples
+doesn't move them. The number of examples only limits the training rows, and the seed picks
+which ones those are.</p>
+<p>For a dataset on Hugging Face, Anvil reads the first 10,000 rows, or 1.25 times the number of
+examples if that's more. The rows it sets aside always come from the first 10,000.</p>
+<p>Broken and empty rows are skipped, and so is any row where the answer doesn't start within
+512 tokens. The page of the run tells you how many rows were used, set aside and skipped. If
+a loss ever comes out as something that isn't a number, training stops with an error.</p>
+<p>Anvil also writes down which version of the model and dataset it got from Hugging Face, so
+you get the same ones when you repeat or resume the run.</p>
 <h2 id="check-the-data">Check the data</h2>
-<p>Before a run on a file starts, <strong>Review</strong> shows a check of the data: how many rows the
-recipe can read, copies, empty or broken rows, long rows, email addresses, API keys, card
-numbers, and one answer that most rows share. The check uses the code of the recipe. It does
-not stop you from starting the run.</p>
+<p>If your data is a file, <strong>Review</strong> checks it before anything starts. It tells you how many
+rows the recipe can read, and looks for copies, empty or broken rows, very long rows, email
+addresses, API keys, card numbers, and one answer that most of the rows share. It reads the
+file with the same code as the recipe, so what you see is what training gets. It's only a
+heads-up, and you can start the run anyway.</p>
 <figure class="docs-figure">
 <div class="docs-stage is-foundry"><a class="zoom" href="../assets/docs/review.webp"><img class="window" src="../assets/docs/review.webp" width="670" height="615" style="--width: 670px" loading="lazy" alt="The review step of a new run. The data check says that training can use 600 of 600 rows and that Anvil found no problems." /></a></div>
 <figcaption>The review step, with the data check at the end.</figcaption>
 </figure>
 <h2 id="the-result">The result</h2>
-<p>The page of a finished run starts with its validation loss, and says how it compares with
-the earlier runs of the same model and data.</p>
+<p>When a run finishes, its page opens with the validation loss and how it compares with your
+earlier runs on the same model and data.</p>
 <figure class="docs-figure">
 <div class="docs-stage is-chimneys"><a class="zoom" href="../assets/docs/finished.webp"><img class="window" src="../assets/docs/finished.webp" width="639" height="745" style="--width: 639px" loading="lazy" alt="A finished fine-tune. Its validation loss is 0.003896 after 200 steps, and a line below the chart says that there is no sign of overfitting." /></a></div>
 <figcaption>This run took 6 minutes on a processor, with no GPU. The support tickets are made up, and many are alike, so the loss gets very low.</figcaption>
 </figure>
-<p>Each checkpoint keeps the optimizer, the step and the history. <code>resume</code> goes on
-to the number of steps of the first run. A checkpoint from an older Anvil keeps
-only the weights, so its step count starts again.</p>
+<p>Every checkpoint also keeps the optimizer, the step and the history, so <code>resume</code> carries on
+until the run reaches the number of steps you first asked for. Checkpoints from older
+versions of Anvil only have the weights, so their step count starts over.</p>
 <h2 id="packages">Packages</h2>
-<p>The recipe uses MLX on Apple chips, and PEFT on NVIDIA GPUs or the processor.
-Both need Python packages. <strong>Set up training</strong> in <strong>New run</strong> or <strong>Compute → Limits</strong>
-installs them, and so does <code>anvil run setup</code>. Anvil puts them in its own Python, in the
-folder <code>training-python</code> beside its runs, and then uses that one. It needs Python 3.10 or
-newer on your computer, and up to 6 GB of disk space.</p>
-<p>To use your own Python instead, install the packages there:</p>
+<p>The recipe uses MLX on Apple chips, and PEFT on NVIDIA GPUs or a plain processor. Both need
+some Python packages. The easy way is to click <strong>Set up training</strong> in <strong>New run</strong> or
+<strong>Compute → Limits</strong>, or to run <code>anvil run setup</code>. Anvil then installs them in a Python of
+its own, in a folder called <code>training-python</code> next to its runs, and uses that one from then
+on. You need Python 3.10 or newer, and up to 6 GB of disk space.</p>
+<p>If you'd rather use your own Python, install the packages there:</p>
 <pre class="command" tabindex="0"><code class="language-bash">python3 -m pip install mlx-lm datasets torch transformers    # Apple chips
 python3 -m pip install torch transformers peft datasets      # NVIDIA GPU or processor
 </code></pre>
-<p>If a package is missing, Anvil tells you before the run starts. To
-use a virtual environment, enter the absolute path of its Python in <strong>Compute</strong>.
-Clear the field to return to <code>python3</code>.</p>
+<p>If something's missing, Anvil tells you before the run starts. For a virtual environment, put
+the full path of its Python in <strong>Compute</strong>. Clear the field to go back to <code>python3</code>.</p>
 </div>
 <p class="docs-source"><a class="link" href="https://github.com/sjanney/Anvil/blob/main/docs/anvil/training.md">View the source on GitHub</a></p>
 <nav class="docs-pager" aria-label="Next and previous page">

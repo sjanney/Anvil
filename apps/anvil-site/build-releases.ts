@@ -91,8 +91,8 @@ ${shell.header}
 <div class="opening-copy">
 <h1>Releases</h1>
 <div class="opening-side">
-<p>What each version brought. Anvil tells you when a new one is out, and installs it for you.</p>
-<p class="muted">All pictures show the newest version.</p>
+<p>What's new in Anvil, version by version. When a new one comes out, Anvil tells you and installs it for you.</p>
+<p class="muted">The pictures all show the newest version, so older features may have looked a little different back then.</p>
 <div class="actions"><a class="button button-primary" href="download.html">Download ${latest.version}</a><a class="button button-secondary" href="roadmap.html">What comes next</a></div>
 </div>
 </div>

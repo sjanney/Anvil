@@ -6,14 +6,14 @@
 		<title>Introducing Anvil | Anvil</title>
 		<meta
 			name="description"
-			content="Anvil is a free desktop app where your coding agent trains open models, and you can see what it did and if it worked."
+			content="Anvil is a free desktop app where your coding agent trains open models, and you can see what it did and whether it worked."
 		/>
 		<meta name="theme-color" content="#f5f2ec" />
 		<meta property="og:type" content="website" />
 		<meta property="og:title" content="Introducing Anvil" />
 		<meta
 			property="og:description"
-			content="Anvil is a free desktop app where your coding agent trains open models, and you can see what it did and if it worked."
+			content="Anvil is a free desktop app where your coding agent trains open models, and you can see what it did and whether it worked."
 		/>
 		<meta property="og:url" content="https://anvil-ide.vercel.app/blog/introducing-anvil.html" />
 		<meta property="og:site_name" content="Anvil" />
@@ -78,47 +78,47 @@
 <div><p class="muted post-date"><a class="link" href="./">Blog</a> <time datetime="2026-12-26">December 26, 2026</time></p>
 <h1>Introducing Anvil</h1></div>
 <div class="opening-side">
-<p>Anvil is a free desktop app where your coding agent trains open models, and you can see what it did and if it worked.</p>
+<p>Anvil is a free desktop app where your coding agent trains open models, and you can see what it did and whether it worked.</p>
 </div>
 </div>
 </header>
 <div class="container">
 <section class="split post-section"><h2 class="heading-section">Why it exists</h2><div class="prose">
-<p>Coding agents are good at writing a training script. They are also happy to run it, change it and run it again. After an evening of that you have thirty folders, a few loss curves, and a message that says the last one is better.</p>
-<p>Is it? What changed? Which checkpoint was that? Is something still running?</p>
-<p>Anvil is the place where those runs live. The agent does the work, and you can follow it, stop it, compare it and try the model at the end.</p>
+<p>Coding agents are pretty good at writing a training script. They're also very happy to run it, change it and run it again. Leave one alone for an evening, and you come back to thirty folders, a few loss curves, and a cheerful message that the last one is better.</p>
+<p>Is it, though? What changed? Which checkpoint was that? Is something still running?</p>
+<p>We wanted one place for all of that, so we made Anvil. The agent still does the work. You can follow along, stop it, compare the runs and try the model at the end.</p>
 </div></section>
-<figure class="made-shot post-figure"><div class="made-stage"><div class="clip wide-only"><video class="window" src="../assets/hero.mp4" poster="../assets/hero.webp" width="1920" height="1200" muted loop playsinline preload="none" aria-label="An experiment runs in Anvil. Fifteen runs finish one after another, and Anvil says which setup is better than the baseline."></video><button class="video-toggle" type="button" aria-label="Play the clip" hidden><svg viewBox="0 0 16 16" aria-hidden="true"><path class="play" d="M5 3v10l8-5z" /><path class="pause" d="M4 3h3v10H4zM9 3h3v10H9z" /></svg></button></div><div class="clip narrow-only"><video class="window" src="../assets/hero-narrow.mp4" poster="../assets/hero-narrow.webp" width="800" height="1050" muted loop playsinline preload="none" aria-label="An experiment runs in Anvil. Fifteen runs finish one after another, and Anvil says which setup is better than the baseline."></video><button class="video-toggle" type="button" aria-label="Play the clip" hidden><svg viewBox="0 0 16 16" aria-hidden="true"><path class="play" d="M5 3v10l8-5z" /><path class="pause" d="M4 3h3v10H4zM9 3h3v10H9z" /></svg></button></div></div><figcaption>A real experiment: five setups with three seeds each. The runs play at 6 times the speed.</figcaption></figure>
+<figure class="made-shot post-figure"><div class="made-stage"><div class="clip wide-only"><video class="window" src="../assets/hero.mp4" poster="../assets/hero.webp" width="1920" height="1200" muted loop playsinline preload="none" aria-label="An experiment runs in Anvil. Fifteen runs finish one after another, and Anvil says which setup is better than the baseline."></video><button class="video-toggle" type="button" aria-label="Play the clip" hidden><svg viewBox="0 0 16 16" aria-hidden="true"><path class="play" d="M5 3v10l8-5z" /><path class="pause" d="M4 3h3v10H4zM9 3h3v10H9z" /></svg></button></div><div class="clip narrow-only"><video class="window" src="../assets/hero-narrow.mp4" poster="../assets/hero-narrow.webp" width="800" height="1050" muted loop playsinline preload="none" aria-label="An experiment runs in Anvil. Fifteen runs finish one after another, and Anvil says which setup is better than the baseline."></video><button class="video-toggle" type="button" aria-label="Play the clip" hidden><svg viewBox="0 0 16 16" aria-hidden="true"><path class="play" d="M5 3v10l8-5z" /><path class="pause" d="M4 3h3v10H4zM9 3h3v10H9z" /></svg></button></div></div><figcaption>A real experiment: five setups with three seeds each. We sped the runs up 6 times.</figcaption></figure>
 <section class="split post-section"><h2 class="heading-section">What you can do with it</h2><div class="prose">
-<ul><li><strong>Fine-tune a small model.</strong> Pick a model, give it a file of examples and press start. A 135M model learned to sort support tickets in three minutes, with no GPU.</li>
-<li><strong>Let an agent run it.</strong> Claude Code, Codex, Gemini CLI and others can start runs, read the results and plan the next one. Anvil tells the agent when a run ends.</li>
-<li><strong>Bring your own script.</strong> Anvil runs any command. If the script prints or logs its scores, you get the charts.</li>
-<li><strong>Try the model.</strong> Put the new model next to the old one and give both the same question, or score them on your own examples.</li></ul>
+<ul><li><strong>Fine-tune a small model.</strong> Pick a model, give it a file of examples and press start. We taught a 135M model to sort support tickets in three minutes, without a GPU.</li>
+<li><strong>Let an agent run it.</strong> Claude Code, Codex, Gemini CLI and others can start runs, read the results and plan the next one. Anvil lets the agent know when a run ends, so you don't have to.</li>
+<li><strong>Bring your own script.</strong> Anvil runs any command. As long as your script prints or logs its scores, you get the charts.</li>
+<li><strong>Try the model.</strong> Put the new model next to the old one and ask them both the same thing, or score them on your own examples.</li></ul>
 </div></section>
 <section class="split post-section"><h2 class="heading-section">It tries not to fool you</h2><div class="prose">
-<p>The same training gives a different score with a different seed. So Anvil only calls a setup better when the gap is larger than the seeds can explain. If it can't tell, it says so.</p>
-<p>We measured how much this matters. <a class="link" href="seeds.html">Nine changes that do nothing</a> look like a win 90% of the time if you run each of them once and keep the best. And when we <a class="link" href="audit.html">ran the wins of a loop again</a>, six of eight held up.</p>
+<p>Train the same thing with a different seed, and you get a different score. That makes it very easy to celebrate nothing. So Anvil only calls a setup better if the gap is bigger than the seeds can explain, and if it can't tell, it says that instead of guessing.</p>
+<p>We wondered how much this really matters, so we measured it. Take <a class="link" href="seeds.html">nine changes that do nothing</a>, run each of them once and keep the best, and 90% of the time you'll think you found a win. And when we <a class="link" href="audit.html">ran the wins of a loop again</a>, six of eight held up.</p>
 </div></section>
 <section class="split post-section"><h2 class="heading-section">Your machine, your rules</h2><div class="prose">
-<p>Anvil runs on your computer. There is no Anvil account and no Anvil cloud, and your runs stay on your disk. Your agent still sends what it reads to the company that makes it, as it does anywhere else.</p>
-<p>An agent can start and cancel free runs on your machine by itself. A run that costs money waits until you approve it, with the most it can cost on the button.</p>
+<p>Anvil runs on your computer. There's no Anvil account and no Anvil cloud, and your runs stay on your disk. Your agent still sends what it reads to the company that makes it, just like it does everywhere else.</p>
+<p>An agent can start and cancel free runs on your machine by itself. If a run costs money, it waits for you, and the most it can cost is right there on the button.</p>
 </div></section>
-<figure class="made-shot post-figure"><div class="made-stage"><img class="window" src="../assets/approve.webp" width="1690" height="1200" loading="lazy" alt="A paid run that waits for approval. It shows the machine, the time limit, the price, and the most it can cost: $1.61." /></div><figcaption>A run on a rented GPU waits for a person. This picture shows sample data.</figcaption></figure>
-<section class="split post-section"><h2 class="heading-section">What is not ready</h2><div class="prose">
-<ul><li>Apple has not checked the Mac app, because it isn't notarized. You have to allow it one time in System Settings.</li>
+<figure class="made-shot post-figure"><div class="made-stage"><img class="window" src="../assets/approve.webp" width="1690" height="1200" loading="lazy" alt="A paid run that waits for approval. It shows the machine, the time limit, the price, and the most it can cost: $1.61." /></div><figcaption>A run on a rented GPU, waiting for someone to say yes. This picture shows sample data.</figcaption></figure>
+<section class="split post-section"><h2 class="heading-section">What isn't ready</h2><div class="prose">
+<ul><li>The Mac app isn't notarized, which means Apple hasn't checked it. You have to allow it once in System Settings.</li>
 <li>Windows isn't supported yet.</li>
-<li>Machines over SSH and rented GPUs are new. They have only been tested with simulated machines, so start with one small run.</li>
-<li>NVIDIA GPUs have only been tested with recorded readings.</li></ul>
-<p>The <a class="link" href="../roadmap.html">roadmap</a> says what comes next.</p>
+<li>Machines over SSH and rented GPUs are new. We've only tested them with simulated machines, so start with one small run.</li>
+<li>We've only tested NVIDIA GPUs with recorded readings. If you have a card, we'd love to hear how it goes.</li></ul>
+<p>The <a class="link" href="../roadmap.html">roadmap</a> has what we're doing about it, and what comes after that.</p>
 </div></section>
 <section class="split post-section"><h2 class="heading-section">Get it</h2><div class="prose">
-<p>Anvil is open source under the <a class="link" href="../docs/license.html">MIT license</a> and works on Mac and Linux. It is a fork of <a class="link" href="https://github.com/paradevai/paradev">Paradev</a>, which gives it the terminals, chats and diffs.</p>
-<p><a class="link" href="../docs/">The guide</a> takes you from the download to a first trained model. If something breaks, <a class="link" href="https://github.com/sjanney/Anvil/issues">open an issue</a>.</p>
+<p>Anvil is open source under the <a class="link" href="../docs/license.html">MIT license</a> and works on Mac and Linux. We didn't start from zero: it's a fork of <a class="link" href="https://github.com/paradevai/paradev">Paradev</a>, which is where the terminals, chats and diffs come from.</p>
+<p><a class="link" href="../docs/">The guide</a> takes you from the download to your first trained model. And if something breaks, please <a class="link" href="https://github.com/sjanney/Anvil/issues">open an issue</a>.</p>
 </div></section>
 </div>
 </article>
 <section class="closing container">
-<h2>Train your first model.</h2>
+<h2>Go train your first model.</h2>
 <a class="button button-primary" href="../download.html">Download Anvil</a>
 </section>
 </main>
