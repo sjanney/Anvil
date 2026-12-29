@@ -149,6 +149,12 @@ This repository is public. Keep plans, notes, helper scripts and screenshots in 
 which git ignores, and do not point to them from code, docs or PRs. Keep security problems out of
 issues, commits and PRs: see `SECURITY.md`.
 
+## Releases and the website
+
+Each release shows its new features on the website: the releases page, the landing page and the
+roadmap. Add the version to `apps/anvil-site/releases.ts` before you release it. Details:
+`scripts/release/README.md`.
+
 ## Other agents
 
 - Use a new workspace for parallel work: `paradev ws create --local --name NAME --branch BRANCH

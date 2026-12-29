@@ -5,9 +5,15 @@ step). One entry point: **`bun run release`**.
 
 ## Anvil: release from GitHub
 
-1. Open **Actions → Release Desktop App → Run workflow**, keep `main`, and type the
-   version, for example `2.0.22`. Leave it empty for a test build with no release.
-2. When the run is green, open **Releases**, try the draft, and choose **Publish**.
+1. Show the new version on the website. Add it at the top of `apps/anvil-site/releases.ts`,
+   with a picture of each big feature, run `bun apps/anvil-site/build.ts`, and merge that to
+   `main`. The releases page, the landing page and the roadmap then have it. A release with
+   only fixes needs a summary and empty lists.
+2. Open **Actions → Release Desktop App → Run workflow**, keep `main`, and type the
+   version, for example `2.0.22`. Leave it empty for a test build with no release. The run
+   stops at the start if the website does not show the version.
+3. When the run is green, open **Releases**, try the draft, and choose **Publish**.
+4. Publish the website, as `apps/anvil-site/README.md` says. A merge does not do it.
 
 A draft appears only if all of these pass:
 
