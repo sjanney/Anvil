@@ -1,28 +1,29 @@
 # Themes
 
-Choose a theme in **Settings → Appearance**. A theme is one JSON file with colors. It sets the
-colors of the app, the terminal and the code editor.
+You'll be looking at Anvil a lot, so make it look the way you like. Choose a theme in
+**Settings → Appearance**, and it changes the app, the terminal and the code editor.
 
 ![The same experiment in four themes: Nord, Tokyo Night, Gruvbox Dark and Rosé Pine.](../../apps/anvil-site/assets/docs/themes.webp "One experiment in Nord, Tokyo Night, Gruvbox Dark and Rosé Pine.")
 
-Anvil has light and dark themes built in. Move through the list to see each one on the app
-before you choose it.
+Light and dark themes are both built in. As you move through the list, the app shows you each one,
+so you can try them on before you choose.
 
 ![The list of themes in the Appearance settings.](../../apps/anvil-site/assets/docs/theme-list.webp "The themes in the settings, with the people who made them.")
 
 ## Get more themes
 
-This repository has 27 ready-made themes in
+Nothing you like? There are 27 ready-made themes in
 [`apps/marketing/public/marketplace/themes`](../../apps/marketing/public/marketplace/themes).
 
-1. Open a theme there, for example `nord.json`, and download the file.
+1. Open one there, for example `nord.json`, and download the file.
 2. In **Settings → Appearance**, next to **Custom themes**, choose **Import**.
-3. Choose the theme in the list, under **Custom**.
+3. Your theme is now in the list, under **Custom**.
 
 ## Make a theme
 
-Choose **Download starter** to get a file with all colors of the theme that you use now. Or start
-small: a color that you leave out comes from the built-in Light or Dark theme.
+A theme is just one JSON file with colors. Choose **Download starter** to get a file with every
+color of the theme you're using now. Or start small, like this one. Any color you leave out comes
+from the built-in Light or Dark theme.
 
 ```json
 {
@@ -58,7 +59,8 @@ small: a color that you leave out comes from the built-in Light or Dark theme.
 }
 ```
 
-Import the file. If you change it later, import it again: a theme with the same `id` is replaced.
+Import the file, and you're done. If you change it later, import it again. It replaces the theme
+with the same `id`.
 
 | Part | What it sets |
 | --- | --- |
@@ -67,15 +69,15 @@ Import the file. If you change it later, import it again: a theme with the same 
 | `terminal` | The terminal, with its 16 standard colors. Without it, the terminal uses plain defaults |
 | `editor` | Code and diffs. Without it, Anvil makes these colors from `ui` and `terminal` |
 
-All color names are in [`types.ts`](../../packages/shared/src/themes/types.ts).
+You'll find all the color names in [`types.ts`](../../packages/shared/src/themes/types.ts).
 
 ## Before you share it
 
 - Use flat colors, no gradients.
-- Text needs a contrast of 4.5 or more against its background.
-- Open a run, a comparison, the terminal and a diff. The curves must be easy to tell apart.
-- Do not let red and green alone carry a meaning.
-- If you adapted a theme of someone else, check its license and name its author.
+- Give text a contrast of 4.5 or more against its background.
+- Open a run, a comparison, the terminal and a diff. Can you easily tell the curves apart?
+- Don't let red and green alone carry a meaning, because not everyone can tell them apart.
+- If you started from someone else's theme, check its license and name its author.
 
-A file can hold several themes in a list, and can be up to 256 KB. The IDs of the built-in themes and
-`system` are taken.
+One file can have several themes in a list, and can be up to 256 KB. You can't use `system` or the ID
+of a built-in theme.

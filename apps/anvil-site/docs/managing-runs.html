@@ -5,11 +5,11 @@
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <title>Managing runs | Anvil</title>
-<meta name="description" content="Find a run, see what waits for you, set limits, and repeat or resume a run." />
+<meta name="description" content="Find a run again, see what needs you, set limits, and repeat or resume a run." />
 <meta name="theme-color" content="#f5f2ec" />
 <meta property="og:type" content="website" />
 <meta property="og:title" content="Managing runs | Anvil" />
-<meta property="og:description" content="Find a run, see what waits for you, set limits, and repeat or resume a run." />
+<meta property="og:description" content="Find a run again, see what needs you, set limits, and repeat or resume a run." />
 <meta property="og:url" content="https://anvil-ide.vercel.app/docs/managing-runs.html" />
 <meta property="og:site_name" content="Anvil" />
 <meta property="og:image" content="https://anvil-ide.vercel.app/assets/social-preview.png" />
@@ -71,108 +71,107 @@
 <a class="docs-jump link" href="#docs-nav">All pages</a>
 <p class="docs-group">Training</p>
 <h1>Managing runs</h1>
-<p>Find a run, see what waits for you, set limits, and repeat or resume a run.</p>
+<p>Find a run again, see what needs you, set limits, and repeat or resume a run.</p>
 </header>
 <div class="prose">
 <h2 id="find-a-run">Find a run</h2>
-<p>The search above the list finds runs by name and tag. The buttons next to it sort and filter
-the list. Select two runs with <code>X</code> to <a class="link" href="compare-runs.html">compare them</a>.</p>
+<p>Search above the list by name or tag, or use the buttons next to it to sort and filter. Press
+<code>X</code> on two runs to select them, then <a class="link" href="compare-runs.html">compare them</a>.</p>
 <h3 id="names-tags-and-pins">Names, tags and pins</h3>
-<p>The menu of a run has <strong>Name and tags</strong>, <strong>Pin</strong> and
-<strong>Archive</strong>. The filter shows the runs of one tag.
-A pinned run stays at the top, however old it is. An archived run is hidden until
-you choose <strong>Archived</strong> in the filter. Its files stay, and its experiment still
-counts it. Agents use the same names and tags.</p>
+<p>After a while you'll have a lot of runs. The menu of a run lets you change its <strong>Name and
+tags</strong>, <strong>Pin</strong> it or <strong>Archive</strong> it. A pinned run stays at the top, however old it gets. An
+archived run disappears from the list until you choose <strong>Archived</strong> in the filter. Its files
+stay where they are, and its experiment still counts it. You can also filter by tag, and
+agents see the same names and tags as you do.</p>
 <figure class="docs-figure">
 <div class="docs-stage is-tools"><a class="zoom" href="../assets/docs/run-menu.webp"><img class="window" src="../assets/docs/run-menu.webp" width="539" height="390" style="--width: 539px" alt="The menu of a run: Name and tags, Pin, Archive, Open folder, Create branch, Export result, Upload to Hugging Face and Delete run." /></a></div>
 <figcaption>Everything you can do with a finished run.</figcaption>
 </figure>
 <h3 id="needs-you">Needs you</h3>
-<p><strong>Needs you</strong>, at the top of <strong>Runs</strong>, lists all that waits for a person: run
-plans, runs that failed or do not answer, workers with a question or a permission
-request, a team that waits for disk space, and experiments that nobody continues.
-The number on the <strong>Runs</strong> icon counts them. An item goes when you or an agent
-solves it, and you can dismiss most of them. Open a blocked task in <strong>Teams</strong> to
-answer its worker.</p>
+<p><strong>Needs you</strong>, at the top of <strong>Runs</strong>, is everything that's waiting for a person: runs to
+approve, runs that failed or went quiet, workers with a question or a permission request, a
+team that's waiting for disk space, and experiments nobody is working on. The number on the
+<strong>Runs</strong> icon tells you how many there are.</p>
+<p>Things disappear from the list once you or an agent deals with them, and you can dismiss most
+of them yourself. If a worker has a question, open its blocked task in <strong>Teams</strong> to answer.</p>
 <h2 id="the-queue">The queue</h2>
 <figure class="docs-figure">
 <div class="docs-stage is-foundry"><a class="zoom" href="../assets/docs/queue.webp"><img class="window" src="../assets/docs/queue.webp" width="832" height="510" style="--width: 832px" loading="lazy" alt="The list of runs. Five runs are queued, one is training and three are done." /></a></div>
 <figcaption>Nine runs of an experiment. They train one after another.</figcaption>
 </figure>
-<p>Anvil starts one CPU run at a time per local host service. For a CUDA script, set
-<code>&quot;gpuCount&quot;: 1</code> to use any free GPU, or <code>&quot;gpuIds&quot;: &#91;0]</code> to choose one. GPU runs
-start side by side when their GPUs are free. When the oldest waiting run needs
-more GPUs than are free, later runs can use them for up to 10 minutes. Then they
-wait for the oldest one. If <code>nvidia-smi</code> does not answer, Anvil tries again for
-2 minutes before the waiting runs fail.
-Anvil refuses a run that asks for a GPU that the machine does not have. It
-reserves GPUs for all Anvil hosts of the same user on the machine, but it does
-not see programs that start outside Anvil. GPU runs need Linux and <code>nvidia-smi</code>.
-An eval asks for one GPU by itself when the machine has one. The starter model
-runs on the CPU.</p>
+<p>Runs on the CPU wait their turn, and Anvil trains one at a time. If your script uses CUDA, set
+<code>&quot;gpuCount&quot;: 1</code> to take any free GPU, or <code>&quot;gpuIds&quot;: &#91;0]</code> to choose one. GPU runs can train side
+by side, as long as their GPUs are free.</p>
+<p>When the oldest run in the queue needs more GPUs than are free, later runs can go ahead of it
+for up to 10 minutes. After that, everyone waits for it. If <code>nvidia-smi</code> doesn't answer, Anvil
+keeps trying for 2 minutes before the waiting runs fail.</p>
+<p>Anvil won't take a run that asks for a GPU your machine doesn't have. It shares out the GPUs
+between all the Anvils you have open on the machine, but it can't see other programs that use
+them. GPU runs need Linux and <code>nvidia-smi</code>. Evals ask for one GPU by themselves if there is
+one, and the starter model always runs on the CPU.</p>
 <h3 id="when-you-cancel-a-run">When you cancel a run</h3>
-<p>When you cancel a run, Anvil sends SIGTERM to its process group. The script has
-30 seconds to save a checkpoint before Anvil sends SIGKILL. A run that exits
-because of a signal has exit code 128 plus the signal number. A script that has
-already ended keeps its own result, even if you cancel while Anvil copies its
-checkpoints. The host keeps up
-to 65,536 log characters. Removing a project cancels its runs.</p>
+<p>A run gets the chance to save its work. Anvil sends SIGTERM to its process group, and the
+script then has 30 seconds to save a checkpoint before Anvil sends SIGKILL.</p>
+<p>A run that ends because of a signal has exit code 128 plus the signal number. If the script
+had already finished, it keeps its own result, even if you cancel while Anvil is copying the
+checkpoints. Anvil keeps up to 65,536 characters of the log. Removing a project cancels its
+runs.</p>
 <h2 id="limits">Limits</h2>
-<p>Anvil stops a run when it reaches the time limit, makes no progress, has a loss
-that is not a number or that explodes, or when the disk is almost full. The run
-gets the status failed and a stop reason, and has 30 seconds to save a
-checkpoint. Time while the machine sleeps does not count.</p>
+<p>Nobody wants to wake up to a full disk, or to a run that broke at 11 pm and kept going. Anvil
+stops a run when it hits the time limit, makes no progress, has a loss that explodes or isn't
+a number, or when the disk is almost full. The run is marked as failed, with the reason, and
+gets 30 seconds to save a checkpoint first. Time while the machine is asleep doesn't count.</p>
 <figure class="docs-figure">
 <div class="docs-stage is-chimneys"><a class="zoom" href="../assets/docs/limits.webp"><img class="window" src="../assets/docs/limits.webp" width="539" height="505" style="--width: 539px" loading="lazy" alt="The Limits page: the longest run is 6 hours, a silent run stops after 30 minutes, and 10 GiB of disk stay free." /></a></div>
 <figcaption>The limits of this machine, in Compute.</figcaption>
 </figure>
-<p><code>anvil run limits</code> shows the limits of the host. The defaults are 6 hours for
-each run, 20 queued runs, 10 GiB of free disk to start a run, and 30 minutes
-without progress. Change one with, for example,
-<code>anvil run limits <span class="flag">--max-run-minutes</span> 600</code>. A spec can set <code>limits.maxMinutes</code>,
-<code>limits.minFreeDiskGiB</code>, <code>limits.stallMinutes</code>, and <code>limits.stopOnDivergence</code>.
-The first two can only lower the host limit. The built-in recipes ask for less
-disk space, so a small run does not wait for 10 GiB. You can also change the
-limits in <strong>Compute</strong>, or with <strong>Change limit</strong> on a run that waits for space.</p>
-<p>A Mac does not go to sleep by itself during a run, or for 10 minutes after it, so
-that an agent can start the next one. The screen can still turn off, and a Mac with
-a closed lid still sleeps. A run on your own SSH machine does not keep the Mac
-awake. Turn this off in <strong>Compute → Limits</strong>, or with
-<code>anvil run limits <span class="flag">--no-keep-awake</span></code>. Linux is not covered.</p>
+<p>By default, a run can take 6 hours and go 30 minutes without progress. Up to 20 runs can wait
+in the queue, and a run needs 10 GiB of free disk to start. You can change all of this in
+<strong>Compute</strong>, or with a command such as <code>anvil run limits <span class="flag">--max-run-minutes</span> 600</code>.
+<code>anvil run limits</code> alone shows what's set now. If a run is waiting for space, <strong>Change limit</strong>
+is right there on the run.</p>
+<p>In a spec, you can set <code>limits.maxMinutes</code>, <code>limits.minFreeDiskGiB</code>, <code>limits.stallMinutes</code> and
+<code>limits.stopOnDivergence</code>. The first two can only lower the limit of the machine. The built-in
+recipes ask for less disk space, so a small run doesn't have to wait for 10 GiB.</p>
+<p>A Mac won't fall asleep by itself during a run. It also stays awake for 10 minutes afterwards,
+so an agent has time to start the next one. The screen can still turn off, and closing the lid
+still puts it to sleep. Runs on your own SSH machine don't keep the Mac awake. You can turn
+this off in <strong>Compute → Limits</strong> or with <code>anvil run limits <span class="flag">--no-keep-awake</span></code>. It doesn't work on
+Linux.</p>
 <h2 id="repeat-and-resume">Repeat and resume</h2>
-<p>At launch, Anvil saves the code of a Git project, with uncommitted and untracked
-files, as a commit under <code>refs/anvil/runs/&lt;run id&gt;</code> in the local repository. It
-does not change your branch, index, or files. A normal <code>git push</code> does not send
-these refs. Ignored files and <code>.env</code> files that Git does not track stay out.
-The <strong>Code</strong> tab of a run and <code>anvil run uncommitted &lt;id&gt;</code> list the uncommitted files it saved.
-The <strong>New run</strong> form and <code>anvil run uncommitted</code> show them before the run starts.
-Anvil saves no snapshot if the changed files are more than 100 MB. When the run
-starts, Anvil also records a fingerprint of each path in <code>data</code>, and the Python
-packages for <code>python</code>, <code>torchrun</code>, <code>accelerate</code>, <code>uv</code> and shell scripts. For a
-shell script, these are the packages of <code>python3</code> on the PATH. For a run on this
-computer, it also records the system, processor, memory and NVIDIA driver, so that
-you can compare speeds. The name of the computer is not recorded.</p>
-<p><code>anvil run again &lt;id&gt;</code> repeats a run and reports what changed. <code><span class="flag">--seed</span> 2</code> uses
-another seed, and <code><span class="flag">--exact</span></code> uses the saved code. <code>anvil run resume &lt;id&gt;</code>
-continues from the newest checkpoint. The script receives <code>ANVIL_SEED</code>,
-<code>ANVIL_PROJECT_DIR</code>, and <code>ANVIL_RESUME_FROM</code>.</p>
+<p>Three weeks later, you'll want to know what exactly you ran. When a run starts, Anvil saves
+the code of your Git project, including changes you haven't committed and new files. It goes
+into a commit under <code>refs/anvil/runs/&lt;run id&gt;</code> in your local repository. Your branch, index and
+files aren't touched, and a normal <code>git push</code> doesn't send it anywhere.</p>
+<p>Files that Git ignores stay out, and so do <code>.env</code> files that Git doesn't track. You can see
+the uncommitted files before a run starts, in the <strong>New run</strong> form or with
+<code>anvil run uncommitted</code>. Afterwards they're in the <strong>Code</strong> tab, or in
+<code>anvil run uncommitted &lt;id&gt;</code>. If the changed files are bigger than 100 MB together, Anvil
+doesn't save the code.</p>
+<p>Anvil also records a fingerprint of each path in <code>data</code>, and the Python packages if the
+command is <code>python</code>, <code>torchrun</code>, <code>accelerate</code>, <code>uv</code> or a shell script. For a shell script, it
+looks at the <code>python3</code> on your PATH. For runs on this computer it adds the system, processor,
+memory and NVIDIA driver, so you can compare speeds. It doesn't record the name of your
+computer.</p>
+<p><code>anvil run again &lt;id&gt;</code> repeats a run and tells you what's different this time. Add <code><span class="flag">--seed</span> 2</code>
+for another seed, or <code><span class="flag">--exact</span></code> for the code as it was. <code>anvil run resume &lt;id&gt;</code> picks up at the
+newest checkpoint. Your script gets <code>ANVIL_SEED</code>, <code>ANVIL_PROJECT_DIR</code> and <code>ANVIL_RESUME_FROM</code>.</p>
 <figure class="docs-figure">
 <div class="docs-stage is-plan"><a class="zoom" href="../assets/docs/code.webp"><img class="window" src="../assets/docs/code.webp" width="539" height="230" style="--width: 539px" loading="lazy" alt="The Code tab of a run. The code is the same as before, and the command has one new setting: embed 24." /></a></div>
 <figcaption>The Code tab says what changed since an earlier run.</figcaption>
 </figure>
-<p><strong>Create branch</strong> in the menu of a run, or <code>anvil run branch &lt;id&gt;</code>, puts its saved
-code on a new branch, on top of the commit that the run started from. Your
-checkout stays as it is, and nothing is pushed. New files that are not code,
-such as data, stay out unless the command of the run names them. Anvil lists what
-it left out. The notes and the results of the run are in the commit message. If
-the run used committed code, the branch points at that commit and has no message
-of its own. Look at the branch before you push it: new code and settings files
-are in it, whatever they contain.</p>
-<p>In the app, <strong>Open workspace</strong> in the message that follows opens the branch in a
-new workspace. There you can check the changes and create a pull request.</p>
-<p>Training stops when you quit Anvil. Anvil asks first if a run is active. The run
-then shows that it stopped because Anvil closed, and you can resume it if it
-saved a checkpoint.</p>
+<p>If a run turned out well and you want its code back, choose <strong>Create branch</strong> in its menu, or
+use <code>anvil run branch &lt;id&gt;</code>. You get a new branch with the saved code, on top of the commit the
+run started from. Your checkout stays as it is, and nothing is pushed. The commit message has
+the notes and results of the run. If the code was already committed, the branch simply points
+at that commit and has no message of its own.</p>
+<p>New files that aren't code, such as data, stay out unless the run's command names them, and
+Anvil lists what it left out. New code and settings files do go in, whatever they contain, so
+look at the branch before you push it.</p>
+<p>In the app, the message that follows has <strong>Open workspace</strong>. It opens the branch in a new
+workspace, where you can check the changes and create a pull request.</p>
+<p>Quitting Anvil stops your training, so it asks first if something is running. If the run saved
+a checkpoint, you can resume it next time.</p>
 </div>
 <p class="docs-source"><a class="link" href="https://github.com/sjanney/Anvil/blob/main/docs/anvil/training.md">View the source on GitHub</a></p>
 <nav class="docs-pager" aria-label="Next and previous page">

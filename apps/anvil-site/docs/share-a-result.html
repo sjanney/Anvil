@@ -5,11 +5,11 @@
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <title>Share a result | Anvil</title>
-<meta name="description" content="Export a run, open one from another person, or upload it to Hugging Face." />
+<meta name="description" content="Let someone else check your result, or check theirs." />
 <meta name="theme-color" content="#f5f2ec" />
 <meta property="og:type" content="website" />
 <meta property="og:title" content="Share a result | Anvil" />
-<meta property="og:description" content="Export a run, open one from another person, or upload it to Hugging Face." />
+<meta property="og:description" content="Let someone else check your result, or check theirs." />
 <meta property="og:url" content="https://anvil-ide.vercel.app/docs/share-a-result.html" />
 <meta property="og:site_name" content="Anvil" />
 <meta property="og:image" content="https://anvil-ide.vercel.app/assets/social-preview.png" />
@@ -71,11 +71,11 @@
 <a class="docs-jump link" href="#docs-nav">All pages</a>
 <p class="docs-group">Training</p>
 <h1>Share a result</h1>
-<p>Export a run, open one from another person, or upload it to Hugging Face.</p>
+<p>Let someone else check your result, or check theirs.</p>
 </header>
 <div class="prose">
-<p><strong>Export result</strong> in the menu of a run, or <code>anvil run export &lt;id&gt;</code>, makes a folder
-that shows another person how the run was made:</p>
+<p>&quot;It works on my machine&quot; isn't much of a result. <strong>Export result</strong> in the menu of a run, or
+<code>anvil run export &lt;id&gt;</code>, makes a folder that shows someone else how you got there:</p>
 <div class="table-scroll"><table>
 <thead>
 <tr><th>File</th><th>Holds</th></tr>
@@ -92,34 +92,33 @@ that shows another person how the run was made:</p>
 <div class="docs-stage is-tools"><a class="zoom" href="../assets/docs/export.webp"><img class="window" src="../assets/docs/export.webp" width="508" height="418" style="--width: 508px" alt="The Export result window. It lists five files in the folder and two files that stay out, because they are not code." /></a></div>
 <figcaption>You see every file before the export, and what stays out.</figcaption>
 </figure>
-<p>You see the list of files first. <code><span class="flag">--list</span></code> shows it in a terminal. Only code and
-settings files are copied: data, notebooks and other files stay out. A file with
-something like a key in it also stays out, and Anvil lists it. Keys and the
-folders of your computer are taken out of the command. This check can miss
-something, so read the folder before you share it. Nothing is uploaded.</p>
-<p>The table in <code>README.md</code> also shows other seeds of the same run, and the runs of
-the same experiment.</p>
+<p>You see the list of files before anything is written, or with <code><span class="flag">--list</span></code> in a terminal. Only
+code and settings files are copied, so data, notebooks and everything else stay out. If a file
+seems to have a key in it, it stays out as well, and Anvil tells you which one. Keys and the
+folders of your computer are also taken out of the command. Nothing is uploaded.</p>
+<p>This check can miss something, so read the folder before you share it.</p>
+<p>If you ran other seeds of the same run, or it was part of an experiment, those runs are in the
+table in <code>README.md</code> too.</p>
 <h2 id="upload-to-hugging-face">Upload to Hugging Face</h2>
-<p><strong>Upload to Hugging Face</strong> in the menu of a run sends the same files, and a model
-that you choose, to your own account. You see every file first. Anvil always makes a
-new private repository. You can make it public on Hugging Face later. It does not write
-to a repository that already has files.</p>
-<p>Sign in on this computer with <code>hf auth login</code>, with a token that can write. Anvil does
-not read the token. The optimizer and other training files stay here. A trained model
-can repeat parts of its training data, so think about that before you make it public.
-Only a person can start an upload: the CLI and the tools for agents do not have it.</p>
+<p><strong>Upload to Hugging Face</strong> in the menu of a run sends the same files to your own account,
+together with a model if you choose one. You see every file first. It always goes into a new
+private repository, never into one that already has files, and you can make it public on
+Hugging Face when you're ready.</p>
+<p>Sign in on this computer with <code>hf auth login</code>, using a token that can write. Anvil doesn't
+read the token. The optimizer and other training files stay here. Before you make a model
+public, remember that it can repeat parts of the data it was trained on.</p>
+<p>Only a person can start an upload. The command line and the agent tools can't do it.</p>
 <h2 id="open-a-result-from-another-person">Open a result from another person</h2>
-<p><strong>Open result</strong> in the menu of the runs list, or <code>anvil run open &lt;folder&gt;</code>, shows
-such a folder. Choose the project that has the data. Nothing runs yet. You see the
-command, the code, the shared scores, and what is different on this computer: files
-that are missing, data that changed, GPUs, and Python packages. Anvil does not install
-packages.</p>
-<p>The code comes from another person and can do everything that you can do. Read it, then
-start the run, or add <code><span class="flag">--start</span></code> to the command. An agent cannot start it. If the folder
-changed after you opened it, you must open it again.</p>
-<p>The run gets its own copy of the shared code, so the files of your project do not
-change. It uses the same seed, and the same model and dataset versions if the folder
-has them. Afterwards the results show the shared score beside yours.</p>
+<p>Did someone send you a result? Choose <strong>Open result</strong> in the menu of the runs list, or use
+<code>anvil run open &lt;folder&gt;</code>, and pick the project that has the data. Nothing runs yet. First you
+see the command, the code, their scores, and what's different on your computer: missing files,
+data that changed, GPUs and Python packages. Anvil doesn't install packages for you.</p>
+<p>It's someone else's code, and it can do anything you can do on your computer. Read it before
+you start the run, or before you add <code><span class="flag">--start</span></code> to the command. An agent can't start it for you.
+If the folder changes after you opened it, you have to open it again.</p>
+<p>The run gets its own copy of the shared code, so your project files don't change. It uses the
+same seed, and the same versions of the model and dataset if the folder has them. When it's
+done, you see their score next to yours.</p>
 </div>
 <p class="docs-source"><a class="link" href="https://github.com/sjanney/Anvil/blob/main/docs/anvil/training.md">View the source on GitHub</a></p>
 <nav class="docs-pager" aria-label="Next and previous page">

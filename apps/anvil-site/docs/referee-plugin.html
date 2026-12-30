@@ -5,11 +5,11 @@
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <title>Referee plugin | Anvil</title>
-<meta name="description" content="Use the audit and protected test sets in Claude Code or Codex, without the app." />
+<meta name="description" content="The audit and protected test sets inside Claude Code or Codex, without the app." />
 <meta name="theme-color" content="#f5f2ec" />
 <meta property="og:type" content="website" />
 <meta property="og:title" content="Referee plugin | Anvil" />
-<meta property="og:description" content="Use the audit and protected test sets in Claude Code or Codex, without the app." />
+<meta property="og:description" content="The audit and protected test sets inside Claude Code or Codex, without the app." />
 <meta property="og:url" content="https://anvil-ide.vercel.app/docs/referee-plugin.html" />
 <meta property="og:site_name" content="Anvil" />
 <meta property="og:image" content="https://anvil-ide.vercel.app/assets/social-preview.png" />
@@ -71,47 +71,47 @@
 <a class="docs-jump link" href="#docs-nav">All pages</a>
 <p class="docs-group">Agents</p>
 <h1>Referee plugin</h1>
-<p>Use the audit and protected test sets in Claude Code or Codex, without the app.</p>
+<p>The audit and protected test sets inside Claude Code or Codex, without the app.</p>
 </header>
 <div class="prose">
-<p>The plugin gives an agent the referee without the Anvil app: a skill, and a
-local MCP server with <code>audit_plan</code>, <code>audit_run</code>, <code>compare</code>, <code>protected_add</code>,
-<code>protected_list</code>, <code>protected_check</code> and <code>protected_score</code>. It lives in
-<code>packages/anvil-referee/plugin</code>. Read <a class="link" href="audit.html">Audit an agent loop</a> and
-<a class="link" href="protected-test-sets.html">Protected test sets</a> for what the tools do.</p>
-<p>The server runs on this machine with Node.js 20 or later and git. It sends
-nothing over the network.</p>
+<p>If you just want your agent to check its own results, you don't need the Anvil app. This
+plugin gives it a skill and a local MCP server with <code>audit_plan</code>, <code>audit_run</code>, <code>compare</code>,
+<code>protected_add</code>, <code>protected_list</code>, <code>protected_check</code> and <code>protected_score</code>. To see what
+those do, read <a class="link" href="audit.html">Audit an agent loop</a> and <a class="link" href="protected-test-sets.html">Protected test
+sets</a>.</p>
+<p>The server runs on your machine and sends nothing over the network. All it needs is
+Node.js 20 or later, and git. The code is in <code>packages/anvil-referee/plugin</code>.</p>
 <h2 id="install-from-this-repository">Install from this repository</h2>
 <p>Claude Code:</p>
 <pre class="command" tabindex="0"><code class="language-bash">claude plugin marketplace add sjanney/Anvil
 claude plugin install anvil-referee@superset
 </code></pre>
-<p>In a Claude Code session (2.1.275 or later), one step does both:
+<p>If you're already in a Claude Code session (2.1.275 or later), you can do both at once:
 <code>/plugin install anvil-referee <span class="flag">--marketplace</span> sjanney/Anvil</code>.</p>
 <p>Codex:</p>
 <pre class="command" tabindex="0"><code class="language-bash">codex plugin marketplace add sjanney/Anvil --sparse .claude-plugin --sparse packages/anvil-referee/plugin
 codex plugin add anvil-referee@superset
 </code></pre>
-<p>Both read the marketplace in <code>.claude-plugin/marketplace.json</code>. Its name,
-<code>superset</code>, comes from the project that Anvil forks. Each tool reads its own
-manifest: <code>.claude-plugin/plugin.json</code> for Claude Code,
-<code>.codex-plugin/plugin.json</code> and <code>codex-mcp.json</code> for Codex.</p>
-<p>Claude Code starts the server in the project, so the tools find the repository
-themselves. Codex starts it in the plugin's folder, so the agent passes <code>cwd</code>,
-the path of the repository. The skill tells it to.</p>
+<p>Wondering why it's called <code>superset</code>? That's the name of the marketplace in
+<code>.claude-plugin/marketplace.json</code>, and it comes from the project that Anvil is a fork of.
+Claude Code reads <code>.claude-plugin/plugin.json</code>, and Codex reads
+<code>.codex-plugin/plugin.json</code> and <code>codex-mcp.json</code>.</p>
+<p>Claude Code starts the server in your project, so the tools find the repository by
+themselves. Codex starts it in the plugin's folder, so the agent has to pass the path of
+the repository as <code>cwd</code>. The skill tells it to do that.</p>
 <h2 id="change-the-plugin">Change the plugin</h2>
 <p>The server is one file, <code>plugin/server/anvil-referee-mcp.js</code>, built from
 <code>packages/anvil-referee/src</code> and <code>packages/anvil-core/src</code>:</p>
 <pre class="command" tabindex="0"><code class="language-bash">bun run --cwd packages/anvil-referee build:plugin
 </code></pre>
-<p>A test fails when the file is older than the code. Raise <code>version</code> in both
+<p>If you forget, a test fails because the file is older than the code. For a new version, raise <code>version</code> in both
 <code>plugin.json</code> files and <code>SERVER_VERSION</code> in <code>src/mcp/server.ts</code> together.</p>
 <h2 id="publish-to-npm">Publish to npm</h2>
 <p>The package has two uses. <code>npx anvil-referee audit</code> is the
 <a class="link" href="audit.html">audit</a> in a terminal. Without arguments, <code>npx -y anvil-referee</code> is the
 MCP server that an agent starts.</p>
-<p>Nothing is published yet. These are the steps for the owner of the repository.
-They need an npm account with two-factor authentication.</p>
+<p>Nothing is published yet, so <code>npx</code> doesn't work for now. These are the steps for the owner
+of the repository, who needs an npm account with two-factor authentication.</p>
 <ol>
 <li>Check that the name is still free: <code>npm view anvil-referee</code> must answer
 <code>404</code>. If it is taken, change <code>name</code> in <code>packages/anvil-referee/npm/package.json</code>

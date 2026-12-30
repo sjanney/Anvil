@@ -5,11 +5,11 @@
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <title>Themes | Anvil</title>
-<meta name="description" content="Change the colors of the app, the terminal and the editor, or make a theme." />
+<meta name="description" content="Change the colors of the app, the terminal and the editor, or make a theme of your own." />
 <meta name="theme-color" content="#f5f2ec" />
 <meta property="og:type" content="website" />
 <meta property="og:title" content="Themes | Anvil" />
-<meta property="og:description" content="Change the colors of the app, the terminal and the editor, or make a theme." />
+<meta property="og:description" content="Change the colors of the app, the terminal and the editor, or make a theme of your own." />
 <meta property="og:url" content="https://anvil-ide.vercel.app/docs/themes.html" />
 <meta property="og:site_name" content="Anvil" />
 <meta property="og:image" content="https://anvil-ide.vercel.app/assets/social-preview.png" />
@@ -71,32 +71,33 @@
 <a class="docs-jump link" href="#docs-nav">All pages</a>
 <p class="docs-group">Reference</p>
 <h1>Themes</h1>
-<p>Change the colors of the app, the terminal and the editor, or make a theme.</p>
+<p>Change the colors of the app, the terminal and the editor, or make a theme of your own.</p>
 </header>
 <div class="prose">
-<p>Choose a theme in <strong>Settings → Appearance</strong>. A theme is one JSON file with colors. It sets the
-colors of the app, the terminal and the code editor.</p>
+<p>You'll be looking at Anvil a lot, so make it look the way you like. Choose a theme in
+<strong>Settings → Appearance</strong>, and it changes the app, the terminal and the code editor.</p>
 <figure class="docs-figure">
 <div class="docs-stage is-tools"><a class="zoom" href="../assets/docs/themes.webp"><img class="window" src="../assets/docs/themes.webp" width="900" height="760" style="--width: 900px" alt="The same experiment in four themes: Nord, Tokyo Night, Gruvbox Dark and Rosé Pine." /></a></div>
 <figcaption>One experiment in Nord, Tokyo Night, Gruvbox Dark and Rosé Pine.</figcaption>
 </figure>
-<p>Anvil has light and dark themes built in. Move through the list to see each one on the app
-before you choose it.</p>
+<p>Light and dark themes are both built in. As you move through the list, the app shows you each one,
+so you can try them on before you choose.</p>
 <figure class="docs-figure">
 <div class="docs-stage is-foundry"><a class="zoom" href="../assets/docs/theme-list.webp"><img class="window" src="../assets/docs/theme-list.webp" width="765" height="485" style="--width: 765px" loading="lazy" alt="The list of themes in the Appearance settings." /></a></div>
 <figcaption>The themes in the settings, with the people who made them.</figcaption>
 </figure>
 <h2 id="get-more-themes">Get more themes</h2>
-<p>This repository has 27 ready-made themes in
+<p>Nothing you like? There are 27 ready-made themes in
 <a class="link" href="https://github.com/sjanney/Anvil/blob/main/apps/marketing/public/marketplace/themes"><code>apps/marketing/public/marketplace/themes</code></a>.</p>
 <ol>
-<li>Open a theme there, for example <code>nord.json</code>, and download the file.</li>
+<li>Open one there, for example <code>nord.json</code>, and download the file.</li>
 <li>In <strong>Settings → Appearance</strong>, next to <strong>Custom themes</strong>, choose <strong>Import</strong>.</li>
-<li>Choose the theme in the list, under <strong>Custom</strong>.</li>
+<li>Your theme is now in the list, under <strong>Custom</strong>.</li>
 </ol>
 <h2 id="make-a-theme">Make a theme</h2>
-<p>Choose <strong>Download starter</strong> to get a file with all colors of the theme that you use now. Or start
-small: a color that you leave out comes from the built-in Light or Dark theme.</p>
+<p>A theme is just one JSON file with colors. Choose <strong>Download starter</strong> to get a file with every
+color of the theme you're using now. Or start small, like this one. Any color you leave out comes
+from the built-in Light or Dark theme.</p>
 <pre class="command" tabindex="0"><code class="language-json">{
     &quot;id&quot;: &quot;deep-sea&quot;,
     &quot;name&quot;: &quot;Deep Sea&quot;,
@@ -129,7 +130,8 @@ small: a color that you leave out comes from the built-in Light or Dark theme.</
     }
 }
 </code></pre>
-<p>Import the file. If you change it later, import it again: a theme with the same <code>id</code> is replaced.</p>
+<p>Import the file, and you're done. If you change it later, import it again. It replaces the theme
+with the same <code>id</code>.</p>
 <div class="table-scroll"><table>
 <thead>
 <tr><th>Part</th><th>What it sets</th></tr>
@@ -141,17 +143,17 @@ small: a color that you leave out comes from the built-in Light or Dark theme.</
 <tr><td><code>editor</code></td><td>Code and diffs. Without it, Anvil makes these colors from <code>ui</code> and <code>terminal</code></td></tr>
 </tbody>
 </table></div>
-<p>All color names are in <a class="link" href="https://github.com/sjanney/Anvil/blob/main/packages/shared/src/themes/types.ts"><code>types.ts</code></a>.</p>
+<p>You'll find all the color names in <a class="link" href="https://github.com/sjanney/Anvil/blob/main/packages/shared/src/themes/types.ts"><code>types.ts</code></a>.</p>
 <h2 id="before-you-share-it">Before you share it</h2>
 <ul>
 <li>Use flat colors, no gradients.</li>
-<li>Text needs a contrast of 4.5 or more against its background.</li>
-<li>Open a run, a comparison, the terminal and a diff. The curves must be easy to tell apart.</li>
-<li>Do not let red and green alone carry a meaning.</li>
-<li>If you adapted a theme of someone else, check its license and name its author.</li>
+<li>Give text a contrast of 4.5 or more against its background.</li>
+<li>Open a run, a comparison, the terminal and a diff. Can you easily tell the curves apart?</li>
+<li>Don't let red and green alone carry a meaning, because not everyone can tell them apart.</li>
+<li>If you started from someone else's theme, check its license and name its author.</li>
 </ul>
-<p>A file can hold several themes in a list, and can be up to 256 KB. The IDs of the built-in themes and
-<code>system</code> are taken.</p>
+<p>One file can have several themes in a list, and can be up to 256 KB. You can't use <code>system</code> or the ID
+of a built-in theme.</p>
 </div>
 <p class="docs-source"><a class="link" href="https://github.com/sjanney/Anvil/blob/main/docs/anvil/themes.md">View the source on GitHub</a></p>
 <nav class="docs-pager" aria-label="Next and previous page">

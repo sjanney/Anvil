@@ -5,11 +5,11 @@
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <title>Command line | Anvil</title>
-<meta name="description" content="The anvil commands that start, read, repeat and compare runs." />
+<meta name="description" content="Everything you can do with runs from a terminal." />
 <meta name="theme-color" content="#f5f2ec" />
 <meta property="og:type" content="website" />
 <meta property="og:title" content="Command line | Anvil" />
-<meta property="og:description" content="The anvil commands that start, read, repeat and compare runs." />
+<meta property="og:description" content="Everything you can do with runs from a terminal." />
 <meta property="og:url" content="https://anvil-ide.vercel.app/docs/command-line.html" />
 <meta property="og:site_name" content="Anvil" />
 <meta property="og:image" content="https://anvil-ide.vercel.app/assets/social-preview.png" />
@@ -71,11 +71,10 @@
 <a class="docs-jump link" href="#docs-nav">All pages</a>
 <p class="docs-group">Reference</p>
 <h1>Command line</h1>
-<p>The anvil commands that start, read, repeat and compare runs.</p>
+<p>Everything you can do with runs from a terminal.</p>
 </header>
 <div class="prose">
-<p>The <code>anvil</code> command is on the path in the terminals of the app. It needs the app
-to be running.</p>
+<p>The terminals in the app already have the <code>anvil</code> command. It needs the app to be open.</p>
 <div class="table-scroll"><table>
 <thead>
 <tr><th>Command</th><th>Use</th></tr>
@@ -96,11 +95,11 @@ to be running.</p>
 <tr><td><code>anvil run limits</code></td><td>Show or change the limits</td></tr>
 </tbody>
 </table></div>
-<p>An agent hears about the end of its run. With <code>run_alert</code>, or <code>anvil run alert</code>, it also
-gets one message during the run, for example to stop a bad run early.</p>
-<p>A command in a terminal of the app always uses the Anvil that opened the terminal. In
-another terminal, set <code>ANVIL_LOCAL_DATA_DIR</code> or pass <code><span class="flag">--data-dir</span></code> to reach an Anvil that
-keeps its data outside <code>~/.anvil/local</code>.</p>
+<p>An agent always hears when its run ends. With <code>run_alert</code>, or <code>anvil run alert</code>, it can also
+ask for one message during the run, for example to stop a bad one early.</p>
+<p>In a terminal of the app, a command always goes to the Anvil that opened the terminal. In any
+other terminal, set <code>ANVIL_LOCAL_DATA_DIR</code> or pass <code><span class="flag">--data-dir</span></code> if your Anvil keeps its data
+somewhere else than <code>~/.anvil/local</code>.</p>
 </div>
 <p class="docs-source"><a class="link" href="https://github.com/sjanney/Anvil/blob/main/docs/anvil/training.md">View the source on GitHub</a></p>
 <nav class="docs-pager" aria-label="Next and previous page">

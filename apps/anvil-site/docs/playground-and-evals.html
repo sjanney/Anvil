@@ -5,11 +5,11 @@
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <title>Playground and evals | Anvil</title>
-<meta name="description" content="Compare a checkpoint with its base model, or score both on your own examples." />
+<meta name="description" content="Talk to your model next to the one it came from, or score both on your own examples." />
 <meta name="theme-color" content="#f5f2ec" />
 <meta property="og:type" content="website" />
 <meta property="og:title" content="Playground and evals | Anvil" />
-<meta property="og:description" content="Compare a checkpoint with its base model, or score both on your own examples." />
+<meta property="og:description" content="Talk to your model next to the one it came from, or score both on your own examples." />
 <meta property="og:url" content="https://anvil-ide.vercel.app/docs/playground-and-evals.html" />
 <meta property="og:site_name" content="Anvil" />
 <meta property="og:image" content="https://anvil-ide.vercel.app/assets/social-preview.png" />
@@ -71,34 +71,34 @@
 <a class="docs-jump link" href="#docs-nav">All pages</a>
 <p class="docs-group">Training</p>
 <h1>Playground and evals</h1>
-<p>Compare a checkpoint with its base model, or score both on your own examples.</p>
+<p>Talk to your model next to the one it came from, or score both on your own examples.</p>
 </header>
 <div class="prose">
-<p>A checkpoint has <strong>Try it</strong> and <strong>Evaluate</strong> on the page of its run.</p>
+<p>On the page of a run, every checkpoint has two buttons: <strong>Try it</strong> and <strong>Evaluate</strong>.</p>
 <h2 id="playground">Playground</h2>
-<p><strong>Playground</strong> asks one or two models the same question. It selects the base model of
-your checkpoint for you. The text appears while the model writes it.</p>
+<p>In the <strong>Playground</strong> you ask one or two models the same question and watch them write their
+answers. If you open one of your checkpoints, Anvil puts its base model next to it for you.</p>
 <figure class="docs-figure">
 <div class="docs-stage is-tools"><a class="zoom" href="../assets/docs/playground.webp"><img class="window" src="../assets/docs/playground.webp" width="940" height="608" style="--width: 940px" alt="The Playground. The fine-tuned model and its base model answer two questions in a row about a help desk." /></a></div>
 <figcaption>The fine-tuned model on the left knows the answers of this help desk. Its base model on the right does not.</figcaption>
 </figure>
 <ul>
-<li><strong>Follow-up questions.</strong> The next question continues the conversation, and each model
-sees its own earlier answers. <strong>Start over</strong> clears them, and so does another choice of
-models. When a conversation is too long for a model, Anvil leaves out the oldest
-questions and says so.</li>
-<li><strong>Options</strong> sets a system prompt, the temperature and the longest answer.</li>
-<li><strong>Speed.</strong> A small model stays loaded, so the next answer starts sooner. Anvil closes
-it after 5 minutes, or when a run starts on this machine.</li>
+<li><strong>Follow-up questions.</strong> Just keep typing. Each model remembers its own earlier answers
+until you choose <strong>Start over</strong> or pick another model. If the conversation gets too long
+for a model, Anvil drops the oldest questions and tells you.</li>
+<li><strong>Options</strong> is where you set a system prompt, the temperature and the longest answer.</li>
+<li><strong>Speed.</strong> A small model stays loaded, so your next answer starts sooner. Anvil closes it
+after 5 minutes, or when a run starts on this machine.</li>
 </ul>
 <h2 id="evals">Evals</h2>
-<p><strong>Evals</strong> scores a model on up to 1,000 prompts with an expected answer. Open a JSONL
-file, or paste JSON lines into a prompt. Anvil can score the base model in the same step.</p>
+<p>A few questions in the Playground give you a feeling. <strong>Evals</strong> gives you a number. Hand it
+up to 1,000 prompts with the answers you expect, as a JSONL file or pasted in, and it scores
+the model on all of them. It can score the base model at the same time.</p>
 <figure class="docs-figure">
 <div class="docs-stage is-foundry"><a class="zoom" href="../assets/docs/evals.webp"><img class="window" src="../assets/docs/evals.webp" width="652" height="575" style="--width: 652px" loading="lazy" alt="The Evals form with a checkpoint, a way to score it, and a saved test set of 16 examples." /></a></div>
 <figcaption>An eval of a checkpoint and its base model, with a saved test set.</figcaption>
 </figure>
-<p>Choose when an answer is correct:</p>
+<p>You decide what counts as correct:</p>
 <div class="table-scroll"><table>
 <thead>
 <tr><th>Scoring</th><th>An answer is correct if it</th></tr>
@@ -110,28 +110,28 @@ file, or paste JSON lines into a prompt. Anvil can score the base model in the s
 <tr><td>Pattern</td><td>Matches the expected answer, which is a Python regular expression</td></tr>
 </tbody>
 </table></div>
-<p>The page of the eval shows each answer. Compare two evals to see which examples only one
-of the models got right. Agents do this with <code>answers_compare</code>.</p>
+<p>You can read every answer afterwards. Compare two evals, and you'll see exactly which
+examples only one of the models got right. Agents can do this too, with <code>answers_compare</code>.</p>
 <figure class="docs-figure">
 <div class="docs-stage is-chimneys"><a class="zoom" href="../assets/docs/answers.webp"><img class="window" src="../assets/docs/answers.webp" width="639" height="595" style="--width: 639px" loading="lazy" alt="Two evals compared. The fine-tuned model got 15 examples right that its base model got wrong." /></a></div>
 <figcaption>The fine-tuned model got 16 of 16 right, and its base model got 1. These questions are close to the training rows, so real data gives lower scores.</figcaption>
 </figure>
-<p>An answer can have 64 tokens, or more if the expected answer is long. When you score by
-number or by regular expression, it can have 512. For a model that explains its steps, set
-<strong>Longest answer</strong>. Answers that stopped at the limit are marked. The starter model never
-stops by itself, so the setting does not change its answers.</p>
+<p>Answers can be up to 64 tokens, or longer if the answer you expect is long. When you score by
+number or by pattern, they get 512. If your model explains its steps first, give it more room
+with <strong>Longest answer</strong>. Anvil marks any answer that got cut off. The starter model never
+stops talking by itself, so this setting doesn't change its answers.</p>
 <h2 id="test-sets">Test sets</h2>
-<p><strong>Test sets</strong> keep examples, the scoring and the longest answer under a name. Choose
-<strong>Save as a test set</strong> in Evals. The same name again makes a new version, and an old
-version never changes, so its scores stay comparable. The run shows which version it used,
-such as <code>math@2</code>. Agents and the CLI use the same sets.</p>
-<p>Use examples that the model did not see in training. Both pages open LoRA
-adapters, downloaded Safetensors text models, and the starter model. They load
-adapters from the MLX recipe with <code>mlx-lm</code>, and other models with <code>torch</code> and
-<code>transformers</code>.</p>
-<p>A saved test set does not stop a run from training on its rows. For a file, protect it with
-<code>anvil protect add</code>. Runs whose <code>data</code> holds its rows are refused. Read
-<a class="link" href="protected-test-sets.html">Protected test sets</a>.</p>
+<p>If you'll use the same examples again, choose <strong>Save as a test set</strong> in Evals. That keeps the
+examples, the scoring and the longest answer together under one name. Save under the same name
+again and you get a new version. The old version never changes, so you can still compare old
+scores. Each run shows which version it used, such as <code>math@2</code>, and agents and the command
+line use the same sets.</p>
+<p>Use examples the model hasn't seen in training, or the score won't mean much. Both pages can
+open LoRA adapters, Safetensors text models you've downloaded, and the starter model. Adapters
+from the MLX recipe load with <code>mlx-lm</code>, and everything else with <code>torch</code> and <code>transformers</code>.</p>
+<p>Saving a test set doesn't stop anyone from training on it. To do that, protect the file with
+<code>anvil protect add</code>, and Anvil refuses any run that has its rows in <code>data</code>. You can read more
+in <a class="link" href="protected-test-sets.html">Protected test sets</a>.</p>
 </div>
 <p class="docs-source"><a class="link" href="https://github.com/sjanney/Anvil/blob/main/docs/anvil/training.md">View the source on GitHub</a></p>
 <nav class="docs-pager" aria-label="Next and previous page">

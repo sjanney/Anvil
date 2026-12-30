@@ -71,16 +71,16 @@ Set a goal, a metric, and a budget of runs and minutes. Anvil groups runs that d
 
 <a href="docs/anvil/training.md#experiments"><img src="docs/anvil/assets/readme/experiment.png" alt="An experiment with three adapter sizes and two seeds each. Anvil says that rank 16 is better than the baseline with every seed, and shows the curves, each seed and the budget that is left." width="100%" /></a>
 
-### Check any agent loop, without the app
+### Check any agent loop
 
-Loops such as [autoresearch](https://github.com/karpathy/autoresearch) try a change, run it once and keep it if the score went up. One run can be lucky. The referee runs the kept changes again with new seeds, and says which ones hold up. It needs only git and Node.js 20, and it shows the plan and asks before it runs your code. [Docs →](docs/anvil/audit.md)
+Loops such as [autoresearch](https://github.com/karpathy/autoresearch) try a change, run it once and keep it if the score went up. But one run can get lucky. The referee runs the kept changes again with new seeds and tells you which ones hold up. It shows you the plan and asks before it runs your code. [Docs →](docs/anvil/audit.md)
 
 ```bash
-npx anvil-referee audit results.tsv --dry-run            # show the plan, run nothing
-npx anvil-referee audit results.tsv --report audit.md    # ask, run, and write a report
+anvil audit results.tsv --dry-run            # show the plan, run nothing
+anvil audit results.tsv --report audit.md    # ask, run, and write a report
 ```
 
-It also works as a [plugin for Claude Code and Codex](docs/anvil/referee-plugin.md), so an agent can check its own results before it reports them.
+Don't want the app? There's a [plugin for Claude Code and Codex](docs/anvil/referee-plugin.md), so an agent can check its own results before it reports them. All it needs is git and Node.js 20.
 
 ### Let an agent run the training
 
@@ -197,7 +197,7 @@ Bring the agent plans and API keys you already have. These are built in, you can
 <summary>What is Anvil?</summary>
 <br />
 
-A desktop app for training, fine-tuning and testing open models with coding agents. Training happens on your machine, and your data, runs and checkpoints stay there.
+It's a desktop app for training, fine-tuning and testing open models with your coding agent. Training happens on your own machine, and that's where your data, runs and checkpoints stay.
 
 </details>
 
@@ -205,7 +205,7 @@ A desktop app for training, fine-tuning and testing open models with coding agen
 <summary>How is Anvil related to Paradev?</summary>
 <br />
 
-Anvil is a fork of [Paradev](https://github.com/paradevai/paradev), the open-source workspace for coding agents (MIT). It adds training and keeps the rest: parallel workspaces, chats, terminals, diffs and the browser. It's a separate project, not made or supported by the Paradev team.
+Anvil started as a fork of [Paradev](https://github.com/paradevai/paradev), the open-source workspace for coding agents (MIT). We added training and kept the rest: parallel workspaces, chats, terminals, diffs and the browser. It's a separate project, and the Paradev team doesn't make or support it.
 
 </details>
 
@@ -213,7 +213,7 @@ Anvil is a fork of [Paradev](https://github.com/paradevai/paradev), the open-sou
 <summary>Do I need a GPU?</summary>
 <br />
 
-No. The starter model trains on any CPU in a few seconds, and small LoRA runs work on Apple chips. Bigger models need an NVIDIA GPU on Linux or a Mac with enough memory. The Models page can filter to what fits your machine.
+Not to get started. The starter model trains on any CPU in a few seconds, and small LoRA runs work fine on Apple chips. For bigger models you'll want an NVIDIA GPU on Linux, or a Mac with enough memory. Not sure what fits? The Models page can show you only the ones that do.
 
 </details>
 
@@ -221,7 +221,7 @@ No. The starter model trains on any CPU in a few seconds, and small LoRA runs wo
 <summary>Which platforms does it run on?</summary>
 <br />
 
-Mainly macOS. Training also runs on a Linux host, and you need Linux for NVIDIA GPUs. Windows isn't supported yet. It's planned, and you can follow it in [issue #41](https://github.com/sjanney/Anvil/issues/41).
+Mainly macOS. It also runs on Linux, and that's what you need for NVIDIA GPUs. Windows isn't supported yet, but it's planned. You can follow along in [issue #41](https://github.com/sjanney/Anvil/issues/41).
 
 </details>
 
@@ -237,7 +237,7 @@ A JSONL, CSV or Parquet file in your project, or a dataset on Hugging Face. Each
 <summary>Can I use my own training script?</summary>
 <br />
 
-Yes. Anvil runs any command from your project and reads `metrics.json`, `metrics.jsonl` and `checkpoints/` from the run folder. It also picks up Hugging Face Trainer logs and lines such as `step 10 loss 0.5`. See [custom scripts](docs/anvil/training.md#your-own-script).
+Yes, please do. Anvil runs any command from your project and reads `metrics.json`, `metrics.jsonl` and `checkpoints/` from the run folder. It also picks up Hugging Face Trainer logs and lines such as `step 10 loss 0.5`. See [custom scripts](docs/anvil/training.md#your-own-script).
 
 </details>
 
@@ -245,7 +245,7 @@ Yes. Anvil runs any command from your project and reads `metrics.json`, `metrics
 <summary>Does an agent need my approval to start training?</summary>
 <br />
 
-No, it starts the run when you ask. If you want to check it first, ask the agent to propose it. Every run has limits on time, disk space and queueing, and anything that costs money always needs your approval.
+Not for free runs on your own machine. If you'd rather check a run first, ask the agent to propose it. Every run has limits on time, disk space and queueing, and anything that costs money always needs your approval.
 
 </details>
 
@@ -253,7 +253,7 @@ No, it starts the run when you ask. If you want to check it first, ask the agent
 <summary>What happens to a run when I quit?</summary>
 <br />
 
-A local run stops. Anvil warns you first, and the script gets 30 seconds to save a checkpoint you can resume from. Runs on an SSH machine or a rented GPU keep going without the app.
+If it's on your computer, it stops. Anvil warns you first, and the script gets 30 seconds to save a checkpoint, so you can pick it up later. Runs on an SSH machine or a rented GPU keep going without the app.
 
 </details>
 
@@ -261,7 +261,7 @@ A local run stops. Anvil warns you first, and the script gets 30 seconds to save
 <summary>Can I reproduce an old run?</summary>
 <br />
 
-For Git projects, Anvil saves the code at launch, including uncommitted changes. It also records your packages and a fingerprint of the data, though it doesn't copy them. **Run again** tells you what has changed since.
+If your project uses Git, yes. Anvil saves the code when the run starts, including changes you haven't committed. It also writes down your packages and a fingerprint of your data, though it doesn't copy those. **Run again** then tells you what's changed since.
 
 </details>
 
@@ -269,7 +269,7 @@ For Git projects, Anvil saves the code at launch, including uncommitted changes.
 <summary>Does Anvil send my data anywhere?</summary>
 <br />
 
-It doesn't send your training data, and there are no analytics or crash reports when you start it with `bun run dev:anvil`. It does connect to these:
+Not your training data, unless you train on another machine or upload a result yourself. There are also no analytics or crash reports when you start it with `bun run dev:anvil`. It does connect to a few things, and here's the whole list as far as we know:
 
 - **Hugging Face**, when you search for or download a model or dataset.
 - **models.dev**, to download a public list of AI models and their limits.

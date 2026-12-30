@@ -1,13 +1,13 @@
 # Protected test sets
 
-A test set says how good a model is only while the model has not learned from
-it. Rows of the test set can end up in the training data by mistake, and an
-agent that wants a better score can copy them on purpose. Each look at the
-score also helps to fit choices to this one set.
+A student who has seen the exam gets a great score, and you learn nothing from it.
+It's the same with a model. Test rows end up in the training data by accident, or
+because an agent that wants a better score puts them there. And every time you look at
+the score, you're a little more likely to pick what suits this one set.
 
-A protected set makes these visible. It does not hide the file: an agent with
-full access to the machine can still open it. Read [Keep the file out of
-reach](#keep-the-file-out-of-reach) for a way to make that harder.
+When you protect a set, Anvil catches these things and shows you. It doesn't hide the
+file, though: an agent with full access to your machine can still open it. [Keep the file
+out of reach](#keep-the-file-out-of-reach) has a way to make that harder.
 
 ```bash
 anvil protect add exam data/test.jsonl --scorer "python3 score.py" --metric accuracy
@@ -16,7 +16,7 @@ anvil protect score exam                   # the score, and how often it was tak
 anvil protect list
 ```
 
-For a person in a terminal, `check` also prints the rows below its answer:
+If you run `check` in a terminal yourself, it also prints the rows:
 
 ```text
 $ anvil protect check data/mixed.jsonl
@@ -28,48 +28,48 @@ data/mixed.jsonl:12 same as exam: {"prompt": "Can I change the email address on 
 
 ## What it does
 
-- **Keeps fingerprints, not rows.** `add` reads `.jsonl`, `.json`, `.csv`,
-  `.tsv` or `.txt` rows and saves a hash of each row, of each long text field,
-  and a short signature for near copies. They go to
-  `.git/anvil-protected/<name>.json`, outside the checkout.
-- **Refuses runs with test rows.** When a run lists its `data`, the host
-  service checks the files before the run starts. A row that is the same as a
-  test row, after case and spaces, stops the launch. The error names the file
-  and the line numbers.
-- **Warns on near copies.** A row that shares most of its text with a test row
-  does not stop the run. The run's log starts with a line that names the lines.
-- **Shows rows only to a person.** `anvil protect check` prints the rows when it
-  writes to a terminal. An agent, the MCP tools and the run's log get line
-  numbers only.
-- **Gives a score, never the rows.** `score` runs the scorer with the path in
-  `ANVIL_PROTECTED_FILE` and returns only the number it prints, such as
-  `accuracy: 0.81`. When the scorer fails, its output is not shown, because it
-  can hold rows.
-- **Counts each scoring.** Every score is saved with the time and whether an
-  agent or a terminal asked. The answer says how many times the set was scored.
-- **Notices changes.** When the test file or the scorer changes after `add`,
-  `list` and `score` say so, because scores from before and after are not
-  comparable. A scorer is its command and the files of the repository that the
-  command names.
+- **It keeps fingerprints, not your rows.** `add` reads `.jsonl`, `.json`, `.csv`,
+  `.tsv` or `.txt` files. It saves a hash of each row and of each long text field, and
+  a short signature to spot near copies. They go to
+  `.git/anvil-protected/<name>.json`, outside your checkout.
+- **It refuses runs with test rows in them.** If a run lists its `data`, Anvil checks
+  those files before it starts. One row that matches a test row is enough to stop it,
+  and different capitals or spaces don't fool it. The error tells you the file and the
+  line numbers.
+- **It warns you about near copies.** If a row has most of its text in common with a
+  test row, the run still starts, but its log begins with the lines to look at.
+- **Only a person gets to see the rows.** `anvil protect check` prints them when it
+  writes to a terminal. Agents, the MCP tools and the log of the run only get line
+  numbers.
+- **It gives you the score and nothing else.** `score` runs your scorer with the path in
+  `ANVIL_PROTECTED_FILE` and only passes on the number it prints, such as
+  `accuracy: 0.81`. If the scorer fails, you don't see its output, because there could be
+  rows in it.
+- **It counts every look.** Each score is saved with the time, and with whether an
+  agent or a terminal asked for it. The answer tells you how many times the set was
+  scored.
+- **It notices changes.** If the test file or the scorer changes after `add`, `list` and
+  `score` tell you, because you can't compare scores from before and after. The scorer
+  is its command, plus the files in the repository that the command names.
 
 ## What it does not do
 
-- It does not stop anyone from reading the file. It makes copies visible.
-- It finds copies by their text. A row that says the same thing in other words,
-  or a model that saw the test set some other way, is not found.
-- The count of scorings is a count. Anvil does not turn it into a correction of
-  the score.
-- It checks the `data` that a run declares. A script that reads other files is
-  not checked.
+It's a good safety net, but it has holes, and you should know where they are:
+
+- It doesn't stop anyone from reading the file. It only spots the copies.
+- It goes by the text. If a row says the same thing in other words, or the model saw the
+  test set some other way, Anvil won't notice.
+- It counts how often the set was scored, but it doesn't correct the score for that.
+- It only checks the `data` that a run declares. If your script reads other files, those
+  aren't checked.
 
 ## Keep the file out of reach
 
-Keep the test file outside the repository, or ignored by git and never
-committed. A committed file can be read from git's history, whatever the
-settings below say.
+Keep the test file outside the repository, or have git ignore it and never commit it.
+Once it's committed, anyone can read it from git's history, whatever you set below.
 
-In Claude Code, two settings together keep the file from the agent's normal
-tools. Add them to `.claude/settings.json` of the project:
+In Claude Code, two settings together keep the file away from the agent's normal
+tools. Add them to `.claude/settings.json` in the project:
 
 ```json
 {
@@ -82,11 +82,11 @@ tools. Add them to `.claude/settings.json` of the project:
 }
 ```
 
-The `Read` rule stops Claude's file tools. The sandbox stops the commands that
-Claude runs, and the programs that they start, from reading the file. The
-sandbox stops `anvil protect score` too. The `protected_score` tool of the
-[referee plugin](referee-plugin.md) still works, because a local MCP server runs
-outside the sandbox. Claude Code's documentation says that its sandbox is not a security
-boundary, and that commands that run outside it, such as hooks and local MCP
-servers, can still read the file. Treat these settings as a guard against
-mistakes and easy shortcuts, not as a lock.
+The `Read` rule stops Claude's file tools. The sandbox stops the commands Claude runs,
+and any programs those start, from reading the file. That includes `anvil protect
+score`. The `protected_score` tool of the [referee plugin](referee-plugin.md) still
+works, because a local MCP server runs outside the sandbox.
+
+This isn't a lock. Claude Code's own documentation says that its sandbox is not a
+security boundary, and that commands outside it, such as hooks and local MCP servers,
+can still read the file. It does protect you from mistakes and easy shortcuts.

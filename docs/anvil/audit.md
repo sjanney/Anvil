@@ -1,11 +1,12 @@
 # Audit an agent loop
 
-An agent loop tries a change, runs a script once, and keeps the change if the
-score went up. One run can be lucky, so some kept changes are not real gains.
-`anvil audit` reruns the kept changes and says which hold up.
+Your agent worked all night and says it found eight improvements. Did it? If it
+tried each change once and kept it because the score went up, some of those were
+probably just lucky. `anvil audit` runs the kept changes again and tells you which
+ones hold up.
 
-It runs on its own: it needs a git repository and the command that prints the
-score. It does not need the app, the host service or an account.
+All it takes is a git repository and the command that prints the score. The app doesn't
+have to be open, and you don't need an account.
 
 ```bash
 anvil audit results.tsv --dry-run      # show the plan, run nothing
@@ -13,8 +14,8 @@ anvil audit results.tsv                # ask, then run
 anvil audit .auto/log.jsonl --steps --repeats 5 --report audit.md
 ```
 
-Without Anvil installed, `npx anvil-referee audit` is the same command. It needs
-Node.js 20 or later, on macOS or Linux.
+Don't have Anvil installed? The [referee plugin](referee-plugin.md) does the same thing in
+Claude Code and Codex. It needs Node.js 20 or later, on macOS or Linux.
 
 ## What it reads
 
@@ -23,61 +24,64 @@ Node.js 20 or later, on macOS or Linux.
 | `results.tsv` | autoresearch: commit, metric, memory, status, description | `uv run train.py` |
 | `.auto/log.jsonl` | pi-autoresearch: config lines and one line for each run | `bash .auto/measure.sh` |
 
-Pass `--command` for any other command. The command must print the metric on
-its own line, as `val_bpb: 0.9979` or `METRIC val_bpb=0.9979`. With
-`--metric run_seconds`, the time of each run is the metric.
+If you use another command, pass it with `--command`. It has to print the metric on
+its own line, as `val_bpb: 0.9979` or `METRIC val_bpb=0.9979`. If you're after
+speed, `--metric run_seconds` uses the time of each run.
 
-A crash is never a result, also when the log writes it as `0.000000`. Only the
-last segment of a pi-autoresearch log counts, without runs that it ignores.
+A crash never counts as a result, even if the log writes it down as `0.000000`. In a
+pi-autoresearch log, only the last segment counts, without the runs it ignores.
 
 ## How it judges
 
-1. The first kept run is the baseline. Later kept runs are the wins.
+1. The first run your loop kept is the baseline. The ones it kept after that are
+   the wins.
 2. Each commit gets its own temporary git worktree, outside your checkout. Your
-   files, branches and hooks are not touched or run. The copies are removed at
-   the end, also after Ctrl+C or a failure.
-3. The runs are interleaved, as baseline, A, B, baseline, A, B, because a
-   machine gets faster or slower over time. Repeat 1 of every commit gets
-   `ANVIL_SEED=1`, repeat 2 gets `ANVIL_SEED=2`, and so on. Read it in the script
-   to vary the seed.
-4. Only the fresh runs decide, for the baseline too. The logged score of a win
-   was kept because it was high, so it is shown only beside the fresh one.
-5. Anvil uses Welch's t-test at 5%, divided by the number of wins that it
-   judges. It says **holds up**, **worse**, or **not proven, needs N more runs**.
+   files and branches aren't touched, and your hooks don't run. The copies are
+   removed at the end, even if you press Ctrl+C or something fails.
+3. The runs take turns: baseline, A, B, baseline, A, B. That's because a machine
+   gets faster or slower over time, and this way it's fair to everyone. Repeat 1
+   of every commit gets `ANVIL_SEED=1`, repeat 2 gets `ANVIL_SEED=2`, and so on.
+   Read it in your script to vary the seed.
+4. Only the fresh runs decide, and that goes for the baseline too. The score in the
+   log was kept because it was good, so it can't prove anything. You still see it
+   next to the fresh one.
+5. The math is Welch's t-test at 5%, divided by the number of wins it judges. The
+   answer is **holds up**, **worse**, or **not proven, needs N more runs**.
 
-By default it asks one question: does the last kept change beat the baseline?
-That needs two commits. `--steps` asks whether each kept change beats the one
-before it. That needs every kept commit, and a larger difference for each.
+Normally you get the answer to one question: does the last kept change beat the
+baseline? That only needs two commits. With `--steps`, the audit checks whether each
+kept change beats the one before it. For that it needs every kept commit, and each
+difference has to be larger.
 
-If every run of a commit gives the same number, the script ignores the seed and
-the audit cannot measure luck. It says so.
+If every run of a commit gives the same number, your script is ignoring the seed. Then
+the audit can't measure luck, and it tells you that.
 
 ## Before it runs
 
-The audit runs code from your repository. It shows the commits, the command and
-the number of runs, and asks. Without an estimate from the log, it first asks
-to time one run, then asks again with the estimate.
+The audit runs code from your repository, so it asks first. You see the commits, the
+command and the number of runs. If the log doesn't say how long a run takes, it asks
+to time one, then asks again once it has an estimate.
 
 | Option | Use |
 | --- | --- |
-| `--dry-run` | Show the plan and run nothing |
-| `--yes` | Do not ask. For scripts and agents |
-| `--max-runs`, `--max-minutes` | Stop early. Run the same command again to continue |
-| `--timeout` | Most minutes for one run (30) |
-| `--link data` | Link a path that git ignores, such as data, into each copy |
+| `--dry-run` | Only show the plan |
+| `--yes` | Don't ask. This is for scripts and agents |
+| `--max-runs`, `--max-minutes` | Stop early. Run the same command again to carry on |
+| `--timeout` | The most minutes one run can take (30) |
+| `--link data` | Give each copy a path that git ignores, such as your data |
 | `--metric` | The name that the command prints, if not the log's. `run_seconds` is the time of each run |
-| `--higher-is-better` | When the log does not say. Lower is better by default |
-| `--fresh` | Forget the runs of an earlier audit of the same log |
+| `--higher-is-better` | For when the log doesn't say. Normally, lower is better |
+| `--fresh` | Start over, without the runs of an earlier audit of the same log |
 
-A log is only data. Text in it is never run, and a commit id must look like one
-before git sees it. A commit that is not in the repository is skipped with
-`--steps`, and named.
+The log is only read, never run, and a commit id has to look like one before git
+gets to see it. With `--steps`, a commit that isn't in the repository is skipped, and
+the audit tells you which.
 
-Progress is kept in git's own folder (`.git/anvil-audit`). A stopped audit
-continues where it stopped. Raise `--repeats` to add runs to a finished audit.
+You can stop an audit at any time and pick it up later. Its progress is in git's own
+folder (`.git/anvil-audit`). To add runs to a finished audit, raise `--repeats`.
 
 ## Output
 
-A short summary, `--json` for scripts, and `--report audit.md` or
-`--report audit.html` for one file to share. The report holds no home folder,
-user name or values set in the command.
+You get a short summary. Add `--json` for scripts, or `--report audit.md` or
+`--report audit.html` for one file you can share. The report doesn't have your home
+folder, your user name or any values you set in the command.

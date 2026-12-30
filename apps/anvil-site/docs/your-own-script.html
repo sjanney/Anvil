@@ -5,11 +5,11 @@
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <title>Your own script | Anvil</title>
-<meta name="description" content="Run any training command from your project and show its results in Anvil." />
+<meta name="description" content="Already have a training script? Run it in Anvil and get the charts." />
 <meta name="theme-color" content="#f5f2ec" />
 <meta property="og:type" content="website" />
 <meta property="og:title" content="Your own script | Anvil" />
-<meta property="og:description" content="Run any training command from your project and show its results in Anvil." />
+<meta property="og:description" content="Already have a training script? Run it in Anvil and get the charts." />
 <meta property="og:url" content="https://anvil-ide.vercel.app/docs/your-own-script.html" />
 <meta property="og:site_name" content="Anvil" />
 <meta property="og:image" content="https://anvil-ide.vercel.app/assets/social-preview.png" />
@@ -71,23 +71,23 @@
 <a class="docs-jump link" href="#docs-nav">All pages</a>
 <p class="docs-group">Reference</p>
 <h1>Your own script</h1>
-<p>Run any training command from your project and show its results in Anvil.</p>
+<p>Already have a training script? Run it in Anvil and get the charts.</p>
 </header>
 <div class="prose">
-<p>Choose <strong>Run a project script</strong> in <strong>New run</strong>, and enter one argument per line.
-The script receives the optional model and dataset as <code>ANVIL_MODEL</code> and
-<code>ANVIL_DATASET</code>. <strong>Write a run spec</strong> opens the JSON editor. A run spec uses
-<code>version: 1</code>, <code>name</code>, <code>command</code>, and optionally <code>args</code>, <code>gpuCount</code>, <code>gpuIds</code>,
-<code>seed</code>, <code>data</code> and <code>limits</code>. See the
+<p>Already have a training script? Choose <strong>Run a project script</strong> in <strong>New run</strong>, and put each
+argument on its own line. If you pick a model or a dataset, your script gets them as
+<code>ANVIL_MODEL</code> and <code>ANVIL_DATASET</code>.</p>
+<p>If you prefer JSON, <strong>Write a run spec</strong> opens an editor. A spec has <code>version: 1</code>, <code>name</code> and
+<code>command</code>, and you can add <code>args</code>, <code>gpuCount</code>, <code>gpuIds</code>, <code>seed</code>, <code>data</code> and <code>limits</code>. Here's an
 <a class="link" href="https://github.com/sjanney/Anvil/blob/main/docs/anvil/starter/linear-regression.json">example</a>.</p>
-<p>Anvil runs the command from the project checkout or the originating workspace.
-Only run specs and scripts you trust. Put secrets in your training environment
-instead of the spec, which is saved in the run history.</p>
-<p>A run that uses the files of a workspace keeps them until it ends. If you archive
-that workspace, Anvil asks whether to stop the run or let it finish. Its files,
-terminals and chats then stay until the run ends. If you delete the workspace, its
-runs are canceled first and keep their saved checkpoints.</p>
-<p>Write results to the folder in <code>ANVIL_RUN_DIR</code>:</p>
+<p>Anvil runs the command in the project folder, or in the workspace you started it from. It
+doesn't check what the script does, so only run ones you trust. Keep secrets in your training
+environment and out of the spec, because the spec is saved with the run.</p>
+<p>If a run uses the files of a workspace, those files stay until the run ends. When you archive
+the workspace, Anvil asks whether to stop the run or let it finish, and its files, terminals
+and chats stay around until then. When you delete the workspace, its runs are canceled first.
+Their saved checkpoints are kept.</p>
+<p>Your script writes its results to the folder in <code>ANVIL_RUN_DIR</code>:</p>
 <div class="table-scroll"><table>
 <thead>
 <tr><th>File</th><th>Content</th></tr>
@@ -98,50 +98,49 @@ runs are canceled first and keep their saved checkpoints.</p>
 <tr><td><code>checkpoints/</code></td><td>One file or folder for each checkpoint</td></tr>
 </tbody>
 </table></div>
-<p>Text in these files is ignored, and the numbers beside it count. The chart covers
-the whole run. For a long run it shows a few hundred points, and keeps the first,
-the last, and the highest and lowest of each part.</p>
-<p>If the script writes no metrics files, Anvil reads its output instead. It knows
-the logs of Hugging Face Trainer, lines such as <code>step 10 loss 0.5</code>, JSON lines
-such as <code>{&quot;step&quot;: 10, &quot;loss&quot;: 0.5}</code>, and the values beside a <code>tqdm</code> progress bar.
-It also finds checkpoints that Trainer saves in the project.</p>
+<p>If there's text in these files, Anvil skips it and uses the numbers next to it. The chart
+always covers the whole run. For a long one it draws a few hundred points, and makes sure to
+keep the first, the last, and the highs and lows in between.</p>
+<p>You don't have to write any of these files. Without them, Anvil reads what your script prints.
+It understands the logs of Hugging Face Trainer, lines such as <code>step 10 loss 0.5</code>, JSON lines
+such as <code>{&quot;step&quot;: 10, &quot;loss&quot;: 0.5}</code>, and the values next to a <code>tqdm</code> progress bar. It also
+finds checkpoints that Trainer saves in the project.</p>
 <h2 id="charts">Charts</h2>
-<p><strong>By time</strong> draws a chart over the time that the run was active, so you can see
-which of two runs learns faster. Anvil notes the step of a run every 15 seconds
-and shares out the time between, so no script has to write it. Older runs have no
-times.</p>
-<p><strong>By tokens</strong> draws it over the tokens that the run trained on. It is fair when two
-runs have rows of different length or another batch size. The built-in fine-tune
-counts them, without padding. Your own script can write <code>trained_tokens</code> in each
-line, as a total. Hugging Face's <code>num_input_tokens_seen</code> works too.</p>
-<p>The result of a fine-tune has <code>trained_tokens_per_second</code>. It counts only the time
-of the training steps, not of validation or saving.</p>
-<p>Drag across a chart to zoom into those steps. <strong>Reset zoom</strong> shows the whole run
-again. If you drag past the right edge of a run that still trains, new steps are
-added as they arrive.</p>
+<p><strong>By time</strong> shows which of two runs learns faster, because it draws them over the time each
+one was active. Your script doesn't have to do anything for this. Anvil notes the step every
+15 seconds and spreads out the time in between. Runs from before this existed have no times.</p>
+<p><strong>By tokens</strong> draws the chart over the number of tokens the run trained on. That's the fair
+comparison when two runs have rows of different lengths or use different batch sizes. The
+built-in fine-tune counts tokens for you, without padding. In your own script, write a running
+total as <code>trained_tokens</code> in each line. Hugging Face's <code>num_input_tokens_seen</code> works too.</p>
+<p>The result of a fine-tune also has <code>trained_tokens_per_second</code>. It only counts the time spent
+on training steps, and leaves out validation and saving.</p>
+<p>To look closer, drag across the chart and it zooms into those steps. <strong>Reset zoom</strong> takes you
+back. If you drag past the right edge while the run is still training, new steps keep
+appearing as they come in.</p>
 <h2 id="checkpoints">Checkpoints</h2>
-<p>Anvil copies the checkpoints of a script into the folder of its run, with their
-subfolders. It does not follow symbolic links. If two runs used the same folder
-when a checkpoint was written, Anvil does not guess which one saved it. The
-output of the run says where the files are.</p>
+<p>Anvil copies your script's checkpoints into the folder of the run, subfolders included. It
+doesn't follow symbolic links. If two runs were using the same folder when a checkpoint was
+written, Anvil won't guess whose it was. The output of the run tells you where the files are.</p>
 <figure class="docs-figure">
 <div class="docs-stage is-tools"><a class="zoom" href="../assets/docs/checkpoints.webp"><img class="window" src="../assets/docs/checkpoints.webp" width="639" height="290" style="--width: 639px" alt="The Checkpoints tab with four checkpoints. The one at step 200 is marked as the best." /></a></div>
 <figcaption>Each checkpoint can be tried, scored or resumed.</figcaption>
 </figure>
-<p>Checkpoints are in order of their training step: from <code>anvil_checkpoint.json</code>,
-then <code>trainer_state.json</code>, then the number in the name. <strong>Best</strong> is the lowest
-validation loss, or the best value of the metric of an experiment. If the
-checkpoints do not have that metric, or have several validation losses and none
-is called <code>validation_loss</code>, <code>eval_loss</code> or <code>val_loss</code>, no checkpoint is best.</p>
-<p>Anvil keeps every checkpoint. To remove old ones, set <strong>Last checkpoints to
-keep</strong> under <strong>Compute</strong>, <strong>Limits</strong>. When a run ends, Anvil then keeps the best
-checkpoint and that many of the last ones. It also keeps every checkpoint that
-you chose to <strong>Always keep</strong>, that another run needs, or that has no score.</p>
-<p><strong>Remove old checkpoints</strong> in <strong>Compute → Storage</strong> does this for all ended runs at
-once: each keeps its best and its last checkpoint. Checkpoints that you kept, that
-another run needs, or that have no score also stay.</p>
-<p>Without <code>gpuCount</code> or <code>gpuIds</code>, CUDA devices are hidden and the script runs on
-the CPU. A script can always use the GPU of a Mac.</p>
+<p>They're sorted by training step. Anvil takes the step from <code>anvil_checkpoint.json</code>, then
+<code>trainer_state.json</code>, then the number in the name. <strong>Best</strong> is the one with the lowest
+validation loss, or the best value of the metric if the run is part of an experiment.
+Sometimes there's no best one. That happens when the checkpoints don't have the metric, or when
+they have several validation losses and none is called <code>validation_loss</code>, <code>eval_loss</code> or
+<code>val_loss</code>.</p>
+<p>Anvil keeps every checkpoint unless you tell it not to. If they take up too much space, set
+<strong>Last checkpoints to keep</strong> under <strong>Compute</strong>, <strong>Limits</strong>. From then on, when a run ends,
+Anvil keeps the best checkpoint and that many of the last ones. It never throws away one that
+you set to <strong>Always keep</strong>, one that another run needs, or one without a score.</p>
+<p>To clean up runs that have already ended, use <strong>Remove old checkpoints</strong> in <strong>Compute →
+Storage</strong>. Each run keeps its best and its last checkpoint, and the same three kinds are safe
+here too.</p>
+<p>One thing to watch out for: without <code>gpuCount</code> or <code>gpuIds</code>, your script can't see NVIDIA GPUs
+and runs on the CPU. On a Mac, a script can always use the GPU.</p>
 </div>
 <p class="docs-source"><a class="link" href="https://github.com/sjanney/Anvil/blob/main/docs/anvil/training.md">View the source on GitHub</a></p>
 <nav class="docs-pager" aria-label="Next and previous page">

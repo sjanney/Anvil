@@ -5,11 +5,11 @@
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <title>Models and datasets | Anvil</title>
-<meta name="description" content="Find open models and datasets, and check what fits on your machine." />
+<meta name="description" content="Find an open model and some data, and check what fits on your machine." />
 <meta name="theme-color" content="#f5f2ec" />
 <meta property="og:type" content="website" />
 <meta property="og:title" content="Models and datasets | Anvil" />
-<meta property="og:description" content="Find open models and datasets, and check what fits on your machine." />
+<meta property="og:description" content="Find an open model and some data, and check what fits on your machine." />
 <meta property="og:url" content="https://anvil-ide.vercel.app/docs/models-and-datasets.html" />
 <meta property="og:site_name" content="Anvil" />
 <meta property="og:image" content="https://anvil-ide.vercel.app/assets/social-preview.png" />
@@ -71,31 +71,33 @@
 <a class="docs-jump link" href="#docs-nav">All pages</a>
 <p class="docs-group">Training</p>
 <h1>Models and datasets</h1>
-<p>Find open models and datasets, and check what fits on your machine.</p>
+<p>Find an open model and some data, and check what fits on your machine.</p>
 </header>
 <div class="prose">
 <h2 id="models">Models</h2>
-<p><strong>Models</strong> searches Hugging Face. It shows models that fit your machine first.
-The memory figure is only for loading the weights, and training needs more.
-Anvil asks before a large download. Downloads run one after another, and a failed one
-says why. For a gated model, accept access on the Hub
-and sign in on the host with <code>hf auth login</code>.</p>
+<p><strong>Models</strong> searches Hugging Face and puts the ones that fit your machine first. Keep in mind
+that the memory figure is only what it takes to load the weights. Training needs more.</p>
+<p>Anvil asks before it downloads anything large. Downloads run one after another, and if one
+fails you'll see why. Some models are gated. For those, accept the terms on Hugging Face, then
+sign in on this machine with <code>hf auth login</code>.</p>
 <figure class="docs-figure">
 <div class="docs-stage is-tools"><a class="zoom" href="../assets/docs/models.webp"><img class="window" src="../assets/docs/models.webp" width="940" height="595" style="--width: 940px" alt="The Models page with GPT-2 open. It fits on this machine, and a table says that you can run it, fine-tune it and train every weight." /></a></div>
 <figcaption>The Models page. A machine with 16 GB of memory has room to train every weight of GPT-2.</figcaption>
 </figure>
 <h2 id="datasets">Datasets</h2>
-<p><strong>Datasets</strong> starts with a short list that works with the LoRA recipe. Preview
-the first rows, or choose <strong>Use this dataset</strong> to open a new run with it.</p>
+<p>Not sure where to start? <strong>Datasets</strong> opens with a short list that works well with the LoRA
+recipe. Preview the first rows, and if you like what you see, choose <strong>Use this dataset</strong> to
+open a new run with it.</p>
 <figure class="docs-figure">
 <div class="docs-stage is-foundry"><a class="zoom" href="../assets/docs/datasets.webp"><img class="window" src="../assets/docs/datasets.webp" width="940" height="465" style="--width: 940px" loading="lazy" alt="The list of datasets. It starts with data from your own runs, then has six datasets that are good for a first fine-tune." /></a></div>
 <figcaption>Data from your own runs comes first, then six datasets for a first fine-tune.</figcaption>
 </figure>
 <h2 id="disk-space">Disk space</h2>
-<p><strong>On this machine</strong> lists the models in your Hugging Face cache and removes them.</p>
-<p><strong>Compute → Storage</strong> shows the disk space that each run uses. It also counts your
-workspaces, and the code that Anvil saved for runs. You can delete a run
-there, or one checkpoint on the page of its run.</p>
+<p>Models add up quickly. <strong>On this machine</strong> lists everything in your Hugging Face cache, and
+you can delete what you don't need.</p>
+<p><strong>Compute → Storage</strong> shows how much each run takes up, along with your workspaces and the
+code Anvil saved for your runs. You can delete whole runs there. To delete a single
+checkpoint, go to the page of its run.</p>
 <figure class="docs-figure">
 <div class="docs-stage is-chimneys"><a class="zoom" href="../assets/docs/storage.webp"><img class="window" src="../assets/docs/storage.webp" width="539" height="563" style="--width: 539px" loading="lazy" alt="The Storage page. Downloaded models use 272 MB and runs use 1.11 MB, and each one has a delete button." /></a></div>
 <figcaption>Storage in Compute. Tick several runs or models to delete them together.</figcaption>

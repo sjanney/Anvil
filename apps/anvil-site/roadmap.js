@@ -24,7 +24,6 @@ function addMeters(overview) {
 			for (let index = 0; index < count; index += 1) {
 				const part = document.createElement("i");
 				part.className = state;
-				part.style.setProperty("--index", meter.childElementCount);
 				meter.append(part);
 			}
 		}
@@ -35,29 +34,45 @@ function addMeters(overview) {
 	}
 }
 
-/** Draws the line on scroll, with a hot tip where it ends. */
-function setUpTimeline(timeline) {
-	const cover = timeline.querySelector(".timeline-cover");
-	const ember = document.createElement("div");
-	ember.className = "ember";
-	ember.setAttribute("aria-hidden", "true");
-	timeline.append(ember);
+/** For browsers without scroll-driven animations. */
+function moveLine(cover, track) {
 	let frame = 0;
-
 	const draw = () => {
 		frame = 0;
-		const { top, height } = timeline.getBoundingClientRect();
+		const { top, height } = cover.parentElement.getBoundingClientRect();
 		const drawn = Math.min(
 			1,
 			Math.max(0, (innerHeight * REVEAL_LINE - top) / height),
 		);
 		cover.style.transform = `scaleY(${1 - drawn})`;
-		ember.style.transform = `translateY(${drawn * height}px)`;
-		ember.classList.toggle("is-hot", drawn > 0 && drawn < 1);
+		track.style.transform = `translateY(${(drawn - 1) * 100}%)`;
 	};
 	const requestDraw = () => {
 		if (frame === 0) frame = requestAnimationFrame(draw);
 	};
+	addEventListener("scroll", requestDraw, { passive: true });
+	addEventListener("resize", requestDraw);
+	draw();
+}
+
+/** Shows each part as the line reaches it. CSS moves the line and its hot tip. */
+function setUpTimeline(timeline) {
+	const track = document.createElement("div");
+	track.className = "ember-track";
+	track.setAttribute("aria-hidden", "true");
+	const ember = document.createElement("div");
+	ember.className = "ember";
+	track.append(ember);
+	timeline.append(track);
+	if (!CSS.supports("animation-timeline: view()")) {
+		moveLine(timeline.querySelector(".timeline-cover"), track);
+	}
+
+	const below = `-${(1 - REVEAL_LINE) * 100}%`;
+	new IntersectionObserver(
+		([entry]) => ember.classList.toggle("is-hot", entry.isIntersecting),
+		{ rootMargin: `-${REVEAL_LINE * 100}% 0px ${below} 0px` },
+	).observe(timeline);
 	const observer = new IntersectionObserver(
 		(entries) => {
 			for (const { isIntersecting, target } of entries) {
@@ -66,16 +81,13 @@ function setUpTimeline(timeline) {
 				observer.unobserve(target);
 			}
 		},
-		{ rootMargin: `100000px 0px -${(1 - REVEAL_LINE) * 100}% 0px` },
+		{ rootMargin: `100000px 0px ${below} 0px` },
 	);
 
 	timeline.classList.add("is-animated");
 	for (const item of timeline.querySelectorAll("[data-reveal]")) {
 		observer.observe(item);
 	}
-	addEventListener("scroll", requestDraw, { passive: true });
-	addEventListener("resize", requestDraw);
-	draw();
 }
 
 addMeters(document.querySelector(".overview"));

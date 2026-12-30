@@ -5,11 +5,11 @@
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <title>Other machines | Anvil</title>
-<meta name="description" content="Train on your own machines over SSH, or on rented GPUs from Runpod or Baseten." />
+<meta name="description" content="Train on a bigger computer over SSH, or rent a GPU from Runpod or Baseten." />
 <meta name="theme-color" content="#f5f2ec" />
 <meta property="og:type" content="website" />
 <meta property="og:title" content="Other machines | Anvil" />
-<meta property="og:description" content="Train on your own machines over SSH, or on rented GPUs from Runpod or Baseten." />
+<meta property="og:description" content="Train on a bigger computer over SSH, or rent a GPU from Runpod or Baseten." />
 <meta property="og:url" content="https://anvil-ide.vercel.app/docs/other-machines.html" />
 <meta property="og:site_name" content="Anvil" />
 <meta property="og:image" content="https://anvil-ide.vercel.app/assets/social-preview.png" />
@@ -71,31 +71,33 @@
 <a class="docs-jump link" href="#docs-nav">All pages</a>
 <p class="docs-group">Reference</p>
 <h1>Other machines</h1>
-<p>Train on your own machines over SSH, or on rented GPUs from Runpod or Baseten.</p>
+<p>Train on a bigger computer over SSH, or rent a GPU from Runpod or Baseten.</p>
 </header>
 <div class="prose">
-<p>A run looks the same wherever it trains: the same chart, log, checkpoints and agent
-messages. Choose the place under <strong>Run on</strong> in <strong>New run</strong>. <code>anvil run places</code> lists the places
-and their prices, and <code><span class="flag">--machine</span> &lt;id&gt;</code> starts a run on your own machine.</p>
+<p>A run looks the same wherever it trains. You get the same chart, log and checkpoints, and your
+agent gets the same messages. Choose the machine under <strong>Run on</strong> in <strong>New run</strong>. In a
+terminal, <code>anvil run places</code> lists what you have and what it costs, and <code><span class="flag">--machine</span> &lt;id&gt;</code> starts
+a run on your own machine.</p>
 <h2 id="your-own-machine-over-ssh">Your own machine over SSH</h2>
-<p>Open <strong>Compute → Add machine</strong> and enter <code>user@host</code>, or a <code>Host</code> name from your SSH
-settings. Anvil uses your own keys. The machine needs Linux or macOS and a Python with
-the training packages. It does not need Anvil.</p>
+<p>If there's a bigger computer you can reach over SSH, open <strong>Compute → Add machine</strong> and enter
+<code>user@host</code>, or a <code>Host</code> name from your SSH settings. Anvil uses the keys you already have. The
+machine needs Linux or macOS, and a Python with the training packages. You don't have to
+install Anvil on it.</p>
 <figure class="docs-figure">
 <div class="docs-stage is-tools"><a class="zoom" href="../assets/docs/add-machine.webp"><img class="window" src="../assets/docs/add-machine.webp" width="445" height="426" style="--width: 445px" alt="The Add machine window, with fields for the SSH target, a name, and the Python on that machine." /></a></div>
 <figcaption>Anvil checks the connection and the Python before it adds a machine.</figcaption>
 </figure>
-<p>Anvil copies the saved code to the machine and trains there without needing the
-connection. Lost contact is not a failure, and quitting Anvil does not stop the run.
-Anvil brings the results back when the machine answers.</p>
+<p>Anvil copies the saved code over and trains there. After that it doesn't need the connection,
+so you can quit Anvil or lose your Wi-Fi and the run keeps going. When the machine answers
+again, Anvil brings the results back.</p>
 <h2 id="rented-gpus">Rented GPUs</h2>
 <figure class="docs-figure">
 <div class="docs-stage is-foundry"><a class="zoom" href="../assets/compute.webp"><img class="window" src="../assets/compute.webp" width="1000" height="685" style="--width: 1000px" loading="lazy" alt="The Compute page: how busy two GPUs are, which run used which machine in the last two hours, and the machines you can add." /></a></div>
 <figcaption>Compute shows every machine and provider. This picture shows sample data.</figcaption>
 </figure>
-<p>Connect a provider in <strong>Compute</strong> with an API key, which Anvil keeps in the system
-keychain. Each run gets its own machine, and Anvil turns it off when the run ends. The
-machine also stops by itself after its time limit, when your computer is off.</p>
+<p>Connect a provider in <strong>Compute</strong> with an API key. Anvil keeps the key in your system keychain.
+Each run gets its own machine, and Anvil turns it off when the run ends. If your computer is
+off by then, the machine still stops by itself at its time limit.</p>
 <div class="table-scroll"><table>
 <thead>
 <tr><th>Provider</th><th>A run is</th><th>Before you start</th></tr>
@@ -105,26 +107,28 @@ machine also stops by itself after its time limit, when your computer is off.</p
 <tr><td>Baseten</td><td>A training job in the project <strong>Anvil</strong></td><td>An API key. Baseten must also turn on Training Jobs and SSH access for your organization: ask support@baseten.co</td></tr>
 </tbody>
 </table></div>
-<p>Paid runs are off until you set two limits in <strong>Compute → Limits</strong>: the most for one run
-and the most for a month. A paid run from an agent or the command line is a proposal
-that you approve. <code>anvil run propose <span class="flag">--gpu</span> H100 <span class="flag">--provider</span> baseten</code> makes one. <strong>Costs</strong>
-shows each charge. Costs are estimates until the bill of the provider confirms them.</p>
-<p><strong>Baseten.</strong> A job can wait up to an hour for a free GPU. Waiting costs nothing. When a
-run succeeds, Anvil copies its newest checkpoint to Baseten's storage before it stops the
-job. This can take up to 3 minutes of paid time. <strong>Deploy on Baseten</strong> then opens the job
-in your browser, where you choose the GPU and start the deployment.</p>
-<aside class="note"><p>A deployment on Baseten costs money until you delete it there. The limits and the Costs
-page of Anvil do not include it.</p>
+<p>You can't spend anything by accident. Paid runs are off until you set two limits in <strong>Compute →
+Limits</strong>: the most for one run, and the most for a month. When an agent or a command wants a
+paid run, it can only propose one, for example with
+<code>anvil run propose <span class="flag">--gpu</span> H100 <span class="flag">--provider</span> baseten</code>, and you approve it. <strong>Costs</strong> shows every
+charge. The amounts are estimates until the provider's bill confirms them.</p>
+<p><strong>Baseten.</strong> You may have to wait up to an hour for a free GPU, but waiting costs nothing. When
+a run succeeds, Anvil copies the newest checkpoint to Baseten's storage before it stops the
+job, which can take up to 3 minutes of paid time. <strong>Deploy on Baseten</strong> then opens the job in
+your browser, where you choose the GPU and start the deployment.</p>
+<aside class="note"><p>A deployment on Baseten costs money until you delete it there. Anvil's limits and its Costs
+page don't include it.</p>
 </aside>
-<p>The names and logos of Runpod and Baseten belong to them. They show where a run trains, and do
-not mean a partnership or an endorsement.</p>
-<aside class="note"><p>SSH machines and providers are new, and were tested with simulated machines only. Start
-with one small run, and check at the provider that its machine is gone afterwards.</p>
+<p>The names and logos of Runpod and Baseten belong to them. They're here to show where a run
+trains, and don't mean a partnership or an endorsement.</p>
+<aside class="note"><p>SSH machines and providers are new, and so far we've only tested them with simulated
+machines. Start with one small run, and check with the provider that its machine is gone
+afterwards.</p>
 </aside>
 <h2 id="an-anvil-on-another-machine">An Anvil on another machine</h2>
-<p><code><span class="flag">--ssh</span> user@host</code> runs a command with the Anvil that is installed there. That machine
-needs the <code>anvil</code> command on its path, a running Anvil, and the project. The run, logs
-and files stay there.</p>
+<p>If Anvil is also installed on the other machine, <code><span class="flag">--ssh</span> user@host</code> runs a command there. That
+machine needs the <code>anvil</code> command on its path, Anvil open, and the project. The run, logs and
+files stay on it.</p>
 </div>
 <p class="docs-source"><a class="link" href="https://github.com/sjanney/Anvil/blob/main/docs/anvil/training.md">View the source on GitHub</a></p>
 <nav class="docs-pager" aria-label="Next and previous page">
