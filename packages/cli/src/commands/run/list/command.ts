@@ -43,7 +43,8 @@ export default command({
 			);
 		const client = localRunClient(dataDir);
 		const projectId =
-			project && (await resolveRunTarget(client, project)).projectId;
+			project &&
+			(await resolveRunTarget(client, project, { addFolder: false })).projectId;
 		const runs = await listRuns(client, { ...filter, limit, projectId });
 		return full ? runs : runs.map(briefRow);
 	},

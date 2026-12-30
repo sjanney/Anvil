@@ -2,7 +2,8 @@ import { type ChildProcess, spawn } from "node:child_process";
 import { existsSync } from "node:fs";
 import { mkdir, writeFile } from "node:fs/promises";
 import { join } from "node:path";
-import { missingLoraPackages, packagesToInstall } from "./lora-packages";
+import { discoverGpus } from "./gpu";
+import { missingLoraPackages, pipInstallArgs } from "./lora-packages";
 
 const DETAIL_LENGTH = 300;
 const PYTHONS = [
@@ -58,7 +59,14 @@ export class TrainingSetup {
 		private readonly folder: string,
 		private readonly use: (python: string) => Promise<boolean>,
 		private readonly pythons = PYTHONS,
-		private readonly packages = packagesToInstall(),
+		private readonly packages = () =>
+			pipInstallArgs(() =>
+				discoverGpus().then(
+					(gpus) => gpus.length > 0,
+					// nvidia-smi is there, so the driver is too.
+					() => true,
+				),
+			),
 		private readonly isReady = async (python: string) =>
 			(await missingLoraPackages(python))?.needed.length === 0,
 	) {}
@@ -118,7 +126,12 @@ export class TrainingSetup {
 			await mkdir(this.folder, { recursive: true });
 			await this.run(base, ["-m", "venv", "--clear", this.folder]);
 		}
-		await this.run(python, ["-m", "pip", "install", ...this.packages]);
+		await this.run(python, [
+			"-m",
+			"pip",
+			"install",
+			...(await this.packages()),
+		]);
 		if (!(await this.isReady(python)))
 			throw new Error(
 				"The packages were installed, but Python cannot find them.",

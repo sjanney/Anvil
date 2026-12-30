@@ -46,6 +46,27 @@ export function packagesToInstall(
 		: ["torch", "transformers", "peft", "datasets"];
 }
 
+// PyPI's torch for Linux x64 brings about 4 GB of CUDA that a computer without
+// an NVIDIA GPU cannot use. pip prefers the "+cpu" build of the same version.
+const CPU_TORCH_INDEX = "https://download.pytorch.org/whl/cpu";
+
+/** The arguments of `pip install` for this computer. */
+export async function pipInstallArgs(
+	hasNvidiaGpu: () => Promise<boolean>,
+	system = { platform: platform() as string, arch: arch() as string },
+) {
+	const packages = packagesToInstall(
+		system.platform === "darwin" && system.arch === "arm64",
+	);
+	const isCpuOnly =
+		system.platform === "linux" &&
+		system.arch === "x64" &&
+		!(await hasNvidiaGpu());
+	return isCpuOnly
+		? ["--extra-index-url", CPU_TORCH_INDEX, ...packages]
+		: packages;
+}
+
 /** Null when the interpreter is not a working Python 3. */
 export async function missingLoraPackages(
 	interpreter: string,

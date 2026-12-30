@@ -469,7 +469,9 @@ export function createTrainingServer(
 		async ({ project, ...filter }) => {
 			const client = host();
 			const projectId =
-				project && (await resolveRunTarget(client, project)).projectId;
+				project &&
+				(await resolveRunTarget(client, project, { addFolder: false }))
+					.projectId;
 			const runs = await listRuns(client, { ...filter, projectId });
 			return structured({ runs: runs.map(briefRow) });
 		},

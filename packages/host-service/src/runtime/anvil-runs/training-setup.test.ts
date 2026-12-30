@@ -38,7 +38,7 @@ function setup(python: string, chosen: string[] = []) {
 		folder,
 		async (path) => chosen.push(path) > 0,
 		[join(root, "missing"), python],
-		["torch"],
+		async () => ["torch"],
 		async (path) => path === join(folder, "bin", "python"),
 	);
 }

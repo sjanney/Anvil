@@ -16,9 +16,13 @@ const [command, ...args] = JSON.parse(process.argv[1]);
 const { ELECTRON_RUN_AS_NODE, ...env } = process.env;
 for (const signal of ["SIGTERM", "SIGINT", "SIGHUP"]) process.on(signal, stop);
 let timer;
-const child = spawn(command, args, { env, detached: true, stdio: ["ignore", "inherit", "inherit"] });
+const child = spawn(command, args, { env, detached: true, stdio: ["ignore", "pipe", "pipe"] });
+// A script that prints after the host is gone would fail on the closed pipe before it saves.
+const relay = (fd) => (chunk) => { try { writeSync(fd, chunk); } catch {} };
+child.stdout.on("data", relay(1));
+child.stderr.on("data", relay(2));
 function report(message) {
-  try { writeSync(2, message + "\\n"); } catch {}
+  relay(2)(message + "\\n");
 }
 function signalGroup(signal) {
   if (!child.pid) return;

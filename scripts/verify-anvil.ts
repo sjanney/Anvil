@@ -46,6 +46,16 @@ const PASSED_ENV = [
 	"ANTHROPIC_API_KEY",
 	"CLAUDE_CODE_OAUTH_TOKEN",
 	"OPENAI_API_KEY",
+	// A sandbox behind a proxy reaches Hugging Face and PyPI only with these.
+	"HTTPS_PROXY",
+	"https_proxy",
+	"HTTP_PROXY",
+	"http_proxy",
+	"NO_PROXY",
+	"no_proxy",
+	"NODE_EXTRA_CA_CERTS",
+	"SSL_CERT_FILE",
+	"REQUESTS_CA_BUNDLE",
 ];
 
 interface Copy {
@@ -62,8 +72,11 @@ function env(extra: Record<string, string> = {}) {
 		const value = process.env[name];
 		return value ? [[name, value]] : [];
 	});
+	const proxied = passed.some(([name]) => /^https?_proxy$/i.test(name));
 	return {
 		...Object.fromEntries(passed),
+		// Node's fetch ignores the proxy variables without it.
+		...(proxied && { NODE_USE_ENV_PROXY: "1" }),
 		HOME,
 		ANVIL_LOCAL_DATA_DIR: DATA_DIR,
 		...extra,

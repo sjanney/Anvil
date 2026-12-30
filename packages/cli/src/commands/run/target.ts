@@ -1,10 +1,22 @@
+import { existsSync } from "node:fs";
+import { basename, isAbsolute, resolve } from "node:path";
 import { CLIError } from "@superset/cli-framework";
 import { readPublicEnv } from "@superset/shared/public-env";
 import type { localRunClient } from "./local";
 
+type RunClient = Pick<
+	ReturnType<typeof localRunClient>,
+	"project" | "workspace"
+>;
+
+const isPath = (value: string) =>
+	isAbsolute(value) || value.startsWith(".") || value.includes("/");
+
 export async function resolveRunTarget(
-	client: ReturnType<typeof localRunClient>,
+	client: RunClient,
 	requested?: string,
+	/** Adds a Git folder that is not a project yet. Off for reads. */
+	{ addFolder = true }: { addFolder?: boolean } = {},
 ) {
 	const workspaceId = readPublicEnv("WORKSPACE_ID");
 	const [projects, workspaces] = await Promise.all([
@@ -15,17 +27,30 @@ export async function resolveRunTarget(
 	const named = requested
 		? projects.filter(({ name }) => name === requested)
 		: [];
-	const project = requested
+	const folder = requested && isPath(requested) ? resolve(requested) : null;
+	let project = requested
 		? (projects.find(
-				({ id, repoPath }) => id === requested || repoPath === requested,
+				({ id, repoPath }) =>
+					id === requested ||
+					repoPath === requested ||
+					(folder !== null && resolve(repoPath) === folder),
 			) ?? (named.length === 1 ? named[0] : undefined))
 		: (projects.find(({ id }) => id === workspace?.projectId) ??
 			(projects.length === 1 ? projects[0] : undefined));
+	if (!project && folder && addFolder && existsSync(folder)) {
+		const added = await client.project.create.mutate({
+			name: basename(folder),
+			mode: { kind: "importLocal", repoPath: folder },
+		});
+		project = { id: added.projectId };
+	}
 	if (!project) {
 		throw new CLIError(
 			"Choose a local project with --project",
-			projects.map(({ name, id }) => `${name} (${id})`).join("\n") ||
-				"Add a project in Anvil first",
+			[
+				...projects.map(({ name, id }) => `${name} (${id})`),
+				"Or give the path of a Git folder to add it as a project",
+			].join("\n"),
 		);
 	}
 	return {
