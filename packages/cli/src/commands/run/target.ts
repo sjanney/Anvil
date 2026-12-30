@@ -28,7 +28,7 @@ export async function resolveRunTarget(
 		? projects.filter(({ name }) => name === requested)
 		: [];
 	const folder = requested && isPath(requested) ? resolve(requested) : null;
-	let project = requested
+	const found = requested
 		? (projects.find(
 				({ id, repoPath }) =>
 					id === requested ||
@@ -37,14 +37,15 @@ export async function resolveRunTarget(
 			) ?? (named.length === 1 ? named[0] : undefined))
 		: (projects.find(({ id }) => id === workspace?.projectId) ??
 			(projects.length === 1 ? projects[0] : undefined));
-	if (!project && folder && addFolder && existsSync(folder)) {
+	let projectId = found?.id;
+	if (!projectId && folder && addFolder && existsSync(folder)) {
 		const added = await client.project.create.mutate({
 			name: basename(folder),
 			mode: { kind: "importLocal", repoPath: folder },
 		});
-		project = { id: added.projectId };
+		projectId = added.projectId;
 	}
-	if (!project) {
+	if (!projectId) {
 		throw new CLIError(
 			"Choose a local project with --project",
 			[
@@ -54,7 +55,7 @@ export async function resolveRunTarget(
 		);
 	}
 	return {
-		projectId: project.id,
-		workspaceId: workspace?.projectId === project.id ? workspace.id : undefined,
+		projectId,
+		workspaceId: workspace?.projectId === projectId ? workspace.id : undefined,
 	};
 }
