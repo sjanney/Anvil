@@ -1,4 +1,4 @@
-import { isUnfinishedRun } from "@anvil/core";
+import { isEvaluation, isUnfinishedRun } from "@anvil/core";
 import { Trans, useLingui } from "@lingui/react/macro";
 import { errorMessage } from "@superset/i18n/errors";
 import { alert } from "@superset/ui/atoms/Alert";
@@ -84,10 +84,7 @@ function RunPage() {
 	const answers = useQuery({
 		queryKey: ["anvil-training", activeHostUrl, "answers", runId, run?.status],
 		queryFn: () => client?.anvilRuns.answers.query({ id: runId }) ?? [],
-		enabled:
-			!!client &&
-			run?.configuration?.recipe === "evaluation" &&
-			run.finishedAt !== null,
+		enabled: !!client && !!run && isEvaluation(run) && run.finishedAt !== null,
 	});
 	const active = isUnfinishedRun(run?.status);
 	const now = useNow(CLOCK_TICK_MS, active);

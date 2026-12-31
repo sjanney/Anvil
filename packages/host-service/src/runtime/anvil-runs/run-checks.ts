@@ -3,6 +3,7 @@ import {
 	type RunPlace,
 	type RunProvenance,
 	type RunSpec,
+	recipeOf,
 	runTimeLimit,
 	wantsGpu,
 } from "@anvil/core";
@@ -85,7 +86,7 @@ export class RunChecks {
 		await this.places.machines.assertCanRun(
 			remote.machineId,
 			spec,
-			configuration?.recipe === "lora",
+			recipeOf(configuration)?.needs === "training-packages",
 		);
 	}
 

@@ -1,4 +1,10 @@
-import { isCancelableRun, isUnfinishedRun, providerRunUrl } from "@anvil/core";
+import {
+	isCancelableRun,
+	isEvaluation,
+	isUnfinishedRun,
+	providerName,
+	providerRunUrl,
+} from "@anvil/core";
 import { Trans, useLingui } from "@lingui/react/macro";
 import { useFormat } from "@superset/i18n/use-format";
 import { Button } from "@superset/ui/button";
@@ -7,7 +13,6 @@ import type { ReactNode } from "react";
 import { LuArrowUpRight, LuWrench } from "react-icons/lu";
 import { useWindowChromeEnabled } from "renderer/routes/_authenticated/_dashboard/components/WindowChromeScope";
 import type { RunWait } from "../../../../hooks/useRunWaits";
-import { PROVIDER_NAMES } from "../../../../utils/providerNames";
 import type { RunCost } from "../../../../utils/runCost";
 import { isContactLost } from "../../../../utils/runPlace";
 import { PaneBody } from "../../../components/PaneBody";
@@ -138,7 +143,7 @@ export function RunRecordView({
 			? providerRunUrl(run.place, run.remoteId)
 			: null;
 	const provider =
-		run.place?.kind === "provider" ? PROVIDER_NAMES[run.place.provider] : null;
+		run.place?.kind === "provider" ? providerName(run.place.provider) : null;
 	const showsOutputFirst =
 		run.status === "failed" || (isActive && samples.length === 0);
 	const lostSince = isContactLost(run) ? run.contactLostAt : null;
@@ -233,16 +238,8 @@ export function RunRecordView({
 									? onCreateBranch
 									: undefined
 							}
-							onExport={
-								isActive || run.configuration?.recipe === "evaluation"
-									? undefined
-									: onExport
-							}
-							onUpload={
-								isActive || run.configuration?.recipe === "evaluation"
-									? undefined
-									: onUpload
-							}
+							onExport={isActive || isEvaluation(run) ? undefined : onExport}
+							onUpload={isActive || isEvaluation(run) ? undefined : onUpload}
 							onDelete={() => onDelete()}
 						/>
 						{agentToggle}

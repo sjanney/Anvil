@@ -1,4 +1,4 @@
-import { compareAnswers } from "@anvil/core";
+import { compareAnswers, isEvaluation } from "@anvil/core";
 import { useQueries } from "@tanstack/react-query";
 import { useAnvilHost } from "renderer/lib/anvil-demo/useAnvilHost";
 import type { RunRecord } from "../../../types";
@@ -10,10 +10,7 @@ export function AnswerDifferences({ runs }: { runs: RunRecord[] }) {
 	const { activeHostUrl, client } = useAnvilHost();
 	const isPair =
 		runs.length === 2 &&
-		runs.every(
-			({ configuration, finishedAt }) =>
-				configuration?.recipe === "evaluation" && finishedAt !== null,
-		);
+		runs.every((run) => isEvaluation(run) && run.finishedAt !== null);
 	const answers = useQueries({
 		queries: (isPair ? runs : []).map(({ id, status }) => ({
 			queryKey: ["anvil-training", activeHostUrl, "answers", id, status],

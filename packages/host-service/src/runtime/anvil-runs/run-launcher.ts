@@ -1,6 +1,7 @@
 import { randomUUID } from "node:crypto";
 import { rm } from "node:fs/promises";
 import {
+	isEvaluation,
 	isPaidPlace,
 	type RunConfiguration,
 	type RunPlace,
@@ -110,8 +111,7 @@ export class RunLauncher {
 		const known = store.find(id);
 		if (known) return known;
 		checks.accepts(projectId, experimentId, options);
-		if (options.configuration?.recipe !== "evaluation")
-			await checks.metricIsWritten(experimentId);
+		if (!isEvaluation(options)) await checks.metricIsWritten(experimentId);
 		await checks.canRun(spec, options);
 		const notice = await checks.protectedData(target, spec);
 		const provenance = await code.save(target, spec, id);

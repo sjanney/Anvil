@@ -1,3 +1,4 @@
+import { isEvaluation } from "@anvil/core";
 import type { RunRecord } from "../../../../../../../types";
 import { metricDirection } from "../../../../../../../utils/bestRunByMetric";
 import {
@@ -29,8 +30,7 @@ export function runHints(
 		artifacts: { metrics?: Readonly<Record<string, number>> | null };
 	},
 ): RunHint[] {
-	if (run.status !== "succeeded" || run.configuration?.recipe === "evaluation")
-		return [];
+	if (run.status !== "succeeded" || isEvaluation(run)) return [];
 	const samples = run.progress?.samples ?? [];
 	const report = run.progress?.dataReport;
 	const hints: RunHint[] = [];

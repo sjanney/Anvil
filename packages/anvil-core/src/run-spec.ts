@@ -1,4 +1,5 @@
 import { z } from "zod";
+import type { RecipeId } from "./recipes";
 
 const argumentSchema = z
 	.string()
@@ -157,7 +158,7 @@ export interface RunCheckpoint {
 export type CheckpointFormat = "tiny-text" | "adapter" | "model";
 
 export interface RunConfiguration {
-	recipe: "linear-regression" | "project-script" | "evaluation" | "lora";
+	recipe: RecipeId | "evaluation";
 	model?: string;
 	dataset?: string;
 	/** The saved test set of an evaluation, with its version: `math@2`. */
@@ -165,6 +166,11 @@ export interface RunConfiguration {
 	/** The run whose checkpoint an evaluation scores. */
 	scoredRunId?: string;
 }
+
+/** An evaluation scores a model. It is a run, but it trains nothing. */
+export const isEvaluation = (run: {
+	configuration?: Pick<RunConfiguration, "recipe"> | null;
+}) => run.configuration?.recipe === "evaluation";
 
 export interface RunProvenance {
 	workspaceId: string | null;

@@ -1,9 +1,13 @@
-import type { Costs, ProviderGpu, ProviderStatus } from "@anvil/core";
+import {
+	type Costs,
+	type ProviderGpu,
+	type ProviderStatus,
+	providerName,
+} from "@anvil/core";
 import { Plural, Trans } from "@lingui/react/macro";
 import { Button } from "@superset/ui/button";
 import type { ReactNode } from "react";
 import { ProviderLogo } from "../../../../components/ProviderLogo";
-import { PROVIDER_NAMES } from "../../../../utils/providerNames";
 import { runCost } from "../../../../utils/runCost";
 import { isContactLost, placeKey } from "../../../../utils/runPlace";
 import { PaneSection } from "../../../components/PaneSection";
@@ -47,7 +51,7 @@ export function ProviderPane({
 	onChangeLimits: () => void;
 	back?: ReactNode;
 }) {
-	const name = PROVIDER_NAMES[provider];
+	const name = providerName(provider);
 	const key = placeKey({ kind: "provider", provider });
 	const ownRuns = runs.filter((run) => placeKey(run.place) === key);
 	const training = ownRuns.filter(isBusy).length;

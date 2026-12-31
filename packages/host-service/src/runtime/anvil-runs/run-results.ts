@@ -1,6 +1,6 @@
 import { mkdir, readFile, rm, writeFile } from "node:fs/promises";
 import { dirname, join } from "node:path";
-import { isUnfinishedRun } from "@anvil/core";
+import { isEvaluation, isUnfinishedRun } from "@anvil/core";
 import { and, desc, eq, ne } from "drizzle-orm";
 import { anvilTrainingRuns } from "../../db";
 import type { AnvilExperiments } from "./experiments";
@@ -80,7 +80,7 @@ export class RunResults {
 				"Wait for the run to end before you export it.",
 			);
 		// Its arguments hold the test rows.
-		if (run.configuration?.recipe === "evaluation")
+		if (isEvaluation(run))
 			throw new TrainingError(
 				"PRECONDITION_FAILED",
 				"Export the run that trained the model, not its evaluation.",
@@ -128,7 +128,7 @@ export class RunResults {
 			.all()
 			.filter(
 				(other) =>
-					other.configuration?.recipe !== "evaluation" &&
+					!isEvaluation(other) &&
 					((run.experimentId && other.experimentId === run.experimentId) ||
 						setup(other) === setup(run)),
 			)

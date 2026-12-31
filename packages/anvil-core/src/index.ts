@@ -10,6 +10,7 @@ export {
 	datasetCheckSchema,
 	datasetCheckScript,
 } from "./dataset-check";
+export { isDatasetFile, suggestRunName } from "./dataset-file";
 export { type DatasetFormat, datasetFormat } from "./dataset-format";
 export * from "./experiment";
 export {
@@ -19,13 +20,21 @@ export {
 } from "./output-metrics";
 export * from "./place";
 export {
+	type ProviderId,
+	providerIds,
+	providerName,
+	providers,
+} from "./providers";
+export {
 	type GuidedRun,
+	guidedRunConfiguration,
 	guidedRunSchema,
 	guidedRunSpec,
-	isDatasetFile,
 	LORA_DISK_GIB,
 	loraRunSchema,
-	suggestRunName,
+	type RecipeId,
+	recipeIds,
+	recipeOf,
 } from "./recipes";
 export { type RunAlert, runAlertSchema } from "./run-alert";
 export { parseTags, type RunLabels, runLabelsSchema } from "./run-labels";

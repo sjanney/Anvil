@@ -5,6 +5,7 @@ import {
 	cancelableRunStatuses,
 	type ExperimentStart,
 	experimentResults,
+	isEvaluation,
 	isSameWork,
 	MINUTE_MS,
 	RUN_SECONDS,
@@ -28,12 +29,6 @@ export async function experimentMetrics(
 	if (run.status !== "succeeded" || run.activeMs <= 0) return metrics;
 	return { [RUN_SECONDS]: run.activeMs / 1000, ...metrics };
 }
-
-const isEvaluation = ({
-	configuration,
-}: {
-	configuration?: RunConfiguration | null;
-}) => configuration?.recipe === "evaluation";
 
 type MeasuredRun = {
 	row: typeof anvilTrainingRuns.$inferSelect;

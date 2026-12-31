@@ -1,3 +1,4 @@
+import { isEvaluation } from "@anvil/core";
 import { Trans, useLingui } from "@lingui/react/macro";
 import { errorMessage } from "@superset/i18n/errors";
 import { Button } from "@superset/ui/button";
@@ -168,7 +169,7 @@ function TrainingEvalsPage() {
 		},
 	});
 	const evals = runs
-		.filter((run) => run.configuration?.recipe === "evaluation")
+		.filter(isEvaluation)
 		.toSorted((a, b) => b.createdAt - a.createdAt);
 
 	function submit(event: FormEvent<HTMLFormElement>) {

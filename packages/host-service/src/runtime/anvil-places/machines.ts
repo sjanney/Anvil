@@ -175,7 +175,7 @@ export class AnvilMachines {
 	}
 
 	/** Refuses a run that the machine cannot do, before it is queued. */
-	async assertCanRun(id: string, spec: RunSpec, lora: boolean) {
+	async assertCanRun(id: string, spec: RunSpec, needsPackages: boolean) {
 		let machine = this.require(id);
 		let check = machine.lastCheck;
 		if (!check?.reachable || check.problem) {
@@ -197,10 +197,10 @@ export class AnvilMachines {
 				"PRECONDITION_FAILED",
 				`${machine.name} has ${indexes.length} NVIDIA GPU(s), which is not enough for this run.`,
 			);
-		if (lora) await this.assertLora(machine);
+		if (needsPackages) await this.assertPackages(machine);
 	}
 
-	private async assertLora({ target, interpreter, lastCheck }: Machine) {
+	private async assertPackages({ target, interpreter, lastCheck }: Machine) {
 		await assertLoraPackages(interpreter, {
 			isApple: lastCheck?.platform === "Darwin arm64",
 			run: async (script, names) => {

@@ -1,8 +1,9 @@
-import type {
-	RunConfiguration,
-	RunMetricSample,
-	RunSpec,
-	RunStatus,
+import {
+	isEvaluation,
+	type RunConfiguration,
+	type RunMetricSample,
+	type RunSpec,
+	type RunStatus,
 } from "@anvil/core";
 import { bestRunByMetric, metricDirection } from "../bestRunByMetric";
 import { runArguments } from "../runArguments";
@@ -115,10 +116,9 @@ function comparisonGroup(run: ComparableRun, key: string): string {
 	const settings = runArguments(spec.args);
 	const script = spec.args.find((arg) => !arg.startsWith("-")) ?? spec.command;
 	// An evaluation exists to compare models, so only there may the model differ.
-	const model =
-		configuration?.recipe === "evaluation"
-			? null
-			: (configuration?.model ?? settings.get("--model") ?? null);
+	const model = isEvaluation(run)
+		? null
+		: (configuration?.model ?? settings.get("--model") ?? null);
 	return JSON.stringify([
 		run.projectId,
 		script,

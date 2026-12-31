@@ -1,4 +1,9 @@
-import { GIB, type ProviderId, type SpendingLimits } from "@anvil/core";
+import {
+	GIB,
+	type ProviderId,
+	providerName,
+	type SpendingLimits,
+} from "@anvil/core";
 import { plural } from "@lingui/core/macro";
 import { Trans, useLingui } from "@lingui/react/macro";
 import { errorMessage } from "@superset/i18n/errors";
@@ -27,7 +32,6 @@ import { useFormatBytes } from "../../../../hooks/useFormatBytes";
 import { useLoadState } from "../../../../hooks/useLoadState";
 import { useRunWaits } from "../../../../hooks/useRunWaits";
 import { useTrainingCompute } from "../../../../hooks/useTrainingCompute";
-import { PROVIDER_NAMES } from "../../../../utils/providerNames";
 import { isContactLost, placeKey } from "../../../../utils/runPlace";
 import { BackButton } from "../../../components/BackButton";
 import {
@@ -149,7 +153,7 @@ export function ComputeWorkbench({ view }: { view: string | undefined }) {
 		({ provider }) => placeKey({ kind: "provider", provider }) === openId,
 	);
 	const confirmDisconnect = (provider: ProviderId) => {
-		const name = PROVIDER_NAMES[provider];
+		const name = providerName(provider);
 		alert({
 			title: t`Disconnect ${name}?`,
 			description: t`Anvil removes the API key from the system keychain.`,
@@ -244,7 +248,7 @@ export function ComputeWorkbench({ view }: { view: string | undefined }) {
 			const training = runsAt(key).filter(isBusy).length;
 			return {
 				id: key,
-				name: PROVIDER_NAMES[provider],
+				name: providerName(provider),
 				icon: <ProviderLogo provider={provider} className="mx-auto" />,
 				detail: !supported ? (
 					<Trans>Not available yet</Trans>

@@ -11,7 +11,7 @@ import {
 } from "@anvil/core";
 import { z } from "zod";
 import { router } from "../../index";
-import { localRun } from "../anvil-runs/anvil-runs";
+import { localRun } from "../anvil-runs/local-run";
 
 const machineId = z.object({ id: z.uuid() });
 const provider = z.object({ provider: z.enum(providerIds) });

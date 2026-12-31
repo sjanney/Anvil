@@ -1,3 +1,4 @@
+import { isEvaluation } from "@anvil/core";
 import { Trans } from "@lingui/react/macro";
 import { useFormat } from "@superset/i18n/use-format";
 import { LuInfo, LuTriangleAlert } from "react-icons/lu";
@@ -18,9 +19,7 @@ export function ComparisonSummary({ runs }: { runs: RunRecord[] }) {
 		.find((candidate) => candidate !== undefined);
 	const comparison = key ? compareSetups(runs, key) : null;
 	const [best] = comparison?.setups ?? [];
-	const isEvaluation = runs.every(
-		({ configuration }) => configuration?.recipe === "evaluation",
-	);
+	const isAllEvaluations = runs.every(isEvaluation);
 	const number = (value: number) =>
 		formatNumber(value, metricFormat(key ?? "", value));
 	const datasets = new Set(
@@ -28,7 +27,7 @@ export function ComparisonSummary({ runs }: { runs: RunRecord[] }) {
 	);
 	const unfinished = runs.some(({ status }) => status !== "succeeded");
 	const needsSeeds =
-		!isEvaluation &&
+		!isAllEvaluations &&
 		(comparison?.verdict === "repeat" ||
 			(comparison?.verdict === "close" &&
 				comparison.setups.some(({ runs }) => runs === 1)));

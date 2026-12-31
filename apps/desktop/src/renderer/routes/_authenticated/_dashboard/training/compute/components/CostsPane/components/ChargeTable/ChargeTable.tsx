@@ -1,4 +1,4 @@
-import type { Charge, RunStarter } from "@anvil/core";
+import { type Charge, providerName, type RunStarter } from "@anvil/core";
 import { Trans, useLingui } from "@lingui/react/macro";
 import { formatElapsed } from "@superset/i18n/format";
 import { useFormat } from "@superset/i18n/use-format";
@@ -17,7 +17,6 @@ import { useState } from "react";
 import { LuCheck, LuCopy } from "react-icons/lu";
 import { useCopyToClipboard } from "renderer/hooks/useCopyToClipboard";
 import { ProviderLogo } from "../../../../../../components/ProviderLogo";
-import { PROVIDER_NAMES } from "../../../../../../utils/providerNames";
 import { shortGpuName } from "../../../../../../utils/shortGpuName";
 import { PaneSection } from "../../../../../components/PaneSection";
 import { TABLE_CELL, TABLE_HEAD } from "../../../../../constants";
@@ -151,7 +150,7 @@ export function ChargeTable({
 										<td className={cn(cell, "text-muted-foreground")}>
 											<span className="flex items-center gap-2">
 												<ProviderLogo provider={charge.provider} />
-												{PROVIDER_NAMES[charge.provider]},{" "}
+												{providerName(charge.provider)},{" "}
 												{shortGpuName(charge.gpuType)}
 											</span>
 										</td>

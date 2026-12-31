@@ -11,7 +11,12 @@ import {
 } from "node:fs/promises";
 import { homedir, tmpdir } from "node:os";
 import { basename, isAbsolute, join, relative, resolve, sep } from "node:path";
-import { type RunSpec, runMetricsSchema, runSpecSchema } from "@anvil/core";
+import {
+	type RunSpec,
+	recipeIds,
+	runMetricsSchema,
+	runSpecSchema,
+} from "@anvil/core";
 import { z } from "zod";
 import { git } from "./reproducibility";
 import { leftOutReason, REMOVED } from "./share-safe";
@@ -34,7 +39,7 @@ const resultSchema = z.object({
 	id: z.string().max(100),
 	name: runSpecSchema.shape.name,
 	status: z.string().max(40),
-	recipe: z.enum(["linear-regression", "project-script", "lora"]).optional(),
+	recipe: z.enum(recipeIds).optional(),
 	command: runSpecSchema.shape.command,
 	args: runSpecSchema.shape.args,
 	seed: runSpecSchema.shape.seed.nullable(),

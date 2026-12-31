@@ -1,11 +1,10 @@
-import type { Costs } from "@anvil/core";
+import { type Costs, providerName } from "@anvil/core";
 import { Trans } from "@lingui/react/macro";
 import { useFormat } from "@superset/i18n/use-format";
 import { cn } from "@superset/ui/utils";
 import { useId } from "react";
 import { LuCpu, LuServer } from "react-icons/lu";
 import { ProviderLogo } from "../../../../../components/ProviderLogo";
-import { PROVIDER_NAMES } from "../../../../../utils/providerNames";
 import { shortGpuName } from "../../../../../utils/shortGpuName";
 import { machineGpuName } from "../../../../compute/utils/processors";
 import type { PlaceOption } from "../../utils/placeOptions";
@@ -116,7 +115,7 @@ export function RunOnList({
 							)}
 							<span className="min-w-0 truncate">
 								{provider ? (
-									PROVIDER_NAMES[provider]
+									providerName(provider)
 								) : machine ? (
 									machine.name
 								) : (

@@ -1,16 +1,10 @@
-import type { ProviderId } from "@anvil/core";
+import { type ProviderId, providers } from "@anvil/core";
 import { Trans } from "@lingui/react/macro";
 import { errorMessage } from "@superset/i18n/errors";
 import { Button } from "@superset/ui/button";
 import { Input } from "@superset/ui/input";
 import { Label } from "@superset/ui/label";
 import { type FormEvent, useId, useState } from "react";
-import { PROVIDER_NAMES } from "../../../../../../utils/providerNames";
-
-const KEY_PAGES: Record<ProviderId, string> = {
-	runpod: "https://console.runpod.io/user/credentials",
-	baseten: "https://app.baseten.co/settings/api_keys",
-};
 
 /**
  * Takes an API key. The key stays out of React state and the query cache:
@@ -24,7 +18,7 @@ export function ConnectProvider({
 	onConnect: (apiKey: string) => Promise<unknown>;
 }) {
 	const id = useId();
-	const name = PROVIDER_NAMES[provider];
+	const { name, keysUrl } = providers[provider];
 	const [isPending, setPending] = useState(false);
 	const [error, setError] = useState<string | null>(null);
 
@@ -78,7 +72,7 @@ export function ConnectProvider({
 			</p>
 			<p className="text-muted-foreground text-xs">
 				<a
-					href={KEY_PAGES[provider]}
+					href={keysUrl}
 					target="_blank"
 					rel="noreferrer"
 					className="text-link hover:underline"

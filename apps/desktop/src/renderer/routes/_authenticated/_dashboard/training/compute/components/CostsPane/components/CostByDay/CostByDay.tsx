@@ -1,4 +1,4 @@
-import type { Charge } from "@anvil/core";
+import { type Charge, providerName } from "@anvil/core";
 import { Trans, useLingui } from "@lingui/react/macro";
 import { useFormat } from "@superset/i18n/use-format";
 import {
@@ -9,7 +9,6 @@ import {
 import { ToggleGroup, ToggleGroupItem } from "@superset/ui/toggle-group";
 import { useState } from "react";
 import { Bar, BarChart, CartesianGrid, XAxis, YAxis } from "recharts";
-import { PROVIDER_NAMES } from "../../../../../../utils/providerNames";
 import { PaneSection } from "../../../../../components/PaneSection";
 import { CHOICE, CHOICE_GROUP, RUN_COLORS } from "../../../../../constants";
 import { type CostGroup, costByDay, OTHER_SERIES } from "../../utils/costByDay";
@@ -38,7 +37,7 @@ export function CostByDay({
 					? t`Agents`
 					: t({ message: "You", context: "who started a run" })
 				: group === "provider"
-					? (PROVIDER_NAMES[key as keyof typeof PROVIDER_NAMES] ?? key)
+					? providerName(key)
 					: (projectNames.get(key) ?? t`Removed project`);
 	const groups: { value: CostGroup; label: string }[] = [
 		{ value: "starter", label: t`Who started it` },

@@ -5,7 +5,7 @@ import type {
 	RunPlace,
 	RunSpec,
 } from "@anvil/core";
-import { paidMachineMinutes, providerIds } from "@anvil/core";
+import { paidMachineMinutes, providerIds, recipeOf } from "@anvil/core";
 import { eq } from "drizzle-orm";
 import {
 	type anvilTrainingRuns,
@@ -14,7 +14,7 @@ import {
 	workspaces,
 } from "../../db";
 import type { RemoteRunProcess } from "../anvil-runs/run-process";
-import { BasetenClient, type BasetenSettings } from "./baseten";
+import { openClouds, type ProviderSettings } from "./clouds";
 import { buildJob } from "./job";
 import { AnvilMachines } from "./machines";
 import type { CloudProvider } from "./provider";
@@ -25,19 +25,16 @@ import {
 	RemoteRun,
 	type RemoteTiming,
 } from "./remote-run";
-import { type CloudSettings, RentedCloud } from "./rented-cloud";
+import type { RentedCloud } from "./rented-cloud";
 import { assertDataSaved, dataProblem } from "./run-data";
-import { RunpodClient } from "./runpod";
 import { type SecretStore, systemSecrets } from "./secrets";
 import type { SshSettings } from "./shell";
 import { AnvilSpending } from "./spending";
 
-export interface PlacesDependencies {
+export interface PlacesDependencies extends ProviderSettings {
 	ssh?: SshSettings;
 	timing?: Partial<RemoteTiming>;
 	secrets?: SecretStore;
-	runpod?: CloudSettings;
-	baseten?: BasetenSettings;
 	/** Stands in for every provider. */
 	cloud?: CloudProvider;
 }
@@ -66,31 +63,17 @@ export class AnvilPlaces {
 
 	constructor(
 		private readonly db: HostDb,
-		{ ssh, timing, secrets, runpod, baseten, cloud }: PlacesDependencies = {},
+		{ ssh, timing, secrets, cloud, ...settings }: PlacesDependencies = {},
 	) {
 		this.machines = new AnvilMachines(db, ssh);
 		this.spending = new AnvilSpending(db);
-		const store = secrets ?? systemSecrets();
-		this.clouds = {
-			runpod: new RentedCloud(
-				"runpod",
-				"Runpod",
-				db,
-				this.spending,
-				store,
-				(key) => new RunpodClient(key, ssh, runpod),
-				runpod,
-			),
-			baseten: new RentedCloud(
-				"baseten",
-				"Baseten",
-				db,
-				this.spending,
-				store,
-				(key) => new BasetenClient(key, ssh, baseten),
-				baseten,
-			),
-		};
+		this.clouds = openClouds({
+			db,
+			spending: this.spending,
+			secrets: secrets ?? systemSecrets(),
+			ssh,
+			settings,
+		});
 		this.cloud = cloud;
 		this.timing = { ...DEFAULT_REMOTE_TIMING, ...timing };
 	}
@@ -238,20 +221,14 @@ export class AnvilPlaces {
 				return note;
 			},
 		};
+		const packages = recipeOf(run.configuration)?.rentedPackages ?? [];
 		return {
 			interpreter: "python3",
 			machine,
 			// The image of a rented machine has PyTorch but not these.
-			setup:
-				run.configuration?.recipe === "lora"
-					? [
-							[
-								"python3",
-								...["-m", "pip", "install", "--quiet"],
-								...["transformers", "peft", "datasets"],
-							],
-						]
-					: [],
+			setup: packages.length
+				? [["python3", "-m", "pip", "install", "--quiet", ...packages]]
+				: [],
 			// A rented machine numbers its GPUs from zero, whatever the spec names.
 			spec: { ...spec, gpuIds: [], gpuCount: rentedGpus(spec) },
 		};
