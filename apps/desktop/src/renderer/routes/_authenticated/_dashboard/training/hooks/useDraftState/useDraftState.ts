@@ -27,14 +27,14 @@ export function useDraftState<T>(key: string | null, initial: T) {
 	return [saved, setSaved] as const;
 }
 
-/** Changes some fields of a saved object, as a link to a form does. */
-export function patchDraft<T extends object>(
+/** Changes a saved value, as a link to a form does. */
+export function updateDraft<T>(
 	key: string,
 	initial: T,
-	patch: Partial<T>,
+	change: (value: T) => T,
 ) {
 	useDrafts.setState((drafts) => ({
-		[key]: { ...((drafts[key] as T | undefined) ?? initial), ...patch },
+		[key]: change((drafts[key] as T | undefined) ?? initial),
 	}));
 }
 

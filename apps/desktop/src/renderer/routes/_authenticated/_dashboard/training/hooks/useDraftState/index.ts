@@ -1,6 +1,6 @@
 export {
 	clearDrafts,
-	patchDraft,
 	setDraft,
+	updateDraft,
 	useDraftState,
 } from "./useDraftState";

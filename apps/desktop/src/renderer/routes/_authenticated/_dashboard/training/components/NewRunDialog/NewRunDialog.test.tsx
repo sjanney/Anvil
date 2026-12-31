@@ -1,6 +1,6 @@
 import { afterEach, expect, mock, test } from "bun:test";
 import { i18n } from "@superset/i18n";
-import { clearDrafts, patchDraft } from "../../hooks/useDraftState";
+import { clearDrafts, setDraft } from "../../hooks/useDraftState";
 
 (
 	globalThis as { IS_REACT_ACT_ENVIRONMENT?: boolean }
@@ -9,7 +9,6 @@ import { clearDrafts, patchDraft } from "../../hooks/useDraftState";
 const { cleanup, fireEvent, render, screen } = await import(
 	"@testing-library/react"
 );
-const { FINE_TUNE_DEFAULTS } = await import("./components/FineTuneFields");
 const { NewRunDialog } = await import("./NewRunDialog");
 
 afterEach(() => {
@@ -47,9 +46,8 @@ test("the dialog stays open while a run starts, to show an error", () => {
 });
 
 test("the press that opens the review cannot also start the run", () => {
-	patchDraft("test.fineTune", FINE_TUNE_DEFAULTS, {
-		model: "org/model",
-		dataset: "org/data",
+	setDraft("test.forms", {
+		lora: { model: "org/model", dataset: "org/data" },
 	});
 	const { onLaunch } = show();
 	fireEvent.change(screen.getByLabelText("Name"), {

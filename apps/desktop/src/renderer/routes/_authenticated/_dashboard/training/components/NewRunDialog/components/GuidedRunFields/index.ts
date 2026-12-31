@@ -1,1 +1,1 @@
-export { GuidedRunFields, type TrainingRecipe } from "./GuidedRunFields";
+export { GuidedRunFields } from "./GuidedRunFields";

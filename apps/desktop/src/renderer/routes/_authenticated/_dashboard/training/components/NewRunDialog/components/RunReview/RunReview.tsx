@@ -3,9 +3,8 @@ import { Trans } from "@lingui/react/macro";
 import { useFormat } from "@superset/i18n/use-format";
 import { AnvilDisclosure } from "renderer/routes/_authenticated/_dashboard/components/AnvilDisclosure";
 import { PaidSetupNote } from "renderer/routes/_authenticated/_dashboard/components/PaidSetupNote";
+import { recipeForms, type TrainingRecipe } from "../../recipes";
 import type { PlaceOption } from "../../utils/placeOptions";
-import type { TrainingRecipe } from "../GuidedRunFields";
-import { RecipeName } from "../RecipeName";
 
 export function RunReview({
 	draft,
@@ -26,27 +25,22 @@ export function RunReview({
 }) {
 	const { formatNumber, formatCurrency } = useFormat();
 	const hourly = formatCurrency(paid?.usdPerHour ?? 0);
-	const processor = <Trans>CPU</Trans>;
-	const device =
-		draft.recipe === "lora"
-			? (compute?.gpus[0]?.name ?? compute?.appleGpu?.name ?? processor)
-			: draft.recipe === "project-script" && draft.gpuIds.length > 0
-				? (compute?.gpus.find(({ id }) => id === draft.gpuIds[0])?.name ??
-					draft.gpuIds.join(", "))
-				: draft.recipe === "project-script" && recipe !== "tiny-text"
-					? (compute?.appleGpu?.name ?? processor)
-					: processor;
+	const { name: recipeName, device, facts: more } = recipeForms[recipe];
 	const facts = [
 		{ key: "name", label: <Trans>Name</Trans>, value: draft.name },
 		{
 			key: "recipe",
 			label: <Trans>Recipe</Trans>,
-			value: <RecipeName recipe={recipe} />,
+			value: recipeName,
 		},
 		placeName
 			? { key: "place", label: <Trans>Runs on</Trans>, value: placeName }
-			: { key: "device", label: <Trans>Device</Trans>, value: device },
-		...(draft.recipe !== "linear-regression"
+			: {
+					key: "device",
+					label: <Trans>Device</Trans>,
+					value: device?.(draft, compute) ?? <Trans>CPU</Trans>,
+				},
+		...("model" in draft
 			? [
 					{ key: "model", label: <Trans>Model</Trans>, value: draft.model },
 					{
@@ -56,20 +50,10 @@ export function RunReview({
 					},
 				]
 			: []),
-		...(draft.recipe === "lora"
-			? [
-					{
-						key: "steps",
-						label: <Trans>Training steps</Trans>,
-						value: formatNumber(draft.steps),
-					},
-					{
-						key: "examples",
-						label: <Trans>Most examples to use</Trans>,
-						value: formatNumber(draft.examples),
-					},
-				]
-			: []),
+		...(more?.(draft) ?? []).map((fact) => ({
+			...fact,
+			value: formatNumber(fact.value),
+		})),
 		{
 			key: "limit",
 			label: <Trans>Time limit</Trans>,
@@ -124,7 +108,7 @@ export function RunReview({
 				</p>
 			)}
 			{paid && <PaidSetupNote />}
-			{draft.recipe === "project-script" && (
+			{"command" in draft && (
 				<AnvilDisclosure
 					label={<Trans>Command</Trans>}
 					className="text-muted-foreground text-sm"

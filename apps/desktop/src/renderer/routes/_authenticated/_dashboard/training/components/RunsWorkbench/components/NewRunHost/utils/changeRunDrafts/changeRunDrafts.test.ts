@@ -37,7 +37,7 @@ test("a fine-tune opens in its form with every setting and its seed", () => {
 		name: "Rank 8",
 		place: "m1",
 		minutes: 90,
-		fineTune: settings,
+		forms: { lora: settings },
 	});
 });
 
@@ -49,10 +49,14 @@ test("a script opens in its form", () => {
 		}),
 	).toMatchObject({
 		recipe: "project-script",
-		command: "python3",
-		args: "train.py\n--lr=0.1",
-		model: "org/model",
-		device: "1",
+		forms: {
+			"project-script": {
+				command: "python3",
+				args: "train.py\n--lr=0.1",
+				model: "org/model",
+				device: "1",
+			},
+		},
 	});
 });
 

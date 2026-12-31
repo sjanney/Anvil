@@ -3,10 +3,10 @@ import {
 	guidedRunSchema,
 	type RunPlace,
 	type RunSpec,
+	recipeOf,
 	runSpecSchema,
 	type TrainingCompute,
 	type TrainingLimits,
-	tinyTextModelSpec,
 } from "@anvil/core";
 import { Trans, useLingui } from "@lingui/react/macro";
 import { useFormat } from "@superset/i18n/use-format";
@@ -36,17 +36,12 @@ import { usePlaceName } from "../../../hooks/usePlaceName";
 import { rentedGpus } from "../../../utils/paidRun";
 import { useDraftState } from "../../hooks/useDraftState";
 import { FieldIssue, type Issue } from "../FieldIssue";
-import {
-	FINE_TUNE_DEFAULTS,
-	type FineTuneDraft,
-} from "./components/FineTuneFields";
-import {
-	GuidedRunFields,
-	type TrainingRecipe,
-} from "./components/GuidedRunFields";
+import type { FineTuneDraft } from "./components/FineTuneFields";
+import { GuidedRunFields } from "./components/GuidedRunFields";
 import { RunOnList } from "./components/RunOnList";
 import { RunReview } from "./components/RunReview";
 import { TimeLimitSelect } from "./components/TimeLimitSelect";
+import { type RecipeDrafts, recipeForms, type TrainingRecipe } from "./recipes";
 import { placeOptions } from "./utils/placeOptions";
 
 const PAID_MINUTES = 120;
@@ -164,12 +159,17 @@ export function NewRunDialog({
 		kept("recipe"),
 		"lora",
 	);
-	const [fineTune, setFineTune] = useDraftState<FineTuneDraft>(
-		kept("fineTune"),
-		{ ...FINE_TUNE_DEFAULTS, ...initialFineTune },
+	const [forms, setForms] = useDraftState<RecipeDrafts>(kept("forms"), {
+		lora: initialFineTune,
+	});
+	const [typedName, setTypedName] = useDraftState<string | null>(
+		kept("name"),
+		null,
 	);
+	const form = recipeForms[recipe];
+	const values = { ...form.empty, ...forms[recipe] };
+	const name = typedName ?? form.suggestName(values).slice(0, 120);
 	const [draft, setDraft] = useState<GuidedRun | null>(null);
-	const isTinyText = recipe === "tiny-text";
 	const [reviewing, setReviewing] = useState(false);
 	const showSpec = advanced || !guidedAvailable;
 	const hostMinutes = compute?.limits?.maxRunMinutes;
@@ -222,38 +222,12 @@ export function NewRunDialog({
 				});
 				return;
 			}
-			const form = new FormData(event.currentTarget);
-			const device = form.get("device");
-			const starter = isTinyText
-				? tinyTextModelSpec(
-						"Tiny text model",
-						compute?.interpreter ?? undefined,
-					)
-				: null;
 			const parsed = guidedRunSchema.safeParse({
-				...(recipe === "lora"
-					? fineTune
-					: {
-							model: String(form.get("model") ?? "").trim() || undefined,
-							dataset: String(form.get("dataset") ?? "").trim() || undefined,
-						}),
-				recipe: isTinyText ? "project-script" : recipe,
-				name: form.get("name"),
-				// Another machine does not have the Python path of this one.
-				command: isTinyText
-					? isRemote
-						? "python3"
-						: (compute?.interpreter ?? "python3")
-					: form.get("command"),
-				args: isTinyText
-					? starter?.args
-					: String(form.get("args") ?? "")
-							.split(/\r?\n/)
-							.filter((line) => line !== ""),
-				gpuIds:
-					!isRemote && typeof device === "string" && device !== "cpu"
-						? [Number(device)]
-						: [],
+				...form.toRun(values, {
+					isRemote,
+					python: compute?.interpreter ?? undefined,
+				}),
+				name,
 			});
 			setIssues(
 				Object.fromEntries(
@@ -446,7 +420,9 @@ export function NewRunDialog({
 								placeName={placeName(place, places)}
 								maxMinutes={minutes}
 							/>
-							{draft.recipe === "lora" &&
+							{recipeOf(draft)?.readsDataset &&
+								"dataset" in draft &&
+								draft.dataset &&
 								dataCheck?.({ projectId, dataset: draft.dataset })}
 						</>
 					) : (
@@ -457,13 +433,13 @@ export function NewRunDialog({
 								setDraft(null);
 								setIssues({});
 							}}
-							fineTune={fineTune}
-							onFineTune={setFineTune}
+							name={name}
+							onName={setTypedName}
+							value={values}
+							onChange={(next) => setForms({ ...forms, [recipe]: next })}
 							downloadedModels={downloadedModels}
 							compute={compute}
-							draft={draft}
 							isRemote={isRemote}
-							draftKey={draftKey}
 							issues={issues}
 						/>
 					)}
@@ -496,7 +472,10 @@ export function NewRunDialog({
 							</Trans>
 						</p>
 					)}
-					{!showSpec && recipe === "lora" && !isRemote && setup}
+					{!showSpec &&
+						recipeOf({ recipe })?.needs === "training-packages" &&
+						!isRemote &&
+						setup}
 					{launchError !== null && (
 						<FieldError className="text-xs">{launchError}</FieldError>
 					)}

@@ -6,8 +6,8 @@ import { useFolderFirstImport } from "renderer/routes/_authenticated/_dashboard/
 import { useAnvilPlaces } from "../../../../../hooks/useAnvilPlaces";
 import {
 	clearDrafts,
-	patchDraft,
 	setDraft,
+	updateDraft,
 } from "../../../../hooks/useDraftState";
 import { useTestModels } from "../../../../hooks/useTestModels";
 import { useTrainingRuns } from "../../../../hooks/useTrainingRuns";
@@ -15,10 +15,7 @@ import type { RunRecord } from "../../../../types";
 import { NewRunDialog } from "../../../NewRunDialog";
 import { DataCheck } from "../../../NewRunDialog/components/DataCheck";
 import { FilesToSave } from "../../../NewRunDialog/components/FilesToSave";
-import {
-	FINE_TUNE_DEFAULTS,
-	type FineTuneDraft,
-} from "../../../NewRunDialog/components/FineTuneFields";
+import type { RecipeDrafts } from "../../../NewRunDialog/recipes";
 import { TrainingSetup } from "../../../TrainingSetup";
 import { changeRunDrafts } from "./utils/changeRunDrafts";
 
@@ -66,10 +63,14 @@ function OpenNewRun({
 		clearDrafts(`${DRAFT}.recipe`);
 		clearDrafts(`${DRAFT}.advanced`);
 		clearDrafts(`${DRAFT}.name`);
-		patchDraft<FineTuneDraft>(`${DRAFT}.fineTune`, FINE_TUNE_DEFAULTS, {
-			...(dataset && { dataset }),
-			...(model && { model }),
-		});
+		updateDraft<RecipeDrafts>(`${DRAFT}.forms`, {}, (forms) => ({
+			...forms,
+			lora: {
+				...forms.lora,
+				...(dataset && { dataset }),
+				...(model && { model }),
+			},
+		}));
 	});
 	const { projects, refreshProjects, launch, compute, computeUnavailable } =
 		useTrainingRuns(true);

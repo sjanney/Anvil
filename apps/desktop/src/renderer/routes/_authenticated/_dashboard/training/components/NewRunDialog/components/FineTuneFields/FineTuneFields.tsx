@@ -5,8 +5,9 @@ import { Input } from "@superset/ui/input";
 import { Label } from "@superset/ui/label";
 import { useState } from "react";
 import { AnvilDisclosure } from "../../../../../components/AnvilDisclosure";
-import { FieldIssue, type Issue } from "../../../FieldIssue";
+import { FieldIssue } from "../../../FieldIssue";
 import { type Term, TermHint } from "../../../TermHint";
+import type { RecipeFieldsProps } from "../../recipes/recipeForm";
 import { HubDialog } from "../HubDialog";
 
 export type FineTuneDraft = Pick<
@@ -34,13 +35,8 @@ export function FineTuneFields({
 	value,
 	onChange,
 	downloadedModels,
-	issues = {},
-}: {
-	issues?: Record<string, Issue>;
-	value: FineTuneDraft;
-	onChange: (value: FineTuneDraft) => void;
-	downloadedModels: string[];
-}) {
+	issues,
+}: RecipeFieldsProps<FineTuneDraft>) {
 	const { t } = useLingui();
 	const [catalog, setCatalog] = useState<"models" | "datasets" | null>(null);
 	const numbers: {
