@@ -137,7 +137,7 @@ function assertData(
 ) {
 	const remote = remotePlace(target.place);
 	for (const path of spec.data ?? []) {
-		const found = runs.findData(target.projectId, target.workspaceId, path);
+		const found = runs.folders.findData(target, path);
 		if (remote) {
 			const problem = runs.places.dataProblem(remote, target, path);
 			if (!problem) continue;
@@ -163,8 +163,8 @@ function assertTarget(
 	{ projectId, workspaceId }: { projectId: string; workspaceId?: string },
 ) {
 	if (
-		!runs.hasProject(projectId) ||
-		(workspaceId && !runs.workspacePath(projectId, workspaceId))
+		!runs.folders.project(projectId) ||
+		(workspaceId && !runs.folders.workspace(projectId, workspaceId))
 	)
 		throw new TRPCError({
 			code: "NOT_FOUND",
@@ -235,8 +235,7 @@ async function guidedSpec(
 		}
 		if (run.recipe === "lora") {
 			if (isDatasetFile(run.dataset)) {
-				const { projectId, workspaceId } = target;
-				const found = runs.findData(projectId, workspaceId, run.dataset);
+				const found = runs.folders.findData(target, run.dataset);
 				if (!found)
 					throw new TRPCError({
 						code: "PRECONDITION_FAILED",
@@ -253,6 +252,54 @@ async function guidedSpec(
 	return withTimeLimit(spec, maxMinutes);
 }
 
+interface LaunchContext {
+	anvilRuns: AnvilRuns;
+	terminalAgentStore: TerminalAgentStore;
+}
+
+type LaunchInput = z.output<typeof runLinks> & {
+	id?: string;
+	projectId: string;
+	workspaceId?: string;
+	place?: RunPlace;
+};
+
+/** Queues a new run. */
+async function launchRun(
+	{ anvilRuns, terminalAgentStore }: LaunchContext,
+	input: LaunchInput,
+	spec: RunSpec,
+	configuration?: RunConfiguration,
+) {
+	const linked = newLinks(anvilRuns, input, terminalAgentStore);
+	const { id, place, projectId, workspaceId } = input;
+	const run = await anvilRuns.launcher.launch(
+		{ projectId, workspaceId },
+		spec,
+		{ ...linked, id, place, startedBy: startedBy(input), configuration },
+	);
+	return run && withNotice(run, input, linked);
+}
+
+/** Shows a new run to a person, with the price that the host looked up. */
+async function proposeRun(
+	{ anvilRuns, terminalAgentStore }: LaunchContext,
+	input: LaunchInput,
+	spec: RunSpec,
+	configuration?: RunConfiguration,
+) {
+	const { place, projectId, workspaceId } = input;
+	const priced = await anvilRuns.checks.price(spec, { place });
+	const linked = newLinks(anvilRuns, input, terminalAgentStore);
+	await anvilRuns.checks.metricIsWritten(linked.experimentId);
+	const proposal = anvilRuns.proposals.add(
+		{ projectId, workspaceId },
+		priced.spec,
+		{ ...linked, place, configuration, usdPerHour: priced.usdPerHour },
+	);
+	return { ...proposal, anvilProposalId: proposal.id };
+}
+
 type PlaygroundInput = z.output<typeof playgroundInput>;
 
 async function readySource(runs: AnvilRuns, input: PlaygroundInput) {
@@ -262,7 +309,7 @@ async function readySource(runs: AnvilRuns, input: PlaygroundInput) {
 			message:
 				"A training run is active on this host. Wait for it to finish before generating text.",
 		});
-	return await runs.modelSource(input);
+	return await runs.checkpoints.modelSource(input);
 }
 
 async function ask(
@@ -314,11 +361,7 @@ export const anvilRunsRouter = router({
 			}),
 		)
 		.query(({ ctx, input }) =>
-			ctx.anvilRuns.checkDataset(
-				input.projectId,
-				input.workspaceId,
-				input.dataset,
-			),
+			ctx.anvilRuns.checkDataset(input, input.dataset),
 		),
 	modelSize: localRun
 		.input(z.object({ id: hubRepoId }))
@@ -352,10 +395,10 @@ export const anvilRunsRouter = router({
 			ctx.anvilRuns.modelDownloads.cancel(input.id);
 			return ctx.anvilRuns.modelDownloads.list();
 		}),
-	proposals: localRun.query(({ ctx }) => ctx.anvilRuns.proposals()),
+	proposals: localRun.query(({ ctx }) => ctx.anvilRuns.proposals.list()),
 	proposal: localRun
 		.input(runId)
-		.query(({ ctx, input }) => ctx.anvilRuns.proposal(input.id) ?? null),
+		.query(({ ctx, input }) => ctx.anvilRuns.proposals.find(input.id) ?? null),
 	propose: localRun
 		.input(
 			runLinks.extend({
@@ -365,25 +408,10 @@ export const anvilRunsRouter = router({
 				place: runPlaceSchema.optional(),
 			}),
 		)
-		.mutation(async ({ ctx, input }) => {
-			const { projectId, workspaceId, spec, place } = input;
+		.mutation(({ ctx, input }) => {
 			assertTarget(ctx.anvilRuns, input);
-			assertData(ctx.anvilRuns, input, spec);
-			// The host looks up the price that the person will see.
-			const priced = await ctx.anvilRuns.price(spec, { place });
-			const linked = newLinks(ctx.anvilRuns, input, ctx.terminalAgentStore);
-			await ctx.anvilRuns.assertMetricIsWritten(linked.experimentId);
-			const proposal = ctx.anvilRuns.propose(
-				projectId,
-				workspaceId,
-				priced.spec,
-				{
-					...linked,
-					place,
-					usdPerHour: priced.usdPerHour,
-				},
-			);
-			return { ...proposal, anvilProposalId: proposal.id };
+			assertData(ctx.anvilRuns, input, input.spec);
+			return proposeRun(ctx, input, input.spec);
 		}),
 	resolveProposal: localRun
 		.input(
@@ -391,8 +419,8 @@ export const anvilRunsRouter = router({
 		)
 		.mutation(({ ctx, input }) =>
 			input.approve
-				? ctx.anvilRuns.approve(input.id, input.spec)
-				: ctx.anvilRuns.decline(input.id),
+				? ctx.anvilRuns.proposals.approve(input.id, input.spec)
+				: ctx.anvilRuns.proposals.decline(input.id),
 		),
 	playground: localRun
 		.input(playgroundInput)
@@ -451,7 +479,7 @@ export const anvilRunsRouter = router({
 			}),
 		)
 		.mutation(async ({ ctx, input }) => {
-			if (!ctx.anvilRuns.hasProject(input.projectId)) {
+			if (!ctx.anvilRuns.folders.project(input.projectId)) {
 				throw new TRPCError({
 					code: "NOT_FOUND",
 					message: "The project is unavailable on this host.",
@@ -481,10 +509,9 @@ export const anvilRunsRouter = router({
 					input.checkpointRunId,
 					testSet,
 				);
-			const source = await ctx.anvilRuns.modelSource(input);
-			const run = await ctx.anvilRuns.launch(
-				input.projectId,
-				undefined,
+			const source = await ctx.anvilRuns.checkpoints.modelSource(input);
+			const run = await ctx.anvilRuns.launcher.launch(
+				{ projectId: input.projectId },
 				evaluationSpec(
 					{
 						...input,
@@ -553,13 +580,16 @@ export const anvilRunsRouter = router({
 	gpuHistory: localRun
 		.input(z.object({ minutes: z.number().int().min(1).max(120) }))
 		.query(({ ctx, input }) => ctx.anvilRuns.gpuHistory(input.minutes)),
-	codeSpace: localRun.query(({ ctx }) => ctx.anvilRuns.codeSpace()),
+	codeSpace: localRun.query(({ ctx }) => ctx.anvilRuns.storage.codeSpace()),
 	runSizes: localRun.query(async ({ ctx }) =>
-		(await ctx.anvilRuns.runSizes()).map(({ id, bytes }) => ({ id, bytes })),
+		(await ctx.anvilRuns.storage.runSizes()).map(({ id, bytes }) => ({
+			id,
+			bytes,
+		})),
 	),
 	storage: localRun.query(async ({ ctx }) => {
 		const [runs, models] = await Promise.all([
-			ctx.anvilRuns.storage(),
+			ctx.anvilRuns.storage.summary(),
 			ctx.anvilRuns.modelDownloads.list(),
 		]);
 		return {
@@ -581,12 +611,12 @@ export const anvilRunsRouter = router({
 				.optional(),
 		)
 		.query(({ ctx, input }) =>
-			ctx.anvilRuns.listWithMetrics(input?.limit, input?.withPinned),
+			ctx.anvilRuns.outputs.listWithMetrics(input?.limit, input?.withPinned),
 		),
-	checkpoints: localRun.query(({ ctx }) => ctx.anvilRuns.openCheckpoints()),
+	checkpoints: localRun.query(({ ctx }) => ctx.anvilRuns.checkpoints.open()),
 	answers: localRun
 		.input(runId)
-		.query(({ ctx, input }) => ctx.anvilRuns.answers(input.id)),
+		.query(({ ctx, input }) => ctx.anvilRuns.outputs.answers(input.id)),
 	filesToSave: localRun
 		.input(
 			z.object({
@@ -594,31 +624,29 @@ export const anvilRunsRouter = router({
 				workspaceId: z.string().min(1).optional(),
 			}),
 		)
-		.query(({ ctx, input }) =>
-			ctx.anvilRuns.filesToSave(input.projectId, input.workspaceId),
-		),
+		.query(({ ctx, input }) => ctx.anvilRuns.code.filesToSave(input)),
 	savedFiles: localRun
 		.input(runId)
-		.query(({ ctx, input }) => ctx.anvilRuns.savedFiles(input.id)),
+		.query(({ ctx, input }) => ctx.anvilRuns.code.savedFiles(input.id)),
 	codeDiff: localRun
 		.input(runId.extend({ from: z.uuid() }))
-		.query(({ ctx, input }) => ctx.anvilRuns.codeDiff(input.id, input.from)),
+		.query(({ ctx, input }) => ctx.anvilRuns.code.diff(input.id, input.from)),
 	createBranch: localRun
 		.input(runId)
-		.mutation(({ ctx, input }) => ctx.anvilRuns.createBranch(input.id)),
+		.mutation(({ ctx, input }) => ctx.anvilRuns.code.createBranch(input.id)),
 	resultFiles: localRun
 		.input(runId)
 		.query(({ ctx, input }) =>
-			ctx.anvilRuns.exportResult(input.id, { write: false }),
+			ctx.anvilRuns.results.export(input.id, { write: false }),
 		),
 	exportResult: localRun
 		.input(runId)
 		.mutation(({ ctx, input }) =>
-			ctx.anvilRuns.exportResult(input.id, { write: true }),
+			ctx.anvilRuns.results.export(input.id, { write: true }),
 		),
 	uploadPlan: localRun
 		.input(runId)
-		.query(({ ctx, input }) => ctx.anvilRuns.uploadPlan(input.id)),
+		.query(({ ctx, input }) => ctx.anvilRuns.results.uploadPlan(input.id)),
 	uploadState: localRun
 		.input(runId)
 		.query(({ ctx, input }) => ctx.anvilRuns.uploads.state(input.id)),
@@ -632,7 +660,7 @@ export const anvilRunsRouter = router({
 			}),
 		)
 		.mutation(({ ctx, input: { id, ...target } }) =>
-			ctx.anvilRuns.uploadResult(id, target),
+			ctx.anvilRuns.results.upload(id, target),
 		),
 	cancelUpload: localRun
 		.input(runId)
@@ -641,7 +669,7 @@ export const anvilRunsRouter = router({
 	openResult: localRun
 		.input(sharedFolder)
 		.query(({ ctx, input }) =>
-			ctx.anvilRuns.openResult(input.folder, input.projectId),
+			ctx.anvilRuns.results.openShared(input.folder, input.projectId),
 		),
 	rerunResult: localRun
 		.input(
@@ -653,7 +681,7 @@ export const anvilRunsRouter = router({
 		)
 		.mutation(({ ctx, input }) => {
 			const { folder, projectId, digest, newId, ...rest } = input;
-			return ctx.anvilRuns.rerunResult(folder, projectId, digest, {
+			return ctx.anvilRuns.launcher.rerunShared(folder, projectId, digest, {
 				...links(rest, ctx.terminalAgentStore),
 				startedBy: startedBy(rest),
 				newId,
@@ -678,7 +706,7 @@ export const anvilRunsRouter = router({
 			runId.extend({ name: z.string().min(1).max(255), keep: z.boolean() }),
 		)
 		.mutation(({ ctx, input }) =>
-			ctx.anvilRuns.keepCheckpoint(input.id, input.name, input.keep),
+			ctx.anvilRuns.checkpoints.keep(input.id, input.name, input.keep),
 		),
 	get: localRun.input(runId).query(async ({ ctx, input }) => {
 		const run = ctx.anvilRuns.find(input.id);
@@ -687,7 +715,9 @@ export const anvilRunsRouter = router({
 				code: "NOT_FOUND",
 				message: "Training run not found.",
 			});
-		const { path, metrics, ...progress } = await ctx.anvilRuns.progress(run.id);
+		const { path, metrics, ...progress } = await ctx.anvilRuns.outputs.progress(
+			run.id,
+		);
 		const checkpoints = progress.checkpoints.map(({ name }) => name);
 		return { ...run, artifacts: { path, metrics, checkpoints }, progress };
 	}),
@@ -701,18 +731,10 @@ export const anvilRunsRouter = router({
 				place: runPlaceSchema.optional(),
 			}),
 		)
-		.mutation(async ({ ctx, input }) => {
-			const { id, projectId, workspaceId, spec, place } = input;
+		.mutation(({ ctx, input }) => {
 			assertTarget(ctx.anvilRuns, input);
-			assertData(ctx.anvilRuns, input, spec);
-			const linked = newLinks(ctx.anvilRuns, input, ctx.terminalAgentStore);
-			const run = await ctx.anvilRuns.launch(projectId, workspaceId, spec, {
-				...linked,
-				id,
-				place,
-				startedBy: startedBy(input),
-			});
-			return run && withNotice(run, input, linked);
+			assertData(ctx.anvilRuns, input, input.spec);
+			return launchRun(ctx, input, input.spec);
 		}),
 	rerun: localRun
 		.input(
@@ -729,7 +751,7 @@ export const anvilRunsRouter = router({
 		.mutation(async ({ ctx, input }) => {
 			const { id, seed, name, exact, newId, place, freeOnly, ...rest } = input;
 			const linked = links(rest, ctx.terminalAgentStore);
-			const { run, differences } = await ctx.anvilRuns.rerun(id, {
+			const { run, differences } = await ctx.anvilRuns.launcher.rerun(id, {
 				...linked,
 				newId,
 				place,
@@ -764,7 +786,7 @@ export const anvilRunsRouter = router({
 				...rest
 			} = input;
 			const linked = links(rest, ctx.terminalAgentStore);
-			const run = await ctx.anvilRuns.resume(id, {
+			const run = await ctx.anvilRuns.launcher.resume(id, {
 				...linked,
 				newId,
 				place,
@@ -821,14 +843,14 @@ export const anvilRunsRouter = router({
 			.query(({ ctx, input }) => ctx.anvilRuns.experiments.get(input.id)),
 		/** One page about the experiment, in Markdown. */
 		report: localRun.input(runId).query(({ ctx, input }) =>
-			ctx.anvilRuns.experimentReport(input.id, {
+			ctx.anvilRuns.results.experimentReport(input.id, {
 				stalledAt: ctx.runtime.experimentWatch?.stalledAt(input.id) ?? null,
 				write: false,
 			}),
 		),
 		/** Saves the report as report.md, and returns its path. */
 		saveReport: localRun.input(runId).mutation(({ ctx, input }) =>
-			ctx.anvilRuns.experimentReport(input.id, {
+			ctx.anvilRuns.results.experimentReport(input.id, {
 				stalledAt: ctx.runtime.experimentWatch?.stalledAt(input.id) ?? null,
 				write: true,
 			}),
@@ -855,40 +877,24 @@ export const anvilRunsRouter = router({
 	}),
 	launchGuided: localRun
 		.input(guidedInput.extend({ id: z.uuid().optional() }))
-		.mutation(async ({ ctx, input }) => {
-			const { id, projectId, workspaceId, place } = input;
-			const spec = await guidedSpec(ctx.anvilRuns, input);
-			const linked = newLinks(ctx.anvilRuns, input, ctx.terminalAgentStore);
-			const run = await ctx.anvilRuns.launch(projectId, workspaceId, spec, {
-				...linked,
-				id,
-				place,
-				startedBy: startedBy(input),
-				configuration: guidedConfiguration(input),
-			});
-			return run && withNotice(run, input, linked);
-		}),
+		.mutation(async ({ ctx, input }) =>
+			launchRun(
+				ctx,
+				input,
+				await guidedSpec(ctx.anvilRuns, input),
+				guidedConfiguration(input),
+			),
+		),
 	proposeGuided: localRun
 		.input(guidedInput)
-		.mutation(async ({ ctx, input }) => {
-			const { projectId, workspaceId, place } = input;
-			const spec = await guidedSpec(ctx.anvilRuns, input);
-			const priced = await ctx.anvilRuns.price(spec, { place });
-			const linked = newLinks(ctx.anvilRuns, input, ctx.terminalAgentStore);
-			await ctx.anvilRuns.assertMetricIsWritten(linked.experimentId);
-			const proposal = ctx.anvilRuns.propose(
-				projectId,
-				workspaceId,
-				priced.spec,
-				{
-					...linked,
-					place,
-					configuration: guidedConfiguration(input),
-					usdPerHour: priced.usdPerHour,
-				},
-			);
-			return { ...proposal, anvilProposalId: proposal.id };
-		}),
+		.mutation(async ({ ctx, input }) =>
+			proposeRun(
+				ctx,
+				input,
+				await guidedSpec(ctx.anvilRuns, input),
+				guidedConfiguration(input),
+			),
+		),
 
 	/** One message to the agent while the run still trains. */
 	alert: localRun

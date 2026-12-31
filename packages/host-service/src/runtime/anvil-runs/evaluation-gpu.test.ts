@@ -31,7 +31,7 @@ async function evaluate(
 			{ discoverGpus, freeDiskBytes: () => null },
 		);
 		if (tiny)
-			runs.modelSource = async () => ({
+			runs.checkpoints.modelSource = async () => ({
 				tiny: { alphabet: ["a"], weights: [[0]] },
 			});
 		const api = appRouter.createCaller({

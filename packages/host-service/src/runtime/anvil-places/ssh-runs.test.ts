@@ -117,7 +117,7 @@ async function setup() {
 		data: ["data.csv"],
 	});
 	const launch = (on = runs, workspaceId?: string) =>
-		on.launch("project", workspaceId, spec, {
+		on.launcher.launch({ projectId: "project", workspaceId }, spec, {
 			place: { kind: "ssh", machineId },
 		});
 	const go = () => writeFileSync(join(machine.home, "go"), "");
@@ -170,8 +170,8 @@ test("a run survives a host restart and brings its results back", async () => {
 			output(id, "checkpoints/trainer-checkpoint-2/global_step2/optim.pt"),
 		),
 	).toBe(true);
-	expect((await next.progress(id)).samples).toHaveLength(1);
-	expect(await next.listWithMetrics()).toMatchObject([
+	expect((await next.outputs.progress(id)).samples).toHaveLength(1);
+	expect(await next.outputs.listWithMetrics()).toMatchObject([
 		{ metrics: { loss: 0.25 } },
 	]);
 	expect(existsSync(join(machine.home, ".anvil/remote-runs", id))).toBe(true);

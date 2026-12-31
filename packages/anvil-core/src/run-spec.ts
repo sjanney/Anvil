@@ -91,6 +91,26 @@ export const runStatuses = [
 
 export type RunStatus = (typeof runStatuses)[number];
 
+/** The run is on a machine now. */
+export const activeRunStatuses = [
+	"running",
+	"canceling",
+] as const satisfies readonly RunStatus[];
+
+/** The run waits or is active, so it can still change. */
+export const unfinishedRunStatuses = [
+	"queued",
+	...activeRunStatuses,
+] as const satisfies readonly RunStatus[];
+
+export type UnfinishedRunStatus = (typeof unfinishedRunStatuses)[number];
+
+export const isActiveRun = (status: RunStatus | undefined) =>
+	activeRunStatuses.some((entry) => entry === status);
+
+export const isUnfinishedRun = (status: RunStatus | undefined) =>
+	unfinishedRunStatuses.some((entry) => entry === status);
+
 export const runMetricsSchema = z.record(z.string().max(100), z.number());
 
 export interface RunMetricSample {
@@ -221,6 +241,14 @@ export function minFreeDiskGiB(spec: RunSpec, limits: TrainingLimits) {
 		spec.limits?.minFreeDiskGiB ?? limits.minFreeDiskGiB,
 		limits.minFreeDiskGiB,
 	);
+}
+
+/** The time limit of a run. A run can only lower the limit of its host. */
+export function runTimeLimit(
+	spec: Pick<RunSpec, "limits">,
+	{ maxRunMinutes }: Pick<TrainingLimits, "maxRunMinutes">,
+) {
+	return Math.min(maxRunMinutes, spec.limits?.maxMinutes ?? maxRunMinutes);
 }
 
 export interface TrainingCompute {

@@ -101,7 +101,7 @@ function checkpoint(
 }
 
 const names = async (runs: AnvilRuns, id: string) =>
-	(await runs.progress(id)).checkpoints.map(({ name }) => name);
+	(await runs.outputs.progress(id)).checkpoints.map(({ name }) => name);
 
 test("resume continues from the highest step, not from the last copy", async () => {
 	using host = setup();
@@ -120,7 +120,7 @@ test("resume continues from the highest step, not from the last copy", async () 
 	}
 	host.children[0]?.emit("close", 1);
 	await until(() => runs.find("run")?.status === "failed");
-	const resumed = await runs.resume("run");
+	const resumed = await runs.launcher.resume("run");
 	expect(resumed?.spec.resume?.checkpoint).toBe("out-checkpoint-1500");
 	await runs.stop();
 });
@@ -147,12 +147,14 @@ test("a run with 180 checkpoints shows its last and its best one", async () => {
 			step,
 			step === 50 ? 0.1 : 1,
 		);
-	const { checkpoints } = await runs.progress("run");
+	const { checkpoints } = await runs.outputs.progress("run");
 	expect(checkpoints[0]?.name).toBe("step-9000");
 	expect(checkpoints.filter(({ best }) => best)).toMatchObject([
 		{ name: "step-50", validationLoss: 0.1 },
 	]);
-	expect((await runs.artifacts("run")).checkpoints).toContain("step-9000");
+	expect((await runs.outputs.artifacts("run")).checkpoints).toContain(
+		"step-9000",
+	);
 	await runs.stop();
 });
 
@@ -164,9 +166,8 @@ test("keeps a model that a run uses, but not one with a longer name", async () =
 		removed.push(id);
 		return true;
 	};
-	await runs.launch(
-		"project",
-		undefined,
+	await runs.launcher.launch(
+		{ projectId: "project" },
 		spec("Tune", { args: ["-c", "script", "--model=org/model-large"] }),
 	);
 	await expect(runs.removeModel("org/model-large")).rejects.toThrow(
@@ -242,10 +243,9 @@ test("removes old checkpoints only when asked, and never one that is needed", as
 	checkpoint(join(saved, "final"), 0);
 	rmSync(join(saved, "final", "trainer_state.json"));
 	runs.setLimits({ keepLastCheckpoints: 2 });
-	await runs.keepCheckpoint(id, "step-1", true);
-	runs.propose(
-		"project",
-		undefined,
+	await runs.checkpoints.keep(id, "step-1", true);
+	runs.proposals.add(
+		{ projectId: "project" },
 		spec("later", { resume: { runId: id, checkpoint: "step-2" } }),
 	);
 	host.children[0]?.emit("close", 0);
@@ -272,10 +272,9 @@ test("a cleanup keeps the best, the last, the kept and the needed checkpoint of 
 		checkpoint(join(saved, `step-${index + 1}`), index + 1, loss);
 	host.children[0]?.emit("close", 0);
 	await until(() => runs.find(id)?.status === "succeeded");
-	await runs.keepCheckpoint(id, "step-1", true);
-	runs.propose(
-		"project",
-		undefined,
+	await runs.checkpoints.keep(id, "step-1", true);
+	runs.proposals.add(
+		{ projectId: "project" },
 		spec("later", { resume: { runId: id, checkpoint: "step-2" } }),
 	);
 	runs.enqueue("project", spec("training"), "training");
@@ -329,7 +328,7 @@ test("opens the checkpoints of runs older than the newest 100", async () => {
 		)
 		.run();
 	checkpoint(join(host.root, "run-0", "checkpoints", "step-1"), 1);
-	expect(await runs.openCheckpoints()).toMatchObject([
+	expect(await runs.checkpoints.open()).toMatchObject([
 		{ runId: "run-0", name: "step-1" },
 	]);
 	await runs.stop();
@@ -446,7 +445,7 @@ test("resume right after a restart waits for the newest checkpoint", async () =>
 	await first.stop();
 	const environment = Promise.withResolvers<void>();
 	const runs = host.open(environment.promise);
-	const resumed = runs.resume("run");
+	const resumed = runs.launcher.resume("run");
 	environment.resolve();
 	expect((await resumed)?.spec.resume?.checkpoint).toBe("out-checkpoint-90");
 	await runs.stop();

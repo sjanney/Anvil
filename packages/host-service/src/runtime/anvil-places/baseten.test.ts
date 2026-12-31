@@ -210,9 +210,8 @@ async function setup(script = "print('ok')") {
 		runs.places.spending.setLimits({ maxUsdPerRun: 10, maxUsdPerMonth: 100 });
 	};
 	const launch = async () => {
-		const run = await runs.launch(
-			"project",
-			undefined,
+		const run = await runs.launcher.launch(
+			{ projectId: "project" },
 			runSpecSchema.parse({
 				version: 1,
 				name: "Paid",

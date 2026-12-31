@@ -97,12 +97,15 @@ const RUN_USD = 2;
 
 test("nobody can spend before a person sets limits, and an agent never directly", async () => {
 	const { runs, spec, user, place, spending } = await setup();
-	await expect(runs.launch("project", undefined, spec, user)).rejects.toThrow(
-		"Paid runs are off",
-	);
+	await expect(
+		runs.launcher.launch({ projectId: "project" }, spec, user),
+	).rejects.toThrow("Paid runs are off");
 	spending.setLimits({ maxUsdPerRun: 100, maxUsdPerMonth: 100 });
 	await expect(
-		runs.launch("project", undefined, spec, { place, startedBy: "agent" }),
+		runs.launcher.launch({ projectId: "project" }, spec, {
+			place,
+			startedBy: "agent",
+		}),
 	).rejects.toThrow("Propose the run");
 	expect(runs.list()).toEqual([]);
 });
@@ -111,8 +114,8 @@ test("two launches at once cannot both pass one budget", async () => {
 	const { runs, spec, user, spending } = await setup();
 	spending.setLimits({ maxUsdPerRun: 10, maxUsdPerMonth: RUN_USD * 1.5 });
 	const results = await Promise.allSettled([
-		runs.launch("project", undefined, spec, user),
-		runs.launch("project", undefined, spec, user),
+		runs.launcher.launch({ projectId: "project" }, spec, user),
+		runs.launcher.launch({ projectId: "project" }, spec, user),
 	]);
 	expect(results.map(({ status }) => status).sort()).toEqual([
 		"fulfilled",
@@ -125,7 +128,9 @@ test("two launches at once cannot both pass one budget", async () => {
 test("a charge stays when the run is canceled and deleted", async () => {
 	const { runs, cloud, spec, user, spending } = await setup();
 	spending.setLimits({ maxUsdPerRun: 10, maxUsdPerMonth: 10 });
-	const id = (await runs.launch("project", undefined, spec, user))?.id ?? "";
+	const id =
+		(await runs.launcher.launch({ projectId: "project" }, spec, user))?.id ??
+		"";
 	await waitFor(() => runs.find(id)?.remoteId);
 	runs.cancel(id);
 	await waitFor(() => runs.find(id)?.status === "canceled");
@@ -140,16 +145,18 @@ test("a charge stays when the run is canceled and deleted", async () => {
 test("an approved proposal pays the price the person saw, or less", async () => {
 	const { runs, cloud, spec, place, spending } = await setup();
 	spending.setLimits({ maxUsdPerRun: 10, maxUsdPerMonth: 10 });
-	const priced = await runs.price(spec, { place });
-	const proposal = runs.propose("project", undefined, priced.spec, {
+	const priced = await runs.checks.price(spec, { place });
+	const proposal = runs.proposals.add({ projectId: "project" }, priced.spec, {
 		place,
 		usdPerHour: priced.usdPerHour,
 	});
 	cloud.price = 3;
-	await expect(runs.approve(proposal.id)).rejects.toThrow("The price rose");
-	expect(runs.proposal(proposal.id)?.status).toBe("pending");
+	await expect(runs.proposals.approve(proposal.id)).rejects.toThrow(
+		"The price rose",
+	);
+	expect(runs.proposals.find(proposal.id)?.status).toBe("pending");
 	cloud.price = 1;
-	await runs.approve(proposal.id);
+	await runs.proposals.approve(proposal.id);
 	expect(runs.find(proposal.id)).toMatchObject({
 		startedBy: "agent",
 		usdPerHour: 1,
@@ -204,7 +211,7 @@ test("an approved fine-tune keeps its recipe, so its machine gets the packages",
 			dataset: "org/data",
 		},
 	});
-	await runs.approve(id);
+	await runs.proposals.approve(id);
 	expect(runs.find(id)?.configuration).toMatchObject({
 		recipe: "lora",
 		model: "org/model",
