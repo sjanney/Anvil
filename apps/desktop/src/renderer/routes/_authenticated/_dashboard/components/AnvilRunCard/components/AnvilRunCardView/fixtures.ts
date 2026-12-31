@@ -62,6 +62,18 @@ export const FAILED_RUN: AnvilRunCardViewProps["run"] = {
 	].join("\n"),
 };
 
+/** Held-out rows get worse after step 120, while the training loss still falls. */
+export const OVERFITTING_SAMPLES = [2.2, 1.8, 1.6, 1.64, 1.7, 1.79].map(
+	(validation, index) => ({
+		step: (index + 1) * 40,
+		values: {
+			loss: [2.1, 1.7, 1.4, 1.2, 1.05, 0.9][index] ?? 0,
+			validation_loss: validation,
+			lr: 0.0002,
+		},
+	}),
+);
+
 export const SAMPLES = [2.1, 1.7, 1.52, 1.41, 1.36, 1.33].map(
 	(loss, index) => ({ step: (index + 1) * 40, values: { loss } }),
 );

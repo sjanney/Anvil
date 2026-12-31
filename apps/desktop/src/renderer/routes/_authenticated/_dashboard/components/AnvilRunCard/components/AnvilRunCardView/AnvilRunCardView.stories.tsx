@@ -6,6 +6,7 @@ import { AnvilRunCardView } from "./AnvilRunCardView";
 import {
 	FAILED_RUN,
 	NOW,
+	OVERFITTING_SAMPLES,
 	QUEUED_RUN,
 	RUNNING_RUN,
 	SAMPLES,
@@ -86,6 +87,26 @@ export const Completed: Story = {
 };
 
 export const Live: Story = { args: { samples: SAMPLES } };
+
+export const LiveWithBothLosses: Story = {
+	args: {
+		samples: OVERFITTING_SAMPLES,
+		checkpointCount: 6,
+		bestCheckpoint: { step: 120, validationLoss: 1.6 },
+	},
+	play: async ({ canvas, canvasElement }) => {
+		await expect(canvas.getByText("Training loss")).toBeVisible();
+		await expect(canvas.getByText("Validation loss")).toBeVisible();
+		await expect(
+			canvas.getByText(/best at step 120, validation loss 1.6/),
+		).toBeVisible();
+		await waitFor(() =>
+			expect(
+				canvasElement.querySelectorAll("path.recharts-line-curve"),
+			).toHaveLength(2),
+		);
+	},
+};
 
 export const FinishesWhileShown: Story = {
 	args: { onSuggestNext: fn() },
