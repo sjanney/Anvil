@@ -1,6 +1,4 @@
-import type { Charge } from "@anvil/core";
-
-const MINUTE_MS = 60_000;
+import { type Charge, MINUTE_MS } from "@anvil/core";
 
 /** A spreadsheet reads a cell that starts with one of these as a formula. */
 const FORMULA_START = /^[=+\-@\t\r]/;

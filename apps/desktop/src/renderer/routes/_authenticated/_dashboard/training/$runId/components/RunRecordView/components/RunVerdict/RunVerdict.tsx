@@ -1,3 +1,4 @@
+import { isActiveRun } from "@anvil/core";
 import { Trans } from "@lingui/react/macro";
 import { useFormat } from "@superset/i18n/use-format";
 import { PaneSummary } from "../../../../../components/PaneSummary";
@@ -29,7 +30,7 @@ export function RunVerdict({
 	const number = (key: string, value: number) =>
 		formatNumber(value, metricFormat(key, value));
 
-	if (run.status === "running" || run.status === "canceling") {
+	if (isActiveRun(run.status)) {
 		const samples = run.progress?.samples ?? [];
 		const key = defaultMetric(
 			samples.flatMap(({ values }) => Object.keys(values)),

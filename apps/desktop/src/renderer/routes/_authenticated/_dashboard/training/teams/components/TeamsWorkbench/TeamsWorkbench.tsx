@@ -10,19 +10,15 @@ import {
 	EmptyTitle,
 } from "@superset/ui/empty";
 import { useNavigate } from "@tanstack/react-router";
-import { LuArrowLeft, LuUsers } from "react-icons/lu";
+import { LuUsers } from "react-icons/lu";
 import { useNow } from "renderer/hooks/useNow";
 import { PageHeader } from "renderer/routes/_authenticated/_dashboard/components/PageHeader";
 import { StateScreenShell } from "renderer/routes/_authenticated/_dashboard/components/StateScreenShell";
-import { WindowChromeScope } from "renderer/routes/_authenticated/_dashboard/components/WindowChromeScope";
-import { ResizablePanel } from "renderer/screens/main/components/ResizablePanel";
-import { useElementWidth } from "../../../hooks/useElementWidth";
+import { BackButton } from "../../../components/BackButton";
+import { WorkbenchList } from "../../../components/WorkbenchList";
+import { WorkbenchPage } from "../../../components/WorkbenchPage";
+import { useListPane } from "../../../hooks/useListPane";
 import { useStartTrainingChat } from "../../../hooks/useStartTrainingChat";
-import {
-	RUN_LIST_WIDTH,
-	useWorkbenchStore,
-} from "../../../stores/workbenchStore";
-import { paneWidths } from "../../../utils/paneWidths";
 import { TEAM_PROMPT } from "../../constants";
 import { useTeams } from "../../hooks/useTeams";
 import { TeamListRow } from "./components/TeamListRow";
@@ -34,16 +30,9 @@ const CLOCK_TICK_MS = 30_000;
 export function TeamsWorkbench({ id }: { id: string | undefined }) {
 	const navigate = useNavigate();
 	const startChat = useStartTrainingChat();
-	const store = useWorkbenchStore();
 	const now = useNow(CLOCK_TICK_MS).getTime();
-	const { ref, width } = useElementWidth<HTMLDivElement>();
 	const teams = useTeams();
-	const { list: listWidth, isNarrow } = paneWidths({
-		available: width,
-		list: store.listWidth,
-		agent: store.agentWidth,
-		isAgentOpen: false,
-	});
+	const { ref, listWidth, isNarrow } = useListPane();
 	const openId = id ?? (isNarrow ? null : (teams.data?.[0]?.id ?? null));
 	const show = (next: string | undefined) =>
 		void navigate({
@@ -93,16 +82,7 @@ export function TeamsWorkbench({ id }: { id: string | undefined }) {
 				</StateScreenShell>
 			)}
 			{showsList && (
-				<ResizablePanel
-					disabled={isNarrow}
-					width={listWidth}
-					onWidthChange={store.setListWidth}
-					minWidth={RUN_LIST_WIDTH.min}
-					maxWidth={RUN_LIST_WIDTH.max}
-					handleSide="right"
-					onDoubleClickHandle={() => store.setListWidth(RUN_LIST_WIDTH.initial)}
-					className="flex min-h-0 flex-col bg-background"
-				>
+				<WorkbenchList width={listWidth} isNarrow={isNarrow}>
 					<PageHeader
 						reservesWindowControls={isNarrow}
 						className="border-border border-b"
@@ -124,31 +104,23 @@ export function TeamsWorkbench({ id }: { id: string | undefined }) {
 							/>
 						))}
 					</ul>
-				</ResizablePanel>
+				</WorkbenchList>
 			)}
 			{openId !== null && (
-				<WindowChromeScope enabled={!showsList}>
-					<div className="flex min-w-0 flex-1 flex-col overflow-hidden bg-background">
-						<TeamPane
-							key={openId}
-							id={openId}
-							now={now}
-							back={
-								showsList ? undefined : (
-									<Button
-										variant="ghost"
-										size="xs"
-										className="-ml-2 shrink-0 text-muted-foreground"
-										onClick={() => show(undefined)}
-									>
-										<LuArrowLeft aria-hidden />
-										<Trans>Teams</Trans>
-									</Button>
-								)
-							}
-						/>
-					</div>
-				</WindowChromeScope>
+				<WorkbenchPage isAlone={!showsList}>
+					<TeamPane
+						key={openId}
+						id={openId}
+						now={now}
+						back={
+							showsList ? undefined : (
+								<BackButton onClick={() => show(undefined)}>
+									<Trans>Teams</Trans>
+								</BackButton>
+							)
+						}
+					/>
+				</WorkbenchPage>
 			)}
 		</div>
 	);

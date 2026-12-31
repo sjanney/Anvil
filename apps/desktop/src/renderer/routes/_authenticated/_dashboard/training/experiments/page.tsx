@@ -1,5 +1,5 @@
 import type { ExperimentStart } from "@anvil/core";
-import { Trans, useLingui } from "@lingui/react/macro";
+import { Trans } from "@lingui/react/macro";
 import { errorMessage } from "@superset/i18n/errors";
 import { Button } from "@superset/ui/button";
 import {
@@ -39,11 +39,10 @@ export const Route = createFileRoute(
 });
 
 function ExperimentsPage() {
-	const { t } = useLingui();
 	const isAlone = useWindowChromeEnabled();
 	const cache = useQueryClient();
 	const now = useNow(CLOCK_TICK_MS);
-	const { activeHostUrl, client } = useAnvilHost();
+	const { activeHostUrl, requireClient } = useAnvilHost();
 	const { new: isOpen = false } = Route.useSearch();
 	const navigate = Route.useNavigate();
 	// The address holds it, so the same link opens it a second time.
@@ -61,8 +60,10 @@ function ExperimentsPage() {
 			projectId: string;
 			input: ExperimentStart;
 		}) => {
-			if (!client) throw new Error(t`The host service is not running`);
-			return client.anvilRuns.experiments.start.mutate({ projectId, ...input });
+			return requireClient().anvilRuns.experiments.start.mutate({
+				projectId,
+				...input,
+			});
 		},
 		onSuccess: (experiment) => {
 			setIsOpen(false);

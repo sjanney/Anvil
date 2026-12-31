@@ -182,7 +182,7 @@ test("a remote run is refused when its data cannot go with it", async () => {
 		}),
 	).rejects.toThrow("does not exist");
 	expect(runs.list()).toHaveLength(0);
-	expect(runs.proposals()).toHaveLength(0);
+	expect(runs.proposals.list()).toHaveLength(0);
 });
 
 test("an answer reaches the app while the model writes it", async () => {
@@ -206,7 +206,7 @@ test("an answer reaches the app while the model writes it", async () => {
 			}),
 		],
 	});
-	spyOn(runs, "modelSource").mockResolvedValue({ model: "a" });
+	spyOn(runs.checkpoints, "modelSource").mockResolvedValue({ model: "a" });
 	const end = Promise.withResolvers<void>();
 	const answer = { text: "Hello", cut: false, leftOut: 0 };
 	spyOn(runs.playground, "generate").mockImplementation(
@@ -239,10 +239,10 @@ test("an answer reaches the app while the model writes it", async () => {
 });
 
 test("an eval uses the test set that it names", async () => {
-	spyOn(runs, "modelSource").mockResolvedValue({ model: "a" });
+	spyOn(runs.checkpoints, "modelSource").mockResolvedValue({ model: "a" });
 	const examples = [{ prompt: "2 + 2", expected: "4" }];
 	await caller.testSets.save({ name: "math", scoring: "number", examples });
-	const launch = spyOn(runs, "launch").mockResolvedValue(undefined);
+	const launch = spyOn(runs.launcher, "launch").mockResolvedValue(undefined);
 	const evaluation = {
 		id: crypto.randomUUID(),
 		projectId: "project",
@@ -250,10 +250,10 @@ test("an eval uses the test set that it names", async () => {
 		model: "org/a",
 	};
 	await caller.evaluate({ ...evaluation, testSet: "math" });
-	expect(launch.mock.calls[0]?.[3]).toMatchObject({
+	expect(launch.mock.calls[0]?.[2]).toMatchObject({
 		configuration: { recipe: "evaluation", testSet: "math@1" },
 	});
-	const payload = launch.mock.calls[0]?.[2].args?.at(-1) ?? "";
+	const payload = launch.mock.calls[0]?.[1].args?.at(-1) ?? "";
 	expect(
 		JSON.parse(inflateSync(Buffer.from(payload, "base64")).toString()),
 	).toMatchObject({ scoring: "number", examples });
@@ -268,10 +268,10 @@ test("an eval uses the test set that it names", async () => {
 });
 
 test("an eval of a run joins the experiment that its test set scores", async () => {
-	spyOn(runs, "modelSource").mockResolvedValue({ model: "a" });
+	spyOn(runs.checkpoints, "modelSource").mockResolvedValue({ model: "a" });
 	const examples = [{ prompt: "2 + 2", expected: "4" }];
 	await caller.testSets.save({ name: "sums", scoring: "number", examples });
-	const launch = spyOn(runs, "launch").mockResolvedValue(undefined);
+	const launch = spyOn(runs.launcher, "launch").mockResolvedValue(undefined);
 	const judgedBy = spyOn(runs.experiments, "judgedBy").mockReturnValue("e");
 	const evaluation = {
 		id: crypto.randomUUID(),
@@ -282,13 +282,13 @@ test("an eval of a run joins the experiment that its test set scores", async () 
 	};
 	await caller.evaluate(evaluation);
 	expect(judgedBy).toHaveBeenCalledWith(evaluation.checkpointRunId, "sums@1");
-	expect(launch.mock.calls[0]?.[3]).toMatchObject({
+	expect(launch.mock.calls[0]?.[2]).toMatchObject({
 		experimentId: "e",
 		configuration: { scoredRunId: evaluation.checkpointRunId },
 	});
 
 	// Another way to score gives a number that does not compare.
 	await caller.evaluate({ ...evaluation, scoring: "contains" });
-	expect(launch.mock.calls[1]?.[3]?.experimentId).toBeUndefined();
-	expect(launch.mock.calls[1]?.[3]?.configuration?.testSet).toBeUndefined();
+	expect(launch.mock.calls[1]?.[2]?.experimentId).toBeUndefined();
+	expect(launch.mock.calls[1]?.[2]?.configuration?.testSet).toBeUndefined();
 });

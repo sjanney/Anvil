@@ -1,6 +1,6 @@
 import { writeFileSync } from "node:fs";
 import { join } from "node:path";
-import type { ProviderGpu } from "@anvil/core";
+import { MINUTE_MS, type ProviderGpu } from "@anvil/core";
 import type { Rental } from "./provider";
 import type {
 	CloudClient,
@@ -115,7 +115,7 @@ export class RunpodClient implements CloudClient {
 
 	async rent(rental: Rental, { keys }: MachineAccess) {
 		const name = podName(rental.runId);
-		const lifetimeMs = rental.maxMinutes * 60_000;
+		const lifetimeMs = rental.maxMinutes * MINUTE_MS;
 		return toMachine(
 			await this.api.createPod(
 				{
@@ -140,7 +140,7 @@ export class RunpodClient implements CloudClient {
 					},
 					restarts: { policy: "NEVER", terminateOnExit: true },
 					// A second stop, in case the first one fails.
-					stopAt: new Date(Date.now() + lifetimeMs + 60_000).toISOString(),
+					stopAt: new Date(Date.now() + lifetimeMs + MINUTE_MS).toISOString(),
 				},
 				name,
 			),

@@ -10,7 +10,7 @@ import { useFormatBytes } from "../../../../../../hooks/useFormatBytes";
 export function useOldCheckpoints() {
 	const { t } = useLingui();
 	const formatBytes = useFormatBytes();
-	const { activeHostUrl, client } = useAnvilHost();
+	const { activeHostUrl, client, requireClient } = useAnvilHost();
 	const cache = useQueryClient();
 	const { data } = useQuery({
 		queryKey: ["anvil-training", activeHostUrl, "old-checkpoints"],
@@ -21,7 +21,7 @@ export function useOldCheckpoints() {
 	});
 	const remove = useMutation({
 		mutationFn: async () => {
-			if (!client) throw new Error(t`The host service is not running`);
+			const client = requireClient();
 			await client.anvilRuns.removeOldCheckpoints.mutate();
 		},
 		onError: (error) => toast.error(errorMessage(error)),

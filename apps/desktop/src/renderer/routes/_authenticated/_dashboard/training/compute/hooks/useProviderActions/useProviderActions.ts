@@ -1,16 +1,11 @@
 import type { ProviderId, SpendingLimits } from "@anvil/core";
-import { useLingui } from "@lingui/react/macro";
 import { useMutation, useQueryClient } from "@tanstack/react-query";
 import { useAnvilHost } from "renderer/lib/anvil-demo/useAnvilHost";
 
 export function useProviderActions() {
-	const { t } = useLingui();
-	const { activeHostUrl, client } = useAnvilHost();
+	const { activeHostUrl, requireClient } = useAnvilHost();
 	const cache = useQueryClient();
-	const host = () => {
-		if (!client) throw new Error(t`The host service is not running`);
-		return client.anvilPlaces;
-	};
+	const host = () => requireClient().anvilPlaces;
 	const reload = () =>
 		cache.invalidateQueries({
 			queryKey: ["anvil-training", activeHostUrl, "places"],

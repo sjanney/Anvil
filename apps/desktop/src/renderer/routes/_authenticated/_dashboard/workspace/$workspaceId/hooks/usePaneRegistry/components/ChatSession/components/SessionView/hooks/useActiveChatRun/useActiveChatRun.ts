@@ -1,3 +1,4 @@
+import { isActiveRun } from "@anvil/core";
 import type { TurnGroup } from "@superset/chat/core";
 import { useMemo } from "react";
 import { useRunHistory } from "renderer/routes/_authenticated/_dashboard/training/hooks/useRunHistory";
@@ -8,7 +9,7 @@ export function useActiveChatRun(groups: readonly TurnGroup[]): string | null {
 	const shown = useMemo(() => anvilRunCardOwners(groups), [groups]);
 	const runs = useRunHistory().filter(({ id }) => shown.has(id));
 	const active =
-		runs.find(({ status }) => status === "running" || status === "canceling") ??
+		runs.find(({ status }) => isActiveRun(status)) ??
 		runs.findLast(({ status }) => status === "queued");
 	return active?.id ?? null;
 }

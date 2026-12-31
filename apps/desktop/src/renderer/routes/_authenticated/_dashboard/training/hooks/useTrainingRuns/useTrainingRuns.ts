@@ -1,4 +1,3 @@
-import { useLingui } from "@lingui/react/macro";
 import {
 	keepPreviousData,
 	useMutation,
@@ -18,8 +17,7 @@ export function useTrainingRuns(
 	loadProposals = false,
 	limit = RUNS_PAGE,
 ) {
-	const { t } = useLingui();
-	const { activeHostUrl, client, isOffline } = useAnvilHost();
+	const { activeHostUrl, client, requireClient, isOffline } = useAnvilHost();
 	const cache = useQueryClient();
 	const runsKey = ["anvil-training", activeHostUrl];
 	const runs = useQuery({
@@ -57,7 +55,7 @@ export function useTrainingRuns(
 	});
 	const launch = useMutation({
 		mutationFn: (input: LaunchInput) => {
-			if (!client) throw new Error(t`The host service is not running`);
+			const client = requireClient();
 			const id = crypto.randomUUID();
 			if ("run" in input)
 				return client.anvilRuns.launchGuided.mutate({ id, ...input });

@@ -1,9 +1,9 @@
 import { readFileSync, renameSync, writeFileSync } from "node:fs";
+import { MINUTE_MS } from "@anvil/core";
 import { desc, eq } from "drizzle-orm";
 import { z } from "zod";
 import { anvilExperiments, anvilTrainingRuns, type HostDb } from "../../db";
 
-const MINUTE_MS = 60_000;
 /** After a longer break, the user decides whether the chat goes on. */
 const MAX_AWAY_MS = 30 * MINUTE_MS;
 /** A second restart in this time may be the fault of the chat itself. */

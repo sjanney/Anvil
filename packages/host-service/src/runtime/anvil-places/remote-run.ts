@@ -10,7 +10,7 @@ import { join } from "node:path";
 import { PassThrough } from "node:stream";
 import { finished } from "node:stream/promises";
 import { StringDecoder } from "node:string_decoder";
-import type { RunEnvironment } from "@anvil/core";
+import { MINUTE_MS, type RunEnvironment } from "@anvil/core";
 import { z } from "zod";
 import type { RemoteRunProcess } from "../anvil-runs/run-process";
 import { agentScript } from "./agent-script";
@@ -388,7 +388,7 @@ export class RemoteRun extends EventEmitter implements RemoteRunProcess {
 			);
 		if (left < maxSeconds * 1000)
 			this.note(
-				`The rented machine turns itself off, so this run has ${Math.floor(left / 60_000)} minutes.`,
+				`The rented machine turns itself off, so this run has ${Math.floor(left / MINUTE_MS)} minutes.`,
 			);
 		return left / 1000;
 	}

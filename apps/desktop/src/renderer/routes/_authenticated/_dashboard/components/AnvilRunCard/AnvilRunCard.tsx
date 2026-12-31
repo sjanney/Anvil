@@ -1,4 +1,4 @@
-import { wantsGpu } from "@anvil/core";
+import { isActiveRun, isUnfinishedRun, wantsGpu } from "@anvil/core";
 import { Trans } from "@lingui/react/macro";
 import { cn } from "@superset/ui/utils";
 import { useNavigate } from "@tanstack/react-router";
@@ -40,10 +40,7 @@ export function AnvilRunCard({
 	const history = useRunHistory();
 	const { placeNameOf } = useRunPlace(run ? [run] : []);
 	const [expanded, setExpanded] = useState(!compact);
-	const active =
-		run?.status === "queued" ||
-		run?.status === "running" ||
-		run?.status === "canceling";
+	const active = isUnfinishedRun(run?.status);
 	const waits = useRunWaits(run?.status === "queued");
 	const now = useNow(CLOCK_TICK_MS, active);
 	if (active && !expanded) setExpanded(true);
@@ -87,7 +84,7 @@ export function AnvilRunCard({
 				waitingFor={
 					history.find(
 						({ status, spec, place }) =>
-							(status === "running" || status === "canceling") &&
+							isActiveRun(status) &&
 							placeKey(place) === "local" &&
 							placeKey(run.place) === "local" &&
 							wantsGpu(spec) === wantsGpu(run.spec),

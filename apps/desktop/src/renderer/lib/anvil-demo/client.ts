@@ -2,6 +2,7 @@ import {
 	experimentStartSchema,
 	guidedRunSchema,
 	guidedRunSpec,
+	isActiveRun,
 	runLabelsSchema,
 	runPlaceSchema,
 	runSpecSchema,
@@ -114,9 +115,7 @@ const demoExperiments = (demo: DemoData): DemoExperiment[] =>
 function respond(path: string, input: Record<string, unknown>) {
 	const { demo, update } = useAnvilDemoStore.getState();
 	if (!demo) throw new Error("Demo data is unavailable.");
-	const active = demo.runs.filter(
-		({ status }) => status === "running" || status === "canceling",
-	);
+	const active = demo.runs.filter(({ status }) => isActiveRun(status));
 	switch (path) {
 		case "workspace.get":
 			return {

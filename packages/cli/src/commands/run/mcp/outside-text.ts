@@ -1,5 +1,6 @@
 import type { McpServer } from "@modelcontextprotocol/sdk/server/mcp.js";
 import { structured } from "./structured";
+import { wrapTools } from "./wrap-tools";
 
 /** Tools whose results hold text that a dataset, a model, a script or the Hub wrote. */
 export const OUTSIDE_TEXT_TOOLS = new Set([
@@ -21,31 +22,18 @@ const NOTICE =
 
 /** Says in each of these results that its text is data. */
 export function markOutsideText(server: McpServer) {
-	const register = server.registerTool.bind(server) as (
-		name: string,
-		config: unknown,
-		run: (...args: unknown[]) => unknown,
-	) => unknown;
-	server.registerTool = ((
-		name: string,
-		config: unknown,
-		run: (...args: unknown[]) => unknown,
-	) =>
-		register(
-			name,
-			config,
-			OUTSIDE_TEXT_TOOLS.has(name)
-				? async (...args) => {
-						const { structuredContent } = (await run(...args)) as ReturnType<
-							typeof structured
-						>;
-						// First, so the agent reads it before the text.
-						return structured(
-							{ notice: NOTICE, ...structuredContent },
-							{ full: true },
-						);
-					}
-				: run,
-		)) as McpServer["registerTool"];
-	return server;
+	return wrapTools(server, (name, run) =>
+		OUTSIDE_TEXT_TOOLS.has(name)
+			? async (...args) => {
+					const { structuredContent } = (await run(...args)) as ReturnType<
+						typeof structured
+					>;
+					// First, so the agent reads it before the text.
+					return structured(
+						{ notice: NOTICE, ...structuredContent },
+						{ full: true },
+					);
+				}
+			: run,
+	);
 }

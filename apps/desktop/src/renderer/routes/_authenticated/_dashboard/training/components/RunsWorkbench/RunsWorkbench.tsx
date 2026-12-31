@@ -17,7 +17,6 @@ import { useWorkbenchLocation } from "../../hooks/useWorkbenchLocation";
 import { RunAgentProvider } from "../../providers/RunAgentProvider";
 import {
 	AGENT_PANE_WIDTH,
-	RUN_LIST_WIDTH,
 	useWorkbenchStore,
 } from "../../stores/workbenchStore";
 import { filterRuns, type RunFilter } from "../../utils/filterRuns";
@@ -28,6 +27,8 @@ import { RetryNote } from "../RetryNote";
 import { RunAgentPane } from "../RunAgentPane";
 import { RunList } from "../RunList";
 import { RunListHeader } from "../RunListHeader";
+import { WorkbenchList } from "../WorkbenchList";
+import { WorkbenchPage } from "../WorkbenchPage";
 import { NewRunHost } from "./components/NewRunHost";
 import { OpenResultHost } from "./components/OpenResultHost";
 import { useRunSizes } from "./hooks/useRunSizes";
@@ -196,18 +197,7 @@ export function RunsWorkbench({ children }: { children: ReactNode }) {
 			)}
 			<div ref={ref} className="flex h-full min-h-0 w-full min-w-0 flex-1">
 				{showsList && (
-					<ResizablePanel
-						disabled={widths.isNarrow}
-						width={widths.list}
-						onWidthChange={store.setListWidth}
-						minWidth={RUN_LIST_WIDTH.min}
-						maxWidth={RUN_LIST_WIDTH.max}
-						handleSide="right"
-						onDoubleClickHandle={() =>
-							store.setListWidth(RUN_LIST_WIDTH.initial)
-						}
-						className="flex min-h-0 flex-col bg-background"
-					>
+					<WorkbenchList width={widths.list} isNarrow={widths.isNarrow}>
 						<RunListHeader
 							filter={filter}
 							projects={projects}
@@ -266,14 +256,10 @@ export function RunsWorkbench({ children }: { children: ReactNode }) {
 									: undefined
 							}
 						/>
-					</ResizablePanel>
+					</WorkbenchList>
 				)}
 				{showsPage && (
-					<WindowChromeScope enabled={!showsList}>
-						<div className="flex min-w-0 flex-1 flex-col overflow-hidden bg-background">
-							{children}
-						</div>
-					</WindowChromeScope>
+					<WorkbenchPage isAlone={!showsList}>{children}</WorkbenchPage>
 				)}
 				{widths.showsAgent && !isEmpty && !error && (
 					<WindowChromeScope enabled={false}>

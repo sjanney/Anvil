@@ -205,9 +205,12 @@ test("a project removal cancels its unfinished runs and proposals", () => {
 	const runs = host.open();
 	runs.enqueue("project", spec("active"), "active");
 	runs.enqueue("project", spec("queued"), "queued");
-	const proposal = runs.propose("project", undefined, spec("proposed"));
+	const proposal = runs.proposals.add(
+		{ projectId: "project" },
+		spec("proposed"),
+	);
 	runs.cancelProject("project");
-	expect(runs.proposal(proposal.id)?.status).toBe("declined");
+	expect(runs.proposals.find(proposal.id)?.status).toBe("declined");
 	expect(runs.find("active")?.status).toBe("canceling");
 	expect(runs.find("queued")?.status).toBe("canceled");
 });
@@ -245,19 +248,19 @@ test("an approved proposal starts once and preserves the approved specification"
 			name: "Proposed",
 			command: "python3",
 		});
-		const first = runs.propose("project", undefined, spec);
+		const first = runs.proposals.add({ projectId: "project" }, spec);
 		expect(runs.find(first.id)).toBeUndefined();
 		const approvedSpec = { ...spec, name: "Approved with edits" };
 		await Promise.all([
-			runs.approve(first.id, approvedSpec),
-			runs.approve(first.id, approvedSpec),
+			runs.proposals.approve(first.id, approvedSpec),
+			runs.proposals.approve(first.id, approvedSpec),
 		]);
 		expect(started).toEqual(["Approved with edits"]);
-		expect(runs.proposal(first.id)?.status).toBe("approved");
+		expect(runs.proposals.find(first.id)?.status).toBe("approved");
 		expect(runs.find(first.id)?.spec).toEqual(approvedSpec);
-		const second = runs.propose("project", undefined, spec);
-		runs.decline(second.id);
-		await runs.approve(second.id);
+		const second = runs.proposals.add({ projectId: "project" }, spec);
+		runs.proposals.decline(second.id);
+		await runs.proposals.approve(second.id);
 		expect(runs.find(second.id)).toBeUndefined();
 		process.emit("close", 0);
 		await runs.stop();
@@ -279,7 +282,7 @@ test("lists each run with the results it saved", async () => {
 	);
 	host.children[0]?.emit("close", 0);
 	const metrics = new Map(
-		(await runs.listWithMetrics()).map((run) => [run.id, run.metrics]),
+		(await runs.outputs.listWithMetrics()).map((run) => [run.id, run.metrics]),
 	);
 	expect(metrics.get("scored")).toEqual({ val_loss: 0.5 });
 	expect(metrics.get("silent")).toBeNull();
@@ -385,16 +388,18 @@ test("resume continues from the newest complete checkpoint", async () => {
 		writeFileSync(join(checkpoints, name), "");
 		utimesSync(join(checkpoints, name), index, index);
 	}
-	await expect(runs.resume(id)).rejects.toThrow("Wait for the run to end");
+	await expect(runs.launcher.resume(id)).rejects.toThrow(
+		"Wait for the run to end",
+	);
 	host.children[0]?.emit("close", 1);
-	const resumed = await runs.resume(id);
+	const resumed = await runs.launcher.resume(id);
 	expect(resumed).toMatchObject({ parentRunId: id, status: "running" });
 	expect(host.starts[1]?.env?.ANVIL_RESUME_FROM).toBe(
 		join(checkpoints, "step-10.pt"),
 	);
-	await expect(runs.resume(id, { checkpoint: "missing" })).rejects.toThrow(
-		"does not exist",
-	);
+	await expect(
+		runs.launcher.resume(id, { checkpoint: "missing" }),
+	).rejects.toThrow("does not exist");
 });
 
 test("an experiment enforces its budget and decides itself if the goal is met", async () => {
@@ -439,7 +444,7 @@ test("an experiment stops new runs when no run writes its metric", async () => {
 		maxMinutes: 60,
 	});
 	const train = async (name: string, metrics: string) => {
-		await runs.launch("project", undefined, spec(name), {
+		await runs.launcher.launch({ projectId: "project" }, spec(name), {
 			id: name,
 			experimentId,
 		});
@@ -471,7 +476,7 @@ test("the curve of a run knows when each step was reached", async () => {
 	host.children[0]?.emit("close", 0);
 	const file = join(host.root, "timed", "step-times.jsonl");
 	await until(() => existsSync(file) && readFileSync(file, "utf8") !== "");
-	const { samples } = await runs.progress("timed");
+	const { samples } = await runs.outputs.progress("timed");
 	expect(samples.map(({ seconds }) => typeof seconds)).toEqual([
 		"number",
 		"number",
@@ -554,7 +559,7 @@ test("a test set scores the runs of an experiment", async () => {
 	expect(await experiments.setBaseline(experimentId, "score-1")).toMatchObject({
 		baselineRunId: "first",
 	});
-	const { markdown } = await runs.experimentReport(experimentId, {
+	const { markdown } = await runs.results.experimentReport(experimentId, {
 		write: false,
 	});
 	expect(markdown).toContain("scored with the test set math@1");
@@ -638,9 +643,15 @@ test("the list marks the runs whose saved code can be compared", async () => {
 		using host = setup(repo);
 		await Bun.$`git init -q && echo old > train.py`.cwd(repo).quiet();
 		const runs = host.open();
-		const first = await runs.launch("project", undefined, spec("first"));
+		const first = await runs.launcher.launch(
+			{ projectId: "project" },
+			spec("first"),
+		);
 		writeFileSync(join(repo, "train.py"), "new\n");
-		const second = await runs.launch("project", undefined, spec("second"));
+		const second = await runs.launcher.launch(
+			{ projectId: "project" },
+			spec("second"),
+		);
 		runs.enqueue("project", spec("no code"), "bare");
 		if (!first || !second) throw new Error("Could not launch the runs");
 		expect(
@@ -652,7 +663,7 @@ test("the list marks the runs whose saved code can be compared", async () => {
 				[first.id, true],
 			]),
 		);
-		const diff = await runs.codeDiff(second.id, first.id);
+		const diff = await runs.code.diff(second.id, first.id);
 		expect(diff.patch).toContain("-old\n+new");
 		expect(diff.baseline?.snapshot).toBe(first.provenance?.snapshot);
 		await runs.stop();
@@ -667,18 +678,23 @@ test("the branch of a run says what the run showed, and is made once", async () 
 		using host = setup(repo);
 		await Bun.$`git init -q && echo code > train.py`.cwd(repo).quiet();
 		const runs = host.open();
-		const run = await runs.launch("project", undefined, spec("Winner"));
+		const run = await runs.launcher.launch(
+			{ projectId: "project" },
+			spec("Winner"),
+		);
 		if (!run) throw new Error("Could not launch the run");
 		mkdirSync(join(host.root, run.id), { recursive: true });
 		writeFileSync(join(host.root, run.id, "metrics.json"), '{"accuracy":0.9}');
-		const { branch } = await runs.createBranch(run.id);
+		const { branch } = await runs.code.createBranch(run.id);
 		const log = await Bun.$`git log -1 --format=%B ${branch}`.cwd(repo).text();
 		expect(log).toStartWith("Winner\n\nResults:\n- accuracy: 0.9\n");
-		await expect(runs.createBranch(run.id)).rejects.toThrow(
+		await expect(runs.code.createBranch(run.id)).rejects.toThrow(
 			"already has a branch",
 		);
 		runs.enqueue("project", spec("no code"), "bare");
-		await expect(runs.createBranch("bare")).rejects.toThrow("no saved code");
+		await expect(runs.code.createBranch("bare")).rejects.toThrow(
+			"no saved code",
+		);
 		await runs.stop();
 	} finally {
 		rmSync(repo, { recursive: true, force: true });
@@ -699,7 +715,7 @@ test("lists every run with its disk space, the largest first", async () => {
 			"x".repeat(size),
 		);
 	}
-	const sizes = await runs.runSizes();
+	const sizes = await runs.storage.runSizes();
 	expect(sizes.map(({ id }) => id)).toEqual(["large", "small"]);
 	expect(sizes[0]?.bytes).toBeGreaterThanOrEqual(90_000);
 	await runs.stop();
@@ -745,9 +761,8 @@ test("an agent cannot start the same trial a second time while the first one is 
 			maxMinutes: 60,
 		});
 		const trial = (name: string, change: object = {}, notify = true) =>
-			runs.launch(
-				"project",
-				undefined,
+			runs.launcher.launch(
+				{ projectId: "project" },
 				{ ...spec(name), args: ["train.py"], data: ["a.csv"], ...change },
 				{ experimentId, ...(notify && { notify: agent }) },
 			);
@@ -788,16 +803,19 @@ test("an exported result holds the code and the scores, and no data", async () =
 		const runs = host.open();
 		const ids: string[] = [];
 		for (const seed of [1, 2]) {
-			const run = await runs.launch("project", undefined, {
-				...spec("Winner"),
-				args: ["train.py", `--data=${repo}/rows.csv`],
-				seed,
-			});
+			const run = await runs.launcher.launch(
+				{ projectId: "project" },
+				{
+					...spec("Winner"),
+					args: ["train.py", `--data=${repo}/rows.csv`],
+					seed,
+				},
+			);
 			if (!run) throw new Error("Could not launch the run");
 			ids.push(run.id);
-			await expect(runs.exportResult(run.id, { write: false })).rejects.toThrow(
-				"Wait for the run to end",
-			);
+			await expect(
+				runs.results.export(run.id, { write: false }),
+			).rejects.toThrow("Wait for the run to end");
 			mkdirSync(join(host.root, run.id), { recursive: true });
 			writeFileSync(
 				join(host.root, run.id, "metrics.json"),
@@ -808,11 +826,11 @@ test("an exported result holds the code and the scores, and no data", async () =
 			await until(() => runs.find(run.id)?.status === "succeeded");
 		}
 		const id = ids[1] ?? "";
-		const plan = await runs.exportResult(id, { write: false });
+		const plan = await runs.results.export(id, { write: false });
 		expect(existsSync(plan.path)).toBe(false);
 		expect(plan.leftOut).toEqual([{ path: "rows.csv", reason: "not-code" }]);
 
-		const { path, files } = await runs.exportResult(id, { write: true });
+		const { path, files } = await runs.results.export(id, { write: true });
 		expect(files).toEqual(plan.files);
 		expect(readFileSync(join(path, "code/train.py"), "utf8")).toBe("code\n");
 		const card = readFileSync(join(path, "README.md"), "utf8");
@@ -841,13 +859,16 @@ test("a shared result runs on another computer with its own data", async () => {
 			.cwd(theirs)
 			.quiet();
 		const sending = sender.open();
-		const original = await sending.launch("project", undefined, {
-			...spec("Winner"),
-			args: ["train.py", "--data=rows.csv"],
-			data: ["rows.csv"],
-			seed: 3,
-			gpuCount: undefined,
-		});
+		const original = await sending.launcher.launch(
+			{ projectId: "project" },
+			{
+				...spec("Winner"),
+				args: ["train.py", "--data=rows.csv"],
+				data: ["rows.csv"],
+				seed: 3,
+				gpuCount: undefined,
+			},
+		);
 		if (!original) throw new Error("Could not launch the run");
 		mkdirSync(join(sender.root, original.id), { recursive: true });
 		writeFileSync(
@@ -857,7 +878,7 @@ test("a shared result runs on another computer with its own data", async () => {
 		await until(() => !!sending.find(original.id)?.provenance?.data);
 		sender.children[0]?.emit("close", 0);
 		await until(() => sending.find(original.id)?.status === "succeeded");
-		const { path: folder } = await sending.exportResult(original.id, {
+		const { path: folder } = await sending.results.export(original.id, {
 			write: true,
 		});
 		await sending.stop();
@@ -865,7 +886,7 @@ test("a shared result runs on another computer with its own data", async () => {
 		using receiver = setup(mine);
 		await Bun.$`git init -q && echo own > own.py`.cwd(mine).quiet();
 		const runs = receiver.open();
-		const opened = await runs.openResult(folder, "project");
+		const opened = await runs.results.openShared(folder, "project");
 		expect(opened).toMatchObject({
 			name: "Winner",
 			metrics: { accuracy: 0.8 },
@@ -876,11 +897,15 @@ test("a shared result runs on another computer with its own data", async () => {
 			digest: string,
 			startedBy: "user" | "agent" = "user",
 			newId?: string,
-		) => runs.rerunResult(folder, "project", digest, { startedBy, newId });
+		) =>
+			runs.launcher.rerunShared(folder, "project", digest, {
+				startedBy,
+				newId,
+			});
 		await expect(start(opened.digest)).rejects.toThrow("rows.csv");
 
 		writeFileSync(join(mine, "rows.csv"), "other\n");
-		expect(await runs.openResult(folder, "project")).toMatchObject({
+		expect(await runs.results.openShared(folder, "project")).toMatchObject({
 			missing: [],
 			changedData: ["rows.csv"],
 		});
@@ -889,7 +914,7 @@ test("a shared result runs on another computer with its own data", async () => {
 		);
 		writeFileSync(join(folder, "code/train.py"), "changed\n");
 		await expect(start(opened.digest)).rejects.toThrow("The folder changed");
-		const { digest } = await runs.openResult(folder, "project");
+		const { digest } = await runs.results.openShared(folder, "project");
 		expect(receiver.children).toHaveLength(0);
 
 		const id = crypto.randomUUID();
@@ -907,8 +932,8 @@ test("a shared result runs on another computer with its own data", async () => {
 
 		receiver.children[0]?.emit("close", 0);
 		await until(() => runs.find(id)?.status === "succeeded");
-		await expect(runs.createBranch(id)).rejects.toThrow("shared result");
-		const { run: again } = await runs.rerun(id, { seed: 4 });
+		await expect(runs.code.createBranch(id)).rejects.toThrow("shared result");
+		const { run: again } = await runs.launcher.rerun(id, { seed: 4 });
 		expect(again?.provenance).toMatchObject({
 			exact: true,
 			shared: { name: "Winner" },
@@ -935,11 +960,11 @@ test("a resumed run keeps the model and data versions", async () => {
 		JSON.stringify({ used: 4, held_out: 2, skipped: {}, ...versions }),
 	);
 	host.children[0]?.emit("close", 1);
-	await runs.resume(id);
+	await runs.launcher.resume(id);
 	expect(JSON.parse(host.starts[1]?.env?.ANVIL_PINNED_REVISIONS ?? "")).toEqual(
 		versions,
 	);
-	expect((await runs.progress(id)).dataReport?.held_out).toBe(2);
+	expect((await runs.outputs.progress(id)).dataReport?.held_out).toBe(2);
 });
 
 test("an exact rerun uses the saved code, and a normal rerun reports the change", async () => {
@@ -957,14 +982,14 @@ test("an exact rerun uses the saved code, and a normal rerun reports the change"
 			seed: 1,
 			data: ["data.txt"],
 		});
-		const first = await runs.launch("project", undefined, shell);
+		const first = await runs.launcher.launch({ projectId: "project" }, shell);
 		if (!first) throw new Error("Could not launch the run");
 		await until(() => runs.find(first.id)?.provenance?.data !== undefined);
 		expect(runs.find(first.id)?.provenance?.machine?.cores).toBeGreaterThan(0);
 		host.children[0]?.emit("close", 0);
 		writeFileSync(join(repo, "train.py"), "new\n");
 		writeFileSync(join(repo, "data.txt"), "new\n");
-		const normal = await runs.rerun(first.id, { seed: 2 });
+		const normal = await runs.launcher.rerun(first.id, { seed: 2 });
 		expect(normal.differences).toMatchObject({
 			code: true,
 			data: ["data.txt"],
@@ -972,7 +997,7 @@ test("an exact rerun uses the saved code, and a normal rerun reports the change"
 		expect(normal.run?.spec.seed).toBe(2);
 		expect(host.starts[1]?.cwd).toBe(repo);
 		host.children[1]?.emit("close", 0);
-		const exact = await runs.rerun(first.id, { exact: true });
+		const exact = await runs.launcher.rerun(first.id, { exact: true });
 		expect(exact.run?.parentRunId).toBe(first.id);
 		const source = host.starts[2]?.cwd ?? "";
 		expect(readFileSync(join(source, "train.py"), "utf8")).toBe("old\n");
@@ -991,7 +1016,7 @@ test("an exact rerun uses the saved code, and a normal rerun reports the change"
 		await Bun.$`git reflog expire --expire=now --all && git gc -q --prune=now`
 			.cwd(repo)
 			.quiet();
-		const again = await runs.rerun(exactId, { exact: true });
+		const again = await runs.launcher.rerun(exactId, { exact: true });
 		expect(again.run?.status).toBe("running");
 		await runs.stop();
 	} finally {
@@ -1044,12 +1069,17 @@ test("a refused exact rerun leaves no files behind", async () => {
 		using host = setup(repo);
 		await Bun.$`git init -q && echo old > train.py`.cwd(repo).quiet();
 		const runs = host.open();
-		const first = await runs.launch("project", undefined, spec("run"));
+		const first = await runs.launcher.launch(
+			{ projectId: "project" },
+			spec("run"),
+		);
 		if (!first) throw new Error("Could not launch the run");
 		host.children[0]?.emit("close", 0);
-		using _price = spyOn(runs, "price").mockRejectedValue(new Error("offline"));
+		using _price = spyOn(runs.checks, "price").mockRejectedValue(
+			new Error("offline"),
+		);
 		await expect(
-			runs.rerun(first.id, { exact: true, newId: "refused" }),
+			runs.launcher.rerun(first.id, { exact: true, newId: "refused" }),
 		).rejects.toThrow("offline");
 		expect(existsSync(join(host.root, "refused"))).toBe(false);
 		await runs.stop();
@@ -1226,7 +1256,10 @@ test("a launch that asks for a missing GPU is refused at once", async () => {
 	using host = setup();
 	const runs = host.open(undefined, { discoverGpus: async () => [] });
 	await expect(
-		runs.launch("project", undefined, { ...spec("gpu"), gpuCount: 1 }),
+		runs.launcher.launch(
+			{ projectId: "project" },
+			{ ...spec("gpu"), gpuCount: 1 },
+		),
 	).rejects.toThrow("no NVIDIA GPU");
 	expect(runs.list()).toHaveLength(0);
 });
@@ -1257,7 +1290,7 @@ test("keeps the checkpoints and history that Trainer saved in the project", asyn
 		host.children[0]?.emit("close", 0);
 		await until(() => runs.find(id)?.status === "succeeded");
 		rmSync(join(repo, "out"), { recursive: true });
-		const { samples, checkpoints } = await runs.progress(id);
+		const { samples, checkpoints } = await runs.outputs.progress(id);
 		expect(samples).toEqual([
 			{ step: 1, values: { loss: 2 } },
 			{ step: 2, values: { eval_loss: 1.5 } },
@@ -1265,13 +1298,13 @@ test("keeps the checkpoints and history that Trainer saved in the project", asyn
 		expect(checkpoints).toMatchObject([
 			{ name: "out-checkpoint-2", format: "model" },
 		]);
-		expect(await runs.listWithMetrics()).toMatchObject([
+		expect(await runs.outputs.listWithMetrics()).toMatchObject([
 			{ metrics: { loss: 2, eval_loss: 1.5 } },
 		]);
 
 		await runs.remove(id);
 		expect(runs.find(id)).toBeUndefined();
-		expect((await runs.progress(id)).checkpoints).toEqual([]);
+		expect((await runs.outputs.progress(id)).checkpoints).toEqual([]);
 	} finally {
 		rmSync(repo, { recursive: true, force: true });
 	}
@@ -1298,9 +1331,13 @@ test("an agent hears about canceled, interrupted and declined work", async () =>
 	runs.enqueue("project", spec("own"), "own", options);
 	runs.cancel("queued");
 	runs.cancel("own", agent.terminalId);
-	const { id } = runs.propose("project", undefined, spec("idea"), options);
-	runs.decline(id);
-	runs.decline(id);
+	const { id } = runs.proposals.add(
+		{ projectId: "project" },
+		spec("idea"),
+		options,
+	);
+	runs.proposals.decline(id);
+	runs.proposals.decline(id);
 	await runs.stop();
 	expect(heard).toEqual([
 		"queued canceled",
@@ -1329,20 +1366,30 @@ test("a proposal keeps its experiment, and the budget applies when it is approve
 		maxMinutes: 60,
 	});
 	const links = { experimentId, hypothesis: "It helps" };
-	const first = runs.propose("project", undefined, spec("first"), links);
-	const second = runs.propose("project", undefined, spec("second"), links);
+	const first = runs.proposals.add(
+		{ projectId: "project" },
+		spec("first"),
+		links,
+	);
+	const second = runs.proposals.add(
+		{ projectId: "project" },
+		spec("second"),
+		links,
+	);
 	const ids = [first.id, second.id];
-	const results = await Promise.allSettled(ids.map((id) => runs.approve(id)));
+	const results = await Promise.allSettled(
+		ids.map((id) => runs.proposals.approve(id)),
+	);
 	expect(results.filter(({ status }) => status === "rejected")).toHaveLength(1);
 	const started = ids.filter((id) => runs.find(id));
 	expect(started).toHaveLength(1);
 	expect(runs.find(started[0] ?? "")).toMatchObject(links);
-	expect(ids.map((id) => runs.proposal(id)?.status).sort()).toEqual([
+	expect(ids.map((id) => runs.proposals.find(id)?.status).sort()).toEqual([
 		"approved",
 		"pending",
 	]);
 	expect(() =>
-		runs.propose("project", undefined, spec("third"), links),
+		runs.proposals.add({ projectId: "project" }, spec("third"), links),
 	).toThrow("used all of its runs");
 });
 
@@ -1371,7 +1418,7 @@ test("a repeated request with the same new ID starts one run", async () => {
 	const runs = host.open();
 	runs.enqueue("project", spec("first"), "first");
 	host.children[0]?.emit("close", 0);
-	const again = () => runs.rerun("first", { newId: "second" });
+	const again = () => runs.launcher.rerun("first", { newId: "second" });
 	const [first, second] = [await again(), await again()];
 	expect(first.run?.id).toBe("second");
 	expect(second.run?.id).toBe("second");
@@ -1385,11 +1432,13 @@ test("an agent hears that the user changed its proposal", async () => {
 		notifyAgent: (_, { id, status }) => heard.push(`${id} ${status}`),
 	});
 	const propose = () =>
-		runs.propose("project", undefined, spec("idea"), { notify: agent });
+		runs.proposals.add({ projectId: "project" }, spec("idea"), {
+			notify: agent,
+		});
 	const same = propose();
-	await runs.approve(same.id, spec("idea"));
+	await runs.proposals.approve(same.id, spec("idea"));
 	const edited = propose();
-	await runs.approve(edited.id, spec("other"));
+	await runs.proposals.approve(edited.id, spec("other"));
 	expect(heard).toEqual([`${edited.id} edited`]);
 });
 
@@ -1409,7 +1458,12 @@ test("finds data that only the main project folder has", () => {
 	writeFileSync(join(host.root, "ignored.jsonl"), "{}");
 	writeFileSync(join(worktree, "own.jsonl"), "{}");
 	const find = (path: string) =>
-		host.open().findData("project", "workspace", path);
+		host
+			.open()
+			.folders.findData(
+				{ projectId: "project", workspaceId: "workspace" },
+				path,
+			);
 	expect(find("own.jsonl")).toBe("own.jsonl");
 	expect(find("ignored.jsonl")).toBe(join(host.root, "ignored.jsonl"));
 	expect(find("missing.jsonl")).toBeNull();
@@ -1493,7 +1547,9 @@ test("the report of an experiment links each number to its run, and has no paths
 		`Wider is better. Logs in ${host.root}/logs.`,
 	);
 
-	const { markdown, path } = await runs.experimentReport(id, { write: true });
+	const { markdown, path } = await runs.results.experimentReport(id, {
+		write: true,
+	});
 	expect(markdown).toContain(
 		"**wider beat the start, and the gain holds up.**",
 	);
@@ -1587,7 +1643,10 @@ test("a run whose data holds a protected test row is refused, and a near copy is
 			});
 
 		writeFileSync(join(repo, "copied.txt"), `Hello.\n${question}\n`);
-		const refused = runs.launch("project", undefined, withData("copied.txt"));
+		const refused = runs.launcher.launch(
+			{ projectId: "project" },
+			withData("copied.txt"),
+		);
 		await expect(refused).rejects.toThrow(
 			"copied.txt: 1 row is in a protected test set (set exam, line 2).",
 		);
@@ -1598,7 +1657,10 @@ test("a run whose data holds a protected test row is refused, and a near copy is
 			join(repo, "near.txt"),
 			`${question.replace("nine", "ten")}\n`,
 		);
-		const run = await runs.launch("project", undefined, withData("near.txt"));
+		const run = await runs.launcher.launch(
+			{ projectId: "project" },
+			withData("near.txt"),
+		);
 		expect(runs.find(run?.id ?? "")?.logTail).toBe(
 			"[anvil] near.txt: 1 row looks like rows of a protected test set (set exam, line 1).\n",
 		);

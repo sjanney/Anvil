@@ -1,7 +1,11 @@
-import type { ExperimentResults, RunStatus, RunStopReason } from "@anvil/core";
+import {
+	type ExperimentResults,
+	MINUTE_MS,
+	type RunStatus,
+	type RunStopReason,
+} from "@anvil/core";
 import { LINK_PROTOCOL_SCHEME } from "@superset/shared/constants";
 
-const MINUTE_MS = 60_000;
 /** Opens the page of a run, or of an experiment, in Anvil. */
 const link = (path: string) => `${LINK_PROTOCOL_SCHEME}://training/${path}`;
 

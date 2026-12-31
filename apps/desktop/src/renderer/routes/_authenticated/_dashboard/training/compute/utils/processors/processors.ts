@@ -1,4 +1,9 @@
-import type { Machine, ProviderStatus, TrainingCompute } from "@anvil/core";
+import {
+	isActiveRun,
+	type Machine,
+	type ProviderStatus,
+	type TrainingCompute,
+} from "@anvil/core";
 import { type PlaceTarget, placeKey } from "../../../../utils/runPlace";
 import { shortGpuName } from "../../../../utils/shortGpuName";
 import type { TrainingRunRow } from "../../../types";
@@ -155,4 +160,4 @@ export function processorsOfRun(
 }
 
 export const isBusy = ({ status }: Pick<TrainingRunRow, "status">) =>
-	status === "running" || status === "canceling";
+	isActiveRun(status);

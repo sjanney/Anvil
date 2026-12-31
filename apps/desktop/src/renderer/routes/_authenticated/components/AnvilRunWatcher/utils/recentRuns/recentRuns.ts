@@ -1,5 +1,5 @@
 import type { RunStatus } from "@anvil/core";
-import { isActiveStatus } from "../runEvents";
+import { isUnfinishedRun } from "@anvil/core";
 
 const NEW_RUNS = 20;
 
@@ -12,7 +12,7 @@ export async function recentRuns<T extends { id: string }>(
 	known: ReadonlyMap<string, RunStatus>,
 	maxRuns: number,
 ): Promise<T[]> {
-	const oldestActive = [...known.values()].findLastIndex(isActiveStatus);
+	const oldestActive = [...known.values()].findLastIndex(isUnfinishedRun);
 	const limit = Math.min(oldestActive + 1 + NEW_RUNS, maxRuns);
 	const runs = await list(limit);
 	const oldest = runs.at(-1);

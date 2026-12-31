@@ -1,4 +1,3 @@
-import { useLingui } from "@lingui/react/macro";
 import { errorMessage } from "@superset/i18n/errors";
 import { useMutation, useQuery } from "@tanstack/react-query";
 import { useState } from "react";
@@ -9,14 +8,12 @@ export function useExportResult(
 	id: string,
 	onExported: (folder: string) => void,
 ) {
-	const { t } = useLingui();
-	const { activeHostUrl, client } = useAnvilHost();
+	const { activeHostUrl, requireClient } = useAnvilHost();
 	const [isOpen, setIsOpen] = useState(false);
 	const files = useQuery({
 		queryKey: ["anvil-result-files", activeHostUrl, id],
 		queryFn: () => {
-			if (!client) throw new Error(t`The host service is not running`);
-			return client.anvilRuns.resultFiles.query({ id });
+			return requireClient().anvilRuns.resultFiles.query({ id });
 		},
 		enabled: isOpen,
 		gcTime: 0,
@@ -24,8 +21,7 @@ export function useExportResult(
 	});
 	const write = useMutation({
 		mutationFn: async () => {
-			if (!client) throw new Error(t`The host service is not running`);
-			return client.anvilRuns.exportResult.mutate({ id });
+			return requireClient().anvilRuns.exportResult.mutate({ id });
 		},
 		onSuccess: ({ path }) => {
 			setIsOpen(false);

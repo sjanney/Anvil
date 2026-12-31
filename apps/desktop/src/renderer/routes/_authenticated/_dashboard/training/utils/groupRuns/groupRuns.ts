@@ -1,4 +1,8 @@
-import type { RunStatus, RunStopReason } from "@anvil/core";
+import {
+	isUnfinishedRun,
+	type RunStatus,
+	type RunStopReason,
+} from "@anvil/core";
 import { runsThatNeedYou } from "../../../utils/runsThatNeedYou";
 
 interface GroupableRun {
@@ -26,8 +30,7 @@ export type RunListGroup<Run> =
 	| { kind: "needs-you" | "pinned" | "now" | "earlier" | "sorted"; runs: Run[] }
 	| { kind: "experiment"; experiment: RunListExperiment; runs: Run[] };
 
-const isActive = ({ status }: GroupableRun) =>
-	status === "running" || status === "queued" || status === "canceling";
+const isActive = ({ status }: GroupableRun) => isUnfinishedRun(status);
 
 /** Orders runs by what a person looks for: problems, current work, open experiments, then history. */
 export function groupRuns<Run extends GroupableRun>(

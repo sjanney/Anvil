@@ -15,7 +15,7 @@ const TOAST_MS = 15_000;
 export function useCreateBranch(id: string, projectId: string | undefined) {
 	const { t } = useLingui();
 	const navigate = useNavigate();
-	const { client, isDemo } = useAnvilHost();
+	const { requireClient, isDemo } = useAnvilHost();
 	const { machineId } = useLocalHostService();
 	const { submit } = useWorkspaceCreates();
 	const openWorkspace = (branch: string) => {
@@ -33,8 +33,7 @@ export function useCreateBranch(id: string, projectId: string | undefined) {
 	};
 	return useMutation({
 		mutationFn: async () => {
-			if (!client) throw new Error(t`The host service is not running`);
-			return client.anvilRuns.createBranch.mutate({ id });
+			return requireClient().anvilRuns.createBranch.mutate({ id });
 		},
 		onSuccess: ({ branch, leftOut }) =>
 			toast.success(t`Created the branch ${branch}`, {

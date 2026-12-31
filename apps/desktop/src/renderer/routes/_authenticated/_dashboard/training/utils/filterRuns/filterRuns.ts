@@ -1,3 +1,4 @@
+import { unfinishedRunStatuses } from "@anvil/core";
 import { shortCommand } from "../../../utils/shortCommand";
 import type { TrainingRunRow, TrainingRunsFilter } from "../../types";
 
@@ -10,9 +11,9 @@ export interface RunFilter {
 
 const STATUSES: Record<
 	Exclude<TrainingRunsFilter, "all" | "archived">,
-	TrainingRunRow["status"][]
+	readonly TrainingRunRow["status"][]
 > = {
-	active: ["queued", "running", "canceling"],
+	active: unfinishedRunStatuses,
 	finished: ["succeeded"],
 	failed: ["failed", "canceled", "interrupted"],
 };

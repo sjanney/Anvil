@@ -1,6 +1,7 @@
 import { loraRunSchema, suggestRunName } from "@anvil/core";
-import { boolean, CLIError, number, string } from "@superset/cli-framework";
+import { boolean, number, string } from "@superset/cli-framework";
 import { command } from "../../../lib/command";
+import { checkInput } from "../input";
 import {
 	localRunClient,
 	machineOption,
@@ -73,21 +74,15 @@ export default command({
 				dataDir,
 			);
 		}
-		const run = loraRunSchema.safeParse({
+		const run = checkInput(loraRunSchema, {
 			...input,
 			recipe: "lora",
 			name: input.name ?? suggestRunName(input.model, input.dataset),
 		});
-		if (!run.success)
-			throw new CLIError(
-				run.error.issues
-					.map((issue) => `${issue.path.join(".")}: ${issue.message}`)
-					.join("\n"),
-			);
 		const client = localRunClient(dataDir);
 		const request = {
 			...(await resolveRunTarget(client, project)),
-			run: run.data,
+			run,
 			place: machinePlace(machine),
 			maxMinutes,
 			...runLinks({ experiment, hypothesis }),

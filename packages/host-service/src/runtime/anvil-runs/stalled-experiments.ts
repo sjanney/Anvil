@@ -1,3 +1,4 @@
+import { MINUTE_MS, unfinishedRunStatuses } from "@anvil/core";
 import { and, desc, eq, inArray } from "drizzle-orm";
 import {
 	anvilAgentMessages,
@@ -9,7 +10,6 @@ import {
 import type { TerminalAgentBinding } from "../../terminal-agents/types";
 import { type Experiment, experimentBudget } from "./experiments";
 
-const MINUTE_MS = 60_000;
 const IDLE_MS = 30 * MINUTE_MS;
 /** Do not wake an agent for work that everybody has forgotten. */
 const MAX_IDLE_MS = 24 * 60 * MINUTE_MS;
@@ -140,7 +140,7 @@ export class ExperimentWatch {
 			.where(
 				and(
 					eq(anvilTrainingRuns.experimentId, experimentId),
-					inArray(anvilTrainingRuns.status, ["queued", "running", "canceling"]),
+					inArray(anvilTrainingRuns.status, unfinishedRunStatuses),
 				),
 			)
 			.limit(1)

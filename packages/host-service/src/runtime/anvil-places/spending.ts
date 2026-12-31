@@ -2,6 +2,7 @@ import {
 	type Charge,
 	type Costs,
 	DEFAULT_SPENDING_LIMITS,
+	MINUTE_MS,
 	maxRunUsd,
 	type ProviderId,
 	paidMachineMinutes,
@@ -41,7 +42,7 @@ export class AnvilSpending {
 		// A machine that is still marked as on stops itself after its longest time.
 		const ms =
 			charge.finishedAt === null
-				? Math.min(now - charge.startedAt, charge.maxMinutes * 60_000)
+				? Math.min(now - charge.startedAt, charge.maxMinutes * MINUTE_MS)
 				: charge.finishedAt - charge.startedAt;
 		return (charge.usdPerHour * Math.max(0, ms)) / HOUR_MS;
 	}
@@ -258,7 +259,7 @@ export class AnvilSpending {
 				.set({
 					finishedAt: Math.min(
 						finishedAt,
-						charge.startedAt + charge.maxMinutes * 60_000,
+						charge.startedAt + charge.maxMinutes * MINUTE_MS,
 					),
 				})
 				.where(eq(anvilCharges.runId, runId))

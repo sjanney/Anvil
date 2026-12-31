@@ -33,3 +33,4 @@ export * from "./run-spec";
 export * from "./seed-comparison";
 export * from "./team";
 export { isTinyTextModelSpec, tinyTextModelSpec } from "./tiny-text-model";
+export { GIB, MINUTE_MS } from "./units";

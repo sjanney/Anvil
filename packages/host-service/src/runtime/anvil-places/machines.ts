@@ -1,6 +1,12 @@
 import { randomUUID } from "node:crypto";
-import type { Machine, MachineCheck, MachineInput, RunSpec } from "@anvil/core";
-import { wantsGpu } from "@anvil/core";
+import {
+	type Machine,
+	type MachineCheck,
+	type MachineInput,
+	type RunSpec,
+	unfinishedRunStatuses,
+	wantsGpu,
+} from "@anvil/core";
 import { and, asc, eq, inArray, sql } from "drizzle-orm";
 import { anvilMachines, anvilTrainingRuns, type HostDb } from "../../db";
 import { NVIDIA_FIELDS, parseNvidiaSmi } from "../anvil-runs/gpu-readings";
@@ -155,7 +161,7 @@ export class AnvilMachines {
 			.from(anvilTrainingRuns)
 			.where(
 				and(
-					inArray(anvilTrainingRuns.status, ["queued", "running", "canceling"]),
+					inArray(anvilTrainingRuns.status, unfinishedRunStatuses),
 					sql`json_extract(${anvilTrainingRuns.place}, '$.machineId') = ${id}`,
 				),
 			)

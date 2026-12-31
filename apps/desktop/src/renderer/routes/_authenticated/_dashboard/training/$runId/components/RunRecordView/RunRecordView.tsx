@@ -1,4 +1,4 @@
-import { providerRunUrl } from "@anvil/core";
+import { isCancelableRun, isUnfinishedRun, providerRunUrl } from "@anvil/core";
 import { Trans, useLingui } from "@lingui/react/macro";
 import { useFormat } from "@superset/i18n/use-format";
 import { Button } from "@superset/ui/button";
@@ -125,8 +125,8 @@ export function RunRecordView({
 	const curves = lossCurves(samples);
 	const fit = fitSignal(samples);
 	const headline = headlineMetric(metrics);
-	const canCancel = run.status === "queued" || run.status === "running";
-	const isActive = canCancel || run.status === "canceling";
+	const canCancel = isCancelableRun(run.status);
+	const isActive = isUnfinishedRun(run.status);
 	const canResume =
 		!isActive &&
 		run.status !== "succeeded" &&

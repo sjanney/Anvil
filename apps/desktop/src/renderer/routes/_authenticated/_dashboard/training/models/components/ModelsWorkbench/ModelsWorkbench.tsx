@@ -2,24 +2,19 @@ import { Trans, useLingui } from "@lingui/react/macro";
 import { Button } from "@superset/ui/button";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@superset/ui/tabs";
 import { useNavigate } from "@tanstack/react-router";
-import { LuArrowLeft } from "react-icons/lu";
 import { PageHeader } from "renderer/routes/_authenticated/_dashboard/components/PageHeader";
-import { WindowChromeScope } from "renderer/routes/_authenticated/_dashboard/components/WindowChromeScope";
-import { ResizablePanel } from "renderer/screens/main/components/ResizablePanel";
+import { BackButton } from "../../../components/BackButton";
 import {
 	type CatalogEntry,
 	CatalogList,
 } from "../../../components/CatalogList";
+import { WorkbenchList } from "../../../components/WorkbenchList";
+import { WorkbenchPage } from "../../../components/WorkbenchPage";
 import { PANE_TAB } from "../../../constants";
-import { useElementWidth } from "../../../hooks/useElementWidth";
 import { useHubSearch } from "../../../hooks/useHubSearch";
+import { useListPane } from "../../../hooks/useListPane";
 import { useModelDownloads } from "../../../hooks/useModelDownloads";
-import {
-	RUN_LIST_WIDTH,
-	useWorkbenchStore,
-} from "../../../stores/workbenchStore";
 import { shortName } from "../../../utils/hubModel";
-import { paneWidths } from "../../../utils/paneWidths";
 import { DatasetPane } from "../DatasetPane";
 import { ModelPane } from "../ModelPane";
 import { useDatasetList } from "./hooks/useDatasetList";
@@ -41,8 +36,6 @@ export function ModelsWorkbench({
 }) {
 	const { t } = useLingui();
 	const navigate = useNavigate();
-	const { ref, width } = useElementWidth<HTMLDivElement>();
-	const store = useWorkbenchStore();
 	const models = useModelDownloads();
 	const modelSearch = useHubSearch({
 		kind: "models",
@@ -61,12 +54,7 @@ export function ModelsWorkbench({
 	};
 	const list = lists[tab];
 
-	const { list: listWidth, isNarrow } = paneWidths({
-		available: width,
-		list: store.listWidth,
-		agent: store.agentWidth,
-		isAgentOpen: false,
-	});
+	const { ref, listWidth, isNarrow } = useListPane();
 	const first = list.sections
 		.flatMap(({ entries }) => entries)
 		.find(({ runId }) => !runId);
@@ -89,30 +77,13 @@ export function ModelsWorkbench({
 		downloaded: t`On this machine`,
 	};
 	const back = showsList ? undefined : (
-		<Button
-			variant="ghost"
-			size="xs"
-			className="-ml-2 shrink-0 text-muted-foreground"
-			onClick={() => show({ tab }, true)}
-		>
-			<LuArrowLeft aria-hidden />
-			{labels[tab]}
-		</Button>
+		<BackButton onClick={() => show({ tab }, true)}>{labels[tab]}</BackButton>
 	);
 
 	return (
 		<div ref={ref} className="flex h-full min-h-0 w-full min-w-0 flex-1">
 			{showsList && (
-				<ResizablePanel
-					disabled={isNarrow}
-					width={listWidth}
-					onWidthChange={store.setListWidth}
-					minWidth={RUN_LIST_WIDTH.min}
-					maxWidth={RUN_LIST_WIDTH.max}
-					handleSide="right"
-					onDoubleClickHandle={() => store.setListWidth(RUN_LIST_WIDTH.initial)}
-					className="flex min-h-0 flex-col bg-background"
-				>
+				<WorkbenchList width={listWidth} isNarrow={isNarrow}>
 					<Tabs
 						value={tab}
 						onValueChange={(value) =>
@@ -186,34 +157,32 @@ export function ModelsWorkbench({
 							)}
 						</TabsContent>
 					</Tabs>
-				</ResizablePanel>
+				</WorkbenchList>
 			)}
 			{(!isNarrow || openId !== null) && (
-				<WindowChromeScope enabled={!showsList}>
-					<div className="flex min-w-0 flex-1 flex-col overflow-hidden bg-background">
-						{openId === null ? (
-							<PageHeader
-								reservesWindowControls
-								className="border-border border-b"
-							/>
-						) : tab === "datasets" ? (
-							<DatasetPane key={openId} id={openId} back={back} />
-						) : (
-							<ModelPane
-								key={openId}
-								id={openId}
-								listed={modelSearch.catalog.data?.find(
-									(entry) => entry.id === openId,
-								)}
-								models={models}
-								back={back}
-								onDeleted={() => {
-									if (tab === "downloaded") show({ tab }, true);
-								}}
-							/>
-						)}
-					</div>
-				</WindowChromeScope>
+				<WorkbenchPage isAlone={!showsList}>
+					{openId === null ? (
+						<PageHeader
+							reservesWindowControls
+							className="border-border border-b"
+						/>
+					) : tab === "datasets" ? (
+						<DatasetPane key={openId} id={openId} back={back} />
+					) : (
+						<ModelPane
+							key={openId}
+							id={openId}
+							listed={modelSearch.catalog.data?.find(
+								(entry) => entry.id === openId,
+							)}
+							models={models}
+							back={back}
+							onDeleted={() => {
+								if (tab === "downloaded") show({ tab }, true);
+							}}
+						/>
+					)}
+				</WorkbenchPage>
 			)}
 		</div>
 	);

@@ -40,6 +40,7 @@ export function startTestHost(answers: Record<string, Answer> = {}) {
 	const spy = spyOn(host, "useAnvilHost").mockReturnValue({
 		activeHostUrl: "http://test",
 		client,
+		requireClient: () => client,
 		isDemo: false,
 		isOffline: false,
 	} as never);
