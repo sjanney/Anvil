@@ -6,6 +6,8 @@ Paradev's: a Turborepo monorepo with deployed apps in `apps/` and packages in `p
 Anvil runs on one machine, with a local API and database. It has no cloud service.
 
 `docs/anvil/CODEBASE_MAP.md` says where everything is. Read it before you search.
+`docs/anvil/ADDING_FEATURES.md` gives the steps for a new recipe, GPU provider, host procedure,
+agent tool or command.
 
 | Work on | Look in |
 | --- | --- |

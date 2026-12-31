@@ -1,6 +1,7 @@
 # Anvil codebase map
 
-Where Anvil's own code lives, and what it inherits from Paradev.
+Where Anvil's own code lives, and what it inherits from Paradev. To add something to training,
+read [ADDING_FEATURES.md](ADDING_FEATURES.md).
 
 ## Anvil's own code
 
@@ -39,6 +40,18 @@ Each part has one job, and callers reach it as `runs.results`, `runs.checkpoints
 
 Rules that the host, the CLI and the desktop share are in `packages/anvil-core`. Use
 `isActiveRun`, `isUnfinishedRun` and `isCancelableRun` from there; do not list statuses again.
+
+### One file for each feature
+
+The host's procedures, the agent tools and the demo host are split by feature, with the same names:
+
+| Part | Folder |
+|---|---|
+| Procedures of the host | `packages/host-service/src/trpc/router/anvil-runs/procedures` |
+| Agent tools | `packages/cli/src/commands/run/mcp/tools` |
+| Demo answers | `apps/desktop/src/renderer/lib/anvil-demo/handlers` |
+| Recipes | `packages/anvil-core/src/recipes`, with the forms in `NewRunDialog/recipes` |
+| GPU providers | `packages/anvil-core/src/providers.ts`, with the clients in `anvil-places/clouds.ts` |
 
 The rest of this page describes what comes from Paradev.
 
