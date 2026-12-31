@@ -508,6 +508,7 @@ export type DemoExperiment = Omit<
 	status: "active" | "stopped";
 	direction: "min" | "max";
 	target: number | null;
+	testSet?: string | null;
 	results: ExperimentResults;
 };
 

@@ -1,5 +1,4 @@
 import type { TestSet } from "renderer/routes/_authenticated/_dashboard/training/hooks/useTestSets";
-import type { DemoData } from "./store";
 
 const SUPPORT = [
 	["My card was charged twice this month.", "billing"],
@@ -22,41 +21,4 @@ export function makeDemoTestSets(now: number): TestSet[] {
 		createdAt: now - hours * 3_600_000,
 	});
 	return [set(2, 4, 2), set(1, 3, 30)];
-}
-
-export function respondToTestSets(
-	path: string,
-	input: Record<string, unknown>,
-	{ testSets }: DemoData,
-	update: (apply: (demo: DemoData) => DemoData) => void,
-) {
-	const change = (sets: TestSet[]) =>
-		update((demo) => ({ ...demo, testSets: sets }));
-	switch (path) {
-		case "anvilRuns.testSets.list":
-			return testSets.map(({ examples, ...set }) => ({
-				...set,
-				count: examples.length,
-			}));
-		case "anvilRuns.testSets.get":
-			return testSets.find(
-				({ name, version }) => `${name}@${version}` === input.ref,
-			);
-		case "anvilRuns.testSets.save": {
-			const name = String(input.name);
-			const last = testSets.find((set) => set.name === name);
-			const saved = {
-				...(input as unknown as TestSet),
-				id: Date.now(),
-				maxTokens: Number(input.maxTokens) || null,
-				version: (last?.version ?? 0) + 1,
-				createdAt: Date.now(),
-			};
-			change([saved, ...testSets]);
-			return { name, version: saved.version, isNew: true };
-		}
-		default:
-			change(testSets.filter((set) => set.name !== input.name));
-			return { removed: true };
-	}
 }

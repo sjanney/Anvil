@@ -50,3 +50,10 @@ test("an experiment can be started and stopped in the demo", async () => {
 		"stopped",
 	]);
 });
+
+test("a call that the demo does not answer says so", async () => {
+	useAnvilDemoStore.getState().enable();
+	await expect(anvilDemoClient.anvilRuns.limits.query()).rejects.toThrow(
+		"Unsupported demo operation: anvilRuns.limits",
+	);
+});

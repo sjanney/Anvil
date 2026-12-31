@@ -1,10 +1,8 @@
 import type {
 	TeamDetails,
-	TeamSummary,
 	TeamTask,
 } from "renderer/routes/_authenticated/_dashboard/training/teams/types";
 import { DEMO_WORKSPACE_ID, demoRunId } from "./fixtures";
-import type { DemoData } from "./store";
 
 const MINUTE = 60_000;
 
@@ -136,76 +134,4 @@ export function makeDemoTeams(now: number): TeamDetails[] {
 			],
 		},
 	];
-}
-
-function summary({ tasks, lead: _, ...team }: TeamDetails): TeamSummary {
-	const count = (...statuses: TeamTask["status"][]) =>
-		tasks.filter(({ status }) => statuses.includes(status)).length;
-	return {
-		...team,
-		tasks: tasks.length,
-		done: count("done"),
-		running: count("starting", "running"),
-		needsAnswer: count("blocked", "failed"),
-		waitingTasks:
-			team.status === "active"
-				? tasks.filter(({ status }) => status === "blocked")
-				: [],
-	};
-}
-
-const isEnded = ({ status }: TeamTask) =>
-	status === "done" || status === "failed" || status === "canceled";
-
-export function respondToTeams(
-	path: string,
-	input: Record<string, unknown>,
-	{ teams }: DemoData,
-	update: (apply: (demo: DemoData) => DemoData) => void,
-) {
-	if (path === "anvilTeams.list") return teams.map(summary);
-	if (path === "anvilTeams.get")
-		return teams.find((team) => team.id === input.id) ?? null;
-	if (path === "anvilTeams.continueTask") {
-		update((demo) => ({
-			...demo,
-			teams: demo.teams.map((team) => ({
-				...team,
-				tasks: team.tasks.map((entry) =>
-					entry.id === input.id
-						? {
-								...entry,
-								status: "running" as const,
-								workerState: "working" as const,
-								reason: null,
-							}
-						: entry,
-				),
-			})),
-		}));
-		return null;
-	}
-	const stopsTeam = path === "anvilTeams.stop";
-	const now = Date.now();
-	update((demo) => ({
-		...demo,
-		teams: demo.teams.map((team) => {
-			const stops = stopsTeam && team.id === input.id;
-			return {
-				...team,
-				...(stops && { status: "stopped" as const, finishedAt: now }),
-				tasks: team.tasks.map((entry) =>
-					(stops || entry.id === input.id) && !isEnded(entry)
-						? {
-								...entry,
-								status: "canceled" as const,
-								waitReason: null,
-								finishedAt: now,
-							}
-						: entry,
-				),
-			};
-		}),
-	}));
-	return null;
 }
