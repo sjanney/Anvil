@@ -95,55 +95,6 @@ const CLI_ONLY = new Set([
 	"ports list",
 	"ports port",
 	"projects setup",
-	// ANVIL: "run mcp" serves the training tools locally; the host refuses relayed calls.
-	"run again",
-	"run ask",
-	"run branch",
-	"run cancel",
-	"run check-data",
-	"run compare",
-	"run evaluate",
-	"run export",
-	"run experiment baseline",
-	"run experiment finish",
-	"run experiment get",
-	"run experiment list",
-	"run experiment report",
-	"run experiment start",
-	"run experiment stop",
-	"run fine-tune",
-	"run get",
-	"run label",
-	"run launch",
-	// ANVIL: it can start the code of another person, so agents do not get it.
-	"run open",
-	"run limits",
-	"run list",
-	"run logs",
-	"run mcp",
-	"run uncommitted",
-	"run note",
-	"run places",
-	"run propose",
-	"run resume",
-	"run setup",
-	"run starter",
-	"run test-set list",
-	"run test-set remove",
-	"run test-set save",
-	"run alert",
-	"run wait",
-	// ANVIL: teams run on this machine only; "run mcp" serves their tools.
-	"team add",
-	"team blocked",
-	"team continue",
-	"team done",
-	"team finish",
-	"team get",
-	"team list",
-	"team start",
-	"team stop",
-	"team stop-task",
 	"schema",
 	"scripts add",
 	"scripts delete",
@@ -170,6 +121,9 @@ const CLI_ONLY = new Set([
 	"worktrees list",
 	"worktrees open",
 ]);
+
+/** ANVIL: "run mcp" serves these on this machine. Its own test compares them with their tools. */
+const ANVIL_COMMAND = /^(run|team) /;
 
 const OPERATION_IMPORT =
 	/import\s*(type\s+)?\{([^}]*)\}\s*from\s*"@superset\/tools\/operations\/([^"]+?)(?:\.ts)?"/g;
@@ -298,7 +252,7 @@ for (const operation of OPERATIONS) {
 const sharedPaths = new Set(paths);
 for (const path of commands.keys()) {
 	const shared = sharedPaths.has(path);
-	if (!shared && !CLI_ONLY.has(path)) {
+	if (!shared && !CLI_ONLY.has(path) && !ANVIL_COMMAND.test(path)) {
 		failures.push(
 			`CLI command "${path}" has no MCP tool. Move its logic into an operation in packages/tools/src/operations so MCP gets it too, or add "${path}" to CLI_ONLY in packages/mcp/scripts/check-tool-parity.ts if agents must not call it.`,
 		);

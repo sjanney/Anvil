@@ -1,20 +1,20 @@
 import { randomUUID } from "node:crypto";
 import { readFile } from "node:fs/promises";
 import { compareAnswers } from "@anvil/core";
-import type { McpServer } from "@modelcontextprotocol/sdk/server/mcp.js";
 import { CLIError } from "@superset/cli-framework";
 import { z } from "zod";
-import { compareRuns, parseExamples, summarize } from "../brief";
-import { type localRunClient, runLinks } from "../local";
-import { resolveRunTarget } from "../target";
-import { structured } from "./structured";
+import { compareRuns, parseExamples, summarize } from "../../brief";
+import { runLinks } from "../../local";
+import { resolveRunTarget } from "../../target";
+import { structured } from "../structured";
+import {
+	linkInput,
+	project,
+	type RegisterTools,
+	reads,
+	requestId,
+} from "../tool-input";
 
-const reads = {
-	readOnlyHint: true,
-	destructiveHint: false,
-	openWorldHint: false,
-};
-const MAX_PATCH = 40_000;
 const modelChoice = {
 	model: z
 		.string()
@@ -43,16 +43,8 @@ function chosenModel({
 	return { model, checkpointRunId: checkpointRun, checkpoint };
 }
 
-/** Tools that judge models and data, beside the tools that train. */
-export function registerModelTools(
-	server: McpServer,
-	host: () => ReturnType<typeof localRunClient>,
-	shared: {
-		project: z.ZodOptional<z.ZodString>;
-		experiment: z.ZodType<string | undefined>;
-		requestId: z.ZodOptional<z.ZodUUID>;
-	},
-) {
+/** Tools that judge models. */
+export const registerEvaluationTools: RegisterTools = (server, host) => {
 	server.registerTool(
 		"run_evaluate",
 		{
@@ -94,9 +86,9 @@ export function registerModelTools(
 					.describe(
 						"Most tokens in one answer. The default fits only short answers, so raise it for a model that explains its steps.",
 					),
-				project: shared.project,
-				experiment: shared.experiment,
-				requestId: shared.requestId,
+				project,
+				experiment: linkInput.experiment,
+				requestId,
 			},
 			annotations: { ...reads, readOnlyHint: false },
 		},
@@ -230,6 +222,25 @@ export function registerModelTools(
 		},
 	);
 	server.registerTool(
+		"runs_compare",
+		{
+			description:
+				"Compare the metrics of 2 to 10 runs side by side. It also says if each run used the same code and data as the first one, or null if Anvil did not record that. One run for each setup proves nothing: repeat with other seeds.",
+			inputSchema: { ids: z.array(z.uuid()).min(2).max(10) },
+			annotations: reads,
+		},
+		async ({ ids }) => {
+			const client = host();
+			return structured(
+				compareRuns(
+					await Promise.all(
+						ids.map((id) => client.anvilRuns.get.query({ id })),
+					),
+				),
+			);
+		},
+	);
+	server.registerTool(
 		"model_ask",
 		{
 			description:
@@ -271,129 +282,4 @@ export function registerModelTools(
 				}),
 			}),
 	);
-	server.registerTool(
-		"dataset_preview",
-		{
-			description:
-				"Read the columns, the size and the first rows of a Hugging Face dataset. Its format is null when run_fine_tune cannot read the dataset as it is.",
-			inputSchema: { id: z.string().describe("Dataset ID") },
-			annotations: { ...reads, openWorldHint: true },
-		},
-		async ({ id }) =>
-			structured({
-				dataset: await host().anvilRuns.datasetPreview.query({ id }),
-			}),
-	);
-	server.registerTool(
-		"dataset_check",
-		{
-			description:
-				"Check a dataset before you train on it. It reads the rows with the code of run_fine_tune, and reports how many rows can train, copies, broken or empty rows, long rows, email addresses, API keys, card numbers and labels. It gives row numbers, not the private text. Of a Hugging Face dataset it reads the first 10,000 rows.",
-			inputSchema: {
-				dataset: z
-					.string()
-					.describe(
-						"A JSONL, JSON, CSV or Parquet file, relative to the project, or a Hugging Face dataset ID",
-					),
-				project: shared.project,
-			},
-			annotations: { ...reads, openWorldHint: true },
-		},
-		async ({ dataset, project }) => {
-			const client = host();
-			return structured({
-				check: await client.anvilRuns.datasetCheck.query({
-					...(await resolveRunTarget(client, project)),
-					dataset,
-				}),
-			});
-		},
-	);
-	server.registerTool(
-		"runs_compare",
-		{
-			description:
-				"Compare the metrics of 2 to 10 runs side by side. It also says if each run used the same code and data as the first one, or null if Anvil did not record that. One run for each setup proves nothing: repeat with other seeds.",
-			inputSchema: { ids: z.array(z.uuid()).min(2).max(10) },
-			annotations: reads,
-		},
-		async ({ ids }) => {
-			const client = host();
-			return structured(
-				compareRuns(
-					await Promise.all(
-						ids.map((id) => client.anvilRuns.get.query({ id })),
-					),
-				),
-			);
-		},
-	);
-	server.registerTool(
-		"run_branch",
-		{
-			description:
-				"Make a local Git branch with the code of a run, such as the winner of an experiment. It does not change the checkout and pushes nothing. `leftOut` lists new files that are not code.",
-			inputSchema: { id: z.uuid().describe("Run ID") },
-			annotations: { ...reads, readOnlyHint: false },
-		},
-		async ({ id }) =>
-			structured({ ...(await host().anvilRuns.createBranch.mutate({ id })) }),
-	);
-	server.registerTool(
-		"run_code_diff",
-		{
-			description: "Show how the code changed from one run to another.",
-			inputSchema: {
-				from: z.uuid().describe("ID of the earlier run"),
-				id: z.uuid().describe("ID of the later run"),
-			},
-			annotations: reads,
-		},
-		async ({ id, from }) => {
-			const { patch } = await host().anvilRuns.codeDiff.query({ id, from });
-			return structured({
-				/** Null when the change is too large to show. */
-				patch: patch?.slice(0, MAX_PATCH) ?? null,
-				truncated: patch === null || patch.length > MAX_PATCH,
-			});
-		},
-	);
-	server.registerTool(
-		"run_uncommitted",
-		{
-			description:
-				"List the uncommitted files that a run saved with its code. Without id, list what a run would save now: use it before you start a run, to check that no private file or data is saved. `saved` is null if Anvil would save no code.",
-			inputSchema: {
-				id: z.uuid().optional().describe("Run ID"),
-				project: shared.project,
-			},
-			annotations: reads,
-		},
-		async ({ id, project }) =>
-			structured({
-				saved: id
-					? await host().anvilRuns.savedFiles.query({ id })
-					: await host().anvilRuns.filesToSave.query(
-							await resolveRunTarget(host(), project),
-						),
-			}),
-	);
-	server.registerTool(
-		"projects_list",
-		{
-			description: "List the projects in Anvil on this machine.",
-			inputSchema: {},
-			annotations: reads,
-		},
-		async () => {
-			const projects = await host().project.list.query();
-			return structured({
-				projects: projects.map(({ id, name, repoPath }) => ({
-					id,
-					name,
-					repoPath,
-				})),
-			});
-		},
-	);
-}
+};

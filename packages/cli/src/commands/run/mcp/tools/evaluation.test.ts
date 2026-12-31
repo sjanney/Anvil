@@ -1,8 +1,8 @@
 import { afterEach, expect, test } from "bun:test";
 import { Client } from "@modelcontextprotocol/sdk/client/index.js";
 import { InMemoryTransport } from "@modelcontextprotocol/sdk/inMemory.js";
-import type { localRunClient } from "../local";
-import { createTrainingServer } from "./training-server";
+import type { localRunClient } from "../../local";
+import { createTrainingServer } from "../training-server";
 
 const id = "00000000-0000-4000-8000-000000000001";
 const examples = [{ prompt: "1+1", expected: "2" }];

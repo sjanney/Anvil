@@ -3,28 +3,20 @@ import {
 	teamTaskInputSchema,
 	teamTaskReportSchema,
 } from "@anvil/core";
-import type { McpServer } from "@modelcontextprotocol/sdk/server/mcp.js";
 import { z } from "zod";
-import { callingAgent, type localRunClient } from "../local";
-import { resolveRunTarget } from "../target";
-import { structured } from "./structured";
+import { callingAgent } from "../../local";
+import { resolveRunTarget } from "../../target";
+import { structured } from "../structured";
+import { project, type RegisterTools, reads, writes } from "../tool-input";
 
 const teamId = { id: z.uuid().describe("Team ID") };
 const taskId = { id: z.uuid().describe("Task ID") };
 const text = z.string().trim().min(1).max(4000);
-const writes = {
-	readOnlyHint: false,
-	destructiveHint: false,
-	openWorldHint: false,
-};
 const starts = { ...writes, openWorldHint: true };
 const stops = { ...writes, destructiveHint: true, idempotentHint: true };
-const reads = { ...writes, readOnlyHint: true };
 
-export function registerTeamTools(
-	server: McpServer,
-	host: () => ReturnType<typeof localRunClient>,
-) {
+/** Tools for a lead and the agents that work for it. */
+export const registerTeamTools: RegisterTools = (server, host) => {
 	server.registerTool(
 		"team_start",
 		{
@@ -32,12 +24,7 @@ export function registerTeamTools(
 				"Split work between worker agents. You are the lead. Anvil starts each task in its own workspace and branch when the tasks before it are done, up to maxWorkers. Branches start from the last commit of your branch, so commit first what the workers need. A task that depends on others starts as soon as they report, before you check them: to check first, add that task later with team_add_tasks. Then end your turn. Anvil sends you a message when a task is done, blocked or failed. The workers do not merge their branches: you do that.",
 			inputSchema: {
 				...teamInputSchema.shape,
-				project: z
-					.string()
-					.optional()
-					.describe(
-						"Project name, path, or ID. Omit it to use the current workspace's project.",
-					),
+				project,
 			},
 			annotations: starts,
 		},
@@ -195,7 +182,7 @@ export function registerTeamTools(
 				),
 			}),
 	);
-}
+};
 
 /** The lead wrote the instructions, so it does not need to read them again. */
 function withoutPrompt<T extends { instructions: string }>({
