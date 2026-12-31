@@ -2,9 +2,8 @@ import { execFile } from "node:child_process";
 import { readFile } from "node:fs/promises";
 import { cpus, release, type as systemType, totalmem } from "node:os";
 import { promisify } from "node:util";
-import type { RunMachine } from "@anvil/core";
+import { GIB, type RunMachine } from "@anvil/core";
 
-const GIB = 1024 ** 3;
 const execute = promisify(execFile);
 
 const defaults = {

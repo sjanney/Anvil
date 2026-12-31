@@ -58,7 +58,7 @@ function TrainingEvalsPage() {
 	const navigate = useNavigate();
 	const cache = useQueryClient();
 	const search = Route.useSearch();
-	const { activeHostUrl, client } = useAnvilHost();
+	const { activeHostUrl, client, requireClient } = useAnvilHost();
 	const { projects, runs } = useTrainingRuns();
 	const { models, initial, baseOf } = useTestModels(search);
 	const [chosen, setChosen] = useDraftState<{
@@ -121,7 +121,7 @@ function TrainingEvalsPage() {
 			testSet?: string;
 			targets: { model: TestModel; name: string }[];
 		}) => {
-			if (!client) throw new Error(t`The host service is not running`);
+			const client = requireClient();
 			const sent = JSON.stringify([
 				projectId,
 				scoring,

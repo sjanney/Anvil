@@ -1,3 +1,4 @@
+import { isUnfinishedRun } from "@anvil/core";
 import { Trans, useLingui } from "@lingui/react/macro";
 import { errorMessage } from "@superset/i18n/errors";
 import { alert } from "@superset/ui/atoms/Alert";
@@ -88,10 +89,7 @@ function RunPage() {
 			run?.configuration?.recipe === "evaluation" &&
 			run.finishedAt !== null,
 	});
-	const active =
-		run?.status === "queued" ||
-		run?.status === "running" ||
-		run?.status === "canceling";
+	const active = isUnfinishedRun(run?.status);
 	const now = useNow(CLOCK_TICK_MS, active);
 
 	if (!run) {

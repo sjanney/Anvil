@@ -1,17 +1,15 @@
-import type { ProviderId, SpendingLimits } from "@anvil/core";
+import { GIB, type ProviderId, type SpendingLimits } from "@anvil/core";
 import { plural } from "@lingui/core/macro";
 import { Trans, useLingui } from "@lingui/react/macro";
 import { errorMessage } from "@superset/i18n/errors";
 import { useFormat } from "@superset/i18n/use-format";
 import { alert } from "@superset/ui/atoms/Alert";
-import { Button } from "@superset/ui/button";
 import { Skeleton } from "@superset/ui/skeleton";
 import { useMutation, useQueryClient } from "@tanstack/react-query";
 import { useNavigate } from "@tanstack/react-router";
 import { useState } from "react";
 import {
 	LuActivity,
-	LuArrowLeft,
 	LuChartColumn,
 	LuCpu,
 	LuGauge,
@@ -23,8 +21,6 @@ import {
 import { useNow } from "renderer/hooks/useNow";
 import { useAnvilHost } from "renderer/lib/anvil-demo/useAnvilHost";
 import { PageHeader } from "renderer/routes/_authenticated/_dashboard/components/PageHeader";
-import { WindowChromeScope } from "renderer/routes/_authenticated/_dashboard/components/WindowChromeScope";
-import { ResizablePanel } from "renderer/screens/main/components/ResizablePanel";
 import { ProviderLogo } from "../../../../components/ProviderLogo";
 import { useAnvilPlaces } from "../../../../hooks/useAnvilPlaces";
 import { useFormatBytes } from "../../../../hooks/useFormatBytes";
@@ -33,20 +29,18 @@ import { useRunWaits } from "../../../../hooks/useRunWaits";
 import { useTrainingCompute } from "../../../../hooks/useTrainingCompute";
 import { PROVIDER_NAMES } from "../../../../utils/providerNames";
 import { isContactLost, placeKey } from "../../../../utils/runPlace";
+import { BackButton } from "../../../components/BackButton";
 import {
 	type CatalogEntry,
 	CatalogList,
 } from "../../../components/CatalogList";
 import { StatusTag } from "../../../components/StatusTag";
 import { TrainingSetup } from "../../../components/TrainingSetup";
-import { useElementWidth } from "../../../hooks/useElementWidth";
+import { WorkbenchList } from "../../../components/WorkbenchList";
+import { WorkbenchPage } from "../../../components/WorkbenchPage";
+import { useListPane } from "../../../hooks/useListPane";
 import { useTrainingRuns } from "../../../hooks/useTrainingRuns";
-import {
-	RUN_LIST_WIDTH,
-	useWorkbenchStore,
-} from "../../../stores/workbenchStore";
 import type { TrainingRunRow } from "../../../types";
-import { paneWidths } from "../../../utils/paneWidths";
 import { useMachineActions } from "../../hooks/useMachineActions";
 import { useProcessorName } from "../../hooks/useProcessorName";
 import { useProviderActions } from "../../hooks/useProviderActions";
@@ -74,7 +68,6 @@ import { PlacesNote } from "./components/PlacesNote";
 import { UsageMeter } from "./components/UsageMeter";
 
 const CLOCK_MS = 10_000;
-const GIB = 1024 ** 3;
 const ICON = "mx-auto size-3.5 text-muted-foreground";
 const OVERVIEW = "overview";
 const ADD_MACHINE = "add-machine";
@@ -87,9 +80,7 @@ export function ComputeWorkbench({ view }: { view: string | undefined }) {
 	const formatBytes = useFormatBytes();
 	const { formatNumber, formatCurrency } = useFormat();
 	const nameOf = useProcessorName();
-	const { activeHostUrl, client, isOffline } = useAnvilHost();
-	const { ref, width } = useElementWidth<HTMLDivElement>();
-	const store = useWorkbenchStore();
+	const { activeHostUrl, requireClient, isOffline } = useAnvilHost();
 	const now = useNow(CLOCK_MS).getTime();
 	const [range, setRange] = useState<Range>(10);
 	const { runs, projects } = useTrainingRuns();
@@ -104,7 +95,7 @@ export function ComputeWorkbench({ view }: { view: string | undefined }) {
 			value: LimitsValue;
 			spending?: SpendingLimits;
 		}) => {
-			if (!client) throw new Error(t`The host service is not running`);
+			const client = requireClient();
 			if (interpreter !== compute.data?.interpreter)
 				await client.anvilRuns.setTrainingPython.mutate({ interpreter });
 			await client.anvilRuns.setLimits.mutate(limits);
@@ -130,12 +121,7 @@ export function ComputeWorkbench({ view }: { view: string | undefined }) {
 			]
 		: [];
 	const queue = runQueue(runs, waits);
-	const { list: listWidth, isNarrow } = paneWidths({
-		available: width,
-		list: store.listWidth,
-		agent: store.agentWidth,
-		isAgentOpen: false,
-	});
+	const { ref, listWidth, isNarrow } = useListPane();
 	const isRemote = places.support === "ready";
 	const openId =
 		[
@@ -351,31 +337,16 @@ export function ComputeWorkbench({ view }: { view: string | undefined }) {
 			]
 		: [];
 	const back = showsList ? undefined : (
-		<Button
-			variant="ghost"
-			size="xs"
-			className="-ml-2 shrink-0 text-muted-foreground"
-			onClick={() => show(undefined, true)}
-		>
-			<LuArrowLeft aria-hidden />
+		<BackButton onClick={() => show(undefined, true)}>
 			<Trans>Compute</Trans>
-		</Button>
+		</BackButton>
 	);
 	const shared = { back, processors, runs, queue, now, range };
 
 	return (
 		<div ref={ref} className="flex h-full min-h-0 w-full min-w-0 flex-1">
 			{showsList && (
-				<ResizablePanel
-					disabled={isNarrow}
-					width={listWidth}
-					onWidthChange={store.setListWidth}
-					minWidth={RUN_LIST_WIDTH.min}
-					maxWidth={RUN_LIST_WIDTH.max}
-					handleSide="right"
-					onDoubleClickHandle={() => store.setListWidth(RUN_LIST_WIDTH.initial)}
-					className="flex min-h-0 flex-col bg-background"
-				>
+				<WorkbenchList width={listWidth} isNarrow={isNarrow}>
 					<PageHeader
 						reservesWindowControls={isNarrow}
 						className="border-border border-b"
@@ -397,124 +368,120 @@ export function ComputeWorkbench({ view }: { view: string | undefined }) {
 					/>
 					{data && <PlacesNote places={places} />}
 					{data && <MachineFacts compute={data} />}
-				</ResizablePanel>
+				</WorkbenchList>
 			)}
 			{(!isNarrow || openId !== null) && (
-				<WindowChromeScope enabled={!showsList}>
-					<div className="flex min-w-0 flex-1 flex-col overflow-hidden bg-background">
-						{!data ? (
-							<ComputePane back={back} title={<Trans>Overview</Trans>}>
-								{error ? (
-									<p role="alert" className="text-[13px] text-muted-foreground">
-										{errorMessage(error)}
-									</p>
-								) : (
-									<>
-										<Skeleton className="h-5 w-72" />
-										<Skeleton className="h-40 w-full" />
-									</>
-								)}
-							</ComputePane>
-						) : openId === "storage" ? (
-							<StoragePane
-								back={back}
-								activeRunIds={
-									new Set(
-										runs
-											.filter(({ finishedAt }) => finishedAt === null)
-											.map(({ id }) => id),
-									)
-								}
-							/>
-						) : openId === "limits" ? (
-							<LimitsPane
-								back={back}
-								setup={<TrainingSetup showsReady />}
-								value={{
-									interpreter: data.interpreter,
-									maxRunMinutes: data.limits.maxRunMinutes,
-									stallMinutes: data.limits.stallMinutes,
-									minFreeDiskGiB: data.limits.minFreeDiskGiB,
-									keepLastCheckpoints: data.limits.keepLastCheckpoints,
-									keepAwake: data.limits.keepAwake,
-								}}
-								spending={places.costs?.limits}
-								isSaving={save.isPending}
-								error={save.error ? errorMessage(save.error) : null}
-								onSave={(value, spending) => save.mutate({ value, spending })}
-							/>
-						) : openId === "costs" ? (
-							<CostsPane
-								back={back}
-								costs={places.costs}
-								error={places.error}
-								projectNames={
-									new Map(projects.map(({ id, name }) => [id, name]))
-								}
-								now={now}
-								onChangeLimits={() => open("limits")}
-							/>
-						) : openProvider ? (
-							<ProviderPane
-								key={openProvider.provider}
-								back={back}
-								status={openProvider}
-								gpus={places.gpus[openProvider.provider]}
-								gpuError={places.gpuErrors[openProvider.provider]}
-								costs={places.costs}
-								runs={runs}
-								now={now}
-								isDisconnecting={providerActions.disconnect.isPending}
-								error={
-									providerActions.disconnect.variables ===
-										openProvider.provider && providerActions.disconnect.error
-										? errorMessage(providerActions.disconnect.error)
+				<WorkbenchPage isAlone={!showsList}>
+					{!data ? (
+						<ComputePane back={back} title={<Trans>Overview</Trans>}>
+							{error ? (
+								<p role="alert" className="text-[13px] text-muted-foreground">
+									{errorMessage(error)}
+								</p>
+							) : (
+								<>
+									<Skeleton className="h-5 w-72" />
+									<Skeleton className="h-40 w-full" />
+								</>
+							)}
+						</ComputePane>
+					) : openId === "storage" ? (
+						<StoragePane
+							back={back}
+							activeRunIds={
+								new Set(
+									runs
+										.filter(({ finishedAt }) => finishedAt === null)
+										.map(({ id }) => id),
+								)
+							}
+						/>
+					) : openId === "limits" ? (
+						<LimitsPane
+							back={back}
+							setup={<TrainingSetup showsReady />}
+							value={{
+								interpreter: data.interpreter,
+								maxRunMinutes: data.limits.maxRunMinutes,
+								stallMinutes: data.limits.stallMinutes,
+								minFreeDiskGiB: data.limits.minFreeDiskGiB,
+								keepLastCheckpoints: data.limits.keepLastCheckpoints,
+								keepAwake: data.limits.keepAwake,
+							}}
+							spending={places.costs?.limits}
+							isSaving={save.isPending}
+							error={save.error ? errorMessage(save.error) : null}
+							onSave={(value, spending) => save.mutate({ value, spending })}
+						/>
+					) : openId === "costs" ? (
+						<CostsPane
+							back={back}
+							costs={places.costs}
+							error={places.error}
+							projectNames={new Map(projects.map(({ id, name }) => [id, name]))}
+							now={now}
+							onChangeLimits={() => open("limits")}
+						/>
+					) : openProvider ? (
+						<ProviderPane
+							key={openProvider.provider}
+							back={back}
+							status={openProvider}
+							gpus={places.gpus[openProvider.provider]}
+							gpuError={places.gpuErrors[openProvider.provider]}
+							costs={places.costs}
+							runs={runs}
+							now={now}
+							isDisconnecting={providerActions.disconnect.isPending}
+							error={
+								providerActions.disconnect.variables ===
+									openProvider.provider && providerActions.disconnect.error
+									? errorMessage(providerActions.disconnect.error)
+									: null
+							}
+							onConnect={(apiKey) =>
+								providerActions.connect(openProvider.provider, apiKey)
+							}
+							onDisconnect={() => confirmDisconnect(openProvider.provider)}
+							onSeeCosts={() => open("costs")}
+							onChangeLimits={() => open("limits")}
+						/>
+					) : openMachine ? (
+						<MachinePane
+							key={openMachine.id}
+							{...shared}
+							machine={openMachine}
+							isChecking={machineActions.refresh.isPending}
+							isRemoving={machineActions.remove.isPending}
+							error={
+								machineActions.refresh.variables === openMachine.id &&
+								machineActions.refresh.error
+									? errorMessage(machineActions.refresh.error)
+									: machineActions.remove.variables === openMachine.id &&
+											machineActions.remove.error
+										? errorMessage(machineActions.remove.error)
 										: null
-								}
-								onConnect={(apiKey) =>
-									providerActions.connect(openProvider.provider, apiKey)
-								}
-								onDisconnect={() => confirmDisconnect(openProvider.provider)}
-								onSeeCosts={() => open("costs")}
-								onChangeLimits={() => open("limits")}
-							/>
-						) : openMachine ? (
-							<MachinePane
-								key={openMachine.id}
-								{...shared}
-								machine={openMachine}
-								isChecking={machineActions.refresh.isPending}
-								isRemoving={machineActions.remove.isPending}
-								error={
-									machineActions.refresh.variables === openMachine.id &&
-									machineActions.refresh.error
-										? errorMessage(machineActions.refresh.error)
-										: machineActions.remove.variables === openMachine.id &&
-												machineActions.remove.error
-											? errorMessage(machineActions.remove.error)
-											: null
-								}
-								onCheck={() => machineActions.refresh.mutate(openMachine.id)}
-								onRemove={() => confirmRemove(openMachine)}
-							/>
-						) : openProcessor ? (
-							<ProcessorPane
-								key={openProcessor.id}
-								{...shared}
-								processor={openProcessor}
-								onRangeChange={setRange}
-							/>
-						) : (
-							<OverviewPane
-								{...shared}
-								freeDiskBytes={data.freeDiskBytes}
-								minFreeDiskBytes={data.limits.minFreeDiskGiB * GIB}
-								onRangeChange={setRange}
-								onOpen={open}
-							/>
-						)}
-					</div>
-				</WindowChromeScope>
+							}
+							onCheck={() => machineActions.refresh.mutate(openMachine.id)}
+							onRemove={() => confirmRemove(openMachine)}
+						/>
+					) : openProcessor ? (
+						<ProcessorPane
+							key={openProcessor.id}
+							{...shared}
+							processor={openProcessor}
+							onRangeChange={setRange}
+						/>
+					) : (
+						<OverviewPane
+							{...shared}
+							freeDiskBytes={data.freeDiskBytes}
+							minFreeDiskBytes={data.limits.minFreeDiskGiB * GIB}
+							onRangeChange={setRange}
+							onOpen={open}
+						/>
+					)}
+				</WorkbenchPage>
 			)}
 			{isAdding && (
 				<AddMachineDialog

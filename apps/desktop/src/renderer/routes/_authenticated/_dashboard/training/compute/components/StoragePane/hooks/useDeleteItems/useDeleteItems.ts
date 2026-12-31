@@ -12,12 +12,12 @@ import { deleteItems, type StoredItem } from "../../utils/deleteItems";
 export function useDeleteItems() {
 	const { t } = useLingui();
 	const formatBytes = useFormatBytes();
-	const { activeHostUrl, client } = useAnvilHost();
+	const { activeHostUrl, requireClient } = useAnvilHost();
 	const cache = useQueryClient();
 	const remove = useMutation({
 		mutationFn: (items: readonly StoredItem[]) =>
 			deleteItems(items, async ({ kind, id }) => {
-				if (!client) throw new Error(t`The host service is not running`);
+				const client = requireClient();
 				await (kind === "model"
 					? client.anvilRuns.removeModel.mutate({ id })
 					: client.anvilRuns.remove.mutate({ id }));

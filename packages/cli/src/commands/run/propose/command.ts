@@ -1,6 +1,7 @@
-import { providerIds, runSpecSchema } from "@anvil/core";
+import { providerIds } from "@anvil/core";
 import { CLIError, positional, string } from "@superset/cli-framework";
 import { command } from "../../../lib/command";
+import { parseRunSpec } from "../input";
 import {
 	localRunClient,
 	machineOption,
@@ -34,24 +35,16 @@ export default command({
 	skipMiddleware: true,
 	sandbox: false,
 	run: async ({ args, options }) => {
-		let spec: unknown;
-		try {
-			spec = JSON.parse(
-				args.spec === "-" ? await Bun.stdin.text() : String(args.spec),
-			);
-		} catch {
-			throw new CLIError("The run spec is not valid JSON");
-		}
-		const parsed = runSpecSchema.safeParse(spec);
-		if (!parsed.success)
-			throw new CLIError("The run spec is invalid", parsed.error.message);
+		const spec = parseRunSpec(
+			args.spec === "-" ? await Bun.stdin.text() : String(args.spec),
+		);
 		if (options.gpu && options.machine)
 			throw new CLIError("Choose --machine or --gpu, not both");
 		const client = localRunClient(options.dataDir);
 		const target = await resolveRunTarget(client, options.project);
 		const data = await client.anvilRuns.propose.mutate({
 			...target,
-			spec: parsed.data,
+			spec,
 			place: options.gpu
 				? { kind: "provider", provider: options.provider, gpuType: options.gpu }
 				: machinePlace(options.machine),

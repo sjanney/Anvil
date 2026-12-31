@@ -1,6 +1,6 @@
+import { MINUTE_MS } from "@anvil/core";
 import { type GpuReadings, readGpus } from "./gpu-readings";
 
-const MINUTE_MS = 60_000;
 const FRESH_MS = 4000;
 const BUSY_MS = 5000;
 const IDLE_MS = MINUTE_MS;

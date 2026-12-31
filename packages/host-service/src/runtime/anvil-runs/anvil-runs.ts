@@ -1,6 +1,7 @@
 import { rm } from "node:fs/promises";
 import { dirname, join } from "node:path";
 import {
+	cancelableRunStatuses,
 	isActiveRun,
 	isDatasetFile,
 	isUnfinishedRun,
@@ -350,7 +351,7 @@ export class AnvilRuns {
 			{ notify: null },
 		);
 		this.experiments.stopProject(projectId);
-		for (const id of store.idsWith(["queued", "running"], projectId))
+		for (const id of store.idsWith(cancelableRunStatuses, projectId))
 			this.cancel(id);
 		this.proposals.declineProject(projectId);
 	}

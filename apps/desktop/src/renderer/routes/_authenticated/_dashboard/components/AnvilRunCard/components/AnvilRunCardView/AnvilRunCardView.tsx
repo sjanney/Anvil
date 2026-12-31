@@ -1,9 +1,11 @@
-import type {
-	RunConfiguration,
-	RunMetricSample,
-	RunSpec,
-	RunStatus,
-	RunStopReason,
+import {
+	isActiveRun,
+	isCancelableRun,
+	type RunConfiguration,
+	type RunMetricSample,
+	type RunSpec,
+	type RunStatus,
+	type RunStopReason,
 } from "@anvil/core";
 import { Trans } from "@lingui/react/macro";
 import { formatElapsed } from "@superset/i18n/format";
@@ -93,7 +95,7 @@ export function AnvilRunCardView({
 	const { formatNumber } = useFormat();
 	const gpuLabel = useGpuLabel();
 	const { status } = run;
-	const isLive = status === "running" || status === "canceling";
+	const isLive = isActiveRun(status);
 	const log = lastLines(run.logTail);
 	const headline = headlineMetric(metrics);
 	const live = isLive ? latestSample(samples) : null;
@@ -255,7 +257,7 @@ export function AnvilRunCardView({
 						))}
 				</span>
 				<div className="-mr-1 ml-auto flex flex-wrap items-center justify-end gap-1">
-					{(status === "queued" || status === "running") && onCancel && (
+					{isCancelableRun(status) && onCancel && (
 						<Button onClick={onCancel} size="sm" variant="ghost">
 							<Trans>Cancel run</Trans>
 						</Button>

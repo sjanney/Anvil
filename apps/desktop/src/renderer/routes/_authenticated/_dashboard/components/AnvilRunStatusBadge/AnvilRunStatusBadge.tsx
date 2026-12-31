@@ -1,4 +1,4 @@
-import type { RunStatus } from "@anvil/core";
+import { isActiveRun, type RunStatus } from "@anvil/core";
 import { SpinningIcon } from "@superset/ui/atoms/SpinningIcon";
 import { Badge } from "@superset/ui/badge";
 import { cn } from "@superset/ui/utils";
@@ -17,7 +17,7 @@ export function AnvilRunStatusBadge({
 	const label = useRunStatusLabel()(status);
 	const [firstStatus] = useState(status);
 	const changed = status !== firstStatus;
-	const spinning = status === "running" || status === "canceling";
+	const spinning = isActiveRun(status);
 	return (
 		<Badge
 			className={cn(

@@ -1,10 +1,12 @@
 import { randomUUID } from "node:crypto";
 import {
+	GIB,
 	type TeamInput,
 	type TeamTaskInput,
 	type TeamTaskReport,
 	type TeamTaskStatus,
 	taskGraphError,
+	unfinishedRunStatuses,
 } from "@anvil/core";
 import { TRPCError } from "@trpc/server";
 import { and, asc, desc, eq, inArray, notInArray } from "drizzle-orm";
@@ -33,10 +35,9 @@ const IDLE_MS = 15_000;
 const MAX_TASKS = 50;
 const MAX_HOST_WORKERS = 8;
 const LISTED_TEAMS = 50;
-const GB = 1024 ** 3;
-const MIN_FREE_BYTES = 10 * GB;
+const MIN_FREE_BYTES = 10 * GIB;
 /** A new workspace keeps growing while its setup installs packages. */
-const SETUP_BYTES = 6 * GB;
+const SETUP_BYTES = 6 * GIB;
 const SETUP_MS = 10 * 60 * 1000;
 
 type Team = typeof anvilTeams.$inferSelect;
@@ -590,9 +591,7 @@ export class AnvilTeams {
 		return this.db
 			.select({ notify: anvilTrainingRuns.notify })
 			.from(anvilTrainingRuns)
-			.where(
-				inArray(anvilTrainingRuns.status, ["queued", "running", "canceling"]),
-			)
+			.where(inArray(anvilTrainingRuns.status, unfinishedRunStatuses))
 			.all()
 			.some(({ notify }) => notify?.terminalId === terminalId);
 	}

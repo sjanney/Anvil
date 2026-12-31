@@ -1,4 +1,4 @@
-import { LORA_DISK_GIB } from "@anvil/core";
+import { GIB, LORA_DISK_GIB } from "@anvil/core";
 import { Plural, Trans } from "@lingui/react/macro";
 import { useFormat } from "@superset/i18n/use-format";
 import { cn } from "@superset/ui/utils";
@@ -22,7 +22,7 @@ import { type Range, RangeToggle } from "../RangeToggle";
 import { RunTimeline } from "../RunTimeline";
 import { WaitingRuns } from "../WaitingRuns";
 
-const FINE_TUNE_DISK_BYTES = LORA_DISK_GIB * 1024 ** 3;
+const FINE_TUNE_DISK_BYTES = LORA_DISK_GIB * GIB;
 
 /** Can this machine take a run now, what happened on it, and what waits. */
 export function OverviewPane({

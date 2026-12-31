@@ -1,8 +1,6 @@
-import type { TrainingCompute } from "@anvil/core";
+import { GIB, type TrainingCompute } from "@anvil/core";
 import { Plural, Trans } from "@lingui/react/macro";
 import { useFormat } from "@superset/i18n/use-format";
-
-const GIB = 1024 ** 3;
 
 export function MachineFacts({
 	compute: { processor, memoryBytes, python },

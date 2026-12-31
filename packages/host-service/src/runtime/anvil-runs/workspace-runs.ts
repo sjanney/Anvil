@@ -1,3 +1,4 @@
+import { type UnfinishedRunStatus, unfinishedRunStatuses } from "@anvil/core";
 import { and, eq, inArray, isNull, or, sql } from "drizzle-orm";
 import type { HostDb } from "../../db/index.ts";
 import { anvilTrainingRuns, workspaces } from "../../db/schema.ts";
@@ -7,7 +8,7 @@ export interface WorkspaceRun {
 	id: string;
 	name: string;
 	workspaceId: string;
-	status: "queued" | "running" | "canceling";
+	status: UnfinishedRunStatus;
 }
 
 /**
@@ -32,7 +33,7 @@ export function findWorkspaceRuns(
 		.where(
 			and(
 				inArray(workspaceId, workspaceIds),
-				inArray(anvilTrainingRuns.status, ["queued", "running", "canceling"]),
+				inArray(anvilTrainingRuns.status, unfinishedRunStatuses),
 				or(
 					eq(anvilTrainingRuns.status, "queued"),
 					isNull(anvilTrainingRuns.place),

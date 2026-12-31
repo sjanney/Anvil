@@ -11,14 +11,11 @@ const POLL_MS = 1000;
 export function useModelDownloads({ enabled = true } = {}) {
 	const { t } = useLingui();
 	const formatBytes = useFormatBytes();
-	const { activeHostUrl, client } = useAnvilHost();
+	const { activeHostUrl, client, requireClient } = useAnvilHost();
 	const cache = useQueryClient();
 	const { data: compute } = useTrainingCompute({ enabled });
 	const queryKey = ["anvil-model-downloads", activeHostUrl];
-	const requireClient = () => {
-		if (!client) throw new Error(t`The host service is not running`);
-		return client.anvilRuns;
-	};
+	const host = () => requireClient().anvilRuns;
 	const list = useQuery({
 		queryKey,
 		queryFn: () => client?.anvilRuns.modelDownloads.query() ?? [],
@@ -59,23 +56,22 @@ export function useModelDownloads({ enabled = true } = {}) {
 
 	const download = useMutation({
 		mutationFn: async (id: string) => {
-			const { bytes } = await requireClient()
+			const { bytes } = await host()
 				.modelSize.query({ id })
 				.catch(() => ({ bytes: 0 }));
 			if (bytes > LARGE_BYTES && !(await confirmLarge(id, bytes))) return null;
-			return requireClient().downloadModel.mutate({ id });
+			return host().downloadModel.mutate({ id });
 		},
 		onSuccess: (data) => {
 			if (data) cache.setQueryData(queryKey, data);
 		},
 	});
 	const cancel = useMutation({
-		mutationFn: (id: string) =>
-			requireClient().cancelModelDownload.mutate({ id }),
+		mutationFn: (id: string) => host().cancelModelDownload.mutate({ id }),
 		onSuccess: (data) => cache.setQueryData(queryKey, data),
 	});
 	const remove = useMutation({
-		mutationFn: (id: string) => requireClient().removeModel.mutate({ id }),
+		mutationFn: (id: string) => host().removeModel.mutate({ id }),
 		onSuccess: (data) => {
 			cache.setQueryData(queryKey, data);
 			void cache.invalidateQueries({

@@ -20,6 +20,26 @@ Where Anvil's own code lives, and what it inherits from Paradev.
 | Local API, database and account (`bun run dev:anvil`) | `apps/anvil-local` |
 | Skills that agents read | `plugins/paradev/skills/anvil-*` |
 
+### The training runtime
+
+`anvil-runs/anvil-runs.ts` has the class `AnvilRuns`. It makes the parts and starts the queue.
+Each part has one job, and callers reach it as `runs.results`, `runs.checkpoints` and so on.
+
+| Change | File in `anvil-runs` |
+|---|---|
+| How a run is read from and written to the database | `run-store.ts` |
+| Limits and the Python that runs use | `training-settings.ts` |
+| Checks before a run starts, and its price | `run-checks.ts` |
+| Start, resume or rerun a run | `run-launcher.ts` |
+| Runs that wait for approval | `run-proposals.ts` |
+| Which run starts next, and on which GPU | `run-queue.ts` |
+| The process of a run, its limits and its end | `run-supervisor.ts` |
+| Runs that were open when the host stopped | `run-recovery.ts` |
+| Checkpoints, results, saved code, disk use | `run-checkpoints.ts`, `run-results.ts`, `run-code.ts`, `run-storage.ts` |
+
+Rules that the host, the CLI and the desktop share are in `packages/anvil-core`. Use
+`isActiveRun`, `isUnfinishedRun` and `isCancelableRun` from there; do not list statuses again.
+
 The rest of this page describes what comes from Paradev.
 
 ## Shape of the system

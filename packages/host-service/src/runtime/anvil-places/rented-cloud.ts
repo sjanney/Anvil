@@ -3,7 +3,13 @@ import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { rm } from "node:fs/promises";
 import { join } from "node:path";
 import { promisify } from "node:util";
-import type { ProviderGpu, ProviderId, ProviderStatus } from "@anvil/core";
+import {
+	isUnfinishedRun,
+	MINUTE_MS,
+	type ProviderGpu,
+	type ProviderId,
+	type ProviderStatus,
+} from "@anvil/core";
 import { eq } from "drizzle-orm";
 import { anvilTrainingRuns, type HostDb } from "../../db";
 import { TrainingError } from "../anvil-runs/training-error";
@@ -243,7 +249,7 @@ export class RentedCloud implements CloudProvider {
 				);
 			}
 			// It has turned itself off by now, and the provider can forget it.
-			if (now >= startedAt + maxMinutes * 60_000) continue;
+			if (now >= startedAt + maxMinutes * MINUTE_MS) continue;
 			if (!(await client.get(remoteId)))
 				throw new Error(
 					`This key cannot see the machine of the run "${runName}", which can still be on. Use a key of the same ${this.name} account, or cancel the run first.`,
@@ -421,7 +427,7 @@ export class RentedCloud implements CloudProvider {
 									python: "python3",
 									endsAt:
 										(startedAt ?? read().leftQueueAt ?? requestedAt) +
-										rental.maxMinutes * 60_000,
+										rental.maxMinutes * MINUTE_MS,
 								};
 							}
 						}
@@ -526,8 +532,7 @@ export class RentedCloud implements CloudProvider {
 				.all()
 				.map(({ id, status }) => [id, status]),
 		);
-		const isActive = (runId: string) =>
-			["queued", "running", "canceling"].includes(known.get(runId) ?? "");
+		const isActive = (runId: string) => isUnfinishedRun(known.get(runId));
 		const left = new Set<string>();
 		for (const { runId, machine } of listed) {
 			if (!known.has(runId) && !this.spending.find(runId)) continue;

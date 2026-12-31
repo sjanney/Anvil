@@ -1,4 +1,4 @@
-import type { RunStatus } from "@anvil/core";
+import { isActiveRun, type RunStatus } from "@anvil/core";
 import { useLingui } from "@lingui/react/macro";
 import { SpinningIcon } from "@superset/ui/atoms/SpinningIcon";
 import { cn } from "@superset/ui/utils";
@@ -41,7 +41,7 @@ export function RunStatusGlyph({
 				className={cn("size-3.5 shrink-0 text-warning", className)}
 			/>
 		);
-	if (status === "running" || status === "canceling")
+	if (isActiveRun(status))
 		return (
 			<SpinningIcon
 				icon={LuLoaderCircle}

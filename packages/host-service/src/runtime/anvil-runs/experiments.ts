@@ -2,9 +2,11 @@ import { randomUUID } from "node:crypto";
 import { join } from "node:path";
 import { isDeepStrictEqual } from "node:util";
 import {
+	cancelableRunStatuses,
 	type ExperimentStart,
 	experimentResults,
 	isSameWork,
+	MINUTE_MS,
 	RUN_SECONDS,
 	type RunConfiguration,
 } from "@anvil/core";
@@ -109,7 +111,7 @@ export function experimentBudget(db: HostDb, id: string) {
 	return {
 		active: status === "active",
 		runsLeft: Math.max(0, maxRuns - usedRuns),
-		msLeft: Math.max(0, maxMinutes * 60_000 - usedMs),
+		msLeft: Math.max(0, maxMinutes * MINUTE_MS - usedMs),
 	};
 }
 
@@ -161,7 +163,7 @@ export function assertNoTwin(
 		.where(
 			and(
 				eq(anvilTrainingRuns.experimentId, experimentId),
-				inArray(anvilTrainingRuns.status, ["queued", "running"]),
+				inArray(anvilTrainingRuns.status, cancelableRunStatuses),
 			),
 		)
 		.all()
@@ -478,7 +480,7 @@ export class AnvilExperiments {
 			.where(
 				and(
 					eq(anvilTrainingRuns.experimentId, id),
-					inArray(anvilTrainingRuns.status, ["queued", "running"]),
+					inArray(anvilTrainingRuns.status, cancelableRunStatuses),
 				),
 			)
 			.all();

@@ -103,12 +103,29 @@ export const unfinishedRunStatuses = [
 	...activeRunStatuses,
 ] as const satisfies readonly RunStatus[];
 
+export type ActiveRunStatus = (typeof activeRunStatuses)[number];
 export type UnfinishedRunStatus = (typeof unfinishedRunStatuses)[number];
+export type CancelableRunStatus = (typeof cancelableRunStatuses)[number];
 
-export const isActiveRun = (status: RunStatus | undefined) =>
+/** A person or an agent can still ask the run to stop. */
+export const cancelableRunStatuses = [
+	"queued",
+	"running",
+] as const satisfies readonly RunStatus[];
+
+export const isCancelableRun = (
+	status: RunStatus | undefined,
+): status is CancelableRunStatus =>
+	cancelableRunStatuses.some((entry) => entry === status);
+
+export const isActiveRun = (
+	status: RunStatus | undefined,
+): status is ActiveRunStatus =>
 	activeRunStatuses.some((entry) => entry === status);
 
-export const isUnfinishedRun = (status: RunStatus | undefined) =>
+export const isUnfinishedRun = (
+	status: RunStatus | undefined,
+): status is UnfinishedRunStatus =>
 	unfinishedRunStatuses.some((entry) => entry === status);
 
 export const runMetricsSchema = z.record(z.string().max(100), z.number());

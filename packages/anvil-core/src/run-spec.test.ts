@@ -1,18 +1,20 @@
 import { expect, test } from "bun:test";
 import {
 	isActiveRun,
+	isCancelableRun,
 	isUnfinishedRun,
 	runStatuses,
 	runTimeLimit,
 } from "./run-spec";
 
-test("a queued run is unfinished but not active", () => {
+test("a queued run can still change and be canceled, but is not active", () => {
 	expect(runStatuses.filter(isUnfinishedRun)).toEqual([
 		"queued",
 		"running",
 		"canceling",
 	]);
 	expect(runStatuses.filter(isActiveRun)).toEqual(["running", "canceling"]);
+	expect(runStatuses.filter(isCancelableRun)).toEqual(["queued", "running"]);
 	expect(isUnfinishedRun(undefined)).toBe(false);
 });
 

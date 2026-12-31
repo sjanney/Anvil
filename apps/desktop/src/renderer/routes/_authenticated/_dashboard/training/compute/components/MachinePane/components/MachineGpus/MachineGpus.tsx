@@ -1,11 +1,13 @@
 import type { MachineGpu } from "@anvil/core";
 import { Trans } from "@lingui/react/macro";
 import { useFormat } from "@superset/i18n/use-format";
-import { cn } from "@superset/ui/utils";
 import { useFormatBytes } from "../../../../../../hooks/useFormatBytes";
 import { shortGpuName } from "../../../../../../utils/shortGpuName";
+import {
+	type MeasuredColumn,
+	MeasuredTable,
+} from "../../../../../components/MeasuredTable";
 import { PaneSection } from "../../../../../components/PaneSection";
-import { TABLE_CELL, TABLE_HEAD } from "../../../../../constants";
 
 const MIB = 1024 ** 2;
 
@@ -20,17 +22,17 @@ export function MachineGpus({ gpus }: { gpus: MachineGpu[] }) {
 		});
 	const watts = (value: number) =>
 		formatNumber(value, { maximumFractionDigits: 0 });
-	const columns = [
+	const columns: MeasuredColumn<MachineGpu>[] = [
 		{
 			key: "usage",
 			label: <Trans>Usage</Trans>,
-			read: ({ utilization }: MachineGpu) =>
+			read: ({ utilization }) =>
 				utilization === null ? null : percent(utilization),
 		},
 		{
 			key: "memory",
 			label: <Trans>Memory</Trans>,
-			read: ({ usedMiB, memoryMiB }: MachineGpu) => {
+			read: ({ usedMiB, memoryMiB }) => {
 				if (memoryMiB === null) return null;
 				const total = formatBytes(memoryMiB * MIB);
 				if (usedMiB === null) return total;
@@ -45,7 +47,7 @@ export function MachineGpus({ gpus }: { gpus: MachineGpu[] }) {
 		{
 			key: "temperature",
 			label: <Trans>Temperature</Trans>,
-			read: ({ temperatureC }: MachineGpu) =>
+			read: ({ temperatureC }) =>
 				temperatureC === null
 					? null
 					: formatNumber(temperatureC, { style: "unit", unit: "celsius" }),
@@ -53,7 +55,7 @@ export function MachineGpus({ gpus }: { gpus: MachineGpu[] }) {
 		{
 			key: "power",
 			label: <Trans context="electric power of a GPU">Power</Trans>,
-			read: ({ powerW, powerLimitW }: MachineGpu) =>
+			read: ({ powerW, powerLimitW }) =>
 				powerW === null ? null : powerLimitW === null ? (
 					<Trans context="watts">{watts(powerW)} W</Trans>
 				) : (
@@ -62,64 +64,27 @@ export function MachineGpus({ gpus }: { gpus: MachineGpu[] }) {
 					</Trans>
 				),
 		},
-	].filter(({ read }) => gpus.some((gpu) => read(gpu) !== null));
+	];
 
 	return (
 		<PaneSection title={<Trans>GPUs at the last check</Trans>}>
-			<div className="overflow-x-auto">
-				<table className="w-full text-[13px]">
-					<thead>
-						<tr>
-							<th scope="col" className={cn(TABLE_HEAD, "text-left")}>
-								<Trans>GPU</Trans>
-							</th>
-							{columns.map(({ key, label }) => (
-								<th
-									key={key}
-									scope="col"
-									className={cn(
-										TABLE_HEAD,
-										"whitespace-nowrap pl-4 text-right",
-									)}
-								>
-									{label}
-								</th>
-							))}
-						</tr>
-					</thead>
-					<tbody>
-						{gpus.map((gpu) => (
-							<tr key={gpu.index}>
-								<th
-									scope="row"
-									className={cn(
-										TABLE_CELL,
-										"whitespace-nowrap text-left font-normal",
-									)}
-								>
-									{shortGpuName(gpu.name)}
-									{gpus.length > 1 && (
-										<span className="ml-1.5 text-muted-foreground tabular-nums">
-											{formatNumber(gpu.index)}
-										</span>
-									)}
-								</th>
-								{columns.map(({ key, read }) => (
-									<td
-										key={key}
-										className={cn(
-											TABLE_CELL,
-											"whitespace-nowrap pl-4 text-right tabular-nums",
-										)}
-									>
-										{read(gpu) ?? "—"}
-									</td>
-								))}
-							</tr>
-						))}
-					</tbody>
-				</table>
-			</div>
+			<MeasuredTable
+				rows={gpus}
+				columns={columns}
+				nameLabel={<Trans>GPU</Trans>}
+				nameClassName="whitespace-nowrap"
+				keyOf={({ index }) => index}
+				renderName={(gpu) => (
+					<>
+						{shortGpuName(gpu.name)}
+						{gpus.length > 1 && (
+							<span className="ml-1.5 text-muted-foreground tabular-nums">
+								{formatNumber(gpu.index)}
+							</span>
+						)}
+					</>
+				)}
+			/>
 		</PaneSection>
 	);
 }

@@ -1,6 +1,11 @@
 import { stat } from "node:fs/promises";
 import { join } from "node:path";
-import type { RunAlert, RunMetricSample, TrainingLimits } from "@anvil/core";
+import {
+	MINUTE_MS,
+	type RunAlert,
+	type RunMetricSample,
+	type TrainingLimits,
+} from "@anvil/core";
 import { and, eq, sql } from "drizzle-orm";
 import { anvilTrainingRuns, type HostDb } from "../../db";
 import type { TerminalAgentBinding } from "../../terminal-agents/types";
@@ -9,7 +14,6 @@ import { experimentBudget } from "./experiments";
 import { LOG_METRICS_FILE } from "./log-metrics";
 import { TrainingError } from "./training-error";
 
-const MINUTE_MS = 60_000;
 const CHECK_MS = 15_000;
 
 /** Kept with the agent of the run, so both end together. */

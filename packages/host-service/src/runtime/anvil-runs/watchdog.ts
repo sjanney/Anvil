@@ -1,7 +1,7 @@
 import { constants } from "node:fs";
 import { open, stat } from "node:fs/promises";
 import { join } from "node:path";
-import type { RunStopReason } from "@anvil/core";
+import { MINUTE_MS, type RunStopReason } from "@anvil/core";
 import { LOG_METRICS_FILE } from "./log-metrics";
 
 const TAIL_BYTES = 64 * 1024;
@@ -82,7 +82,7 @@ export interface RunHealth {
 export function findStopReason(
 	health: RunHealth,
 ): { reason: RunStopReason; message: string } | null {
-	const minutes = (ms: number) => Math.round(ms / 60_000);
+	const minutes = (ms: number) => Math.round(ms / MINUTE_MS);
 	if (health.divergence)
 		return { reason: "diverged", message: health.divergence };
 	// A new run needs the full minimum. An active run gets half, so it can still save.

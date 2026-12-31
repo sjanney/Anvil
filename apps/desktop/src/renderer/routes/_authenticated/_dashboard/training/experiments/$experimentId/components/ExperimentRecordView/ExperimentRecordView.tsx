@@ -1,8 +1,9 @@
-import type {
-	ExperimentResults,
-	ExperimentStatus,
-	RunMetricSample,
-	RunStatus,
+import {
+	type ExperimentResults,
+	type ExperimentStatus,
+	MINUTE_MS,
+	type RunMetricSample,
+	type RunStatus,
 } from "@anvil/core";
 import { Trans, useLingui } from "@lingui/react/macro";
 import { useFormat } from "@superset/i18n/use-format";
@@ -24,8 +25,6 @@ import { metricChange } from "../../../../utils/metricChange";
 import { metricFormat, metricLabel } from "../../../../utils/runMetrics";
 import { ExperimentVerdict } from "./components/ExperimentVerdict";
 import { SeedStrip } from "./components/SeedStrip";
-
-const MINUTE_MS = 60_000;
 
 export interface ExperimentRecord {
 	id: string;
