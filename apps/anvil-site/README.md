@@ -26,6 +26,13 @@ vercel link --project anvil-ide    # once
 vercel deploy --prod
 ```
 
+### Visitors
+
+Vercel Web Analytics counts visits. Each page loads `/_vercel/insights/script.js`, which only exists
+on Vercel, so a local copy shows a 404 for it and counts nothing. `page.ts` adds the line to the
+pages that the scripts make. A page written by hand needs it in its head. `404.html` has none. The
+numbers are in the project on Vercel, under Analytics.
+
 ## Docs pages
 
 The pages in `docs/` come from the Markdown in this repository: the training guide, the FAQ

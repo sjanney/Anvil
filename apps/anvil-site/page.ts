@@ -6,6 +6,9 @@ export const REPO = join(SITE, "../..");
 export const GITHUB = "https://github.com/sjanney/Anvil";
 export const SITE_URL = "https://anvil-ide.vercel.app";
 
+/** Vercel serves this file. The pages written by hand have the same line. */
+const VISITOR_COUNT = `<script src="/_vercel/insights/script.js" defer></script>`;
+
 export const escapeHtml = (text: string) => Bun.escapeHTML(text);
 
 /** The size of a WebP picture in pixels. */
@@ -81,5 +84,6 @@ export function headHtml({ title, description, path, root, script }: Head) {
 <link rel="apple-touch-icon" href="${root}apple-touch-icon.png" />
 <link rel="preload" href="${root}assets/fonts/inter.woff2" as="font" type="font/woff2" crossorigin />
 <link rel="stylesheet" href="${root}styles.css" />
-${script ? `<script src="${root}${script}" defer></script>\n` : ""}</head>`;
+${script ? `<script src="${root}${script}" defer></script>\n` : ""}${VISITOR_COUNT}
+</head>`;
 }

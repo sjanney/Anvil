@@ -281,6 +281,8 @@ Not your training data, unless you train on another machine or upload a result y
 - **The website behind a link in a chat**, when you point at the link, to show a preview.
 - **Your SSH machines, Runpod and Baseten**, only if you add them. A run there gets a copy of the code and data that it needs.
 
+The website is separate from the app. It counts its visitors with Vercel Web Analytics.
+
 Improvements are tracked in [issue #13](https://github.com/sjanney/Anvil/issues/13).
 
 </details>
